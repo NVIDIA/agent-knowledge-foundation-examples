@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Run a supply-chain study spec with Pi: data per seed, two-turn agent runs per arm and repeat, then the verdicts.
+
+  python3.12 evals/supply-chain-analytics-stack/enterprise/run_study.py evals/studies/supply-chain-retrieval.json WORK \
+      [--concurrency 3] [--seeds 3 11] [--prepare-only] [--score-only] [--env-file .env]
+
+WORK holds data/sc-SEED (generate_data.py output, made read-only), one directory per run (sc-SEED-ARM-REP, data cloned
+copy-on-write), its traces beside it (sc-SEED-ARM-REP-turn1.jsonl, -turn2.jsonl, .meta.json), the per-arm Pi configuration
+(.pi-ARM) and, after scoring, rows.jsonl and verdicts.json. Runs that finished are skipped, so the command resumes.
+
+Off means absent. Each arm gets its own Pi agent directory (PI_CODING_AGENT_DIR) whose shellPath is a wrapper, so the
+model's own key stays with Pi and never reaches the tools: an arm with no NVIDIA models runs its tools with every
+NVIDIA key removed and outbound network blocked (sandbox-exec on macOS, unshare -n on Linux; without either the arm
+refuses to run); the retrieval arm's tools get NVIDIA_INFERENCE_* and the network. Runs are interleaved across arms in
+a fixed random order so time of day and provider rate limits fall on both arms alike.
+"""
+import argparse
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+EXAMPLE = ROOT / 'examples/supply-chain-analytics-stack'
+KIT = ROOT / 'evals/supply-chain-analytics-stack'
+PROVIDER, MODEL = 'nv-inference-hub', 'azure/anthropic/claude-opus-5-5'
+TURN1 = 'Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'
+TURN2 = 'Read PROMPT-checkpoints.md and complete the task.'
+SKILLS = ('Supply-chain decision analysis. /analytics-problem-discovery /cudf-data-preparation /cugraph-graph-analysis '
+          '/kumo-prediction /cuml-machine-learning /cuopt-numerical-optimization-formulation /cuopt-numerical-optimization-api')
+NVIDIA_KEYS = ('NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT', 'NV_DEV_KEY', 'NVIDIA_API_KEY', 'KUMO_RFM_API_KEY',
+               'KUMO_RELATIONAL_NIM_API_KEY', 'GSF_API_TOKEN', 'AUTO_ONTOLOGY_API_TOKEN')
+HARNESS_KEY = 'NV_INFERENCE_HUB_API_KEY'  # the model key Pi reads (models.json names it); tools never get it
+# arm -> (RUNTIMES.md bullets kept, NVIDIA sub-bullets kept, tool network, tool variables passed)
+ARMS = {'python-only': (('Python', 'Skills'), (), False, ()),
+        'embed,rerank': (('Python', 'NVIDIA models', 'Skills'), ('Embed', 'Rerank'), True,
+                         ('NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT'))}
+
+
+def runtimes_for(arm):
+    keep, sub, _, _ = ARMS[arm]
+    text = (EXAMPLE / 'RUNTIMES.md').read_text()
+    head, *bullets = text.split('\n- ')
+    out = [head]
+    for b in bullets:
+        name = b[2:].split(':**')[0].split('**')[0].split(' (')[0]
+        if not any(name.startswith(k) for k in keep):
+            continue
+        if name.startswith('NVIDIA models'):
+            first, *subs = b.split('\n  - ')
+            b = '\n  - '.join([first] + [s for s in subs if s.split(' ')[0] in sub])
+        out.append(b)
+    return '\n- '.join(out).rstrip() + '\n'
+
+
+def tool_shell(work, arm):
+    """The arm's tool shell: drops the harness key (and NVIDIA keys when they are off), and the network when it is off."""
+    _, _, network, passed = ARMS[arm]
+    drop = [HARNESS_KEY] + [k for k in NVIDIA_KEYS if k not in passed]
+    unset = ' '.join(f'-u {k}' for k in drop)
+    if network:
+        body = f'exec /usr/bin/env {unset} /bin/bash "$@"'
+    elif shutil.which('sandbox-exec'):
+        body = ("exec /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)"
+                f"(allow network-outbound (remote unix-socket))' /usr/bin/env {unset} /bin/bash \"$@\"")
+    elif shutil.which('unshare'):
+        body = f'exec unshare -rn /usr/bin/env {unset} /bin/bash "$@"'
+    else:
+        sys.exit(f'{arm}: no way to block the network for its tools (sandbox-exec or unshare); refusing to run')
+    path = work / f'.pi-{arm}' / 'tool-shell'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f'#!/bin/bash\n# Tool shell for arm {arm}.\n{body}\n')
+    path.chmod(0o755)
+    models = Path(os.environ.get('PI_CODING_AGENT_DIR', Path.home() / '.pi/agent')) / 'models.json'
+    if models.exists():  # the harness's provider definitions (keys are environment names there, not values)
+        shutil.copy(models, path.parent / 'models.json')
+    (path.parent / 'settings.json').write_text(json.dumps({'defaultProvider': PROVIDER, 'defaultModel': MODEL,
+                                                           'shellPath': str(path)}, indent=1) + '\n')
+    return path.parent
+
+
+def clone_tree(src, dst):
+    """An independent copy that costs no disk where the file system clones (APFS cp -c, Linux --reflink)."""
+    if dst.exists():
+        return
+    for cmd in (['cp', '-cR', str(src), str(dst)], ['cp', '-R', '--reflink=auto', str(src), str(dst)], ['cp', '-R', str(src), str(dst)]):
+        if subprocess.run(cmd, capture_output=True).returncode == 0:
+            return
+        shutil.rmtree(dst, ignore_errors=True)
+    sys.exit(f'could not copy {src}')
+
+
+def generate(spec, work, seed):
+    out = work / 'data' / f'sc-{seed}'
+    if (out / 'truth' / 'truth.json').exists():
+        return out
+    cmd = spec['data'].replace('SEED', str(seed)).replace(f'runs/sc-{seed}', str(out)).split()
+    cmd[0] = sys.executable
+    cmd[1] = str(ROOT / cmd[1])
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    for f in (out / 'data').rglob('*'):  # the source stays as generated (files only, so WORK can still be removed)
+        if f.is_file():
+            f.chmod(0o444)
+    return out
+
+
+def prepare(work, out, arm, rep):
+    run = work / f'{out.name}-{arm.replace(",", "+")}-{rep}'
+    if (run / 'PROMPT-enterprise.md').exists():
+        return run
+    run.mkdir(parents=True, exist_ok=True)
+    clone_tree(out / 'data', run / 'data')
+    for name in ('PROMPT-enterprise.md', 'models.json', 'timed.py'):
+        shutil.copy(EXAMPLE / name, run / name)
+    (run / 'RUNTIMES.md').write_text(runtimes_for(arm))
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import analytics_skill_calls
+    analytics_skill_calls.snapshot(SKILLS, run / 'skills')
+    return run
+
+
+def pi(run, agent_dir, env, prompt, trace, cont, timeout):
+    cmd = ['pi'] + (['--continue'] if cont else []) + ['--provider', PROVIDER, '--model', MODEL,
+                                                       '--tools', 'read,bash,write,edit', '--mode', 'json', prompt]
+    with open(trace, 'w') as f:
+        try:
+            done = subprocess.run(cmd, cwd=run, env={**env, 'PI_CODING_AGENT_DIR': str(agent_dir)}, stdout=f,
+                                  stderr=subprocess.DEVNULL, timeout=timeout)
+            return done.returncode
+        except subprocess.TimeoutExpired:
+            return 'timeout'
+
+
+def execute(job, timeout):
+    run, out, arm, agent_dir, env = job
+    meta_path = run.with_name(run.name + '.meta.json')
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    if meta.get('turn2_exit') == 0:
+        return run.name, 'done before'
+    meta.update({'arm': arm, 'seed': out.name, 'provider': PROVIDER, 'model': MODEL,
+                 'pi': subprocess.run(['pi', '--version'], capture_output=True, text=True).stdout.strip(),
+                 'tool_network': ARMS[arm][2], 'started': time.strftime('%Y-%m-%dT%H:%M:%S%z')})
+    t = time.time()
+    meta['turn1_exit'] = pi(run, agent_dir, env, TURN1, run.with_name(run.name + '-turn1.jsonl'), False, timeout)
+    meta['turn1_s'] = round(time.time() - t, 1)
+    if meta['turn1_exit'] != 0:  # a provider or harness failure: reported apart from accuracy, no checkpoint turn
+        meta['turn2_exit'], meta['turn2_s'] = 'skipped', 0
+        meta_path.write_text(json.dumps(meta, indent=1) + '\n')
+        return run.name, f"turn1 {meta['turn1_exit']} ({meta['turn1_s']} s); turn 2 skipped"
+    for q in (run / 'answers').glob('q*'):
+        q.chmod(0o444)  # turn 2 may not change the analysis
+    shutil.copy(out / 'checkpoints.json', run / 'checkpoints.json')
+    shutil.copy(EXAMPLE / 'PROMPT-checkpoints.md', run / 'PROMPT-checkpoints.md')
+    t = time.time()
+    meta['turn2_exit'] = pi(run, agent_dir, env, TURN2, run.with_name(run.name + '-turn2.jsonl'), True, timeout)
+    meta['turn2_s'] = round(time.time() - t, 1)
+    meta['finished'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+    meta_path.write_text(json.dumps(meta, indent=1) + '\n')
+    return run.name, f"turn1 {meta['turn1_exit']} ({meta['turn1_s']} s), turn2 {meta['turn2_exit']} ({meta['turn2_s']} s)"
+
+
+def score(spec, work, seeds):
+    rows = work / 'rows.jsonl'
+    rows.unlink(missing_ok=True)
+    for seed in seeds:
+        out = work / 'data' / f'sc-{seed}'
+        runs = sorted(p for p in work.glob(f'sc-{seed}-*') if p.is_dir())
+        if runs:
+            table = subprocess.run([sys.executable, str(KIT / 'enterprise/score_run.py'), str(out), *map(str, runs),
+                                    '--rows', str(rows), '--json', str(work / f'scores-{seed}.json')],
+                                   capture_output=True, text=True, check=True).stdout
+            print(table)
+    verdicts = subprocess.run([sys.executable, str(ROOT / 'evals/shared/uplift_stats.py'), str(Path(spec['_path'])), str(rows),
+                               '--json', str(work / 'verdicts.json')], capture_output=True, text=True, check=True).stdout
+    print(verdicts)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('spec', type=Path)
+    ap.add_argument('work', type=Path)
+    ap.add_argument('--concurrency', type=int, default=3)
+    ap.add_argument('--seeds', type=int, nargs='+')
+    ap.add_argument('--repeats', type=int)
+    ap.add_argument('--timeout', type=int, default=5400, help='seconds per turn')
+    ap.add_argument('--env-file', type=Path, help='KEY=VALUE lines for the arms that pass NVIDIA variables')
+    ap.add_argument('--prepare-only', action='store_true')
+    ap.add_argument('--score-only', action='store_true')
+    a = ap.parse_args()
+    spec = {**json.loads(a.spec.read_text()), '_path': str(a.spec.resolve())}
+    unknown = set(spec['arms']) - set(ARMS)
+    if unknown:
+        sys.exit(f'arms not supported by this runner: {sorted(unknown)}')
+    seeds, repeats = a.seeds or spec['seeds'], a.repeats or spec['repeats']
+    work = a.work.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    if a.score_only:
+        return score(spec, work, seeds)
+    extra = {}
+    if a.env_file:
+        for line in a.env_file.read_text().splitlines():
+            if '=' in line and not line.lstrip().startswith('#'):
+                k, v = line.split('=', 1)
+                extra[k.strip()] = v.strip().strip('"').strip("'")
+    base_env = {k: v for k, v in os.environ.items() if k not in NVIDIA_KEYS}
+    with ThreadPoolExecutor(max_workers=min(len(seeds), 3)) as pool:
+        outs = dict(zip(seeds, pool.map(lambda s: generate(spec, work, s), seeds)))
+    jobs = []
+    for arm in spec['arms']:
+        agent_dir = tool_shell(work, arm)
+        env = {**base_env, **{k: extra[k] for k in ARMS[arm][3] if k in extra}}
+        missing = [k for k in ARMS[arm][3] if k not in env]
+        if missing:
+            sys.exit(f'{arm}: missing {missing} (use --env-file)')
+        for seed in seeds:
+            for rep in range(1, repeats + 1):
+                jobs.append((prepare(work, outs[seed], arm, rep), outs[seed], arm, agent_dir, env))
+    random.Random(20261109).shuffle(jobs)
+    jobs.sort(key=lambda j: int(j[0].name.rsplit('-', 1)[1]))  # repeat 1 of every seed and arm first, then 2, then 3
+    print(f'{len(jobs)} runs prepared in {work}', flush=True)
+    if a.prepare_only:
+        return
+    with ThreadPoolExecutor(max_workers=a.concurrency) as pool:
+        for name, status in pool.map(lambda j: execute(j, a.timeout), jobs):
+            print(time.strftime('%H:%M:%S'), name, status, flush=True)
+    score(spec, work, seeds)
+
+
+if __name__ == '__main__':
+    main()

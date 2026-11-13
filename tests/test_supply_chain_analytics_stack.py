@@ -35,7 +35,7 @@ def test_example_stays_lightweight_and_independent_of_the_kit():
         'utilities/models.py', 'utilities/evaluate.py', 'memory/check.py', 'memory/replay.py', 'gym/build_tasks.py',
         'gym/resources_servers/supply_decision/app.py', 'gym/resources_servers/analysis_questions/app.py',
         'check_run.py', 'evaluate_run.py', 'enterprise/validate_truth.py', 'enterprise/score_run.py', 'enterprise/retrieval_uplift.py', 'enterprise/ontology_uplift.py', 'enterprise/aggregate.py', 'ontology/make_db.py', 'ontology/compare.py', 'retrieval/schema_linking.py', 'retrieval/embed_variants.py',
-        'retrieval/ao_variant.py', 'retrieval/parse_compare.py', 'gpu/benchmark.py'}
+        'retrieval/ao_variant.py', 'retrieval/parse_compare.py', 'gpu/benchmark.py', 'enterprise/run_study.py'}
 
 
 def test_runtimes_template_survives_deleting_optional_lines():
@@ -466,3 +466,26 @@ def test_gpu_benchmark_cpu_side_matches_the_governed_sql(tmp_path):
     compared = json.loads(subprocess.run([sys.executable, str(KIT / 'gpu/benchmark.py'), '--compare', str(result), str(result)],
                                          capture_output=True, text=True, check=True).stdout)
     assert all(s['agree'] for s in compared['stages'].values())
+
+
+def test_study_runner_arms_switch_runtimes_keys_and_network(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('run_study', KIT / 'enterprise/run_study.py')
+    rs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rs)
+    score = importlib.util.spec_from_file_location('score_run', KIT / 'enterprise/score_run.py')
+    sr = importlib.util.module_from_spec(score)
+    score.loader.exec_module(sr)
+    import re
+    detected = lambda text: sorted(k for k, p in sr.RUNTIMES.items() if re.search(p, text, re.M))
+    assert detected(rs.runtimes_for('python-only')) == []
+    assert detected(rs.runtimes_for('embed,rerank')) == ['embed', 'rerank']
+    assert '**Skills:**' in rs.runtimes_for('python-only') and '**Python (always):**' in rs.runtimes_for('embed,rerank')
+    off = (rs.tool_shell(tmp_path, 'python-only') / 'tool-shell').read_text()
+    on = (rs.tool_shell(tmp_path, 'embed,rerank') / 'tool-shell').read_text()
+    assert '-u NV_INFERENCE_HUB_API_KEY' in off and '-u NV_INFERENCE_HUB_API_KEY' in on  # the harness key never reaches tools
+    assert '-u NVIDIA_INFERENCE_API_KEY' in off and '-u NVIDIA_INFERENCE_API_KEY' not in on
+    assert ('sandbox-exec' in off or 'unshare' in off) and 'sandbox-exec' not in on and 'unshare' not in on
+    assert set(json.loads(tmp_path.joinpath('.pi-python-only/settings.json').read_text())) >= {'shellPath'}
+    for name in json.loads((ROOT / 'evals/studies/supply-chain-retrieval.json').read_text())['arms']:
+        assert name in rs.ARMS

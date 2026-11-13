@@ -5,7 +5,7 @@
 
 Reads Pi's JSON event stream (`pi --mode json > TRACE`): assistant messages carry usage (tokens, cost) and a timestamp,
 tool executions carry durationMs and isError, and auto-retries carry the provider error (429 rate limits are counted
-apart, since they measure the provider, not the component). Each file is one turn; the totals add the turns, and wall
+apart, with the back-off they waited, since they measure the provider, not the component). Each file is one turn; the totals add the turns, and wall
 clock runs from each turn's first to its last message. Prints one JSON object. Standard library only.
 """
 import argparse
@@ -17,7 +17,7 @@ TOKENS = ('input', 'output', 'cacheRead', 'cacheWrite')
 
 def turn(path):
     m = {'wall_clock_s': 0.0, 'assistant_messages': 0, 'tool_calls': 0, 'tool_errors': 0, 'tool_s': 0.0,
-         'tokens': {k: 0 for k in TOKENS}, 'cost_usd': 0.0, 'retries': 0, 'rate_limited': 0}
+         'tokens': {k: 0 for k in TOKENS}, 'cost_usd': 0.0, 'retries': 0, 'rate_limited': 0, 'retry_wait_s': 0.0}
     stamps = []
     for line in Path(path).read_text(errors='replace').splitlines():
         try:
@@ -42,6 +42,7 @@ def turn(path):
         elif kind == 'auto_retry_start':
             m['retries'] += 1
             m['rate_limited'] += '429' in str(e.get('errorMessage', ''))[:40]
+            m['retry_wait_s'] += float(e.get('delayMs') or 0) / 1000
     if len(stamps) > 1:
         m['wall_clock_s'] = (max(stamps) - min(stamps)) / 1000
     return m
@@ -50,7 +51,8 @@ def turn(path):
 def metrics(paths):
     turns = [turn(p) for p in paths]
     total = {'turns': len(turns)}
-    for k in ('wall_clock_s', 'assistant_messages', 'tool_calls', 'tool_errors', 'tool_s', 'cost_usd', 'retries', 'rate_limited'):
+    for k in ('wall_clock_s', 'assistant_messages', 'tool_calls', 'tool_errors', 'tool_s', 'cost_usd', 'retries', 'rate_limited',
+              'retry_wait_s'):
         total[k] = round(sum(t[k] for t in turns), 3)
     total['tokens'] = {k: sum(t['tokens'][k] for t in turns) for k in TOKENS}
     total['tokens']['total'] = sum(total['tokens'].values())

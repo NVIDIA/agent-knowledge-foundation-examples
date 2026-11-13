@@ -277,7 +277,9 @@ def decision_cell(dec):
         parts.append(f"beyond supply and valid quotes {sum(s['beyond_supply_units'].values())}"
                      + (f" ({', '.join(f'{f} {u}' for f, u in s['beyond_supply_units'].items())})" if s['beyond_supply_units'] else ''))
     p = dec['priority']
-    if 'p1_fill_pct' in p:
+    if 'p1_fill_pct' in p and p['p1_fill_pct'] is None:
+        parts.append('P1: no priority-one need to fill')
+    elif 'p1_fill_pct' in p:
         parts.append(f"P1 fill {p['p1_fill_pct']}%" + ('' if p['amendments_change_need'] else ' (amendments add no need here)'))
     else:
         parts.append(f"P1: {p['status']}")
@@ -314,6 +316,7 @@ def rows(truth, result):
         for metric, value in (('wall_clock_s', eff['wall_clock_s']), ('tool_calls', eff['tool_calls']),
                               ('tokens', eff['tokens']['total']), ('cost_usd', eff['cost_usd'])):
             out.append({**base, 'metric': metric, 'value': value})
+        out.append({**base, 'metric': 'rate_limited', 'value': eff['rate_limited']})  # reported, not an analysis
     t = result.get('timings') or {}
     if 'scripts' in t:
         out.append({**base, 'metric': 'script_seconds', 'value': t['seconds']})
