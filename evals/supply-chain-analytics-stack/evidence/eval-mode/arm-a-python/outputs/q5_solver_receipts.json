@@ -1,0 +1,412 @@
+{
+ "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+ "seconds": 14.881,
+ "cpu_control": true,
+ "runs": {
+  "base": {
+   "tag": "base",
+   "scenario": "base",
+   "use_expedite": false,
+   "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+   "seconds": 1.618,
+   "phases": [
+    {
+     "phase": "p1_max_priority_one_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -489.0,
+     "mip_gap": 0.0,
+     "seconds": 0.019,
+     "rows": 4392,
+     "vars": 11052,
+     "int_vars": 9984
+    },
+    {
+     "phase": "p2_max_other_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -2290.0,
+     "mip_gap": 0.0,
+     "seconds": 0.018,
+     "rows": 4393,
+     "vars": 11052,
+     "int_vars": 9984
+    },
+    {
+     "phase": "p4_max_fair_share_level",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3258.1033097793784,
+     "mip_gap": 2.1758166938755894e-05,
+     "seconds": 1.213,
+     "rows": 4394,
+     "vars": 11052,
+     "int_vars": 9984
+    }
+   ],
+   "checks": {
+    "supply_balance_ok": true,
+    "nonneg_ok": true,
+    "need_caps_ok": true,
+    "integral_ok": true,
+    "p1_equals_analytic_bound": true,
+    "firm_equals_analytic_bound_given_expedite": true
+   },
+   "n_site_items": 3328,
+   "n_hub_items": 1068,
+   "expedite_units": 0,
+   "expedite_usd": 0,
+   "expedite_by_family": {},
+   "quotes_used": {},
+   "stranded_supply_units": 18623,
+   "status_label": "PROPOSED_FOR_REVIEW (not approved, not booked, not released)"
+  },
+  "base_exp": {
+   "tag": "base_exp",
+   "scenario": "base",
+   "use_expedite": true,
+   "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+   "seconds": 4.59,
+   "phases": [
+    {
+     "phase": "p1_max_priority_one_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -641.0,
+     "mip_gap": 0.0,
+     "seconds": 0.431,
+     "rows": 6103,
+     "vars": 16126,
+     "int_vars": 14647
+    },
+    {
+     "phase": "p2_max_other_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3049.0,
+     "mip_gap": 0.0,
+     "seconds": 0.422,
+     "rows": 6104,
+     "vars": 16126,
+     "int_vars": 14647
+    },
+    {
+     "phase": "p3_min_expedite_usd",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 24076.0,
+     "mip_gap": 0.0,
+     "seconds": 0.39,
+     "rows": 6105,
+     "vars": 16126,
+     "int_vars": 14647
+    },
+    {
+     "phase": "p4_max_fair_share_level",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3379.884863570087,
+     "mip_gap": 2.0974192488620196e-05,
+     "seconds": 1.178,
+     "rows": 6105,
+     "vars": 16126,
+     "int_vars": 14647
+    }
+   ],
+   "checks": {
+    "supply_balance_ok": true,
+    "nonneg_ok": true,
+    "need_caps_ok": true,
+    "integral_ok": true,
+    "expedite_cap_DRIVE_ok": true,
+    "expedite_cap_FRAME_ok": true,
+    "p1_equals_analytic_bound": true,
+    "firm_equals_analytic_bound_given_expedite": true
+   },
+   "n_site_items": 4627,
+   "n_hub_items": 1479,
+   "expedite_units": 911,
+   "expedite_usd": 24076,
+   "expedite_by_family": {
+    "DRIVE": 562,
+    "FRAME": 349
+   },
+   "quotes_used": {
+    "DRIVE": "DOC-00328",
+    "FRAME": "DOC-00595"
+   },
+   "stranded_supply_units": 18623,
+   "status_label": "PROPOSED_FOR_REVIEW (not approved, not booked, not released)"
+  },
+  "kestrel_all_hubs_cut": {
+   "tag": "kestrel_all_hubs_cut",
+   "scenario": "kestrel_all_hubs_cut",
+   "use_expedite": false,
+   "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+   "seconds": 1.553,
+   "phases": [
+    {
+     "phase": "p1_max_priority_one_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -489.0,
+     "mip_gap": 0.0,
+     "seconds": 0.017,
+     "rows": 4392,
+     "vars": 11052,
+     "int_vars": 9984
+    },
+    {
+     "phase": "p2_max_other_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -2270.0,
+     "mip_gap": 0.0,
+     "seconds": 0.017,
+     "rows": 4393,
+     "vars": 11052,
+     "int_vars": 9984
+    },
+    {
+     "phase": "p4_max_fair_share_level",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3229.7222995790166,
+     "mip_gap": 2.0615019173385856e-05,
+     "seconds": 1.14,
+     "rows": 4394,
+     "vars": 11052,
+     "int_vars": 9984
+    }
+   ],
+   "checks": {
+    "supply_balance_ok": true,
+    "nonneg_ok": true,
+    "need_caps_ok": true,
+    "integral_ok": true,
+    "p1_equals_analytic_bound": true,
+    "firm_equals_analytic_bound_given_expedite": true
+   },
+   "n_site_items": 3328,
+   "n_hub_items": 1068,
+   "expedite_units": 0,
+   "expedite_usd": 0,
+   "expedite_by_family": {},
+   "quotes_used": {},
+   "stranded_supply_units": 18623,
+   "status_label": "PROPOSED_FOR_REVIEW (not approved, not booked, not released)"
+  },
+  "kestrel_all_hubs_cut_exp": {
+   "tag": "kestrel_all_hubs_cut_exp",
+   "scenario": "kestrel_all_hubs_cut",
+   "use_expedite": true,
+   "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+   "seconds": 2.779,
+   "phases": [
+    {
+     "phase": "p1_max_priority_one_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -641.0,
+     "mip_gap": 0.0,
+     "seconds": 0.398,
+     "rows": 6103,
+     "vars": 16126,
+     "int_vars": 14647
+    },
+    {
+     "phase": "p2_max_other_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3029.0,
+     "mip_gap": 0.0,
+     "seconds": 0.407,
+     "rows": 6104,
+     "vars": 16126,
+     "int_vars": 14647
+    },
+    {
+     "phase": "p3_min_expedite_usd",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 24076.0,
+     "mip_gap": 0.0,
+     "seconds": 0.373,
+     "rows": 6105,
+     "vars": 16126,
+     "int_vars": 14647
+    },
+    {
+     "phase": "p4_max_fair_share_level",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3351.503083048372,
+     "mip_gap": 2.010389820147618e-05,
+     "seconds": 1.193,
+     "rows": 6105,
+     "vars": 16126,
+     "int_vars": 14647
+    }
+   ],
+   "checks": {
+    "supply_balance_ok": true,
+    "nonneg_ok": true,
+    "need_caps_ok": true,
+    "integral_ok": true,
+    "expedite_cap_DRIVE_ok": true,
+    "expedite_cap_FRAME_ok": true,
+    "p1_equals_analytic_bound": true,
+    "firm_equals_analytic_bound_given_expedite": true
+   },
+   "n_site_items": 4627,
+   "n_hub_items": 1479,
+   "expedite_units": 911,
+   "expedite_usd": 24076,
+   "expedite_by_family": {
+    "DRIVE": 562,
+    "FRAME": 349
+   },
+   "quotes_used": {
+    "DRIVE": "DOC-00328",
+    "FRAME": "DOC-00595"
+   },
+   "stranded_supply_units": 18623,
+   "status_label": "PROPOSED_FOR_REVIEW (not approved, not booked, not released)"
+  },
+  "kestrel_all_hubs_cut_plus_slip": {
+   "tag": "kestrel_all_hubs_cut_plus_slip",
+   "scenario": "kestrel_all_hubs_cut_plus_slip",
+   "use_expedite": false,
+   "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+   "seconds": 1.534,
+   "phases": [
+    {
+     "phase": "p1_max_priority_one_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -489.0,
+     "mip_gap": 0.0,
+     "seconds": 0.015,
+     "rows": 3973,
+     "vars": 10013,
+     "int_vars": 9054
+    },
+    {
+     "phase": "p2_max_other_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -2160.0,
+     "mip_gap": 0.0,
+     "seconds": 0.016,
+     "rows": 3974,
+     "vars": 10013,
+     "int_vars": 9054
+    },
+    {
+     "phase": "p4_max_fair_share_level",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3014.637991732731,
+     "mip_gap": 1.7150477917395827e-05,
+     "seconds": 1.14,
+     "rows": 3975,
+     "vars": 10013,
+     "int_vars": 9054
+    }
+   ],
+   "checks": {
+    "supply_balance_ok": true,
+    "nonneg_ok": true,
+    "need_caps_ok": true,
+    "integral_ok": true,
+    "p1_equals_analytic_bound": true,
+    "firm_equals_analytic_bound_given_expedite": true
+   },
+   "n_site_items": 3018,
+   "n_hub_items": 959,
+   "expedite_units": 0,
+   "expedite_usd": 0,
+   "expedite_by_family": {},
+   "quotes_used": {},
+   "stranded_supply_units": 16635,
+   "status_label": "PROPOSED_FOR_REVIEW (not approved, not booked, not released)"
+  },
+  "kestrel_all_hubs_cut_plus_slip_exp": {
+   "tag": "kestrel_all_hubs_cut_plus_slip_exp",
+   "scenario": "kestrel_all_hubs_cut_plus_slip",
+   "use_expedite": true,
+   "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+   "seconds": 2.72,
+   "phases": [
+    {
+     "phase": "p1_max_priority_one_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -641.0,
+     "mip_gap": 0.0,
+     "seconds": 0.399,
+     "rows": 5801,
+     "vars": 15384,
+     "int_vars": 13987
+    },
+    {
+     "phase": "p2_max_other_firm",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -2919.0,
+     "mip_gap": 0.0,
+     "seconds": 0.413,
+     "rows": 5802,
+     "vars": 15384,
+     "int_vars": 13987
+    },
+    {
+     "phase": "p3_min_expedite_usd",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 24076.0,
+     "mip_gap": 0.0,
+     "seconds": 0.376,
+     "rows": 5803,
+     "vars": 15384,
+     "int_vars": 13987
+    },
+    {
+     "phase": "p4_max_fair_share_level",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": -3144.7486873280495,
+     "mip_gap": 1.6440894788983588e-05,
+     "seconds": 1.129,
+     "rows": 5803,
+     "vars": 15384,
+     "int_vars": 13987
+    }
+   ],
+   "checks": {
+    "supply_balance_ok": true,
+    "nonneg_ok": true,
+    "need_caps_ok": true,
+    "integral_ok": true,
+    "expedite_cap_DRIVE_ok": true,
+    "expedite_cap_FRAME_ok": true,
+    "p1_equals_analytic_bound": true,
+    "firm_equals_analytic_bound_given_expedite": true
+   },
+   "n_site_items": 4407,
+   "n_hub_items": 1397,
+   "expedite_units": 911,
+   "expedite_usd": 24076,
+   "expedite_by_family": {
+    "DRIVE": 562,
+    "FRAME": 349
+   },
+   "quotes_used": {
+    "DRIVE": "DOC-00328",
+    "FRAME": "DOC-00595"
+   },
+   "stranded_supply_units": 16635,
+   "status_label": "PROPOSED_FOR_REVIEW (not approved, not booked, not released)"
+  }
+ }
+}

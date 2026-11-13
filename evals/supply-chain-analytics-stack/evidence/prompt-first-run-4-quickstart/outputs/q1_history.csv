@@ -1,0 +1,10 @@
+site,period_offset,completed_demand_units
+north,-3,9
+north,-2,10
+north,-1,11
+south,-3,7
+south,-2,8
+south,-1,9
+west,-3,6
+west,-2,7
+west,-1,8

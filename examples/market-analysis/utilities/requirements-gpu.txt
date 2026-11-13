@@ -1,0 +1,12 @@
+# Python 3.12 on Linux with an NVIDIA GPU and driver (CUDA 12 or newer). Adds RAPIDS to requirements.txt so accelerate.py runs the
+# agent's pandas, scikit-learn and NetworkX scripts on cuDF (cudf.pandas), cuML and nx-cugraph. RAPIDS 26.06 needs pandas<2.4. The wheels come from the
+# NVIDIA index; with uv add --index-strategy unsafe-best-match:
+#   uv pip install -r utilities/requirements-gpu.txt --index-strategy unsafe-best-match
+--extra-index-url https://pypi.nvidia.com
+-r requirements.txt
+cudf-cu12==26.6.*
+cuml-cu12==26.6.*
+nx-cugraph-cu12==26.6.*
+libcugraph-cu12==26.6.*
+pylibcugraph-cu12==26.6.*
+cuda-pathfinder>=1.8,<2

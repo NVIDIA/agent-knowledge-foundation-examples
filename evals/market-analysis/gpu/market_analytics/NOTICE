@@ -1,0 +1,12 @@
+The files in this directory (models.py, data.py, tools/, engine.py) are adapted from the market-analytics service of the
+NVIDIA Knowledge Foundation market demo (github.com/pastorsj/market-analysis-claw-demo, tools/market-analytics),
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES, licensed under the Apache License 2.0 (LICENSE in this directory).
+Their SPDX headers are kept.
+
+Changes for this example:
+- data.py: the data pack, Parquet and DuckDB loading are replaced by this example's CSV files; Pack holds fixed
+  settings; the contract check and the memory-footprint helper are removed.
+- tools/__init__.py: the intraday tool (it needs minute bars) is removed from the dispatcher.
+- engine.py: install_gpu_accelerators() is from the demo's bootstrap.py; gpu_status() is new.
+- models.py, tools/common.py, market_scan.py, anomaly.py, anomaly_gpu.py, news.py, relationships.py, price_context.py:
+  unchanged. The demo's MCP server, worker process, budgeting, benchmark and tests are not included.

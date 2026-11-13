@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q5_expedite_placement_base.csv",
+ "rows": 32,
+ "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+ "seconds": 6.236,
+ "cpu_control": true
+}

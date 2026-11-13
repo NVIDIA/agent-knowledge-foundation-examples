@@ -1,0 +1,4 @@
+case,supply_units,premium_usd,basis
+baseline,12,0,N1: illustrative reduced shipment
+shortfall,8,0,Assume deeper cut; same stock and order book
+expedite,16,40,"Assume four additional items arrive before due date; fee hypothetical, not booked"

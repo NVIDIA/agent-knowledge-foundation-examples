@@ -1,0 +1,53 @@
+{
+  "backend": "scipy milp (HiGHS) CPU replay from saved arrays",
+  "cases": {
+    "baseline": {
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "replayed_allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "reported_allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "match": true,
+      "n_vars": 13,
+      "n_rows": 12
+    },
+    "shortfall": {
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "replayed_allocation": {
+        "north": 3,
+        "south": 5,
+        "west": 0
+      },
+      "reported_allocation": {
+        "north": 3,
+        "south": 5,
+        "west": 0
+      },
+      "match": true,
+      "n_vars": 13,
+      "n_rows": 12
+    },
+    "expedite": {
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "replayed_allocation": {
+        "north": 6,
+        "south": 7,
+        "west": 3
+      },
+      "reported_allocation": {
+        "north": 6,
+        "south": 7,
+        "west": 3
+      },
+      "match": true,
+      "n_vars": 13,
+      "n_rows": 12
+    }
+  }
+}

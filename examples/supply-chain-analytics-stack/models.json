@@ -1,0 +1,41 @@
+{
+  "note": "Models this example was run with, reached at the endpoint below. Change them freely; record what ran.",
+  "endpoint": "https://inference-api.nvidia.com/v1",
+  "chat": {
+    "model": "azure/anthropic/claude-opus-5-5",
+    "route": "/chat/completions",
+    "uses": "the agent; Auto-Ontology reasoning (optional layer)"
+  },
+  "embed": {
+    "model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+    "route": "/embeddings",
+    "dimensions": 2048,
+    "usage": "On inference-api, prefix texts with \"query: \" / \"passage: \": it ignores input_type for this model. build.nvidia.com honors (and requires) input_type instead."
+  },
+  "rerank": {
+    "model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+    "route": "/rerank",
+    "request": {
+      "model": "...",
+      "query": "...",
+      "documents": [
+        "..."
+      ]
+    }
+  },
+  "parse": {
+    "model": "nvidia/nvidia/nemotron-3.5-parse",
+    "route": "/chat/completions",
+    "usage": "Call through the NeMo Retriever SDK (nemotron_parse_pages); it sends the task prompt the model needs."
+  },
+  "auto_ontology_env": {
+    "DEFAULT_MODELS_MODEL": "aws/anthropic/bedrock-claude-opus-5-5",
+    "REASONING_MODEL": "aws/anthropic/bedrock-claude-opus-5-5",
+    "NON_REASONING_MODEL": "aws/anthropic/bedrock-claude-opus-5-5",
+    "EMBED_ENDPOINT": "https://inference-api.nvidia.com/v1",
+    "EMBED_MODEL": "nvidia/nvidia/llama-nemotron-embed-vl-1b-v2",
+    "RERANK_ENDPOINT": "https://inference-api.nvidia.com/v1/rerank",
+    "RERANK_MODEL": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+    "_note": "Optional layer; Auto-Ontology uses chat + embed only. Old embed recommended for catalogs; see evals/supply-chain-analytics-stack/docs/model-notes.md."
+  }
+}

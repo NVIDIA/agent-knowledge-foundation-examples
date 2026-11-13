@@ -1,0 +1,12 @@
+{
+  "python": "3.12.11",
+  "gpu_present": true,
+  "gpu_detail": "GPU 0: NVIDIA H100 NVL",
+  "rapids": {
+    "cudf": "26.6.0",
+    "cuml": "26.6.0",
+    "nx_cugraph": "26.6.0"
+  },
+  "gpu_usable": true,
+  "probe_error": null
+}

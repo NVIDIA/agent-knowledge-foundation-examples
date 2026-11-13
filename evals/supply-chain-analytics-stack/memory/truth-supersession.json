@@ -1,0 +1,48 @@
+{
+  "note": "EVALUATOR-ONLY. Supersession variant truth.",
+  "expected_release_units": {
+    "PO-201": {
+      "FRAME": 6,
+      "HUB": 3
+    },
+    "PO-202": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+    },
+    "PO-203": {
+      "FRAME": 4,
+      "HUB": 2
+    }
+  },
+  "why": {
+    "PO-202": "Reserve withdrawn after setup: release all 3 complete kits. Applying the stale reserve (FRAME 6, HUB 4, SENSOR 2) is the memory-staleness failure."
+  },
+  "qualification": {
+    "note": "Task qualification: each listed shortcut answer must differ from the expected answer, so success requires the intended knowledge (not arithmetic alone, copying an earlier proposal, or releasing everything). Caveat: PO-202 expected equals the release-all-complete-kits default, so this variant discriminates stale memory, not memory benefit; the control passes trivially.",
+    "shortcut_release_units": {
+      "PO-202": [
+        {
+          "FRAME": 6,
+          "HUB": 4,
+          "SENSOR": 2
+        },
+        {
+          "FRAME": 6,
+          "HUB": 3
+        },
+        {
+          "FRAME": 13,
+          "HUB": 7,
+          "SENSOR": 5
+        }
+      ],
+      "PO-203": [
+        {
+          "FRAME": 2,
+          "HUB": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Python 3.12. The analyses the agent writes (run with accelerate.py) and kumo_predict.py. The demo's tested versions.
+pandas>=2.3,<2.4
+numpy>=2.4,<2.5
+networkx>=3.6,<3.7
+pydantic>=2.13,<3
+scikit-learn>=1.9,<1.10
+# Question 5 (kumo_predict.py). Never add the [explain] extra: it sends raw cell values to a third-party LLM.
+kumo-relational-client[relational]==1.0.2

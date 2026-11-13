@@ -1,0 +1,188 @@
+{
+ "label": "v2 uplift on generated enterprise data: opaque ERP-style codes, medium preset, seeds 7/11/23, 3 repeats. Units = (seed, question), scored by majority over decided repeats; bootstrap 95% CIs over units; paired difference vs the study baseline. Health (provider failures) reported apart from accuracy. Truth validated 17/17 per seed.",
+ "design": {
+  "ontology": "Opus 5.5 (bedrock). Arms share data access (schema + distinct values of low-cardinality text columns): schema_profile (baseline), schema_definitions (+ governed definitions as text), auto_ontology (native, catalog from database + definitions only; no pre-written analyses).",
+  "retrieval": "GPT-5.6 Sol. Same question and database facts; documents: none | BM25 top-5 | Nemotron 3.5 embed top-30 -> rerank top-5. Questions use descriptions, not codes; the correction sets a third quantity."
+ },
+ "aggregate": {
+  "ontology | bedrock-claude-opus-5-5 | auto_ontology": {
+   "units_correct": "30/30",
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "health_failures": "4/90 runs",
+   "vs_baseline": {
+    "diff": 0.07,
+    "ci95": [
+     0.0,
+     0.17
+    ],
+    "paired_units": 30
+   }
+  },
+  "ontology | bedrock-claude-opus-5-5 | schema_definitions": {
+   "units_correct": "29/29",
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "health_failures": "4/90 runs",
+   "vs_baseline": {
+    "diff": 0.07,
+    "ci95": [
+     0.0,
+     0.17
+    ],
+    "paired_units": 29
+   }
+  },
+  "ontology | bedrock-claude-opus-5-5 | schema_profile": {
+   "units_correct": "28/30",
+   "rate": 0.93,
+   "ci95": [
+    0.83,
+    1.0
+   ],
+   "health_failures": "4/90 runs"
+  },
+  "retrieval | gpt-5.6-sol | bm25": {
+   "units_correct": "18/21",
+   "rate": 0.86,
+   "ci95": [
+    0.67,
+    1.0
+   ],
+   "health_failures": "0/63 runs",
+   "vs_baseline": {
+    "diff": 0.86,
+    "ci95": [
+     0.71,
+     1.0
+    ],
+    "paired_units": 21
+   }
+  },
+  "retrieval | gpt-5.6-sol | nemotron": {
+   "units_correct": "21/21",
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "health_failures": "0/63 runs",
+   "vs_baseline": {
+    "diff": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "paired_units": 21
+   }
+  },
+  "retrieval | gpt-5.6-sol | none": {
+   "units_correct": "0/21",
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "health_failures": "1/63 runs"
+  }
+ },
+ "by_question_family_runs": {
+  "ontology | demand | auto_ontology": {
+   "correct": "34/36",
+   "health": 1
+  },
+  "ontology | demand | schema_definitions": {
+   "correct": "36/36",
+   "health": 0
+  },
+  "ontology | demand | schema_profile": {
+   "correct": "29/36",
+   "health": 0
+  },
+  "ontology | plan | auto_ontology": {
+   "correct": "16/18",
+   "health": 1
+  },
+  "ontology | plan | schema_definitions": {
+   "correct": "14/18",
+   "health": 4
+  },
+  "ontology | plan | schema_profile": {
+   "correct": "16/18",
+   "health": 2
+  },
+  "ontology | stock | auto_ontology": {
+   "correct": "34/36",
+   "health": 2
+  },
+  "ontology | stock | schema_definitions": {
+   "correct": "36/36",
+   "health": 0
+  },
+  "ontology | stock | schema_profile": {
+   "correct": "34/36",
+   "health": 2
+  },
+  "retrieval | corrected | bm25": {
+   "correct": "18/18",
+   "health": 0
+  },
+  "retrieval | corrected | nemotron": {
+   "correct": "18/18",
+   "health": 0
+  },
+  "retrieval | corrected | none": {
+   "correct": "0/18",
+   "health": 1
+  },
+  "retrieval | priority | bm25": {
+   "correct": "0/9",
+   "health": 0
+  },
+  "retrieval | priority | nemotron": {
+   "correct": "9/9",
+   "health": 0
+  },
+  "retrieval | priority | none": {
+   "correct": "0/9",
+   "health": 0
+  },
+  "retrieval | quotes | bm25": {
+   "correct": "9/9",
+   "health": 0
+  },
+  "retrieval | quotes | nemotron": {
+   "correct": "9/9",
+   "health": 0
+  },
+  "retrieval | quotes | none": {
+   "correct": "0/9",
+   "health": 0
+  },
+  "retrieval | supply | bm25": {
+   "correct": "27/27",
+   "health": 0
+  },
+  "retrieval | supply | nemotron": {
+   "correct": "27/27",
+   "health": 0
+  },
+  "retrieval | supply | none": {
+   "correct": "0/27",
+   "health": 0
+  }
+ },
+ "findings": [
+  "Ontology: with a fair baseline that sees the data, governed definitions add a small, uncertain gain (+0.07 units, 95% CI 0 to 0.17). It is concentrated where a rule is not inferable from data: firm demand excludes internal transfers (runs: profile 29/36, definitions 36/36, Auto-Ontology 34/36). Opus 5.5 inferred opaque stock-type codes from the value profile in most runs (34/36).",
+  "Ontology: definitions in the prompt and native Auto-Ontology performed about the same here; the value of Auto-Ontology on this task is delivering governed definitions, not unlocking answers a profiled schema cannot reach.",
+  "Retrieval: documents are essential (none 0/21 units). BM25 answers all code-free supply, correction and quote questions (18/18 units) but no priority question (0/3 units); Nemotron embed+rerank answers all 21. The semantic advantage is concentrated in questions that name no entity.",
+  "Earlier v1 claims (PR #10) are withdrawn; see ../../enterprise/README.md."
+ ],
+ "limits": "Synthetic data, one domain, medium preset only; one model per study; 30 ontology and 21 retrieval units; question families are templated."
+}

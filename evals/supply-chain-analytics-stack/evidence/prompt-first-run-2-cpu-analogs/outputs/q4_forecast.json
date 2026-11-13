@@ -1,0 +1,255 @@
+{
+  "backend": "scikit-learn 1.7.2 (CPU analog of cuML; cuml.accel not run)",
+  "generated_at": "2026-10-27T17:52:37+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/.local/bin/python3.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "history_scope": "Three earlier completed periods per site, available by as_of; no held-out future labels or accuracy evidence supplied.",
+  "task": {
+    "entity": "site",
+    "target": "demand items in next period",
+    "origin": "2026-10-26",
+    "horizon": "1 period (period length not stated in scenario)",
+    "features": [
+      "period index"
+    ],
+    "split": "temporal; one rolling-origin fold (train 1-2, test 3)"
+  },
+  "backtest": [
+    {
+      "site": "north",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "naive_last",
+      "prediction": 10.0,
+      "actual": 11.0,
+      "abs_error": 1.0
+    },
+    {
+      "site": "north",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "mean_all",
+      "prediction": 9.5,
+      "actual": 11.0,
+      "abs_error": 1.5
+    },
+    {
+      "site": "north",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "linear_trend_per_site",
+      "prediction": 11.0,
+      "actual": 11.0,
+      "abs_error": 0.0
+    },
+    {
+      "site": "south",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "naive_last",
+      "prediction": 8.0,
+      "actual": 9.0,
+      "abs_error": 1.0
+    },
+    {
+      "site": "south",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "mean_all",
+      "prediction": 7.5,
+      "actual": 9.0,
+      "abs_error": 1.5
+    },
+    {
+      "site": "south",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "linear_trend_per_site",
+      "prediction": 9.0,
+      "actual": 9.0,
+      "abs_error": 0.0
+    },
+    {
+      "site": "west",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "naive_last",
+      "prediction": 7.0,
+      "actual": 8.0,
+      "abs_error": 1.0
+    },
+    {
+      "site": "west",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "mean_all",
+      "prediction": 6.5,
+      "actual": 8.0,
+      "abs_error": 1.5
+    },
+    {
+      "site": "west",
+      "origin_after_period": 2,
+      "target_period": 3,
+      "method": "linear_trend_per_site",
+      "prediction": 7.999999999999999,
+      "actual": 8.0,
+      "abs_error": 8.881784197001252e-16
+    }
+  ],
+  "backtest_mae": [
+    {
+      "method": "linear_trend_per_site",
+      "mae_items": 2.9605947323337506e-16
+    },
+    {
+      "method": "mean_all",
+      "mae_items": 1.5
+    },
+    {
+      "method": "naive_last",
+      "mae_items": 1.0
+    }
+  ],
+  "backtest_caveat": "3 sites x 1 fold; history is perfectly linear (synthetic), so trend's zero error is expected by construction and is not evidence of production accuracy.",
+  "forecasts": [
+    {
+      "site": "north",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "naive_last",
+      "forecast_items": 11.0,
+      "unit": "items per period",
+      "firm_orders_due": 10,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "north",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "mean_all",
+      "forecast_items": 10.0,
+      "unit": "items per period",
+      "firm_orders_due": 10,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "north",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "linear_trend_per_site",
+      "forecast_items": 12.0,
+      "unit": "items per period",
+      "firm_orders_due": 10,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "south",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "naive_last",
+      "forecast_items": 9.0,
+      "unit": "items per period",
+      "firm_orders_due": 10,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "south",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "mean_all",
+      "forecast_items": 8.0,
+      "unit": "items per period",
+      "firm_orders_due": 10,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "south",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "linear_trend_per_site",
+      "forecast_items": 10.0,
+      "unit": "items per period",
+      "firm_orders_due": 10,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "west",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "naive_last",
+      "forecast_items": 8.0,
+      "unit": "items per period",
+      "firm_orders_due": 8,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "west",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "mean_all",
+      "forecast_items": 7.0,
+      "unit": "items per period",
+      "firm_orders_due": 8,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    },
+    {
+      "site": "west",
+      "target_period": "next (period 4)",
+      "prediction_origin": "2026-10-26",
+      "context_cutoff": "periods 1-3 (completed, available by as_of)",
+      "method": "linear_trend_per_site",
+      "forecast_items": 9.0,
+      "unit": "items per period",
+      "firm_orders_due": 8,
+      "evidence_class": "advisory forecast (modeled, not observed)"
+    }
+  ],
+  "forecast_table": [
+    {
+      "site": "north",
+      "linear_trend_per_site": 12.0,
+      "mean_all": 10.0,
+      "naive_last": 11.0,
+      "method_min": 10.0,
+      "method_max": 12.0,
+      "firm_orders_due": 10,
+      "trend_minus_orders": 2.0
+    },
+    {
+      "site": "south",
+      "linear_trend_per_site": 10.0,
+      "mean_all": 8.0,
+      "naive_last": 9.0,
+      "method_min": 8.0,
+      "method_max": 10.0,
+      "firm_orders_due": 10,
+      "trend_minus_orders": 0.0
+    },
+    {
+      "site": "west",
+      "linear_trend_per_site": 9.0,
+      "mean_all": 7.0,
+      "naive_last": 8.0,
+      "method_min": 7.0,
+      "method_max": 9.0,
+      "firm_orders_due": 8,
+      "trend_minus_orders": 1.0
+    }
+  ]
+}

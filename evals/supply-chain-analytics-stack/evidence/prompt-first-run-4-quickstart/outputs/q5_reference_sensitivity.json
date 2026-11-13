@@ -1,0 +1,114 @@
+{
+  "baseline": {
+    "supply": 12,
+    "variants": [
+      {
+        "remainder_to": [],
+        "allocation": {
+          "north": 4,
+          "south": 4,
+          "west": 4
+        },
+        "total_gap": 6,
+        "surplus": 1
+      }
+    ],
+    "gap_range": [
+      6,
+      6
+    ]
+  },
+  "shortfall": {
+    "supply": 8,
+    "variants": [
+      {
+        "remainder_to": [
+          "north",
+          "south"
+        ],
+        "allocation": {
+          "north": 3,
+          "south": 3,
+          "west": 2
+        },
+        "total_gap": 9,
+        "surplus": 0
+      },
+      {
+        "remainder_to": [
+          "north",
+          "west"
+        ],
+        "allocation": {
+          "north": 3,
+          "south": 2,
+          "west": 3
+        },
+        "total_gap": 9,
+        "surplus": 0
+      },
+      {
+        "remainder_to": [
+          "south",
+          "west"
+        ],
+        "allocation": {
+          "north": 2,
+          "south": 3,
+          "west": 3
+        },
+        "total_gap": 9,
+        "surplus": 0
+      }
+    ],
+    "gap_range": [
+      9,
+      9
+    ]
+  },
+  "expedite": {
+    "supply": 16,
+    "variants": [
+      {
+        "remainder_to": [
+          "north"
+        ],
+        "allocation": {
+          "north": 6,
+          "south": 5,
+          "west": 5
+        },
+        "total_gap": 3,
+        "surplus": 2
+      },
+      {
+        "remainder_to": [
+          "south"
+        ],
+        "allocation": {
+          "north": 5,
+          "south": 6,
+          "west": 5
+        },
+        "total_gap": 3,
+        "surplus": 2
+      },
+      {
+        "remainder_to": [
+          "west"
+        ],
+        "allocation": {
+          "north": 5,
+          "south": 5,
+          "west": 6
+        },
+        "total_gap": 4,
+        "surplus": 3
+      }
+    ],
+    "gap_range": [
+      3,
+      4
+    ]
+  }
+}

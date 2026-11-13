@@ -1,0 +1,524 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.1818,
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "receipt_cutoff": "2026-11-01",
+ "usable_stock_ea_total": 562804,
+ "not_usable_ea": {
+  "QA_hold_20": 75882,
+  "quarantine_30": 28906,
+  "in_transit_40": 58672
+ },
+ "firm_due_units": 32664,
+ "firm_due_lines": 779,
+ "firm_due_p1_units": 4102,
+ "firm_past_due_units": 9416,
+ "tentative_P_STD_units_by_need_by_excluded": 15547,
+ "supply": {
+  "asn_units_all": 722049,
+  "asn_units_by_cutoff_as_recorded": 498974,
+  "units_by_cutoff_after_notice_only": 378347,
+  "units_by_cutoff_planning_basis(notice+R1)": 390620,
+  "kestrel_units_by_cutoff_recorded": 322739,
+  "kestrel_units_by_cutoff_planning": 214385,
+  "units_after_cutoff_excluded(eta 11-02..11-07)": 223075
+ },
+ "supply_by_hub_family": [
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "CABLE",
+   "asn_qty": 3549,
+   "planning_qty": 3549
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "CTRL",
+   "asn_qty": 3439,
+   "planning_qty": 3439
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "DRIVE",
+   "asn_qty": 4958,
+   "planning_qty": 4958
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "FRAME",
+   "asn_qty": 3250,
+   "planning_qty": 3250
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "HUB",
+   "asn_qty": 4577,
+   "planning_qty": 4577
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "MOUNT",
+   "asn_qty": 2480,
+   "planning_qty": 2480
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "PANEL",
+   "asn_qty": 4556,
+   "planning_qty": 4556
+  },
+  {
+   "hub_cd": "HUB-CE-06",
+   "family_cd": "SENSOR",
+   "asn_qty": 4296,
+   "planning_qty": 4296
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "CABLE",
+   "asn_qty": 2804,
+   "planning_qty": 2804
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "CTRL",
+   "asn_qty": 1879,
+   "planning_qty": 1879
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "DRIVE",
+   "asn_qty": 3091,
+   "planning_qty": 3091
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "FRAME",
+   "asn_qty": 29118,
+   "planning_qty": 17469
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "HUB",
+   "asn_qty": 4410,
+   "planning_qty": 4410
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "MOUNT",
+   "asn_qty": 1751,
+   "planning_qty": 1751
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "PANEL",
+   "asn_qty": 5424,
+   "planning_qty": 5424
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "family_cd": "SENSOR",
+   "asn_qty": 30153,
+   "planning_qty": 18091
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "CABLE",
+   "asn_qty": 3215,
+   "planning_qty": 3215
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "CTRL",
+   "asn_qty": 3577,
+   "planning_qty": 3577
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "DRIVE",
+   "asn_qty": 2870,
+   "planning_qty": 2870
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "FRAME",
+   "asn_qty": 30920,
+   "planning_qty": 18553
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "HUB",
+   "asn_qty": 3909,
+   "planning_qty": 3909
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "MOUNT",
+   "asn_qty": 2339,
+   "planning_qty": 2339
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "PANEL",
+   "asn_qty": 4760,
+   "planning_qty": 4760
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "family_cd": "SENSOR",
+   "asn_qty": 28490,
+   "planning_qty": 17095
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "CABLE",
+   "asn_qty": 3901,
+   "planning_qty": 3901
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "CTRL",
+   "asn_qty": 4857,
+   "planning_qty": 4857
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "DRIVE",
+   "asn_qty": 4424,
+   "planning_qty": 4424
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "FRAME",
+   "asn_qty": 3757,
+   "planning_qty": 3757
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "HUB",
+   "asn_qty": 3404,
+   "planning_qty": 3404
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "MOUNT",
+   "asn_qty": 3640,
+   "planning_qty": 3640
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "PANEL",
+   "asn_qty": 3984,
+   "planning_qty": 3984
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "family_cd": "SENSOR",
+   "asn_qty": 2683,
+   "planning_qty": 2683
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "CABLE",
+   "asn_qty": 3535,
+   "planning_qty": 3535
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "CTRL",
+   "asn_qty": 3206,
+   "planning_qty": 3206
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "DRIVE",
+   "asn_qty": 2508,
+   "planning_qty": 2508
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "FRAME",
+   "asn_qty": 30102,
+   "planning_qty": 24080
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "HUB",
+   "asn_qty": 3940,
+   "planning_qty": 3940
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "MOUNT",
+   "asn_qty": 1898,
+   "planning_qty": 1898
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "PANEL",
+   "asn_qty": 5217,
+   "planning_qty": 5217
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "family_cd": "SENSOR",
+   "asn_qty": 31272,
+   "planning_qty": 25018
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "CABLE",
+   "asn_qty": 3685,
+   "planning_qty": 3685
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "CTRL",
+   "asn_qty": 3380,
+   "planning_qty": 3380
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "DRIVE",
+   "asn_qty": 4327,
+   "planning_qty": 4327
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "FRAME",
+   "asn_qty": 31255,
+   "planning_qty": 18754
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "HUB",
+   "asn_qty": 4447,
+   "planning_qty": 4447
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "MOUNT",
+   "asn_qty": 4572,
+   "planning_qty": 4572
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "PANEL",
+   "asn_qty": 5104,
+   "planning_qty": 5104
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "family_cd": "SENSOR",
+   "asn_qty": 28932,
+   "planning_qty": 17358
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "CABLE",
+   "asn_qty": 3936,
+   "planning_qty": 3936
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "CTRL",
+   "asn_qty": 3827,
+   "planning_qty": 3827
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "DRIVE",
+   "asn_qty": 3403,
+   "planning_qty": 3403
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "FRAME",
+   "asn_qty": 2786,
+   "planning_qty": 2786
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "HUB",
+   "asn_qty": 4367,
+   "planning_qty": 4367
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "MOUNT",
+   "asn_qty": 4933,
+   "planning_qty": 4933
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "PANEL",
+   "asn_qty": 2338,
+   "planning_qty": 2338
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "family_cd": "SENSOR",
+   "asn_qty": 4404,
+   "planning_qty": 4404
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "CABLE",
+   "asn_qty": 1409,
+   "planning_qty": 1409
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "CTRL",
+   "asn_qty": 4716,
+   "planning_qty": 4716
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "DRIVE",
+   "asn_qty": 4177,
+   "planning_qty": 4177
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "FRAME",
+   "asn_qty": 32058,
+   "planning_qty": 19235
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "HUB",
+   "asn_qty": 2866,
+   "planning_qty": 2866
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "MOUNT",
+   "asn_qty": 3617,
+   "planning_qty": 3617
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "PANEL",
+   "asn_qty": 3029,
+   "planning_qty": 3029
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "family_cd": "SENSOR",
+   "asn_qty": 29263,
+   "planning_qty": 17556
+  }
+ ],
+ "priority_one_customers": [
+  "Delta Retail 12",
+  "Delta Health 23",
+  "Birch Energy 27",
+  "Juniper Foods 30",
+  "Birch Retail 31",
+  "Apex Health 38",
+  "Apex Foods 45",
+  "Falcon Retail 53",
+  "Juniper Foods 61",
+  "Keystone Foods 66",
+  "Harbor Labs 68",
+  "Keystone Labs 72",
+  "Apex Retail 80",
+  "Delta Foods 87",
+  "Ember Energy 97",
+  "Ember Retail 110",
+  "Lumen Retail 130",
+  "Lumen Health 134",
+  "Delta Labs 136",
+  "Iris Foods 139",
+  "Lumen Energy 140",
+  "Harbor Retail 141",
+  "Iris Retail 157",
+  "Granite Health 163",
+  "Keystone Retail 167",
+  "Harbor Foods 177",
+  "Apex Retail 183",
+  "Ember Labs 185",
+  "Falcon Foods 204",
+  "Apex Labs 205",
+  "Birch Foods 208",
+  "Iris Retail 209",
+  "Cobalt Health 219",
+  "Keystone Retail 220",
+  "Harbor Energy 225",
+  "Keystone Retail 226",
+  "Lumen Foods 232",
+  "Iris Health 243",
+  "Granite Foods 246",
+  "Cobalt Foods 249",
+  "Keystone Health 270",
+  "Apex Health 281",
+  "Harbor Labs 288",
+  "Granite Retail 289",
+  "Delta Health 312",
+  "Granite Energy 316",
+  "Granite Retail 351",
+  "Ember Retail 353",
+  "Juniper Retail 354",
+  "Harbor Retail 361",
+  "Harbor Health 364",
+  "Cobalt Retail 385"
+ ],
+ "p1_from_dim_customer": 49,
+ "p1_from_amendments": [
+  "Apex Labs 205",
+  "Apex Retail 183",
+  "Ember Retail 110"
+ ],
+ "not_yet_p1": {
+  "Ember Health 13": "2026-12-02"
+ },
+ "checks": {
+  "inv_snap_dates": [
+   "2026-10-26"
+  ],
+  "inv_unmapped_loc": 0,
+  "inv_unmapped_item": 0,
+  "inv_uom": {
+   "EA": 9996,
+   "CS": 4770
+  },
+  "inv_totals_ea_by_status": {
+   "10": 562804,
+   "20": 75882,
+   "30": 28906,
+   "40": 58672
+  },
+  "inv_naive_total_if_cases_not_converted_status10": 403509,
+  "so_lines_by_status_type": {
+   "C/INT": 55,
+   "C/STD": 293,
+   "P/INT": 223,
+   "P/STD": 841,
+   "R/INT": 419,
+   "R/STD": 1689
+  },
+  "firm_lines": 779,
+  "firm_units": 32664,
+  "firm_past_due_lines(req_dt<as_of)": 222,
+  "notice_rows": 500,
+  "notice_rows_inconsistent_with_asn": [],
+  "correction_rows": 100,
+  "correction_asns_not_in_notice": [],
+  "correction_hubs": [
+   "HUB-NW-05"
+  ],
+  "kestrel_asns_not_in_notice": {
+   "count": 145,
+   "hubs": [
+    "HUB-CE-06",
+    "HUB-NE-07",
+    "HUB-SE-08"
+   ],
+   "by_cutoff_units": 21176
+  },
+  "notice_asns_all_by_cutoff": true,
+  "firm_pairs_outside_carried_assortment": 0,
+  "base_rows": 9538
+ }
+}

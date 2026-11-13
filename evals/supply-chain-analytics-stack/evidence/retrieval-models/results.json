@@ -1,0 +1,217 @@
+{
+ "label": "Old vs new Nemotron retrieval models: standalone schema linking, inside Auto-Ontology (latest pin), and document parsing. Hosted on inference-api.nvidia.com (old parse on integrate.api.nvidia.com). Small, synthetic or single-benchmark sets; directional.",
+ "models": {
+  "embed": {
+   "old": "nvidia/nvidia/llama-nemotron-embed-vl-1b-v2",
+   "new": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4"
+  },
+  "rerank": {
+   "old": "nvidia/nvidia/llama-nemotron-rerank-vl-1b-v2",
+   "new": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16"
+  },
+  "parse": {
+   "old": "nvidia/nemotron-parse (NeMo Retriever SDK, hosted tool-call contract)",
+   "new": "nvidia/nvidia/nemotron-3.5-parse"
+  }
+ },
+ "schema_linking_standalone": {
+  "task": "WideWorldImporters: 41 questions, 48 tables, gold tables from gold SQL (mean 2.1). One document per table (name + columns). Rerank = top 20 of the same query's embed ranking.",
+  "summary": {
+   "embed:old": {
+    "recall@5": 0.821,
+    "recall@10": 0.888,
+    "all@10": 0.756,
+    "mrr": 0.864
+   },
+   "embed:new": {
+    "recall@5": 0.797,
+    "recall@10": 0.931,
+    "all@10": 0.854,
+    "mrr": 0.868
+   },
+   "embed:new-unprefixed": {
+    "recall@5": 0.512,
+    "recall@10": 0.695,
+    "all@10": 0.488,
+    "mrr": 0.543
+   },
+   "embed:old+rerank:old": {
+    "recall@5": 0.787,
+    "recall@10": 0.945,
+    "all@10": 0.878,
+    "mrr": 0.844
+   },
+   "embed:old+rerank:new": {
+    "recall@5": 0.874,
+    "recall@10": 0.951,
+    "all@10": 0.878,
+    "mrr": 0.917
+   },
+   "embed:new+rerank:old": {
+    "recall@5": 0.799,
+    "recall@10": 0.961,
+    "all@10": 0.902,
+    "mrr": 0.845
+   },
+   "embed:new+rerank:new": {
+    "recall@5": 0.88,
+    "recall@10": 0.974,
+    "all@10": 0.927,
+    "mrr": 0.929
+   }
+  },
+  "paired_mrr": {
+   "embed:new vs embed:old (MRR per query)": {
+    "better": 5,
+    "worse": 5,
+    "same": 31
+   },
+   "embed:new+rerank:new vs embed:new (MRR per query)": {
+    "better": 7,
+    "worse": 3,
+    "same": 31
+   },
+   "embed:new+rerank:new vs embed:new+rerank:old (MRR per query)": {
+    "better": 8,
+    "worse": 0,
+    "same": 33
+   },
+   "embed:new+rerank:new vs embed:old+rerank:old (MRR per query)": {
+    "better": 8,
+    "worse": 0,
+    "same": 33
+   }
+  },
+  "usage_finding": "Usage note, not model quality: the hosted 3.5 embed ignores input_type and expects \"query: \" / \"passage: \" prefixes. Summary rows labeled embed:new use prefixes."
+ },
+ "auto_ontology_catalog": {
+  "task": "Same 41 questions against Auto-Ontology's native data-objects retriever (eb8dd062): WWI ingested into three fresh catalogs that differ only in embedding (640 rows: one per table, one per column, structured \"key: value\" text). No semantic compile. Rerank arms rerank the top-40 retriever hits.",
+  "summary": {
+   "old": {
+    "recall@5": 0.823,
+    "recall@10": 0.915,
+    "all@10": 0.805,
+    "mrr": 0.82
+   },
+   "new": {
+    "recall@5": 0.569,
+    "recall@10": 0.764,
+    "all@10": 0.537,
+    "mrr": 0.591
+   },
+   "new-prefixed": {
+    "recall@5": 0.695,
+    "recall@10": 0.825,
+    "all@10": 0.634,
+    "mrr": 0.763
+   },
+   "old + rerank llama": {
+    "recall@5": 0.819,
+    "recall@10": 0.907,
+    "all@10": 0.805,
+    "mrr": 0.82
+   },
+   "old + rerank nemotron-3.5": {
+    "recall@5": 0.823,
+    "recall@10": 0.911,
+    "all@10": 0.805,
+    "mrr": 0.845
+   },
+   "new-prefixed + rerank llama": {
+    "recall@5": 0.785,
+    "recall@10": 0.868,
+    "all@10": 0.732,
+    "mrr": 0.778
+   },
+   "new-prefixed + rerank nemotron-3.5": {
+    "recall@5": 0.799,
+    "recall@10": 0.868,
+    "all@10": 0.732,
+    "mrr": 0.874
+   }
+  },
+  "finding": "On Auto-Ontology's current structured-data catalog (one row per table and per column, \"key: value\" text, no semantic compile), the correctly called 3.5 embed retrieves gold tables less completely than llama-nemotron-embed-vl-1b-v2: recall@10 -0.09 and all-gold-in-top-10 -0.17 (both CIs exclude 0); first-hit MRR is not significantly different. One benchmark, n=41, without descriptions or the compiled semantic layer.",
+  "scope": "Auto-Ontology today builds ontologies from structured data only and uses the embedding model for retrieval; it does not call the reranker (rerank_hits has no callers outside tests) or any parser. The model comparison therefore uses correctly called embeddings (query/passage prefixes, the hosted 3.5 contract) on both sides.",
+  "primary_comparison": {
+   "old": {
+    "recall@5": 0.823,
+    "recall@10": 0.915,
+    "all@10": 0.805,
+    "mrr": 0.82
+   },
+   "new_correct_usage": {
+    "recall@5": 0.695,
+    "recall@10": 0.825,
+    "all@10": 0.634,
+    "mrr": 0.763
+   },
+   "paired_41q": {
+    "mrr": {
+     "diff": -0.057,
+     "ci95": [
+      -0.169,
+      0.053
+     ],
+     "new_better": 7,
+     "new_worse": 13
+    },
+    "recall@10": {
+     "diff": -0.089,
+     "ci95": [
+      -0.159,
+      -0.022
+     ],
+     "new_better": 3,
+     "new_worse": 11
+    },
+    "all@10": {
+     "diff": -0.171,
+     "ci95": [
+      -0.317,
+      -0.049
+     ],
+     "new_better": 1,
+     "new_worse": 8
+    }
+   },
+   "misses": "Where the old embed had every gold table in the top 10 and the new did not, the missing tables were supporting lookups/joins: sales.specialdeals (3), application.cities (3), sales.customertransactions, sales.orders, purchasing.purchaseorderlines."
+  },
+  "usage_note": "Unprefixed calls (Auto-Ontology as shipped sends input_type only, which the hosted 3.5 embed ignores) score far lower (MRR 0.59); that is a request-contract gap, not model quality."
+ },
+ "recommendations": [
+  "Auto-Ontology (structured data, today): keep llama-nemotron-embed-vl-1b-v2. The 3.5 embed, correctly called, lost recall on supporting tables in this test.",
+  "Before switching: add the 3.5 prefix contract to Auto-Ontology, then retest with descriptions and the compiled semantic layer, which this test omitted.",
+  "Example document path: the 3.5 reranker and parse are improvements (parse via the Retriever SDK contract)."
+ ],
+ "out_of_auto_ontology_scope": {
+  "rerank": "Standalone the 3.5 reranker beat the old one (8/0 paired); Auto-Ontology does not use a reranker today.",
+  "parse": {
+   "task": "Five synthetic documents with known text (note, memo, ruled table, two-column form, dense small-font lines), 3 runs each.",
+   "summary": {
+    "old:nemotron-parse (SDK)": {
+     "word_recall": 1.0,
+     "number_recall": 1.0,
+     "seconds": 3.447,
+     "empty_outputs": "0/15",
+     "row_integrity": 1.0
+    },
+    "new:nemotron-3.5-parse (SDK v1.2 contract)": {
+     "word_recall": 1.0,
+     "number_recall": 1.0,
+     "seconds": 1.393,
+     "empty_outputs": "0/15",
+     "row_integrity": 1.0
+    },
+    "newbare:nemotron-3.5-parse (bare chat call)": {
+     "word_recall": 0.405,
+     "number_recall": 0.428,
+     "seconds": 0.98,
+     "empty_outputs": "8/15",
+     "row_integrity": 0.407
+    }
+   },
+   "finding": "Through the NeMo Retriever SDK (v1.2 tagged contract: task prompt + repetition penalty), the new parse matched the old on word/number recall and row integrity (1.0) at ~2.5x lower latency. A bare chat call without the task prompt returned no text on 8/15 pages. Auto-Ontology has no parse role; parse matters for document inputs (e.g., supplier notes, policies feeding definitions)."
+  },
+  "note": "Parse and rerank matter for the example's document path, not for Auto-Ontology's structured-data ontology."
+ }
+}

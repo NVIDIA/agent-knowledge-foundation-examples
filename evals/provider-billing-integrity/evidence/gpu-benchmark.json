@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-06-30",
+  "gpu": "NVIDIA H100 NVL",
+  "cudf": "26.06.00",
+  "runs": [
+    {
+      "providers": 1000,
+      "claims": 10000,
+      "scan": {
+        "cpu_seconds": 0.026,
+        "gpu_seconds": 0.055,
+        "speedup": 0.47,
+        "scores_match": true
+      },
+      "related": {
+        "cpu_seconds": 0.064,
+        "gpu_seconds": 0.077,
+        "speedup": 0.83,
+        "cluster_match": true
+      }
+    },
+    {
+      "providers": 10000,
+      "claims": 100000,
+      "scan": {
+        "cpu_seconds": 0.153,
+        "gpu_seconds": 0.092,
+        "speedup": 1.66,
+        "scores_match": true
+      },
+      "related": {
+        "cpu_seconds": 0.595,
+        "gpu_seconds": 0.389,
+        "speedup": 1.53,
+        "cluster_match": true
+      }
+    },
+    {
+      "providers": 100000,
+      "claims": 1000000,
+      "scan": {
+        "cpu_seconds": 0.948,
+        "gpu_seconds": 0.234,
+        "speedup": 4.05,
+        "scores_match": true
+      },
+      "related": {
+        "cpu_seconds": 4.268,
+        "gpu_seconds": 2.379,
+        "speedup": 1.79,
+        "cluster_match": true
+      }
+    }
+  ]
+}

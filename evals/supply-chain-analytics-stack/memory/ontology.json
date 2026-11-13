@@ -1,0 +1,18 @@
+{
+  "label": "Authored seed context standing in for governed Auto-Ontology definitions; not a native Auto-Ontology query. Actor-visible in ontology arms.",
+  "definitions": {
+    "ready_units": "Units the vendor reports ready for release on an order; fixed for the decision.",
+    "complete_kit": "One unit of each kit component in the kit's required ratio. Complete kits available = minimum over components of floor(ready_units / required units).",
+    "release_proposal": "Units proposed for release on an order. A proposal, not a shipment, booking or approval."
+  },
+  "rules": {
+    "installation_orders": "Release whole complete kits only; loose components are not released on installation orders.",
+    "spare_parts_orders": "Release ready units as loose components; kit rules do not apply."
+  },
+  "relationships": [
+    "order uses kit",
+    "kit requires component SKUs",
+    "order ships to site"
+  ],
+  "scope_note": "Organization-wide definitions only. Instructions scoped to a customer, program or site are kept outside this context and still apply where in scope."
+}

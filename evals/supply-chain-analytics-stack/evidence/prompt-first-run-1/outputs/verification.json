@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "case": "baseline",
+      "alloc": "current_allocation",
+      "sum_equals_supply": true,
+      "nonneg_int": true
+    },
+    {
+      "case": "baseline",
+      "alloc": "candidate_allocation",
+      "sum_equals_supply": true,
+      "nonneg_int": true
+    },
+    {
+      "case": "baseline",
+      "candidate_gap_equals_lower_bound": true,
+      "lower_bound": 5
+    },
+    {
+      "case": "shortfall",
+      "alloc": "current_allocation",
+      "sum_equals_supply": true,
+      "nonneg_int": true
+    },
+    {
+      "case": "shortfall",
+      "alloc": "candidate_allocation",
+      "sum_equals_supply": true,
+      "nonneg_int": true
+    },
+    {
+      "case": "shortfall",
+      "candidate_gap_equals_lower_bound": true,
+      "lower_bound": 9
+    },
+    {
+      "case": "expedite",
+      "alloc": "current_allocation",
+      "sum_equals_supply": true,
+      "nonneg_int": true
+    },
+    {
+      "case": "expedite",
+      "alloc": "candidate_allocation",
+      "sum_equals_supply": true,
+      "nonneg_int": true
+    },
+    {
+      "case": "expedite",
+      "candidate_gap_equals_lower_bound": true,
+      "lower_bound": 1
+    }
+  ],
+  "negative_probes": {
+    "missing_key": "rejected",
+    "extra_key": "rejected",
+    "wrong_total": "rejected"
+  }
+}

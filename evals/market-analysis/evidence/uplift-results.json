@@ -1,0 +1,117 @@
+{
+ "ontology | nvidia/nemotron-3-ultra-550b-a55b": {
+  "auto_ontology": {
+   "units_correct": "1/7",
+   "rate": 0.14,
+   "ci95": [
+    0.0,
+    0.43
+   ],
+   "health_failures": "0/21 runs",
+   "shortcut_answers": "6/21 runs",
+   "vs_baseline": {
+    "diff": 0.0,
+    "ci95": [
+     -0.43,
+     0.43
+    ],
+    "paired_units": 7
+   }
+  },
+  "auto_ontology_definitions": {
+   "units_correct": "3/7",
+   "rate": 0.43,
+   "ci95": [
+    0.14,
+    0.86
+   ],
+   "health_failures": "0/21 runs",
+   "shortcut_answers": "5/21 runs",
+   "vs_baseline": {
+    "diff": 0.29,
+    "ci95": [
+     0.0,
+     0.71
+    ],
+    "paired_units": 7
+   }
+  },
+  "schema_definitions": {
+   "units_correct": "7/7",
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "health_failures": "0/21 runs",
+   "shortcut_answers": "0/21 runs",
+   "vs_baseline": {
+    "diff": 0.86,
+    "ci95": [
+     0.57,
+     1.0
+    ],
+    "paired_units": 7
+   }
+  },
+  "schema_profile": {
+   "units_correct": "1/7",
+   "rate": 0.14,
+   "ci95": [
+    0.0,
+    0.43
+   ],
+   "health_failures": "0/21 runs",
+   "shortcut_answers": "12/21 runs"
+  }
+ },
+ "retrieval | nvidia/nemotron-3-ultra-550b-a55b": {
+  "bm25": {
+   "units_correct": "11/11",
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "health_failures": "0/33 runs",
+   "needed_section_in_top5": 1.0,
+   "vs_baseline": {
+    "diff": 0.18,
+    "ci95": [
+     0.0,
+     0.45
+    ],
+    "paired_units": 11
+   },
+   "on_questions_memory_misses": "2/2"
+  },
+  "nemotron": {
+   "units_correct": "11/11",
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "health_failures": "0/33 runs",
+   "needed_section_in_top5": 1.0,
+   "vs_baseline": {
+    "diff": 0.18,
+    "ci95": [
+     0.0,
+     0.45
+    ],
+    "paired_units": 11
+   },
+   "on_questions_memory_misses": "2/2"
+  },
+  "none": {
+   "units_correct": "9/11",
+   "rate": 0.82,
+   "ci95": [
+    0.55,
+    1.0
+   ],
+   "health_failures": "0/33 runs"
+  }
+ }
+}

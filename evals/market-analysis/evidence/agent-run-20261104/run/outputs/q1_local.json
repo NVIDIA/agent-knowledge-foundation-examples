@@ -1,0 +1,111 @@
+{
+  "issuers": 36,
+  "sessions": 166,
+  "price_rows": 5976,
+  "news_rows": 484,
+  "relationship_rows": 54,
+  "first_session": "2026-01-02",
+  "last_session": "2026-08-31",
+  "window_20s": [
+    "2026-08-04",
+    "2026-08-31"
+  ],
+  "base_session": "2026-08-03",
+  "reconciliation": {
+    "duplicate_price_keys": 0,
+    "orphan_price_rows": 0,
+    "orphan_news_rows": 0,
+    "issuers_missing_sessions": 0,
+    "rows_after_as_of": 0
+  },
+  "extra_checks": {
+    "price_dates_not_in_sessions": 0,
+    "orphan_relationship_rows": 0,
+    "duplicate_asset_ids": 0,
+    "duplicate_news_ids": 0,
+    "duplicate_session_dates": 0,
+    "adjusted_close_differs_from_close": 0,
+    "total_return_1d_max_abs_diff": 4.999909810829428e-09,
+    "declared_peer_pairs": 27
+  },
+  "sectors": [
+    {
+      "sector": "Retail Trade",
+      "issuers": 5,
+      "median_return_20s": 0.117794
+    },
+    {
+      "sector": "Transportation, Communications, Electric, Gas and Sanitary Services",
+      "issuers": 4,
+      "median_return_20s": 0.0772
+    },
+    {
+      "sector": "Manufacturing",
+      "issuers": 15,
+      "median_return_20s": 0.056721
+    },
+    {
+      "sector": "Services",
+      "issuers": 4,
+      "median_return_20s": -0.022332
+    },
+    {
+      "sector": "Finance, Insurance and Real Estate",
+      "issuers": 6,
+      "median_return_20s": -0.033906
+    },
+    {
+      "sector": "Mining",
+      "issuers": 2,
+      "median_return_20s": -0.154376
+    }
+  ],
+  "per_issuer_return_20s": {
+    "BELI": -0.041179,
+    "BISN": 0.152435,
+    "CERK": -0.01817,
+    "CHEA": 0.111629,
+    "CHOM": 0.086097,
+    "CLAE": -0.162328,
+    "CLOS": -0.216698,
+    "CULB": 0.042771,
+    "DORK": 0.043737,
+    "DRER": 0.033468,
+    "FIOR": -0.034142,
+    "FLON": -0.143456,
+    "GIAN": 0.147573,
+    "GIOR": 0.245309,
+    "GIST": 0.269506,
+    "GRON": -0.085586,
+    "HARE": 0.165801,
+    "KASI": -0.120887,
+    "KOUN": 0.136395,
+    "KUBM": 0.083776,
+    "LEAN": 0.117794,
+    "NEMP": 0.025372,
+    "PEAX": 0.356955,
+    "PRAL": -0.086033,
+    "SHUI": 0.08116,
+    "SIOS": 0.114827,
+    "SOUS": 0.056721,
+    "STIO": 0.120851,
+    "STON": -0.049642,
+    "TARI": 0.137416,
+    "THAE": 0.005214,
+    "THER": -0.092055,
+    "THOM": -0.087101,
+    "TISL": -0.010521,
+    "VENS": 0.037194,
+    "VIAS": -0.088409
+  },
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

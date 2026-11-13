@@ -1,0 +1,38 @@
+# The six analysis questions as Gym tasks: one single-shot row per question,
+# one deterministic verifier that recomputes each answer from the source.
+analysis_questions_resources_server:
+  resources_servers:
+    analysis_questions:
+      entrypoint: app.py
+      domain: agent
+      verified: false
+      description: >-
+        The six supply-chain analysis questions as single-shot rows with the approved
+        source; deterministic recomputation checks per question.
+      value: >-
+        Scores answers and the final decision on the example spine with the
+        same independent checks as a full run.
+
+analysis_questions_simple_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      resources_server:
+        type: resources_servers
+        name: analysis_questions_resources_server
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      datasets:
+        - name: tasks
+          type: validation
+          jsonl_fpath: resources_servers/analysis_questions/data/tasks.jsonl
+          license: Apache 2.0
+
+analysis_questions_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: analysis_questions_simple_agent

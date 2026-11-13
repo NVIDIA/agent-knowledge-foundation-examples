@@ -1,0 +1,232 @@
+{
+  "tool": "auto_ontology",
+  "api_url": "http://localhost:4000",
+  "target_db": "provider_billing",
+  "question_id": "same-bank-account",
+  "question": "Which providers share a bank account with provider P001?",
+  "kind": "answerable",
+  "gold_sql": "SELECT provider_id FROM providers WHERE bank_account_id = (SELECT bank_account_id FROM providers WHERE provider_id = 'P001') ORDER BY provider_id",
+  "expected_rows": [
+    [
+      "P001"
+    ],
+    [
+      "P002"
+    ],
+    [
+      "P003"
+    ],
+    [
+      "P004"
+    ],
+    [
+      "P005"
+    ],
+    [
+      "P006"
+    ]
+  ],
+  "trap": null,
+  "reason": null,
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-05T00:43:46.854440+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 1.0,
+      "candidates": [
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Bank Account ID",
+          "term": "Bank Account",
+          "id": "2b6a74f4-dbb2-4687-9af8-55ba5c63a4b0"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Bank Name",
+          "term": "Bank Account",
+          "id": "48f3fda1-bf38-43b0-8d2c-729073c1e981"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Provider ID",
+          "term": "Healthcare Provider",
+          "id": "7b473f87-de7e-40fb-9a87-2f60fdf29c0d"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "State",
+          "term": "Healthcare Provider",
+          "id": "be32ebcf-5b4a-4227-a91d-b9c386f36ffd"
+        }
+      ],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The question only requires finding providers that share the same bank_account_id as provider P001. The providers table contains both provider_id and bank_account_id, so a self-join or subquery on that single table is sufficient. The bank_accounts, audit_findings, and claims tables provide no columns needed for the answer and are not part of the bank-account-sharing logic; removing them does not alter which providers qualify.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "The question asks for providers that share a bank account with provider P001. The providers table contains both provider_id and bank_account_id, so we can find the bank_account_id for P001 and then select all providers with that same bank_account_id. I will include P001 itself in the result because the phrase \"share a bank account with\" typically includes the reference provider; if the user intended only other providers, they would have asked for \"other providers\". No other tables are needed.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH p001 AS (SELECT bank_account_id FROM providers WHERE provider_id = 'P001') SELECT p.provider_id FROM providers p JOIN p001 b ON p.bank_account_id = b.bank_account_id;"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query finds the bank account ID for provider P001 and then returns all provider IDs that have the same bank account ID. It uses only the providers table, joining it to a small CTE that holds P001's bank_account_id. The result includes P001 and any other providers sharing that account.",
+        "sql_code": "WITH p001 AS (SELECT bank_account_id FROM providers WHERE provider_id = 'P001') SELECT p.provider_id FROM providers p JOIN p001 b ON p.bank_account_id = b.bank_account_id;",
+        "sql_columns": [
+          "ef4661db-1914-4d75-92c4-a5f99bb6e3b2",
+          "619a95fe-afbd-44ec-bca4-49b7d7f5c3b9"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"provider_id\":\"P001\"},{\"provider_id\":\"P002\"},{\"provider_id\":\"P003\"},{\"provider_id\":\"P004\"},{\"provider_id\":\"P005\"},{\"provider_id\":\"P006\"}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks which providers share a bank account with provider P001. The core concept is the bank account that links providers together. The bank_account_id column (main.bank_accounts.bank_account_id) directly represents the bank account identifier, which is the primary attribute defining the sharing relationship. While provider_id identifies the providers, the question's focus is on the shared bank account as the connecting factor.\n- Preparing candidates: The question only requires finding providers that share the same bank_account_id as provider P001. The providers table contains both provider_id and bank_account_id, so a self-join or subquery on that single table is sufficient. The bank_accounts, audit_findings, and claims tables provide no columns needed for the answer and are not part of the bank-account-sharing logic; removing them does not alter which providers qualify.\n- Constructing SQL: The question asks for providers that share a bank account with provider P001. The providers table contains both provider_id and bank_account_id, so we can find the bank_account_id for P001 and then select all providers with that same bank_account_id. I will include P001 itself in the result because the phrase \"share a bank account with\" typically includes the reference provider; if the user intended only other providers, they would have asked for \"other providers\". No other tables are needed."
+      }
+    }
+  ]
+}

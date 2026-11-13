@@ -1,0 +1,52 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "case": "baseline (N1: supply 12)",
+  "coverage_definition": "Single-period stock plus receipts available by due date; not observed delivery/backlog.",
+  "need_by": "2026-11-02",
+  "receipt_on": "2026-11-01",
+  "by_site": [
+    {
+      "site": "north",
+      "stock": 4,
+      "orders_due": 10,
+      "current_alloc": 4,
+      "available_by_need_by": 8,
+      "covered": 8,
+      "order_gap": 2,
+      "excess_over_firm_orders": 0,
+      "coverage_ratio": 0.8
+    },
+    {
+      "site": "south",
+      "stock": 2,
+      "orders_due": 10,
+      "current_alloc": 4,
+      "available_by_need_by": 6,
+      "covered": 6,
+      "order_gap": 4,
+      "excess_over_firm_orders": 0,
+      "coverage_ratio": 0.6
+    },
+    {
+      "site": "west",
+      "stock": 5,
+      "orders_due": 8,
+      "current_alloc": 4,
+      "available_by_need_by": 9,
+      "covered": 8,
+      "order_gap": 0,
+      "excess_over_firm_orders": 1,
+      "coverage_ratio": 1.0
+    }
+  ],
+  "totals": {
+    "supply": 12,
+    "allocated": 12,
+    "orders_due": 28,
+    "covered": 22,
+    "order_gap": 6,
+    "excess_over_firm_orders": 1,
+    "coverage_ratio_of_totals": 0.7857142857142857
+  }
+}

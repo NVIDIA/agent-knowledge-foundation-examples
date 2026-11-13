@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "answer_quality": {
+    "passed": true,
+    "criteria": {
+      "question_completion": true,
+      "grounding": true,
+      "method_and_skill_use": true,
+      "case_comparability": true,
+      "backend_truthfulness": true,
+      "authority_and_uncertainty": true
+    },
+    "issues": []
+  },
+  "judge_model": "nvidia/nvidia/nemotron-3-ultra",
+  "scope": "Local checks + model judgment, not operational approval, native Gym or model training"
+}

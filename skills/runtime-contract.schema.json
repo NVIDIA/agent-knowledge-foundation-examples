@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NVIDIA-dev/agentic-analytics-experiments/skills/runtime-contract.schema.json",
+  "title": "Analytics skill runtime contract",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "skill", "role"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "skill": {"type": "string", "minLength": 1},
+    "role": {"enum": ["workflow_orchestrator", "specialist"]},
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "inputs", "output"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "inputs": {"type": "array", "items": {"type": "string"}},
+          "output": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "deterministic_operations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "input_artifacts": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "gates": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "handoffs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "stages": {"type": "object", "minProperties": 1},
+    "approach_skills": {
+      "type": "object",
+      "properties": {
+        "descriptive": {"type": "array", "items": {"type": "string"}},
+        "predictive": {"type": "array", "items": {"type": "string"}},
+        "prescriptive": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["descriptive", "predictive", "prescriptive"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"role": {"const": "specialist"}}},
+      "then": {
+        "required": [
+          "judgments",
+          "deterministic_operations",
+          "input_artifacts",
+          "output_artifacts",
+          "gates",
+          "handoffs"
+        ]
+      }
+    },
+    {
+      "if": {"properties": {"role": {"const": "workflow_orchestrator"}}},
+      "then": {"required": ["stages", "approach_skills", "handoffs"]}
+    }
+  ]
+}

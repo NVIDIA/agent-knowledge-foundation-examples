@@ -1,0 +1,5 @@
+runs/
+.env
+gym/**/.venv/
+gym/**/data/*_metrics.json
+gym/**/data/*_prepare.jsonl

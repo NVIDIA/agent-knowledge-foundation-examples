@@ -1,0 +1,177 @@
+# Agentic supply-chain analytics on the NVIDIA stack
+
+**A supplier cut the next shipment. How should sites share what arrives?** An existing coding
+agent answers six analysis questions about this decision. Skills guide its choice of NVIDIA
+libraries and models, and it writes small scripts for each run. There is no custom agent, tool
+server or pipeline: a prompt, a small scenario and your agent harness are enough.
+
+```mermaid
+flowchart LR
+    P["PROMPT.md<br/>six questions"] --> A["Your agent harness<br/>+ NVIDIA skills"]
+    S["scenario.json<br/>stock · orders · supply cases · supplier notes"] --> A
+    A --> Q1["1 What do we have?"] --> Q2["2 What does today's plan do?"] --> Q3["3 Who falls short, why?"]
+    Q3 --> Q4["4 Demand → allocation"] --> Q5["5 Worse / expedite?"] --> Q6["6 Proposal for review"]
+    A -. uses .-> T["cuDF · cuGraph · cuML · cuOpt<br/>(CPU analogs without a GPU)<br/>Kumo · Nemotron parse/embed/rerank<br/>Auto-Ontology"]
+```
+
+## Reference approach (for feedback)
+
+- **Demo:** prompt-first. A harness, skills and a small scenario are enough; the agent writes per-run
+  scripts and records the backend behind every claim (CPU controls are labeled as such).
+- **Eval mode:** the same prompts, run with a component switched off and on, scored the same way
+  ([below](#demo-and-eval-mode)).
+- **Deeper evals**, kept in a [separate kit](../../evals/supply-chain-analytics-stack/README.md) so the agent never sees answers:
+  - independent checks plus a judge from a different model, for any run (`evaluate_run.py`);
+  - NeMo Gym environments for decisions that depend on memory and changed rules;
+  - controlled uplift studies on generated enterprise data (ontology, retrieval), with fair baselines,
+    clustered statistics and provider failures reported apart from accuracy.
+- **Feedback wanted:** is this the right reference pattern? Do the evals measure what matters (answers
+  and decisions)? What would you need to reuse it in your domain?
+
+## Quickstart
+
+```bash
+cd examples/supply-chain-analytics-stack
+python3.12 -m venv .venv && . .venv/bin/activate   # or use any Python 3.12 env with these packages
+pip install pandas networkx scikit-learn scipy     # CPU analogs
+cp .env.example .env            # fill in the key and any optional runtimes
+set -a; . ./.env; set +a
+mkdir -p runs/demo && cp scenario.json PROMPT.md RUNTIMES.md models.json runs/demo/
+python3.12 -c "import sys; sys.path.insert(0, '../../scripts'); import analytics_skill_calls as s, pathlib; \
+s.snapshot('Supply-chain decision analysis. /analytics-problem-discovery /cudf-data-preparation /cugraph-graph-analysis \
+/kumo-prediction /cuml-machine-learning /cuopt-numerical-optimization-formulation /cuopt-numerical-optimization-api', \
+pathlib.Path('runs/demo/skills'))"
+```
+
+Edit `runs/demo/RUNTIMES.md` to keep only the runtimes you have. Then start your agent in
+`runs/demo` with:
+
+> Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.
+
+For example, with Pi: `pi --provider <your provider> --model <chat model> --tools read,bash,write,edit "<prompt above>"`
+(we used `azure/anthropic/claude-opus-5-5`; see `models.json`).
+The agent writes `scripts/`, `outputs/` (each with the backend that actually ran) and `answers/q1–q6`.
+The final answer is a proposal marked `PROPOSED_FOR_REVIEW`.
+
+**Evaluate the run (optional):** keep the host trace (for Pi, add `--mode json > runs/demo-events.jsonl`), then
+`python3.12 ../../evals/supply-chain-analytics-stack/evaluate_run.py runs/demo runs/demo-eval --judge <another model> --trace runs/demo-events.jsonl`.
+It runs the independent checks and a separate model judge, and writes `runs/demo-eval/summary.json`.
+
+## What you'll see
+
+Excerpts from a [quickstart run](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-5-quickstart/) on CPU (no GPU); it passed all independent checks and a separate judge:
+
+**Q3, exposure:** under today's equal-share plan (4/4/4), south is 4 short and north 2 short at the
+2026-11-02 need-by date, and west has 1 unit to spare. Every site reaches vendor-a through a single hub
+(NetworkX, CPU control for cuGraph), so none is shielded from the cut. Net need is 17 against 12
+arriving, so at least 5 firm orders go unmet under *any* allocation.
+
+**Q4, allocation:** a MILP (SciPy HiGHS, CPU control for cuOpt; arrays saved for cuOpt) proposes:
+
+| site | current | candidate | gap (current → candidate) |
+| --- | --- | --- | --- |
+| north | 4 | 4 | 2 → 2 |
+| south | 4 | 6 | 4 → 2 |
+| west | 4 | 2 | 0 → 1 |
+| total | 12 | 12 | 6 → 5 (lower bound) |
+
+18 allocations reach the minimum gap; spreading the shortage selects 4/6/2. The agent flags that
+tie-break as a policy needing approval. Forecasts (3 points per site) stay advisory.
+
+**Q6, proposal:** `PROPOSED_FOR_REVIEW`, carrying forward the shortfall contingency (3/5/0) and the
+expedite option (gap 5 → 1 for a hypothetical USD 40). Pending confirmations include supplier
+quantity and receipt date, the tie-break policy, west accepting 7 of 8, and order-book completeness.
+A backend table states what ran where: Auto-Ontology cross-check, Nemotron rerank, CPU controls.
+
+## What lights up
+
+Only the first row is required. Each extra runtime you list in `RUNTIMES.md` adds a capability:
+
+| Available | What the run shows |
+| --- | --- |
+| Agent (any chat model) + Python 3.12 | All six answers with CPU analogs (pandas, NetworkX, scikit-learn, SciPy HiGHS), written to run unchanged on GPU |
+| `GPU_PYTHON` | The same scripts on GPU: `cudf.pandas`, nx-cugraph, `cuml.accel`, cuOpt on the saved LP/MILP arrays |
+| `KUMO_PYTHON` + `NV_DEV_KEY` | Hosted Kumo relational forecasts next to simple baselines |
+| `NVIDIA_INFERENCE_API_KEY` | Nemotron embed and rerank for supplier notes (plain HTTP) |
+| `RETRIEVER_PYTHON` + document images | Nemotron parse of supplier documents (put images, e.g. renders of the notes, in `runs/demo/documents/`) |
+| `AUTO_ONTOLOGY_DIR` | Governed definitions and native text-to-SQL over the scenario ([build the catalog](../../evals/supply-chain-analytics-stack/ontology/README.md)) |
+
+## Demo and eval mode
+
+The same prompts serve both. A **demo** is one run with every runtime you have. **Eval mode** runs the same
+prompt more than once, switching one runtime off and on between runs, and scores every run the same way.
+**Off means absent:** delete the runtime's line in `RUNTIMES.md` *and* remove its key, path or host from the agent's
+environment (e.g. `env -u NVIDIA_INFERENCE_API_KEY -u NVIDIA_INFERENCE_ENDPOINT pi ...`). A deleted line alone is an
+instruction; the agent could still find the key and call the service. If the harness's own model key also serves
+NVIDIA models (the same inference endpoint) and sits in a file the agent can read, run the harness in a sandbox or
+with another provider; `score_run.py` flags any NVIDIA endpoint a timed script called while retrieval was off.
+
+**Enterprise data** makes the benefits visible. `generate_data.py` builds the same decision at enterprise shape: a
+warehouse database (16 tables) with cryptic codes, unit and location aliases, plan versions and stale shipment
+records, plus memos, supplier notices, contract amendments, quotes and an SOP. Key facts (the cut, its correction,
+priority customers, valid quotes) are only in documents.
+
+| `--preset` | Sites / items | Rows (sales history) | Documents | Size |
+| --- | --- | --- | --- | --- |
+| `small` | 12 / 40 | ~5k | ~70 | <1 MB |
+| `medium` | 120 / 400 | ~0.5M | ~1,200 | ~30 MB |
+| `large` | 2,000 / 3,000 | ~31M | ~8,000 | ~1.7 GB (GPU scale; ~4 min) |
+
+```bash
+python3.12 generate_data.py --preset medium --codes opaque --out runs/ent
+mkdir -p runs/ent-a && cp -R runs/ent/data PROMPT-enterprise.md RUNTIMES.md models.json timed.py runs/ent-a/   # plus skills/ as above
+# turn 1, in runs/ent-a: "Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
+chmod a-w runs/ent-a/answers/q* && cp runs/ent/checkpoints.json PROMPT-checkpoints.md runs/ent-a/
+# turn 2, same session (Pi: --continue): "Read PROMPT-checkpoints.md and complete the task."
+```
+
+Each run is two turns. **Turn 1** is the analysis: `runs/ent/data/` and the six questions, without the checkpoints.
+**Turn 2** comes after `q6` is written and frozen: `checkpoints.json` asks short factual questions the analysis had to
+settle (usable stock, firm demand, the current plan, supply after the supplier notices, priority customers, valid
+quotes). Asked earlier, they would tell the agent exactly what to look up. `timed.py` runs each script and writes its time
+to `outputs/timings.jsonl`. `runs/ent/ontology/` holds inputs for an Auto-Ontology catalog, and `runs/ent/truth/`
+holds the evaluator's answers: never copy it into a run. `--render-scans` keeps supplier notices only as images, for
+parse.
+
+| Benefit | Switch: `RUNTIMES.md` line, and what to remove when off | Without it | What to compare |
+| --- | --- | --- | --- |
+| Retrieval | the Embed and Rerank lines; `NVIDIA_INFERENCE_API_KEY` | the agent searches the documents itself | retrieval checkpoints, q6 decision checks |
+| Ontology | the Auto-Ontology line, with a catalog built from `runs/ent/ontology/` (database `warehouse`); `AUTO_ONTOLOGY_DIR` | definitions only in the SOP among the documents | ontology checkpoints, q6 decision checks |
+| GPU | the GPU line (use `--preset large`); `GPU_PYTHON`, `GPU_HOST` | CPU controls | seconds per script |
+
+Score the runs with
+`python3.12 ../../evals/supply-chain-analytics-stack/enterprise/score_run.py runs/ent runs/ent-a runs/ent-b`.
+For each run it prints checkpoints correct by kind, answers that took the shortcut a missing rule or document gives,
+and missing answers: can the agent look the facts up? It then checks whether the `q6` decision used them: allocations
+within the corrected cut, expedite only from valid quotes, and priority-one firm need filled first. It also prints
+seconds per script from `timings.jsonl` (time waiting on hosted models shown apart), and any switched-off runtime the
+scripts still used. Repeat each setting a few times before drawing conclusions. The eval kit's
+[controlled studies](../../evals/supply-chain-analytics-stack/enterprise/README.md) isolate each component with
+fixed prompts and clustered statistics. Change the model in your harness to compare models; see
+[`models.json`](models.json) for the models this example was run with.
+
+For a quick GPU demo on the small scenario's schema, `scale_scenario.py --sites 5000 --periods 104 --hubs 40` writes a
+larger `scenario.json` for `PROMPT.md`. For production-scale GPU receipts, see
+[supply-chain-forecast-to-commit](https://github.com/NVIDIA-dev/agentic-analytics-experiments/tree/568185e502585d3487a85b534a85ffd476859d86/examples/supply-chain-forecast-to-commit).
+
+## Recorded runs
+
+Full runs with independent checks and a separate model judge (synthetic data; proposals only):
+[run 1](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-1/) (hosted Kumo and Retriever),
+[run 2](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-2-cpu-analogs/) (CPU analogs ready for GPU rerun),
+[run 3](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-3-full-stack/) (Nemotron parse, Auto-Ontology, Kumo),
+[runs 4–5](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-5-quickstart/) (this quickstart, as written).
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `PROMPT.md` | The six questions, ground rules and answer formats |
+| `RUNTIMES.md` | Template: which runtimes the agent may use |
+| `scenario.json` | Approved synthetic input (3 sites, 3 supply cases, 2 supplier notes) |
+| `scale_scenario.py` | Optional: same schema at any size |
+| `generate_data.py`, `PROMPT-enterprise.md`, `PROMPT-checkpoints.md`, `timed.py` | Optional: enterprise-shaped database + documents, its prompt, the second-turn checkpoint prompt, and the script timer |
+| `models.json` | Models used, with request notes (parse SDK contract, embed prefixes) |
+| `.env.example` | Endpoint/key and optional runtime locations |
+
+Inputs are synthetic. Results are proposals for human review: no approvals, bookings or releases.

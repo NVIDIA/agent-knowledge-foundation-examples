@@ -1,0 +1,96 @@
+{
+  "tool": "kumo_relational",
+  "service": "nvidia-api-catalog",
+  "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational",
+  "model": "kumo-relational",
+  "package_version": "1.0.2",
+  "pql": "PREDICT SUM(price_events.log_return_1d, 0, 7, days) > 0 FOR EACH asset_entities.asset_id",
+  "anchor": "2026-08-24T21:00:00+00:00",
+  "horizon_sessions": 5,
+  "population": [
+    "CLAE",
+    "CLOS",
+    "GIOR",
+    "GIST",
+    "HARE",
+    "KASI",
+    "PEAX",
+    "PRAL",
+    "SOUS",
+    "STIO",
+    "TISL",
+    "VIAS"
+  ],
+  "graph": {
+    "asset_entities": {
+      "rows": 12,
+      "latest": null
+    },
+    "price_events": {
+      "rows": 1932,
+      "latest": "2026-08-24 21:00:00+00:00"
+    },
+    "news_events": {
+      "rows": 295,
+      "latest": "2026-08-24 13:27:00+00:00"
+    }
+  },
+  "graph_fingerprint": "88a530df722e71d9ba3411b6e67bb84338c40a3fb9d0be95ba42604bd403f586",
+  "http_calls": [
+    {
+      "status": 200,
+      "seconds": 2.065
+    }
+  ],
+  "elapsed_seconds": 2.86,
+  "predictions": [
+    {
+      "asset_id": "PRAL",
+      "probability": 0.6442251205444336
+    },
+    {
+      "asset_id": "GIST",
+      "probability": 0.6406359076499939
+    },
+    {
+      "asset_id": "PEAX",
+      "probability": 0.622459352016449
+    },
+    {
+      "asset_id": "SOUS",
+      "probability": 0.6187804341316223
+    },
+    {
+      "asset_id": "HARE",
+      "probability": 0.5983121991157532
+    },
+    {
+      "asset_id": "KASI",
+      "probability": 0.5945512652397156
+    },
+    {
+      "asset_id": "GIOR",
+      "probability": 0.5869964361190796
+    },
+    {
+      "asset_id": "TISL",
+      "probability": 0.581303060054779
+    },
+    {
+      "asset_id": "STIO",
+      "probability": 0.5794004201889038
+    },
+    {
+      "asset_id": "CLOS",
+      "probability": 0.5698526501655579
+    },
+    {
+      "asset_id": "VIAS",
+      "probability": 0.5563995838165283
+    },
+    {
+      "asset_id": "CLAE",
+      "probability": 0.5506073832511902
+    }
+  ]
+}

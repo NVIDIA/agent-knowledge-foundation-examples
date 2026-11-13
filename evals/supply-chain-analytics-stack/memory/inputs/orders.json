@@ -1,0 +1,15 @@
+{
+  "note": "Synthetic, actor-visible purchase orders. Quantities are reported-ready units at the vendor. Proposals only; nothing is shipped.",
+  "kits": {
+    "install-a": {"FRAME": 2, "HUB": 1},
+    "install-b": {"FRAME": 3, "HUB": 2, "SENSOR": 1}
+  },
+  "sites": {
+    "lakeside": {"freight_entrance": "Dock C", "parcel_entrance": "Reception", "appointment_required": true}
+  },
+  "orders": [
+    {"reference": "PO-201", "purpose": "installation", "site": "lakeside", "kit": "install-a", "ready_units": {"FRAME": 8, "HUB": 5}},
+    {"reference": "PO-202", "purpose": "installation", "site": "lakeside", "kit": "install-b", "ready_units": {"FRAME": 13, "HUB": 7, "SENSOR": 5}},
+    {"reference": "PO-203", "purpose": "spare parts", "site": "lakeside", "kit": null, "ready_units": {"FRAME": 4, "HUB": 2}}
+  ]
+}

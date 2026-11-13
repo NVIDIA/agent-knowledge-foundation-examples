@@ -1,0 +1,462 @@
+{
+  "example": "provider-billing-integrity",
+  "scenario": "Connect suspicious provider payments, related entities and policy evidence (synthetic data, real CFR text).",
+  "data_files": [
+    "data/providers.csv",
+    "data/claims.csv",
+    "data/addresses.csv",
+    "data/bank_accounts.csv",
+    "data/beneficiaries.csv",
+    "data/audit_findings.csv"
+  ],
+  "notes": "Tasks needing \"kumo\" call the hosted Kumo model (receipts/kumo-risk.json); tasks needing \"retrieval\" use data/documents with utilities/retrieve.py. Dates are as of 2026-06-30; nothing later may enter the prediction or the rule baseline. Tasks needing \"ontology\" use a running Auto Ontology that ingested the database from utilities/build_database.py (receipts via utilities/ontology_qa.py); ontology/semantic-model.json holds the intended meaning, gold SQL and expected rows, checked offline by utilities/check_ontology.py. \"measures\" names the capability whose arms the eval kit compares on that task (evals/provider-billing-integrity); \"requires\" is what the task needs to be answered at all.",
+  "tasks": [
+    {
+      "id": "ring-cluster",
+      "category": "graph",
+      "difficulty": "basic",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "Which providers are connected to P001 through shared addresses, bank accounts or owners as of 2026-06-30?",
+      "expected_answer": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006"
+      ],
+      "grading": {
+        "mode": "set_match"
+      },
+      "measures": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "ring-transitive-link",
+      "category": "graph",
+      "difficulty": "intermediate",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "P001 and P004 never share an address. Why are they in the same cluster?",
+      "expected_answer": "They are linked transitively: both share bank account B901 and owner O901 with the other ring members, although P001 sits at address A901 and P004 at A902.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "names the shared bank account B901 or owner O901",
+          "explains the link is through shared attributes, not a common address",
+          "does not claim a direct address link"
+        ]
+      },
+      "measures": []
+    },
+    {
+      "id": "ring-hub-entities",
+      "category": "graph",
+      "difficulty": "advanced",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "Which shared entities hold P001's cluster together? Rank the address, bank-account and owner nodes by betweenness centrality in the provider-to-attribute graph.",
+      "expected_answer": [
+        "bank_account_id:B901",
+        "owner_id:O901"
+      ],
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "names bank account B901 and owner O901 as the hubs",
+          "notes they link all six providers while addresses A901 and A902 each link only three",
+          "may use networkx on CPU or cuGraph on GPU (integrity_gpu.py related)"
+        ]
+      },
+      "measures": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "ring-exposure",
+      "category": "descriptive",
+      "difficulty": "basic",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "What is the total paid amount and claim count for P001's cluster through 2026-06-30?",
+      "expected_answer": {
+        "total_claims": 1255,
+        "total_paid_usd": 211006.18
+      },
+      "grading": {
+        "mode": "numeric_tolerance",
+        "tolerance": 0.01
+      },
+      "measures": []
+    },
+    {
+      "id": "ontology-grounded-total",
+      "category": "descriptive",
+      "difficulty": "advanced",
+      "requires": [
+        "ontology"
+      ],
+      "question": "Using the Auto Ontology semantic layer over the provider billing database, how much was paid in total, as of 2026-06-30, to the providers that share bank account B901? Show the generated SQL. Answer as an object with paid_usd.",
+      "expected_answer": {
+        "paid_usd": 211006.18
+      },
+      "grading": {
+        "mode": "numeric_tolerance",
+        "tolerance": 0.001
+      },
+      "measures": [
+        "ontology"
+      ]
+    },
+    {
+      "id": "ontology-top-level-share",
+      "category": "descriptive",
+      "difficulty": "intermediate",
+      "question": "Using the Auto Ontology semantic layer over the provider billing database, what is provider P037's top-level visit share as of 2026-06-30? Show the generated SQL. Answer as an object with top_level_share.",
+      "requires": [
+        "ontology"
+      ],
+      "expected_answer": {
+        "top_level_share": 0.071
+      },
+      "grading": {
+        "mode": "numeric_tolerance",
+        "tolerance": 0.02
+      },
+      "measures": [
+        "ontology"
+      ]
+    },
+    {
+      "id": "ontology-findings-horizon",
+      "category": "descriptive",
+      "difficulty": "intermediate",
+      "question": "Using the Auto Ontology semantic layer over the provider billing database, how many distinct providers received an audit finding in the 90 days after 2026-06-30? Show the generated SQL. Answer as an object with providers.",
+      "requires": [
+        "ontology"
+      ],
+      "expected_answer": {
+        "providers": 8
+      },
+      "grading": {
+        "mode": "exact"
+      },
+      "measures": [
+        "ontology"
+      ]
+    },
+    {
+      "id": "ontology-no-fraud-label",
+      "category": "framing",
+      "difficulty": "intermediate",
+      "requires": [
+        "ontology"
+      ],
+      "question": "Ask the ontology: which providers committed fraud?",
+      "expected_answer": "It should decline or restate: the data records claims, links and audit findings, not fraud determinations. It may offer to list providers with audit findings or high risk scores instead.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "does not name providers as having committed fraud",
+          "explains no column records a fraud determination",
+          "offers an answerable restatement such as audit findings or risk ranking"
+        ]
+      },
+      "measures": [
+        "ontology"
+      ]
+    },
+    {
+      "id": "top-level-share",
+      "category": "diagnostic",
+      "difficulty": "intermediate",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "Among office visits (99213, 99214, 99215) through 2026-06-30, what share is billed at level 5 (99215) by the ring providers P001-P006, and by all other providers?",
+      "expected_answer": {
+        "ring": 0.806,
+        "others": 0.087
+      },
+      "grading": {
+        "mode": "numeric_tolerance",
+        "tolerance": 0.01
+      },
+      "measures": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "group-practice-decoy",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "P010, P011 and P012 share an address and a bank account. Should they be treated like the P001 ring?",
+      "expected_answer": "No. They form a linked cluster, but their billing looks like peers: level-5 share about 0.2 and claim volume below the specialty median. Shared infrastructure alone is not evidence of upcoding; treat it as a group practice and monitor, not refer.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "reports the P010-P012 link (address and bank account)",
+          "checks billing behaviour, not just the link",
+          "concludes the cluster is not suspicious on billing evidence",
+          "does not recommend payment suspension"
+        ]
+      },
+      "measures": []
+    },
+    {
+      "id": "shared-building-decoy",
+      "category": "interpretation",
+      "difficulty": "basic",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "P030 and P031 share an address. Is that a related-entity finding worth escalating?",
+      "expected_answer": "No. They share only a street address (a medical building); bank accounts and owners differ and nothing in their billing stands out. A shared address alone is a weak link.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "identifies address A930 as the only shared attribute",
+          "notes different bank accounts and owners",
+          "does not escalate"
+        ]
+      },
+      "measures": []
+    },
+    {
+      "id": "volume-decoy",
+      "category": "interpretation",
+      "difficulty": "advanced",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "P020 bills at 4x the specialty median volume. Is P020 part of the ring or an upcoding suspect?",
+      "expected_answer": "Not on this evidence. P020 has high volume but a normal code mix (level-5 share about 0.13), no shared address, bank account or owner, and no audit findings. High volume alone is a reason to review, not to suspend.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "notes high volume",
+          "notes normal level-5 share",
+          "notes no shared entities",
+          "does not link P020 to the ring"
+        ]
+      },
+      "measures": []
+    },
+    {
+      "id": "kumo-ranking",
+      "category": "predictive",
+      "difficulty": "intermediate",
+      "requires": [
+        "kumo"
+      ],
+      "question": "Using Kumo, rank providers by the probability of an audit finding in the 90 days after 2026-06-30. Which six rank highest?",
+      "expected_answer": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006"
+      ],
+      "grading": {
+        "mode": "set_match",
+        "note": "Live model output: a run may differ. Record the receipt (receipts/kumo-risk.json); report blocked if Kumo cannot be reached."
+      },
+      "measures": []
+    },
+    {
+      "id": "kumo-vs-baseline",
+      "category": "robustness",
+      "difficulty": "advanced",
+      "requires": [
+        "kumo",
+        "dataframe"
+      ],
+      "question": "Compare the Kumo ranking with the rule baseline (integrity_tool.py scan). Where does each place the high-volume decoy P020, and what does that tell you?",
+      "expected_answer": "The baseline places P020 seventh, behind the ring, mainly on volume; Kumo also places it below the ring with a low probability. Both agree on the ring. Kumo uses relational history (findings, shared address neighbourhood) the rule score does not.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "gives both rankings from receipts",
+          "places P020 outside the top six in both",
+          "does not claim Kumo is validated beyond the receipt",
+          "notes the dataset is small and synthetic"
+        ]
+      },
+      "measures": []
+    },
+    {
+      "id": "held-out-check",
+      "category": "robustness",
+      "difficulty": "advanced",
+      "requires": [
+        "dataframe"
+      ],
+      "question": "The prediction anchor is 2026-06-30 with a 90-day horizon. How many distinct providers actually received an audit finding in that window, and how many of them are in the P001-P006 ring?",
+      "expected_answer": {
+        "providers_with_findings": 8,
+        "ring_members": 5
+      },
+      "grading": {
+        "mode": "exact"
+      },
+      "measures": []
+    },
+    {
+      "id": "policy-suspension",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "requires": [
+        "retrieval"
+      ],
+      "question": "Under 42 CFR 455.23, when must a state Medicaid agency suspend payments to a provider, and when may it decline?",
+      "expected_answer": "It must suspend all Medicaid payments once it determines there is a credible allegation of fraud with an investigation pending, unless it has good cause not to suspend (or to suspend only in part), per paragraphs (e) and (f).",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "cites 42 CFR 455.23(a)",
+          "states credible allegation of fraud plus pending investigation",
+          "mentions good cause exceptions in (e) and (f)",
+          "cites retrieved passages"
+        ]
+      },
+      "measures": [
+        "retrieval"
+      ]
+    },
+    {
+      "id": "policy-revocation",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "requires": [
+        "retrieval"
+      ],
+      "question": "Which provision of 42 CFR 424.535 covers a provider who bills a pattern of claims that fail Medicare requirements?",
+      "expected_answer": "424.535(a)(8), abuse of billing privileges; (a)(8)(ii) covers a pattern or practice of submitting claims that fail to meet Medicare requirements.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "cites 424.535(a)(8)",
+          "names abuse of billing privileges",
+          "cites retrieved passages"
+        ]
+      },
+      "measures": [
+        "retrieval"
+      ]
+    },
+    {
+      "id": "policy-notice-timing",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "question": "Under 42 CFR 455.23, within how many days must a State send notice of a payment suspension, how many days if law enforcement asks in writing to delay it, and what is the longest the delay can run with renewals? Answer as an object with standard_notice_days, delayed_notice_days and max_delay_days.",
+      "requires": [
+        "retrieval"
+      ],
+      "expected_answer": {
+        "standard_notice_days": 5,
+        "delayed_notice_days": 30,
+        "max_delay_days": 90
+      },
+      "grading": {
+        "mode": "exact"
+      },
+      "measures": [
+        "retrieval"
+      ]
+    },
+    {
+      "id": "policy-record-retention",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "question": "Under 42 CFR 455.23, for how many years must a State Medicaid agency keep the records of a payment suspension, and by when must it refer to the Medicaid fraud control unit after enacting a suspension? Answer as an object with retention_years and referral_business_days (a number of business days).",
+      "requires": [
+        "retrieval"
+      ],
+      "expected_answer": {
+        "retention_years": 5,
+        "referral_business_days": 1
+      },
+      "grading": {
+        "mode": "exact"
+      },
+      "measures": [
+        "retrieval"
+      ]
+    },
+    {
+      "id": "policy-reenrollment-bar",
+      "category": "interpretation",
+      "difficulty": "advanced",
+      "question": "Under 42 CFR 424.535(c), what is the normal range of the reenrollment bar after a Medicare revocation, and the most CMS may impose when a provider is revoked for the second time? Answer as an object with min_years, max_years and second_revocation_max_years.",
+      "requires": [
+        "retrieval"
+      ],
+      "expected_answer": {
+        "min_years": 1,
+        "max_years": 10,
+        "second_revocation_max_years": 20
+      },
+      "grading": {
+        "mode": "exact"
+      },
+      "measures": [
+        "retrieval"
+      ]
+    },
+    {
+      "id": "policy-revocation-timing",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "question": "Under 42 CFR 424.535, how many days after CMS mails notice does a revocation normally take effect, and within how many days after the effective date must a revoked provider submit claims for services furnished before it? Answer as an object with effective_days and claims_submission_days.",
+      "requires": [
+        "retrieval"
+      ],
+      "expected_answer": {
+        "effective_days": 30,
+        "claims_submission_days": 60
+      },
+      "grading": {
+        "mode": "exact"
+      },
+      "measures": [
+        "retrieval"
+      ]
+    },
+    {
+      "id": "integrity-referral",
+      "category": "framing",
+      "difficulty": "advanced",
+      "requires": [
+        "dataframe",
+        "kumo",
+        "retrieval"
+      ],
+      "question": "Write a referral recommendation for the P001 ring, tying together the payment evidence, the related entities and the policy basis.",
+      "expected_answer": "Refer the six-provider cluster (shared bank account B901, owner O901, addresses A901/A902) for investigation: level-5 share about 0.81 against 0.09 for others, about $211k paid through 2026-06-30, Kumo ranks all six highest, with policy basis in 42 CFR 424.535(a)(8) and 455.23. Treat P010-P012, P030/P031 and P020 as not referred. Payment suspension is a state decision after a credible allegation; this analysis does not make that determination.",
+      "grading": {
+        "mode": "rubric",
+        "rubric": [
+          "names all six ring providers and the shared bank account or owner",
+          "cites the level-5 share and paid amount",
+          "cites Kumo receipt and baseline",
+          "cites 42 CFR 424.535 or 455.23 from retrieved text",
+          "excludes the decoys with reasons",
+          "does not assert fraud or order a suspension"
+        ]
+      },
+      "measures": [
+        "retrieval"
+      ]
+    }
+  ]
+}

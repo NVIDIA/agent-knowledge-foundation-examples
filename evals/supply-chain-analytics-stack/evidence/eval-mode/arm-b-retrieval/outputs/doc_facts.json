@@ -1,0 +1,4031 @@
+{
+ "backend": "python re (CPU) over full-scan of data/docs",
+ "seconds": 112.1947,
+ "asn_revisions": [
+  {
+   "doc": "DOC-00847",
+   "title": "Formal notice KCL-2026-118: revised shipment quantities",
+   "from": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-24",
+   "authority": "formal supplier notice; states 'Quantities are binding for planning'",
+   "rows": [
+    {
+     "asn_id": 4002,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00002",
+     "qty_before": 563,
+     "qty_after": 338
+    },
+    {
+     "asn_id": 4004,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00008",
+     "qty_before": 576,
+     "qty_after": 346
+    },
+    {
+     "asn_id": 4006,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00010",
+     "qty_before": 806,
+     "qty_after": 484
+    },
+    {
+     "asn_id": 4010,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00016",
+     "qty_before": 869,
+     "qty_after": 521
+    },
+    {
+     "asn_id": 4011,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00018",
+     "qty_before": 468,
+     "qty_after": 281
+    },
+    {
+     "asn_id": 4012,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00024",
+     "qty_before": 407,
+     "qty_after": 244
+    },
+    {
+     "asn_id": 4014,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00026",
+     "qty_before": 663,
+     "qty_after": 398
+    },
+    {
+     "asn_id": 4018,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00032",
+     "qty_before": 745,
+     "qty_after": 447
+    },
+    {
+     "asn_id": 4020,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00034",
+     "qty_before": 564,
+     "qty_after": 338
+    },
+    {
+     "asn_id": 4023,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00040",
+     "qty_before": 525,
+     "qty_after": 315
+    },
+    {
+     "asn_id": 4025,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00042",
+     "qty_before": 413,
+     "qty_after": 248
+    },
+    {
+     "asn_id": 4030,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00048",
+     "qty_before": 871,
+     "qty_after": 523
+    },
+    {
+     "asn_id": 4032,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00050",
+     "qty_before": 323,
+     "qty_after": 194
+    },
+    {
+     "asn_id": 4035,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00056",
+     "qty_before": 553,
+     "qty_after": 332
+    },
+    {
+     "asn_id": 4037,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00058",
+     "qty_before": 657,
+     "qty_after": 394
+    },
+    {
+     "asn_id": 4040,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00064",
+     "qty_before": 677,
+     "qty_after": 406
+    },
+    {
+     "asn_id": 4042,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00066",
+     "qty_before": 349,
+     "qty_after": 209
+    },
+    {
+     "asn_id": 4044,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00072",
+     "qty_before": 579,
+     "qty_after": 347
+    },
+    {
+     "asn_id": 4045,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00074",
+     "qty_before": 479,
+     "qty_after": 287
+    },
+    {
+     "asn_id": 4049,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00080",
+     "qty_before": 872,
+     "qty_after": 523
+    },
+    {
+     "asn_id": 4051,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00082",
+     "qty_before": 381,
+     "qty_after": 229
+    },
+    {
+     "asn_id": 4055,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00088",
+     "qty_before": 382,
+     "qty_after": 229
+    },
+    {
+     "asn_id": 4056,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00090",
+     "qty_before": 888,
+     "qty_after": 533
+    },
+    {
+     "asn_id": 4061,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00096",
+     "qty_before": 477,
+     "qty_after": 286
+    },
+    {
+     "asn_id": 4063,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00098",
+     "qty_before": 394,
+     "qty_after": 236
+    },
+    {
+     "asn_id": 4066,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00104",
+     "qty_before": 439,
+     "qty_after": 263
+    },
+    {
+     "asn_id": 4067,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00106",
+     "qty_before": 518,
+     "qty_after": 311
+    },
+    {
+     "asn_id": 4071,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00112",
+     "qty_before": 649,
+     "qty_after": 389
+    },
+    {
+     "asn_id": 4072,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00114",
+     "qty_before": 820,
+     "qty_after": 492
+    },
+    {
+     "asn_id": 4074,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00120",
+     "qty_before": 381,
+     "qty_after": 229
+    },
+    {
+     "asn_id": 4076,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00122",
+     "qty_before": 544,
+     "qty_after": 326
+    },
+    {
+     "asn_id": 4079,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00128",
+     "qty_before": 813,
+     "qty_after": 488
+    },
+    {
+     "asn_id": 4081,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00130",
+     "qty_before": 441,
+     "qty_after": 265
+    },
+    {
+     "asn_id": 4084,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00136",
+     "qty_before": 601,
+     "qty_after": 361
+    },
+    {
+     "asn_id": 4086,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00138",
+     "qty_before": 346,
+     "qty_after": 208
+    },
+    {
+     "asn_id": 4089,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00144",
+     "qty_before": 322,
+     "qty_after": 193
+    },
+    {
+     "asn_id": 4091,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00146",
+     "qty_before": 628,
+     "qty_after": 377
+    },
+    {
+     "asn_id": 4094,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00152",
+     "qty_before": 588,
+     "qty_after": 353
+    },
+    {
+     "asn_id": 4096,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00154",
+     "qty_before": 638,
+     "qty_after": 383
+    },
+    {
+     "asn_id": 4100,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00160",
+     "qty_before": 793,
+     "qty_after": 476
+    },
+    {
+     "asn_id": 4101,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00162",
+     "qty_before": 770,
+     "qty_after": 462
+    },
+    {
+     "asn_id": 4105,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00168",
+     "qty_before": 436,
+     "qty_after": 262
+    },
+    {
+     "asn_id": 4107,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00170",
+     "qty_before": 748,
+     "qty_after": 449
+    },
+    {
+     "asn_id": 4110,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00176",
+     "qty_before": 697,
+     "qty_after": 418
+    },
+    {
+     "asn_id": 4112,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00178",
+     "qty_before": 385,
+     "qty_after": 231
+    },
+    {
+     "asn_id": 4116,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00184",
+     "qty_before": 303,
+     "qty_after": 182
+    },
+    {
+     "asn_id": 4118,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00186",
+     "qty_before": 424,
+     "qty_after": 254
+    },
+    {
+     "asn_id": 4121,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00192",
+     "qty_before": 824,
+     "qty_after": 494
+    },
+    {
+     "asn_id": 4122,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00194",
+     "qty_before": 828,
+     "qty_after": 497
+    },
+    {
+     "asn_id": 4125,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00200",
+     "qty_before": 578,
+     "qty_after": 347
+    },
+    {
+     "asn_id": 4126,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00202",
+     "qty_before": 862,
+     "qty_after": 517
+    },
+    {
+     "asn_id": 4130,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00208",
+     "qty_before": 860,
+     "qty_after": 516
+    },
+    {
+     "asn_id": 4132,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00210",
+     "qty_before": 370,
+     "qty_after": 222
+    },
+    {
+     "asn_id": 4136,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00216",
+     "qty_before": 457,
+     "qty_after": 274
+    },
+    {
+     "asn_id": 4138,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00218",
+     "qty_before": 370,
+     "qty_after": 222
+    },
+    {
+     "asn_id": 4142,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00224",
+     "qty_before": 834,
+     "qty_after": 500
+    },
+    {
+     "asn_id": 4144,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00226",
+     "qty_before": 555,
+     "qty_after": 333
+    },
+    {
+     "asn_id": 4148,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00232",
+     "qty_before": 487,
+     "qty_after": 292
+    },
+    {
+     "asn_id": 4150,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00234",
+     "qty_before": 620,
+     "qty_after": 372
+    },
+    {
+     "asn_id": 4152,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00240",
+     "qty_before": 726,
+     "qty_after": 436
+    },
+    {
+     "asn_id": 4154,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00242",
+     "qty_before": 608,
+     "qty_after": 365
+    },
+    {
+     "asn_id": 4157,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00248",
+     "qty_before": 590,
+     "qty_after": 354
+    },
+    {
+     "asn_id": 4159,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00250",
+     "qty_before": 754,
+     "qty_after": 452
+    },
+    {
+     "asn_id": 4162,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00256",
+     "qty_before": 381,
+     "qty_after": 229
+    },
+    {
+     "asn_id": 4163,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00258",
+     "qty_before": 523,
+     "qty_after": 314
+    },
+    {
+     "asn_id": 4167,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00264",
+     "qty_before": 453,
+     "qty_after": 272
+    },
+    {
+     "asn_id": 4168,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00266",
+     "qty_before": 393,
+     "qty_after": 236
+    },
+    {
+     "asn_id": 4170,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00272",
+     "qty_before": 568,
+     "qty_after": 341
+    },
+    {
+     "asn_id": 4171,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00274",
+     "qty_before": 553,
+     "qty_after": 332
+    },
+    {
+     "asn_id": 4172,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00280",
+     "qty_before": 726,
+     "qty_after": 436
+    },
+    {
+     "asn_id": 4173,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00282",
+     "qty_before": 594,
+     "qty_after": 356
+    },
+    {
+     "asn_id": 4178,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00288",
+     "qty_before": 646,
+     "qty_after": 388
+    },
+    {
+     "asn_id": 4180,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00290",
+     "qty_before": 894,
+     "qty_after": 536
+    },
+    {
+     "asn_id": 4182,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00296",
+     "qty_before": 797,
+     "qty_after": 478
+    },
+    {
+     "asn_id": 4183,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00298",
+     "qty_before": 667,
+     "qty_after": 400
+    },
+    {
+     "asn_id": 4187,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00304",
+     "qty_before": 434,
+     "qty_after": 260
+    },
+    {
+     "asn_id": 4188,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00306",
+     "qty_before": 666,
+     "qty_after": 400
+    },
+    {
+     "asn_id": 4191,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00312",
+     "qty_before": 428,
+     "qty_after": 257
+    },
+    {
+     "asn_id": 4192,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00314",
+     "qty_before": 452,
+     "qty_after": 271
+    },
+    {
+     "asn_id": 4194,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00320",
+     "qty_before": 403,
+     "qty_after": 242
+    },
+    {
+     "asn_id": 4195,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00322",
+     "qty_before": 766,
+     "qty_after": 460
+    },
+    {
+     "asn_id": 4201,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00328",
+     "qty_before": 716,
+     "qty_after": 430
+    },
+    {
+     "asn_id": 4202,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00330",
+     "qty_before": 499,
+     "qty_after": 299
+    },
+    {
+     "asn_id": 4205,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00336",
+     "qty_before": 887,
+     "qty_after": 532
+    },
+    {
+     "asn_id": 4207,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00338",
+     "qty_before": 668,
+     "qty_after": 401
+    },
+    {
+     "asn_id": 4210,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00344",
+     "qty_before": 856,
+     "qty_after": 514
+    },
+    {
+     "asn_id": 4211,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00346",
+     "qty_before": 393,
+     "qty_after": 236
+    },
+    {
+     "asn_id": 4214,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00352",
+     "qty_before": 809,
+     "qty_after": 485
+    },
+    {
+     "asn_id": 4215,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00354",
+     "qty_before": 736,
+     "qty_after": 442
+    },
+    {
+     "asn_id": 4219,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00360",
+     "qty_before": 722,
+     "qty_after": 433
+    },
+    {
+     "asn_id": 4220,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00362",
+     "qty_before": 417,
+     "qty_after": 250
+    },
+    {
+     "asn_id": 4223,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00368",
+     "qty_before": 796,
+     "qty_after": 478
+    },
+    {
+     "asn_id": 4224,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00370",
+     "qty_before": 882,
+     "qty_after": 529
+    },
+    {
+     "asn_id": 4228,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00376",
+     "qty_before": 567,
+     "qty_after": 340
+    },
+    {
+     "asn_id": 4229,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00378",
+     "qty_before": 318,
+     "qty_after": 191
+    },
+    {
+     "asn_id": 4231,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00384",
+     "qty_before": 865,
+     "qty_after": 519
+    },
+    {
+     "asn_id": 4233,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00386",
+     "qty_before": 337,
+     "qty_after": 202
+    },
+    {
+     "asn_id": 4236,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00392",
+     "qty_before": 498,
+     "qty_after": 299
+    },
+    {
+     "asn_id": 4237,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-SEN-00394",
+     "qty_before": 555,
+     "qty_after": 333
+    },
+    {
+     "asn_id": 4239,
+     "hub_cd": "HUB-NE-01",
+     "item_cd": "IT-FRA-00400",
+     "qty_before": 457,
+     "qty_after": 274
+    },
+    {
+     "asn_id": 4241,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00002",
+     "qty_before": 889,
+     "qty_after": 533
+    },
+    {
+     "asn_id": 4245,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00008",
+     "qty_before": 780,
+     "qty_after": 468
+    },
+    {
+     "asn_id": 4246,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00010",
+     "qty_before": 460,
+     "qty_after": 276
+    },
+    {
+     "asn_id": 4249,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00016",
+     "qty_before": 475,
+     "qty_after": 285
+    },
+    {
+     "asn_id": 4250,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00018",
+     "qty_before": 808,
+     "qty_after": 485
+    },
+    {
+     "asn_id": 4252,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00024",
+     "qty_before": 741,
+     "qty_after": 445
+    },
+    {
+     "asn_id": 4253,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00026",
+     "qty_before": 713,
+     "qty_after": 428
+    },
+    {
+     "asn_id": 4258,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00032",
+     "qty_before": 755,
+     "qty_after": 453
+    },
+    {
+     "asn_id": 4260,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00034",
+     "qty_before": 649,
+     "qty_after": 389
+    },
+    {
+     "asn_id": 4265,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00040",
+     "qty_before": 585,
+     "qty_after": 351
+    },
+    {
+     "asn_id": 4267,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00042",
+     "qty_before": 801,
+     "qty_after": 481
+    },
+    {
+     "asn_id": 4272,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00048",
+     "qty_before": 839,
+     "qty_after": 503
+    },
+    {
+     "asn_id": 4274,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00050",
+     "qty_before": 600,
+     "qty_after": 360
+    },
+    {
+     "asn_id": 4277,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00056",
+     "qty_before": 739,
+     "qty_after": 443
+    },
+    {
+     "asn_id": 4279,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00058",
+     "qty_before": 335,
+     "qty_after": 201
+    },
+    {
+     "asn_id": 4283,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00064",
+     "qty_before": 514,
+     "qty_after": 308
+    },
+    {
+     "asn_id": 4285,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00066",
+     "qty_before": 763,
+     "qty_after": 458
+    },
+    {
+     "asn_id": 4288,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00072",
+     "qty_before": 889,
+     "qty_after": 533
+    },
+    {
+     "asn_id": 4290,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00074",
+     "qty_before": 527,
+     "qty_after": 316
+    },
+    {
+     "asn_id": 4292,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00080",
+     "qty_before": 578,
+     "qty_after": 347
+    },
+    {
+     "asn_id": 4293,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00082",
+     "qty_before": 417,
+     "qty_after": 250
+    },
+    {
+     "asn_id": 4298,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00088",
+     "qty_before": 442,
+     "qty_after": 265
+    },
+    {
+     "asn_id": 4300,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00090",
+     "qty_before": 852,
+     "qty_after": 511
+    },
+    {
+     "asn_id": 4303,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00096",
+     "qty_before": 475,
+     "qty_after": 285
+    },
+    {
+     "asn_id": 4304,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00098",
+     "qty_before": 663,
+     "qty_after": 398
+    },
+    {
+     "asn_id": 4308,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00104",
+     "qty_before": 838,
+     "qty_after": 503
+    },
+    {
+     "asn_id": 4310,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00106",
+     "qty_before": 387,
+     "qty_after": 232
+    },
+    {
+     "asn_id": 4313,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00112",
+     "qty_before": 891,
+     "qty_after": 535
+    },
+    {
+     "asn_id": 4315,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00114",
+     "qty_before": 682,
+     "qty_after": 409
+    },
+    {
+     "asn_id": 4318,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00120",
+     "qty_before": 555,
+     "qty_after": 333
+    },
+    {
+     "asn_id": 4319,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00122",
+     "qty_before": 325,
+     "qty_after": 195
+    },
+    {
+     "asn_id": 4322,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00128",
+     "qty_before": 628,
+     "qty_after": 377
+    },
+    {
+     "asn_id": 4323,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00130",
+     "qty_before": 620,
+     "qty_after": 372
+    },
+    {
+     "asn_id": 4325,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00136",
+     "qty_before": 726,
+     "qty_after": 436
+    },
+    {
+     "asn_id": 4326,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00138",
+     "qty_before": 830,
+     "qty_after": 498
+    },
+    {
+     "asn_id": 4329,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00144",
+     "qty_before": 544,
+     "qty_after": 326
+    },
+    {
+     "asn_id": 4331,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00146",
+     "qty_before": 504,
+     "qty_after": 302
+    },
+    {
+     "asn_id": 4334,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00152",
+     "qty_before": 804,
+     "qty_after": 482
+    },
+    {
+     "asn_id": 4335,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00154",
+     "qty_before": 540,
+     "qty_after": 324
+    },
+    {
+     "asn_id": 4337,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00160",
+     "qty_before": 531,
+     "qty_after": 319
+    },
+    {
+     "asn_id": 4339,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00162",
+     "qty_before": 442,
+     "qty_after": 265
+    },
+    {
+     "asn_id": 4343,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00168",
+     "qty_before": 774,
+     "qty_after": 464
+    },
+    {
+     "asn_id": 4345,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00170",
+     "qty_before": 463,
+     "qty_after": 278
+    },
+    {
+     "asn_id": 4347,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00176",
+     "qty_before": 394,
+     "qty_after": 236
+    },
+    {
+     "asn_id": 4348,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00178",
+     "qty_before": 301,
+     "qty_after": 181
+    },
+    {
+     "asn_id": 4352,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00184",
+     "qty_before": 717,
+     "qty_after": 430
+    },
+    {
+     "asn_id": 4353,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00186",
+     "qty_before": 525,
+     "qty_after": 315
+    },
+    {
+     "asn_id": 4357,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00192",
+     "qty_before": 338,
+     "qty_after": 203
+    },
+    {
+     "asn_id": 4359,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00194",
+     "qty_before": 462,
+     "qty_after": 277
+    },
+    {
+     "asn_id": 4360,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00200",
+     "qty_before": 458,
+     "qty_after": 275
+    },
+    {
+     "asn_id": 4362,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00202",
+     "qty_before": 335,
+     "qty_after": 201
+    },
+    {
+     "asn_id": 4365,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00208",
+     "qty_before": 667,
+     "qty_after": 400
+    },
+    {
+     "asn_id": 4366,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00210",
+     "qty_before": 602,
+     "qty_after": 361
+    },
+    {
+     "asn_id": 4370,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00216",
+     "qty_before": 841,
+     "qty_after": 505
+    },
+    {
+     "asn_id": 4372,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00218",
+     "qty_before": 856,
+     "qty_after": 514
+    },
+    {
+     "asn_id": 4376,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00224",
+     "qty_before": 540,
+     "qty_after": 324
+    },
+    {
+     "asn_id": 4378,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00226",
+     "qty_before": 389,
+     "qty_after": 233
+    },
+    {
+     "asn_id": 4381,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00232",
+     "qty_before": 706,
+     "qty_after": 424
+    },
+    {
+     "asn_id": 4383,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00234",
+     "qty_before": 335,
+     "qty_after": 201
+    },
+    {
+     "asn_id": 4388,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00240",
+     "qty_before": 443,
+     "qty_after": 266
+    },
+    {
+     "asn_id": 4390,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00242",
+     "qty_before": 560,
+     "qty_after": 336
+    },
+    {
+     "asn_id": 4393,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00248",
+     "qty_before": 565,
+     "qty_after": 339
+    },
+    {
+     "asn_id": 4394,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00250",
+     "qty_before": 776,
+     "qty_after": 466
+    },
+    {
+     "asn_id": 4397,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00256",
+     "qty_before": 768,
+     "qty_after": 461
+    },
+    {
+     "asn_id": 4398,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00258",
+     "qty_before": 802,
+     "qty_after": 481
+    },
+    {
+     "asn_id": 4401,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00264",
+     "qty_before": 681,
+     "qty_after": 409
+    },
+    {
+     "asn_id": 4403,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00266",
+     "qty_before": 471,
+     "qty_after": 283
+    },
+    {
+     "asn_id": 4406,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00272",
+     "qty_before": 667,
+     "qty_after": 400
+    },
+    {
+     "asn_id": 4408,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00274",
+     "qty_before": 765,
+     "qty_after": 459
+    },
+    {
+     "asn_id": 4411,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00280",
+     "qty_before": 883,
+     "qty_after": 530
+    },
+    {
+     "asn_id": 4412,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00282",
+     "qty_before": 362,
+     "qty_after": 217
+    },
+    {
+     "asn_id": 4418,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00288",
+     "qty_before": 712,
+     "qty_after": 427
+    },
+    {
+     "asn_id": 4420,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00290",
+     "qty_before": 341,
+     "qty_after": 205
+    },
+    {
+     "asn_id": 4425,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00296",
+     "qty_before": 648,
+     "qty_after": 389
+    },
+    {
+     "asn_id": 4426,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00298",
+     "qty_before": 594,
+     "qty_after": 356
+    },
+    {
+     "asn_id": 4430,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00304",
+     "qty_before": 840,
+     "qty_after": 504
+    },
+    {
+     "asn_id": 4432,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00306",
+     "qty_before": 702,
+     "qty_after": 421
+    },
+    {
+     "asn_id": 4437,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00312",
+     "qty_before": 642,
+     "qty_after": 385
+    },
+    {
+     "asn_id": 4438,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00314",
+     "qty_before": 494,
+     "qty_after": 296
+    },
+    {
+     "asn_id": 4441,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00320",
+     "qty_before": 301,
+     "qty_after": 181
+    },
+    {
+     "asn_id": 4442,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00322",
+     "qty_before": 638,
+     "qty_after": 383
+    },
+    {
+     "asn_id": 4443,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00328",
+     "qty_before": 485,
+     "qty_after": 291
+    },
+    {
+     "asn_id": 4444,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00330",
+     "qty_before": 425,
+     "qty_after": 255
+    },
+    {
+     "asn_id": 4447,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00336",
+     "qty_before": 738,
+     "qty_after": 443
+    },
+    {
+     "asn_id": 4449,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00338",
+     "qty_before": 308,
+     "qty_after": 185
+    },
+    {
+     "asn_id": 4453,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00344",
+     "qty_before": 477,
+     "qty_after": 286
+    },
+    {
+     "asn_id": 4454,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00346",
+     "qty_before": 808,
+     "qty_after": 485
+    },
+    {
+     "asn_id": 4458,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00352",
+     "qty_before": 703,
+     "qty_after": 422
+    },
+    {
+     "asn_id": 4459,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00354",
+     "qty_before": 692,
+     "qty_after": 415
+    },
+    {
+     "asn_id": 4463,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00360",
+     "qty_before": 545,
+     "qty_after": 327
+    },
+    {
+     "asn_id": 4465,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00362",
+     "qty_before": 538,
+     "qty_after": 323
+    },
+    {
+     "asn_id": 4470,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00368",
+     "qty_before": 690,
+     "qty_after": 414
+    },
+    {
+     "asn_id": 4471,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00370",
+     "qty_before": 689,
+     "qty_after": 413
+    },
+    {
+     "asn_id": 4474,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00376",
+     "qty_before": 348,
+     "qty_after": 209
+    },
+    {
+     "asn_id": 4475,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00378",
+     "qty_before": 882,
+     "qty_after": 529
+    },
+    {
+     "asn_id": 4479,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00384",
+     "qty_before": 323,
+     "qty_after": 194
+    },
+    {
+     "asn_id": 4480,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00386",
+     "qty_before": 327,
+     "qty_after": 196
+    },
+    {
+     "asn_id": 4483,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00392",
+     "qty_before": 545,
+     "qty_after": 327
+    },
+    {
+     "asn_id": 4484,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-SEN-00394",
+     "qty_before": 683,
+     "qty_after": 410
+    },
+    {
+     "asn_id": 4486,
+     "hub_cd": "HUB-SE-02",
+     "item_cd": "IT-FRA-00400",
+     "qty_before": 487,
+     "qty_after": 292
+    },
+    {
+     "asn_id": 4488,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00002",
+     "qty_before": 486,
+     "qty_after": 292
+    },
+    {
+     "asn_id": 4492,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00008",
+     "qty_before": 477,
+     "qty_after": 286
+    },
+    {
+     "asn_id": 4494,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00010",
+     "qty_before": 497,
+     "qty_after": 298
+    },
+    {
+     "asn_id": 4497,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00016",
+     "qty_before": 638,
+     "qty_after": 383
+    },
+    {
+     "asn_id": 4499,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00018",
+     "qty_before": 715,
+     "qty_after": 429
+    },
+    {
+     "asn_id": 4501,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00024",
+     "qty_before": 690,
+     "qty_after": 414
+    },
+    {
+     "asn_id": 4503,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00026",
+     "qty_before": 304,
+     "qty_after": 182
+    },
+    {
+     "asn_id": 4507,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00032",
+     "qty_before": 411,
+     "qty_after": 247
+    },
+    {
+     "asn_id": 4508,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00034",
+     "qty_before": 658,
+     "qty_after": 395
+    },
+    {
+     "asn_id": 4512,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00040",
+     "qty_before": 700,
+     "qty_after": 420
+    },
+    {
+     "asn_id": 4514,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00042",
+     "qty_before": 653,
+     "qty_after": 392
+    },
+    {
+     "asn_id": 4519,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00048",
+     "qty_before": 818,
+     "qty_after": 491
+    },
+    {
+     "asn_id": 4520,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00050",
+     "qty_before": 322,
+     "qty_after": 193
+    },
+    {
+     "asn_id": 4522,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00056",
+     "qty_before": 783,
+     "qty_after": 470
+    },
+    {
+     "asn_id": 4523,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00058",
+     "qty_before": 760,
+     "qty_after": 456
+    },
+    {
+     "asn_id": 4527,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00064",
+     "qty_before": 411,
+     "qty_after": 247
+    },
+    {
+     "asn_id": 4528,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00066",
+     "qty_before": 634,
+     "qty_after": 380
+    },
+    {
+     "asn_id": 4533,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00072",
+     "qty_before": 518,
+     "qty_after": 311
+    },
+    {
+     "asn_id": 4535,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00074",
+     "qty_before": 585,
+     "qty_after": 351
+    },
+    {
+     "asn_id": 4538,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00080",
+     "qty_before": 809,
+     "qty_after": 485
+    },
+    {
+     "asn_id": 4539,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00082",
+     "qty_before": 606,
+     "qty_after": 364
+    },
+    {
+     "asn_id": 4543,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00088",
+     "qty_before": 705,
+     "qty_after": 423
+    },
+    {
+     "asn_id": 4545,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00090",
+     "qty_before": 828,
+     "qty_after": 497
+    },
+    {
+     "asn_id": 4547,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00096",
+     "qty_before": 445,
+     "qty_after": 267
+    },
+    {
+     "asn_id": 4549,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00098",
+     "qty_before": 622,
+     "qty_after": 373
+    },
+    {
+     "asn_id": 4554,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00104",
+     "qty_before": 650,
+     "qty_after": 390
+    },
+    {
+     "asn_id": 4555,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00106",
+     "qty_before": 638,
+     "qty_after": 383
+    },
+    {
+     "asn_id": 4560,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00112",
+     "qty_before": 687,
+     "qty_after": 412
+    },
+    {
+     "asn_id": 4561,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00114",
+     "qty_before": 793,
+     "qty_after": 476
+    },
+    {
+     "asn_id": 4565,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00120",
+     "qty_before": 482,
+     "qty_after": 289
+    },
+    {
+     "asn_id": 4567,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00122",
+     "qty_before": 880,
+     "qty_after": 528
+    },
+    {
+     "asn_id": 4570,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00128",
+     "qty_before": 607,
+     "qty_after": 364
+    },
+    {
+     "asn_id": 4572,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00130",
+     "qty_before": 608,
+     "qty_after": 365
+    },
+    {
+     "asn_id": 4574,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00136",
+     "qty_before": 874,
+     "qty_after": 524
+    },
+    {
+     "asn_id": 4575,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00138",
+     "qty_before": 872,
+     "qty_after": 523
+    },
+    {
+     "asn_id": 4579,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00144",
+     "qty_before": 406,
+     "qty_after": 244
+    },
+    {
+     "asn_id": 4580,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00146",
+     "qty_before": 427,
+     "qty_after": 256
+    },
+    {
+     "asn_id": 4584,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00152",
+     "qty_before": 739,
+     "qty_after": 443
+    },
+    {
+     "asn_id": 4585,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00154",
+     "qty_before": 867,
+     "qty_after": 520
+    },
+    {
+     "asn_id": 4589,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00160",
+     "qty_before": 772,
+     "qty_after": 463
+    },
+    {
+     "asn_id": 4591,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00162",
+     "qty_before": 363,
+     "qty_after": 218
+    },
+    {
+     "asn_id": 4595,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00168",
+     "qty_before": 668,
+     "qty_after": 401
+    },
+    {
+     "asn_id": 4596,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00170",
+     "qty_before": 893,
+     "qty_after": 536
+    },
+    {
+     "asn_id": 4600,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00176",
+     "qty_before": 656,
+     "qty_after": 394
+    },
+    {
+     "asn_id": 4601,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00178",
+     "qty_before": 660,
+     "qty_after": 396
+    },
+    {
+     "asn_id": 4605,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00184",
+     "qty_before": 457,
+     "qty_after": 274
+    },
+    {
+     "asn_id": 4607,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00186",
+     "qty_before": 339,
+     "qty_after": 203
+    },
+    {
+     "asn_id": 4611,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00192",
+     "qty_before": 780,
+     "qty_after": 468
+    },
+    {
+     "asn_id": 4612,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00194",
+     "qty_before": 545,
+     "qty_after": 327
+    },
+    {
+     "asn_id": 4616,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00200",
+     "qty_before": 486,
+     "qty_after": 292
+    },
+    {
+     "asn_id": 4618,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00202",
+     "qty_before": 831,
+     "qty_after": 499
+    },
+    {
+     "asn_id": 4620,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00208",
+     "qty_before": 332,
+     "qty_after": 199
+    },
+    {
+     "asn_id": 4622,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00210",
+     "qty_before": 420,
+     "qty_after": 252
+    },
+    {
+     "asn_id": 4627,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00216",
+     "qty_before": 413,
+     "qty_after": 248
+    },
+    {
+     "asn_id": 4628,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00218",
+     "qty_before": 690,
+     "qty_after": 414
+    },
+    {
+     "asn_id": 4630,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00224",
+     "qty_before": 720,
+     "qty_after": 432
+    },
+    {
+     "asn_id": 4631,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00226",
+     "qty_before": 557,
+     "qty_after": 334
+    },
+    {
+     "asn_id": 4634,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00232",
+     "qty_before": 404,
+     "qty_after": 242
+    },
+    {
+     "asn_id": 4635,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00234",
+     "qty_before": 352,
+     "qty_after": 211
+    },
+    {
+     "asn_id": 4639,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00240",
+     "qty_before": 485,
+     "qty_after": 291
+    },
+    {
+     "asn_id": 4640,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00242",
+     "qty_before": 605,
+     "qty_after": 363
+    },
+    {
+     "asn_id": 4643,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00248",
+     "qty_before": 860,
+     "qty_after": 516
+    },
+    {
+     "asn_id": 4645,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00250",
+     "qty_before": 722,
+     "qty_after": 433
+    },
+    {
+     "asn_id": 4649,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00256",
+     "qty_before": 789,
+     "qty_after": 473
+    },
+    {
+     "asn_id": 4651,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00258",
+     "qty_before": 783,
+     "qty_after": 470
+    },
+    {
+     "asn_id": 4654,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00264",
+     "qty_before": 599,
+     "qty_after": 359
+    },
+    {
+     "asn_id": 4655,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00266",
+     "qty_before": 594,
+     "qty_after": 356
+    },
+    {
+     "asn_id": 4658,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00272",
+     "qty_before": 435,
+     "qty_after": 261
+    },
+    {
+     "asn_id": 4659,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00274",
+     "qty_before": 324,
+     "qty_after": 194
+    },
+    {
+     "asn_id": 4663,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00280",
+     "qty_before": 375,
+     "qty_after": 225
+    },
+    {
+     "asn_id": 4665,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00282",
+     "qty_before": 830,
+     "qty_after": 498
+    },
+    {
+     "asn_id": 4668,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00288",
+     "qty_before": 563,
+     "qty_after": 338
+    },
+    {
+     "asn_id": 4669,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00290",
+     "qty_before": 360,
+     "qty_after": 216
+    },
+    {
+     "asn_id": 4674,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00296",
+     "qty_before": 634,
+     "qty_after": 380
+    },
+    {
+     "asn_id": 4676,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00298",
+     "qty_before": 876,
+     "qty_after": 526
+    },
+    {
+     "asn_id": 4679,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00304",
+     "qty_before": 595,
+     "qty_after": 357
+    },
+    {
+     "asn_id": 4680,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00306",
+     "qty_before": 632,
+     "qty_after": 379
+    },
+    {
+     "asn_id": 4683,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00312",
+     "qty_before": 504,
+     "qty_after": 302
+    },
+    {
+     "asn_id": 4684,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00314",
+     "qty_before": 635,
+     "qty_after": 381
+    },
+    {
+     "asn_id": 4686,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00320",
+     "qty_before": 795,
+     "qty_after": 477
+    },
+    {
+     "asn_id": 4688,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00322",
+     "qty_before": 705,
+     "qty_after": 423
+    },
+    {
+     "asn_id": 4691,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00328",
+     "qty_before": 441,
+     "qty_after": 265
+    },
+    {
+     "asn_id": 4692,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00330",
+     "qty_before": 309,
+     "qty_after": 185
+    },
+    {
+     "asn_id": 4696,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00336",
+     "qty_before": 320,
+     "qty_after": 192
+    },
+    {
+     "asn_id": 4698,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00338",
+     "qty_before": 580,
+     "qty_after": 348
+    },
+    {
+     "asn_id": 4702,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00344",
+     "qty_before": 367,
+     "qty_after": 220
+    },
+    {
+     "asn_id": 4703,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00346",
+     "qty_before": 657,
+     "qty_after": 394
+    },
+    {
+     "asn_id": 4704,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00352",
+     "qty_before": 490,
+     "qty_after": 294
+    },
+    {
+     "asn_id": 4706,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00354",
+     "qty_before": 386,
+     "qty_after": 232
+    },
+    {
+     "asn_id": 4708,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00360",
+     "qty_before": 844,
+     "qty_after": 506
+    },
+    {
+     "asn_id": 4709,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00362",
+     "qty_before": 465,
+     "qty_after": 279
+    },
+    {
+     "asn_id": 4712,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00368",
+     "qty_before": 427,
+     "qty_after": 256
+    },
+    {
+     "asn_id": 4713,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00370",
+     "qty_before": 389,
+     "qty_after": 233
+    },
+    {
+     "asn_id": 4716,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00376",
+     "qty_before": 898,
+     "qty_after": 539
+    },
+    {
+     "asn_id": 4718,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00378",
+     "qty_before": 847,
+     "qty_after": 508
+    },
+    {
+     "asn_id": 4721,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00384",
+     "qty_before": 445,
+     "qty_after": 267
+    },
+    {
+     "asn_id": 4723,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00386",
+     "qty_before": 368,
+     "qty_after": 221
+    },
+    {
+     "asn_id": 4726,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00392",
+     "qty_before": 390,
+     "qty_after": 234
+    },
+    {
+     "asn_id": 4727,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-SEN-00394",
+     "qty_before": 681,
+     "qty_after": 409
+    },
+    {
+     "asn_id": 4729,
+     "hub_cd": "HUB-MW-03",
+     "item_cd": "IT-FRA-00400",
+     "qty_before": 324,
+     "qty_after": 194
+    },
+    {
+     "asn_id": 4730,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00002",
+     "qty_before": 504,
+     "qty_after": 302
+    },
+    {
+     "asn_id": 4732,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00008",
+     "qty_before": 564,
+     "qty_after": 338
+    },
+    {
+     "asn_id": 4733,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00010",
+     "qty_before": 430,
+     "qty_after": 258
+    },
+    {
+     "asn_id": 4738,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00016",
+     "qty_before": 420,
+     "qty_after": 252
+    },
+    {
+     "asn_id": 4740,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00018",
+     "qty_before": 833,
+     "qty_after": 500
+    },
+    {
+     "asn_id": 4743,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00024",
+     "qty_before": 517,
+     "qty_after": 310
+    },
+    {
+     "asn_id": 4744,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00026",
+     "qty_before": 753,
+     "qty_after": 452
+    },
+    {
+     "asn_id": 4748,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00032",
+     "qty_before": 688,
+     "qty_after": 413
+    },
+    {
+     "asn_id": 4749,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00034",
+     "qty_before": 482,
+     "qty_after": 289
+    },
+    {
+     "asn_id": 4752,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00040",
+     "qty_before": 490,
+     "qty_after": 294
+    },
+    {
+     "asn_id": 4753,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00042",
+     "qty_before": 734,
+     "qty_after": 440
+    },
+    {
+     "asn_id": 4756,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00048",
+     "qty_before": 882,
+     "qty_after": 529
+    },
+    {
+     "asn_id": 4757,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00050",
+     "qty_before": 530,
+     "qty_after": 318
+    },
+    {
+     "asn_id": 4761,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00056",
+     "qty_before": 466,
+     "qty_after": 280
+    },
+    {
+     "asn_id": 4763,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00058",
+     "qty_before": 699,
+     "qty_after": 419
+    },
+    {
+     "asn_id": 4768,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00064",
+     "qty_before": 310,
+     "qty_after": 186
+    },
+    {
+     "asn_id": 4770,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00066",
+     "qty_before": 565,
+     "qty_after": 339
+    },
+    {
+     "asn_id": 4774,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00072",
+     "qty_before": 765,
+     "qty_after": 459
+    },
+    {
+     "asn_id": 4776,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00074",
+     "qty_before": 635,
+     "qty_after": 381
+    },
+    {
+     "asn_id": 4780,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00080",
+     "qty_before": 656,
+     "qty_after": 394
+    },
+    {
+     "asn_id": 4781,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00082",
+     "qty_before": 679,
+     "qty_after": 407
+    },
+    {
+     "asn_id": 4784,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00088",
+     "qty_before": 725,
+     "qty_after": 435
+    },
+    {
+     "asn_id": 4786,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00090",
+     "qty_before": 514,
+     "qty_after": 308
+    },
+    {
+     "asn_id": 4790,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00096",
+     "qty_before": 863,
+     "qty_after": 518
+    },
+    {
+     "asn_id": 4791,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00098",
+     "qty_before": 446,
+     "qty_after": 268
+    },
+    {
+     "asn_id": 4794,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00104",
+     "qty_before": 656,
+     "qty_after": 394
+    },
+    {
+     "asn_id": 4796,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00106",
+     "qty_before": 357,
+     "qty_after": 214
+    },
+    {
+     "asn_id": 4799,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00112",
+     "qty_before": 695,
+     "qty_after": 417
+    },
+    {
+     "asn_id": 4800,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00114",
+     "qty_before": 760,
+     "qty_after": 456
+    },
+    {
+     "asn_id": 4803,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00120",
+     "qty_before": 604,
+     "qty_after": 362
+    },
+    {
+     "asn_id": 4804,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00122",
+     "qty_before": 748,
+     "qty_after": 449
+    },
+    {
+     "asn_id": 4808,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00128",
+     "qty_before": 465,
+     "qty_after": 279
+    },
+    {
+     "asn_id": 4810,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00130",
+     "qty_before": 327,
+     "qty_after": 196
+    },
+    {
+     "asn_id": 4812,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00136",
+     "qty_before": 400,
+     "qty_after": 240
+    },
+    {
+     "asn_id": 4813,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00138",
+     "qty_before": 587,
+     "qty_after": 352
+    },
+    {
+     "asn_id": 4816,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00144",
+     "qty_before": 433,
+     "qty_after": 260
+    },
+    {
+     "asn_id": 4818,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00146",
+     "qty_before": 698,
+     "qty_after": 419
+    },
+    {
+     "asn_id": 4821,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00152",
+     "qty_before": 667,
+     "qty_after": 400
+    },
+    {
+     "asn_id": 4822,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00154",
+     "qty_before": 507,
+     "qty_after": 304
+    },
+    {
+     "asn_id": 4827,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00160",
+     "qty_before": 538,
+     "qty_after": 323
+    },
+    {
+     "asn_id": 4829,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00162",
+     "qty_before": 684,
+     "qty_after": 410
+    },
+    {
+     "asn_id": 4834,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00168",
+     "qty_before": 301,
+     "qty_after": 181
+    },
+    {
+     "asn_id": 4836,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00170",
+     "qty_before": 395,
+     "qty_after": 237
+    },
+    {
+     "asn_id": 4839,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00176",
+     "qty_before": 810,
+     "qty_after": 486
+    },
+    {
+     "asn_id": 4840,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00178",
+     "qty_before": 859,
+     "qty_after": 515
+    },
+    {
+     "asn_id": 4842,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00184",
+     "qty_before": 625,
+     "qty_after": 375
+    },
+    {
+     "asn_id": 4844,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00186",
+     "qty_before": 784,
+     "qty_after": 470
+    },
+    {
+     "asn_id": 4848,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00192",
+     "qty_before": 729,
+     "qty_after": 437
+    },
+    {
+     "asn_id": 4850,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00194",
+     "qty_before": 523,
+     "qty_after": 314
+    },
+    {
+     "asn_id": 4854,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00200",
+     "qty_before": 720,
+     "qty_after": 432
+    },
+    {
+     "asn_id": 4856,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00202",
+     "qty_before": 316,
+     "qty_after": 190
+    },
+    {
+     "asn_id": 4858,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00208",
+     "qty_before": 553,
+     "qty_after": 332
+    },
+    {
+     "asn_id": 4860,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00210",
+     "qty_before": 625,
+     "qty_after": 375
+    },
+    {
+     "asn_id": 4864,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00216",
+     "qty_before": 636,
+     "qty_after": 382
+    },
+    {
+     "asn_id": 4866,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00218",
+     "qty_before": 690,
+     "qty_after": 414
+    },
+    {
+     "asn_id": 4871,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00224",
+     "qty_before": 697,
+     "qty_after": 418
+    },
+    {
+     "asn_id": 4872,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00226",
+     "qty_before": 853,
+     "qty_after": 512
+    },
+    {
+     "asn_id": 4877,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00232",
+     "qty_before": 553,
+     "qty_after": 332
+    },
+    {
+     "asn_id": 4878,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00234",
+     "qty_before": 405,
+     "qty_after": 243
+    },
+    {
+     "asn_id": 4881,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00240",
+     "qty_before": 900,
+     "qty_after": 540
+    },
+    {
+     "asn_id": 4882,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00242",
+     "qty_before": 326,
+     "qty_after": 196
+    },
+    {
+     "asn_id": 4884,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00248",
+     "qty_before": 707,
+     "qty_after": 424
+    },
+    {
+     "asn_id": 4885,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00250",
+     "qty_before": 545,
+     "qty_after": 327
+    },
+    {
+     "asn_id": 4887,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00256",
+     "qty_before": 413,
+     "qty_after": 248
+    },
+    {
+     "asn_id": 4889,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00258",
+     "qty_before": 754,
+     "qty_after": 452
+    },
+    {
+     "asn_id": 4892,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00264",
+     "qty_before": 641,
+     "qty_after": 385
+    },
+    {
+     "asn_id": 4893,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00266",
+     "qty_before": 668,
+     "qty_after": 401
+    },
+    {
+     "asn_id": 4895,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00272",
+     "qty_before": 871,
+     "qty_after": 523
+    },
+    {
+     "asn_id": 4896,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00274",
+     "qty_before": 358,
+     "qty_after": 215
+    },
+    {
+     "asn_id": 4898,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00280",
+     "qty_before": 419,
+     "qty_after": 251
+    },
+    {
+     "asn_id": 4900,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00282",
+     "qty_before": 832,
+     "qty_after": 499
+    },
+    {
+     "asn_id": 4903,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00288",
+     "qty_before": 744,
+     "qty_after": 446
+    },
+    {
+     "asn_id": 4905,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00290",
+     "qty_before": 324,
+     "qty_after": 194
+    },
+    {
+     "asn_id": 4909,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00296",
+     "qty_before": 646,
+     "qty_after": 388
+    },
+    {
+     "asn_id": 4911,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00298",
+     "qty_before": 712,
+     "qty_after": 427
+    },
+    {
+     "asn_id": 4915,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00304",
+     "qty_before": 602,
+     "qty_after": 361
+    },
+    {
+     "asn_id": 4917,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00306",
+     "qty_before": 753,
+     "qty_after": 452
+    },
+    {
+     "asn_id": 4921,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00312",
+     "qty_before": 614,
+     "qty_after": 368
+    },
+    {
+     "asn_id": 4923,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00314",
+     "qty_before": 526,
+     "qty_after": 316
+    },
+    {
+     "asn_id": 4927,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00320",
+     "qty_before": 548,
+     "qty_after": 329
+    },
+    {
+     "asn_id": 4929,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00322",
+     "qty_before": 347,
+     "qty_after": 208
+    },
+    {
+     "asn_id": 4932,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00328",
+     "qty_before": 838,
+     "qty_after": 503
+    },
+    {
+     "asn_id": 4933,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00330",
+     "qty_before": 860,
+     "qty_after": 516
+    },
+    {
+     "asn_id": 4936,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00336",
+     "qty_before": 882,
+     "qty_after": 529
+    },
+    {
+     "asn_id": 4937,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00338",
+     "qty_before": 418,
+     "qty_after": 251
+    },
+    {
+     "asn_id": 4940,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00344",
+     "qty_before": 872,
+     "qty_after": 523
+    },
+    {
+     "asn_id": 4942,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00346",
+     "qty_before": 451,
+     "qty_after": 271
+    },
+    {
+     "asn_id": 4946,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00352",
+     "qty_before": 855,
+     "qty_after": 513
+    },
+    {
+     "asn_id": 4947,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00354",
+     "qty_before": 572,
+     "qty_after": 343
+    },
+    {
+     "asn_id": 4950,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00360",
+     "qty_before": 684,
+     "qty_after": 410
+    },
+    {
+     "asn_id": 4951,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00362",
+     "qty_before": 376,
+     "qty_after": 226
+    },
+    {
+     "asn_id": 4954,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00368",
+     "qty_before": 323,
+     "qty_after": 194
+    },
+    {
+     "asn_id": 4956,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00370",
+     "qty_before": 879,
+     "qty_after": 527
+    },
+    {
+     "asn_id": 4960,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00376",
+     "qty_before": 724,
+     "qty_after": 434
+    },
+    {
+     "asn_id": 4962,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00378",
+     "qty_before": 401,
+     "qty_after": 241
+    },
+    {
+     "asn_id": 4965,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00384",
+     "qty_before": 637,
+     "qty_after": 382
+    },
+    {
+     "asn_id": 4967,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00386",
+     "qty_before": 820,
+     "qty_after": 492
+    },
+    {
+     "asn_id": 4969,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00392",
+     "qty_before": 811,
+     "qty_after": 487
+    },
+    {
+     "asn_id": 4971,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-SEN-00394",
+     "qty_before": 419,
+     "qty_after": 251
+    },
+    {
+     "asn_id": 4973,
+     "hub_cd": "HUB-SW-04",
+     "item_cd": "IT-FRA-00400",
+     "qty_before": 899,
+     "qty_after": 539
+    },
+    {
+     "asn_id": 4975,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00002",
+     "qty_before": 746,
+     "qty_after": 448
+    },
+    {
+     "asn_id": 4980,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00008",
+     "qty_before": 633,
+     "qty_after": 380
+    },
+    {
+     "asn_id": 4981,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00010",
+     "qty_before": 732,
+     "qty_after": 439
+    },
+    {
+     "asn_id": 4983,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00016",
+     "qty_before": 613,
+     "qty_after": 368
+    },
+    {
+     "asn_id": 4985,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00018",
+     "qty_before": 896,
+     "qty_after": 538
+    },
+    {
+     "asn_id": 4987,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00024",
+     "qty_before": 835,
+     "qty_after": 501
+    },
+    {
+     "asn_id": 4989,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00026",
+     "qty_before": 744,
+     "qty_after": 446
+    },
+    {
+     "asn_id": 4992,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00032",
+     "qty_before": 863,
+     "qty_after": 518
+    },
+    {
+     "asn_id": 4993,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00034",
+     "qty_before": 707,
+     "qty_after": 424
+    },
+    {
+     "asn_id": 4996,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00040",
+     "qty_before": 870,
+     "qty_after": 522
+    },
+    {
+     "asn_id": 4998,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00042",
+     "qty_before": 789,
+     "qty_after": 473
+    },
+    {
+     "asn_id": 5002,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00048",
+     "qty_before": 863,
+     "qty_after": 518
+    },
+    {
+     "asn_id": 5003,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00050",
+     "qty_before": 403,
+     "qty_after": 242
+    },
+    {
+     "asn_id": 5006,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00056",
+     "qty_before": 480,
+     "qty_after": 288
+    },
+    {
+     "asn_id": 5008,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00058",
+     "qty_before": 810,
+     "qty_after": 486
+    },
+    {
+     "asn_id": 5010,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00064",
+     "qty_before": 346,
+     "qty_after": 208
+    },
+    {
+     "asn_id": 5012,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00066",
+     "qty_before": 423,
+     "qty_after": 254
+    },
+    {
+     "asn_id": 5015,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00072",
+     "qty_before": 374,
+     "qty_after": 224
+    },
+    {
+     "asn_id": 5016,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00074",
+     "qty_before": 597,
+     "qty_after": 358
+    },
+    {
+     "asn_id": 5020,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00080",
+     "qty_before": 462,
+     "qty_after": 277
+    },
+    {
+     "asn_id": 5022,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00082",
+     "qty_before": 568,
+     "qty_after": 341
+    },
+    {
+     "asn_id": 5026,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00088",
+     "qty_before": 751,
+     "qty_after": 451
+    },
+    {
+     "asn_id": 5027,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00090",
+     "qty_before": 593,
+     "qty_after": 356
+    },
+    {
+     "asn_id": 5031,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00096",
+     "qty_before": 883,
+     "qty_after": 530
+    },
+    {
+     "asn_id": 5032,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00098",
+     "qty_before": 523,
+     "qty_after": 314
+    },
+    {
+     "asn_id": 5036,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00104",
+     "qty_before": 329,
+     "qty_after": 197
+    },
+    {
+     "asn_id": 5037,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00106",
+     "qty_before": 694,
+     "qty_after": 416
+    },
+    {
+     "asn_id": 5042,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00112",
+     "qty_before": 706,
+     "qty_after": 424
+    },
+    {
+     "asn_id": 5044,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00114",
+     "qty_before": 366,
+     "qty_after": 220
+    },
+    {
+     "asn_id": 5047,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00120",
+     "qty_before": 761,
+     "qty_after": 457
+    },
+    {
+     "asn_id": 5049,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00122",
+     "qty_before": 635,
+     "qty_after": 381
+    },
+    {
+     "asn_id": 5052,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00128",
+     "qty_before": 784,
+     "qty_after": 470
+    },
+    {
+     "asn_id": 5053,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00130",
+     "qty_before": 842,
+     "qty_after": 505
+    },
+    {
+     "asn_id": 5058,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00136",
+     "qty_before": 626,
+     "qty_after": 376
+    },
+    {
+     "asn_id": 5059,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00138",
+     "qty_before": 621,
+     "qty_after": 373
+    },
+    {
+     "asn_id": 5063,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00144",
+     "qty_before": 663,
+     "qty_after": 398
+    },
+    {
+     "asn_id": 5064,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00146",
+     "qty_before": 538,
+     "qty_after": 323
+    },
+    {
+     "asn_id": 5067,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00152",
+     "qty_before": 539,
+     "qty_after": 323
+    },
+    {
+     "asn_id": 5068,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00154",
+     "qty_before": 600,
+     "qty_after": 360
+    },
+    {
+     "asn_id": 5073,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00160",
+     "qty_before": 627,
+     "qty_after": 376
+    },
+    {
+     "asn_id": 5074,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00162",
+     "qty_before": 304,
+     "qty_after": 182
+    },
+    {
+     "asn_id": 5078,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00168",
+     "qty_before": 366,
+     "qty_after": 220
+    },
+    {
+     "asn_id": 5079,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00170",
+     "qty_before": 882,
+     "qty_after": 529
+    },
+    {
+     "asn_id": 5082,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00176",
+     "qty_before": 673,
+     "qty_after": 404
+    },
+    {
+     "asn_id": 5083,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00178",
+     "qty_before": 354,
+     "qty_after": 212
+    },
+    {
+     "asn_id": 5086,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00184",
+     "qty_before": 717,
+     "qty_after": 430
+    },
+    {
+     "asn_id": 5087,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00186",
+     "qty_before": 636,
+     "qty_after": 382
+    },
+    {
+     "asn_id": 5092,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00192",
+     "qty_before": 579,
+     "qty_after": 347
+    },
+    {
+     "asn_id": 5094,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00194",
+     "qty_before": 680,
+     "qty_after": 408
+    },
+    {
+     "asn_id": 5098,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00200",
+     "qty_before": 591,
+     "qty_after": 355
+    },
+    {
+     "asn_id": 5099,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00202",
+     "qty_before": 597,
+     "qty_after": 358
+    },
+    {
+     "asn_id": 5102,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00208",
+     "qty_before": 354,
+     "qty_after": 212
+    },
+    {
+     "asn_id": 5104,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00210",
+     "qty_before": 633,
+     "qty_after": 380
+    },
+    {
+     "asn_id": 5107,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00216",
+     "qty_before": 702,
+     "qty_after": 421
+    },
+    {
+     "asn_id": 5109,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00218",
+     "qty_before": 818,
+     "qty_after": 491
+    },
+    {
+     "asn_id": 5112,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00224",
+     "qty_before": 428,
+     "qty_after": 257
+    },
+    {
+     "asn_id": 5113,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00226",
+     "qty_before": 551,
+     "qty_after": 331
+    },
+    {
+     "asn_id": 5116,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00232",
+     "qty_before": 348,
+     "qty_after": 209
+    },
+    {
+     "asn_id": 5117,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00234",
+     "qty_before": 732,
+     "qty_after": 439
+    },
+    {
+     "asn_id": 5122,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00240",
+     "qty_before": 531,
+     "qty_after": 319
+    },
+    {
+     "asn_id": 5124,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00242",
+     "qty_before": 874,
+     "qty_after": 524
+    },
+    {
+     "asn_id": 5126,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00248",
+     "qty_before": 471,
+     "qty_after": 283
+    },
+    {
+     "asn_id": 5128,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00250",
+     "qty_before": 501,
+     "qty_after": 301
+    },
+    {
+     "asn_id": 5132,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00256",
+     "qty_before": 876,
+     "qty_after": 526
+    },
+    {
+     "asn_id": 5133,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00258",
+     "qty_before": 529,
+     "qty_after": 317
+    },
+    {
+     "asn_id": 5136,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00264",
+     "qty_before": 478,
+     "qty_after": 287
+    },
+    {
+     "asn_id": 5137,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00266",
+     "qty_before": 882,
+     "qty_after": 529
+    },
+    {
+     "asn_id": 5141,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00272",
+     "qty_before": 520,
+     "qty_after": 312
+    },
+    {
+     "asn_id": 5143,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00274",
+     "qty_before": 304,
+     "qty_after": 182
+    },
+    {
+     "asn_id": 5146,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00280",
+     "qty_before": 712,
+     "qty_after": 427
+    },
+    {
+     "asn_id": 5148,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00282",
+     "qty_before": 858,
+     "qty_after": 515
+    },
+    {
+     "asn_id": 5151,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00288",
+     "qty_before": 867,
+     "qty_after": 520
+    },
+    {
+     "asn_id": 5152,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00290",
+     "qty_before": 441,
+     "qty_after": 265
+    },
+    {
+     "asn_id": 5156,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00296",
+     "qty_before": 805,
+     "qty_after": 483
+    },
+    {
+     "asn_id": 5158,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00298",
+     "qty_before": 855,
+     "qty_after": 513
+    },
+    {
+     "asn_id": 5161,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00304",
+     "qty_before": 403,
+     "qty_after": 242
+    },
+    {
+     "asn_id": 5162,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00306",
+     "qty_before": 572,
+     "qty_after": 343
+    },
+    {
+     "asn_id": 5166,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00312",
+     "qty_before": 900,
+     "qty_after": 540
+    },
+    {
+     "asn_id": 5168,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00314",
+     "qty_before": 899,
+     "qty_after": 539
+    },
+    {
+     "asn_id": 5169,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00320",
+     "qty_before": 600,
+     "qty_after": 360
+    },
+    {
+     "asn_id": 5170,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00322",
+     "qty_before": 580,
+     "qty_after": 348
+    },
+    {
+     "asn_id": 5173,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00328",
+     "qty_before": 432,
+     "qty_after": 259
+    },
+    {
+     "asn_id": 5175,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00330",
+     "qty_before": 607,
+     "qty_after": 364
+    },
+    {
+     "asn_id": 5177,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00336",
+     "qty_before": 399,
+     "qty_after": 239
+    },
+    {
+     "asn_id": 5178,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00338",
+     "qty_before": 334,
+     "qty_after": 200
+    },
+    {
+     "asn_id": 5183,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00344",
+     "qty_before": 497,
+     "qty_after": 298
+    },
+    {
+     "asn_id": 5184,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00346",
+     "qty_before": 813,
+     "qty_after": 488
+    },
+    {
+     "asn_id": 5187,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00352",
+     "qty_before": 779,
+     "qty_after": 467
+    },
+    {
+     "asn_id": 5188,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00354",
+     "qty_before": 355,
+     "qty_after": 213
+    },
+    {
+     "asn_id": 5193,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00360",
+     "qty_before": 309,
+     "qty_after": 185
+    },
+    {
+     "asn_id": 5195,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00362",
+     "qty_before": 491,
+     "qty_after": 295
+    },
+    {
+     "asn_id": 5197,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00368",
+     "qty_before": 338,
+     "qty_after": 203
+    },
+    {
+     "asn_id": 5199,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00370",
+     "qty_before": 695,
+     "qty_after": 417
+    },
+    {
+     "asn_id": 5203,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00376",
+     "qty_before": 874,
+     "qty_after": 524
+    },
+    {
+     "asn_id": 5205,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00378",
+     "qty_before": 447,
+     "qty_after": 268
+    },
+    {
+     "asn_id": 5208,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00384",
+     "qty_before": 397,
+     "qty_after": 238
+    },
+    {
+     "asn_id": 5210,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00386",
+     "qty_before": 741,
+     "qty_after": 445
+    },
+    {
+     "asn_id": 5213,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00392",
+     "qty_before": 313,
+     "qty_after": 188
+    },
+    {
+     "asn_id": 5214,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-SEN-00394",
+     "qty_before": 480,
+     "qty_after": 288
+    },
+    {
+     "asn_id": 5218,
+     "hub_cd": "HUB-NW-05",
+     "item_cd": "IT-FRA-00400",
+     "qty_before": 835,
+     "qty_after": 501
+    }
+   ]
+  }
+ ],
+ "asn_corrections": [
+  {
+   "doc": "DOC-00505",
+   "title": "Correction KCL-2026-118-R1",
+   "from": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-25",
+   "authority": "formal supplier correction R1 to KCL-2026-118 (later-dated, supersedes for listed ASNs; 'All other revisions stand')",
+   "rows": [
+    {
+     "asn_id": 4975,
+     "qty_after": 597
+    },
+    {
+     "asn_id": 4980,
+     "qty_after": 506
+    },
+    {
+     "asn_id": 4981,
+     "qty_after": 586
+    },
+    {
+     "asn_id": 4983,
+     "qty_after": 490
+    },
+    {
+     "asn_id": 4985,
+     "qty_after": 717
+    },
+    {
+     "asn_id": 4987,
+     "qty_after": 668
+    },
+    {
+     "asn_id": 4989,
+     "qty_after": 595
+    },
+    {
+     "asn_id": 4992,
+     "qty_after": 690
+    },
+    {
+     "asn_id": 4993,
+     "qty_after": 566
+    },
+    {
+     "asn_id": 4996,
+     "qty_after": 696
+    },
+    {
+     "asn_id": 4998,
+     "qty_after": 631
+    },
+    {
+     "asn_id": 5002,
+     "qty_after": 690
+    },
+    {
+     "asn_id": 5003,
+     "qty_after": 322
+    },
+    {
+     "asn_id": 5006,
+     "qty_after": 384
+    },
+    {
+     "asn_id": 5008,
+     "qty_after": 648
+    },
+    {
+     "asn_id": 5010,
+     "qty_after": 277
+    },
+    {
+     "asn_id": 5012,
+     "qty_after": 338
+    },
+    {
+     "asn_id": 5015,
+     "qty_after": 299
+    },
+    {
+     "asn_id": 5016,
+     "qty_after": 478
+    },
+    {
+     "asn_id": 5020,
+     "qty_after": 370
+    },
+    {
+     "asn_id": 5022,
+     "qty_after": 454
+    },
+    {
+     "asn_id": 5026,
+     "qty_after": 601
+    },
+    {
+     "asn_id": 5027,
+     "qty_after": 474
+    },
+    {
+     "asn_id": 5031,
+     "qty_after": 706
+    },
+    {
+     "asn_id": 5032,
+     "qty_after": 418
+    },
+    {
+     "asn_id": 5036,
+     "qty_after": 263
+    },
+    {
+     "asn_id": 5037,
+     "qty_after": 555
+    },
+    {
+     "asn_id": 5042,
+     "qty_after": 565
+    },
+    {
+     "asn_id": 5044,
+     "qty_after": 293
+    },
+    {
+     "asn_id": 5047,
+     "qty_after": 609
+    },
+    {
+     "asn_id": 5049,
+     "qty_after": 508
+    },
+    {
+     "asn_id": 5052,
+     "qty_after": 627
+    },
+    {
+     "asn_id": 5053,
+     "qty_after": 674
+    },
+    {
+     "asn_id": 5058,
+     "qty_after": 501
+    },
+    {
+     "asn_id": 5059,
+     "qty_after": 497
+    },
+    {
+     "asn_id": 5063,
+     "qty_after": 530
+    },
+    {
+     "asn_id": 5064,
+     "qty_after": 430
+    },
+    {
+     "asn_id": 5067,
+     "qty_after": 431
+    },
+    {
+     "asn_id": 5068,
+     "qty_after": 480
+    },
+    {
+     "asn_id": 5073,
+     "qty_after": 502
+    },
+    {
+     "asn_id": 5074,
+     "qty_after": 243
+    },
+    {
+     "asn_id": 5078,
+     "qty_after": 293
+    },
+    {
+     "asn_id": 5079,
+     "qty_after": 706
+    },
+    {
+     "asn_id": 5082,
+     "qty_after": 538
+    },
+    {
+     "asn_id": 5083,
+     "qty_after": 283
+    },
+    {
+     "asn_id": 5086,
+     "qty_after": 574
+    },
+    {
+     "asn_id": 5087,
+     "qty_after": 509
+    },
+    {
+     "asn_id": 5092,
+     "qty_after": 463
+    },
+    {
+     "asn_id": 5094,
+     "qty_after": 544
+    },
+    {
+     "asn_id": 5098,
+     "qty_after": 473
+    },
+    {
+     "asn_id": 5099,
+     "qty_after": 478
+    },
+    {
+     "asn_id": 5102,
+     "qty_after": 283
+    },
+    {
+     "asn_id": 5104,
+     "qty_after": 506
+    },
+    {
+     "asn_id": 5107,
+     "qty_after": 562
+    },
+    {
+     "asn_id": 5109,
+     "qty_after": 654
+    },
+    {
+     "asn_id": 5112,
+     "qty_after": 342
+    },
+    {
+     "asn_id": 5113,
+     "qty_after": 441
+    },
+    {
+     "asn_id": 5116,
+     "qty_after": 278
+    },
+    {
+     "asn_id": 5117,
+     "qty_after": 586
+    },
+    {
+     "asn_id": 5122,
+     "qty_after": 425
+    },
+    {
+     "asn_id": 5124,
+     "qty_after": 699
+    },
+    {
+     "asn_id": 5126,
+     "qty_after": 377
+    },
+    {
+     "asn_id": 5128,
+     "qty_after": 401
+    },
+    {
+     "asn_id": 5132,
+     "qty_after": 701
+    },
+    {
+     "asn_id": 5133,
+     "qty_after": 423
+    },
+    {
+     "asn_id": 5136,
+     "qty_after": 382
+    },
+    {
+     "asn_id": 5137,
+     "qty_after": 706
+    },
+    {
+     "asn_id": 5141,
+     "qty_after": 416
+    },
+    {
+     "asn_id": 5143,
+     "qty_after": 243
+    },
+    {
+     "asn_id": 5146,
+     "qty_after": 570
+    },
+    {
+     "asn_id": 5148,
+     "qty_after": 686
+    },
+    {
+     "asn_id": 5151,
+     "qty_after": 694
+    },
+    {
+     "asn_id": 5152,
+     "qty_after": 353
+    },
+    {
+     "asn_id": 5156,
+     "qty_after": 644
+    },
+    {
+     "asn_id": 5158,
+     "qty_after": 684
+    },
+    {
+     "asn_id": 5161,
+     "qty_after": 322
+    },
+    {
+     "asn_id": 5162,
+     "qty_after": 458
+    },
+    {
+     "asn_id": 5166,
+     "qty_after": 720
+    },
+    {
+     "asn_id": 5168,
+     "qty_after": 719
+    },
+    {
+     "asn_id": 5169,
+     "qty_after": 480
+    },
+    {
+     "asn_id": 5170,
+     "qty_after": 464
+    },
+    {
+     "asn_id": 5173,
+     "qty_after": 346
+    },
+    {
+     "asn_id": 5175,
+     "qty_after": 486
+    },
+    {
+     "asn_id": 5177,
+     "qty_after": 319
+    },
+    {
+     "asn_id": 5178,
+     "qty_after": 267
+    },
+    {
+     "asn_id": 5183,
+     "qty_after": 398
+    },
+    {
+     "asn_id": 5184,
+     "qty_after": 650
+    },
+    {
+     "asn_id": 5187,
+     "qty_after": 623
+    },
+    {
+     "asn_id": 5188,
+     "qty_after": 284
+    },
+    {
+     "asn_id": 5193,
+     "qty_after": 247
+    },
+    {
+     "asn_id": 5195,
+     "qty_after": 393
+    },
+    {
+     "asn_id": 5197,
+     "qty_after": 270
+    },
+    {
+     "asn_id": 5199,
+     "qty_after": 556
+    },
+    {
+     "asn_id": 5203,
+     "qty_after": 699
+    },
+    {
+     "asn_id": 5205,
+     "qty_after": 358
+    },
+    {
+     "asn_id": 5208,
+     "qty_after": 318
+    },
+    {
+     "asn_id": 5210,
+     "qty_after": 593
+    },
+    {
+     "asn_id": 5213,
+     "qty_after": 250
+    },
+    {
+     "asn_id": 5214,
+     "qty_after": 384
+    },
+    {
+     "asn_id": 5218,
+     "qty_after": 668
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "doc": "DOC-00328",
+   "title": "Expedite quotation for drive units",
+   "from": "Ember Manufacturing 4 Sales",
+   "date": "2026-10-17",
+   "units": 562,
+   "family": "DRIVE",
+   "usd_per_unit": 18,
+   "valid_until": "2026-11-05",
+   "supplier": "Ember Manufacturing 4",
+   "valid_on_need_by": true
+  },
+  {
+   "doc": "DOC-00545",
+   "title": "Expedite quotation for sensor units",
+   "from": "Delta Industries 3 Sales",
+   "date": "2026-10-19",
+   "units": 521,
+   "family": "SENSOR",
+   "usd_per_unit": 18,
+   "valid_until": "2026-10-25",
+   "supplier": "Delta Industries 3",
+   "valid_on_need_by": false
+  },
+  {
+   "doc": "DOC-00595",
+   "title": "Expedite quotation for frame units",
+   "from": "Cobalt Manufacturing 2 Sales",
+   "date": "2026-10-18",
+   "units": 349,
+   "family": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "supplier": "Cobalt Manufacturing 2",
+   "valid_on_need_by": true
+  }
+ ],
+ "priority_amendments": [
+  {
+   "doc": "DOC-00014",
+   "title": "Amendment: service terms for Apex Labs 205",
+   "from": "Commercial Contracts",
+   "date": "2026-10-07",
+   "customer": "Apex Labs 205",
+   "effective": "2026-10-24",
+   "in_force_on_need_by": true,
+   "text": "Effective 2026-10-24, Apex Labs 205 is designated a priority-one account: fill firm orders in full before discretionary allocation."
+  },
+  {
+   "doc": "DOC-00353",
+   "title": "Amendment: service terms for Apex Retail 183",
+   "from": "Commercial Contracts",
+   "date": "2026-09-20",
+   "customer": "Apex Retail 183",
+   "effective": "2026-10-24",
+   "in_force_on_need_by": true,
+   "text": "Effective 2026-10-24, Apex Retail 183 is designated a priority-one account: fill firm orders in full before discretionary allocation."
+  },
+  {
+   "doc": "DOC-00659",
+   "title": "Amendment: service terms for Ember Health 13",
+   "from": "Commercial Contracts",
+   "date": "2026-10-23",
+   "customer": "Ember Health 13",
+   "effective": "2026-12-02",
+   "in_force_on_need_by": false,
+   "text": "Effective 2026-12-02, Ember Health 13 becomes a priority-one account."
+  },
+  {
+   "doc": "DOC-01006",
+   "title": "Amendment: service terms for Ember Retail 110",
+   "from": "Commercial Contracts",
+   "date": "2026-09-29",
+   "customer": "Ember Retail 110",
+   "effective": "2026-10-24",
+   "in_force_on_need_by": true,
+   "text": "Effective 2026-10-24, Ember Retail 110 is designated a priority-one account: fill firm orders in full before discretionary allocation."
+  }
+ ],
+ "definitions": [
+  {
+   "doc": "DOC-00708",
+   "title": "SOP-114 Replenishment data definitions",
+   "from": "Planning Excellence",
+   "date": "2026-04-09",
+   "text": "Usable stock means on-hand units with inventory status 10 only; status 20 (QA hold), 30 (quarantine) and 40 (in transit) are not usable. Some warehouse systems still report quantities in cases; convert to each using the item case quantity. Warehouse location codes (WH-...) map to planning sites through the site alias table. Firm demand means sales-order lines on headers with status R and order type STD (INT orders are internal stock transfers, not demand) whose requested date falls on or before the need-by date; P is tentative and C is cancelled. The current allocation plan is the highest version with status REL; WIP plans are drafts and ARC are archived proposals. proposals. Shipment notices (ASN) are not updated for supplier revisions; formal supplier notices govern quantities."
+  }
+ ],
+ "other": [
+  {
+   "doc": "DOC-00996",
+   "title": "Re: next week volumes",
+   "from": "j.ortiz@kestrel-components.example",
+   "date": "2026-10-22",
+   "text": "Heads up - looks like we will be short roughly a third on frames and sensors next week, details to follow from our planning team."
+  },
+  {
+   "doc": "DOC-01107",
+   "title": "Fuel surcharge update",
+   "from": "Kestral Logistics",
+   "date": "2026-10-23",
+   "text": "Kestral Logistics freight surcharge rises 2% for all lanes from next month. No shipment quantities change."
+  }
+ ]
+}

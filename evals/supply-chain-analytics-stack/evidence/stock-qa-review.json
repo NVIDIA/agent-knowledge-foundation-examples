@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "scope": "Two illustrative real-model prompt/result review seeds, not a canonical eval or native NeMo Gym rollout. Excerpts only; no controlled accuracy/improvement claim.",
+  "data": "synthetic three-site scenario.json at commit 764e268, before the dated-order workflow extension",
+  "model_requested_and_reported": "nvidia/nvidia/nemotron-3.5-lightning",
+  "prompt": "Only summarize usable network stock and the current per-site replenishment plan. Load discovery and table skills, call table_analyze, cite the result, distinguish the reference backend from actual cuDF, and make no operational approval. Do not run unrelated tools.",
+  "reference_facts": {"site_stock": {"north": 4, "south": 2, "west": 5}, "network_stock": 11, "current_plan": {"north": 4, "south": 4, "west": 4}, "backend": "python_standard_library", "product_cudf_executed": false, "approved": false},
+  "review_method": "Independent read-only LLM review of recorded prompt/results; trace checked separately for skill calls. Not an automated answer grader in the MVP.",
+  "pairs": [
+    {
+      "run_id": "4766fe3c-a183-472b-a214-5110a5ce4841",
+      "result_excerpt": "Under *baseline* the supply exactly covers the plan, but south still ends the week with a 2-item deficit relative to the plan.",
+      "local_structural_gates": "passed",
+      "factual_qa_review": "FAIL",
+      "reasons": ["South stock 2 plus proposed replenishment 4 equals 6, not a remaining 2-item deficit against a plan of 4.", "Answer expanded into unsupported and unrequested forecast/scenario conclusions."],
+      "skill_trace": ["analytics-problem-discovery", "cudf-data-preparation"],
+      "lesson": "Successful model transport, skill loading and valid tool arithmetic do not imply a correct synthesized answer."
+    },
+    {
+      "run_id": "0dfc4e49-00bc-475a-aabe-042a19b3830f",
+      "result_excerpt": "Network stock – The three sites together hold 11 usable items (4 + 2 + 5). Current per-site plan – The existing proposal calls for four items to be shipped to each site (north, south, west).",
+      "local_structural_gates": "passed",
+      "factual_qa_review": "PASS_FOR_THIS_ONE_QA_ONLY",
+      "reasons": ["Correct stock/plan facts, within scope and cited.", "Explicitly distinguished Python reference arithmetic from cuDF and did not invent approval."],
+      "skill_trace": ["analytics-problem-discovery"],
+      "skill_compliance": "Incomplete: table skill was not separately loaded. Reference calls are prompt-guided; bound specialist calls enforce verified skill loading.",
+      "lesson": "After removing the duplicate broader question and unconditional decision-report instruction, this one answer stayed scoped. This is not a controlled model-improvement result."
+    }
+  ],
+  "gym_handoff": "Score transport, factual answer, route/skill adherence and approval claims separately. Keep these reference facts and verdicts out of the actor prompt. Convert complete recorded episodes to the installed environment's schema before any NeMo Gym eval or approved post-training experiment."
+}

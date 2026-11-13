@@ -1,0 +1,14 @@
+{
+ "sources": {
+  "17 CFR Part 229": {
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-17/title-17.xml?part=229",
+   "sha256": "3f46076ab247b5aef3ff48de30335749c17358bf7f6a1cb60a188a31d920d6fd"
+  },
+  "17 CFR Part 240": {
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-17/title-17.xml?part=240",
+   "sha256": "0d7aca9883ffac8da53b86328f0d85b90e8b5622df3e0b977f807eaf2b364402"
+  }
+ },
+ "documents": 1608,
+ "sections": 725
+}

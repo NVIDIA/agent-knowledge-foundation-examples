@@ -1,0 +1,86 @@
+{
+  "issuers": 36,
+  "sessions": 166,
+  "ontology": {
+    "tool": "auto_ontology",
+    "route": "rest",
+    "question": "For each sector, how many issuers are there, and what is the median across issuers of each issuer's return over the 20 trading sessions ending 2026-08-31, where an issuer's return is its adjusted close on 2026-08-31 divided by its adjusted close on the session just before the first of those 20 sessions, minus 1?",
+    "sql": "WITH sessions_20 AS (SELECT trading_date FROM trading_sessions WHERE trading_date <= '2026-08-31' ORDER BY trading_date DESC LIMIT 20), first_session AS (SELECT MIN(trading_date) AS first_date FROM sessions_20), prior_session AS (SELECT MAX(trading_date) AS prior_date FROM trading_sessions WHERE trading_date < (SELECT first_date FROM first_session)), end_prices AS (SELECT asset_id, adjusted_close AS close_end FROM daily_prices WHERE trading_date = '2026-08-31'), start_prices AS (SELECT dp.asset_id, dp.adjusted_close AS close_start FROM daily_prices dp JOIN prior_session ps ON dp.trading_date = ps.prior_date), issuer_returns AS (SELECT a.sector, ep.asset_id, (ep.close_end / sp.close_start) - 1.0 AS return_val FROM end_prices ep JOIN start_prices sp ON ep.asset_id = sp.asset_id JOIN assets a ON ep.asset_id = a.asset_id WHERE a.sector IS NOT NULL), ranked AS (SELECT sector, return_val, ROW_NUMBER() OVER (PARTITION BY sector ORDER BY return_val) AS rn, COUNT(*) OVER (PARTITION BY sector) AS cnt FROM issuer_returns) SELECT sector, COUNT(*) AS issuer_count, AVG(CASE WHEN rn IN ((cnt + 1) / 2, (cnt + 2) / 2) THEN return_val END) AS median_return FROM ranked GROUP BY sector ORDER BY sector;",
+    "rows": [
+      {
+        "sector": "Finance, Insurance and Real Estate",
+        "issuer_count": 6,
+        "median_return": -0.0339057732
+      },
+      {
+        "sector": "Manufacturing",
+        "issuer_count": 15,
+        "median_return": 0.0567208298
+      },
+      {
+        "sector": "Mining",
+        "issuer_count": 2,
+        "median_return": -0.1543763602
+      },
+      {
+        "sector": "Retail Trade",
+        "issuer_count": 5,
+        "median_return": 0.1177939062
+      },
+      {
+        "sector": "Services",
+        "issuer_count": 4,
+        "median_return": -0.0223315151
+      },
+      {
+        "sector": "Transportation, Communications, Electric, Gas and Sanitary Services",
+        "issuer_count": 4,
+        "median_return": 0.0772002522
+      }
+    ],
+    "row_count": 6,
+    "truncated": false,
+    "answer": "This query calculates, for each sector, the number of issuers and the median of each issuer's 20-session return ending on 2026-08-31. It uses the trading_sessions table to define the 20-trading-session window, finds the session just before that window, then pulls adjusted close prices from daily_prices for the end date and that prior session. Returns are computed as (end_price / start_price) - 1, joined with assets to get sector classifications. The median per sector is derived using window functions to handle both odd and even issuer counts.",
+    "seconds": 553.4
+  },
+  "reconciliation": {
+    "duplicate_price_keys": 0,
+    "orphan_price_rows": 0,
+    "orphan_news_rows": 0,
+    "issuers_missing_sessions": 0,
+    "rows_after_as_of": 0
+  },
+  "sectors": [
+    {
+      "sector": "Retail Trade",
+      "issuers": 5,
+      "median_return_20s": 0.117794
+    },
+    {
+      "sector": "Transportation, Communications, Electric, Gas and Sanitary Services",
+      "issuers": 4,
+      "median_return_20s": 0.0772
+    },
+    {
+      "sector": "Manufacturing",
+      "issuers": 15,
+      "median_return_20s": 0.056721
+    },
+    {
+      "sector": "Services",
+      "issuers": 4,
+      "median_return_20s": -0.022332
+    },
+    {
+      "sector": "Finance, Insurance and Real Estate",
+      "issuers": 6,
+      "median_return_20s": -0.033906
+    },
+    {
+      "sector": "Mining",
+      "issuers": 2,
+      "median_return_20s": -0.154376
+    }
+  ],
+  "sectors_source": "computed from the CSVs by scripts/q1_inventory.py (outputs/q1_local.json); Auto Ontology returned the same issuer counts and medians in its own SQL (receipts/q1-ontology.json), agreeing to 6 decimals"
+}

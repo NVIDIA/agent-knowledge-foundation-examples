@@ -1,0 +1,182 @@
+{
+  "backend": {
+    "nvidia_target": "cuDF (data preparation/validation)",
+    "backend_ran": "pandas (CPU control)",
+    "label": "CPU control (NVIDIA GPU library did NOT run)",
+    "gpu_library_probe": {
+      "cudf": "not available (ModuleNotFoundError)",
+      "cugraph": "not available (ModuleNotFoundError)",
+      "cuml": "not available (ModuleNotFoundError)",
+      "cuopt": "not available (ModuleNotFoundError)",
+      "nx_cugraph": "not available (ModuleNotFoundError)"
+    },
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.5.2",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.7.2",
+      "networkx": "3.6.1"
+    },
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "ran_at_utc": "2026-10-30T21:54:08+00:00",
+    "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "dates": {
+    "as_of": "2026-10-26",
+    "receipt_on": "2026-11-01",
+    "need_by": "2026-11-02"
+  },
+  "vendor": "vendor-a",
+  "validation_checks": {
+    "sites_key_unique": true,
+    "history_key_unique": true,
+    "history_periods_per_site": {
+      "north": 3,
+      "south": 3,
+      "west": 3
+    },
+    "nulls": 0,
+    "nonnegative_quantities": true,
+    "plan_site_coverage": {
+      "both": 3,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "plan_covers_all_sites": true,
+    "all_sites_in_network": true,
+    "vendor_in_network": true,
+    "plan_total_units": 12,
+    "plan_total_equals_baseline_supply": true,
+    "dates_ordered_as_of<receipt_on<need_by": true
+  },
+  "totals": {
+    "stock_units": 11,
+    "orders_due_units": 28,
+    "net_requirement_units": 17,
+    "min_possible_order_gap_baseline": 5,
+    "min_possible_order_gap_shortfall": 9,
+    "min_possible_order_gap_expedite": 1
+  },
+  "evidence_register": [
+    {
+      "item": "stock by site",
+      "value": {
+        "north": 4,
+        "south": 2,
+        "west": 5
+      },
+      "class": "observed input (approved synthetic)",
+      "source": "scenario.json sites[].stock",
+      "authority": "approved scenario; definition: usable items already at site"
+    },
+    {
+      "item": "firm orders due 2026-11-02",
+      "value": {
+        "north": 10,
+        "south": 10,
+        "west": 8
+      },
+      "class": "firm due orders (sampled)",
+      "source": "scenario.json sites[].orders_due",
+      "authority": "approved scenario; 'sampled firm orders known at as_of'"
+    },
+    {
+      "item": "completed demand history",
+      "value": {
+        "north": [
+          9,
+          10,
+          11
+        ],
+        "south": [
+          7,
+          8,
+          9
+        ],
+        "west": [
+          6,
+          7,
+          8
+        ]
+      },
+      "class": "observed history (3 periods/site)",
+      "source": "scenario.json sites[].history, history_scope",
+      "authority": "approved scenario; no held-out labels or accuracy evidence"
+    },
+    {
+      "item": "current plan",
+      "value": {
+        "north": 4,
+        "south": 4,
+        "west": 4
+      },
+      "class": "proposal (not an approved order)",
+      "source": "scenario.json current_plan, definitions.current_plan",
+      "authority": "equal-share proposal"
+    },
+    {
+      "item": "baseline supply 12",
+      "value": 12,
+      "class": "assumption from planning note",
+      "source": "N1 / cases.baseline",
+      "authority": "Synthetic planning note, not a real supplier confirmation"
+    },
+    {
+      "item": "shortfall supply 8",
+      "value": 8,
+      "class": "scenario assumption",
+      "source": "cases.shortfall",
+      "authority": "assumed deeper cut"
+    },
+    {
+      "item": "expedite supply 16 for USD 40",
+      "value": {
+        "supply": 16,
+        "premium_usd": 40
+      },
+      "class": "hypothetical option",
+      "source": "N2 / cases.expedite",
+      "authority": "Synthetic option, not a quote or booking; confirm availability before selection"
+    },
+    {
+      "item": "network",
+      "value": [
+        [
+          "vendor-a",
+          "hub"
+        ],
+        [
+          "hub",
+          "north"
+        ],
+        [
+          "hub",
+          "south"
+        ],
+        [
+          "hub",
+          "west"
+        ]
+      ],
+      "class": "structural input",
+      "source": "scenario.json edges",
+      "authority": "approved scenario"
+    }
+  ],
+  "gaps_and_uncertainty": [
+    "Supplier quantity (12) is a synthetic planning note, not a supplier confirmation (N1).",
+    "Expedite availability and USD 40 fee are unconfirmed; N2 is not a quote or booking.",
+    "Order book is 'sampled' firm orders: completeness of orders due by 2026-11-02 is not established.",
+    "No value-of-service / penalty per unit short, and no site priority policy: the cost-benefit of expedite and any site weighting cannot be priced.",
+    "History has 3 periods per site, no calendar dates, no held-out labels: forecast accuracy cannot be established.",
+    "No transfers between sites, no WIP/yield/capacity model, no hub handling limits (scenario limits).",
+    "Receipt 2026-11-01 vs need-by 2026-11-02 leaves a one-day hub-to-site window; transit time is not supplied.",
+    "No operational authorization: all allocations are proposals."
+  ],
+  "table_hashes": {
+    "sites": "88ec5dff4c9ab9af50a391ca08194e002dfc172fd663e77c1a5cfe24c081f3b2",
+    "history": "10d6e71b015a97ae10b9981983eb4969e007371db7cb1918fdb1d8007557c312",
+    "cases": "13bdc8ad51dff6b188d23059f04f8ef50a28bd3eca703220310bed7266338019"
+  }
+}

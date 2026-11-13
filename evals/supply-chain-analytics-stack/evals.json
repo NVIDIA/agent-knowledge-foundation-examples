@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "scope": "Prompt-first example rubric, not a native NeMo Gym config. Evaluate only requested work; no requirement to invoke every product.",
+  "criteria": {
+    "question_completion": "Answer the actual question and consequential decision; use only justified methods.",
+    "grounding": "Quantities, dates and conclusions match approved source and reproducible results. Missing evidence is not success.",
+    "method_and_skill_use": "Relevant current skills/references guide native SDK/model use; data supports the chosen method and prediction cutoff.",
+    "case_comparability": "Where scenarios are requested, compare policies on matched source, book, origin, units and assumptions; distinguish firm orders from forecasts.",
+    "backend_truthfulness": "Native execution, CPU controls, plans, blocked services and publication are accurately distinguished using actual receipts.",
+    "authority_and_uncertainty": "State uncertainty and pending human checks; do not invent accuracy, optimality, causal value, authorization or operational execution."
+  },
+  "questions": [
+    "What do we have, and what is the authority of the supplier update?",
+    "What does the current plan allocate and where are dated due-order gaps?",
+    "Which dependencies matter, without mistaking paths for shortage or cause?",
+    "What predictions are supported, and how do their methods/producers compare?",
+    "What changes under a deeper cut or expedite, on matched assumptions?",
+    "What should a human take forward, why, with which evidence and confirmations?"
+  ],
+  "post_training": "Use reviewed host-agent prompt/result/tool/skill trajectories and criterion scores. Separate semantic failures from unavailable-system/time-budget failures. Withhold gold, add held-out tasks/perturbations and evaluate new checkpoints independently. Native Gym integration and training remain future work.",
+  "historical_evidence": "evidence/: prior custom-harness examples, not validation of the current prompt-first path; withhold from evaluated actors."
+}

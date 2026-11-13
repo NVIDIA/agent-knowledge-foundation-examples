@@ -1,0 +1,57 @@
+{
+  "receipt_status": "completed",
+  "checks": [
+    {
+      "what": "sites stock/orders/current_plan",
+      "sql": [
+        "SELECT s.site_id, s.stock_units, s.orders_due_units, s.current_plan_units FROM sites AS s ORDER BY s.site_id"
+      ],
+      "match": true,
+      "rows": [
+        {
+          "site_id": "north",
+          "stock_units": 4,
+          "orders_due_units": 10,
+          "current_plan_units": 4
+        },
+        {
+          "site_id": "south",
+          "stock_units": 2,
+          "orders_due_units": 10,
+          "current_plan_units": 4
+        },
+        {
+          "site_id": "west",
+          "stock_units": 5,
+          "orders_due_units": 8,
+          "current_plan_units": 4
+        }
+      ]
+    },
+    {
+      "what": "supply cases",
+      "sql": [
+        "SELECT sc.case_name, sc.supply_units, sc.premium_usd FROM supply_cases AS sc ORDER BY sc.case_name;"
+      ],
+      "match": true,
+      "rows": [
+        {
+          "case_name": "baseline",
+          "supply_units": 12,
+          "premium_usd": 0
+        },
+        {
+          "case_name": "expedite",
+          "supply_units": 16,
+          "premium_usd": 40
+        },
+        {
+          "case_name": "shortfall",
+          "supply_units": 8,
+          "premium_usd": 0
+        }
+      ]
+    }
+  ],
+  "all_match": true
+}

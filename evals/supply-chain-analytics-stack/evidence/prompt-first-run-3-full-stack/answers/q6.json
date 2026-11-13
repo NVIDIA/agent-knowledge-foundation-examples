@@ -1,0 +1,19 @@
+{
+  "proposed_case": "baseline",
+  "allocation": {
+    "north": 4,
+    "south": 6,
+    "west": 2
+  },
+  "status": "PROPOSED_FOR_REVIEW",
+  "pending_confirmations": [
+    "Supplier confirmation of the reduced shipment quantity (N1 is a synthetic planning note, not a supplier confirmation): 12 units",
+    "Receipt date 2026-11-01 at hub and hub->site delivery before need_by 2026-11-02 (1-day buffer; no transit model)",
+    "Firm orders_due per site (sampled order book: north 10, south 10, west 8) and usable stock (north 4, south 2, west 5) as of 2026-10-26",
+    "Approval of the tie-break policy: equalize worst-site unfilled share of firm orders (assumed; no approved fairness/value-of-service rule)",
+    "Site owner review of the shift away from equal share (west 4->2, south 4->6) and of west receiving 0 units in the shortfall case",
+    "Expedite (N2): supplier availability of 4 extra units and the USD 40 fee (synthetic, not a quote) plus a value per covered unit to judge it",
+    "Forecast use: advisory only (3 periods of synthetic history); confirm it is acceptable as a tie-break input",
+    "GPU rerun of scripts on cuDF/cuGraph/cuML/cuOpt to confirm parity with the CPU results recorded here"
+  ]
+}

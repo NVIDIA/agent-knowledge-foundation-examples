@@ -1,0 +1,16 @@
+{
+  "note": "The governed definitions the ontology study gives an arm, as text (schema_definitions) or as Auto Ontology descriptions (auto_ontology_definitions). They restate the example's scenario.json and data/README.md; none is a query.",
+  "tables": [
+    {"table": "asset_relationships", "term": "Asset Relationship",
+     "description": "Declared same-industry peer pairs. Every pair is listed twice, once in each direction (A to B and B to A), so a pair or an issuer's peers are counted once, not per row.",
+     "columns": {"source_asset_id": "One issuer of a declared peer pair; the same pair also appears with source and target swapped.",
+                 "target_asset_id": "The other issuer of a declared peer pair; the same pair also appears with source and target swapped."}},
+    {"table": "daily_prices", "term": "Daily Price",
+     "description": "One row per issuer per trading session. An issuer's return over 'the N trading sessions ending D' runs from its adjusted close on the session just before the window's first session to its adjusted close on D (N daily returns). Daily volatility over a window is the sample standard deviation (n - 1) of total_return_1d over the window's N sessions.",
+     "columns": {"adjusted_close": "Adjusted close. A return over the N sessions ending D is adjusted_close on D divided by adjusted_close on the session just before the window, minus 1.",
+                 "total_return_1d": "Daily return: close divided by the previous session's close, minus 1. Daily volatility is its sample standard deviation (n - 1) over a window."}},
+    {"table": "assets", "term": "Financial Asset",
+     "description": "One row per issuer; asset_id is its ticker. The 12 most liquid issuers are those with liquidity_rank 1 to 12.",
+     "columns": {"liquidity_rank": "Rank by median daily dollar volume, 1 = most liquid; the 12 most liquid issuers have ranks 1 to 12."}}
+  ]
+}

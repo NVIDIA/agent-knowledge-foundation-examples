@@ -1,0 +1,148 @@
+{
+  "script": "scripts/q3_exposure.py",
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "dataframe_backend": "pandas (CPU analog of cuDF)",
+  "pandas_version": "2.3.3",
+  "python": "3.12.14",
+  "machine": "arm64",
+  "graph_backend": {
+    "library": "networkx (CPU analog of cuGraph via nx-cugraph)",
+    "networkx_version": "3.6.1",
+    "backend_priority": "BackendPriorities(algos=[], generators=[], classes=[])",
+    "note": "Executed on CPU networkx; no GPU dispatch claimed."
+  },
+  "graph_contract": {
+    "vertices": [
+      "hub",
+      "north",
+      "south",
+      "vendor-a",
+      "west"
+    ],
+    "edges": [
+      [
+        "vendor-a",
+        "hub"
+      ],
+      [
+        "hub",
+        "north"
+      ],
+      [
+        "hub",
+        "south"
+      ],
+      [
+        "hub",
+        "west"
+      ]
+    ],
+    "directed": true,
+    "weighted": false,
+    "edge_meaning": "supply flows src -> dst",
+    "parallel_edges": "none in input",
+    "self_loops": 0,
+    "isolates": [],
+    "snapshot": "2026-10-26",
+    "supply_origins": [
+      "vendor-a"
+    ]
+  },
+  "graph_result_class": "structural (reachability/dependence), not a flow or quantified shortage",
+  "graph_by_site": [
+    {
+      "site_id": "north",
+      "reachable_from_vendor": true,
+      "hops_from_vendor": 2,
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "single_sourced_on_vendor": true,
+      "n_vendor_paths": 1,
+      "mandatory_intermediate_nodes": [
+        "hub"
+      ]
+    },
+    {
+      "site_id": "south",
+      "reachable_from_vendor": true,
+      "hops_from_vendor": 2,
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "single_sourced_on_vendor": true,
+      "n_vendor_paths": 1,
+      "mandatory_intermediate_nodes": [
+        "hub"
+      ]
+    },
+    {
+      "site_id": "west",
+      "reachable_from_vendor": true,
+      "hops_from_vendor": 2,
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "single_sourced_on_vendor": true,
+      "n_vendor_paths": 1,
+      "mandatory_intermediate_nodes": [
+        "hub"
+      ]
+    }
+  ],
+  "exposure_by_site": [
+    {
+      "site_id": "north",
+      "stock_units": 4,
+      "orders_due_units": 10,
+      "current_plan_units": 4,
+      "net_firm_need_units": 6,
+      "current_plan_gap_units": 2,
+      "current_plan_surplus_units": 0,
+      "stock_cover_ratio": 0.4,
+      "exposure_date": "2026-11-02",
+      "supply_receipt_date": "2026-11-01",
+      "single_sourced_on_vendor": true,
+      "path": "vendor-a -> hub -> north"
+    },
+    {
+      "site_id": "south",
+      "stock_units": 2,
+      "orders_due_units": 10,
+      "current_plan_units": 4,
+      "net_firm_need_units": 8,
+      "current_plan_gap_units": 4,
+      "current_plan_surplus_units": 0,
+      "stock_cover_ratio": 0.2,
+      "exposure_date": "2026-11-02",
+      "supply_receipt_date": "2026-11-01",
+      "single_sourced_on_vendor": true,
+      "path": "vendor-a -> hub -> south"
+    },
+    {
+      "site_id": "west",
+      "stock_units": 5,
+      "orders_due_units": 8,
+      "current_plan_units": 4,
+      "net_firm_need_units": 3,
+      "current_plan_gap_units": 0,
+      "current_plan_surplus_units": 1,
+      "stock_cover_ratio": 0.625,
+      "exposure_date": "2026-11-02",
+      "supply_receipt_date": "2026-11-01",
+      "single_sourced_on_vendor": true,
+      "path": "vendor-a -> hub -> west"
+    }
+  ],
+  "baseline_supply_units": 12,
+  "total_net_firm_need_units": 17,
+  "structural_gap_units_any_allocation": 5,
+  "extra_gap_from_equal_share_units": 1,
+  "timing": {
+    "as_of": "2026-10-26",
+    "receipt_on": "2026-11-01",
+    "need_by": "2026-11-02",
+    "buffer_days": 1,
+    "if_receipt_slips_past_need_by_gap_units": 17
+  }
+}

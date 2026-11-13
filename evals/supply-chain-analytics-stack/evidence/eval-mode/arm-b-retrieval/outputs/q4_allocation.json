@@ -1,0 +1,198 @@
+{
+ "backend": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP",
+ "seconds": 0.2848,
+ "status": "PROPOSED_FOR_REVIEW",
+ "supply_basis": "ASN rows with eta <= 2026-11-01, quantities per KCL-2026-118 and R1",
+ "supply_units": 390620,
+ "lp": {
+  "tier1_p1_firm": {
+   "solve_seconds": 0.0032,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": -489.40227777777795,
+   "n_vars": 72,
+   "n_constraints": 72,
+   "nnz": 108,
+   "arrays": "outputs/lp_base_tier1_p1_firm.npz",
+   "allocated_units": 489,
+   "need_units": 1114
+  },
+  "tier2_other_firm": {
+   "solve_seconds": 0.0011,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": -2292.333948275852,
+   "n_vars": 455,
+   "n_constraints": 455,
+   "nnz": 696,
+   "arrays": "outputs/lp_base_tier2_other_firm.npz",
+   "allocated_units": 2290,
+   "need_units": 6942
+  },
+  "tier3_forecast_cover": {
+   "solve_seconds": 0.0114,
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": -81905.44927697843,
+   "n_vars": 8294,
+   "n_constraints": 8294,
+   "nnz": 16833,
+   "arrays": "outputs/lp_base_tier3_forecast_cover.npz",
+   "allocated_units": 81866,
+   "need_units": 241592
+  },
+  "tier4_prorata_forecast": {
+   "method": "closed-form pro rata to forecast, floor + largest remainder",
+   "allocated_units": 287048,
+   "enabled": true
+  }
+ },
+ "verification": {
+  "supply_respected": true,
+  "integer": true,
+  "nonneg": true,
+  "tier_bounds": true,
+  "no_alloc_without_supply": true,
+  "priority_order_respected": true,
+  "all_supply_allocated_where_carried": 18927,
+  "tier3_max_abs_dev_from_proportional_closed_form": 0.626,
+  "all_pass": true
+ },
+ "evaluation": {
+  "proposed": {
+   "allocated_units": 371693,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27387,
+   "firm_coverage_pct": 83.84,
+   "firm_short_units": 5277,
+   "firm_short_site_items": 173,
+   "sites_with_firm_short": 80,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 478747,
+   "fcst_wk_coverage_pct": 75.21,
+   "site_items_projected_stockout_in_need_by_week": 3830,
+   "units_to_site_items_with_no_firm_or_fcst_need": 110603
+  },
+  "current_rule_on_revised_supply": {
+   "allocated_units": 371997,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27302,
+   "firm_coverage_pct": 83.58,
+   "firm_short_units": 5362,
+   "firm_short_site_items": 183,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 470887,
+   "fcst_wk_coverage_pct": 73.97,
+   "site_items_projected_stockout_in_need_by_week": 4023,
+   "units_to_site_items_with_no_firm_or_fcst_need": 155861
+  },
+  "plan_as_released_on_paper": {
+   "allocated_units": 475342,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27307,
+   "firm_coverage_pct": 83.6,
+   "firm_short_units": 5357,
+   "firm_short_site_items": 181,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 473452,
+   "fcst_wk_coverage_pct": 74.38,
+   "site_items_projected_stockout_in_need_by_week": 3936,
+   "units_to_site_items_with_no_firm_or_fcst_need": 196797
+  }
+ },
+ "material_differences_vs_current_rule(|delta|>=5 units)": 2971,
+ "unallocated_units_held_at_hub": 18927,
+ "by_hub_family": {
+  "Central hub 6": {
+   "CABLE": 3549,
+   "CTRL": 3439,
+   "DRIVE": 4958,
+   "FRAME": 3250,
+   "HUB": 4577,
+   "MOUNT": 1940,
+   "PANEL": 4052,
+   "SENSOR": 4296
+  },
+  "Midwest hub 3": {
+   "CABLE": 2804,
+   "CTRL": 1879,
+   "DRIVE": 2805,
+   "FRAME": 17222,
+   "HUB": 4207,
+   "MOUNT": 1751,
+   "PANEL": 5294,
+   "SENSOR": 17593
+  },
+  "Northeast hub 1": {
+   "CABLE": 2888,
+   "CTRL": 3577,
+   "DRIVE": 2621,
+   "FRAME": 18050,
+   "HUB": 3355,
+   "MOUNT": 2339,
+   "PANEL": 4760,
+   "SENSOR": 16449
+  },
+  "Northeast hub 7": {
+   "CABLE": 3768,
+   "CTRL": 4857,
+   "DRIVE": 4424,
+   "FRAME": 3757,
+   "HUB": 3404,
+   "MOUNT": 3197,
+   "PANEL": 3258,
+   "SENSOR": 2683
+  },
+  "Northwest hub 5": {
+   "CABLE": 3535,
+   "CTRL": 3206,
+   "DRIVE": 2325,
+   "FRAME": 21828,
+   "HUB": 3940,
+   "MOUNT": 1898,
+   "PANEL": 5217,
+   "SENSOR": 21463
+  },
+  "Southeast hub 2": {
+   "CABLE": 3685,
+   "CTRL": 3380,
+   "DRIVE": 3855,
+   "FRAME": 18427,
+   "HUB": 4447,
+   "MOUNT": 4572,
+   "PANEL": 5104,
+   "SENSOR": 15675
+  },
+  "Southeast hub 8": {
+   "CABLE": 3936,
+   "CTRL": 3827,
+   "DRIVE": 3403,
+   "FRAME": 2786,
+   "HUB": 4284,
+   "MOUNT": 4420,
+   "PANEL": 2034,
+   "SENSOR": 4404
+  },
+  "Southwest hub 4": {
+   "CABLE": 1409,
+   "CTRL": 4547,
+   "DRIVE": 2894,
+   "FRAME": 18414,
+   "HUB": 2866,
+   "MOUNT": 3067,
+   "PANEL": 2896,
+   "SENSOR": 16946
+  }
+ }
+}

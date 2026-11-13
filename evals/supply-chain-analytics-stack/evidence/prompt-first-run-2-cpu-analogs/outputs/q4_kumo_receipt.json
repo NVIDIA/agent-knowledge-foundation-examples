@@ -1,0 +1,94 @@
+{
+  "backend": "Kumo relational (hosted NVIDIA API Catalog, kumo-relational-client CPU client)",
+  "generated_at": "2026-10-27T17:53:06+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/Documents/nvidia-libraries/.envs/kumo-latest/bin/python",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "assumption_period_calendar": {
+    "1": "2026-10-11",
+    "2": "2026-10-18",
+    "3": "2026-10-25"
+  },
+  "credential_env": "NV_DEV_KEY",
+  "credential_recorded": false,
+  "task_type": "regression",
+  "entity_table": "sites",
+  "runs": [
+    {
+      "run": "backtest_predict_period3",
+      "graph_cutoff": "2026-10-18",
+      "graph_demand_rows": 6,
+      "context_rows": 3,
+      "context_sha256": "0ced371c056c78b8ea050ae2a9d5aaa984b6c33dfc75522495f01022ee7b598b",
+      "predict_sha256": "728f487eeb073067575a8a092be344bd33e2472b37842703bdbb4a0a610c191a",
+      "status": "pass",
+      "predictions": [
+        {
+          "site": "north",
+          "prediction_items": 7.824780464172363
+        },
+        {
+          "site": "south",
+          "prediction_items": 7.002650737762451
+        },
+        {
+          "site": "west",
+          "prediction_items": 7.005758285522461
+        }
+      ],
+      "abs_error": {
+        "north": 3.1752195358276367,
+        "south": 1.9973492622375488,
+        "west": 0.9942417144775391
+      },
+      "mae_items": 2.055603504180908,
+      "latency_seconds": 0.407
+    },
+    {
+      "run": "forecast_next_period",
+      "graph_cutoff": "2026-10-25",
+      "graph_demand_rows": 9,
+      "context_rows": 6,
+      "context_sha256": "618ed3adfa3b67de510174db8ef96b1dc23181df2a3241958de3f74f1fe86b15",
+      "predict_sha256": "e76a5ee9ec534177dbfcd24e95ef4eb35fca54d7fec3027880ede26f57dd8bff",
+      "status": "pass",
+      "predictions": [
+        {
+          "site": "north",
+          "prediction_items": 10.988655090332031
+        },
+        {
+          "site": "south",
+          "prediction_items": 10.56064224243164
+        },
+        {
+          "site": "west",
+          "prediction_items": 8.310224533081055
+        }
+      ],
+      "latency_seconds": 0.313
+    }
+  ],
+  "client_version": "1.0.2",
+  "hosted_calls": [
+    {
+      "request_bytes": 3289,
+      "status": 200,
+      "latency_seconds": 0.352913,
+      "request_id": "56a8112c-c227-4f6e-83f9-6415e353cfcb"
+    },
+    {
+      "request_bytes": 3964,
+      "status": 200,
+      "latency_seconds": 0.293067,
+      "request_id": "db6fcbe8-06aa-4a66-9a02-ff564b32e8a5"
+    }
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q3_exposure_by_site.csv",
+ "rows": 83,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.269,
+ "cpu_control": true
+}

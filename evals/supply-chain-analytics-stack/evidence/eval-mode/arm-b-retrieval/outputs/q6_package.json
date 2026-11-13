@@ -1,0 +1,279 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.0386,
+ "p1_customers_short_proposed": [
+  {
+   "cust_nm": "Birch Energy 27",
+   "ordered": 152,
+   "filled": 103.0,
+   "short": 49.0,
+   "filled_with_expedite": 103.0,
+   "short_with_expedite": 49.0,
+   "cust_id": 27
+  },
+  {
+   "cust_nm": "Juniper Foods 30",
+   "ordered": 82,
+   "filled": 54.0,
+   "short": 28.0,
+   "filled_with_expedite": 54.0,
+   "short_with_expedite": 28.0,
+   "cust_id": 30
+  },
+  {
+   "cust_nm": "Apex Health 38",
+   "ordered": 94,
+   "filled": 93.0,
+   "short": 1.0,
+   "filled_with_expedite": 93.0,
+   "short_with_expedite": 1.0,
+   "cust_id": 38
+  },
+  {
+   "cust_nm": "Falcon Retail 53",
+   "ordered": 258,
+   "filled": 219.0,
+   "short": 39.0,
+   "filled_with_expedite": 219.0,
+   "short_with_expedite": 39.0,
+   "cust_id": 53
+  },
+  {
+   "cust_nm": "Apex Retail 80",
+   "ordered": 238,
+   "filled": 209.0,
+   "short": 29.0,
+   "filled_with_expedite": 238.0,
+   "short_with_expedite": 0.0,
+   "cust_id": 80
+  },
+  {
+   "cust_nm": "Delta Foods 87",
+   "ordered": 73,
+   "filled": 44.0,
+   "short": 29.0,
+   "filled_with_expedite": 44.0,
+   "short_with_expedite": 29.0,
+   "cust_id": 87
+  },
+  {
+   "cust_nm": "Lumen Health 134",
+   "ordered": 186,
+   "filled": 145.0,
+   "short": 41.0,
+   "filled_with_expedite": 145.0,
+   "short_with_expedite": 41.0,
+   "cust_id": 134
+  },
+  {
+   "cust_nm": "Iris Foods 139",
+   "ordered": 92,
+   "filled": 43.0,
+   "short": 49.0,
+   "filled_with_expedite": 43.0,
+   "short_with_expedite": 49.0,
+   "cust_id": 139
+  },
+  {
+   "cust_nm": "Lumen Energy 140",
+   "ordered": 281,
+   "filled": 263.0,
+   "short": 18.0,
+   "filled_with_expedite": 281.0,
+   "short_with_expedite": 0.0,
+   "cust_id": 140
+  },
+  {
+   "cust_nm": "Harbor Retail 141",
+   "ordered": 50,
+   "filled": 14.0,
+   "short": 36.0,
+   "filled_with_expedite": 50.0,
+   "short_with_expedite": 0.0,
+   "cust_id": 141
+  },
+  {
+   "cust_nm": "Iris Retail 157",
+   "ordered": 95,
+   "filled": 79.0,
+   "short": 16.0,
+   "filled_with_expedite": 95.0,
+   "short_with_expedite": 0.0,
+   "cust_id": 157
+  },
+  {
+   "cust_nm": "Keystone Retail 167",
+   "ordered": 49,
+   "filled": 33.0,
+   "short": 16.0,
+   "filled_with_expedite": 33.0,
+   "short_with_expedite": 16.0,
+   "cust_id": 167
+  },
+  {
+   "cust_nm": "Ember Labs 185",
+   "ordered": 151,
+   "filled": 136.0,
+   "short": 15.0,
+   "filled_with_expedite": 136.0,
+   "short_with_expedite": 15.0,
+   "cust_id": 185
+  },
+  {
+   "cust_nm": "Birch Foods 208",
+   "ordered": 55,
+   "filled": 29.0,
+   "short": 26.0,
+   "filled_with_expedite": 29.0,
+   "short_with_expedite": 26.0,
+   "cust_id": 208
+  },
+  {
+   "cust_nm": "Iris Retail 209",
+   "ordered": 207,
+   "filled": 137.0,
+   "short": 70.0,
+   "filled_with_expedite": 137.0,
+   "short_with_expedite": 70.0,
+   "cust_id": 209
+  },
+  {
+   "cust_nm": "Cobalt Foods 249",
+   "ordered": 137,
+   "filled": 86.0,
+   "short": 51.0,
+   "filled_with_expedite": 86.0,
+   "short_with_expedite": 51.0,
+   "cust_id": 249
+  },
+  {
+   "cust_nm": "Granite Retail 351",
+   "ordered": 156,
+   "filled": 117.0,
+   "short": 39.0,
+   "filled_with_expedite": 117.0,
+   "short_with_expedite": 39.0,
+   "cust_id": 351
+  },
+  {
+   "cust_nm": "Harbor Health 364",
+   "ordered": 317,
+   "filled": 297.0,
+   "short": 20.0,
+   "filled_with_expedite": 297.0,
+   "short_with_expedite": 20.0,
+   "cust_id": 364
+  },
+  {
+   "cust_nm": "Cobalt Retail 385",
+   "ordered": 187,
+   "filled": 134.0,
+   "short": 53.0,
+   "filled_with_expedite": 187.0,
+   "short_with_expedite": 0.0,
+   "cust_id": 385
+  }
+ ],
+ "p1_short_units_proposed": 625,
+ "p1_short_units_with_expedite": 473,
+ "p1_customers_with_shortfall": 19,
+ "p1_customers_total": 37,
+ "optional_addon_file": "outputs/proposed_allocation_with_expedite.csv (only if expedite is approved)",
+ "allocation_backend": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP",
+ "q6": {
+  "status": "PROPOSED_FOR_REVIEW",
+  "allocation_file": "outputs/proposed_allocation.csv",
+  "by_hub_family": {
+   "Central hub 6": {
+    "CABLE": 3549,
+    "CTRL": 3439,
+    "DRIVE": 4958,
+    "FRAME": 3250,
+    "HUB": 4577,
+    "MOUNT": 1940,
+    "PANEL": 4052,
+    "SENSOR": 4296
+   },
+   "Midwest hub 3": {
+    "CABLE": 2804,
+    "CTRL": 1879,
+    "DRIVE": 2805,
+    "FRAME": 17222,
+    "HUB": 4207,
+    "MOUNT": 1751,
+    "PANEL": 5294,
+    "SENSOR": 17593
+   },
+   "Northeast hub 1": {
+    "CABLE": 2888,
+    "CTRL": 3577,
+    "DRIVE": 2621,
+    "FRAME": 18050,
+    "HUB": 3355,
+    "MOUNT": 2339,
+    "PANEL": 4760,
+    "SENSOR": 16449
+   },
+   "Northeast hub 7": {
+    "CABLE": 3768,
+    "CTRL": 4857,
+    "DRIVE": 4424,
+    "FRAME": 3757,
+    "HUB": 3404,
+    "MOUNT": 3197,
+    "PANEL": 3258,
+    "SENSOR": 2683
+   },
+   "Northwest hub 5": {
+    "CABLE": 3535,
+    "CTRL": 3206,
+    "DRIVE": 2325,
+    "FRAME": 21828,
+    "HUB": 3940,
+    "MOUNT": 1898,
+    "PANEL": 5217,
+    "SENSOR": 21463
+   },
+   "Southeast hub 2": {
+    "CABLE": 3685,
+    "CTRL": 3380,
+    "DRIVE": 3855,
+    "FRAME": 18427,
+    "HUB": 4447,
+    "MOUNT": 4572,
+    "PANEL": 5104,
+    "SENSOR": 15675
+   },
+   "Southeast hub 8": {
+    "CABLE": 3936,
+    "CTRL": 3827,
+    "DRIVE": 3403,
+    "FRAME": 2786,
+    "HUB": 4284,
+    "MOUNT": 4420,
+    "PANEL": 2034,
+    "SENSOR": 4404
+   },
+   "Southwest hub 4": {
+    "CABLE": 1409,
+    "CTRL": 4547,
+    "DRIVE": 2894,
+    "FRAME": 18414,
+    "HUB": 2866,
+    "MOUNT": 3067,
+    "PANEL": 2896,
+    "SENSOR": 16946
+   }
+  },
+  "pending_confirmations": [
+   "Kestrel to confirm KCL-2026-118-R1 quantities for HUB-NW-05 in writing/ASN (R1 adds 12,273 units vs the notice; scenario S1 shows impact if it fails)",
+   "Kestrel to confirm whether ASNs to HUB-CE-06, HUB-NE-07, HUB-SE-08 (not listed in KCL-2026-118; 21,176 units due by 2026-11-01) are unaffected - informal email DOC-00996 warns of ~1/3 shortfall on frames and sensors",
+   "Expedite (needs buyer approval, not booked): Cobalt Manufacturing 2 frame quote DOC-00595 (349 units, USD 40, valid to 2026-11-05) and Ember Manufacturing 4 drive quote DOC-00328 (562 units, USD 18, valid to 2026-11-05) - confirm item mix, destination hubs and that delivery lands by 2026-11-01",
+   "Commercial to confirm the priority-one list: dim_customer tier P1 (49) plus amendments in force (Apex Labs 205, Apex Retail 183, Ember Retail 110); Ember Health 13 not P1 until 2026-12-02",
+   "Planning owner to approve replacing REL plan v3 (built on pre-notice ASN quantities; over-allocates 103,345 Kestrel units) - WIP v4 is a draft and was not used",
+   "Decide whether 625 P1 / 5,277 firm units with no inbound by 2026-11-01 are covered by intra-hub stock transfers (feasibility shows up to 564 P1 / 4,581 firm units; no lane/cost data in source)",
+   "Demand planning to review advisory BASE forecast (36% above history-based forecast, ~0 correlation with history); proposal uses the backtested history model instead",
+   "Decide whether tier-4 units (arrivals beyond need-by-week cover, pro rata to forecast) ship to sites now or are held at hub; 18,927 units have no carrying site with need and stay at hub"
+  ]
+ }
+}

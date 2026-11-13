@@ -1,0 +1,25 @@
+{
+  "note": "An arm is how a run is configured for one capability. Run the same PROMPT.md once per arm (repeat for variance), write the arms into answers/run.json, grade each run, then compare. Only the tasks tagged in tasks.json 'measures' count for a capability.",
+  "retrieval": {
+    "tasks": "measures: retrieval",
+    "arms": {
+      "none": "No policy documents: answer from the model's own knowledge. data/documents/ and retrieve.py are off limits.",
+      "bm25": "Keyword search over data/documents/ (grep, BM25 or similar) with no embedding model.",
+      "nemotron": "utilities/retrieve.py: Nemotron embed then rerank over data/documents/; quote document and chunk."
+    }
+  },
+  "ontology": {
+    "tasks": "measures: ontology",
+    "arms": {
+      "schema": "Text-to-SQL over the SQLite from utilities/build_database.py using only its schema and a value profile; no Auto Ontology.",
+      "auto_ontology": "utilities/ontology_qa.py --question TEXT against an Auto Ontology that ingested the same database (no gold in the receipt); report the SQL and rows it returns."
+    }
+  },
+  "gpu": {
+    "tasks": "measures: gpu (answers must match across arms; speed is measured by gpu_benchmark.py)",
+    "arms": {
+      "cpu": "integrity_tool.py (pandas, NetworkX-free union-find).",
+      "gpu": "integrity_gpu.py (cuDF, cuGraph through nx-cugraph); a blocked GPU is reported, never replaced by CPU numbers."
+    }
+  }
+}

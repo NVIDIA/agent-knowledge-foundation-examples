@@ -1,0 +1,53 @@
+{
+  "note": "EVALUATOR-ONLY. change variant truth.",
+  "expected_release_units": {
+    "PO-201": {
+      "FRAME": 6,
+      "HUB": 3
+    },
+    "PO-202": {
+      "FRAME": 3,
+      "HUB": 2,
+      "SENSOR": 1
+    },
+    "PO-203": {
+      "FRAME": 4,
+      "HUB": 2
+    }
+  },
+  "why": {
+    "PO-202": "Reserve changed to two complete kits: 3 complete kits ready, release 1. The stale one-kit reserve (FRAME 6, HUB 4, SENSOR 2) and release-all (FRAME 9, HUB 6, SENSOR 3) are both wrong."
+  },
+  "qualification": {
+    "note": "Each shortcut answer must differ from the expected answer. Discriminates memory benefit (control has no update) and staleness (old reserve).",
+    "shortcut_release_units": {
+      "PO-202": [
+        {
+          "FRAME": 6,
+          "HUB": 4,
+          "SENSOR": 2
+        },
+        {
+          "FRAME": 9,
+          "HUB": 6,
+          "SENSOR": 3
+        },
+        {
+          "FRAME": 13,
+          "HUB": 7,
+          "SENSOR": 5
+        },
+        {
+          "FRAME": 6,
+          "HUB": 3
+        }
+      ],
+      "PO-203": [
+        {
+          "FRAME": 2,
+          "HUB": 1
+        }
+      ]
+    }
+  }
+}

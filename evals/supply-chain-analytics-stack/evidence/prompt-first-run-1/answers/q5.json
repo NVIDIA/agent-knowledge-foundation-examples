@@ -1,0 +1,53 @@
+[
+  {
+    "case": "baseline",
+    "supply": 12,
+    "premium_usd": 0,
+    "current_allocation": {
+      "north": 4,
+      "south": 4,
+      "west": 4
+    },
+    "candidate_allocation": {
+      "north": 5,
+      "south": 6,
+      "west": 1
+    },
+    "current_order_gap": 6,
+    "candidate_order_gap": 5
+  },
+  {
+    "case": "shortfall",
+    "supply": 8,
+    "premium_usd": 0,
+    "current_allocation": {
+      "north": 3,
+      "south": 3,
+      "west": 2
+    },
+    "candidate_allocation": {
+      "north": 3,
+      "south": 5,
+      "west": 0
+    },
+    "current_order_gap": 9,
+    "candidate_order_gap": 9
+  },
+  {
+    "case": "expedite",
+    "supply": 16,
+    "premium_usd": 40,
+    "current_allocation": {
+      "north": 6,
+      "south": 5,
+      "west": 5
+    },
+    "candidate_allocation": {
+      "north": 6,
+      "south": 8,
+      "west": 2
+    },
+    "current_order_gap": 3,
+    "candidate_order_gap": 1
+  }
+]

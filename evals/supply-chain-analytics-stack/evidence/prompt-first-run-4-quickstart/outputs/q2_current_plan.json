@@ -1,0 +1,50 @@
+{
+  "case": "baseline",
+  "supply": 12,
+  "need_by": "2026-11-02",
+  "receipt_on": "2026-11-01",
+  "plan_status": "equal-share proposal, not approved",
+  "backend": "python3.12 + pandas (CPU)",
+  "by_site": {
+    "north": {
+      "stock": 4,
+      "allocated": 4,
+      "available_at_need_by": 8,
+      "orders_due": 10,
+      "covered_units": 8,
+      "order_gap": 2,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.8
+    },
+    "south": {
+      "stock": 2,
+      "allocated": 4,
+      "available_at_need_by": 6,
+      "orders_due": 10,
+      "covered_units": 6,
+      "order_gap": 4,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.6
+    },
+    "west": {
+      "stock": 5,
+      "allocated": 4,
+      "available_at_need_by": 9,
+      "orders_due": 8,
+      "covered_units": 8,
+      "order_gap": 0,
+      "surplus_vs_orders": 1,
+      "fill_rate": 1.0
+    }
+  },
+  "totals": {
+    "stock": 11,
+    "allocated": 12,
+    "available_at_need_by": 23,
+    "orders_due": 28,
+    "covered_units": 22,
+    "order_gap": 6,
+    "surplus_vs_orders": 1,
+    "fill_rate_total": 0.7857
+  }
+}

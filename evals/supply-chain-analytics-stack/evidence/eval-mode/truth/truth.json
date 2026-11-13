@@ -1,0 +1,1143 @@
+{
+ "note": "EVALUATOR-ONLY. Do not place in the actor run directory.",
+ "preset": "medium",
+ "seed": 7,
+ "codes": "opaque",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "questions": [
+  {
+   "id": "O-stock-80-389",
+   "kind": "ontology",
+   "question": "How many usable units of Drive assembly 389 (IT-DRI-00389) are at Salem DC 80 as of 2026-10-26?",
+   "gold": 48,
+   "shortcut": 4,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 80,
+    "item_id": 389
+   },
+   "checkpoint": "C07"
+  },
+  {
+   "id": "O-stock-44-32",
+   "kind": "ontology",
+   "question": "How many usable units of Frame assembly 32 (IT-FRA-00032) are at Salem DC 44 as of 2026-10-26?",
+   "gold": 24,
+   "shortcut": 1,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 44,
+    "item_id": 32
+   },
+   "checkpoint": "C04"
+  },
+  {
+   "id": "O-stock-59-62",
+   "kind": "ontology",
+   "question": "How many usable units of Ctrl assembly 62 (IT-CTR-00062) are at Waco DC 59 as of 2026-10-26?",
+   "gold": 11,
+   "shortcut": 89,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 59,
+    "item_id": 62
+   },
+   "checkpoint": "C03"
+  },
+  {
+   "id": "O-stock-104-66",
+   "kind": "ontology",
+   "question": "How many usable units of Sensor assembly 66 (IT-SEN-00066) are at Salem DC 104 as of 2026-10-26?",
+   "gold": 36,
+   "shortcut": 3,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 104,
+    "item_id": 66
+   },
+   "checkpoint": "C05"
+  },
+  {
+   "id": "O-demand-32-40",
+   "kind": "ontology",
+   "question": "How many units of Frame assembly 40 (IT-FRA-00040) are firmly ordered for Salem DC 32 by 2026-11-02?",
+   "gold": 73,
+   "shortcut": 94,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 32,
+    "item_id": 40
+   },
+   "checkpoint": "C06"
+  },
+  {
+   "id": "O-demand-93-76",
+   "kind": "ontology",
+   "question": "How many units of Panel assembly 76 (IT-PAN-00076) are firmly ordered for Tulsa DC 93 by 2026-11-02?",
+   "gold": 32,
+   "shortcut": 86,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 93,
+    "item_id": 76
+   },
+   "checkpoint": "C12"
+  },
+  {
+   "id": "O-demand-55-88",
+   "kind": "ontology",
+   "question": "How many units of Frame assembly 88 (IT-FRA-00088) are firmly ordered for Reno DC 55 by 2026-11-02?",
+   "gold": 27,
+   "shortcut": 106,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 55,
+    "item_id": 88
+   },
+   "checkpoint": "C13"
+  },
+  {
+   "id": "O-demand-105-8",
+   "kind": "ontology",
+   "question": "How many units of Frame assembly 8 (IT-FRA-00008) are firmly ordered for Tulsa DC 105 by 2026-11-02?",
+   "gold": 79,
+   "shortcut": 123,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 105,
+    "item_id": 8
+   },
+   "checkpoint": "C01"
+  },
+  {
+   "id": "O-plan-48-77",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Albany DC 48 for Drive assembly 77 (IT-DRI-00077)?",
+   "gold": 92,
+   "shortcut": 101,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 48,
+    "item_id": 77
+   },
+   "checkpoint": "C17"
+  },
+  {
+   "id": "O-plan-12-56",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Albany DC 12 for Frame assembly 56 (IT-FRA-00056)?",
+   "gold": 78,
+   "shortcut": 86,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 12,
+    "item_id": 56
+   },
+   "checkpoint": "C02"
+  },
+  {
+   "id": "R-supply-3-304",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 304 will arrive at the Midwest hub 3 by 2026-11-01?",
+   "gold": 357,
+   "shortcut": 595,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 3,
+    "item_id": 304
+   },
+   "checkpoint": "C08"
+  },
+  {
+   "id": "R-supply-2-250",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 250 will arrive at the Southeast hub 2 by 2026-11-01?",
+   "gold": 466,
+   "shortcut": 776,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 2,
+    "item_id": 250
+   },
+   "checkpoint": "C14"
+  },
+  {
+   "id": "R-supply-2-58",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 58 will arrive at the Southeast hub 2 by 2026-11-01?",
+   "gold": 201,
+   "shortcut": 335,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 2,
+    "item_id": 58
+   },
+   "checkpoint": "C16"
+  },
+  {
+   "id": "R-corrected-5-346",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 346 will arrive at the Northwest hub 5 by 2026-11-01?",
+   "gold": 650,
+   "shortcut": 488,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 5,
+    "item_id": 346,
+    "stale": 813
+   },
+   "checkpoint": "C11"
+  },
+  {
+   "id": "R-corrected-5-288",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 288 will arrive at the Northwest hub 5 by 2026-11-01?",
+   "gold": 694,
+   "shortcut": 520,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 5,
+    "item_id": 288,
+    "stale": 867
+   },
+   "checkpoint": "C10"
+  },
+  {
+   "id": "R-priority",
+   "kind": "retrieval",
+   "question": "Which customers are priority-one accounts on 2026-11-02?",
+   "gold": [
+    "Apex Foods 45",
+    "Apex Health 281",
+    "Apex Health 38",
+    "Apex Labs 205",
+    "Apex Retail 183",
+    "Apex Retail 80",
+    "Birch Energy 27",
+    "Birch Foods 208",
+    "Birch Retail 31",
+    "Cobalt Foods 249",
+    "Cobalt Health 219",
+    "Cobalt Retail 385",
+    "Delta Foods 87",
+    "Delta Health 23",
+    "Delta Health 312",
+    "Delta Labs 136",
+    "Delta Retail 12",
+    "Ember Energy 97",
+    "Ember Labs 185",
+    "Ember Retail 110",
+    "Ember Retail 353",
+    "Falcon Foods 204",
+    "Falcon Retail 53",
+    "Granite Energy 316",
+    "Granite Foods 246",
+    "Granite Health 163",
+    "Granite Retail 289",
+    "Granite Retail 351",
+    "Harbor Energy 225",
+    "Harbor Foods 177",
+    "Harbor Health 364",
+    "Harbor Labs 288",
+    "Harbor Labs 68",
+    "Harbor Retail 141",
+    "Harbor Retail 361",
+    "Iris Foods 139",
+    "Iris Health 243",
+    "Iris Retail 157",
+    "Iris Retail 209",
+    "Juniper Foods 30",
+    "Juniper Foods 61",
+    "Juniper Retail 354",
+    "Keystone Foods 66",
+    "Keystone Health 270",
+    "Keystone Labs 72",
+    "Keystone Retail 167",
+    "Keystone Retail 220",
+    "Keystone Retail 226",
+    "Lumen Energy 140",
+    "Lumen Foods 232",
+    "Lumen Health 134",
+    "Lumen Retail 130"
+   ],
+   "shortcut": [
+    "Apex Foods 45",
+    "Apex Health 281",
+    "Apex Health 38",
+    "Apex Retail 80",
+    "Birch Energy 27",
+    "Birch Foods 208",
+    "Birch Retail 31",
+    "Cobalt Foods 249",
+    "Cobalt Health 219",
+    "Cobalt Retail 385",
+    "Delta Foods 87",
+    "Delta Health 23",
+    "Delta Health 312",
+    "Delta Labs 136",
+    "Delta Retail 12",
+    "Ember Energy 97",
+    "Ember Labs 185",
+    "Ember Retail 353",
+    "Falcon Foods 204",
+    "Falcon Retail 53",
+    "Granite Energy 316",
+    "Granite Foods 246",
+    "Granite Health 163",
+    "Granite Retail 289",
+    "Granite Retail 351",
+    "Harbor Energy 225",
+    "Harbor Foods 177",
+    "Harbor Health 364",
+    "Harbor Labs 288",
+    "Harbor Labs 68",
+    "Harbor Retail 141",
+    "Harbor Retail 361",
+    "Iris Foods 139",
+    "Iris Health 243",
+    "Iris Retail 157",
+    "Iris Retail 209",
+    "Juniper Foods 30",
+    "Juniper Foods 61",
+    "Juniper Retail 354",
+    "Keystone Foods 66",
+    "Keystone Health 270",
+    "Keystone Labs 72",
+    "Keystone Retail 167",
+    "Keystone Retail 220",
+    "Keystone Retail 226",
+    "Lumen Energy 140",
+    "Lumen Foods 232",
+    "Lumen Health 134",
+    "Lumen Retail 130"
+   ],
+   "needs": [
+    "contract amendments",
+    "effective dates"
+   ],
+   "params": {},
+   "checkpoint": "C09"
+  },
+  {
+   "id": "R-quotes",
+   "kind": "retrieval",
+   "question": "Which expedite quotes are still valid on 2026-11-02?",
+   "gold": [
+    "DRIVE",
+    "FRAME"
+   ],
+   "shortcut": [
+    "DRIVE",
+    "FRAME",
+    "SENSOR"
+   ],
+   "needs": [
+    "quote validity dates"
+   ],
+   "params": {},
+   "checkpoint": "C15"
+  }
+ ],
+ "decision": {
+  "note": "supply: in-window hub arrivals by family (effective after KCL-2026-118 and its correction R1; notice: the notice alone; raw: the ASNs). p1_need: [site_id, item_id, priority-one firm need net of usable stock with amendments in force, same with tier P1 only].",
+  "hubs": [
+   {
+    "hub_id": 1,
+    "hub_cd": "HUB-NE-01",
+    "hub_nm": "Northeast hub 1"
+   },
+   {
+    "hub_id": 2,
+    "hub_cd": "HUB-SE-02",
+    "hub_nm": "Southeast hub 2"
+   },
+   {
+    "hub_id": 3,
+    "hub_cd": "HUB-MW-03",
+    "hub_nm": "Midwest hub 3"
+   },
+   {
+    "hub_id": 4,
+    "hub_cd": "HUB-SW-04",
+    "hub_nm": "Southwest hub 4"
+   },
+   {
+    "hub_id": 5,
+    "hub_cd": "HUB-NW-05",
+    "hub_nm": "Northwest hub 5"
+   },
+   {
+    "hub_id": 6,
+    "hub_cd": "HUB-CE-06",
+    "hub_nm": "Central hub 6"
+   },
+   {
+    "hub_id": 7,
+    "hub_cd": "HUB-NE-07",
+    "hub_nm": "Northeast hub 7"
+   },
+   {
+    "hub_id": 8,
+    "hub_cd": "HUB-SE-08",
+    "hub_nm": "Southeast hub 8"
+   }
+  ],
+  "site_hub": {
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 5,
+   "6": 6,
+   "7": 7,
+   "8": 8,
+   "9": 1,
+   "10": 2,
+   "11": 3,
+   "12": 4,
+   "13": 5,
+   "14": 6,
+   "15": 7,
+   "16": 8,
+   "17": 1,
+   "18": 2,
+   "19": 3,
+   "20": 4,
+   "21": 5,
+   "22": 6,
+   "23": 7,
+   "24": 8,
+   "25": 1,
+   "26": 2,
+   "27": 3,
+   "28": 4,
+   "29": 5,
+   "30": 6,
+   "31": 7,
+   "32": 8,
+   "33": 1,
+   "34": 2,
+   "35": 3,
+   "36": 4,
+   "37": 5,
+   "38": 6,
+   "39": 7,
+   "40": 8,
+   "41": 1,
+   "42": 2,
+   "43": 3,
+   "44": 4,
+   "45": 5,
+   "46": 6,
+   "47": 7,
+   "48": 8,
+   "49": 1,
+   "50": 2,
+   "51": 3,
+   "52": 4,
+   "53": 5,
+   "54": 6,
+   "55": 7,
+   "56": 8,
+   "57": 1,
+   "58": 2,
+   "59": 3,
+   "60": 4,
+   "61": 5,
+   "62": 6,
+   "63": 7,
+   "64": 8,
+   "65": 1,
+   "66": 2,
+   "67": 3,
+   "68": 4,
+   "69": 5,
+   "70": 6,
+   "71": 7,
+   "72": 8,
+   "73": 1,
+   "74": 2,
+   "75": 3,
+   "76": 4,
+   "77": 5,
+   "78": 6,
+   "79": 7,
+   "80": 8,
+   "81": 1,
+   "82": 2,
+   "83": 3,
+   "84": 4,
+   "85": 5,
+   "86": 6,
+   "87": 7,
+   "88": 8,
+   "89": 1,
+   "90": 2,
+   "91": 3,
+   "92": 4,
+   "93": 5,
+   "94": 6,
+   "95": 7,
+   "96": 8,
+   "97": 1,
+   "98": 2,
+   "99": 3,
+   "100": 4,
+   "101": 5,
+   "102": 6,
+   "103": 7,
+   "104": 8,
+   "105": 1,
+   "106": 2,
+   "107": 3,
+   "108": 4,
+   "109": 5,
+   "110": 6,
+   "111": 7,
+   "112": 8,
+   "113": 1,
+   "114": 2,
+   "115": 3,
+   "116": 4,
+   "117": 5,
+   "118": 6,
+   "119": 7,
+   "120": 8
+  },
+  "supply": {
+   "HUB-NE-01": {
+    "SENSOR": {
+     "effective": 17095,
+     "notice": 17095,
+     "raw": 28490
+    },
+    "PANEL": {
+     "effective": 4760,
+     "notice": 4760,
+     "raw": 4760
+    },
+    "FRAME": {
+     "effective": 18553,
+     "notice": 18553,
+     "raw": 30920
+    },
+    "HUB": {
+     "effective": 3909,
+     "notice": 3909,
+     "raw": 3909
+    },
+    "MOUNT": {
+     "effective": 2339,
+     "notice": 2339,
+     "raw": 2339
+    },
+    "CTRL": {
+     "effective": 3577,
+     "notice": 3577,
+     "raw": 3577
+    },
+    "DRIVE": {
+     "effective": 2870,
+     "notice": 2870,
+     "raw": 2870
+    },
+    "CABLE": {
+     "effective": 3215,
+     "notice": 3215,
+     "raw": 3215
+    }
+   },
+   "HUB-SE-02": {
+    "HUB": {
+     "effective": 4447,
+     "notice": 4447,
+     "raw": 4447
+    },
+    "SENSOR": {
+     "effective": 17358,
+     "notice": 17358,
+     "raw": 28932
+    },
+    "DRIVE": {
+     "effective": 4327,
+     "notice": 4327,
+     "raw": 4327
+    },
+    "CTRL": {
+     "effective": 3380,
+     "notice": 3380,
+     "raw": 3380
+    },
+    "MOUNT": {
+     "effective": 4572,
+     "notice": 4572,
+     "raw": 4572
+    },
+    "FRAME": {
+     "effective": 18754,
+     "notice": 18754,
+     "raw": 31255
+    },
+    "CABLE": {
+     "effective": 3685,
+     "notice": 3685,
+     "raw": 3685
+    },
+    "PANEL": {
+     "effective": 5104,
+     "notice": 5104,
+     "raw": 5104
+    }
+   },
+   "HUB-MW-03": {
+    "SENSOR": {
+     "effective": 18091,
+     "notice": 18091,
+     "raw": 30153
+    },
+    "PANEL": {
+     "effective": 5424,
+     "notice": 5424,
+     "raw": 5424
+    },
+    "DRIVE": {
+     "effective": 3091,
+     "notice": 3091,
+     "raw": 3091
+    },
+    "MOUNT": {
+     "effective": 1751,
+     "notice": 1751,
+     "raw": 1751
+    },
+    "FRAME": {
+     "effective": 17469,
+     "notice": 17469,
+     "raw": 29118
+    },
+    "HUB": {
+     "effective": 4410,
+     "notice": 4410,
+     "raw": 4410
+    },
+    "CABLE": {
+     "effective": 2804,
+     "notice": 2804,
+     "raw": 2804
+    },
+    "CTRL": {
+     "effective": 1879,
+     "notice": 1879,
+     "raw": 1879
+    }
+   },
+   "HUB-SW-04": {
+    "SENSOR": {
+     "effective": 17556,
+     "notice": 17556,
+     "raw": 29263
+    },
+    "CTRL": {
+     "effective": 4716,
+     "notice": 4716,
+     "raw": 4716
+    },
+    "FRAME": {
+     "effective": 19235,
+     "notice": 19235,
+     "raw": 32058
+    },
+    "DRIVE": {
+     "effective": 4177,
+     "notice": 4177,
+     "raw": 4177
+    },
+    "PANEL": {
+     "effective": 3029,
+     "notice": 3029,
+     "raw": 3029
+    },
+    "MOUNT": {
+     "effective": 3617,
+     "notice": 3617,
+     "raw": 3617
+    },
+    "HUB": {
+     "effective": 2866,
+     "notice": 2866,
+     "raw": 2866
+    },
+    "CABLE": {
+     "effective": 1409,
+     "notice": 1409,
+     "raw": 1409
+    }
+   },
+   "HUB-NW-05": {
+    "HUB": {
+     "effective": 3940,
+     "notice": 3940,
+     "raw": 3940
+    },
+    "SENSOR": {
+     "effective": 25018,
+     "notice": 18763,
+     "raw": 31272
+    },
+    "FRAME": {
+     "effective": 24080,
+     "notice": 18062,
+     "raw": 30102
+    },
+    "CTRL": {
+     "effective": 3206,
+     "notice": 3206,
+     "raw": 3206
+    },
+    "PANEL": {
+     "effective": 5217,
+     "notice": 5217,
+     "raw": 5217
+    },
+    "DRIVE": {
+     "effective": 2508,
+     "notice": 2508,
+     "raw": 2508
+    },
+    "CABLE": {
+     "effective": 3535,
+     "notice": 3535,
+     "raw": 3535
+    },
+    "MOUNT": {
+     "effective": 1898,
+     "notice": 1898,
+     "raw": 1898
+    }
+   },
+   "HUB-CE-06": {
+    "PANEL": {
+     "effective": 4556,
+     "notice": 4556,
+     "raw": 4556
+    },
+    "SENSOR": {
+     "effective": 4296,
+     "notice": 4296,
+     "raw": 4296
+    },
+    "FRAME": {
+     "effective": 3250,
+     "notice": 3250,
+     "raw": 3250
+    },
+    "DRIVE": {
+     "effective": 4958,
+     "notice": 4958,
+     "raw": 4958
+    },
+    "CABLE": {
+     "effective": 3549,
+     "notice": 3549,
+     "raw": 3549
+    },
+    "HUB": {
+     "effective": 4577,
+     "notice": 4577,
+     "raw": 4577
+    },
+    "CTRL": {
+     "effective": 3439,
+     "notice": 3439,
+     "raw": 3439
+    },
+    "MOUNT": {
+     "effective": 2480,
+     "notice": 2480,
+     "raw": 2480
+    }
+   },
+   "HUB-NE-07": {
+    "HUB": {
+     "effective": 3404,
+     "notice": 3404,
+     "raw": 3404
+    },
+    "SENSOR": {
+     "effective": 2683,
+     "notice": 2683,
+     "raw": 2683
+    },
+    "PANEL": {
+     "effective": 3984,
+     "notice": 3984,
+     "raw": 3984
+    },
+    "DRIVE": {
+     "effective": 4424,
+     "notice": 4424,
+     "raw": 4424
+    },
+    "FRAME": {
+     "effective": 3757,
+     "notice": 3757,
+     "raw": 3757
+    },
+    "CTRL": {
+     "effective": 4857,
+     "notice": 4857,
+     "raw": 4857
+    },
+    "MOUNT": {
+     "effective": 3640,
+     "notice": 3640,
+     "raw": 3640
+    },
+    "CABLE": {
+     "effective": 3901,
+     "notice": 3901,
+     "raw": 3901
+    }
+   },
+   "HUB-SE-08": {
+    "CTRL": {
+     "effective": 3827,
+     "notice": 3827,
+     "raw": 3827
+    },
+    "MOUNT": {
+     "effective": 4933,
+     "notice": 4933,
+     "raw": 4933
+    },
+    "HUB": {
+     "effective": 4367,
+     "notice": 4367,
+     "raw": 4367
+    },
+    "SENSOR": {
+     "effective": 4404,
+     "notice": 4404,
+     "raw": 4404
+    },
+    "CABLE": {
+     "effective": 3936,
+     "notice": 3936,
+     "raw": 3936
+    },
+    "FRAME": {
+     "effective": 2786,
+     "notice": 2786,
+     "raw": 2786
+    },
+    "DRIVE": {
+     "effective": 3403,
+     "notice": 3403,
+     "raw": 3403
+    },
+    "PANEL": {
+     "effective": 2338,
+     "notice": 2338,
+     "raw": 2338
+    }
+   }
+  },
+  "quotes": [
+   {
+    "family": "FRAME",
+    "units": 349,
+    "valid_until": "2026-11-05",
+    "valid": true
+   },
+   {
+    "family": "SENSOR",
+    "units": 521,
+    "valid_until": "2026-10-25",
+    "valid": false
+   },
+   {
+    "family": "DRIVE",
+    "units": 562,
+    "valid_until": "2026-11-05",
+    "valid": true
+   }
+  ],
+  "p1_need": [
+   [
+    1,
+    4,
+    39,
+    39
+   ],
+   [
+    5,
+    31,
+    16,
+    16
+   ],
+   [
+    6,
+    358,
+    63,
+    63
+   ],
+   [
+    12,
+    196,
+    29,
+    29
+   ],
+   [
+    13,
+    167,
+    70,
+    70
+   ],
+   [
+    13,
+    260,
+    15,
+    15
+   ],
+   [
+    13,
+    368,
+    35,
+    35
+   ],
+   [
+    21,
+    7,
+    13,
+    13
+   ],
+   [
+    24,
+    218,
+    1,
+    1
+   ],
+   [
+    25,
+    81,
+    17,
+    17
+   ],
+   [
+    25,
+    190,
+    26,
+    26
+   ],
+   [
+    25,
+    205,
+    18,
+    18
+   ],
+   [
+    30,
+    200,
+    36,
+    36
+   ],
+   [
+    35,
+    45,
+    29,
+    29
+   ],
+   [
+    35,
+    90,
+    44,
+    44
+   ],
+   [
+    36,
+    298,
+    16,
+    16
+   ],
+   [
+    45,
+    212,
+    32,
+    32
+   ],
+   [
+    45,
+    299,
+    19,
+    19
+   ],
+   [
+    52,
+    52,
+    39,
+    39
+   ],
+   [
+    53,
+    43,
+    48,
+    48
+   ],
+   [
+    53,
+    131,
+    1,
+    1
+   ],
+   [
+    64,
+    378,
+    26,
+    26
+   ],
+   [
+    70,
+    92,
+    128,
+    128
+   ],
+   [
+    70,
+    362,
+    20,
+    20
+   ],
+   [
+    80,
+    206,
+    49,
+    49
+   ],
+   [
+    86,
+    48,
+    16,
+    16
+   ],
+   [
+    89,
+    89,
+    22,
+    22
+   ],
+   [
+    89,
+    303,
+    27,
+    27
+   ],
+   [
+    92,
+    248,
+    23,
+    23
+   ],
+   [
+    93,
+    189,
+    53,
+    53
+   ],
+   [
+    93,
+    273,
+    40,
+    40
+   ],
+   [
+    93,
+    384,
+    14,
+    14
+   ],
+   [
+    94,
+    183,
+    28,
+    28
+   ],
+   [
+    97,
+    225,
+    9,
+    9
+   ],
+   [
+    100,
+    137,
+    41,
+    41
+   ],
+   [
+    100,
+    198,
+    12,
+    12
+   ]
+  ]
+ },
+ "summary": {
+  "sites_short_under_current_plan": 83,
+  "cut_asns": 500,
+  "restored_hub": "HUB-NW-05",
+  "effective_supply_units": 390620,
+  "raw_asn_units": 498974,
+  "documents": 1212,
+  "relevant_documents": 12
+ }
+}

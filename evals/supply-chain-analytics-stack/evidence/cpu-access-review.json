@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "scope": "Current prompt-first per-run native access proofs. No local GPU, new application code, package installation, model training or operational writes. These are NOT predictive quality, corpus-retrieval, Gym-managed rollout or production qualifications.",
+  "kumo": {
+    "native_client": "kumo-relational-client==1.0.2; kumo-relational-engine==1.0.2",
+    "transport": "Existing repository API Catalog route adapter; official SDK owns graph sampling and prediction payload",
+    "actual_prediction_http_status": 200,
+    "request_id": "bfe103f2-7b35-4ae7-9ec2-f3b31f254261",
+    "task": "regression: advisory next-week units for three sites; nine explicit matured context labels",
+    "source_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+    "checks": "Three expected entity/anchor keys, no duplicate keys, finite predictions; explicit weekly-time materialization assumption",
+    "not_proven": "Held-out accuracy, production coefficient eligibility or native cuML/cuOpt execution; loopback health alone was not used as service proof"
+  },
+  "hosted_retrieval": {
+    "native_client": "nemo-retriever==26.8.1",
+    "parse": "nemotron_parse_pages returned the supplier note text from one synthetic PNG; native error metadata null",
+    "rerank_model": "nvidia/llama-nemotron-rerank-vl-1b-v2",
+    "rerank_http_status": 200,
+    "request_id": "c1ca424c-0b80-455b-aec1-0729b680b40d",
+    "rerank_checks": "Both supplied source IDs returned with finite scores; shipment-cut note ranked first for the cut query",
+    "not_proven": "End-to-end corpus search, native cuVS index/query, ranking accuracy or general parser quality"
+  },
+  "gym": {
+    "native_package": "nemo-gym==0.5.1; Python 3.13.14",
+    "native_api": "MCQAResourcesServer.verify with real ServerClient instance; no model/verifier stub",
+    "hosted_answer_model": "nvidia/nvidia/nemotron-3.5-lightning",
+    "native_reward_for_actual_boxed_answer": 1.0,
+    "deliberately_wrong_response_control_reward": 0.0,
+    "reverify_mode": "stateless",
+    "not_proven": "Gym-managed model/agent server rollout, full supply-chain workflow environment, memory benchmark or training. Initial short-budget hosted response was incomplete, not a verifier-policy failure."
+  },
+  "ontology": {
+    "gpu_dependency": false,
+    "readiness": "Native checkout, CPU environment and connection settings exist. Root client has no approved gateway/token; checked localhost web/backend/database ports were not listening. Source-pin issues remain.",
+    "next": "Identify or start an approved isolated deployment/catalog and verify native access; do not treat missing API/auth/readiness as a GPU blocker. No native query/publication claimed."
+  },
+  "local_reproduction_artifacts": "/tmp/prompt-first-cpu-tracks/ (per-run scripts and receipts; not an installed tool framework)",
+  "privacy": "Synthetic sources only. Credentials, private endpoints, image data and raw native payloads are not committed."
+}

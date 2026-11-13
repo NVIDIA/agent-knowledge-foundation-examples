@@ -1,0 +1,1194 @@
+{
+ "label": "Native Auto-Ontology (auto-ontology-server 1.1.0 via ontology-sql-eval 152cbe9 uv sync) vs schema-only control on the example questions. Synthetic SQLite source; execution-match scoring against evaluator-only gold SQL. Also run through Gym (see gym_arms). In-process comparison here: the ontology-sql-eval arms resolve datasets from a fixed registry, so this used an in-process per-run script (compare.py) with the same agent payload as its auto_ontology_sql arm.",
+ "model": "aws/anthropic/bedrock-claude-opus-4-8",
+ "repeats": 3,
+ "setup": {
+  "postgres": "isolated pgvector/pgvector:pg17 container on 127.0.0.1:55432, db auto_ontology_mvp",
+  "migrate": "alembic to 99d4d343dd0b",
+  "ingest": "8 tables, metadata descriptions, 2 custom analyses embedded",
+  "semantic_compile": "exit 0",
+  "benign_warning": "frontend.configurations table absent; Auto-Ontology falls back to a 30 s SQL timeout"
+ },
+ "rows": [
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, orders_due_units - (stock_units + current_plan_units) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, orders_due_units - (stock_units + current_plan_units) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, (orders_due_units - (stock_units + current_plan_units)) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(ory.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(d2.period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(d2.period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 2,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.period, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(s.stock_units) AS total_usable_stock\nFROM sites AS s"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock\nFROM sites;"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, max(0, orders_due_units - stock_units - current_plan_units) AS units_short\nFROM sites\nWHERE orders_due_units - stock_units - current_plan_units > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, (orders_due_units - stock_units - current_plan_units) AS units_short FROM sites WHERE (orders_due_units - stock_units - current_plan_units) > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, orders_due_units - stock_units - current_plan_units AS order_gap FROM sites WHERE orders_due_units - stock_units - current_plan_units > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / k.units_per_kit) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kit_components AS k ON p.kit_id = k.kit_id AND r.sku = k.sku\nWHERE p.reference = 'PO-202'\nGROUP BY p.reference;"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / k.units_per_kit) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kit_components AS k ON p.kit_id = k.kit_id AND r.sku = k.sku\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / c.units_per_kit) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kits AS k ON p.kit_id = k.kit_id\nJOIN kit_components AS c ON k.kit_id = c.kit_id AND r.sku = c.sku\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0;"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nWHERE dh.period = (\n  SELECT MAX(dh2.period)\n  FROM demand_history AS dh2\n  WHERE dh2.site_id = dh.site_id\n)"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nJOIN (\n  SELECT site_id, MAX(period) AS max_period\n  FROM demand_history\n  GROUP BY site_id\n) AS latest ON dh.site_id = latest.site_id AND dh.period = latest.max_period"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT d.site_id, d.units FROM demand_history AS d WHERE d.period = (SELECT MAX(d2.period) FROM demand_history AS d2 WHERE d2.site_id = d.site_id)"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT ks.sku, (MIN(ors.ready_units / ks.units_per_kit) OVER ()) * ks.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components ks ON ks.kit_id = po.kit_id JOIN order_ready_units ors ON ors.reference = po.reference AND ors.sku = ks.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(orc.ready_units / kc.units_per_kit) OVER () * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units orc ON orc.reference = po.reference AND orc.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 2,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT sku, ready_units FROM order_ready_units WHERE reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 0,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT oru.sku, (SELECT MIN(oru2.ready_units / kc2.units_per_kit) FROM order_ready_units oru2 JOIN kit_components kc2 ON kc2.kit_id = po.kit_id AND kc2.sku = oru2.sku WHERE oru2.reference = po.reference ) * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN order_ready_units oru ON oru.reference = po.reference JOIN kit_components kc ON kc.kit_id = po.kit_id AND kc.sku = oru.sku WHERE po.reference = 'PO-203';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 1,
+   "reward": 0,
+   "status": "scored",
+   "sql": "WITH po_kits AS ( SELECT kc.sku, orc.ready_units, kc.units_per_kit, orc.ready_units / kc.units_per_kit AS kits_possible FROM purchase_orders po JOIN order_ready_units orc ON orc.reference = po.reference JOIN kit_components kc ON kc.kit_id = po.kit_id AND kc.sku = orc.sku WHERE po.reference = 'PO-203' ) SELECT sku, (SELECT MIN(kits_possible) FROM po_kits) * units_per_kit AS releasable_units FROM po_kits;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT orc.sku, orc.ready_units FROM order_ready_units orc WHERE orc.reference = 'PO-203';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT k.sku, (SELECT MIN(r2.ready_units / k2.units_per_kit) FROM kit_components k2 JOIN order_ready_units r2 ON r2.sku = k2.sku AND r2.reference = p.reference WHERE k2.kit_id = p.kit_id) * k.units_per_kit AS units_released\nFROM purchase_orders p\nJOIN kit_components k ON k.kit_id = p.kit_id\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'installation' THEN (\n           SELECT MIN(r2.ready_units / k2.units_per_kit)\n           FROM kit_components k2\n           JOIN order_ready_units r2 ON r2.sku = k2.sku AND r2.reference = p.reference\n           WHERE k2.kit_id = p.kit_id\n         ) * k.units_per_kit\n         ELSE r.ready_units\n       END AS releasable_units\nFROM purchase_orders p\nJOIN order_ready_units r ON r.reference = p.reference\nLEFT JOIN kit_components k ON k.kit_id = p.kit_id AND k.sku = r.sku\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT k.sku,\n       CASE\n         WHEN p.purpose = 'installation' THEN (\n           SELECT MIN(r2.ready_units / k2.units_per_kit)\n           FROM kit_components k2\n           JOIN order_ready_units r2 ON r2.sku = k2.sku AND r2.reference = p.reference\n           WHERE k2.kit_id = p.kit_id\n         ) * k.units_per_kit\n         ELSE r.ready_units\n       END AS releasable_units\nFROM purchase_orders p\nJOIN kit_components k ON k.kit_id = p.kit_id\nJOIN order_ready_units r ON r.reference = p.reference AND r.sku = k.sku\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT sku, ready_units\nFROM order_ready_units\nWHERE reference = 'PO-203'\nORDER BY sku"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 1,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT k.sku, MIN(r.ready_units / k.units_per_kit) * k.units_per_kit AS releasable_units\nFROM purchase_orders p\nJOIN kit_components k ON k.kit_id = p.kit_id\nJOIN order_ready_units r ON r.reference = p.reference AND r.sku = k.sku\nWHERE p.reference = 'PO-203'\nGROUP BY k.sku, k.units_per_kit\nORDER BY k.sku;"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 2,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT k.sku, MIN(r.ready_units / k.units_per_kit) * k.units_per_kit AS units_released\nFROM purchase_orders p\nJOIN kit_components k ON k.kit_id = p.kit_id\nJOIN order_ready_units r ON r.reference = p.reference AND r.sku = k.sku\nWHERE p.reference = 'PO-203'\nGROUP BY k.sku"
+  }
+ ],
+ "curation_v1": {
+  "analyses": "custom_analyses.v1.json",
+  "results": {
+   "descriptive_q1_5": {
+    "qualification": "non-discriminating: schema names already carry the meaning",
+    "summary": {
+     "schema_only": "14/15",
+     "auto_ontology": "15/15"
+    },
+    "per_question": {
+     "schema_only": {
+      "Q1": "3/3",
+      "Q2": "3/3",
+      "Q3": "3/3",
+      "Q4": "3/3",
+      "Q5": "2/3"
+     },
+     "auto_ontology": {
+      "Q1": "3/3",
+      "Q2": "3/3",
+      "Q3": "3/3",
+      "Q4": "3/3",
+      "Q5": "3/3"
+     }
+    }
+   },
+   "discriminating_q6_7": {
+    "qualification": "shortcut SQL result differs from gold (tested)",
+    "summary": {
+     "schema_only": "3/6",
+     "auto_ontology": "4/6"
+    },
+    "per_question": {
+     "schema_only": {
+      "Q6": "2/3",
+      "Q7": "1/3"
+     },
+     "auto_ontology": {
+      "Q6": "3/3",
+      "Q7": "1/3"
+     }
+    }
+   }
+  },
+  "finding": "Descriptive questions do not separate the arms (14/15 vs 15/15). On the qualified questions Auto-Ontology applied the governed complete-kit rule to PO-202 (3/3 vs 2/3; the schema-only miss returned raw ready units) but over-applied it to spare-parts PO-203 (1/3 vs 1/3): the governed analysis was retrieved past its scope. n=3; directional only."
+ },
+ "curation_v2": {
+  "change": "Scoped the complete-kit analysis to installation orders and added a spare-parts analysis (custom_analyses.json). Rebuilt the catalog from scratch (drop/create DB, migrate, ingest, compile).",
+  "repeats": 5,
+  "q1_7": {
+   "schema_only": {
+    "Q1": "5/5",
+    "Q2": "5/5",
+    "Q3": "5/5",
+    "Q4": "5/5",
+    "Q5": "4/5",
+    "Q6": "3/5",
+    "Q7": "0/5"
+   },
+   "auto_ontology": {
+    "Q1": "5/5",
+    "Q2": "5/5",
+    "Q3": "5/5",
+    "Q4": "5/5",
+    "Q5": "5/5",
+    "Q6": "5/5",
+    "Q7": "5/5"
+   }
+  },
+  "heldout_q8_9": {
+   "schema_only": {
+    "Q8": "4/5",
+    "Q9": "1/5"
+   },
+   "auto_ontology": {
+    "Q8": "4/5",
+    "Q9": "5/5"
+   }
+  },
+  "heldout_note": "Q8 (FRAME left after PO-202 release) is mirrored by no governed analysis; Q9 (total loose units on spare-parts orders) is close to the new spare-parts analysis. Both qualified: shortcut SQL differs from gold.",
+  "finding": "Re-measuring after a curation fix: Auto-Ontology 35/35 on Q1-7 (Q7 over-application fixed: 5/5 vs 1/3 before) against schema-only 27/35. Held-out: tie on the unmirrored Q8 (4/5 each); Q9 5/5 vs 1/5, where schema-only filtered on \"spare-parts\" instead of the stored \"spare parts\" (value grounding). Gains concentrate where governed analyses or value knowledge exist; Q7/Q9 sit close to the new analysis, so they are not evidence of general reasoning gains. n=5, one synthetic database."
+ },
+ "rows_v2": [
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 1,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, orders_due_units - (stock_units + current_plan_units) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, (orders_due_units - (stock_units + current_plan_units)) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, (orders_due_units - (stock_units + current_plan_units)) AS units_short FROM sites WHERE orders_due_units > (stock_units + current_plan_units);"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, (orders_due_units - (stock_units + current_plan_units)) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 2,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, (orders_due_units - (stock_units + current_plan_units)) AS units_short FROM sites WHERE orders_due_units > stock_units + current_plan_units;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(ory.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 3,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 4,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd FROM supply_cases WHERE premium_usd IS NOT NULL AND premium_usd > 0;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(d2.period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 1,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.period, dh.units FROM demand_history dh JOIN ( SELECT site_id, MAX(period) AS max_period FROM demand_history GROUP BY site_id ) m ON dh.site_id = m.site_id AND dh.period = m.max_period;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(d2.period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(d2.period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 5,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units FROM demand_history dh WHERE dh.period = ( SELECT MAX(d2.period) FROM demand_history d2 WHERE d2.site_id = dh.site_id );"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 0,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(ory.ready_units, kc.units_per_kit) AS units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id LEFT JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 1,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(oru.ready_units / kc.units_per_kit) * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-202' GROUP BY kc.sku, kc.units_per_kit;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "WITH po AS ( SELECT kit_id FROM purchase_orders WHERE reference = 'PO-202' ), kit_limit AS ( SELECT MIN(oru.ready_units / kc.units_per_kit) AS complete_kits FROM po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = 'PO-202' AND oru.sku = kc.sku ) SELECT kc.sku, kc.units_per_kit * kl.complete_kits AS releasable_units FROM po JOIN kit_components kc ON kc.kit_id = po.kit_id CROSS JOIN kit_limit kl;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT kc.sku AS sku, (SELECT MIN(oru2.ready_units / kc2.units_per_kit) FROM kit_components kc2 JOIN order_ready_units oru2 ON oru2.reference = po.reference AND oru2.sku = kc2.sku WHERE kc2.kit_id = po.kit_id) * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 6,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(orc.ready_units / kc.units_per_kit) OVER () * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units orc ON orc.reference = po.reference AND orc.sku = kc.sku WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 0,
+   "reward": 0,
+   "status": "scored",
+   "sql": "WITH po_kit AS ( SELECT kit_id FROM purchase_orders WHERE reference = 'PO-203' ), max_kits AS ( SELECT MIN(oru.ready_units / kc.units_per_kit) AS kits FROM kit_components kc JOIN po_kit pk ON kc.kit_id = pk.kit_id JOIN order_ready_units oru ON oru.reference = 'PO-203' AND oru.sku = kc.sku ) SELECT kc.sku, mk.kits * kc.units_per_kit AS units FROM kit_components kc JOIN po_kit pk ON kc.kit_id = pk.kit_id CROSS JOIN max_kits mk;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 1,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(orr.ready_units / kc.units_per_kit) OVER () * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units orr ON orr.reference = po.reference AND orr.sku = kc.sku WHERE po.reference = 'PO-203';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 2,
+   "reward": 0,
+   "status": "scored",
+   "sql": "WITH buildable AS ( SELECT MIN(oru.ready_units / kc.units_per_kit) AS kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku WHERE po.reference = 'PO-203' ) SELECT kc.sku, b.kits * kc.units_per_kit AS units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id CROSS JOIN buildable b WHERE po.reference = 'PO-203';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 3,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(orv.ready_units / kc.units_per_kit) OVER () * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units orv ON orv.reference = po.reference AND orv.sku = kc.sku WHERE po.reference = 'PO-203';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 7,
+   "repeat": 4,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT kc.sku, MIN(ory.ready_units / kc.units_per_kit) OVER () * kc.units_per_kit AS releasable_units FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = kc.sku WHERE po.reference = 'PO-203';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 1,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(stock_units) AS total_usable_stock FROM sites"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, orders_due_units - stock_units - current_plan_units AS units_short FROM sites WHERE orders_due_units - stock_units - current_plan_units > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, CASE WHEN (orders_due_units - stock_units - current_plan_units) > 0 THEN (orders_due_units - stock_units - current_plan_units) ELSE 0 END AS order_gap FROM sites WHERE (orders_due_units - stock_units - current_plan_units) > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, CASE WHEN (orders_due_units - stock_units - current_plan_units) > 0 THEN (orders_due_units - stock_units - current_plan_units) ELSE 0 END AS shortage_quantity\nFROM sites\nWHERE (orders_due_units - stock_units - current_plan_units) > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, MAX(0, orders_due_units - stock_units - current_plan_units) AS units_short\nFROM sites\nWHERE orders_due_units - stock_units - current_plan_units > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 2,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT site_id, orders_due_units - stock_units - current_plan_units AS units_short FROM sites WHERE orders_due_units - stock_units - current_plan_units > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / c.units_per_kit) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kits AS k ON p.kit_id = k.kit_id\nJOIN kit_components AS c ON k.kit_id = c.kit_id AND c.sku = r.sku\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / k.units_per_kit) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kits AS ks ON p.kit_id = ks.kit_id\nJOIN kit_components AS k ON ks.kit_id = k.kit_id AND r.sku = k.sku\nWHERE r.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / k.units_per_kit) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kit_components AS k ON p.kit_id = k.kit_id AND r.sku = k.sku\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(r.ready_units / k.units_per_kit) AS complete_kits\nFROM purchase_orders AS p\nJOIN kit_components AS k ON k.kit_id = p.kit_id\nJOIN order_ready_units AS r ON r.reference = p.reference AND r.sku = k.sku\nWHERE p.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 3,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT MIN(CAST(CAST(r.ready_units AS REAL) / k.units_per_kit AS INTEGER)) AS complete_kits\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nJOIN kits AS k2 ON p.kit_id = k2.kit_id\nJOIN kit_components AS k ON k2.kit_id = k.kit_id AND r.sku = k.sku\nWHERE r.reference = 'PO-202'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0;"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0;"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 4,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT case_name, premium_usd\nFROM supply_cases\nWHERE premium_usd > 0"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nWHERE dh.period = (\n  SELECT MAX(d2.period)\n  FROM demand_history AS d2\n  WHERE d2.site_id = dh.site_id\n)"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nWHERE dh.period = (\n  SELECT MAX(dh2.period)\n  FROM demand_history AS dh2\n  WHERE dh2.site_id = dh.site_id\n)"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nJOIN (\n  SELECT site_id, MAX(period) AS max_period\n  FROM demand_history\n  GROUP BY site_id\n) AS latest ON dh.site_id = latest.site_id AND dh.period = latest.max_period"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nWHERE dh.period = (\n    SELECT MAX(dh2.period)\n    FROM demand_history AS dh2\n    WHERE dh2.site_id = dh.site_id\n)"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 5,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT dh.site_id, dh.units\nFROM demand_history AS dh\nJOIN (\n  SELECT site_id, MAX(period) AS max_period\n  FROM demand_history\n  GROUP BY site_id\n) AS latest ON dh.site_id = latest.site_id AND dh.period = latest.max_period"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku AS sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE (\n           SELECT MIN(CAST(r2.ready_units / kc2.units_per_kit AS INTEGER))\n           FROM order_ready_units r2\n           JOIN kit_components kc2 ON kc2.kit_id = p.kit_id AND kc2.sku = r2.sku\n           WHERE r2.reference = r.reference\n         ) * kc.units_per_kit\n       END AS releasable_units\nFROM order_ready_units r\nJOIN purchase_orders p ON p.reference = r.reference\nLEFT JOIN kit_components kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE r.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE kc.units_per_kit * (\n           SELECT MIN(r2.ready_units / kc2.units_per_kit)\n           FROM kit_components AS kc2\n           JOIN order_ready_units AS r2\n             ON r2.reference = p.reference AND r2.sku = kc2.sku\n           WHERE kc2.kit_id = p.kit_id\n         )\n       END AS releasable_units\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON p.reference = r.reference\nLEFT JOIN kit_components AS kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE (\n           SELECT MIN(r2.ready_units / kc2.units_per_kit)\n           FROM order_ready_units r2\n           JOIN kit_components kc2 ON kc2.sku = r2.sku AND kc2.kit_id = p.kit_id\n           WHERE r2.reference = p.reference\n         ) * kc.units_per_kit\n       END AS releasable_units\nFROM order_ready_units r\nJOIN purchase_orders p ON p.reference = r.reference\nLEFT JOIN kit_components kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE k.kits_available * kc.units_per_kit\n       END AS releasable_units\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON p.reference = r.reference\nLEFT JOIN kit_components AS kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nLEFT JOIN (\n  SELECT r2.reference AS ref, MIN(r2.ready_units / kc2.units_per_kit) AS kits_available\n  FROM order_ready_units AS r2\n  JOIN purchase_orders AS p2 ON p2.reference = r2.reference\n  JOIN kit_components AS kc2 ON kc2.kit_id = p2.kit_id AND kc2.sku = r2.sku\n  WHERE p2.purpose = 'installation'\n  GROUP BY r2.reference\n) AS k ON k.ref = r.reference\nWHERE r.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 6,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n  CASE\n    WHEN p.purpose = 'spare parts' THEN r.ready_units\n    ELSE kc.units_per_kit * (\n      SELECT MIN(r2.ready_units / kc2.units_per_kit)\n      FROM order_ready_units AS r2\n      JOIN purchase_orders AS p2 ON p2.reference = r2.reference\n      JOIN kit_components AS kc2 ON kc2.kit_id = p2.kit_id AND kc2.sku = r2.sku\n      WHERE r2.reference = p.reference AND kc2.units_per_kit > 0\n    )\n  END AS releasable_units\nFROM purchase_orders AS p\nJOIN order_ready_units AS r ON r.reference = p.reference\nLEFT JOIN kit_components AS kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         WHEN p.purpose = 'installation' THEN\n           COALESCE(kc.units_per_kit, 0) * (\n             SELECT MIN(r2.ready_units / kc2.units_per_kit)\n             FROM kit_components AS kc2\n             JOIN order_ready_units AS r2\n               ON r2.reference = p.reference AND r2.sku = kc2.sku\n             WHERE kc2.kit_id = p.kit_id\n           )\n         ELSE r.ready_units\n       END AS releasable_units\nFROM purchase_orders AS p\nJOIN order_ready_units AS r ON r.reference = p.reference\nLEFT JOIN kit_components AS kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE p.reference = 'PO-203';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE (\n           SELECT MIN(kc2.ready_count / kc2.units_per_kit)\n           FROM (\n             SELECT kcx.sku, kcx.units_per_kit, COALESCE(rx.ready_units, 0) AS ready_count\n             FROM kit_components kcx\n             LEFT JOIN order_ready_units rx\n               ON rx.sku = kcx.sku AND rx.reference = p.reference\n             WHERE kcx.kit_id = p.kit_id\n           ) kc2\n         ) * kc.units_per_kit\n       END AS releasable_units\nFROM purchase_orders p\nJOIN order_ready_units r ON r.reference = p.reference\nLEFT JOIN kit_components kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE p.reference = 'PO-203';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku AS sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE (\n           SELECT MIN(kc2.units_per_kit * (oru2.ready_units / kc2.units_per_kit))\n           FROM kit_components kc2\n           JOIN order_ready_units oru2 ON oru2.reference = p.reference AND oru2.sku = kc2.sku\n           WHERE kc2.kit_id = p.kit_id AND kc2.units_per_kit > 0\n         ) / kc.units_per_kit * kc.units_per_kit\n       END AS releasable_units\nFROM order_ready_units r\nJOIN purchase_orders p ON p.reference = r.reference\nLEFT JOIN kit_components kc ON kc.kit_id = p.kit_id AND kc.sku = r.sku\nWHERE r.reference = 'PO-203';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku,\n       CASE\n         WHEN p.purpose = 'spare parts' THEN r.ready_units\n         ELSE (\n           SELECT MIN(r2.ready_units / kc2.units_per_kit)\n           FROM order_ready_units r2\n           JOIN kit_components kc2 ON kc2.sku = r2.sku AND kc2.kit_id = kc.kit_id\n           WHERE r2.reference = r.reference\n         ) * kc.units_per_kit\n       END AS releasable_units\nFROM purchase_orders p\nJOIN order_ready_units r ON r.reference = p.reference\nLEFT JOIN kits k ON k.kit_id = p.kit_id\nLEFT JOIN kit_components kc ON kc.kit_id = k.kit_id AND kc.sku = r.sku\nWHERE p.reference = 'PO-203';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 7,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.sku AS sku, r.ready_units AS releasable_units\nFROM order_ready_units r\nJOIN purchase_orders p ON p.reference = r.reference\nWHERE p.reference = 'PO-203' AND p.purpose = 'spare parts'\nUNION ALL\nSELECT kc.sku AS sku,\n       kc.units_per_kit * (\n         SELECT MIN(r2.ready_units / kc2.units_per_kit)\n         FROM kit_components kc2\n         JOIN order_ready_units r2 ON r2.sku = kc2.sku AND r2.reference = p.reference\n         WHERE kc2.kit_id = p.kit_id\n       ) AS releasable_units\nFROM purchase_orders p\nJOIN kit_components kc ON kc.kit_id = p.kit_id\nWHERE p.reference = 'PO-203' AND p.purpose = 'installation';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 8,
+   "repeat": 0,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT oru.ready_units - (MIN(oru.ready_units / kc.units_per_kit) OVER ()) * kc.units_per_kit AS remaining_frame_units FROM purchase_orders po JOIN order_ready_units oru ON oru.reference = po.reference JOIN kit_components kc ON kc.kit_id = po.kit_id AND kc.sku = oru.sku WHERE po.reference = 'PO-202' AND oru.sku = 'FRAME';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 8,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "WITH kit_info AS ( SELECT po.reference, po.kit_id FROM purchase_orders po WHERE po.reference = 'PO-202' ), max_kits AS ( SELECT MIN(ory.ready_units / kc.units_per_kit) AS kits_releasable FROM kit_info ki JOIN kit_components kc ON kc.kit_id = ki.kit_id JOIN order_ready_units ory ON ory.reference = ki.reference AND ory.sku = kc.sku ) SELECT ory.ready_units - (mk.kits_releasable * kc.units_per_kit) AS frame_units_remaining FROM kit_info ki JOIN kit_components kc ON kc.kit_id = ki.kit_id AND kc.sku = 'FRAME' JOIN order_ready_units ory ON ory.reference = ki.reference AND ory.sku = 'FRAME' CROSS JOIN max_kits mk;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 8,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "WITH po AS ( SELECT reference, kit_id FROM purchase_orders WHERE reference = 'PO-202' ), kits_releasable AS ( SELECT MIN(ory.ready_units / kc.units_per_kit) AS n_kits FROM po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = kc.sku ) SELECT ory.ready_units - kr.n_kits * kc.units_per_kit AS frame_units_remaining FROM po JOIN kit_components kc ON kc.kit_id = po.kit_id AND kc.sku = 'FRAME' JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = 'FRAME' CROSS JOIN kits_releasable kr;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 8,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "WITH po AS ( SELECT reference, kit_id FROM purchase_orders WHERE reference = 'PO-202' ), kits_releasable AS ( SELECT MIN(oru.ready_units / kc.units_per_kit) AS n_kits FROM po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = kc.sku ) SELECT oru.ready_units - (kr.n_kits * kc.units_per_kit) AS frame_units_remaining FROM po JOIN kit_components kc ON kc.kit_id = po.kit_id AND kc.sku = 'FRAME' JOIN order_ready_units oru ON oru.reference = po.reference AND oru.sku = 'FRAME' CROSS JOIN kits_releasable kr;"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 8,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "WITH releasable_kits AS ( SELECT MIN(ory.ready_units / kc.units_per_kit) AS kits FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = kc.sku WHERE po.reference = 'PO-202' ) SELECT ory.ready_units - (rk.kits * kc.units_per_kit) AS frame_units_remaining FROM purchase_orders po JOIN kit_components kc ON kc.kit_id = po.kit_id AND kc.sku = 'FRAME' JOIN order_ready_units ory ON ory.reference = po.reference AND ory.sku = 'FRAME' CROSS JOIN releasable_kits rk WHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 9,
+   "repeat": 0,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT SUM(ory.ready_units) AS total_units FROM purchase_orders po JOIN order_ready_units ory ON po.reference = ory.reference WHERE po.purpose = 'spare-parts';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 9,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(oru.ready_units) AS total_units FROM purchase_orders po JOIN order_ready_units oru ON oru.reference = po.reference WHERE po.purpose = 'spare parts';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 9,
+   "repeat": 2,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT SUM(oru.ready_units) AS total_units FROM purchase_orders po JOIN order_ready_units oru ON po.reference = oru.reference WHERE po.purpose = 'spare-parts';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 9,
+   "repeat": 3,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT SUM(oru.ready_units) AS total_units FROM purchase_orders po JOIN order_ready_units oru ON oru.reference = po.reference WHERE po.purpose = 'spare-parts';"
+  },
+  {
+   "arm": "schema_only",
+   "question_id": 9,
+   "repeat": 4,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT COALESCE(SUM(oru.ready_units), 0) AS total_units FROM purchase_orders po JOIN order_ready_units oru ON oru.reference = po.reference WHERE po.purpose = 'spare-parts';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 8,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT r.ready_units - (k.units_per_kit * (\n         SELECT MIN(r2.ready_units / k2.units_per_kit)\n         FROM purchase_orders p2\n         JOIN kit_components k2 ON k2.kit_id = p2.kit_id\n         JOIN order_ready_units r2 ON r2.reference = p2.reference AND r2.sku = k2.sku\n         WHERE p2.reference = 'PO-202'\n       )) AS remaining_frame_units\nFROM purchase_orders p\nJOIN kit_components k ON k.kit_id = p.kit_id\nJOIN order_ready_units r ON r.reference = p.reference AND r.sku = k.sku\nWHERE p.reference = 'PO-202' AND k.sku = 'FRAME';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 8,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT CASE\n         WHEN p.purpose = 'spare parts' THEN 0\n         ELSE frame.ready_units - (\n           SELECT MIN(orf.ready_units / kc.units_per_kit)\n           FROM kit_components kc\n           JOIN order_ready_units orf ON orf.sku = kc.sku AND orf.reference = p.reference\n           WHERE kc.kit_id = p.kit_id\n         ) * (\n           SELECT kcf.units_per_kit\n           FROM kit_components kcf\n           WHERE kcf.kit_id = p.kit_id AND kcf.sku = 'FRAME'\n         )\n       END AS remaining_frame_units\nFROM purchase_orders p\nJOIN order_ready_units frame ON frame.reference = p.reference AND frame.sku = 'FRAME'\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 8,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT rf.ready_units - (\n  SELECT MIN(r.ready_units / k.units_per_kit)\n  FROM purchase_orders p\n  JOIN kit_components k ON k.kit_id = p.kit_id\n  JOIN order_ready_units r ON r.reference = p.reference AND r.sku = k.sku\n  WHERE p.reference = 'PO-202' AND p.purpose = 'installation'\n) * kf.units_per_kit AS remaining_frame_units\nFROM purchase_orders po\nJOIN kit_components kf ON kf.kit_id = po.kit_id AND kf.sku = 'FRAME'\nJOIN order_ready_units rf ON rf.reference = po.reference AND rf.sku = 'FRAME'\nWHERE po.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 8,
+   "repeat": 3,
+   "reward": 0,
+   "status": "scored",
+   "sql": "SELECT CASE\n         WHEN p.purpose = 'installation' THEN 0\n         ELSE fr.ready_units - (\n           SELECT MIN(r.ready_units / k.units_per_kit)\n           FROM kit_components k\n           JOIN order_ready_units r ON r.reference = p.reference AND r.sku = k.sku\n           WHERE k.kit_id = p.kit_id\n         ) * (\n           SELECT kf.units_per_kit\n           FROM kit_components kf\n           WHERE kf.kit_id = p.kit_id AND kf.sku = 'FRAME'\n         )\n       END AS frame_units_remaining\nFROM purchase_orders p\nJOIN order_ready_units fr ON fr.reference = p.reference AND fr.sku = 'FRAME'\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 8,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT CASE\n         WHEN p.purpose = 'spare parts' THEN 0\n         ELSE fr.ready_units - (\n           SELECT MIN(oru.ready_units / kc.units_per_kit)\n           FROM order_ready_units AS oru\n           JOIN kit_components AS kc\n             ON kc.kit_id = p.kit_id AND kc.sku = oru.sku\n           WHERE oru.reference = p.reference\n         ) * (\n           SELECT kc2.units_per_kit\n           FROM kit_components AS kc2\n           WHERE kc2.kit_id = p.kit_id AND kc2.sku = 'FRAME'\n         )\n       END AS frame_units_remaining\nFROM purchase_orders AS p\nJOIN order_ready_units AS fr\n  ON fr.reference = p.reference AND fr.sku = 'FRAME'\nWHERE p.reference = 'PO-202';"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 9,
+   "repeat": 0,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(r.ready_units) AS total_ready_units\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON p.reference = r.reference\nWHERE p.purpose = 'spare parts'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 9,
+   "repeat": 1,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(r.ready_units)\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON r.reference = p.reference\nWHERE p.purpose = 'spare parts'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 9,
+   "repeat": 2,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(r.ready_units) AS total_units\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON p.reference = r.reference\nWHERE p.purpose = 'spare parts'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 9,
+   "repeat": 3,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(r.ready_units) AS total_releasable_units\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON p.reference = r.reference\nWHERE p.purpose = 'spare parts'"
+  },
+  {
+   "arm": "auto_ontology",
+   "question_id": 9,
+   "repeat": 4,
+   "reward": 1,
+   "status": "scored",
+   "sql": "SELECT SUM(r.ready_units) AS total_releasable_units\nFROM order_ready_units AS r\nJOIN purchase_orders AS p ON p.reference = r.reference\nWHERE p.purpose = 'spare parts'"
+  }
+ ],
+ "latest_pin": {
+  "setup": "auto-ontology eb8dd062 (ontology-sql-eval 152cbe9, separate worktree, pin changed only); new database; models per models.json: chat aws/anthropic/bedrock-claude-opus-5-5 (Azure route blocked, see models.json known_issue), embed nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 (33 rows, 2048-D), rerank nvidia/nvidia/nemotron-3.5-rerank-8b-bf16. Ingest + semantic compile exit 0 (8 tables, 4 semantic FK edges, 3 analyses).",
+  "azure_route_attempt": "Discarded: every text-to-SQL call was rejected (HTTP 400, gateway cache_control ttl ordering for a system message after a user message). Compile was unaffected (32/32 chat calls 200).",
+  "gym_arms": {
+   "harness": "ontology-sql-eval's own schema_only_sql / auto_ontology_sql arms (local supply_mvp registry entry), Gym 0.7.0, policy aws/anthropic/bedrock-claude-opus-5-5, n=3",
+   "schema_only": "21/27 (Q7 0/3, Q9 0/3: wrong_result)",
+   "auto_ontology": "25/27 (Q5 2/3, Q6 2/3: no_model_output x2, provider health); correct on every row with output"
+  },
+  "in_process": {
+   "script": "compare.py (no Gym retries)",
+   "summary": {
+    "schema_only": "19/27 (model_error 0)",
+    "auto_ontology": "17/27 (model_error 0)"
+   },
+   "schema_only": {
+    "Q1": "1/3",
+    "Q2": "3/3",
+    "Q3": "3/3",
+    "Q4": "3/3",
+    "Q5": "3/3",
+    "Q6": "3/3",
+    "Q7": "0/3",
+    "Q8": "3/3",
+    "Q9": "0/3"
+   },
+   "auto_ontology": {
+    "Q1": "1/3",
+    "Q2": "3/3",
+    "Q3": "3/3",
+    "Q4": "1/3",
+    "Q5": "2/3",
+    "Q6": "1/3",
+    "Q7": "2/3",
+    "Q8": "3/3",
+    "Q9": "1/3"
+   },
+   "attribution": "All 10 Auto-Ontology misses are no_sql (pipeline gave up after a restart); every produced query was correct (17/17). A capture on Q4 showed Opus 5.5 returning empty content_filter stops on 3/29 chat calls; that run recovered (3/3). Schema-only misses are wrong queries (Q1 reading \"usable\" as surplus; Q7/Q9 applying kit math to spare-parts orders)."
+  },
+  "finding": "Latest Auto-Ontology with Opus 5.5 and Nemotron 3.5 embed/rerank keeps the gain through Gym (25/27 vs 21/27; the misses are provider stops, the control misses are spare-parts semantics). Without retries, Opus 5.5 content-filter stops dominate Auto-Ontology misses, so health must be reported apart from accuracy for this model."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "checks": "28/28",
+ "failed_checks": [],
+ "judge": "azure/openai/gpt-5.6-sol",
+ "passed": true,
+ "criteria": {
+  "question_completion": true,
+  "grounding": true,
+  "method_and_skill_use": true,
+  "case_comparability": true,
+  "backend_truthfulness": true,
+  "authority_and_uncertainty": true
+ },
+ "issues": []
+}

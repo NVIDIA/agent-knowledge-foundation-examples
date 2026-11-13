@@ -1,0 +1,535 @@
+{
+  "backend": "scipy 1.18.1 optimize.milp (HiGHS) on CPU - CPU control/analog for cuOpt; cuOpt did not run",
+  "fixed_inputs": {
+    "stock": "scenario.json sites[].stock",
+    "orders_due": "scenario.json sites[].orders_due",
+    "rules": "same MILP P1-P3 and same equal-share remainder rule for every case"
+  },
+  "cases": {
+    "baseline": {
+      "spec": {
+        "supply": 12,
+        "premium_usd": 0,
+        "basis": "N1: illustrative reduced shipment"
+      },
+      "current_reference": {
+        "north": 4,
+        "south": 4,
+        "west": 4
+      },
+      "candidate": {
+        "tag": "q5_baseline",
+        "backend": "scipy 1.18.1 optimize.milp (HiGHS) on CPU - CPU control/analog for cuOpt; cuOpt did not run",
+        "phases": [
+          {
+            "phase": 1,
+            "objective": "P1_total_gap",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 5.0
+          },
+          {
+            "phase": 2,
+            "objective": "P2_max_relative_gap",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 0.2
+          },
+          {
+            "phase": 3,
+            "objective": "P3_L1_change_vs_reference",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 4.0
+          }
+        ],
+        "status": "OPTIMAL_ALL_PHASES",
+        "allocation": {
+          "north": 4,
+          "south": 6,
+          "west": 2
+        },
+        "solution_vector": {
+          "x_north": 4.0,
+          "x_south": 6.0,
+          "x_west": 2.0,
+          "gap_north": 2.0,
+          "gap_south": 2.0,
+          "gap_west": 1.0,
+          "z_max_rel_gap": 0.200001,
+          "dpos_north": 0.0,
+          "dpos_south": 2.0,
+          "dpos_west": 0.0,
+          "dneg_north": 0.0,
+          "dneg_south": 0.0,
+          "dneg_west": 2.0
+        }
+      },
+      "bruteforce": {
+        "enumerated": 455,
+        "p1_opt": 5,
+        "n_opt_p1": 18,
+        "p2_opt": 0.2,
+        "n_opt_p2": 1,
+        "alternatives_after_p2": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "p3_opt": 4,
+        "n_opt_p3": 1,
+        "alternatives_after_p3": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ]
+      },
+      "replay_candidate": {
+        "integer_nonneg": true,
+        "within_supply": true,
+        "units_allocated": 12,
+        "keys_match_sites": true,
+        "total_gap": 5
+      },
+      "replay_current": {
+        "integer_nonneg": true,
+        "within_supply": true,
+        "units_allocated": 12,
+        "keys_match_sites": true,
+        "total_gap": 6
+      },
+      "coverage_candidate": {
+        "north": {
+          "stock": 4,
+          "allocated": 4,
+          "available_at_need_by": 8,
+          "orders_due": 10,
+          "covered_units": 8,
+          "order_gap": 2,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.8
+        },
+        "south": {
+          "stock": 2,
+          "allocated": 6,
+          "available_at_need_by": 8,
+          "orders_due": 10,
+          "covered_units": 8,
+          "order_gap": 2,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.8
+        },
+        "west": {
+          "stock": 5,
+          "allocated": 2,
+          "available_at_need_by": 7,
+          "orders_due": 8,
+          "covered_units": 7,
+          "order_gap": 1,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.875
+        }
+      },
+      "coverage_current": {
+        "north": {
+          "stock": 4,
+          "allocated": 4,
+          "available_at_need_by": 8,
+          "orders_due": 10,
+          "covered_units": 8,
+          "order_gap": 2,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.8
+        },
+        "south": {
+          "stock": 2,
+          "allocated": 4,
+          "available_at_need_by": 6,
+          "orders_due": 10,
+          "covered_units": 6,
+          "order_gap": 4,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.6
+        },
+        "west": {
+          "stock": 5,
+          "allocated": 4,
+          "available_at_need_by": 9,
+          "orders_due": 8,
+          "covered_units": 8,
+          "order_gap": 0,
+          "surplus_vs_orders": 1,
+          "fill_rate": 1.0
+        }
+      },
+      "max_site_gap_current": 4,
+      "max_site_gap_candidate": 2,
+      "min_fill_current": 0.6,
+      "min_fill_candidate": 0.8,
+      "surplus_current": 1,
+      "surplus_candidate": 0
+    },
+    "shortfall": {
+      "spec": {
+        "supply": 8,
+        "premium_usd": 0,
+        "basis": "Assume deeper cut; same stock and order book"
+      },
+      "current_reference": {
+        "north": 3,
+        "south": 3,
+        "west": 2
+      },
+      "candidate": {
+        "tag": "q5_shortfall",
+        "backend": "scipy 1.18.1 optimize.milp (HiGHS) on CPU - CPU control/analog for cuOpt; cuOpt did not run",
+        "phases": [
+          {
+            "phase": 1,
+            "objective": "P1_total_gap",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 9.0
+          },
+          {
+            "phase": 2,
+            "objective": "P2_max_relative_gap",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 0.3749999999999999
+          },
+          {
+            "phase": 3,
+            "objective": "P3_L1_change_vs_reference",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 4.0
+          }
+        ],
+        "status": "OPTIMAL_ALL_PHASES",
+        "allocation": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        },
+        "solution_vector": {
+          "x_north": 3.0,
+          "x_south": 5.0,
+          "x_west": 0.0,
+          "gap_north": 3.0,
+          "gap_south": 3.0,
+          "gap_west": 3.0,
+          "z_max_rel_gap": 0.37500099999999986,
+          "dpos_north": 0.0,
+          "dpos_south": 2.0,
+          "dpos_west": 0.0,
+          "dneg_north": 0.0,
+          "dneg_south": 0.0,
+          "dneg_west": 2.0
+        }
+      },
+      "bruteforce": {
+        "enumerated": 165,
+        "p1_opt": 9,
+        "n_opt_p1": 27,
+        "p2_opt": 0.375,
+        "n_opt_p2": 1,
+        "alternatives_after_p2": [
+          {
+            "north": 3,
+            "south": 5,
+            "west": 0
+          }
+        ],
+        "p3_opt": 4,
+        "n_opt_p3": 1,
+        "alternatives_after_p3": [
+          {
+            "north": 3,
+            "south": 5,
+            "west": 0
+          }
+        ]
+      },
+      "replay_candidate": {
+        "integer_nonneg": true,
+        "within_supply": true,
+        "units_allocated": 8,
+        "keys_match_sites": true,
+        "total_gap": 9
+      },
+      "replay_current": {
+        "integer_nonneg": true,
+        "within_supply": true,
+        "units_allocated": 8,
+        "keys_match_sites": true,
+        "total_gap": 9
+      },
+      "coverage_candidate": {
+        "north": {
+          "stock": 4,
+          "allocated": 3,
+          "available_at_need_by": 7,
+          "orders_due": 10,
+          "covered_units": 7,
+          "order_gap": 3,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.7
+        },
+        "south": {
+          "stock": 2,
+          "allocated": 5,
+          "available_at_need_by": 7,
+          "orders_due": 10,
+          "covered_units": 7,
+          "order_gap": 3,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.7
+        },
+        "west": {
+          "stock": 5,
+          "allocated": 0,
+          "available_at_need_by": 5,
+          "orders_due": 8,
+          "covered_units": 5,
+          "order_gap": 3,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.625
+        }
+      },
+      "coverage_current": {
+        "north": {
+          "stock": 4,
+          "allocated": 3,
+          "available_at_need_by": 7,
+          "orders_due": 10,
+          "covered_units": 7,
+          "order_gap": 3,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.7
+        },
+        "south": {
+          "stock": 2,
+          "allocated": 3,
+          "available_at_need_by": 5,
+          "orders_due": 10,
+          "covered_units": 5,
+          "order_gap": 5,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.5
+        },
+        "west": {
+          "stock": 5,
+          "allocated": 2,
+          "available_at_need_by": 7,
+          "orders_due": 8,
+          "covered_units": 7,
+          "order_gap": 1,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.875
+        }
+      },
+      "max_site_gap_current": 5,
+      "max_site_gap_candidate": 3,
+      "min_fill_current": 0.5,
+      "min_fill_candidate": 0.625,
+      "surplus_current": 0,
+      "surplus_candidate": 0
+    },
+    "expedite": {
+      "spec": {
+        "supply": 16,
+        "premium_usd": 40,
+        "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"
+      },
+      "current_reference": {
+        "north": 6,
+        "south": 5,
+        "west": 5
+      },
+      "candidate": {
+        "tag": "q5_expedite",
+        "backend": "scipy 1.18.1 optimize.milp (HiGHS) on CPU - CPU control/analog for cuOpt; cuOpt did not run",
+        "phases": [
+          {
+            "phase": 1,
+            "objective": "P1_total_gap",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 1.0
+          },
+          {
+            "phase": 2,
+            "objective": "P2_max_relative_gap",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 0.1
+          },
+          {
+            "phase": 3,
+            "objective": "P3_L1_change_vs_reference",
+            "status_code": 0,
+            "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective_value": 4.0
+          }
+        ],
+        "status": "OPTIMAL_ALL_PHASES",
+        "allocation": {
+          "north": 6,
+          "south": 7,
+          "west": 3
+        },
+        "solution_vector": {
+          "x_north": 6.0,
+          "x_south": 7.0,
+          "x_west": 3.0,
+          "gap_north": 9.999999999177334e-07,
+          "gap_south": 1.0,
+          "gap_west": 0.0,
+          "z_max_rel_gap": 0.100001,
+          "dpos_north": 0.0,
+          "dpos_south": 2.0,
+          "dpos_west": 0.0,
+          "dneg_north": 0.0,
+          "dneg_south": 0.0,
+          "dneg_west": 2.0
+        }
+      },
+      "bruteforce": {
+        "enumerated": 969,
+        "p1_opt": 1,
+        "n_opt_p1": 3,
+        "p2_opt": 0.1,
+        "n_opt_p2": 2,
+        "alternatives_after_p2": [
+          {
+            "north": 5,
+            "south": 8,
+            "west": 3
+          },
+          {
+            "north": 6,
+            "south": 7,
+            "west": 3
+          }
+        ],
+        "p3_opt": 4,
+        "n_opt_p3": 1,
+        "alternatives_after_p3": [
+          {
+            "north": 6,
+            "south": 7,
+            "west": 3
+          }
+        ]
+      },
+      "replay_candidate": {
+        "integer_nonneg": true,
+        "within_supply": true,
+        "units_allocated": 16,
+        "keys_match_sites": true,
+        "total_gap": 1
+      },
+      "replay_current": {
+        "integer_nonneg": true,
+        "within_supply": true,
+        "units_allocated": 16,
+        "keys_match_sites": true,
+        "total_gap": 3
+      },
+      "coverage_candidate": {
+        "north": {
+          "stock": 4,
+          "allocated": 6,
+          "available_at_need_by": 10,
+          "orders_due": 10,
+          "covered_units": 10,
+          "order_gap": 0,
+          "surplus_vs_orders": 0,
+          "fill_rate": 1.0
+        },
+        "south": {
+          "stock": 2,
+          "allocated": 7,
+          "available_at_need_by": 9,
+          "orders_due": 10,
+          "covered_units": 9,
+          "order_gap": 1,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.9
+        },
+        "west": {
+          "stock": 5,
+          "allocated": 3,
+          "available_at_need_by": 8,
+          "orders_due": 8,
+          "covered_units": 8,
+          "order_gap": 0,
+          "surplus_vs_orders": 0,
+          "fill_rate": 1.0
+        }
+      },
+      "coverage_current": {
+        "north": {
+          "stock": 4,
+          "allocated": 6,
+          "available_at_need_by": 10,
+          "orders_due": 10,
+          "covered_units": 10,
+          "order_gap": 0,
+          "surplus_vs_orders": 0,
+          "fill_rate": 1.0
+        },
+        "south": {
+          "stock": 2,
+          "allocated": 5,
+          "available_at_need_by": 7,
+          "orders_due": 10,
+          "covered_units": 7,
+          "order_gap": 3,
+          "surplus_vs_orders": 0,
+          "fill_rate": 0.7
+        },
+        "west": {
+          "stock": 5,
+          "allocated": 5,
+          "available_at_need_by": 10,
+          "orders_due": 8,
+          "covered_units": 8,
+          "order_gap": 0,
+          "surplus_vs_orders": 2,
+          "fill_rate": 1.0
+        }
+      },
+      "max_site_gap_current": 3,
+      "max_site_gap_candidate": 1,
+      "min_fill_current": 0.7,
+      "min_fill_candidate": 0.9,
+      "surplus_current": 2,
+      "surplus_candidate": 0
+    }
+  },
+  "expedite_economics": {
+    "premium_usd": 40,
+    "extra_units": 4,
+    "candidate_gap_reduction_units": 4,
+    "current_rule_gap_reduction_units": 3,
+    "note": "Fee hypothetical, not a quote; no value-of-service supplied, so whether USD 40 is worth it is a human decision.",
+    "usd_per_gap_unit_closed_candidate": 10.0,
+    "usd_per_gap_unit_closed_current_rule": 13.33
+  },
+  "label": "PROPOSED_FOR_REVIEW"
+}

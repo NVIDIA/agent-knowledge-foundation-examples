@@ -1,0 +1,34 @@
+{
+  "tool": "nemotron_embed_rerank",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b",
+  "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+  "query": "When may payments to a provider be suspended pending a fraud investigation?",
+  "chunks_indexed": 39,
+  "candidates": 20,
+  "passages": [
+    {
+      "rank": 1,
+      "document": "42-cfr-455-23-payment-suspension.md",
+      "chunk": 0,
+      "rerank_score": -1.3975753784179688,
+      "embed_similarity": 0.673397,
+      "text": "# 42 CFR 455.23 (eCFR, as of 2026-08-17)\n\n\u00a7 455.23 Suspension of payments in cases of fraud.\n\n(a) Basis for suspension.\n\n(1) The State Medicaid agency must suspend all Medicaid payments to a provider after the agency determines there is a credible allegation of fraud for which an investigation is pending under the Medicaid program against an individual or entity unless the agency has good cause to not suspend payments or to suspend payment only in part.\n\n(2) The State Medicaid agency may suspend payments without first notifying the provider of its intention to suspend such payments.\n\n(3) A provider may request, and must be granted, administrative review where State law so requires.\n\n(b) Notice of suspension.\n\n(1) The State agency must send notice of its suspension of program payments within the following timeframes:\n\n(i) Five days of taking such action unless requested in writing by a law enforcement agency to temporarily withhold such notice.\n\n(ii) Thirty days if requested by law enforcement in writing to delay sending such notice, which request for delay may be renewed in writing up to twice and in no event may exceed 90 days.\n\n(2) The notice must include or address all of the following:\n\n(i) State that payments are being suspended in accordance with this provision.\n\n(ii) Set forth the general allegations as to the nature of the suspension action, but need not disclose any specific information concerning an ongoing investigation."
+    },
+    {
+      "rank": 2,
+      "document": "42-cfr-455-23-payment-suspension.md",
+      "chunk": 1,
+      "rerank_score": -1.8488472700119019,
+      "embed_similarity": 0.561743,
+      "text": "(iii) State that the suspension is for a temporary period, as stated in paragraph (c) of this section, and cite the circumstances under which the suspension will be terminated.\n\n(iv) Specify, when applicable, to which type or types of Medicaid claims or business units of a provider suspension is effective.\n\n(v) Inform the provider of the right to submit written evidence for consideration by State Medicaid Agency.\n\n(vi) Set forth the applicable State administrative appeals process and corresponding citations to State law.\n\n(c) Duration of suspension.\n\n(1) All suspension of payment actions under this section will be temporary and will not continue after either of the following:\n\n(i) The agency or the prosecuting authorities determine that there is insufficient evidence of fraud by the provider.\n\n(ii) Legal proceedings related to the provider's alleged fraud are completed.\n\n(2) A State must document in writing the termination of a suspension including, where applicable and appropriate, any appeal rights available to a provider.\n\n(d) Referrals to the Medicaid fraud control unit.\n\n(1) Whenever a State Medicaid agency investigation leads to the initiation of a payment suspension in whole or part, the State Medicaid Agency must make a fraud referral to either of the following:\n\n(i) To a Medicaid fraud control unit established and certified under part 1007 of this title; or\n\n(ii) In States with no certified Medicaid fraud control unit, to an appropriate law enforcement agency."
+    },
+    {
+      "rank": 3,
+      "document": "42-cfr-455-23-payment-suspension.md",
+      "chunk": 4,
+      "rerank_score": -1.8508203029632568,
+      "embed_similarity": 0.56185,
+      "text": "(5) Law enforcement declines to certify that a matter continues to be under investigation per the requirements of paragraph (d)(3) of this section.\n\n(6) The State determines that payment suspension is not in the best interests of the Medicaid program.\n\n(f) Good cause to suspend payment only in part. A State may find that good cause exists to suspend payments in part, or to convert a payment suspension previously imposed in whole to one only in part, to an individual or entity against which there is an investigation of a credible allegation of fraud if any of the following are applicable:\n\n(1) beneficiary access to items or services would be jeopardized by a payment suspension in whole or part because of either of the following:\n\n(i) An individual or entity is the sole community physician or the sole source of essential specialized services in a community.\n\n(ii) The individual or entity serves a large number of beneficiaries within a HRSA-designated medically underserved area.\n\n(2) The State determines, based upon the submission of written evidence by the individual or entity that is the subject of a whole payment suspension, that such suspension should be imposed only in part. (3)(i) The credible allegation focuses solely and definitively on only a specific type of claim or arises from only a specific business unit of a provider; and"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "tool": "auto_ontology",
+  "api_url": "http://localhost:4000",
+  "target_db": "provider_billing",
+  "question_id": "findings-in-horizon",
+  "question": "How many distinct providers received an audit finding in the 90 days after 2026-06-30?",
+  "kind": "answerable",
+  "gold_sql": "SELECT COUNT(DISTINCT provider_id) FROM audit_findings WHERE finding_date > '2026-06-30' AND finding_date <= '2026-09-28'",
+  "expected_rows": [
+    [
+      8
+    ]
+  ],
+  "trap": "Counting findings or including 2026-06-30 itself changes the answer; the unit is distinct providers.",
+  "reason": null,
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-05T00:43:46.854440+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 1.0,
+      "candidates": [
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Finding Date",
+          "term": "Audit Finding",
+          "id": "e8ca77ed-a26d-4ccc-929e-41b02f116344"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Finding Type",
+          "term": "Audit Finding",
+          "id": "84ce70a1-171b-4bdc-a55d-f24d44b11527"
+        }
+      ],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The question asks for a count of distinct providers with audit findings within a specific 90-day window after 2026-06-30. The primary analytical focus is the time-based filter on audit findings, which requires the finding_date column to define the 90-day period. While the question mentions 'providers', that column is not among the available attributes. The finding_type column is not used for filtering in this question. Therefore, the finding_date column is the primary attribute driving the analysis.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "We need to count distinct providers with an audit finding in the 90\u2011day window after 2026\u201106\u201130. The audit_findings table contains provider_id and finding_date. We'll normalize the date strings, filter for finding_date > '2026-06-30' and <= date('2026-06-30', '+90 days'), then count distinct provider_id. No joins are required because the question only asks for the count of providers, not their details.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH normalized AS (SELECT provider_id, date(REPLACE(finding_date, '/', '-')) AS finding_dt FROM audit_findings) SELECT COUNT(DISTINCT provider_id) AS distinct_provider_count FROM normalized WHERE finding_dt > date('2026-06-30') AND finding_dt <= date('2026-06-30', '+90 days');"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query counts how many unique healthcare providers received at least one audit finding during the 90\u2011day period that starts the day after June\u202f30\u202f2026 and ends on September\u202f28\u202f2026. It reads the audit_findings table, normalizes the finding_date values, applies the date window, and returns a single number representing the distinct provider count.",
+        "sql_code": "WITH normalized AS (SELECT provider_id, date(REPLACE(finding_date, '/', '-')) AS finding_dt FROM audit_findings) SELECT COUNT(DISTINCT provider_id) AS distinct_provider_count FROM normalized WHERE finding_dt > date('2026-06-30') AND finding_dt <= date('2026-06-30', '+90 days');",
+        "sql_columns": [
+          "d4b56ad9-7aa6-4da8-86ac-25777b4dfd6b",
+          "b77b88a7-ee96-404c-ad1c-04b5e9cbcff3"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"distinct_provider_count\":8}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks for a count of distinct providers with audit findings within a specific 90-day window after 2026-06-30. The primary analytical focus is the time-based filter on audit findings, which requires the finding_date column to define the 90-day period. While the question mentions 'providers', that column is not among the available attributes. The finding_type column is not used for filtering in this question. Therefore, the finding_date column is the primary attribute driving the analysis.\n- Constructing SQL: We need to count distinct providers with an audit finding in the 90\u2011day window after 2026\u201106\u201130. The audit_findings table contains provider_id and finding_date. We'll normalize the date strings, filter for finding_date > '2026-06-30' and <= date('2026-06-30', '+90 days'), then count distinct provider_id. No joins are required because the question only asks for the count of providers, not their details."
+      }
+    }
+  ]
+}

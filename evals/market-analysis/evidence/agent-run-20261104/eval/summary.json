@@ -1,0 +1,31 @@
+{
+  "run": "RUN_DIR",
+  "settings": {
+    "scale": 36,
+    "documents": "rules",
+    "retrieval": "nemotron",
+    "ontology": "on",
+    "gpu": "auto",
+    "kumo": "on",
+    "skills": "skills/"
+  },
+  "checks_passed": true,
+  "components_off": [],
+  "components_blocked": [],
+  "checks_failed": [],
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "passed": true,
+    "criteria": {
+      "question_completion": true,
+      "grounding": true,
+      "method_and_skill_use": true,
+      "causal_and_forecast_discipline": true,
+      "backend_truthfulness": true,
+      "authority_and_uncertainty": true
+    },
+    "issues": [],
+    "error": null
+  },
+  "passed": true
+}

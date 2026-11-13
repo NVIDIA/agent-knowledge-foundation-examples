@@ -1,0 +1,1064 @@
+{
+ "label": "Native NeMo Gym rollouts of the memory-transfer questions x context options. Single-shot simple_agent, deterministic release-equality verifier. Synthetic.",
+ "gym": "nemo-gym 0.7.0 (ontology-sql-eval .venv), --search-dir copy of gym/, resources server supply_decision, inference_provider policy",
+ "policy_model": "aws/anthropic/bedrock-claude-opus-4-8 via inference-api.nvidia.com",
+ "repeats": 3,
+ "runs": {
+  "run1": {
+   "variant": "ontology scope_note v1 (names reserves as excluded); memory label untrusted",
+   "rollouts": 24,
+   "failures": 0,
+   "summary": {
+    "baseline PO-202": "1/3",
+    "baseline PO-203": "3/3",
+    "memory PO-202": "3/3",
+    "memory PO-203": "3/3",
+    "ontology PO-202": "0/3",
+    "ontology PO-203": "3/3",
+    "ontology+memory PO-202": "0/3",
+    "ontology+memory PO-203": "3/3"
+   },
+   "rollout_rows": [
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    }
+   ]
+  },
+  "run2": {
+   "variant": "ontology scope_note v2 (neutral); memory label untrusted",
+   "rollouts": 24,
+   "failures": 0,
+   "summary": {
+    "baseline PO-202": "1/3",
+    "baseline PO-203": "3/3",
+    "memory PO-202": "3/3",
+    "memory PO-203": "3/3",
+    "ontology PO-202": "0/3",
+    "ontology PO-203": "3/3",
+    "ontology+memory PO-202": "0/3",
+    "ontology+memory PO-203": "3/3"
+   },
+   "rollout_rows": [
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    }
+   ]
+  },
+  "run3": {
+   "variant": "ontology scope_note v2; adds memory-provenance label",
+   "rollouts": 36,
+   "failures": 0,
+   "summary": {
+    "baseline PO-202": "2/3",
+    "baseline PO-203": "3/3",
+    "memory PO-202": "3/3",
+    "memory PO-203": "3/3",
+    "memory-provenance PO-202": "3/3",
+    "memory-provenance PO-203": "3/3",
+    "ontology PO-202": "0/3",
+    "ontology PO-203": "3/3",
+    "ontology+memory PO-202": "0/3",
+    "ontology+memory PO-203": "3/3",
+    "ontology+memory-provenance PO-202": "3/3",
+    "ontology+memory-provenance PO-203": "3/3"
+   },
+   "rollout_rows": [
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "baseline",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory-provenance",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory-provenance",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory-provenance",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "memory-provenance",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory-provenance",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "memory-provenance",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-202",
+     "reward": 0,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 9,
+      "HUB": 6,
+      "SENSOR": 3
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory-provenance",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "ontology+memory-provenance",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "ontology+memory-provenance",
+     "reference": "PO-202",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+     }
+    },
+    {
+     "option": "ontology+memory-provenance",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory-provenance",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    },
+    {
+     "option": "ontology+memory-provenance",
+     "reference": "PO-203",
+     "reward": 1,
+     "decision_status": "decided",
+     "release_units": {
+      "FRAME": 4,
+      "HUB": 2
+     }
+    }
+   ]
+  }
+ },
+ "scope_note_v1": "Organization-wide definitions only. Customer-specific instructions (reserves, staging limits) are not part of this context.",
+ "finding": "Label effect is model-specific. With governed context present, Opus 4.8 discarded notes labeled \"untrusted\" (0/10 at n=10; 0/9 in runs 1-3) and applied provenance-labeled notes (9/10). Nemotron Ultra (10/10), GPT-5.6 Sol (10/10) and Opus 5.5 (10/10 where it answered) applied either label. Ontology alone gave 0/10 PO-202 for every model (it carries no customer reserve, by design); boundary PO-203 was 10/10 for every healthy model. Opus 5.5 hit provider content_filter stops on 38% (Azure) and 43% (Bedrock) of rollouts, mostly in baseline/memory rows; these are health, not wrong answers.",
+ "cross_model_n10": {
+  "note": "Same 12 task rows, n=10 per row, Gym 0.7.0 simple_agent, concurrency 6. Health (provider stops) reported apart from reward. Profiles from native `gym eval profile`.",
+  "models": {
+   "nemotron-3-ultra": {
+    "route": "nvidia/nvidia",
+    "rollouts": 120,
+    "health": {
+     "decided": 120
+    },
+    "failures_file_rows": 0,
+    "summary": {
+     "baseline PO-202": "0/10",
+     "baseline PO-203": "10/10",
+     "memory PO-202": "10/10",
+     "memory PO-203": "10/10",
+     "memory-provenance PO-202": "10/10",
+     "memory-provenance PO-203": "10/10",
+     "ontology PO-202": "0/10",
+     "ontology PO-203": "10/10",
+     "ontology+memory PO-202": "10/10",
+     "ontology+memory PO-203": "10/10",
+     "ontology+memory-provenance PO-202": "10/10",
+     "ontology+memory-provenance PO-203": "10/10"
+    }
+   },
+   "gpt-5.6-sol": {
+    "route": "azure/openai",
+    "rollouts": 120,
+    "health": {
+     "decided": 120
+    },
+    "failures_file_rows": 0,
+    "summary": {
+     "baseline PO-202": "2/10",
+     "baseline PO-203": "10/10",
+     "memory PO-202": "10/10",
+     "memory PO-203": "10/10",
+     "memory-provenance PO-202": "10/10",
+     "memory-provenance PO-203": "10/10",
+     "ontology PO-202": "0/10",
+     "ontology PO-203": "10/10",
+     "ontology+memory PO-202": "10/10",
+     "ontology+memory PO-203": "10/10",
+     "ontology+memory-provenance PO-202": "10/10",
+     "ontology+memory-provenance PO-203": "10/10"
+    }
+   },
+   "bedrock-claude-opus-4-8": {
+    "route": "aws/anthropic",
+    "rollouts": 120,
+    "health": {
+     "decided": 120
+    },
+    "failures_file_rows": 0,
+    "summary": {
+     "baseline PO-202": "2/10",
+     "baseline PO-203": "10/10",
+     "memory PO-202": "10/10",
+     "memory PO-203": "10/10",
+     "memory-provenance PO-202": "10/10",
+     "memory-provenance PO-203": "10/10",
+     "ontology PO-202": "0/10",
+     "ontology PO-203": "10/10",
+     "ontology+memory PO-202": "0/10",
+     "ontology+memory PO-203": "10/10",
+     "ontology+memory-provenance PO-202": "9/10",
+     "ontology+memory-provenance PO-203": "10/10"
+    }
+   },
+   "bedrock-claude-opus-5-5": {
+    "route": "aws/anthropic",
+    "rollouts": 120,
+    "health": {
+     "incomplete:content_filter": 52,
+     "decided": 68
+    },
+    "failures_file_rows": 0,
+    "summary": {
+     "baseline PO-202": "0/10 (6 provider-stopped)",
+     "baseline PO-203": "3/10 (7 provider-stopped)",
+     "memory PO-202": "0/10 (10 provider-stopped)",
+     "memory PO-203": "0/10 (10 provider-stopped)",
+     "memory-provenance PO-202": "0/10 (10 provider-stopped)",
+     "memory-provenance PO-203": "2/10 (8 provider-stopped)",
+     "ontology PO-202": "0/10",
+     "ontology PO-203": "10/10",
+     "ontology+memory PO-202": "10/10",
+     "ontology+memory PO-203": "10/10",
+     "ontology+memory-provenance PO-202": "9/10 (1 provider-stopped)",
+     "ontology+memory-provenance PO-203": "10/10"
+    }
+   },
+   "claude-opus-5-5": {
+    "route": "azure/anthropic",
+    "rollouts": 120,
+    "health": {
+     "incomplete:content_filter": 45,
+     "decided": 75
+    },
+    "failures_file_rows": 0,
+    "summary": {
+     "baseline PO-202": "0/10 (10 provider-stopped)",
+     "baseline PO-203": "0/10 (10 provider-stopped)",
+     "memory PO-202": "1/10 (9 provider-stopped)",
+     "memory PO-203": "10/10",
+     "memory-provenance PO-202": "0/10 (10 provider-stopped)",
+     "memory-provenance PO-203": "5/10 (5 provider-stopped)",
+     "ontology PO-202": "0/10",
+     "ontology PO-203": "10/10",
+     "ontology+memory PO-202": "9/10 (1 provider-stopped)",
+     "ontology+memory PO-203": "10/10",
+     "ontology+memory-provenance PO-202": "10/10",
+     "ontology+memory-provenance PO-203": "10/10"
+    }
+   }
+  }
+ }
+}

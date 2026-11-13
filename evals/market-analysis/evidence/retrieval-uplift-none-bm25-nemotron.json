@@ -1,0 +1,1595 @@
+{
+ "study": "retrieval",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "embed": "nvidia/nemotron-3.5-embed-1b",
+ "rerank": "nvidia/nemotron-3.5-rerank-8b",
+ "documents": 1608,
+ "questions": 11,
+ "repeats": 3,
+ "rows": [
+  {
+   "q": "R-8k-deadline",
+   "arm": "none",
+   "rep": 0,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "none",
+   "rep": 1,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "none",
+   "rep": 2,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "none",
+   "rep": 0,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "none",
+   "rep": 1,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "none",
+   "rep": 2,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "none",
+   "rep": 0,
+   "gold": 300000,
+   "value": 100000.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "none",
+   "rep": 1,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "none",
+   "rep": 2,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "none",
+   "rep": 0,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "none",
+   "rep": 1,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "none",
+   "rep": 2,
+   "gold": 1000000,
+   "value": 300000.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-related-person",
+   "arm": "none",
+   "rep": 0,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-related-person",
+   "arm": "none",
+   "rep": 1,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-related-person",
+   "arm": "none",
+   "rep": 2,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "none",
+   "rep": 0,
+   "gold": 5,
+   "value": 10.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "none",
+   "rep": 1,
+   "gold": 5,
+   "value": 10.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "none",
+   "rep": 2,
+   "gold": 5,
+   "value": 10.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "none",
+   "rep": 0,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "none",
+   "rep": 1,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "none",
+   "rep": 2,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "none",
+   "rep": 0,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "none",
+   "rep": 1,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "none",
+   "rep": 2,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "none",
+   "rep": 0,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "none",
+   "rep": 1,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "none",
+   "rep": 2,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "none",
+   "rep": 0,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "none",
+   "rep": 1,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "none",
+   "rep": 2,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "none",
+   "rep": 0,
+   "gold": 120,
+   "value": 90.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "none",
+   "rep": 1,
+   "gold": 120,
+   "value": 90.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "none",
+   "rep": 2,
+   "gold": 120,
+   "value": 90.0,
+   "correct": false,
+   "health": false,
+   "note": "ok",
+   "retrieved": [],
+   "needed_recall@5": null
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "form-8k-item-1-05#0",
+    "229.402#41",
+    "229.106#0",
+    "form-8k-item-1-05#1",
+    "229.601#8"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "form-8k-item-1-05#0",
+    "229.402#41",
+    "229.106#0",
+    "form-8k-item-1-05#1",
+    "229.601#8"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "form-8k-item-1-05#0",
+    "229.402#41",
+    "229.106#0",
+    "form-8k-item-1-05#1",
+    "229.601#8"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.12b-2#6",
+    "240.12b-2#5",
+    "229.601#4"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.12b-2#6",
+    "240.12b-2#5",
+    "229.601#4"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.12b-2#6",
+    "240.12b-2#5",
+    "229.601#4"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.21F-3#0",
+    "229.305#9",
+    "240.21F-11#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.21F-3#0",
+    "229.305#9",
+    "240.21F-11#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.21F-3#0",
+    "229.305#9",
+    "240.21F-11#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.14a-8#4",
+    "229.305#4",
+    "229.10#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.14a-8#4",
+    "229.305#4",
+    "229.10#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "240.14a-8#4",
+    "229.305#4",
+    "229.10#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-related-person",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.305#9",
+    "229.1604#0",
+    "229.404#1",
+    "229.305#4",
+    "240.14a-8#4"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-related-person",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.305#9",
+    "229.1604#0",
+    "229.404#1",
+    "229.305#4",
+    "240.14a-8#4"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-related-person",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.305#9",
+    "229.1604#0",
+    "229.404#1",
+    "229.305#4",
+    "240.14a-8#4"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-2#0",
+    "240.13d-1#1",
+    "240.13d-1#2",
+    "240.13d-1#0",
+    "229.403#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-2#0",
+    "240.13d-1#1",
+    "240.13d-1#2",
+    "240.13d-1#0",
+    "229.403#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-2#0",
+    "240.13d-1#1",
+    "240.13d-1#2",
+    "240.13d-1#0",
+    "229.403#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#1",
+    "240.13d-2#0",
+    "240.13d-1#2",
+    "240.17a-5#0",
+    "240.17a-5#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#1",
+    "240.13d-2#0",
+    "240.13d-1#2",
+    "240.17a-5#0",
+    "240.17a-5#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#1",
+    "240.13d-2#0",
+    "240.13d-1#2",
+    "240.17a-5#0",
+    "240.17a-5#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.14a-3#2",
+    "240.14a-19#0",
+    "240.14a-101#35",
+    "240.14c-5#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.14a-3#2",
+    "240.14a-19#0",
+    "240.14a-101#35",
+    "240.14c-5#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.14a-3#2",
+    "240.14a-19#0",
+    "240.14a-101#35",
+    "240.14c-5#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-10#1",
+    "240.13a-10#1",
+    "229.601#8",
+    "229.601#9"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-10#1",
+    "240.13a-10#1",
+    "229.601#8",
+    "229.601#9"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-10#1",
+    "240.13a-10#1",
+    "229.601#8",
+    "229.601#9"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.105#0",
+    "229.402#3",
+    "240.15c3-1e#5",
+    "229.502#0",
+    "229.503#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.105#0",
+    "229.402#3",
+    "240.15c3-1e#5",
+    "229.502#0",
+    "229.503#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.105#0",
+    "229.402#3",
+    "240.15c3-1e#5",
+    "229.502#0",
+    "229.503#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "bm25",
+   "rep": 0,
+   "gold": 120,
+   "value": 120.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.10b5-1#1",
+    "240.10b5-1#2",
+    "229.408#0",
+    "240.10b5-1#0",
+    "240.14a-101#10"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "bm25",
+   "rep": 1,
+   "gold": 120,
+   "value": 120.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.10b5-1#1",
+    "240.10b5-1#2",
+    "229.408#0",
+    "240.10b5-1#0",
+    "240.14a-101#10"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "bm25",
+   "rep": 2,
+   "gold": 120,
+   "value": 120.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.10b5-1#1",
+    "240.10b5-1#2",
+    "229.408#0",
+    "240.10b5-1#0",
+    "240.14a-101#10"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "form-8k-item-1-05#0",
+    "form-8k-item-1-05#1",
+    "229.106#0",
+    "240.13a-11#0",
+    "240.15d-11#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "form-8k-item-1-05#0",
+    "form-8k-item-1-05#1",
+    "229.106#0",
+    "240.13a-11#0",
+    "240.15d-11#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-8k-deadline",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 4,
+   "value": 4.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "form-8k-item-1-05#0",
+    "form-8k-item-1-05#1",
+    "229.106#0",
+    "240.13a-11#0",
+    "240.15d-11#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#0",
+    "229.103#1",
+    "229.1117#0",
+    "229.401#3",
+    "229.101#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#0",
+    "229.103#1",
+    "229.1117#0",
+    "229.401#3",
+    "229.101#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-legal-damages",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 10,
+   "value": 10.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#0",
+    "229.103#1",
+    "229.1117#0",
+    "229.401#3",
+    "229.101#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "229.1117#0",
+    "240.21F-4#3",
+    "229.101#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "229.1117#0",
+    "240.21F-4#3",
+    "229.101#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-default",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 300000,
+   "value": 300000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "229.1117#0",
+    "240.21F-4#3",
+    "229.101#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "229.101#1",
+    "229.302#1",
+    "229.101#3"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "229.101#1",
+    "229.302#1",
+    "229.101#3"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-environmental-elected",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 1000000,
+   "value": 1000000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.103#1",
+    "229.103#0",
+    "229.101#1",
+    "229.302#1",
+    "229.101#3"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-related-person",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.404#0",
+    "240.14a-101#25",
+    "240.14a-101#24",
+    "229.404#1",
+    "229.1005#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-related-person",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.404#0",
+    "240.14a-101#25",
+    "240.14a-101#24",
+    "229.404#1",
+    "229.1005#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-related-person",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 120000,
+   "value": 120000.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.404#0",
+    "240.14a-101#25",
+    "240.14a-101#24",
+    "229.404#1",
+    "229.1005#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#0",
+    "240.13d-1#1",
+    "240.13d-1#2",
+    "240.13d-2#0",
+    "240.13d-101#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#0",
+    "240.13d-1#1",
+    "240.13d-1#2",
+    "240.13d-2#0",
+    "240.13d-101#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13d-days",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#0",
+    "240.13d-1#1",
+    "240.13d-1#2",
+    "240.13d-2#0",
+    "240.13d-101#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#1",
+    "240.13d-1#0",
+    "240.13d-2#0",
+    "240.13d-1#2",
+    "240.13d-102#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#1",
+    "240.13d-1#0",
+    "240.13d-2#0",
+    "240.13d-1#2",
+    "240.13d-102#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-13g-qii",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 45,
+   "value": 45.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.13d-1#1",
+    "240.13d-1#0",
+    "240.13d-2#0",
+    "240.13d-1#2",
+    "240.13d-102#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-1#0",
+    "240.13a-1#0",
+    "240.12b-25#1",
+    "240.14a-3#2"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-1#0",
+    "240.13a-1#0",
+    "240.12b-25#1",
+    "240.14a-3#2"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-annual",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-1#0",
+    "240.13a-1#0",
+    "240.12b-25#1",
+    "240.14a-3#2"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-13#0",
+    "240.13a-13#0",
+    "240.12b-25#1",
+    "240.0-3#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-13#0",
+    "240.13a-13#0",
+    "240.12b-25#1",
+    "240.0-3#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-late-quarterly",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 5,
+   "value": 5.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.12b-25#0",
+    "240.15d-13#0",
+    "240.13a-13#0",
+    "240.12b-25#1",
+    "240.0-3#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.105#0",
+    "229.503#0",
+    "229.502#0",
+    "229.501#1",
+    "229.1103#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.105#0",
+    "229.503#0",
+    "229.502#0",
+    "229.501#1",
+    "229.1103#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-risk-summary",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 15,
+   "value": 15.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "229.105#0",
+    "229.503#0",
+    "229.502#0",
+    "229.501#1",
+    "229.1103#0"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "nemotron",
+   "rep": 0,
+   "gold": 120,
+   "value": 120.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.10b5-1#1",
+    "240.10b5-1#0",
+    "240.10b5-1#2",
+    "229.408#0",
+    "240.16b-3#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "nemotron",
+   "rep": 1,
+   "gold": 120,
+   "value": 120.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.10b5-1#1",
+    "240.10b5-1#0",
+    "240.10b5-1#2",
+    "229.408#0",
+    "240.16b-3#1"
+   ],
+   "needed_recall@5": true
+  },
+  {
+   "q": "R-plan-cooling-off",
+   "arm": "nemotron",
+   "rep": 2,
+   "gold": 120,
+   "value": 120.0,
+   "correct": true,
+   "health": false,
+   "note": "ok",
+   "retrieved": [
+    "240.10b5-1#1",
+    "240.10b5-1#0",
+    "240.10b5-1#2",
+    "229.408#0",
+    "240.16b-3#1"
+   ],
+   "needed_recall@5": true
+  }
+ ]
+}

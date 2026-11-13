@@ -1,0 +1,9 @@
+{
+  "scale": 36,
+  "documents": "rules",
+  "retrieval": "nemotron",
+  "ontology": "on",
+  "gpu": "auto",
+  "kumo": "on",
+  "skills": "skills/"
+}

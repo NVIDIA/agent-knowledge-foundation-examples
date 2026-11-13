@@ -1,0 +1,4 @@
+site,stock,orders_due,net_need_after_stock
+north,4,10,6
+south,2,10,8
+west,5,8,3

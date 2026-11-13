@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q6_priority_one_coverage.csv",
+ "rows": 37,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.166,
+ "cpu_control": true
+}

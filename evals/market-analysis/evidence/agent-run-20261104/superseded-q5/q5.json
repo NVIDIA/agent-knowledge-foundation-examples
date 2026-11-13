@@ -1,0 +1,157 @@
+{
+  "anchor": "2026-08-24",
+  "horizon_sessions": 5,
+  "cutoff_used": "2026-08-24",
+  "producer": "kumo-relational via https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational (kumo-relational-client 1.0.2)",
+  "kind": "kumo",
+  "receipt": {
+    "tool": "kumo_relational",
+    "service": "nvidia-api-catalog",
+    "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational",
+    "model": "kumo-relational",
+    "package_version": "1.0.2",
+    "pql": "PREDICT COUNT(return_outcomes.* WHERE return_outcomes.positive_return = true, 0, 5, days) > 0 FOR EACH asset_entities.asset_id",
+    "anchor": "2026-08-24T21:00:00+00:00",
+    "horizon_sessions": 5,
+    "population": [
+      "CLAE",
+      "CLOS",
+      "GIOR",
+      "GIST",
+      "HARE",
+      "KASI",
+      "PEAX",
+      "PRAL",
+      "SOUS",
+      "STIO",
+      "TISL",
+      "VIAS"
+    ],
+    "graph": {
+      "asset_entities": {
+        "rows": 12,
+        "latest": null
+      },
+      "price_events": {
+        "rows": 1932,
+        "latest": "2026-08-24 21:00:00+00:00"
+      },
+      "news_events": {
+        "rows": 295,
+        "latest": "2026-08-24 13:27:00+00:00"
+      },
+      "return_outcomes": {
+        "rows": 1872,
+        "latest": "2026-08-24 21:00:00+00:00"
+      }
+    },
+    "graph_fingerprint": "d26b36245bb39779847c95fa5158624588bdd0b2eff43c5e553d8c6e7241903e",
+    "http_calls": [
+      {
+        "status": 200,
+        "seconds": 4.304
+      }
+    ],
+    "elapsed_seconds": 5.18,
+    "predictions": [
+      {
+        "asset_id": "SOUS",
+        "probability": 0.8397339582443237
+      },
+      {
+        "asset_id": "GIST",
+        "probability": 0.8289388418197632
+      },
+      {
+        "asset_id": "PEAX",
+        "probability": 0.8221890926361084
+      },
+      {
+        "asset_id": "HARE",
+        "probability": 0.8128673434257507
+      },
+      {
+        "asset_id": "PRAL",
+        "probability": 0.8031737804412842
+      },
+      {
+        "asset_id": "GIOR",
+        "probability": 0.8019358515739441
+      },
+      {
+        "asset_id": "TISL",
+        "probability": 0.7943849563598633
+      },
+      {
+        "asset_id": "KASI",
+        "probability": 0.7799928784370422
+      },
+      {
+        "asset_id": "CLOS",
+        "probability": 0.7718434929847717
+      },
+      {
+        "asset_id": "VIAS",
+        "probability": 0.7704647779464722
+      },
+      {
+        "asset_id": "CLAE",
+        "probability": 0.7563575506210327
+      },
+      {
+        "asset_id": "STIO",
+        "probability": 0.7534666657447815
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "asset_id": "SOUS",
+      "probability": 0.8397339582443237
+    },
+    {
+      "asset_id": "GIST",
+      "probability": 0.8289388418197632
+    },
+    {
+      "asset_id": "PEAX",
+      "probability": 0.8221890926361084
+    },
+    {
+      "asset_id": "HARE",
+      "probability": 0.8128673434257507
+    },
+    {
+      "asset_id": "PRAL",
+      "probability": 0.8031737804412842
+    },
+    {
+      "asset_id": "GIOR",
+      "probability": 0.8019358515739441
+    },
+    {
+      "asset_id": "TISL",
+      "probability": 0.7943849563598633
+    },
+    {
+      "asset_id": "KASI",
+      "probability": 0.7799928784370422
+    },
+    {
+      "asset_id": "CLOS",
+      "probability": 0.7718434929847717
+    },
+    {
+      "asset_id": "VIAS",
+      "probability": 0.7704647779464722
+    },
+    {
+      "asset_id": "CLAE",
+      "probability": 0.7563575506210327
+    },
+    {
+      "asset_id": "STIO",
+      "probability": 0.7534666657447815
+    }
+  ]
+}

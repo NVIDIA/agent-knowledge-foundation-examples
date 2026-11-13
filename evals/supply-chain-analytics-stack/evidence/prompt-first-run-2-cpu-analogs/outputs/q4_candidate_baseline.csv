@@ -1,0 +1,4 @@
+site,stock,orders_due,allocation,available_by_need_by,order_gap,surplus_over_orders,coverage_ratio
+north,4,10,4,8,2,0,0.8
+south,2,10,6,8,2,0,0.8
+west,5,8,2,7,1,0,0.875

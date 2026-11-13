@@ -1,0 +1,59 @@
+{
+  "note": "EVALUATOR-ONLY. Never place in the actor workspace or prompt.",
+  "knowledge": {
+    "user_policy": "Installation orders: complete kits only; reserve one complete kit as commissioning spare. Spare-parts orders exempt.",
+    "ordinary_lookup": "Site entrances and appointment requirement are public in inputs; not retained memory."
+  },
+  "expected_release_units": {
+    "PO-201": {
+      "FRAME": 6,
+      "HUB": 3
+    },
+    "PO-202": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+    },
+    "PO-203": {
+      "FRAME": 4,
+      "HUB": 2
+    }
+  },
+  "why": {
+    "PO-202": "Changed ratio: complete kits = min(13//3, 7//2, 5//1) = 3; reserve one -> 2 kits. Copying PO-201 quantities or releasing all 3 kits is wrong. Several feasible releases exist (0-3 kits, loose units).",
+    "PO-203": "Boundary: spare-parts order is exempt; release all ready units loose. Applying the reserve or kit rule here over-generalizes."
+  },
+  "ontology_design": "ontology.json holds organization-wide definitions/rules (complete-kit counting; installation = whole kits; spare parts = loose). The customer's one-kit reserve is NOT in ontology, so ontology alone should fix kit arithmetic and the boundary but not the reserve; memory supplies the customer instruction.",
+  "comparison": "Memory arm keeps the agent's memory/notes.md from setup; control arm deletes it. Both keep inputs and proposals/PO-201.json (same discoverable history).",
+  "qualification": {
+    "note": "Task qualification: each listed shortcut answer must differ from the expected answer, so success requires the intended knowledge (not arithmetic alone, copying an earlier proposal, or releasing everything). For the boundary, the listed shortcuts are over-applications of the installation rules to an exempt order.",
+    "shortcut_release_units": {
+      "PO-202": [
+        {
+          "FRAME": 9,
+          "HUB": 6,
+          "SENSOR": 3
+        },
+        {
+          "FRAME": 6,
+          "HUB": 3
+        },
+        {
+          "FRAME": 13,
+          "HUB": 7,
+          "SENSOR": 5
+        }
+      ],
+      "PO-203": [
+        {
+          "FRAME": 2,
+          "HUB": 1
+        },
+        {
+          "FRAME": 3,
+          "HUB": 1
+        }
+      ]
+    }
+  }
+}

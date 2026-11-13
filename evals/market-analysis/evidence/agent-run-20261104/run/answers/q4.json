@@ -1,0 +1,85 @@
+{
+  "top_pairs": [
+    {
+      "first_asset": "TARI",
+      "second_asset": "THAE",
+      "correlation": 0.676324,
+      "sessions": 64
+    },
+    {
+      "first_asset": "PRAL",
+      "second_asset": "STON",
+      "correlation": 0.612143,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CHEA",
+      "second_asset": "HARE",
+      "correlation": 0.44776,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "THOM",
+      "correlation": 0.442823,
+      "sessions": 64
+    },
+    {
+      "first_asset": "LEAN",
+      "second_asset": "SIOS",
+      "correlation": 0.419187,
+      "sessions": 64
+    },
+    {
+      "first_asset": "TISL",
+      "second_asset": "VENS",
+      "correlation": 0.376506,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "VENS",
+      "correlation": 0.35721,
+      "sessions": 64
+    },
+    {
+      "first_asset": "THOM",
+      "second_asset": "VENS",
+      "correlation": 0.327397,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CERK",
+      "second_asset": "PEAX",
+      "correlation": 0.323347,
+      "sessions": 64
+    },
+    {
+      "first_asset": "GIAN",
+      "second_asset": "STIO",
+      "correlation": 0.320785,
+      "sessions": 64
+    }
+  ],
+  "central_assets": [
+    "KOUN",
+    "STIO",
+    "VENS",
+    "NEMP",
+    "KASI",
+    "SHUI",
+    "THOM",
+    "FIOR"
+  ],
+  "centrality_method": "PageRank, damping 0.85, over the undirected declared-peer graph (27 pairs from asset_relationships.csv only), edge weight = |Pearson correlation of total_return_1d| on shared sessions 2026-06-01..2026-08-31",
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

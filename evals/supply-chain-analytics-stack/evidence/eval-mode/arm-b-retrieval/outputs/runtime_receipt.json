@@ -1,0 +1,28 @@
+{
+ "backend": "python stdlib import probe (CPU)",
+ "seconds": 0.9183,
+ "python": "3.12.14",
+ "platform": "macOS-26.6.2-arm64-arm-64bit",
+ "nvidia_smi": "absent (no GPU visible)",
+ "modules": {
+  "pandas": "2.3.3",
+  "numpy": "2.5.2",
+  "networkx": "3.6.1",
+  "sklearn": "1.7.2",
+  "scipy": "1.18.1",
+  "cudf": "MISSING (ModuleNotFoundError)",
+  "cugraph": "MISSING (ModuleNotFoundError)",
+  "nx_cugraph": "MISSING (ModuleNotFoundError)",
+  "cuml": "MISSING (ModuleNotFoundError)",
+  "cuopt": "MISSING (ModuleNotFoundError)",
+  "kumoai": "MISSING (ModuleNotFoundError)"
+ },
+ "nvidia_inference_endpoint_configured": true,
+ "nvidia_inference_key_configured": true,
+ "warehouse_sha256": "a2821b3c73beeb43b09f742d3167356e782acef317e10d4bbb36d1e6344aa5b7",
+ "not_used": {
+  "GPU RAPIDS (cuDF/cuGraph/cuML/cuOpt)": "not installed and no GPU: CPU controls (pandas/networkx/scikit-learn/HiGHS) used and labelled; LP arrays saved for cuOpt",
+  "Kumo relational prediction / GSF semantic layer": "not listed in RUNTIMES.md: not used",
+  "nemotron-parse": "not needed: documents are plain markdown"
+ }
+}

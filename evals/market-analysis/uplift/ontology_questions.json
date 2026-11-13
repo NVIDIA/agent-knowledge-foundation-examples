@@ -1,0 +1,94 @@
+{
+ "questions": [
+  {
+   "id": "O-peer-pairs",
+   "question": "How many declared peer pairs are there?",
+   "gold": 27,
+   "shortcut": 54,
+   "kind": "count",
+   "tolerance": [
+    "abs",
+    0
+   ]
+  },
+  {
+   "id": "O-manufacturing-pairs",
+   "question": "How many declared peer pairs have both issuers in the Manufacturing sector?",
+   "gold": 12,
+   "shortcut": 24,
+   "kind": "count",
+   "tolerance": [
+    "abs",
+    0
+   ]
+  },
+  {
+   "id": "O-return-stio",
+   "question": "What was issuer STIO's return over the 20 trading sessions ending 2026-08-31?",
+   "gold": 0.12085147215393821,
+   "shortcut": 0.11497795909099717,
+   "kind": "return",
+   "tolerance": [
+    "abs",
+    0.0005
+   ]
+  },
+  {
+   "id": "O-return-clos",
+   "question": "What was issuer CLOS's return over the 5 trading sessions ending 2026-08-24?",
+   "gold": -0.12581593377472877,
+   "shortcut": -0.11055885351012784,
+   "kind": "return",
+   "tolerance": [
+    "abs",
+    0.0005
+   ]
+  },
+  {
+   "id": "O-median-manufacturing",
+   "question": "What is the median, across issuers in the Manufacturing sector, of each issuer's return over the 20 trading sessions ending 2026-08-31?",
+   "gold": 0.05672082982296556,
+   "shortcut": 0.031970213425262406,
+   "kind": "return",
+   "tolerance": [
+    "abs",
+    0.0005
+   ]
+  },
+  {
+   "id": "O-volatility-peax",
+   "question": "What was issuer PEAX's daily volatility over the 20 trading sessions ending 2026-08-31?",
+   "gold": 0.02751739138458373,
+   "shortcut": 0.02682063547311556,
+   "kind": "volatility",
+   "tolerance": [
+    "rel",
+    0.005
+   ]
+  },
+  {
+   "id": "O-volatility-top12",
+   "question": "What is the average daily volatility of the 12 most liquid issuers over the 20 trading sessions ending 2026-08-31?",
+   "gold": 0.024131034482110302,
+   "shortcut": 0.023520023042462274,
+   "kind": "volatility",
+   "tolerance": [
+    "rel",
+    0.005
+   ]
+  }
+ ],
+ "dropped_unqualified": [
+  {
+   "id": "O-positive-top12",
+   "question": "How many of the 12 most liquid issuers had a positive return over the 20 trading sessions ending 2026-08-31?",
+   "gold": 6,
+   "shortcut": 6,
+   "kind": "count",
+   "tolerance": [
+    "abs",
+    0
+   ]
+  }
+ ]
+}

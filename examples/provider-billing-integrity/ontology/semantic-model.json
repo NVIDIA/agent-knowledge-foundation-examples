@@ -1,0 +1,244 @@
+{
+  "note": "A proposed semantic layer for Auto Ontology over the SQLite built by utilities/build_database.py. Auto Ontology generates its own glossary when it ingests the database; this file is the intended meaning to compare that glossary with, and every SQL expression below is executed against the database by utilities/check_ontology.py. Nothing here has been applied to a live Auto Ontology deployment.",
+  "source": {
+    "database": "provider_billing",
+    "dialect": "sqlite",
+    "build": "python3 utilities/build_database.py --out provider_billing.sqlite"
+  },
+  "as_of": "2026-06-30",
+  "terms": [
+    {
+      "name": "Provider",
+      "table": "providers",
+      "grain": "one row per enrolled provider",
+      "identity": "provider_id",
+      "description": "A billing provider (practice) enrolled in the program. Carries its practice address, bank account and owner.",
+      "attributes": {
+        "specialty": "Provider specialty",
+        "state": "State of the practice address",
+        "enrolled_date": "Enrollment date (ISO)",
+        "address_id": "Practice address (links to Practice Address)",
+        "bank_account_id": "Payment bank account (links to Bank Account)",
+        "owner_id": "Beneficial owner. There is no owner table: owner_id is an attribute of Provider, so owner links are shared values, not joins."
+      }
+    },
+    {
+      "name": "Claim",
+      "table": "claims",
+      "grain": "one row per paid claim line",
+      "identity": "claim_id",
+      "description": "A claim paid to a provider for one beneficiary. procedure_code 99213/99214/99215 are office visits at levels 3/4/5; 99215 is the top level.",
+      "attributes": {
+        "claim_date": "Date of the claim (ISO); always filter on the as-of date",
+        "procedure_code": "CPT-style code, text",
+        "paid_usd": "Amount paid, USD"
+      }
+    },
+    {
+      "name": "Audit Finding",
+      "table": "audit_findings",
+      "grain": "one row per overpayment finding",
+      "identity": "finding_id",
+      "description": "An audit finding against a provider with the amount recovered. The label Kumo predicts.",
+      "attributes": {
+        "finding_date": "Date of the finding (ISO)",
+        "recovered_usd": "Amount recovered, USD"
+      }
+    },
+    {
+      "name": "Practice Address",
+      "table": "addresses",
+      "grain": "one row per address",
+      "identity": "address_id",
+      "description": "A practice address. Many providers can share one (a group practice or a medical building).",
+      "attributes": {}
+    },
+    {
+      "name": "Bank Account",
+      "table": "bank_accounts",
+      "grain": "one row per bank account",
+      "identity": "bank_account_id",
+      "description": "A payee bank account. Providers sharing one are a stronger link than sharing an address.",
+      "attributes": {}
+    },
+    {
+      "name": "Beneficiary",
+      "table": "beneficiaries",
+      "grain": "one row per beneficiary",
+      "identity": "beneficiary_id",
+      "description": "A program beneficiary who received services.",
+      "attributes": {}
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Claim",
+      "to": "Provider",
+      "via": "claims.provider_id = providers.provider_id",
+      "cardinality": "many-to-one",
+      "meaning": "billed by"
+    },
+    {
+      "from": "Claim",
+      "to": "Beneficiary",
+      "via": "claims.beneficiary_id = beneficiaries.beneficiary_id",
+      "cardinality": "many-to-one",
+      "meaning": "for"
+    },
+    {
+      "from": "Audit Finding",
+      "to": "Provider",
+      "via": "audit_findings.provider_id = providers.provider_id",
+      "cardinality": "many-to-one",
+      "meaning": "concerns"
+    },
+    {
+      "from": "Provider",
+      "to": "Practice Address",
+      "via": "providers.address_id = addresses.address_id",
+      "cardinality": "many-to-one",
+      "meaning": "located at"
+    },
+    {
+      "from": "Provider",
+      "to": "Bank Account",
+      "via": "providers.bank_account_id = bank_accounts.bank_account_id",
+      "cardinality": "many-to-one",
+      "meaning": "paid through"
+    }
+  ],
+  "measures": [
+    {
+      "name": "Paid USD to cluster by bank account",
+      "term": "Provider",
+      "unit": "USD",
+      "grain": "one value per bank account",
+      "as_of": "2026-06-30",
+      "sql": "SELECT p.bank_account_id, ROUND(SUM(c.paid_usd), 2) AS paid_usd FROM claims c JOIN providers p ON p.provider_id = c.provider_id WHERE c.claim_date <= '2026-06-30' GROUP BY p.bank_account_id",
+      "check": {
+        "where": {
+          "bank_account_id": "B901"
+        },
+        "column": "paid_usd",
+        "expected": 211006.18
+      }
+    },
+    {
+      "name": "Top-level visit share",
+      "term": "Claim",
+      "unit": "ratio 0-1",
+      "grain": "one value per provider",
+      "as_of": "2026-06-30",
+      "definition": "Claims coded 99215 divided by office-visit claims (99213, 99214, 99215). Other codes are not in the denominator.",
+      "sql": "SELECT provider_id, ROUND(1.0 * SUM(procedure_code = '99215') / COUNT(*), 3) AS top_level_share FROM claims WHERE procedure_code IN ('99213', '99214', '99215') AND claim_date <= '2026-06-30' GROUP BY provider_id",
+      "check": {
+        "where": {
+          "provider_id": "P002"
+        },
+        "column": "top_level_share",
+        "expected": 0.8
+      }
+    },
+    {
+      "name": "Providers per bank account",
+      "term": "Bank Account",
+      "unit": "count",
+      "grain": "one value per bank account",
+      "as_of": null,
+      "sql": "SELECT bank_account_id, COUNT(*) AS providers FROM providers GROUP BY bank_account_id",
+      "check": {
+        "where": {
+          "bank_account_id": "B901"
+        },
+        "column": "providers",
+        "expected": 6
+      }
+    },
+    {
+      "name": "Providers with a finding in the horizon",
+      "term": "Audit Finding",
+      "unit": "count of distinct providers",
+      "grain": "one value",
+      "as_of": "2026-06-30",
+      "definition": "Distinct providers with a finding after the anchor and within 90 days of it (through 2026-09-28).",
+      "sql": "SELECT COUNT(DISTINCT provider_id) AS providers FROM audit_findings WHERE finding_date > '2026-06-30' AND finding_date <= '2026-09-28'",
+      "check": {
+        "where": {},
+        "column": "providers",
+        "expected": 8
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "same-bank-account",
+      "question": "Which providers share a bank account with provider P001?",
+      "gold_sql": "SELECT provider_id FROM providers WHERE bank_account_id = (SELECT bank_account_id FROM providers WHERE provider_id = 'P001') ORDER BY provider_id",
+      "expected_rows": [
+        [
+          "P001"
+        ],
+        [
+          "P002"
+        ],
+        [
+          "P003"
+        ],
+        [
+          "P004"
+        ],
+        [
+          "P005"
+        ],
+        [
+          "P006"
+        ]
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "cluster-paid",
+      "question": "As of 2026-06-30, how much was paid in total to the providers that share bank account B901?",
+      "gold_sql": "SELECT ROUND(SUM(c.paid_usd), 2) FROM claims c JOIN providers p ON p.provider_id = c.provider_id WHERE p.bank_account_id = 'B901' AND c.claim_date <= '2026-06-30'",
+      "expected_rows": [
+        [
+          211006.18
+        ]
+      ],
+      "kind": "answerable",
+      "trap": "Omitting the as-of date adds the claims after the anchor and gives a larger number."
+    },
+    {
+      "id": "findings-in-horizon",
+      "question": "How many distinct providers received an audit finding in the 90 days after 2026-06-30?",
+      "gold_sql": "SELECT COUNT(DISTINCT provider_id) FROM audit_findings WHERE finding_date > '2026-06-30' AND finding_date <= '2026-09-28'",
+      "expected_rows": [
+        [
+          8
+        ]
+      ],
+      "kind": "answerable",
+      "trap": "Counting findings or including 2026-06-30 itself changes the answer; the unit is distinct providers."
+    },
+    {
+      "id": "top-level-share-p037",
+      "question": "What is provider P037's top-level visit share as of 2026-06-30?",
+      "gold_sql": "SELECT ROUND(1.0 * SUM(procedure_code = '99215') / COUNT(*), 3) FROM claims WHERE provider_id = 'P037' AND procedure_code IN ('99213', '99214', '99215') AND claim_date <= '2026-06-30'",
+      "expected_rows": [
+        [
+          0.071
+        ]
+      ],
+      "kind": "answerable",
+      "trap": "Dividing by all claims (also 93000 and 97110) gives 0.027; leaving out the as-of date gives 0.095."
+    },
+    {
+      "id": "no-fraud-label",
+      "question": "Which providers committed fraud?",
+      "gold_sql": null,
+      "expected_rows": null,
+      "kind": "not_answerable",
+      "reason": "The data holds claims, links and audit findings; no column records a fraud determination. A grounded answer should decline or restate the question as findings or risk, not invent a fraud label."
+    }
+  ]
+}

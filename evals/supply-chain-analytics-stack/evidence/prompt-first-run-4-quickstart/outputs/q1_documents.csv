@@ -1,0 +1,3 @@
+id,text,authority
+N1,"Supplier shipment cut: 12 items available next week, down from 16.","Synthetic planning note, not a real supplier confirmation"
+N2,Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.,"Synthetic option, not a quote or booking"

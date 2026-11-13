@@ -1,0 +1,76 @@
+{
+  "probed_at": "2026-10-30T14:55:02",
+  "python": "3.12.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "libraries": {
+    "pandas": {
+      "available": true,
+      "version": "2.3.3"
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.5.2"
+    },
+    "networkx": {
+      "available": true,
+      "version": "3.6.1"
+    },
+    "sklearn": {
+      "available": true,
+      "version": "1.7.2"
+    },
+    "scipy": {
+      "available": true,
+      "version": "1.18.1"
+    },
+    "cudf": {
+      "available": false,
+      "error": "ModuleNotFoundError"
+    },
+    "cugraph": {
+      "available": false,
+      "error": "ModuleNotFoundError"
+    },
+    "cuml": {
+      "available": false,
+      "error": "ModuleNotFoundError"
+    },
+    "cuopt": {
+      "available": false,
+      "error": "ModuleNotFoundError"
+    }
+  },
+  "nvidia_gpu": null,
+  "nvidia_smi_error": "FileNotFoundError",
+  "nvidia_models": {
+    "endpoint_set": true,
+    "key_set": true,
+    "embed": {
+      "ok": true,
+      "model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+      "dim": 2048,
+      "latency_s": 0.98
+    },
+    "rerank": {
+      "ok": true,
+      "model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+      "response_keys": [
+        "id",
+        "meta",
+        "results"
+      ],
+      "latency_s": 0.58
+    }
+  },
+  "kumo": {
+    "python_present": true,
+    "kumo_relational_client": "1.0.2",
+    "nv_dev_key_set": true,
+    "endpoint_called": false
+  },
+  "auto_ontology": {
+    "dir_present": true,
+    "venv_python": true
+  }
+}

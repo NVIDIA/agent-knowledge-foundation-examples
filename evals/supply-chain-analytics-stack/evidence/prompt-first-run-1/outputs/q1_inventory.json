@@ -1,0 +1,122 @@
+{
+  "source": "scenario.json",
+  "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "dates": {
+    "as_of": "2026-10-26",
+    "receipt_on": "2026-11-01",
+    "need_by": "2026-11-02"
+  },
+  "observed_stock": {
+    "north": 4,
+    "south": 2,
+    "west": 5
+  },
+  "firm_orders_due_at_need_by": {
+    "north": 10,
+    "south": 10,
+    "west": 8
+  },
+  "history_completed_periods": {
+    "north": [
+      9,
+      10,
+      11
+    ],
+    "south": [
+      7,
+      8,
+      9
+    ],
+    "west": [
+      6,
+      7,
+      8
+    ]
+  },
+  "totals": {
+    "stock": 11,
+    "orders_due": 28,
+    "net_need_after_stock": 17
+  },
+  "current_plan_proposal": {
+    "north": 4,
+    "south": 4,
+    "west": 4
+  },
+  "cases_assumptions": {
+    "baseline": {
+      "supply": 12,
+      "premium_usd": 0,
+      "basis": "N1: illustrative reduced shipment"
+    },
+    "shortfall": {
+      "supply": 8,
+      "premium_usd": 0,
+      "basis": "Assume deeper cut; same stock and order book"
+    },
+    "expedite": {
+      "supply": 16,
+      "premium_usd": 40,
+      "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"
+    }
+  },
+  "documents": [
+    {
+      "id": "N1",
+      "text": "Supplier shipment cut: 12 items available next week, down from 16.",
+      "authority": "Synthetic planning note, not a real supplier confirmation"
+    },
+    {
+      "id": "N2",
+      "text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.",
+      "authority": "Synthetic option, not a quote or booking"
+    }
+  ],
+  "network_edges": [
+    [
+      "vendor-a",
+      "hub"
+    ],
+    [
+      "hub",
+      "north"
+    ],
+    [
+      "hub",
+      "south"
+    ],
+    [
+      "hub",
+      "west"
+    ]
+  ],
+  "vendor": "vendor-a",
+  "definitions": {
+    "stock": "Usable items already at a site; separate from new pooled supply.",
+    "orders_due": "Sampled firm orders known at as_of and due at need_by; not advisory forecasts.",
+    "current_plan": "Equal-share proposal, not an approved order; recompute a matched reference for each case.",
+    "coverage": "Single-period stock plus receipts available by due date; not observed delivery/backlog.",
+    "limits": "No transfers, WIP, yield or detailed production/capacity model. No economic value-of-service supplied. No operational authorization."
+  },
+  "history_scope": "Three earlier completed periods per site, available by as_of; no held-out future labels or accuracy evidence supplied.",
+  "checks": {
+    "unique_site_ids": true,
+    "nonneg_integers": true,
+    "history_len_3": true,
+    "current_plan_keys_match_sites": true,
+    "current_plan_total": 12,
+    "baseline_supply": 12,
+    "current_plan_equals_baseline_supply": true,
+    "dates_ordered": true
+  },
+  "missing_or_uncertain": [
+    "N1 supply cut (16->12) is a synthetic planning note, not a supplier confirmation",
+    "N2 expedite (+4 for USD 40) is a synthetic option, not a quote/booking; availability unconfirmed",
+    "History periods have no dates/period length; only 3 points per site; no held-out labels",
+    "No value-of-service / penalty per unmet order: cannot price USD 40 against coverage",
+    "No allocation priority/fairness policy supplied beyond equal-share current plan",
+    "No transfers, WIP, yield, capacity, lead-time variability; receipt_on assumed certain",
+    "Only one vendor in network; no alternate supply source data",
+    "Shortfall case (supply 8) is an assumption, not a supplier signal"
+  ]
+}

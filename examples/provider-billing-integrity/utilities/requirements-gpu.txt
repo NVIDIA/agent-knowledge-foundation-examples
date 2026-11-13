@@ -1,0 +1,22 @@
+# Optional GPU path (integrity_gpu.py): Python 3.12 on Linux with an NVIDIA GPU and driver (CUDA 12 or newer).
+# Adds cuDF and cuGraph (through the nx-cugraph backend for NetworkX) from the NVIDIA index:
+#   uv pip install -r utilities/requirements-gpu.txt --index-strategy unsafe-best-match
+# integrity_gpu.py preloads the RAPIDS and CUDA libraries from these wheels itself. Kumo needs its own Python 3.12
+# environment with kumo-relational-client (see RUNBOOK.md); do not install both in one environment.
+--extra-index-url https://pypi.nvidia.com
+pandas>=2.3,<2.4
+numpy>=2.4,<2.5
+networkx>=3.6,<3.8
+cudf-cu12==26.6.*
+nx-cugraph-cu12==26.6.*
+libcugraph-cu12==26.6.*
+pylibcugraph-cu12==26.6.*
+libcuvs-cu12==26.6.*
+cuda-pathfinder>=1.8,<2
+nvidia-cuda-nvrtc-cu12
+nvidia-cublas-cu12
+nvidia-cusolver-cu12
+nvidia-cusparse-cu12
+nvidia-curand-cu12
+nvidia-cufft-cu12
+nvidia-nvjitlink-cu12

@@ -1,0 +1,8 @@
+{
+ "file": "outputs/q2_current_plan_by_site_item.csv",
+ "rows": 3812,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.251,
+ "cpu_control": true,
+ "plan": "plan_id 2, version 3, REL, created 2026-10-23T16:30"
+}

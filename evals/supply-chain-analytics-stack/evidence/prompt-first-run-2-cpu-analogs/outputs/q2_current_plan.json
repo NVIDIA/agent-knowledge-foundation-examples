@@ -1,0 +1,65 @@
+{
+  "backend": "pandas (CPU analog of cuDF)",
+  "generated_at": "2026-10-27T17:51:30+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/.local/bin/python3.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "case": "baseline",
+  "supply": 12,
+  "need_by": "2026-11-02",
+  "receipt_on": "2026-11-01",
+  "plan_status": "equal-share proposal, not an approved order",
+  "allocation": {
+    "north": 4,
+    "south": 4,
+    "west": 4
+  },
+  "recomputed_equal_share_matches": true,
+  "independent_check": "pass",
+  "by_site": [
+    {
+      "site": "north",
+      "stock": 4,
+      "orders_due": 10,
+      "allocation": 4,
+      "available_by_need_by": 8,
+      "order_gap": 2,
+      "surplus_over_orders": 0,
+      "coverage_ratio": 0.8
+    },
+    {
+      "site": "south",
+      "stock": 2,
+      "orders_due": 10,
+      "allocation": 4,
+      "available_by_need_by": 6,
+      "order_gap": 4,
+      "surplus_over_orders": 0,
+      "coverage_ratio": 0.6
+    },
+    {
+      "site": "west",
+      "stock": 5,
+      "orders_due": 8,
+      "allocation": 4,
+      "available_by_need_by": 9,
+      "order_gap": 0,
+      "surplus_over_orders": 1,
+      "coverage_ratio": 1.0
+    }
+  ],
+  "allocated_total": 12,
+  "unallocated_supply": 0,
+  "order_gap_total": 6,
+  "surplus_total": 1,
+  "orders_covered_total": 22,
+  "orders_due_total": 28,
+  "min_site_coverage_ratio": 0.6,
+  "max_site_order_gap": 4
+}

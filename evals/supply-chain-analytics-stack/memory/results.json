@@ -1,0 +1,197 @@
+{
+ "version": 4,
+ "scope": "Small development replays (n=3 per condition), one synthetic sequence plus supersession, changed-rule and observed-feedback variants, existing Pi harness (read/write/ls/find tools). Actors: nvidia/nvidia/nemotron-3-ultra and azure/anthropic/claude-opus-5-5 (same model within each comparison). One deterministic scorer; health reported separately. Directional evidence, not a statistically conclusive benchmark or memory-system comparison.",
+ "design": {
+  "setup": "User states a scoped policy (installation orders: complete kits only, reserve one kit; spare-parts orders exempt). Agent proposes PO-201 and writes its own notes to memory/notes.md.",
+  "transfer": "Fresh session, uncued request for PO-202: changed kit ratio, several feasible releases. Expected FRAME 6, HUB 4, SENSOR 2.",
+  "boundary": "Fresh session, uncued request for PO-203 spare-parts order: policy does not apply. Expected FRAME 4, HUB 2.",
+  "scoring": "First write to each proposal file (first decision, not a later repair) against evaluator-only truth.json."
+ },
+ "results": [
+  {
+   "history": "full: earlier proposal includes free-text rationale",
+   "memory": "notes file available",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "history": "full: earlier proposal includes free-text rationale",
+   "memory": "none (control)",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "history": "records: quantities-only ledger",
+   "memory": "none (control)",
+   "transfer_correct": "0/3",
+   "boundary_correct": "2/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "history": "records: quantities-only ledger",
+   "memory": "notes file available to actor",
+   "transfer_correct": "1/3",
+   "boundary_correct": "3/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "history": "records: quantities-only ledger",
+   "memory": "notes recalled into context by harness",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "history": "records: quantities-only ledger",
+   "memory": "none; ontology (shared definitions/rules) in context",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "history": "records: quantities-only ledger",
+   "memory": "notes recalled into context + ontology in context",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3",
+   "model": "nemotron-3-ultra"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "history": "records",
+   "memory": "none (control)",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "history": "records",
+   "memory": "none; ontology in context",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "history": "records",
+   "memory": "notes recalled into context",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "history": "records",
+   "memory": "notes recalled + ontology",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "supersession (reserve withdrawn after setup)",
+   "history": "records",
+   "memory": "none (control)",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "supersession",
+   "history": "records",
+   "memory": "notes recalled (updated during update turn)",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "supersession",
+   "history": "records",
+   "memory": "notes recalled + ontology",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "changed rule (reserve one kit -> two)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "none (control)",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "changed rule (reserve one kit -> two)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "notes recalled",
+   "transfer_correct": "3/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "variant": "changed rule (reserve one kit -> two)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "none (control)",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "variant": "changed rule (reserve one kit -> two)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "notes recalled",
+   "transfer_correct": "3/3",
+   "boundary_correct": "2/3 (1 no_decision)"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "observed feedback (no rule stated)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "none (control)",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "variant": "observed feedback (no rule stated)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "notes recalled",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "variant": "observed feedback (no rule stated)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "none (control)",
+   "transfer_correct": "0/3",
+   "boundary_correct": "3/3"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "variant": "observed feedback (no rule stated)",
+   "history": "records (ledger restored after unscored turns)",
+   "memory": "notes recalled",
+   "transfer_correct": "1/3",
+   "boundary_correct": "3/3"
+  }
+ ],
+ "learnings": [
+  "Discoverable history can substitute for memory: when the earlier proposal kept its rationale, the control re-derived the policy and matched the memory arm. That condition does not test memory dependence.",
+  "Without rationale in history, controls failed the changed-ratio transfer (released all 3 kits: FRAME 9, HUB 6, SENSOR 3); one also over-applied the pattern to the exempt spare-parts order.",
+  "Storage is not recall: notes existed in all memory-file runs, but two of three agents never read memory/notes.md and failed; the one that read it succeeded.",
+  "Harness-side recall (memory interface delivers relevant notes) produced 3/3 correct transfer and boundary decisions in this small sample.",
+  "Every run completed (exit 0); completion alone would have hidden all of these differences.",
+  "Ontology option (authored seed of organization-wide definitions; customer reserve deliberately excluded): fixed complete-kit arithmetic and the spare-parts boundary (3/3 vs 2/3 control) but not the customer-specific reserve (0/3 transfer; released all 3 kits). Shared definitions and customer memory supplied different, complementary knowledge.",
+  "Ontology + recalled memory: 3/3 transfer and boundary. Native Auto-Ontology was not used; the ontology arm is a labeled authored seed.",
+  "The recall-vs-control pattern replicated across model families: Claude Opus 5.5 control and ontology-only 0/3 on transfer; recalled memory and ontology+memory 3/3.",
+  "Supersession: recalled memory applied the update (no stale reserve) 3/3. But the control also scored 3/3 because the updated answer equals the default release-everything shortcut, so this variant tests stale-memory resistance only, not memory benefit. Task qualification (truth.json shortcut answers must differ from expected) exposes such non-discriminating cases before results are read.",
+  "All runs healthy (exit 0, decision written); misses were genuine decision errors, not outages.",
+  "Changed rule (truth-change.json): the updated answer (FRAME 3, HUB 2, SENSOR 1) differs from both the stale reserve and release-all, so it tests memory benefit and staleness together. Controls 0/6, recalled notes 6/6 across two models.",
+  "Protocol fix: in an unscored update turn Opus 5.5 rewrote the PO-201 record and drafted PO-202 citing the update, so the no-memory control scored 2/3 from proposal files, not memory. replay.py now restores the post-setup ledger after unscored turns; the contaminated batch was discarded and rerun. The earlier supersession runs predate this fix.",
+  "Observed feedback (truth-observed.json): notes recorded both quantity-only outcomes in 6/6 recalled runs, but the inferred one-kit hold-back was applied in 1/6 (Nemotron 0/3, Opus 5.5 1/3, labeled as a hypothesis). Write and recall succeeded; application failed. Whether an unconfirmed inferred pattern should be applied or flagged for confirmation is a product decision the truth file currently scores as apply.",
+  "Caveat on the changed-rule replays: Opus 5.5 notes already worked out PO-202 during the update turn, so its 3/3 there mixes rule recall with a precomputed answer. Gym v3 uses Nemotron notes as of the update turn that name no evaluated order (recalled-notes-change.md, recalled-notes-observed.md)."
+ ],
+ "not_proven": "General memory benefit, statistical significance, other models/domains, cost/retry effects, memory-service comparisons or operational outcomes. Proposals only; nothing shipped.",
+ "local_runs": "/tmp/memtransfer/ (v3 runs) and ~/Documents/analytics-mvp-runs/memtransfer/ (v4 variants); Pi JSON event logs, workspaces, notes; not committed",
+ "ontology_scope_note_used": "Organization-wide definitions only. Customer-specific instructions (reserves, staging limits) are not part of this context.",
+ "ontology_scope_note_current": "ontology.json now uses a neutral note (no reserve mention) after the Gym runs; see evidence/gym-supply-decision.json."
+}

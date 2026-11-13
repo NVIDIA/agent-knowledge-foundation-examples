@@ -1,0 +1,148 @@
+{
+  "backend": {
+    "graph": "networkx 3.6.1 (CPU analog of cuGraph)",
+    "tabular": "pandas (CPU analog of cuDF)"
+  },
+  "generated_at": "2026-10-27T17:51:48+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/.local/bin/python3.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "graph_contract": {
+    "directed": true,
+    "vertices": [
+      "hub",
+      "north",
+      "south",
+      "vendor-a",
+      "west"
+    ],
+    "edges": [
+      [
+        "vendor-a",
+        "hub"
+      ],
+      [
+        "hub",
+        "north"
+      ],
+      [
+        "hub",
+        "south"
+      ],
+      [
+        "hub",
+        "west"
+      ]
+    ],
+    "weights": null,
+    "parallel_edge_policy": "none present (checked)",
+    "isolates": [],
+    "algorithms": [
+      "single_source_shortest_path_length (BFS)",
+      "ancestors",
+      "all_simple_paths",
+      "node-removal reachability (single point of failure)"
+    ]
+  },
+  "evidence_class": "structural (graph) + computed coverage arithmetic; not observed delivery or backlog",
+  "timing": {
+    "as_of": "2026-10-26",
+    "receipt_on": "2026-11-01",
+    "need_by": "2026-11-02",
+    "slack_days_receipt_to_need_by": 1
+  },
+  "paths_from_vendor": {
+    "north": [
+      [
+        "vendor-a",
+        "hub",
+        "north"
+      ]
+    ],
+    "south": [
+      [
+        "vendor-a",
+        "hub",
+        "south"
+      ]
+    ],
+    "west": [
+      [
+        "vendor-a",
+        "hub",
+        "west"
+      ]
+    ]
+  },
+  "sites": [
+    {
+      "site": "north",
+      "depends_on_vendor_a": true,
+      "hops_from_vendor": 2,
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "single_points_of_failure": [
+        "hub"
+      ],
+      "orders_due": 10,
+      "stock": 4,
+      "gap_stock_only": 6,
+      "gap_current_plan_12": 2,
+      "surplus_current_plan_12": 0,
+      "gap_equal_share_at_16_reference": 0,
+      "exposed_under_current_plan": true,
+      "shortfall_date": "2026-11-02"
+    },
+    {
+      "site": "south",
+      "depends_on_vendor_a": true,
+      "hops_from_vendor": 2,
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "single_points_of_failure": [
+        "hub"
+      ],
+      "orders_due": 10,
+      "stock": 2,
+      "gap_stock_only": 8,
+      "gap_current_plan_12": 4,
+      "surplus_current_plan_12": 0,
+      "gap_equal_share_at_16_reference": 3,
+      "exposed_under_current_plan": true,
+      "shortfall_date": "2026-11-02"
+    },
+    {
+      "site": "west",
+      "depends_on_vendor_a": true,
+      "hops_from_vendor": 2,
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "single_points_of_failure": [
+        "hub"
+      ],
+      "orders_due": 8,
+      "stock": 5,
+      "gap_stock_only": 3,
+      "gap_current_plan_12": 0,
+      "surplus_current_plan_12": 1,
+      "gap_equal_share_at_16_reference": 0,
+      "exposed_under_current_plan": false,
+      "shortfall_date": null
+    }
+  ],
+  "totals": {
+    "gap_stock_only": 17,
+    "gap_current_plan_12": 6,
+    "surplus_current_plan_12": 1,
+    "gap_equal_share_at_16_reference": 3
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "backend": "NeMo Retriever hosted rerank",
+  "endpoint": "https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-vl-1b-v2/reranking",
+  "model": "nvidia/llama-nemotron-rerank-vl-1b-v2",
+  "client": "nemo-retriever 26.8.1",
+  "execution": "CPU client; hosted inference",
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "passages": 11,
+  "credential_recorded": false,
+  "results": {
+    "supply_signal": {
+      "query": "How many items will the supplier ship next week and is that confirmed?",
+      "latency_s": 1.811,
+      "ranking": [
+        {
+          "id": "N1",
+          "score": 2.05078125
+        },
+        {
+          "id": "N2",
+          "score": -3.390625
+        },
+        {
+          "id": "case:expedite",
+          "score": -5.4921875
+        },
+        {
+          "id": "case:baseline",
+          "score": -5.83984375
+        },
+        {
+          "id": "case:shortfall",
+          "score": -6.1171875
+        },
+        {
+          "id": "definition:coverage",
+          "score": -6.65625
+        },
+        {
+          "id": "definition:current_plan",
+          "score": -7.08203125
+        },
+        {
+          "id": "definition:stock",
+          "score": -7.08984375
+        },
+        {
+          "id": "definition:orders_due",
+          "score": -7.1328125
+        },
+        {
+          "id": "history_scope",
+          "score": -7.44921875
+        },
+        {
+          "id": "definition:limits",
+          "score": -7.5
+        }
+      ]
+    },
+    "expedite": {
+      "query": "What does expediting cost and is the extra supply available?",
+      "latency_s": 1.453,
+      "ranking": [
+        {
+          "id": "case:expedite",
+          "score": -4.71484375
+        },
+        {
+          "id": "N2",
+          "score": -4.76953125
+        },
+        {
+          "id": "definition:coverage",
+          "score": -7.2421875
+        },
+        {
+          "id": "case:baseline",
+          "score": -7.49609375
+        },
+        {
+          "id": "N1",
+          "score": -7.58984375
+        },
+        {
+          "id": "case:shortfall",
+          "score": -7.7421875
+        },
+        {
+          "id": "definition:stock",
+          "score": -8.0546875
+        },
+        {
+          "id": "definition:limits",
+          "score": -8.515625
+        },
+        {
+          "id": "history_scope",
+          "score": -8.6796875
+        },
+        {
+          "id": "definition:current_plan",
+          "score": -8.859375
+        },
+        {
+          "id": "definition:orders_due",
+          "score": -9.0234375
+        }
+      ]
+    },
+    "forecast_evidence": {
+      "query": "What demand history and accuracy evidence is available for forecasting?",
+      "latency_s": 1.139,
+      "ranking": [
+        {
+          "id": "history_scope",
+          "score": -5.0859375
+        },
+        {
+          "id": "definition:orders_due",
+          "score": -8.03125
+        },
+        {
+          "id": "N2",
+          "score": -8.09375
+        },
+        {
+          "id": "N1",
+          "score": -8.1875
+        },
+        {
+          "id": "definition:coverage",
+          "score": -8.6640625
+        },
+        {
+          "id": "case:baseline",
+          "score": -8.75
+        },
+        {
+          "id": "case:shortfall",
+          "score": -8.8984375
+        },
+        {
+          "id": "definition:current_plan",
+          "score": -8.953125
+        },
+        {
+          "id": "case:expedite",
+          "score": -8.9921875
+        },
+        {
+          "id": "definition:stock",
+          "score": -9.0
+        },
+        {
+          "id": "definition:limits",
+          "score": -9.125
+        }
+      ]
+    }
+  },
+  "status": "pass"
+}

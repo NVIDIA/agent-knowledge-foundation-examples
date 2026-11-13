@@ -1,0 +1,8 @@
+{
+ "file": "outputs/q3_short_site_items.csv",
+ "rows": 183,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.261,
+ "cpu_control": true,
+ "baseline": "current rule (REL v3 equal split) on formally revised arrivals"
+}

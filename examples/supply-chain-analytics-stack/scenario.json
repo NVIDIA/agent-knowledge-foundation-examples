@@ -1,0 +1,32 @@
+{
+  "name": "Three-site replenishment: approved synthetic input",
+  "question": "A supplier cut the next shipment. How should sites share what arrives, and what should a human review under deeper shortfall or expedite?",
+  "as_of": "2026-10-26",
+  "receipt_on": "2026-11-01",
+  "need_by": "2026-11-02",
+  "definitions": {
+    "stock": "Usable items already at a site; separate from new pooled supply.",
+    "orders_due": "Sampled firm orders known at as_of and due at need_by; not advisory forecasts.",
+    "current_plan": "Equal-share proposal, not an approved order; recompute a matched reference for each case.",
+    "coverage": "Single-period stock plus receipts available by due date; not observed delivery/backlog.",
+    "limits": "No transfers, WIP, yield or detailed production/capacity model. No economic value-of-service supplied. No operational authorization."
+  },
+  "vendor": "vendor-a",
+  "edges": [["vendor-a", "hub"], ["hub", "north"], ["hub", "south"], ["hub", "west"]],
+  "sites": [
+    {"id": "north", "stock": 4, "orders_due": 10, "history": [9, 10, 11]},
+    {"id": "south", "stock": 2, "orders_due": 10, "history": [7, 8, 9]},
+    {"id": "west", "stock": 5, "orders_due": 8, "history": [6, 7, 8]}
+  ],
+  "history_scope": "Three earlier completed periods per site, available by as_of; no held-out future labels or accuracy evidence supplied.",
+  "current_plan": {"north": 4, "south": 4, "west": 4},
+  "cases": {
+    "baseline": {"supply": 12, "premium_usd": 0, "basis": "N1: illustrative reduced shipment"},
+    "shortfall": {"supply": 8, "premium_usd": 0, "basis": "Assume deeper cut; same stock and order book"},
+    "expedite": {"supply": 16, "premium_usd": 40, "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"}
+  },
+  "documents": [
+    {"id": "N1", "text": "Supplier shipment cut: 12 items available next week, down from 16.", "authority": "Synthetic planning note, not a real supplier confirmation"},
+    {"id": "N2", "text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.", "authority": "Synthetic option, not a quote or booking"}
+  ]
+}

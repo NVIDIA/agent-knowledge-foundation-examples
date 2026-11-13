@@ -1,0 +1,658 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx 3.6.1, CPU control for cuGraph",
+ "seconds": 0.2769,
+ "short_by_cause": [
+  {
+   "cause": "inbound ASN only after 2026-11-01",
+   "site_items": 43,
+   "units": 1380,
+   "sites": 34
+  },
+  {
+   "cause": "inbound by cutoff but equal split too small",
+   "site_items": 10,
+   "units": 85,
+   "sites": 9
+  },
+  {
+   "cause": "no inbound ASN for this hub-item",
+   "site_items": 130,
+   "units": 3897,
+   "sites": 70
+  }
+ ],
+ "short_by_family": [
+  {
+   "family_cd": "CABLE",
+   "firm_due": 4513,
+   "short": 1198,
+   "p1_short": 68
+  },
+  {
+   "family_cd": "CTRL",
+   "firm_due": 4673,
+   "short": 725,
+   "p1_short": 26
+  },
+  {
+   "family_cd": "DRIVE",
+   "firm_due": 3534,
+   "short": 906,
+   "p1_short": 100
+  },
+  {
+   "family_cd": "FRAME",
+   "firm_due": 4293,
+   "short": 458,
+   "p1_short": 52
+  },
+  {
+   "family_cd": "HUB",
+   "firm_due": 3954,
+   "short": 530,
+   "p1_short": 63
+  },
+  {
+   "family_cd": "MOUNT",
+   "firm_due": 3743,
+   "short": 603,
+   "p1_short": 154
+  },
+  {
+   "family_cd": "PANEL",
+   "firm_due": 3892,
+   "short": 766,
+   "p1_short": 115
+  },
+  {
+   "family_cd": "SENSOR",
+   "firm_due": 4062,
+   "short": 176,
+   "p1_short": 47
+  }
+ ],
+ "kestrel_cut_vs_plan_by_hub_family": [
+  {
+   "hub_id": 1,
+   "family_cd": "FRAME",
+   "plan_alloc": 30082,
+   "revised": 18050,
+   "cut_units": 12032,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 1,
+   "family_cd": "SENSOR",
+   "plan_alloc": 27414,
+   "revised": 16449,
+   "cut_units": 10965,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 2,
+   "family_cd": "FRAME",
+   "plan_alloc": 30710,
+   "revised": 18427,
+   "cut_units": 12283,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 2,
+   "family_cd": "SENSOR",
+   "plan_alloc": 26126,
+   "revised": 15675,
+   "cut_units": 10451,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 3,
+   "family_cd": "FRAME",
+   "plan_alloc": 28707,
+   "revised": 17222,
+   "cut_units": 11485,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 3,
+   "family_cd": "SENSOR",
+   "plan_alloc": 29323,
+   "revised": 17593,
+   "cut_units": 11730,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 4,
+   "family_cd": "FRAME",
+   "plan_alloc": 30689,
+   "revised": 18414,
+   "cut_units": 12275,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 4,
+   "family_cd": "SENSOR",
+   "plan_alloc": 28246,
+   "revised": 16946,
+   "cut_units": 11300,
+   "cut_pct": 40.0
+  },
+  {
+   "hub_id": 5,
+   "family_cd": "FRAME",
+   "plan_alloc": 27286,
+   "revised": 21828,
+   "cut_units": 5458,
+   "cut_pct": 20.0
+  },
+  {
+   "hub_id": 5,
+   "family_cd": "SENSOR",
+   "plan_alloc": 26829,
+   "revised": 21463,
+   "cut_units": 5366,
+   "cut_pct": 20.0
+  },
+  {
+   "hub_id": 6,
+   "family_cd": "FRAME",
+   "plan_alloc": 3250,
+   "revised": 3250,
+   "cut_units": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_id": 6,
+   "family_cd": "SENSOR",
+   "plan_alloc": 4296,
+   "revised": 4296,
+   "cut_units": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_id": 7,
+   "family_cd": "FRAME",
+   "plan_alloc": 3757,
+   "revised": 3757,
+   "cut_units": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_id": 7,
+   "family_cd": "SENSOR",
+   "plan_alloc": 2683,
+   "revised": 2683,
+   "cut_units": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_id": 8,
+   "family_cd": "FRAME",
+   "plan_alloc": 2786,
+   "revised": 2786,
+   "cut_units": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_id": 8,
+   "family_cd": "SENSOR",
+   "plan_alloc": 4404,
+   "revised": 4404,
+   "cut_units": 0,
+   "cut_pct": 0.0
+  }
+ ],
+ "top_sites_short": [
+  {
+   "site_id": 41,
+   "site_nm": "Ogden DC 41",
+   "hub_id": 1,
+   "firm_due": 460,
+   "short": 235,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 3300,
+   "inbound_revised": 3779,
+   "plan_alloc": 5977,
+   "kestrel_share_of_inbound_revised": 0.873
+  },
+  {
+   "site_id": 71,
+   "site_nm": "Waco DC 71",
+   "hub_id": 7,
+   "firm_due": 449,
+   "short": 223,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 169,
+   "inbound_revised": 3056,
+   "plan_alloc": 3056,
+   "kestrel_share_of_inbound_revised": 0.055
+  },
+  {
+   "site_id": 26,
+   "site_nm": "Dayton DC 26",
+   "hub_id": 2,
+   "firm_due": 512,
+   "short": 216,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 1713,
+   "inbound_revised": 3129,
+   "plan_alloc": 4271,
+   "kestrel_share_of_inbound_revised": 0.547
+  },
+  {
+   "site_id": 118,
+   "site_nm": "Utica DC 118",
+   "hub_id": 6,
+   "firm_due": 667,
+   "short": 194,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 713,
+   "inbound_revised": 2157,
+   "plan_alloc": 2157,
+   "kestrel_share_of_inbound_revised": 0.331
+  },
+  {
+   "site_id": 48,
+   "site_nm": "Albany DC 48",
+   "hub_id": 8,
+   "firm_due": 556,
+   "short": 171,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 533,
+   "inbound_revised": 1765,
+   "plan_alloc": 1765,
+   "kestrel_share_of_inbound_revised": 0.302
+  },
+  {
+   "site_id": 79,
+   "site_nm": "Reno DC 79",
+   "hub_id": 7,
+   "firm_due": 618,
+   "short": 157,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 251,
+   "inbound_revised": 1031,
+   "plan_alloc": 1031,
+   "kestrel_share_of_inbound_revised": 0.243
+  },
+  {
+   "site_id": 51,
+   "site_nm": "Fresno DC 51",
+   "hub_id": 3,
+   "firm_due": 395,
+   "short": 142,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 1890,
+   "inbound_revised": 3379,
+   "plan_alloc": 4642,
+   "kestrel_share_of_inbound_revised": 0.559
+  },
+  {
+   "site_id": 40,
+   "site_nm": "Macon DC 40",
+   "hub_id": 8,
+   "firm_due": 514,
+   "short": 137,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 625,
+   "inbound_revised": 2105,
+   "plan_alloc": 2105,
+   "kestrel_share_of_inbound_revised": 0.297
+  },
+  {
+   "site_id": 30,
+   "site_nm": "Peoria DC 30",
+   "hub_id": 6,
+   "firm_due": 800,
+   "short": 135,
+   "p1_short": 36,
+   "kestrel_inbound_asn": 540,
+   "inbound_revised": 2049,
+   "plan_alloc": 2049,
+   "kestrel_share_of_inbound_revised": 0.264
+  },
+  {
+   "site_id": 35,
+   "site_nm": "Waco DC 35",
+   "hub_id": 3,
+   "firm_due": 848,
+   "short": 134,
+   "p1_short": 29,
+   "kestrel_inbound_asn": 3165,
+   "inbound_revised": 4258,
+   "plan_alloc": 6362,
+   "kestrel_share_of_inbound_revised": 0.743
+  },
+  {
+   "site_id": 39,
+   "site_nm": "Fresno DC 39",
+   "hub_id": 7,
+   "firm_due": 319,
+   "short": 128,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 267,
+   "inbound_revised": 2035,
+   "plan_alloc": 2035,
+   "kestrel_share_of_inbound_revised": 0.131
+  },
+  {
+   "site_id": 13,
+   "site_nm": "Boise DC 13",
+   "hub_id": 5,
+   "firm_due": 601,
+   "short": 117,
+   "p1_short": 85,
+   "kestrel_inbound_asn": 2050,
+   "inbound_revised": 3675,
+   "plan_alloc": 4186,
+   "kestrel_share_of_inbound_revised": 0.558
+  },
+  {
+   "site_id": 88,
+   "site_nm": "Macon DC 88",
+   "hub_id": 8,
+   "firm_due": 229,
+   "short": 112,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 226,
+   "inbound_revised": 1517,
+   "plan_alloc": 1517,
+   "kestrel_share_of_inbound_revised": 0.149
+  },
+  {
+   "site_id": 10,
+   "site_nm": "Utica DC 10",
+   "hub_id": 2,
+   "firm_due": 514,
+   "short": 111,
+   "p1_short": 0,
+   "kestrel_inbound_asn": 3274,
+   "inbound_revised": 5901,
+   "plan_alloc": 8081,
+   "kestrel_share_of_inbound_revised": 0.555
+  },
+  {
+   "site_id": 53,
+   "site_nm": "Ogden DC 53",
+   "hub_id": 5,
+   "firm_due": 259,
+   "short": 107,
+   "p1_short": 49,
+   "kestrel_inbound_asn": 2628,
+   "inbound_revised": 3782,
+   "plan_alloc": 4434,
+   "kestrel_share_of_inbound_revised": 0.695
+  }
+ ],
+ "p1_short_lines": [
+  {
+   "site_nm": "Ogden DC 5",
+   "item_cd": "IT-MOU-00031",
+   "usable_ea": 33,
+   "firm_due": 49,
+   "p1_due": 49,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 16,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Albany DC 12",
+   "item_cd": "IT-PAN-00196",
+   "usable_ea": 44,
+   "firm_due": 73,
+   "p1_due": 73,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 29,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Boise DC 13",
+   "item_cd": "IT-MOU-00167",
+   "usable_ea": 7,
+   "firm_due": 109,
+   "p1_due": 77,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 70,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Boise DC 13",
+   "item_cd": "IT-PAN-00260",
+   "usable_ea": 43,
+   "firm_due": 58,
+   "p1_due": 58,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 15,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Tulsa DC 21",
+   "item_cd": "IT-MOU-00007",
+   "usable_ea": 47,
+   "firm_due": 60,
+   "p1_due": 60,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 13,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Albany DC 24",
+   "item_cd": "IT-SEN-00218",
+   "usable_ea": 68,
+   "firm_due": 69,
+   "p1_due": 69,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 1,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Boise DC 25",
+   "item_cd": "IT-CTR-00190",
+   "usable_ea": 34,
+   "firm_due": 60,
+   "p1_due": 60,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 26,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Boise DC 25",
+   "item_cd": "IT-DRI-00205",
+   "usable_ea": 54,
+   "firm_due": 72,
+   "p1_due": 72,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 18,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Peoria DC 30",
+   "item_cd": "IT-FRA-00200",
+   "usable_ea": 6,
+   "firm_due": 42,
+   "p1_due": 42,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 36,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Waco DC 35",
+   "item_cd": "IT-DRI-00045",
+   "usable_ea": 39,
+   "firm_due": 68,
+   "p1_due": 68,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 29,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Tulsa DC 45",
+   "item_cd": "IT-PAN-00212",
+   "usable_ea": 17,
+   "firm_due": 49,
+   "p1_due": 49,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 32,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Tulsa DC 45",
+   "item_cd": "IT-CAB-00299",
+   "usable_ea": 13,
+   "firm_due": 32,
+   "p1_due": 32,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 19,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Macon DC 52",
+   "item_cd": "IT-PAN-00052",
+   "usable_ea": 24,
+   "firm_due": 63,
+   "p1_due": 63,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 39,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Ogden DC 53",
+   "item_cd": "IT-CAB-00043",
+   "usable_ea": 21,
+   "firm_due": 69,
+   "p1_due": 69,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 48,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Ogden DC 53",
+   "item_cd": "IT-CAB-00131",
+   "usable_ea": 22,
+   "firm_due": 23,
+   "p1_due": 23,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 1,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Macon DC 64",
+   "item_cd": "IT-SEN-00378",
+   "usable_ea": 24,
+   "firm_due": 50,
+   "p1_due": 50,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 26,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Utica DC 70",
+   "item_cd": "IT-SEN-00362",
+   "usable_ea": 24,
+   "firm_due": 44,
+   "p1_due": 44,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 20,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Dayton DC 86",
+   "item_cd": "IT-FRA-00048",
+   "usable_ea": 48,
+   "firm_due": 64,
+   "p1_due": 64,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 16,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Ogden DC 89",
+   "item_cd": "IT-HUB-00089",
+   "usable_ea": 39,
+   "firm_due": 61,
+   "p1_due": 61,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 22,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Ogden DC 89",
+   "item_cd": "IT-MOU-00303",
+   "usable_ea": 37,
+   "firm_due": 64,
+   "p1_due": 64,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 27,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Tulsa DC 93",
+   "item_cd": "IT-DRI-00189",
+   "usable_ea": 6,
+   "firm_due": 59,
+   "p1_due": 59,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 53,
+   "cause": "inbound ASN only after 2026-11-01"
+  },
+  {
+   "site_nm": "Utica DC 94",
+   "item_cd": "IT-MOU-00183",
+   "usable_ea": 48,
+   "firm_due": 76,
+   "p1_due": 76,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 28,
+   "cause": "no inbound ASN for this hub-item"
+  },
+  {
+   "site_nm": "Macon DC 100",
+   "item_cd": "IT-HUB-00137",
+   "usable_ea": 6,
+   "firm_due": 47,
+   "p1_due": 47,
+   "alloc_rule_on_revised": 0,
+   "p1_short": 41,
+   "cause": "no inbound ASN for this hub-item"
+  }
+ ],
+ "graph": {
+  "nodes": 420,
+  "edges": 1699,
+  "direction": "material flow supplier->hub->site->customer(firm order)",
+  "edge_policy": "one edge per (u,v,family); customers linked only via firm due order lines; isolates excluded (not reachable)",
+  "hubs_reached": [
+   "HUB:1",
+   "HUB:2",
+   "HUB:3",
+   "HUB:4",
+   "HUB:5",
+   "HUB:6",
+   "HUB:7",
+   "HUB:8"
+  ],
+  "sites_reached": 120,
+  "customers_with_firm_frame_or_sensor_orders_reached": 148,
+  "p1_customers_reached": [
+   "Birch Energy 27",
+   "Apex Health 38",
+   "Falcon Retail 53",
+   "Apex Retail 80",
+   "Ember Retail 110",
+   "Lumen Energy 140",
+   "Harbor Retail 141",
+   "Iris Retail 157",
+   "Ember Labs 185",
+   "Apex Labs 205",
+   "Birch Foods 208",
+   "Keystone Retail 226",
+   "Lumen Foods 232",
+   "Iris Health 243",
+   "Granite Retail 351",
+   "Juniper Retail 354",
+   "Harbor Health 364",
+   "Cobalt Retail 385"
+  ],
+  "single_source_check": true,
+  "tabular_crosscheck_customers": 148
+ }
+}

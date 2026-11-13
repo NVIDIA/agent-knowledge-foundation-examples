@@ -1,0 +1,302 @@
+{
+ "by_hub_family": {
+  "HUB-CE-06": {
+   "CABLE": 3549,
+   "CTRL": 3439,
+   "DRIVE": 4958,
+   "FRAME": 3250,
+   "HUB": 4577,
+   "MOUNT": 1940,
+   "PANEL": 4052,
+   "SENSOR": 4296
+  },
+  "HUB-MW-03": {
+   "CABLE": 2804,
+   "CTRL": 1879,
+   "DRIVE": 2805,
+   "FRAME": 17222,
+   "HUB": 4207,
+   "MOUNT": 1751,
+   "PANEL": 5294,
+   "SENSOR": 17593
+  },
+  "HUB-NE-01": {
+   "CABLE": 2888,
+   "CTRL": 3577,
+   "DRIVE": 2621,
+   "FRAME": 18050,
+   "HUB": 3355,
+   "MOUNT": 2339,
+   "PANEL": 4760,
+   "SENSOR": 16449
+  },
+  "HUB-NE-07": {
+   "CABLE": 3768,
+   "CTRL": 4857,
+   "DRIVE": 4424,
+   "FRAME": 3757,
+   "HUB": 3404,
+   "MOUNT": 3197,
+   "PANEL": 3258,
+   "SENSOR": 2683
+  },
+  "HUB-NW-05": {
+   "CABLE": 3535,
+   "CTRL": 3206,
+   "DRIVE": 2325,
+   "FRAME": 21828,
+   "HUB": 3940,
+   "MOUNT": 1898,
+   "PANEL": 5217,
+   "SENSOR": 21463
+  },
+  "HUB-SE-02": {
+   "CABLE": 3685,
+   "CTRL": 3380,
+   "DRIVE": 3855,
+   "FRAME": 18427,
+   "HUB": 4447,
+   "MOUNT": 4572,
+   "PANEL": 5104,
+   "SENSOR": 15675
+  },
+  "HUB-SE-08": {
+   "CABLE": 3936,
+   "CTRL": 3827,
+   "DRIVE": 3403,
+   "FRAME": 2786,
+   "HUB": 4284,
+   "MOUNT": 4420,
+   "PANEL": 2338,
+   "SENSOR": 4404
+  },
+  "HUB-SW-04": {
+   "CABLE": 1409,
+   "CTRL": 4547,
+   "DRIVE": 2894,
+   "FRAME": 18414,
+   "HUB": 2866,
+   "MOUNT": 3067,
+   "PANEL": 2896,
+   "SENSOR": 16946
+  }
+ },
+ "total_units": 371997,
+ "p1_coverage": [
+  {
+   "cust_id": 23,
+   "cust_nm": "Delta Health 23",
+   "tier_cd": "P1",
+   "covered_proposal": 51.0,
+   "covered_proposal_plus_expedite": 51.0,
+   "firm_due": 51.0,
+   "basis": "dim_customer tier P1"
+  },
+  {
+   "cust_id": 27,
+   "cust_nm": "Birch Energy 27",
+   "tier_cd": "P1",
+   "covered_proposal": 103.0,
+   "covered_proposal_plus_expedite": 103.0,
+   "firm_due": 152.0,
+   "basis": "dim_customer tier P1"
+  },
+  {
+   "cust_id": 30,
+   "cust_nm": "Juniper Foods 30",
+   "tier_cd": "P1",
+   "covered_proposal": 54.0,
+   "covered_proposal_plus_expedite": 54.0,
+   "firm_due": 82.0,
+   "basis": "dim_customer tier P1"
+  },
+  {
+   "cust_id": 38,
+   "cust_nm": "Apex Health 38",
+   "tier_cd": "P1",
+   "covered_proposal": 93.0,
+   "covered_proposal_plus_expedite": 93.0,
+   "firm_due": 94.0,
+   "basis": "dim_customer tier P1"
+  },
+  {
+   "cust_id": 45,
+   "cust_nm": "Apex Foods 45",
+   "tier_cd": "P1",
+   "covered_proposal": 11.0,
+   "covered_proposal_plus_expedite": 11.0,
+   "firm_due": 11.0,
+   "basis": "dim_customer tier P1"
+  }
+ ],
+ "p1_total_due": 4102,
+ "p1_covered_proposal": 3477,
+ "p1_covered_with_expedite": 3629,
+ "p1_customers_short_proposal": [
+  "Birch Energy 27",
+  "Juniper Foods 30",
+  "Apex Health 38",
+  "Falcon Retail 53",
+  "Apex Retail 80",
+  "Delta Foods 87",
+  "Lumen Health 134",
+  "Iris Foods 139",
+  "Lumen Energy 140",
+  "Harbor Retail 141",
+  "Iris Retail 157",
+  "Keystone Retail 167",
+  "Ember Labs 185",
+  "Birch Foods 208",
+  "Iris Retail 209",
+  "Cobalt Foods 249",
+  "Granite Retail 351",
+  "Harbor Health 364",
+  "Cobalt Retail 385"
+ ],
+ "amended_customer_lines": [
+  {
+   "plan": "proposal",
+   "cust_nm": "Ember Health 13",
+   "site_nm": "Salem DC 20",
+   "item_cd": "IT-CTR-00030",
+   "qty_ord": 61,
+   "req_dt": "2026-10-31",
+   "covered": 61.0,
+   "p1": false
+  },
+  {
+   "plan": "proposal",
+   "cust_nm": "Ember Health 13",
+   "site_nm": "Salem DC 20",
+   "item_cd": "IT-PAN-00236",
+   "qty_ord": 59,
+   "req_dt": "2026-10-27",
+   "covered": 59.0,
+   "p1": false
+  },
+  {
+   "plan": "proposal",
+   "cust_nm": "Ember Health 13",
+   "site_nm": "Salem DC 20",
+   "item_cd": "IT-MOU-00327",
+   "qty_ord": 34,
+   "req_dt": "2026-10-28",
+   "covered": 34.0,
+   "p1": false
+  },
+  {
+   "plan": "proposal",
+   "cust_nm": "Ember Retail 110",
+   "site_nm": "Macon DC 112",
+   "item_cd": "IT-SEN-00378",
+   "qty_ord": 36,
+   "req_dt": "2026-10-30",
+   "covered": 36.0,
+   "p1": true
+  },
+  {
+   "plan": "proposal",
+   "cust_nm": "Apex Labs 205",
+   "site_nm": "Tulsa DC 117",
+   "item_cd": "IT-FRA-00224",
+   "qty_ord": 52,
+   "req_dt": "2026-11-01",
+   "covered": 52.0,
+   "p1": true
+  },
+  {
+   "plan": "proposal",
+   "cust_nm": "Apex Labs 205",
+   "site_nm": "Tulsa DC 117",
+   "item_cd": "IT-PAN-00252",
+   "qty_ord": 54,
+   "req_dt": "2026-11-01",
+   "covered": 54.0,
+   "p1": true
+  },
+  {
+   "plan": "proposal_plus_expedite",
+   "cust_nm": "Ember Health 13",
+   "site_nm": "Salem DC 20",
+   "item_cd": "IT-CTR-00030",
+   "qty_ord": 61,
+   "req_dt": "2026-10-31",
+   "covered": 61.0,
+   "p1": false
+  },
+  {
+   "plan": "proposal_plus_expedite",
+   "cust_nm": "Ember Health 13",
+   "site_nm": "Salem DC 20",
+   "item_cd": "IT-PAN-00236",
+   "qty_ord": 59,
+   "req_dt": "2026-10-27",
+   "covered": 59.0,
+   "p1": false
+  },
+  {
+   "plan": "proposal_plus_expedite",
+   "cust_nm": "Ember Health 13",
+   "site_nm": "Salem DC 20",
+   "item_cd": "IT-MOU-00327",
+   "qty_ord": 34,
+   "req_dt": "2026-10-28",
+   "covered": 34.0,
+   "p1": false
+  },
+  {
+   "plan": "proposal_plus_expedite",
+   "cust_nm": "Ember Retail 110",
+   "site_nm": "Macon DC 112",
+   "item_cd": "IT-SEN-00378",
+   "qty_ord": 36,
+   "req_dt": "2026-10-30",
+   "covered": 36.0,
+   "p1": true
+  },
+  {
+   "plan": "proposal_plus_expedite",
+   "cust_nm": "Apex Labs 205",
+   "site_nm": "Tulsa DC 117",
+   "item_cd": "IT-FRA-00224",
+   "qty_ord": 52,
+   "req_dt": "2026-11-01",
+   "covered": 52.0,
+   "p1": true
+  },
+  {
+   "plan": "proposal_plus_expedite",
+   "cust_nm": "Apex Labs 205",
+   "site_nm": "Tulsa DC 117",
+   "item_cd": "IT-PAN-00252",
+   "qty_ord": 54,
+   "req_dt": "2026-11-01",
+   "covered": 54.0,
+   "p1": true
+  }
+ ],
+ "p1_short_by_family_proposal": {
+  "CABLE": 68,
+  "CTRL": 26,
+  "DRIVE": 100,
+  "FRAME": 52,
+  "HUB": 63,
+  "MOUNT": 154,
+  "PANEL": 115,
+  "SENSOR": 47
+ },
+ "pending_confirmations": [
+  "Kestrel (Supply Planning): confirm quantities for the 145 Kestrel ASNs to HUB-CE-06/HUB-NE-07/HUB-SE-08 that neither KCL-2026-118 nor R1 lists (21,176 in-window units carried at ASN quantity; a 40% cut lowers frame/sensor cover but changes firm fill by <0.1 pt).",
+  "Commercial Contracts: confirm priority-one = dim_customer tier P1 (49 accounts) plus the amended Apex Labs 205, Apex Retail 183, Ember Retail 110; Ember Health 13 is P1 only from 2026-12-02; dim_customer tier codes for the three amended accounts are stale (STD).",
+  "Planning: approve the policy order: priority-one firm, then other firm orders, then fair-share (equal two-week forecast cover) of the remainder; P2 tier given no extra priority (no document defines it).",
+  "Procurement decision (not booked): accept DOC-00595 Cobalt Manufacturing 2 frame expedite (349 u x USD 40, valid to 2026-11-05) and DOC-00328 Ember Manufacturing 4 drive expedite (562 u x USD 18, valid to 2026-11-05): USD 24,076 for 911 firm units incl. 152 priority-one units; confirm the delivery hub/item mix and that Cobalt is a qualified frame source (not in the sourcing table).",
+  "DOC-00545 Delta Industries 3 sensor quote expired 2026-10-25: re-quote if wanted; not used.",
+  "Quality / warehouse: QA-hold (status 20), quarantine (30) and in-transit (40) units at short site-items (3,479 EA) are not usable under SOP-114; any release must be confirmed before counting.",
+  "Planning: 4,664 firm units in non-Kestrel families (and 625 priority-one units) are short because no arrival of that item reaches the hub by 2026-11-01. Re-allocation cannot close them; options are lateral transfers of other sites' stock or pulling forward ASNs dated 2026-11-02 to 11-07. Neither is modelled because no transfer lanes, costs or carrier confirmations were provided.",
+  "Demand planning: the fcst_weekly BASE forecast (867k units for wk 2026-11-02) has ~0 correlation with history and was not used; review the history-based forecast (q4_forecast_site_item.csv, 627k/638k units for the next two weeks).",
+  "Hub operations: 18,623 in-window units (50 hub-items) have no carrying or ordering site in their hub; they are left at the hub, not allocated."
+ ],
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.171,
+ "cpu_control": true
+}

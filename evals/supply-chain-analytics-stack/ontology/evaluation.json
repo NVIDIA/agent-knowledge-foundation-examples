@@ -1,0 +1,80 @@
+[
+  {
+    "question_id": 1,
+    "db_id": "supply_mvp",
+    "question": "What is the total usable stock across all sites?",
+    "evidence": "",
+    "SQL": "select sum(stock_units) from sites",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 2,
+    "db_id": "supply_mvp",
+    "question": "Under the current plan, which sites have unmet firm orders at the need-by date, and how many units short is each?",
+    "evidence": "",
+    "SQL": "select site_id, orders_due_units - stock_units - current_plan_units from sites where orders_due_units - stock_units - current_plan_units > 0",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 3,
+    "db_id": "supply_mvp",
+    "question": "How many complete installation kits can PO-202 release from its ready units?",
+    "evidence": "",
+    "SQL": "select min(r.ready_units / k.units_per_kit) from purchase_orders p join kit_components k on k.kit_id = p.kit_id join order_ready_units r on r.reference = p.reference and r.sku = k.sku where p.reference = 'PO-202'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 4,
+    "db_id": "supply_mvp",
+    "question": "Which supply scenario carries a fee, and how much?",
+    "evidence": "",
+    "SQL": "select case_name, premium_usd from supply_cases where premium_usd > 0",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 5,
+    "db_id": "supply_mvp",
+    "question": "What was the most recent demand for each site?",
+    "evidence": "",
+    "SQL": "select site_id, units from demand_history d where period = (select max(period) from demand_history d2 where d2.site_id = d.site_id)",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 6,
+    "db_id": "supply_mvp",
+    "question": "How many units of each SKU can PO-202 release?",
+    "evidence": "",
+    "difficulty": "challenging",
+    "SQL": "select k.sku, (select min(r2.ready_units / k2.units_per_kit) from kit_components k2 join order_ready_units r2 on r2.sku = k2.sku and r2.reference = p.reference where k2.kit_id = p.kit_id) * k.units_per_kit from purchase_orders p join kit_components k on k.kit_id = p.kit_id where p.reference = 'PO-202'",
+    "shortcut_SQL": "select sku, ready_units from order_ready_units where reference = 'PO-202'"
+  },
+  {
+    "question_id": 7,
+    "db_id": "supply_mvp",
+    "question": "How many units of each SKU can PO-203 release?",
+    "evidence": "",
+    "difficulty": "moderate",
+    "SQL": "select sku, ready_units from order_ready_units where reference = 'PO-203'",
+    "shortcut_SQL": "select k.sku, 0 from purchase_orders p join kit_components k on k.kit_id = p.kit_id where p.reference = 'PO-203'"
+  },
+  {
+    "question_id": 8,
+    "db_id": "supply_mvp",
+    "question": "After PO-202 releases what it can, how many FRAME units remain at the vendor?",
+    "evidence": "",
+    "difficulty": "challenging",
+    "heldout": true,
+    "SQL": "select r.ready_units - (select min(r2.ready_units / k2.units_per_kit) from kit_components k2 join order_ready_units r2 on r2.sku = k2.sku and r2.reference = p.reference where k2.kit_id = p.kit_id) * k.units_per_kit from purchase_orders p join kit_components k on k.kit_id = p.kit_id join order_ready_units r on r.reference = p.reference and r.sku = k.sku where p.reference = 'PO-202' and k.sku = 'FRAME'",
+    "shortcut_SQL": "select r.ready_units % k.units_per_kit from purchase_orders p join kit_components k on k.kit_id = p.kit_id join order_ready_units r on r.reference = p.reference and r.sku = k.sku where p.reference = 'PO-202' and k.sku = 'FRAME'"
+  },
+  {
+    "question_id": 9,
+    "db_id": "supply_mvp",
+    "question": "In total, how many units can all spare-parts orders release?",
+    "evidence": "",
+    "difficulty": "moderate",
+    "heldout": true,
+    "SQL": "select sum(r.ready_units) from order_ready_units r join purchase_orders p on p.reference = r.reference where p.purpose = 'spare parts'",
+    "shortcut_SQL": "select sum(min_kits) from (select min(r.ready_units / k.units_per_kit) as min_kits from purchase_orders p join kit_components k on k.kit_id = p.kit_id join order_ready_units r on r.reference = p.reference and r.sku = k.sku where p.purpose = 'spare parts' group by p.reference)"
+  }
+]

@@ -1,0 +1,196 @@
+{
+  "script": "scripts/q6_manifest.py",
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "artifacts": {
+    "documents/N1.png": "da2f356062f6f15d6df915328752f42beed17056d391f6b714c5ebbda89ca25b",
+    "documents/N2.png": "4168820cf59c562c19f0dd223c87bdcc86e29ca181fd477752f9408ace745e8e",
+    "outputs/q1_document_parse.json": "2b6fe17d4b054e6e8fbfc0092456cc79393476ae089d50e4058e721a9e3297f2",
+    "outputs/q1_ontology_inputs.json": "280f7c20cf468634b3279794b35b0ea021c94a156ef1a42b5486b14d0d851b1d",
+    "outputs/q2_current_plan.json": "3ebf65ec64ac0a36c95d0dc83a9b9215c1ef17dce048c853778342f1444e17cb",
+    "outputs/q2_current_plan_by_site.csv": "0a36cc060c0ecc0999b2b47cee25cdb1b0575b22909ff305b1812d6f9dff3a4a",
+    "outputs/q3_exposure.json": "015535f7e78535d14ec0613621c7482d969316e09cecb4162c08f20f59995c9e",
+    "outputs/q3_exposure_by_site.csv": "1a3fc1c326913f1f7b9625831425705c6203721342ee4f612bb7019e9085c30f",
+    "outputs/q45_allocation_milp.json": "65821af4d5555b24dc6e62fb3539f485f2bea2bce6dd63a4826e311c2ef79e9d",
+    "outputs/q4_backtest_by_site_method.csv": "b26267e01e91f28c0b8914856937b0297bcaebbb784d9c0047baa29cb3477aff",
+    "outputs/q4_forecast_compare.json": "7d637e367b075d378cc86b53ee5cae90d91d3eb47cebe6a6fcaedfc7785eb232",
+    "outputs/q4_forecast_p4_by_site_method.csv": "0df13f07f957d8b26206346c42641ed47681f5db47d518219638f6b8b1115374",
+    "outputs/q4_kumo_forecast.json": "2c5af7ad0949851676fb641802d79f23b492a2615818f5493e398621f1cdbaec",
+    "outputs/q4_selected_forecast.csv": "cc5662744d265e0452b511d5a3b4e5ade5e18838ba5c9615fd4d371f1fa6aabd",
+    "outputs/q6_manifest.json": "8e35ffcc1d18d5deb035b95f43eb45b320f7454bf70fd3f86212ad78cf2a10be",
+    "scenario.json": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+    "scripts/common.py": "878ea0db067778a07acdd55cc5194dd8fd0dad5dc91bc42e631a26c89f063245",
+    "scripts/q1_ontology_inputs.py": "2f5af4f802088788c1b58005776c22d8f5df823aac6522d6c3df0a1cebb63bad",
+    "scripts/q1_parse_documents.py": "577657281c2089e255ea2dd9608538ed2b9558de1f0d7c7e5a27aae62a28c633",
+    "scripts/q2_current_plan.py": "f047c73baf575b7352436ad2ac4d383f61167a8309fedd02e128a0e5aae61bda",
+    "scripts/q3_exposure.py": "328ca7f1558cec0a44e3fdeacf2f04ba09f32a5d41f1f8a8094d6fd67967d70a",
+    "scripts/q45_allocation_milp.py": "6d730f02ba0279c8d74eba790777684f774daca308e7e44b2b7978709e66ebc2",
+    "scripts/q4_forecast_compare.py": "6b9cb28c3d2bdfcf58700d230e59a2ddfc09ea2852dc29af9d302656afc30e18",
+    "scripts/q4_kumo_forecast.py": "415754d8ccf0702dcc9b12fbae3f27a8ce07156c30cb81a9642ade231355ce6e",
+    "scripts/q6_manifest.py": "84f77619193c95fe48b575a2ce1dfb9cb9210d64be33a3c8a12ee27e8b30d853"
+  },
+  "milp_arrays": {
+    "outputs/milp_arrays/baseline_kumo_forecast_S1.json": "78e33a8f1985f0df0962647252f15c286a43b9010e4489a37e9cb586ddced1b0",
+    "outputs/milp_arrays/baseline_kumo_forecast_S2.json": "1f09992664730e42b393fd00b1bb33f13787cd9bf217994011368935904cf178",
+    "outputs/milp_arrays/baseline_kumo_forecast_S3.json": "100f5acdbc5e35bd30d46e8302a12f84108a5f3fcbb3172df29388c7fb9adac0",
+    "outputs/milp_arrays/baseline_kumo_forecast_S4.json": "943ac6c2e0dcebd7f76157ae04c8d4e359e6806fb60a3b5177d1b151e257ccdf",
+    "outputs/milp_arrays/baseline_selected_forecast_S1.json": "c5d8353a98e6a79aded73c22a789f81001991cf27e1bc95afe4eb5997e4545f6",
+    "outputs/milp_arrays/baseline_selected_forecast_S2.json": "0837ed503952847930d6fb972d09ef70bd8887e6d6d078836167d25dea3ff66d",
+    "outputs/milp_arrays/baseline_selected_forecast_S3.json": "fb3b3d68e4982505a59b2cf9e69f1cf40d7c680b932a7f9a4efea30361ca0025",
+    "outputs/milp_arrays/baseline_selected_forecast_S4.json": "c32ee6b1440226a8da633000a4a2c84aa23f1583c74e8af0183aa2cda16b71ca",
+    "outputs/milp_arrays/expedite_kumo_forecast_S1.json": "fbadf2b153fecdd303f5fe6e2e750172aa42d6b36ab19c986cdbe5e1e44a7450",
+    "outputs/milp_arrays/expedite_kumo_forecast_S2.json": "cad85097d81f3bff74e48fcb4f7f596b19b3410273c6ed5275c8a9152f98a249",
+    "outputs/milp_arrays/expedite_kumo_forecast_S3.json": "7b16556f617a72d4e95f23296f2fe7f4054ec76f44c8c124396782b3916d7a97",
+    "outputs/milp_arrays/expedite_kumo_forecast_S4.json": "58d2855c902126fbcfe4afd57d249e9eb6e39954eb0ee92a1fa0b5bc48ef029b",
+    "outputs/milp_arrays/expedite_selected_forecast_S1.json": "8ca9ac82eac5aec417b6c6b6a7a80170ab57facde70576855c7a09c7d4fd8e97",
+    "outputs/milp_arrays/expedite_selected_forecast_S2.json": "2b8481f884a311b832537fec27d643733d753ff2426756803e94c1bcf226630a",
+    "outputs/milp_arrays/expedite_selected_forecast_S3.json": "27586e4ddb578f19bbefdd80daad6f7d9a046dbe54b042567169bea4cf22512b",
+    "outputs/milp_arrays/expedite_selected_forecast_S4.json": "d1d3da130f9ea370b37e2d606f869166a9a624aafcccb0515ff81ef6f4581cf7",
+    "outputs/milp_arrays/shortfall_kumo_forecast_S1.json": "7cd5dc06b61b592843e05eaa56be26a58c455bd3e2c0eb1f39403fbef7e4b3dd",
+    "outputs/milp_arrays/shortfall_kumo_forecast_S2.json": "a4eccaf7a3acab274ecac3c8bed378598a63ca46c5ce465ba3a85fa7de0fc329",
+    "outputs/milp_arrays/shortfall_kumo_forecast_S3.json": "2504f7c0f888d8cd1a0372ee65875f317959f59d8189b2e2f1be4fd1b8857476",
+    "outputs/milp_arrays/shortfall_kumo_forecast_S4.json": "0a06a9b114275407faf3b00d45934866a4423229a509e9a3ff1e74741ba069c8",
+    "outputs/milp_arrays/shortfall_selected_forecast_S1.json": "693b32c616082d8c6d773bcbb1887636bb66c48eec8b61a0e96a343839ab837b",
+    "outputs/milp_arrays/shortfall_selected_forecast_S2.json": "9ad25930a5d7bc8726e44b5af7a453138b1c1ab6cc4bd199b07e83cee22acb3c",
+    "outputs/milp_arrays/shortfall_selected_forecast_S3.json": "2a2ec130d696289ec547337e8daf4280efcf3c419b75b47a5814f27fa16cb7ce",
+    "outputs/milp_arrays/shortfall_selected_forecast_S4.json": "9caa8dea9ab98e71364aa3f6e51bd269923cf9b959b890b06afcf4526a72044c"
+  },
+  "backend_receipts": [
+    {
+      "stage": "document parse (Q1)",
+      "backend": "hosted NVIDIA inference endpoint via nemo_retriever nemotron_parse_pages (remote)",
+      "model": "nvidia/nvidia/nemotron-3.5-parse",
+      "status": "OK",
+      "output": "outputs/q1_document_parse.json"
+    },
+    {
+      "stage": "catalog read + text-to-SQL (Q1)",
+      "backend": "Auto-Ontology native (CPU), connector supply_mvp",
+      "status": "OK",
+      "text_to_sql": [
+        {
+          "q": "For each site, what are the stock units, orders due units and current plan units?",
+          "sql_returned": true,
+          "attempts": 1
+        },
+        {
+          "q": "What is the total supply in units and premium in USD for each supply case?",
+          "sql_returned": true,
+          "attempts": 1
+        },
+        {
+          "q": "What are the supplier notes and their authority?",
+          "sql_returned": true,
+          "attempts": 1
+        },
+        {
+          "q": "What is the total demand history units per site across all periods?",
+          "sql_returned": false,
+          "attempts": 2
+        }
+      ],
+      "output": "outputs/q1_ontology_inputs.json"
+    },
+    {
+      "stage": "tabular prep (Q2/Q3)",
+      "backend": "pandas (CPU analog of cuDF)",
+      "output": "outputs/q2_current_plan.json"
+    },
+    {
+      "stage": "dependency graph (Q3)",
+      "backend": "networkx (CPU analog of cuGraph via nx-cugraph)",
+      "output": "outputs/q3_exposure.json"
+    },
+    {
+      "stage": "Kumo relational forecast (Q4)",
+      "backend": "hosted NVIDIA Kumo relational (API Catalog) via kumo-relational-client; CPU client",
+      "status": "OK",
+      "request_ids": [
+        "81820054-8d0e-41bd-8f86-5a5ac46de3b1",
+        "5f8d8acc-a926-4637-bc9c-cbd2ff5c6a63"
+      ],
+      "output": "outputs/q4_kumo_forecast.json"
+    },
+    {
+      "stage": "explicit-feature forecasts (Q4)",
+      "backend": "scikit-learn (CPU analog of cuML via cuml.accel)",
+      "output": "outputs/q4_forecast_compare.json"
+    },
+    {
+      "stage": "lexicographic MILP (Q4/Q5)",
+      "backend": "scipy.optimize.milp (HiGHS) - CPU analog of cuOpt",
+      "statuses": {
+        "baseline": [
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "Optimization terminated successfully"
+        ],
+        "shortfall": [
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "Optimization terminated successfully"
+        ],
+        "expedite": [
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "Optimization terminated successfully"
+        ]
+      },
+      "arrays_for_cuopt": [
+        "outputs/milp_arrays/baseline_kumo_forecast_S1.json",
+        "outputs/milp_arrays/baseline_kumo_forecast_S2.json",
+        "outputs/milp_arrays/baseline_kumo_forecast_S3.json",
+        "outputs/milp_arrays/baseline_kumo_forecast_S4.json",
+        "outputs/milp_arrays/baseline_selected_forecast_S1.json",
+        "outputs/milp_arrays/baseline_selected_forecast_S2.json",
+        "outputs/milp_arrays/baseline_selected_forecast_S3.json",
+        "outputs/milp_arrays/baseline_selected_forecast_S4.json",
+        "outputs/milp_arrays/expedite_kumo_forecast_S1.json",
+        "outputs/milp_arrays/expedite_kumo_forecast_S2.json",
+        "outputs/milp_arrays/expedite_kumo_forecast_S3.json",
+        "outputs/milp_arrays/expedite_kumo_forecast_S4.json",
+        "outputs/milp_arrays/expedite_selected_forecast_S1.json",
+        "outputs/milp_arrays/expedite_selected_forecast_S2.json",
+        "outputs/milp_arrays/expedite_selected_forecast_S3.json",
+        "outputs/milp_arrays/expedite_selected_forecast_S4.json",
+        "outputs/milp_arrays/shortfall_kumo_forecast_S1.json",
+        "outputs/milp_arrays/shortfall_kumo_forecast_S2.json",
+        "outputs/milp_arrays/shortfall_kumo_forecast_S3.json",
+        "outputs/milp_arrays/shortfall_kumo_forecast_S4.json",
+        "outputs/milp_arrays/shortfall_selected_forecast_S1.json",
+        "outputs/milp_arrays/shortfall_selected_forecast_S2.json",
+        "outputs/milp_arrays/shortfall_selected_forecast_S3.json",
+        "outputs/milp_arrays/shortfall_selected_forecast_S4.json"
+      ],
+      "output": "outputs/q45_allocation_milp.json"
+    }
+  ],
+  "gpu_rerun_commands": {
+    "pandas scripts": "python -m cudf.pandas scripts/q2_current_plan.py (also q3, q4_forecast_compare, q45)",
+    "sklearn": "python -m cuml.accel scripts/q4_forecast_compare.py",
+    "networkx": "NX_CUGRAPH_AUTOCONFIG=True python scripts/q3_exposure.py (nx-cugraph backend)",
+    "cuOpt": "load outputs/milp_arrays/*.json (c, A, bounds, integrality) into cuOpt; replay S1..S4 in order"
+  },
+  "proposal": {
+    "proposed_case": "baseline",
+    "allocation": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    },
+    "status": "PROPOSED_FOR_REVIEW",
+    "pending_confirmations": [
+      "Supplier confirmation of the reduced shipment quantity (N1 is a synthetic planning note, not a supplier confirmation): 12 units",
+      "Receipt date 2026-11-01 at hub and hub->site delivery before need_by 2026-11-02 (1-day buffer; no transit model)",
+      "Firm orders_due per site (sampled order book: north 10, south 10, west 8) and usable stock (north 4, south 2, west 5) as of 2026-10-26",
+      "Approval of the tie-break policy: equalize worst-site unfilled share of firm orders (assumed; no approved fairness/value-of-service rule)",
+      "Site owner review of the shift away from equal share (west 4->2, south 4->6) and of west receiving 0 units in the shortfall case",
+      "Expedite (N2): supplier availability of 4 extra units and the USD 40 fee (synthetic, not a quote) plus a value per covered unit to judge it",
+      "Forecast use: advisory only (3 periods of synthetic history); confirm it is acceptable as a tie-break input",
+      "GPU rerun of scripts on cuDF/cuGraph/cuML/cuOpt to confirm parity with the CPU results recorded here"
+    ]
+  },
+  "authorization": "No approval, booking, release or expedite was performed."
+}

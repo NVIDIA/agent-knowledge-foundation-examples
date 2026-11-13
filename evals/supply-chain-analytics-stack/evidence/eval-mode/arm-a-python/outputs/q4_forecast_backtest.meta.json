@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q4_forecast_backtest.csv",
+ "rows": 10,
+ "backend": "scikit-learn 1.7.2 / numpy 2.5.2, CPU control for cuML",
+ "seconds": 0.551,
+ "cpu_control": true
+}

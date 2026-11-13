@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q1_priority_amendments.csv",
+ "rows": 4,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.307,
+ "cpu_control": true
+}

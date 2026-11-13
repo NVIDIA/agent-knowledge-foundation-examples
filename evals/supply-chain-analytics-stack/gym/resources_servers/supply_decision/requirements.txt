@@ -1,0 +1,2 @@
+# Listed explicitly so Gym installs it into this server's venv (no editable Gym checkout here).
+nemo-gym==0.7.0

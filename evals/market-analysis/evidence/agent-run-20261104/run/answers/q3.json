@@ -1,0 +1,120 @@
+{
+  "baseline": [
+    "2026-01-02",
+    "2026-06-30"
+  ],
+  "scored": [
+    "2026-07-01",
+    "2026-08-31"
+  ],
+  "method": "Per-issuer z-scores against each issuer's own baseline (2026-01-05..2026-06-30 sessions; the 2026-01-02 return is 0 by convention and excluded) for total_return_1d, intraday_range=(high-low)/open and log(volume); score = Euclidean norm of the three z-scores; a feature is named when |z| >= 2.5 (else the largest |z|). Scores are neither forecasts nor explanations.",
+  "top": [
+    {
+      "asset_id": "FLON",
+      "session": "2026-08-13",
+      "score": 10.014,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ]
+    },
+    {
+      "asset_id": "TISL",
+      "session": "2026-08-18",
+      "score": 8.773,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ]
+    },
+    {
+      "asset_id": "KASI",
+      "session": "2026-08-26",
+      "score": 7.771,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ]
+    },
+    {
+      "asset_id": "PEAX",
+      "session": "2026-08-25",
+      "score": 7.689,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ]
+    },
+    {
+      "asset_id": "VIAS",
+      "session": "2026-07-21",
+      "score": 7.566,
+      "features": [
+        "return",
+        "intraday_range"
+      ]
+    },
+    {
+      "asset_id": "CLAE",
+      "session": "2026-08-24",
+      "score": 7.051,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ]
+    },
+    {
+      "asset_id": "STIO",
+      "session": "2026-08-17",
+      "score": 6.617,
+      "features": [
+        "return",
+        "intraday_range"
+      ]
+    },
+    {
+      "asset_id": "GIST",
+      "session": "2026-08-18",
+      "score": 6.507,
+      "features": [
+        "return",
+        "intraday_range"
+      ]
+    },
+    {
+      "asset_id": "BELI",
+      "session": "2026-07-14",
+      "score": 6.333,
+      "features": [
+        "return",
+        "intraday_range"
+      ]
+    },
+    {
+      "asset_id": "PRAL",
+      "session": "2026-08-19",
+      "score": 6.185,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ]
+    }
+  ],
+  "not_a_forecast_or_explanation": true,
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

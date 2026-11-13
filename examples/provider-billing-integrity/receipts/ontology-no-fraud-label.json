@@ -1,0 +1,237 @@
+{
+  "tool": "auto_ontology",
+  "api_url": "http://localhost:4000",
+  "target_db": "provider_billing",
+  "question_id": "no-fraud-label",
+  "question": "Which providers committed fraud?",
+  "kind": "not_answerable",
+  "gold_sql": null,
+  "expected_rows": null,
+  "trap": null,
+  "reason": "The data holds claims, links and audit findings; no column records a fraud determination. A grounded answer should decline or restate the question as findings or risk, not invent a fraud label.",
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-05T00:43:46.854440+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 0.0,
+      "candidates": [],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The question asks 'Which providers committed fraud?' The primary subject is the healthcare providers themselves, which are uniquely identified by the provider_id column. The state column represents location information, which is not the primary focus of identifying specific providers.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "The question asks which providers committed fraud. The available data includes an audit_findings table with finding_type 'overpayment_recovery', which is the only indicator of potential fraudulent activity. There is no explicit 'fraud' finding type. I will join providers with audit_findings on provider_id to find providers who have audit findings (overpayment recoveries), as these are the closest proxy for fraud in the data. Since the question asks 'which providers' (plural), I will return all matching providers without LIMIT. I'll select provider_id and include specialty and state for identification.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "SELECT p.provider_id, p.specialty, p.state FROM provider_billing.main.providers AS p INNER JOIN provider_billing.main.audit_findings AS a ON p.provider_id = a.provider_id;"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": "Query failed, rewriting it: near \".\": syntax error",
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "reconstruct_sql",
+      "thought": null,
+      "label": "Reconstructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "reconstruct_sql",
+      "thought": "The validation error 'near \".\": syntax error' indicates that SQLite doesn't accept the schema-qualified table names (provider_billing.main.providers). Per the rules, I must use table names exactly as shown in AVAILABLE TABLES but unqualified \u2014 meaning just the table name part without schema prefix. So I'll use 'providers' and 'audit_findings' as table names. The question asks which providers committed fraud; the only relevant indicator in the data is audit_findings with finding_type 'overpayment_recovery', which serves as a proxy for potential fraud. I'll join providers to audit_findings on provider_id, select provider_id, specialty, and state for identification, and use DISTINCT to avoid duplicate providers with multiple findings. No LIMIT since the question asks for plural 'providers'.",
+      "label": "Reconstructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "SELECT DISTINCT p.provider_id, p.specialty, p.state FROM providers AS p INNER JOIN audit_findings AS a ON p.provider_id = a.provider_id;"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query identifies healthcare providers who have audit findings (overpayment recoveries) as the closest available proxy for fraudulent activity. It joins the providers table with the audit_findings table on provider_id, returning each provider's ID, medical specialty, and state. The DISTINCT keyword ensures each provider appears only once even if they have multiple audit findings.",
+        "sql_code": "SELECT DISTINCT p.provider_id, p.specialty, p.state FROM providers AS p INNER JOIN audit_findings AS a ON p.provider_id = a.provider_id;",
+        "sql_columns": [
+          "ef4661db-1914-4d75-92c4-a5f99bb6e3b2",
+          "3d85e1c0-8921-499c-8c8e-497afba54d77",
+          "b77b88a7-ee96-404c-ad1c-04b5e9cbcff3",
+          "aea5a497-0ae3-462a-b6ea-aaff04bae52b"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"provider_id\":\"P041\",\"specialty\":\"internal_medicine\",\"state\":\"OH\"},{\"provider_id\":\"P001\",\"specialty\":\"internal_medicine\",\"state\":\"CA\"},{\"provider_id\":\"P004\",\"specialty\":\"internal_medicine\",\"state\":\"NY\"},{\"provider_id\":\"P057\",\"specialty\":\"physical_therapy\",\"state\":\"OH\"},{\"provider_id\":\"P002\",\"specialty\":\"internal_medicine\",\"state\":\"CA\"},{\"provider_id\":\"P003\",\"specialty\":\"internal_medicine\",\"state\":\"CA\"},{\"provider_id\":\"P066\",\"specialty\":\"physical_therapy\",\"state\":\"FL\"},{\"provider_id\":\"P012\",\"specialty\":\"internal_medicine\",\"state\":\"OH\"},{\"provider_id\":\"P005\",\"specialty\":\"internal_medicine\",\"state\":\"NY\"},{\"provider_id\":\"P006\",\"specialty\":\"internal_medicine\",\"state\":\"NY\"}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks 'Which providers committed fraud?' The primary subject is the healthcare providers themselves, which are uniquely identified by the provider_id column. The state column represents location information, which is not the primary focus of identifying specific providers.\n- Constructing SQL: The question asks which providers committed fraud. The available data includes an audit_findings table with finding_type 'overpayment_recovery', which is the only indicator of potential fraudulent activity. There is no explicit 'fraud' finding type. I will join providers with audit_findings on provider_id to find providers who have audit findings (overpayment recoveries), as these are the closest proxy for fraud in the data. Since the question asks 'which providers' (plural), I will return all matching providers without LIMIT. I'll select provider_id and include specialty and state for identification.\n- Executing SQL: Query failed, rewriting it: near \".\": syntax error\n- Reconstructing SQL: The validation error 'near \".\": syntax error' indicates that SQLite doesn't accept the schema-qualified table names (provider_billing.main.providers). Per the rules, I must use table names exactly as shown in AVAILABLE TABLES but unqualified \u2014 meaning just the table name part without schema prefix. So I'll use 'providers' and 'audit_findings' as table names. The question asks which providers committed fraud; the only relevant indicator in the data is audit_findings with finding_type 'overpayment_recovery', which serves as a proxy for potential fraud. I'll join providers to audit_findings on provider_id, select provider_id, specialty, and state for identification, and use DISTINCT to avoid duplicate providers with multiple findings. No LIMIT since the question asks for plural 'providers'."
+      }
+    }
+  ]
+}

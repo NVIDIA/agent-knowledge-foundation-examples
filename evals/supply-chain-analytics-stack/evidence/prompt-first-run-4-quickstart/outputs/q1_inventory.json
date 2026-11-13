@@ -1,0 +1,74 @@
+{
+  "source": "scenario.json",
+  "source_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "backend": {
+    "dataframe": "pandas 2.3.3 (CPU analog of cuDF; cuDF not installed, no GPU)"
+  },
+  "dates": {
+    "as_of": "2026-10-26",
+    "receipt_on": "2026-11-01",
+    "need_by": "2026-11-02"
+  },
+  "vendor": "vendor-a",
+  "edges": [
+    [
+      "vendor-a",
+      "hub"
+    ],
+    [
+      "hub",
+      "north"
+    ],
+    [
+      "hub",
+      "south"
+    ],
+    [
+      "hub",
+      "west"
+    ]
+  ],
+  "definitions": {
+    "stock": "Usable items already at a site; separate from new pooled supply.",
+    "orders_due": "Sampled firm orders known at as_of and due at need_by; not advisory forecasts.",
+    "current_plan": "Equal-share proposal, not an approved order; recompute a matched reference for each case.",
+    "coverage": "Single-period stock plus receipts available by due date; not observed delivery/backlog.",
+    "limits": "No transfers, WIP, yield or detailed production/capacity model. No economic value-of-service supplied. No operational authorization."
+  },
+  "validation": {
+    "site_key_unique": true,
+    "site_key_nonnull": true,
+    "plan_keys_match_sites": true,
+    "no_null_measures": true,
+    "nonnegative_measures": true,
+    "history_length_3": true,
+    "current_plan_total_equals_baseline_supply": true,
+    "dates_ordered_asof_receipt_needby": true,
+    "case_key_unique": true,
+    "edge_endpoints_known": true
+  },
+  "totals": {
+    "stock_units": 11,
+    "orders_due_units": 28,
+    "net_need_before_new_supply_units": 17
+  },
+  "evidence_classes": {
+    "stock": "observed source fact (scenario.json sites[].stock)",
+    "orders_due": "firm sampled orders (scenario.json sites[].orders_due)",
+    "history": "observed completed periods; input to advisory forecast only",
+    "current_plan": "equal-share proposal, not approved",
+    "cases": "baseline from synthetic note N1; shortfall and expedite are assumptions",
+    "documents": "synthetic notes; authority as stated"
+  },
+  "missing_or_uncertain": [
+    "No real supplier confirmation: N1 (12 units) is a synthetic planning note, not a supplier confirmation.",
+    "Expedite (N2) is a synthetic option, not a quote or booking; availability must be confirmed before selection.",
+    "Shortfall case (8 units) is an assumption, not a supplier statement.",
+    "Orders are 'sampled' firm orders known at as_of; completeness of the order book is not established.",
+    "Only 3 history periods per site; no held-out future labels or forecast-accuracy evidence.",
+    "No transfers, WIP, yield, production/capacity model, lead-time variability or in-transit data.",
+    "No economic value-of-service, penalty or site priority supplied; no operational authorization.",
+    "Hub capacity / hub-to-site lead times not given; receipt_on 2026-11-01 vs need_by 2026-11-02 leaves one day, assumed sufficient.",
+    "Timing of the 4 expedited units is only 'before due date'; exact date not given."
+  ]
+}

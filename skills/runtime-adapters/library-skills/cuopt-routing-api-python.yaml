@@ -1,0 +1,31 @@
+# LOCAL guidance-only contract; not an upstream library artifact.
+schema_version: 1
+skill: cuopt-routing-api-python
+role: specialist
+local_origin:
+  kind: repository_guidance_only_adapter
+  basis: cuopt-routing-api-python/SKILL.md
+runtime_support: guidance_only
+execution_authority: none
+execution_boundary: Guidance and proposed plans only. No analytical execution, installation, network
+  access, code mutation, or passed receipts are implemented or authorized by this adapter.
+judgments:
+- id: scope_routing_guidance
+  inputs: &id001
+  - routing problem and fleet requirements
+  - location order and time-window semantics
+  output: RoutingGuidancePlan
+deterministic_operations: []
+input_artifacts: *id001
+output_artifacts:
+- RoutingGuidancePlan
+gates:
+- require keyed locations fleet orders and constraints; examples and proposed checks are not solved
+  routes
+- guidance-only outputs must not be presented as executed or validated analytical results
+- execution requires a separately approved implementation and task-specific evidence
+handoffs:
+- cuopt-user-rules
+- cuopt-install
+required_references:
+- cuopt-routing-api-python/SKILL.md

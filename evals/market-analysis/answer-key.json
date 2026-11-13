@@ -1,0 +1,849 @@
+{
+  "data": "example",
+  "as_of": "2026-08-31",
+  "issuers": 36,
+  "sessions": 166,
+  "top_12_by_liquidity": [
+    "CLOS",
+    "GIOR",
+    "CLAE",
+    "KASI",
+    "HARE",
+    "VIAS",
+    "STIO",
+    "PRAL",
+    "PEAX",
+    "TISL",
+    "SOUS",
+    "GIST"
+  ],
+  "reconciliation": {
+    "duplicate_price_keys": 0,
+    "orphan_price_rows": 0,
+    "orphan_news_rows": 0,
+    "issuers_missing_sessions": 0,
+    "rows_after_as_of": 0
+  },
+  "sector_breakdown": [
+    {
+      "sector": "Manufacturing",
+      "issuers": 15,
+      "median_return": 0.056720829823
+    },
+    {
+      "sector": "Finance, Insurance and Real Estate",
+      "issuers": 6,
+      "median_return": -0.033905773192
+    },
+    {
+      "sector": "Retail Trade",
+      "issuers": 5,
+      "median_return": 0.117793906189
+    },
+    {
+      "sector": "Services",
+      "issuers": 4,
+      "median_return": -0.022331515146
+    },
+    {
+      "sector": "Transportation, Communications, Electric, Gas and Sanitary Services",
+      "issuers": 4,
+      "median_return": 0.077200252174
+    },
+    {
+      "sector": "Mining",
+      "issuers": 2,
+      "median_return": -0.154376360163
+    }
+  ],
+  "market_leaders": [
+    {
+      "asset_id": "PEAX",
+      "total_return": 0.356955172511,
+      "daily_volatility": 0.027517391385
+    },
+    {
+      "asset_id": "GIST",
+      "total_return": 0.26950590699,
+      "daily_volatility": 0.042447768111
+    },
+    {
+      "asset_id": "GIOR",
+      "total_return": 0.245309062086,
+      "daily_volatility": 0.01404777095
+    },
+    {
+      "asset_id": "HARE",
+      "total_return": 0.165800704069,
+      "daily_volatility": 0.015751625036
+    },
+    {
+      "asset_id": "STIO",
+      "total_return": 0.120851472154,
+      "daily_volatility": 0.024846714578
+    },
+    {
+      "asset_id": "SOUS",
+      "total_return": 0.056720829823,
+      "daily_volatility": 0.016935767747
+    },
+    {
+      "asset_id": "TISL",
+      "total_return": -0.010520688874,
+      "daily_volatility": 0.020418790421
+    },
+    {
+      "asset_id": "PRAL",
+      "total_return": -0.08603339898,
+      "daily_volatility": 0.0190818586
+    },
+    {
+      "asset_id": "VIAS",
+      "total_return": -0.0884089328,
+      "daily_volatility": 0.020384963798
+    },
+    {
+      "asset_id": "KASI",
+      "total_return": -0.120886585562,
+      "daily_volatility": 0.023766628317
+    },
+    {
+      "asset_id": "CLAE",
+      "total_return": -0.162327537328,
+      "daily_volatility": 0.027707155085
+    },
+    {
+      "asset_id": "CLOS",
+      "total_return": -0.216697618762,
+      "daily_volatility": 0.036665979758
+    }
+  ],
+  "news_sentiment_reaction": [
+    {
+      "sentiment_label": "negative",
+      "items": 7,
+      "mean_forward_return_5": -0.012087370171
+    },
+    {
+      "sentiment_label": "neutral",
+      "items": 3,
+      "mean_forward_return_5": -0.005132450634
+    },
+    {
+      "sentiment_label": "positive",
+      "items": 10,
+      "mean_forward_return_5": 0.045918513904
+    }
+  ],
+  "story_event_context": [
+    {
+      "news_id": "N00440",
+      "asset_id": "TISL",
+      "is_story": false,
+      "published_at": "2026-08-17T17:55:00Z",
+      "publication_session": "2026-08-17",
+      "publication_session_return": 0.01348005,
+      "following_two_session_return": -0.067963389233
+    },
+    {
+      "news_id": "N00442",
+      "asset_id": "PEAX",
+      "is_story": false,
+      "published_at": "2026-08-17T19:15:00Z",
+      "publication_session": "2026-08-17",
+      "publication_session_return": -0.01040932,
+      "following_two_session_return": 0.049245364041
+    },
+    {
+      "news_id": "N00443",
+      "asset_id": "STIO",
+      "is_story": false,
+      "published_at": "2026-08-17T20:01:00Z",
+      "publication_session": "2026-08-17",
+      "publication_session_return": 0.08931219,
+      "following_two_session_return": 0.029771682685
+    },
+    {
+      "news_id": "N00444",
+      "asset_id": "STIO",
+      "is_story": true,
+      "published_at": "2026-08-17T20:25:00Z",
+      "publication_session": "2026-08-17",
+      "publication_session_return": 0.08931219,
+      "following_two_session_return": 0.029771682685
+    },
+    {
+      "news_id": "N00445",
+      "asset_id": "CLAE",
+      "is_story": false,
+      "published_at": "2026-08-18T13:14:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": 0.02976018,
+      "following_two_session_return": 0.006714206902
+    },
+    {
+      "news_id": "N00446",
+      "asset_id": "GIOR",
+      "is_story": false,
+      "published_at": "2026-08-18T13:38:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": 0.00376569,
+      "following_two_session_return": 0.023270587831
+    },
+    {
+      "news_id": "N00447",
+      "asset_id": "GIST",
+      "is_story": true,
+      "published_at": "2026-08-18T15:32:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": 0.14322872,
+      "following_two_session_return": 0.016224877784
+    },
+    {
+      "news_id": "N00448",
+      "asset_id": "STIO",
+      "is_story": false,
+      "published_at": "2026-08-18T15:41:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": 0.0137544,
+      "following_two_session_return": 0.033277760927
+    },
+    {
+      "news_id": "N00449",
+      "asset_id": "HARE",
+      "is_story": false,
+      "published_at": "2026-08-18T15:50:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": 0.01673338,
+      "following_two_session_return": 0.012146614391
+    },
+    {
+      "news_id": "N00450",
+      "asset_id": "TISL",
+      "is_story": true,
+      "published_at": "2026-08-18T16:25:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": -0.07092936,
+      "following_two_session_return": 0.011109736181
+    },
+    {
+      "news_id": "N00451",
+      "asset_id": "SOUS",
+      "is_story": false,
+      "published_at": "2026-08-18T16:27:00Z",
+      "publication_session": "2026-08-18",
+      "publication_session_return": -0.00154862,
+      "following_two_session_return": 0.034148196058
+    },
+    {
+      "news_id": "N00453",
+      "asset_id": "PRAL",
+      "is_story": true,
+      "published_at": "2026-08-19T20:22:00Z",
+      "publication_session": "2026-08-19",
+      "publication_session_return": -0.0643675,
+      "following_two_session_return": 0.000416725102
+    },
+    {
+      "news_id": "N00454",
+      "asset_id": "KASI",
+      "is_story": false,
+      "published_at": "2026-08-20T11:10:00Z",
+      "publication_session": "2026-08-20",
+      "publication_session_return": 0.00942357,
+      "following_two_session_return": -0.012963291814
+    },
+    {
+      "news_id": "N00456",
+      "asset_id": "SOUS",
+      "is_story": true,
+      "published_at": "2026-08-20T13:29:00Z",
+      "publication_session": "2026-08-20",
+      "publication_session_return": 0.03335419,
+      "following_two_session_return": 0.015848718733
+    },
+    {
+      "news_id": "N00457",
+      "asset_id": "HARE",
+      "is_story": false,
+      "published_at": "2026-08-20T15:18:00Z",
+      "publication_session": "2026-08-20",
+      "publication_session_return": 0.0112109,
+      "following_two_session_return": -0.010637212654
+    },
+    {
+      "news_id": "N00460",
+      "asset_id": "GIOR",
+      "is_story": false,
+      "published_at": "2026-08-20T20:28:00Z",
+      "publication_session": "2026-08-20",
+      "publication_session_return": 0.00019649,
+      "following_two_session_return": 0.071405200427
+    },
+    {
+      "news_id": "N00461",
+      "asset_id": "VIAS",
+      "is_story": true,
+      "published_at": "2026-08-21T13:27:00Z",
+      "publication_session": "2026-08-21",
+      "publication_session_return": -0.05837947,
+      "following_two_session_return": -0.025424834311
+    },
+    {
+      "news_id": "N00462",
+      "asset_id": "TISL",
+      "is_story": false,
+      "published_at": "2026-08-21T16:36:00Z",
+      "publication_session": "2026-08-21",
+      "publication_session_return": 0.01682534,
+      "following_two_session_return": -0.004815240178
+    },
+    {
+      "news_id": "N00463",
+      "asset_id": "GIOR",
+      "is_story": true,
+      "published_at": "2026-08-24T12:09:00Z",
+      "publication_session": "2026-08-24",
+      "publication_session_return": 0.04812125,
+      "following_two_session_return": -0.00383822802
+    },
+    {
+      "news_id": "N00464",
+      "asset_id": "CLAE",
+      "is_story": true,
+      "published_at": "2026-08-24T13:27:00Z",
+      "publication_session": "2026-08-24",
+      "publication_session_return": -0.09809223,
+      "following_two_session_return": -0.001719255897
+    },
+    {
+      "news_id": "N00466",
+      "asset_id": "PEAX",
+      "is_story": true,
+      "published_at": "2026-08-25T18:23:00Z",
+      "publication_session": "2026-08-25",
+      "publication_session_return": 0.09725004,
+      "following_two_session_return": 0.068311510806
+    },
+    {
+      "news_id": "N00467",
+      "asset_id": "CLAE",
+      "is_story": false,
+      "published_at": "2026-08-25T18:37:00Z",
+      "publication_session": "2026-08-25",
+      "publication_session_return": -0.00744011,
+      "following_two_session_return": -0.009876703952
+    },
+    {
+      "news_id": "N00469",
+      "asset_id": "HARE",
+      "is_story": false,
+      "published_at": "2026-08-26T15:24:00Z",
+      "publication_session": "2026-08-26",
+      "publication_session_return": 0.00402368,
+      "following_two_session_return": 0.0547439078
+    },
+    {
+      "news_id": "N00470",
+      "asset_id": "KASI",
+      "is_story": true,
+      "published_at": "2026-08-26T16:59:00Z",
+      "publication_session": "2026-08-26",
+      "publication_session_return": -0.07953636,
+      "following_two_session_return": -0.013267245798
+    },
+    {
+      "news_id": "N00471",
+      "asset_id": "VIAS",
+      "is_story": false,
+      "published_at": "2026-08-26T18:00:00Z",
+      "publication_session": "2026-08-26",
+      "publication_session_return": -0.01629169,
+      "following_two_session_return": -0.014544578051
+    },
+    {
+      "news_id": "N00472",
+      "asset_id": "GIOR",
+      "is_story": false,
+      "published_at": "2026-08-26T20:01:00Z",
+      "publication_session": "2026-08-26",
+      "publication_session_return": 0.00271929,
+      "following_two_session_return": 0.009170730174
+    },
+    {
+      "news_id": "N00474",
+      "asset_id": "GIOR",
+      "is_story": false,
+      "published_at": "2026-08-27T11:22:00Z",
+      "publication_session": "2026-08-27",
+      "publication_session_return": 0.0125056,
+      "following_two_session_return": 0.00220225699
+    },
+    {
+      "news_id": "N00475",
+      "asset_id": "HARE",
+      "is_story": true,
+      "published_at": "2026-08-27T16:06:00Z",
+      "publication_session": "2026-08-27",
+      "publication_session_return": 0.06046644,
+      "following_two_session_return": 0.010913636462
+    },
+    {
+      "news_id": "N00478",
+      "asset_id": "CLOS",
+      "is_story": true,
+      "published_at": "2026-08-28T12:31:00Z",
+      "publication_session": "2026-08-28",
+      "publication_session_return": -0.08379926,
+      "following_two_session_return": null
+    },
+    {
+      "news_id": "N00481",
+      "asset_id": "CLAE",
+      "is_story": false,
+      "published_at": "2026-08-28T15:28:00Z",
+      "publication_session": "2026-08-28",
+      "publication_session_return": -0.0051426,
+      "following_two_session_return": null
+    },
+    {
+      "news_id": "N00482",
+      "asset_id": "SOUS",
+      "is_story": false,
+      "published_at": "2026-08-28T20:26:00Z",
+      "publication_session": "2026-08-28",
+      "publication_session_return": -0.0072959,
+      "following_two_session_return": null
+    }
+  ],
+  "planted_stories": [
+    {
+      "asset_id": "STIO",
+      "session": "2026-08-17",
+      "sentiment_label": "positive"
+    },
+    {
+      "asset_id": "GIST",
+      "session": "2026-08-18",
+      "sentiment_label": "positive"
+    },
+    {
+      "asset_id": "TISL",
+      "session": "2026-08-18",
+      "sentiment_label": "negative"
+    },
+    {
+      "asset_id": "PRAL",
+      "session": "2026-08-19",
+      "sentiment_label": "negative"
+    },
+    {
+      "asset_id": "SOUS",
+      "session": "2026-08-20",
+      "sentiment_label": "positive"
+    },
+    {
+      "asset_id": "VIAS",
+      "session": "2026-08-21",
+      "sentiment_label": "negative"
+    },
+    {
+      "asset_id": "GIOR",
+      "session": "2026-08-24",
+      "sentiment_label": "positive"
+    },
+    {
+      "asset_id": "CLAE",
+      "session": "2026-08-24",
+      "sentiment_label": "negative"
+    },
+    {
+      "asset_id": "PEAX",
+      "session": "2026-08-25",
+      "sentiment_label": "positive"
+    },
+    {
+      "asset_id": "KASI",
+      "session": "2026-08-26",
+      "sentiment_label": "negative"
+    },
+    {
+      "asset_id": "HARE",
+      "session": "2026-08-27",
+      "sentiment_label": "positive"
+    },
+    {
+      "asset_id": "CLOS",
+      "session": "2026-08-28",
+      "sentiment_label": "negative"
+    }
+  ],
+  "unusual_sessions_reference_top10": [
+    {
+      "asset_id": "FLON",
+      "session": "2026-08-13",
+      "return_z": 5.533779414546,
+      "volume_z": 8.704898313004,
+      "score": 8.704898313004
+    },
+    {
+      "asset_id": "VIAS",
+      "session": "2026-07-21",
+      "return_z": 7.054417379307,
+      "volume_z": 2.843052134692,
+      "score": 7.054417379307
+    },
+    {
+      "asset_id": "KASI",
+      "session": "2026-08-26",
+      "return_z": 4.142090795262,
+      "volume_z": 6.514484224532,
+      "score": 6.514484224532
+    },
+    {
+      "asset_id": "TISL",
+      "session": "2026-08-18",
+      "return_z": 4.68915214753,
+      "volume_z": 6.288897262444,
+      "score": 6.288897262444
+    },
+    {
+      "asset_id": "PEAX",
+      "session": "2026-08-25",
+      "return_z": 6.041544873138,
+      "volume_z": 4.947833164185,
+      "score": 6.041544873138
+    },
+    {
+      "asset_id": "SIOS",
+      "session": "2026-07-17",
+      "return_z": 5.514545075768,
+      "volume_z": 3.197047775525,
+      "score": 5.514545075768
+    },
+    {
+      "asset_id": "FLON",
+      "session": "2026-07-27",
+      "return_z": 3.697421191741,
+      "volume_z": 5.304725733599,
+      "score": 5.304725733599
+    },
+    {
+      "asset_id": "PRAL",
+      "session": "2026-08-19",
+      "return_z": 5.302784100785,
+      "volume_z": 3.626506153598,
+      "score": 5.302784100785
+    },
+    {
+      "asset_id": "CLOS",
+      "session": "2026-08-21",
+      "return_z": 5.191177019493,
+      "volume_z": 1.825605881394,
+      "score": 5.191177019493
+    },
+    {
+      "asset_id": "BELI",
+      "session": "2026-07-14",
+      "return_z": 5.158514569343,
+      "volume_z": 2.711941295665,
+      "score": 5.158514569343
+    }
+  ],
+  "unusual_sessions_planted_in_reference_top10": 4,
+  "unusual_sessions_planted_in_reference_top20": 8,
+  "peer_pair_correlations": [
+    {
+      "first_asset": "TARI",
+      "second_asset": "THAE",
+      "correlation": 0.676323646254,
+      "sessions": 64
+    },
+    {
+      "first_asset": "PRAL",
+      "second_asset": "STON",
+      "correlation": 0.612143435768,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CHEA",
+      "second_asset": "HARE",
+      "correlation": 0.447759939908,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "THOM",
+      "correlation": 0.442822606466,
+      "sessions": 64
+    },
+    {
+      "first_asset": "LEAN",
+      "second_asset": "SIOS",
+      "correlation": 0.419186811554,
+      "sessions": 64
+    },
+    {
+      "first_asset": "TISL",
+      "second_asset": "VENS",
+      "correlation": 0.376505911283,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "VENS",
+      "correlation": 0.357209889758,
+      "sessions": 64
+    },
+    {
+      "first_asset": "THOM",
+      "second_asset": "VENS",
+      "correlation": 0.327396665306,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CERK",
+      "second_asset": "PEAX",
+      "correlation": 0.323346938878,
+      "sessions": 64
+    },
+    {
+      "first_asset": "GIAN",
+      "second_asset": "STIO",
+      "correlation": 0.320785294694,
+      "sessions": 64
+    },
+    {
+      "first_asset": "DRER",
+      "second_asset": "SOUS",
+      "correlation": 0.306506090209,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BELI",
+      "second_asset": "STIO",
+      "correlation": 0.298639575762,
+      "sessions": 64
+    },
+    {
+      "first_asset": "KASI",
+      "second_asset": "NEMP",
+      "correlation": 0.274503268531,
+      "sessions": 64
+    },
+    {
+      "first_asset": "GRON",
+      "second_asset": "KUBM",
+      "correlation": 0.254214858565,
+      "sessions": 64
+    },
+    {
+      "first_asset": "KOUN",
+      "second_asset": "VIAS",
+      "correlation": 0.209544380935,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CLOS",
+      "second_asset": "THER",
+      "correlation": 0.186865707952,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BISN",
+      "second_asset": "KOUN",
+      "correlation": 0.184526365291,
+      "sessions": 64
+    },
+    {
+      "first_asset": "THOM",
+      "second_asset": "TISL",
+      "correlation": 0.182482105477,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "TISL",
+      "correlation": 0.140536475447,
+      "sessions": 64
+    },
+    {
+      "first_asset": "KASI",
+      "second_asset": "SHUI",
+      "correlation": 0.127415723842,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BELI",
+      "second_asset": "GIAN",
+      "correlation": 0.113787958131,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FLON",
+      "second_asset": "NEMP",
+      "correlation": 0.077110480462,
+      "sessions": 64
+    },
+    {
+      "first_asset": "NEMP",
+      "second_asset": "SHUI",
+      "correlation": 0.073060225414,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CHOM",
+      "second_asset": "GIST",
+      "correlation": 0.051997265672,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FLON",
+      "second_asset": "KASI",
+      "correlation": -0.001798381008,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BISN",
+      "second_asset": "VIAS",
+      "correlation": -0.047483086487,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FLON",
+      "second_asset": "SHUI",
+      "correlation": -0.188110328217,
+      "sessions": 64
+    }
+  ],
+  "held_out_outcome": {
+    "anchor": "2026-08-24",
+    "horizon_sessions": 5,
+    "rows": [
+      {
+        "asset_id": "CLOS",
+        "five_session_return": -0.121770784712,
+        "positive": false
+      },
+      {
+        "asset_id": "GIOR",
+        "five_session_return": 0.010840612394,
+        "positive": true
+      },
+      {
+        "asset_id": "CLAE",
+        "five_session_return": -0.0180994953,
+        "positive": false
+      },
+      {
+        "asset_id": "KASI",
+        "five_session_return": -0.14256993706,
+        "positive": false
+      },
+      {
+        "asset_id": "HARE",
+        "five_session_return": 0.069571764884,
+        "positive": true
+      },
+      {
+        "asset_id": "VIAS",
+        "five_session_return": -0.042743132377,
+        "positive": false
+      },
+      {
+        "asset_id": "STIO",
+        "five_session_return": -0.037488132331,
+        "positive": false
+      },
+      {
+        "asset_id": "PRAL",
+        "five_session_return": -0.039533103557,
+        "positive": false
+      },
+      {
+        "asset_id": "PEAX",
+        "five_session_return": 0.243410364691,
+        "positive": true
+      },
+      {
+        "asset_id": "TISL",
+        "five_session_return": -0.021598661892,
+        "positive": false
+      },
+      {
+        "asset_id": "SOUS",
+        "five_session_return": 0.026450909292,
+        "positive": true
+      },
+      {
+        "asset_id": "GIST",
+        "five_session_return": -0.069748740372,
+        "positive": false
+      }
+    ],
+    "base_rate_positive": 0.333333333333
+  },
+  "disclosure_rules": {
+    "deadline": "four business days after the registrant determines the incident is material",
+    "determination": "materiality must be determined without unreasonable delay after discovery",
+    "content": "material aspects of the nature, scope and timing of the incident and its material or reasonably likely material impact",
+    "delay": "US Attorney General national-security or public-safety determination: up to 30 days, plus 30, then 60 in extraordinary circumstances",
+    "citation": "88 FR 51896 (Form 8-K Item 1.05; General Instruction B.1)"
+  },
+  "kumo_graph_expected": {
+    "asset_entities": {
+      "rows": 12,
+      "latest": null
+    },
+    "price_events": {
+      "rows": 1932,
+      "latest": "2026-08-24T21:00:00+00:00"
+    },
+    "news_events": {
+      "rows": 295,
+      "latest": "2026-08-24 13:27:00+00:00"
+    }
+  },
+  "central_assets_reference": [
+    {
+      "asset_id": "KOUN",
+      "pagerank": 0.040889837041
+    },
+    {
+      "asset_id": "STIO",
+      "pagerank": 0.038827242453
+    },
+    {
+      "asset_id": "VENS",
+      "pagerank": 0.035823770254
+    },
+    {
+      "asset_id": "NEMP",
+      "pagerank": 0.035007560814
+    },
+    {
+      "asset_id": "KASI",
+      "pagerank": 0.033245694316
+    },
+    {
+      "asset_id": "SHUI",
+      "pagerank": 0.032965726973
+    },
+    {
+      "asset_id": "THOM",
+      "pagerank": 0.032381201338
+    },
+    {
+      "asset_id": "FIOR",
+      "pagerank": 0.031970721245
+    },
+    {
+      "asset_id": "CERK",
+      "pagerank": 0.03125
+    },
+    {
+      "asset_id": "CHEA",
+      "pagerank": 0.03125
+    }
+  ]
+}

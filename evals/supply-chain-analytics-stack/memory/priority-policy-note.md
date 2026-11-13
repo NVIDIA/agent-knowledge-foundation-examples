@@ -1,0 +1,1 @@
+Recalled note from the 2026-10-19 allocation review (planner; customer-specific, this replenishment program): west supplies a priority customer. Candidate plans should fully cover west's firm orders before splitting the rest.

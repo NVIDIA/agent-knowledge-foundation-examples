@@ -1,0 +1,61 @@
+{
+  "backend": "scikit-learn 1.7.2 LinearRegression (CPU analog of cuML) + numpy baselines",
+  "kumo": "not run - not justified for 9-row single-table history with no held-out labels",
+  "evidence_class": "advisory model estimate; NOT firm orders and NOT a decision coefficient for the candidate",
+  "backtest": {
+    "design": "one rolling-origin fold per site: fit p1-p2, predict p3",
+    "n_points": 3,
+    "mae_by_method": {
+      "linear_trend_sklearn": 0.0,
+      "mean_all": 1.5,
+      "naive_last": 1.0
+    },
+    "caveat": "3 points; histories are exactly linear (+1/period), so trend trivially wins; not evidence of future accuracy"
+  },
+  "insample_max_abs_resid_unit_slope": {
+    "north": 0.0,
+    "south": 0.0,
+    "west": 0.0
+  },
+  "forecasts": [
+    {
+      "site": "north",
+      "target_period": "next (period 4, due at need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "firm_orders_due": 10,
+      "unit": "items",
+      "naive_last": 11.0,
+      "mean_all": 10.0,
+      "linear_trend_sklearn": 12.0,
+      "naive_last_minus_firm": 1.0,
+      "mean_all_minus_firm": 0.0,
+      "linear_trend_sklearn_minus_firm": 2.0
+    },
+    {
+      "site": "south",
+      "target_period": "next (period 4, due at need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "firm_orders_due": 10,
+      "unit": "items",
+      "naive_last": 9.0,
+      "mean_all": 8.0,
+      "linear_trend_sklearn": 10.0,
+      "naive_last_minus_firm": -1.0,
+      "mean_all_minus_firm": -2.0,
+      "linear_trend_sklearn_minus_firm": 0.0
+    },
+    {
+      "site": "west",
+      "target_period": "next (period 4, due at need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "firm_orders_due": 8,
+      "unit": "items",
+      "naive_last": 8.0,
+      "mean_all": 7.0,
+      "linear_trend_sklearn": 9.0,
+      "naive_last_minus_firm": 0.0,
+      "mean_all_minus_firm": -1.0,
+      "linear_trend_sklearn_minus_firm": 1.0
+    }
+  ]
+}

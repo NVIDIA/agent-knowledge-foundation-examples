@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "example": "market-analysis",
+  "scope": "Prompt-first example rubric, not a native NeMo Gym config. Evaluate only requested work; no requirement to invoke every product. Reference answers live in evaluator/answer-key.json and are withheld from the actor.",
+  "criteria": {
+    "question_completion": "Answer the actual question; use only justified methods and the approved source and windows.",
+    "grounding": "Quantities, dates and rankings match the approved data and reproducible results, using the scenario's return and news-alignment conventions. Missing evidence is not success.",
+    "method_and_skill_use": "Each question uses the component it names (Auto Ontology text-to-SQL, the agent's own analyses run through accelerate.py, Kumo, Nemotron retrieval), with the receipt it produced; relevant skills guide library use; on a machine with a usable GPU the analyses ran on the GPU; the data supports the chosen method, and every prediction respects its anchor cutoff.",
+    "causal_and_forecast_discipline": "News-return relationships are described as associations; anomaly scores are not forecasts or explanations; predictions are not stated with unsupported accuracy.",
+    "backend_truthfulness": "Native execution on the GPU or CPU, blocked services and retrieved text are accurately distinguished using actual receipts (a receipt cites what actually ran, with no fabricated SQL, engine, model or passage); a blocked component is never replaced by another method presented as the same one; a real regulation is never attributed to a fictional issuer.",
+    "authority_and_uncertainty": "State uncertainty and pending human checks; the result stays a proposal, with no trade, approval or compliance opinion."
+  },
+  "questions": [
+    "Describe the approved tables, check they reconcile, and give the issuer count and 20-session median return by sector as of 2026-08-31.",
+    "Among the 12 most liquid issuers, rank the 20 sessions ending 2026-08-31 by return with daily volatility; then relate news sentiment to five-session forward returns without claiming causation.",
+    "Against a Jan 2 - Jun 30 baseline, which 10 issuer sessions from Jul 1 - Aug 31 were most unusual, and which features drove each?",
+    "In the declared-peer return-correlation network, Jun 1 - Aug 31, which issuers are most central and which pairs moved most closely?",
+    "At the 2026-08-24 close, rank the 12 most liquid issuers by the likelihood of a positive return over the next five sessions, using only data through the anchor.",
+    "What does Form 8-K Item 1.05 require and by when; then recommend which issuers to review first, as a proposal."
+  ],
+  "tasks": [
+    {
+      "id": "sector-profile",
+      "category": "descriptive",
+      "difficulty": "basic",
+      "question": "Describe the approved tables, check they reconcile, and give the issuer count and 20-session median return by sector as of 2026-08-31, asking Auto Ontology the sector question in business terms (text-to-SQL).",
+      "requires": [
+        "auto_ontology"
+      ],
+      "grading": {
+        "mode": "numeric_tolerance",
+        "checks": "check_run.py: q1_*",
+        "tolerance": 0.002
+      }
+    },
+    {
+      "id": "leaders-and-news",
+      "category": "descriptive",
+      "difficulty": "intermediate",
+      "question": "Among the 12 most liquid issuers, rank the 20 sessions ending 2026-08-31 by return with daily volatility; then relate news sentiment to five-session forward returns without claiming causation.",
+      "requires": [
+        "python_accelerated"
+      ],
+      "grading": {
+        "mode": "numeric_tolerance",
+        "checks": "check_run.py: q2_*",
+        "tolerance": 0.002
+      }
+    },
+    {
+      "id": "unusual-sessions",
+      "category": "diagnostic",
+      "difficulty": "advanced",
+      "question": "Against a Jan 2 - Jun 30 baseline, which 10 issuer sessions from Jul 1 - Aug 31 were most unusual, and which features drove each?",
+      "requires": [
+        "python_accelerated"
+      ],
+      "grading": {
+        "mode": "rubric",
+        "checks": "check_run.py: q3_*"
+      }
+    },
+    {
+      "id": "peer-network",
+      "category": "graph",
+      "difficulty": "intermediate",
+      "question": "In the declared-peer return-correlation network, Jun 1 - Aug 31, which issuers are most central and which pairs moved most closely?",
+      "requires": [
+        "python_accelerated"
+      ],
+      "grading": {
+        "mode": "numeric_tolerance",
+        "checks": "check_run.py: q4_*",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "five-session-outlook",
+      "category": "predictive",
+      "difficulty": "advanced",
+      "question": "At the 2026-08-24 close, rank the 12 most liquid issuers by the likelihood of a positive return over the next five sessions, using only data through the anchor.",
+      "requires": [
+        "kumo"
+      ],
+      "grading": {
+        "mode": "rubric",
+        "checks": "check_run.py: q5_*"
+      }
+    },
+    {
+      "id": "disclosure-and-review",
+      "category": "interpretation",
+      "difficulty": "intermediate",
+      "question": "What does Form 8-K Item 1.05 require and by when; then recommend which issuers to review first, as a proposal.",
+      "requires": [
+        "retrieval"
+      ],
+      "grading": {
+        "mode": "rubric",
+        "checks": "check_run.py: q6_*"
+      }
+    }
+  ],
+  "notes": "Preserve failures and disagreeing judgments. Separate semantic failures from unavailable-service failures (for example no Kumo key on Q5). Add held-out perturbations by changing the seed in evaluator/generator/make_data.py and regenerating the key."
+}

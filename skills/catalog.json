@@ -1,0 +1,71 @@
+{
+  "version": 6,
+  "historical_revision": "649e83c",
+  "scope": "Eighteen selectable skills: sixteen source-pinned library skills, including explicitly identified author drafts, plus local Discovery and Kumo. Archive, runtime adapters and shared contracts are not selectable skills.",
+  "excluded_paths": ["archive/"],
+  "source_manifest": "upstream-sources.json",
+  "skills": {
+    "analytics-problem-discovery": {"references": ["shared/problem-framing.md", "shared/result-interpretation.md", "analytics-problem-discovery/references/nvidia-analytics-routing.md"]},
+    "cudf-data-preparation": {"references": ["cudf-data-preparation/references/validation-patterns.md"], "runtime_contract": "runtime-adapters/library-skills/cudf-data-preparation.yaml"},
+    "accelerated-computing-cudf": {"references": [], "runtime_contract": "runtime-adapters/library-skills/accelerated-computing-cudf.yaml"},
+    "cuml-machine-learning": {"references": ["cuml-machine-learning/references/execution-and-evaluation-patterns.md", "shared/prediction.md", "shared/forecast-to-optimization.md"], "runtime_contract": "runtime-adapters/library-skills/cuml-machine-learning.yaml"},
+    "kumo-prediction": {"references": ["shared/prediction.md", "shared/forecast-to-optimization.md"]},
+    "cugraph-graph-analysis": {"references": ["cugraph-graph-analysis/references/python-api-patterns.md", "shared/graph-to-optimization.md", "shared/result-interpretation.md"], "runtime_contract": "runtime-adapters/library-skills/cugraph-graph-analysis.yaml"},
+    "nvidia-ontology-management": {"references": ["nvidia-ontology-management/references/modeling.md", "nvidia-ontology-management/references/write-api.md", "nvidia-ontology-management/references/publication.md", "shared/result-interpretation.md"], "runtime_contract": "runtime-adapters/library-skills/nvidia-ontology-management.yaml"},
+    "nvidia-ontology-query": {"references": ["nvidia-ontology-query/references/stack.md", "nvidia-ontology-query/references/query-validation.md", "shared/result-interpretation.md"], "runtime_contract": "runtime-adapters/library-skills/nvidia-ontology-query.yaml"},
+    "nvidia-ontology-setup": {"references": ["nvidia-ontology-setup/references/troubleshooting.md"], "runtime_contract": "runtime-adapters/library-skills/nvidia-ontology-setup.yaml"},
+    "cuopt-numerical-optimization-formulation": {"references": ["shared/forecast-to-optimization.md", "shared/graph-to-optimization.md"], "runtime_contract": "runtime-adapters/library-skills/cuopt-numerical-optimization-formulation.yaml"},
+    "cuopt-numerical-optimization-api": {"references": ["cuopt-user-rules/SKILL.md", "cuopt-numerical-optimization-api/references/python_api.md", "shared/result-interpretation.md", "shared/scenario-comparison.md"], "runtime_contract": "runtime-adapters/library-skills/cuopt-numerical-optimization-api.yaml"},
+    "cuopt-routing-api-python": {"references": ["cuopt-user-rules/SKILL.md"], "runtime_contract": "runtime-adapters/library-skills/cuopt-routing-api-python.yaml"},
+    "cuopt-server-api-python": {"references": ["cuopt-user-rules/SKILL.md"], "runtime_contract": "runtime-adapters/library-skills/cuopt-server-api-python.yaml"},
+    "cuopt-multi-objective-exploration": {"references": ["cuopt-user-rules/SKILL.md"], "runtime_contract": "runtime-adapters/library-skills/cuopt-multi-objective-exploration.yaml"},
+    "cuopt-user-rules": {"references": [], "runtime_contract": "runtime-adapters/library-skills/cuopt-user-rules.yaml"},
+    "cuopt-install": {"references": [], "runtime_contract": "runtime-adapters/library-skills/cuopt-install.yaml"},
+    "cuopt-developer": {"references": [], "runtime_contract": "runtime-adapters/library-skills/cuopt-developer.yaml"},
+    "cuopt-skill-evolution": {"references": [], "runtime_contract": "runtime-adapters/library-skills/cuopt-skill-evolution.yaml"}
+  },
+  "canonical_renames": {
+    "nvidia-ontology": "nvidia-ontology-management",
+    "nvidia-ontology-agent": "nvidia-ontology-query",
+    "nvidia-ontology-install": "nvidia-ontology-setup"
+  },
+  "legacy_names": {
+    "analytics-question-lifecycle": ["analytics-problem-discovery"],
+    "problem-framing": ["analytics-problem-discovery"],
+    "solution-interpretation": ["analytics-problem-discovery"],
+    "nvidia-ontology": ["nvidia-ontology-management"],
+    "nvidia-ontology-agent": ["nvidia-ontology-query"],
+    "nvidia-ontology-install": ["nvidia-ontology-setup"],
+    "ontology-modeling": ["nvidia-ontology-management"],
+    "ontology-publication": ["nvidia-ontology-management"],
+    "ontology-queries": ["nvidia-ontology-query"],
+    "data-modeling": ["nvidia-ontology-management"],
+    "data-collection": ["cudf-data-preparation"],
+    "gsf-descriptive-qa": ["nvidia-ontology-query"],
+    "gsf-reasoning-roundtrip": ["nvidia-ontology-management"],
+    "cuml-prediction": ["cuml-machine-learning"],
+    "cuml-modeling": ["cuml-machine-learning"],
+    "predictive-modeling": ["cuml-machine-learning", "kumo-prediction"],
+    "graph-analytics": ["cugraph-graph-analysis"],
+    "cugraph-analytics": ["cugraph-graph-analysis"],
+    "cuopt-problem-formulation": ["cuopt-numerical-optimization-formulation"],
+    "cuopt-solve-and-diagnose": ["cuopt-numerical-optimization-api"],
+    "cuopt-scenario-analysis": ["cuopt-numerical-optimization-api"],
+    "optimization-formulation": ["cuopt-numerical-optimization-formulation"],
+    "solve-and-diagnose": ["cuopt-numerical-optimization-api"],
+    "cuopt-infeasibility-diagnose": ["cuopt-numerical-optimization-api"],
+    "cuopt-scenario-resolve": ["cuopt-numerical-optimization-api"],
+    "forecast-to-optimization-handoff": ["cuopt-numerical-optimization-formulation"],
+    "graph-to-optimization-handoff": ["cuopt-numerical-optimization-formulation"]
+  },
+  "legacy_references": {
+    "skills/cugraph-graph-analysis/references/cugraph-26.2-evidence.md": "skills/runtime-adapters/supply-chain-risk/cugraph-26.2-evidence.md",
+    "skills/cugraph-graph-analysis/references/supply-chain-dependency-exposure-v1.md": "skills/runtime-adapters/supply-chain-risk/supply-chain-dependency-exposure-v1.md",
+    "skills/ontology-publication/references/native-gsf-adapter.md": "skills/runtime-adapters/supply-chain-risk/native-gsf-adapter.md"
+  },
+  "retired_operators": {
+    "gsf-multi-reasoner-orchestration": "skills/runtime-adapters/gsf-roundtrip/README.md",
+    "gsf-ontology-evaluation-operator": "evals/operators/gsf-ontology/OPERATOR.md"
+  },
+  "compatibility": "Legacy names select current canonical skills, never archived bytes. Local typed runtime adapters are separate from unchanged upstream trees. Imported evaluations and newer skill version labels do not certify execution on installed libraries. Actual loaded files, including prerequisite guidance, are recorded independently of selected skill names. Historical replay uses its recorded revision and hashes."
+}

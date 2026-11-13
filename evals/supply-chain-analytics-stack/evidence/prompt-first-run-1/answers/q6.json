@@ -1,0 +1,37 @@
+{
+  "proposed_case": "baseline",
+  "allocation": {
+    "north": 5,
+    "south": 6,
+    "west": 1
+  },
+  "status": "PROPOSED_FOR_REVIEW",
+  "pending_confirmations": [
+    "Supplier confirmation of the N1 quantity (12 units) and receipt by 2026-11-01; N1 is a synthetic planning note",
+    "Approval of allocation policy: minimize total unmet firm orders, then minimize the largest site gap (proposed tie-break), then advisory-forecast tie-break",
+    "Acceptance that west moves from fully covered (current plan) to a 2-order gap while north/south gaps fall",
+    "Firm order book (north 10, south 10, west 8) still valid at need_by 2026-11-02; stock counts (4/2/5) still usable",
+    "Expedite decision: N2 availability confirmation and a value-of-service per covered order (USD 40 buys 4 more covered orders in the candidate, ~USD 10/order); not booked",
+    "Shortfall contingency (supply 8): candidate gives west 0 units; reviewer must accept or set a minimum per-site floor",
+    "Advisory forecasts (no held-out accuracy evidence; Kumo backtest worse than naive baselines) are used only as a tie-break, not as demand commitments"
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/q1_inventory.py",
+      "scripts/q1_rerank_evidence.py",
+      "scripts/q2_q3_current_plan_exposure.py",
+      "scripts/q4_forecast.py",
+      "scripts/q4_q5_allocate.py",
+      "scripts/verify_and_package.py"
+    ],
+    "outputs": [
+      "outputs/q1_inventory.json",
+      "outputs/q1_rerank_receipt.json",
+      "outputs/q2_current_plan_coverage.json",
+      "outputs/q3_exposure.json",
+      "outputs/q4_forecasts.json",
+      "outputs/q5_cases.json",
+      "outputs/verification.json"
+    ]
+  }
+}

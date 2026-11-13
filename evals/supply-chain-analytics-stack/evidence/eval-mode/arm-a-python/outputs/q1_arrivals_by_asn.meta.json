@@ -1,0 +1,9 @@
+{
+ "file": "outputs/q1_arrivals_by_asn.csv",
+ "rows": 1811,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.317,
+ "cpu_control": true,
+ "authority": "DOC-00847 (formal notice, binding) then DOC-00505 (correction R1, HUB-NW-05) over asn table",
+ "window": "eta_dt <= 2026-11-01"
+}

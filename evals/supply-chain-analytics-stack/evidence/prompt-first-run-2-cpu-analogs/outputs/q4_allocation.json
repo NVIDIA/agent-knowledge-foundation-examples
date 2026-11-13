@@ -1,0 +1,383 @@
+{
+  "backend": {
+    "optimization": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)",
+    "tabular": "pandas (CPU analog of cuDF)"
+  },
+  "generated_at": "2026-10-27T17:54:01+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/.local/bin/python3.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "case": "baseline",
+  "supply": 12,
+  "policy": "lexicographic: max firm orders covered > max-min site coverage ratio > max-min advisory forecast coverage > scenario site order (PROPOSED, needs review)",
+  "primary_forecast_for_tiebreak": "linear_trend_per_site",
+  "per_forecast_method": {
+    "naive_last": {
+      "allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "stages": [
+        {
+          "stage": "stage1_max_orders_covered",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -23.0
+        },
+        {
+          "stage": "stage2_max_min_order_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.8
+        },
+        {
+          "stage": "stage3_max_min_forecast_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.7272727272727273
+        },
+        {
+          "stage": "stage4_deterministic_tiebreak",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 22.0
+        }
+      ],
+      "verify": {
+        "candidates_enumerated": 455,
+        "stage1_optimal_orders_covered": 23,
+        "stage1_tied_allocations": 18,
+        "stage2_optimal_min_order_coverage": 0.8,
+        "stage2_tied_allocations": 1,
+        "stage2_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "stage3_optimal_min_forecast_coverage": 0.7272727272727273,
+        "stage3_tied_allocations": 1,
+        "stage3_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "milp_matches_enumeration": true,
+        "feasible": true
+      }
+    },
+    "mean_all": {
+      "allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "stages": [
+        {
+          "stage": "stage1_max_orders_covered",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -23.0
+        },
+        {
+          "stage": "stage2_max_min_order_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.8
+        },
+        {
+          "stage": "stage3_max_min_forecast_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.8
+        },
+        {
+          "stage": "stage4_deterministic_tiebreak",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 22.0
+        }
+      ],
+      "verify": {
+        "candidates_enumerated": 455,
+        "stage1_optimal_orders_covered": 23,
+        "stage1_tied_allocations": 18,
+        "stage2_optimal_min_order_coverage": 0.8,
+        "stage2_tied_allocations": 1,
+        "stage2_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "stage3_optimal_min_forecast_coverage": 0.8,
+        "stage3_tied_allocations": 1,
+        "stage3_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "milp_matches_enumeration": true,
+        "feasible": true
+      }
+    },
+    "linear_trend_per_site": {
+      "allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "stages": [
+        {
+          "stage": "stage1_max_orders_covered",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -23.0
+        },
+        {
+          "stage": "stage2_max_min_order_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.8
+        },
+        {
+          "stage": "stage3_max_min_forecast_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.6666666666666666
+        },
+        {
+          "stage": "stage4_deterministic_tiebreak",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 22.0
+        }
+      ],
+      "verify": {
+        "candidates_enumerated": 455,
+        "stage1_optimal_orders_covered": 23,
+        "stage1_tied_allocations": 18,
+        "stage2_optimal_min_order_coverage": 0.8,
+        "stage2_tied_allocations": 1,
+        "stage2_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "stage3_optimal_min_forecast_coverage": 0.6666666666666666,
+        "stage3_tied_allocations": 1,
+        "stage3_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "milp_matches_enumeration": true,
+        "feasible": true
+      }
+    },
+    "kumo_relational_hosted": {
+      "allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "stages": [
+        {
+          "stage": "stage1_max_orders_covered",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -23.0
+        },
+        {
+          "stage": "stage2_max_min_order_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.8
+        },
+        {
+          "stage": "stage3_max_min_forecast_coverage",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": -0.7280235783393101
+        },
+        {
+          "stage": "stage4_deterministic_tiebreak",
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 22.0
+        }
+      ],
+      "verify": {
+        "candidates_enumerated": 455,
+        "stage1_optimal_orders_covered": 23,
+        "stage1_tied_allocations": 18,
+        "stage2_optimal_min_order_coverage": 0.8,
+        "stage2_tied_allocations": 1,
+        "stage2_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "stage3_optimal_min_forecast_coverage": 0.7280235783393101,
+        "stage3_tied_allocations": 1,
+        "stage3_ties": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "milp_matches_enumeration": true,
+        "feasible": true
+      }
+    }
+  },
+  "candidate_invariant_to_forecast_method": true,
+  "candidate_allocation": {
+    "north": 4,
+    "south": 6,
+    "west": 2
+  },
+  "candidate_eval": {
+    "by_site": [
+      {
+        "site": "north",
+        "stock": 4,
+        "orders_due": 10,
+        "allocation": 4,
+        "available_by_need_by": 8,
+        "order_gap": 2,
+        "surplus_over_orders": 0,
+        "coverage_ratio": 0.8
+      },
+      {
+        "site": "south",
+        "stock": 2,
+        "orders_due": 10,
+        "allocation": 6,
+        "available_by_need_by": 8,
+        "order_gap": 2,
+        "surplus_over_orders": 0,
+        "coverage_ratio": 0.8
+      },
+      {
+        "site": "west",
+        "stock": 5,
+        "orders_due": 8,
+        "allocation": 2,
+        "available_by_need_by": 7,
+        "order_gap": 1,
+        "surplus_over_orders": 0,
+        "coverage_ratio": 0.875
+      }
+    ],
+    "allocated_total": 12,
+    "unallocated_supply": 0,
+    "order_gap_total": 5,
+    "surplus_total": 0,
+    "orders_covered_total": 23,
+    "orders_due_total": 28,
+    "min_site_coverage_ratio": 0.8,
+    "max_site_order_gap": 2
+  },
+  "current_eval": {
+    "by_site": [
+      {
+        "site": "north",
+        "stock": 4,
+        "orders_due": 10,
+        "allocation": 4,
+        "available_by_need_by": 8,
+        "order_gap": 2,
+        "surplus_over_orders": 0,
+        "coverage_ratio": 0.8
+      },
+      {
+        "site": "south",
+        "stock": 2,
+        "orders_due": 10,
+        "allocation": 4,
+        "available_by_need_by": 6,
+        "order_gap": 4,
+        "surplus_over_orders": 0,
+        "coverage_ratio": 0.6
+      },
+      {
+        "site": "west",
+        "stock": 5,
+        "orders_due": 8,
+        "allocation": 4,
+        "available_by_need_by": 9,
+        "order_gap": 0,
+        "surplus_over_orders": 1,
+        "coverage_ratio": 1.0
+      }
+    ],
+    "allocated_total": 12,
+    "unallocated_supply": 0,
+    "order_gap_total": 6,
+    "surplus_total": 1,
+    "orders_covered_total": 22,
+    "orders_due_total": 28,
+    "min_site_coverage_ratio": 0.6,
+    "max_site_order_gap": 4
+  },
+  "sensitivity_forecast_as_demand_NOT_PROPOSED": {
+    "naive_last": {
+      "rounded_forecast_demand": {
+        "north": 11,
+        "south": 9,
+        "west": 8
+      },
+      "allocation": {
+        "north": 5,
+        "south": 5,
+        "west": 2
+      },
+      "firm_order_gap_if_used": 5
+    },
+    "mean_all": {
+      "rounded_forecast_demand": {
+        "north": 10,
+        "south": 8,
+        "west": 7
+      },
+      "allocation": {
+        "north": 5,
+        "south": 5,
+        "west": 2
+      },
+      "firm_order_gap_if_used": 5
+    },
+    "linear_trend_per_site": {
+      "rounded_forecast_demand": {
+        "north": 12,
+        "south": 10,
+        "west": 9
+      },
+      "allocation": {
+        "north": 5,
+        "south": 5,
+        "west": 2
+      },
+      "firm_order_gap_if_used": 5
+    },
+    "kumo_relational_hosted": {
+      "rounded_forecast_demand": {
+        "north": 11,
+        "south": 11,
+        "west": 8
+      },
+      "allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "firm_order_gap_if_used": 5
+    }
+  },
+  "status": "PROPOSED_FOR_REVIEW"
+}

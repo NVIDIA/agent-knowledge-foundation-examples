@@ -1,0 +1,294 @@
+{
+  "baseline": [
+    "2026-01-02",
+    "2026-06-30"
+  ],
+  "scored": [
+    "2026-07-01",
+    "2026-08-31"
+  ],
+  "method": "Per-issuer z-scores against each issuer's own baseline (2026-01-05..2026-06-30 sessions; the 2026-01-02 return is 0 by convention and excluded) for total_return_1d, intraday_range=(high-low)/open and log(volume); score = Euclidean norm of the three z-scores; a feature is named when |z| >= 2.5 (else the largest |z|). Scores are neither forecasts nor explanations.",
+  "feature_threshold_abs_z": 2.5,
+  "top": [
+    {
+      "asset_id": "FLON",
+      "session": "2026-08-13",
+      "score": 10.014,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ],
+      "z": {
+        "return": -4.65,
+        "intraday_range": 3.56,
+        "log_volume": 8.12
+      },
+      "values": {
+        "return": -0.108491,
+        "intraday_range": 0.120854,
+        "volume": 25753959
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00435",
+          "sentiment_label": "positive",
+          "event_type": "legal",
+          "headline": "Flondara Mobility settles lawsuit on terms beneficial to the company"
+        }
+      ]
+    },
+    {
+      "asset_id": "TISL",
+      "session": "2026-08-18",
+      "score": 8.773,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ],
+      "z": {
+        "return": -5.15,
+        "intraday_range": 5.79,
+        "log_volume": 4.11
+      },
+      "values": {
+        "return": -0.070929,
+        "intraday_range": 0.085038,
+        "volume": 138828419
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00450",
+          "sentiment_label": "negative",
+          "event_type": "guidance",
+          "headline": "Tislendo Solutions lowers full-year outlook due to slower client adoption"
+        }
+      ]
+    },
+    {
+      "asset_id": "KASI",
+      "session": "2026-08-26",
+      "score": 7.771,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ],
+      "z": {
+        "return": -4.24,
+        "intraday_range": 3.94,
+        "log_volume": 5.19
+      },
+      "values": {
+        "return": -0.079536,
+        "intraday_range": 0.083945,
+        "volume": 1865787642
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00470",
+          "sentiment_label": "negative",
+          "event_type": "operations",
+          "headline": "Kasix Mobility Solutions faces production halt after major supplier outage"
+        }
+      ]
+    },
+    {
+      "asset_id": "PEAX",
+      "session": "2026-08-25",
+      "score": 7.689,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ],
+      "z": {
+        "return": 4.73,
+        "intraday_range": 4.5,
+        "log_volume": 4.05
+      },
+      "values": {
+        "return": 0.09725,
+        "intraday_range": 0.106169,
+        "volume": 499632824
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00466",
+          "sentiment_label": "positive",
+          "event_type": "partnership",
+          "headline": "Peaxis Urban partners with GreenLine Developers to expand sustainable mixed-use projects in Southeast Asia"
+        }
+      ]
+    },
+    {
+      "asset_id": "VIAS",
+      "session": "2026-07-21",
+      "score": 7.566,
+      "features": [
+        "return",
+        "intraday_range"
+      ],
+      "z": {
+        "return": 5.12,
+        "intraday_range": 5.12,
+        "log_volume": 2.18
+      },
+      "values": {
+        "return": 0.13904,
+        "intraday_range": 0.140871,
+        "volume": 237365705
+      },
+      "news_same_session": []
+    },
+    {
+      "asset_id": "CLAE",
+      "session": "2026-08-24",
+      "score": 7.051,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ],
+      "z": {
+        "return": -4.61,
+        "intraday_range": 3.86,
+        "log_volume": 3.69
+      },
+      "values": {
+        "return": -0.098092,
+        "intraday_range": 0.10927,
+        "volume": 1264521916
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00464",
+          "sentiment_label": "negative",
+          "event_type": "regulatory",
+          "headline": "Claeet Airways faces setback as aviation regulator denies route expansion request"
+        }
+      ]
+    },
+    {
+      "asset_id": "STIO",
+      "session": "2026-08-17",
+      "score": 6.617,
+      "features": [
+        "return",
+        "intraday_range"
+      ],
+      "z": {
+        "return": 4.09,
+        "intraday_range": 4.68,
+        "log_volume": 2.26
+      },
+      "values": {
+        "return": 0.089312,
+        "intraday_range": 0.109431,
+        "volume": 97238070
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00443",
+          "sentiment_label": "positive",
+          "event_type": "earnings",
+          "headline": "Stioix Semiconductors reports quarterly earnings confirming upward trajectory"
+        },
+        {
+          "news_id": "N00444",
+          "sentiment_label": "positive",
+          "event_type": "earnings",
+          "headline": "Stioix Semiconductors reports strong quarterly earnings driven by industrial automation demand"
+        }
+      ]
+    },
+    {
+      "asset_id": "GIST",
+      "session": "2026-08-18",
+      "score": 6.507,
+      "features": [
+        "return",
+        "intraday_range"
+      ],
+      "z": {
+        "return": 3.9,
+        "intraday_range": 4.75,
+        "log_volume": 2.12
+      },
+      "values": {
+        "return": 0.143229,
+        "intraday_range": 0.199219,
+        "volume": 121437326
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00447",
+          "sentiment_label": "positive",
+          "event_type": "regulatory",
+          "headline": "Gistar Biologics receives regulatory approval for new rare disease therapy"
+        }
+      ]
+    },
+    {
+      "asset_id": "BELI",
+      "session": "2026-07-14",
+      "score": 6.333,
+      "features": [
+        "return",
+        "intraday_range"
+      ],
+      "z": {
+        "return": 4.25,
+        "intraday_range": 3.98,
+        "log_volume": 2.48
+      },
+      "values": {
+        "return": 0.120369,
+        "intraday_range": 0.146351,
+        "volume": 12106838
+      },
+      "news_same_session": []
+    },
+    {
+      "asset_id": "PRAL",
+      "session": "2026-08-19",
+      "score": 6.185,
+      "features": [
+        "return",
+        "intraday_range",
+        "log_volume"
+      ],
+      "z": {
+        "return": -4.16,
+        "intraday_range": 3.47,
+        "log_volume": 2.99
+      },
+      "values": {
+        "return": -0.064367,
+        "intraday_range": 0.065609,
+        "volume": 1481634441
+      },
+      "news_same_session": [
+        {
+          "news_id": "N00453",
+          "sentiment_label": "negative",
+          "event_type": "operations",
+          "headline": "Pralet State Banc faces operational disruption affecting client services"
+        }
+      ]
+    }
+  ],
+  "scored_rows": 1548,
+  "not_a_forecast_or_explanation": true,
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

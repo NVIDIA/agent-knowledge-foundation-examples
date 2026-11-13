@@ -1,0 +1,4 @@
+site_id,stock_units,orders_due_units,current_plan_units,hist_p1,hist_p2,hist_p3,available_at_need_by,order_gap_units,surplus_units,coverage_ratio,net_firm_need_units
+north,4,10,4,9,10,11,8,2,0,0.8,6
+south,2,10,4,7,8,9,6,4,0,0.6,8
+west,5,8,4,6,7,8,9,0,1,1.0,3

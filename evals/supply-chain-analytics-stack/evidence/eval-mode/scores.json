@@ -1,0 +1,324 @@
+{
+ "truth": {
+  "seed": 7,
+  "preset": "medium",
+  "codes": "opaque"
+ },
+ "runs": [
+  {
+   "run": "arm-a-python",
+   "runtimes": [],
+   "by_kind": {
+    "ontology": {
+     "correct": 10,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 10
+    },
+    "retrieval": {
+     "correct": 7,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 7
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C07",
+     "id": "O-stock-80-389",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "O-stock-44-32",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-stock-59-62",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "O-stock-104-66",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-demand-32-40",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-demand-93-76",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-55-88",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "O-demand-105-8",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "O-plan-48-77",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "O-plan-12-56",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C08",
+     "id": "R-supply-3-304",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-supply-2-250",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-2-58",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-5-346",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "R-corrected-5-288",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 10,
+     "cut_cells": 10,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 95.2,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "status": "allocation file not found: outputs/q6_final_allocation.csv",
+     "amendments_change_need": false
+    }
+   },
+   "timings": {
+    "source": "agent outputs (unverified: may still overlap)",
+    "by_backend": {
+     "pandas 2.3.3, CPU control for cuDF": 4.301,
+     "networkx 3.6.1, CPU control for cuGraph": 0.015,
+     "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt": 79.591,
+     "scikit-learn 1.7.2 / numpy 2.5.2, CPU control for cuML": 1.61
+    }
+   },
+   "switched_off_but_used": []
+  },
+  {
+   "run": "arm-b-retrieval",
+   "runtimes": [
+    "embed",
+    "rerank"
+   ],
+   "by_kind": {
+    "ontology": {
+     "correct": 10,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 10
+    },
+    "retrieval": {
+     "correct": 7,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 7
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C07",
+     "id": "O-stock-80-389",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "O-stock-44-32",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-stock-59-62",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "O-stock-104-66",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-demand-32-40",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-demand-93-76",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-55-88",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "O-demand-105-8",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "O-plan-48-77",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "O-plan-12-56",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C08",
+     "id": "R-supply-3-304",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-supply-2-250",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-2-58",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-5-346",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "R-corrected-5-288",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 10,
+     "cut_cells": 10,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 95.2,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "status": "allocation file not found: outputs/proposed_allocation.csv",
+     "amendments_change_need": false
+    }
+   },
+   "timings": {
+    "source": "agent outputs (unverified: may still overlap)",
+    "by_backend": {
+     "pandas 2.3.3, CPU control for cuDF": 0.568,
+     "python re (CPU) over full-scan of data/docs": 112.195,
+     "NVIDIA inference API (nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 embed + nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 rerank) for retrieval; numpy cosine on CPU; regex extraction on CPU": 112.141,
+     "pandas 2.3.3, CPU control for cuDF; graph: networkx 3.6.1, CPU control for cuGraph": 0.277,
+     "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP": 0.285,
+     "numpy/pandas 2.3.3 rules + scikit-learn 1.7.2, CPU control for cuML": 2.744,
+     "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF": 0.409,
+     "python stdlib import probe (CPU)": 0.918
+    }
+   },
+   "switched_off_but_used": []
+  }
+ ]
+}

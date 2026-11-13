@@ -1,0 +1,201 @@
+{
+  "case": "baseline",
+  "supply": 12,
+  "demand_basis": "firm orders_due (forecasts advisory only)",
+  "backend": "scipy 1.18.1 optimize.milp (HiGHS) on CPU - CPU control/analog for cuOpt; cuOpt did not run",
+  "candidate": {
+    "tag": "q4_baseline_firm",
+    "backend": "scipy 1.18.1 optimize.milp (HiGHS) on CPU - CPU control/analog for cuOpt; cuOpt did not run",
+    "phases": [
+      {
+        "phase": 1,
+        "objective": "P1_total_gap",
+        "status_code": 0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "success": true,
+        "objective_value": 5.0
+      },
+      {
+        "phase": 2,
+        "objective": "P2_max_relative_gap",
+        "status_code": 0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "success": true,
+        "objective_value": 0.2
+      },
+      {
+        "phase": 3,
+        "objective": "P3_L1_change_vs_reference",
+        "status_code": 0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "success": true,
+        "objective_value": 4.0
+      }
+    ],
+    "status": "OPTIMAL_ALL_PHASES",
+    "allocation": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    },
+    "solution_vector": {
+      "x_north": 4.0,
+      "x_south": 6.0,
+      "x_west": 2.0,
+      "gap_north": 2.0,
+      "gap_south": 2.0,
+      "gap_west": 1.0,
+      "z_max_rel_gap": 0.200001,
+      "dpos_north": 0.0,
+      "dpos_south": 2.0,
+      "dpos_west": 0.0,
+      "dneg_north": 0.0,
+      "dneg_south": 0.0,
+      "dneg_west": 2.0
+    }
+  },
+  "independent_bruteforce": {
+    "enumerated": 455,
+    "p1_opt": 5,
+    "n_opt_p1": 18,
+    "p2_opt": 0.2,
+    "n_opt_p2": 1,
+    "alternatives_after_p2": [
+      {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      }
+    ],
+    "p3_opt": 4,
+    "n_opt_p3": 1,
+    "alternatives_after_p3": [
+      {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      }
+    ]
+  },
+  "feasibility_replay": {
+    "integer_nonneg": true,
+    "within_supply": true,
+    "units_allocated": 12,
+    "keys_match_sites": true,
+    "total_gap": 5
+  },
+  "current_reference": {
+    "north": 4,
+    "south": 4,
+    "west": 4
+  },
+  "candidate_coverage": {
+    "north": {
+      "stock": 4,
+      "allocated": 4,
+      "available_at_need_by": 8,
+      "orders_due": 10,
+      "covered_units": 8,
+      "order_gap": 2,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.8
+    },
+    "south": {
+      "stock": 2,
+      "allocated": 6,
+      "available_at_need_by": 8,
+      "orders_due": 10,
+      "covered_units": 8,
+      "order_gap": 2,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.8
+    },
+    "west": {
+      "stock": 5,
+      "allocated": 2,
+      "available_at_need_by": 7,
+      "orders_due": 8,
+      "covered_units": 7,
+      "order_gap": 1,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.875
+    }
+  },
+  "current_coverage": {
+    "north": {
+      "stock": 4,
+      "allocated": 4,
+      "available_at_need_by": 8,
+      "orders_due": 10,
+      "covered_units": 8,
+      "order_gap": 2,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.8
+    },
+    "south": {
+      "stock": 2,
+      "allocated": 4,
+      "available_at_need_by": 6,
+      "orders_due": 10,
+      "covered_units": 6,
+      "order_gap": 4,
+      "surplus_vs_orders": 0,
+      "fill_rate": 0.6
+    },
+    "west": {
+      "stock": 5,
+      "allocated": 4,
+      "available_at_need_by": 9,
+      "orders_due": 8,
+      "covered_units": 8,
+      "order_gap": 0,
+      "surplus_vs_orders": 1,
+      "fill_rate": 1.0
+    }
+  },
+  "forecast_sensitivity": {
+    "naive_last": {
+      "demand_used": {
+        "north": 11,
+        "south": 9,
+        "west": 8
+      },
+      "allocation": {
+        "north": 5,
+        "south": 5,
+        "west": 2
+      },
+      "status": "OPTIMAL_ALL_PHASES",
+      "firm_order_gap_of_this_allocation": 5
+    },
+    "mean_all": {
+      "demand_used": {
+        "north": 10,
+        "south": 8,
+        "west": 7
+      },
+      "allocation": {
+        "north": 5,
+        "south": 5,
+        "west": 2
+      },
+      "status": "OPTIMAL_ALL_PHASES",
+      "firm_order_gap_of_this_allocation": 5
+    },
+    "linear_trend_sklearn": {
+      "demand_used": {
+        "north": 12,
+        "south": 10,
+        "west": 9
+      },
+      "allocation": {
+        "north": 5,
+        "south": 5,
+        "west": 2
+      },
+      "status": "OPTIMAL_ALL_PHASES",
+      "firm_order_gap_of_this_allocation": 5
+    }
+  },
+  "label": "PROPOSED_FOR_REVIEW - not approved"
+}

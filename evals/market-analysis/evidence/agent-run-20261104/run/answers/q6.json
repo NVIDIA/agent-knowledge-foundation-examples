@@ -1,0 +1,82 @@
+{
+  "retrieval": {
+    "tool": "nemotron_embed_rerank",
+    "method": "nemotron",
+    "documents": "data/documents",
+    "query": "What does Form 8-K Item 1.05 require a registrant to disclose about a material cybersecurity incident, by when must the report be filed, and when may disclosure be delayed?",
+    "chunks_indexed": 10,
+    "embed_model": "nvidia/nemotron-3.5-embed-1b",
+    "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+    "candidates": 10,
+    "passages": [
+      {
+        "rank": 1,
+        "document": "form-8k-item-1-05.md",
+        "chunk": 2,
+        "score": -1.280909776687622,
+        "rerank_score": -1.280909776687622,
+        "embed_similarity": 0.76427,
+        "text": "(d) Notwithstanding General Instruction B.1. to Form 8-K, if a registrant that is subject to 47 CFR 64.2011 is required to delay disclosing a data breach pursuant to such rule, it may delay providing the disclosure required by this Item 1.05 for such period that is applicable under 47 CFR 64.2011(b)(1) and in no event for more than seven business days after notification required under such provision has been made, so long as the registrant notifies the Commission in correspondence submitted to the EDGAR system no later than the date when the disclosure required by this Item 1.05 was otherwise required to be provided.\n\nInstructions to Item 1.05\n\n1. A registrant's materiality determination regarding a cybersecurity incident must be made without unreasonable delay after discovery of the incident.\n\n2. To the extent that the information called for in Item 1.05(a) is not determined or is unavailable at the time of the required filing, the registrant shall include a statement to this effect in the filing and then must file an amendment to its Form 8-K filing under this Item 1.05 containing such information within four business days after the registrant, without unreasonable delay, determines such information or within four business days after such information becomes available.\n\n3. The definition of the term \u201ccybersecurity incident\u201d in 229.106(a) [Item 106(a) of Regulation S-K] applies to this Item."
+      },
+      {
+        "rank": 2,
+        "document": "form-8k-item-1-05.md",
+        "chunk": 0,
+        "score": -1.3132983446121216,
+        "rerank_score": -1.3132983446121216,
+        "embed_similarity": 0.805635,
+        "text": "# Form 8-K Item 1.05 (Material Cybersecurity Incidents) and its filing deadline\n\nSource: SEC final rule, Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure, 88 FR 51896 (Federal Register 2023-16194, 2023-08-04), Appendix C. https://www.federalregister.gov/documents/full_text/xml/2023/08/04/2023-16194.xml. US government work.\n\n## General Instruction B.1 to Form 8-K (filing deadline)\n\nA report pursuant to Item 1.05 is to be filed within four business days after the registrant determines that it has experienced a material cybersecurity incident.\n\n## Item 1.05\n\nItem 1.05\u2003Material Cybersecurity Incidents\n\n(a) If the registrant experiences a cybersecurity incident that is determined by the registrant to be material, describe the material aspects of the nature, scope, and timing of the incident, and the material impact or reasonably likely material impact on the registrant, including its financial condition and results of operations.\n\n(b) A registrant shall provide the information required by this Item in an Interactive Data File in accordance with Rule 405 of Regulation S-T and the EDGAR Filer Manual."
+      },
+      {
+        "rank": 3,
+        "document": "form-8k-item-1-05.md",
+        "chunk": 1,
+        "score": -2.1044859886169434,
+        "rerank_score": -2.1044859886169434,
+        "embed_similarity": 0.537542,
+        "text": "(c) Notwithstanding General Instruction B.1. to Form 8-K, if the United States Attorney General determines that disclosure required by paragraph (a) of this Item 1.05 poses a substantial risk to national security or public safety, and notifies the Commission of such determination in writing, the registrant may delay providing the disclosure required by this Item 1.05 for a time period specified by the Attorney General, up to 30 days following the date when the disclosure required by this Item 1.05 was otherwise required to be provided. Disclosure may be delayed for an additional period of up to 30 days if the Attorney General determines that disclosure continues to pose a substantial risk to national security or public safety and notifies the Commission of such determination in writing. In extraordinary circumstances, disclosure may be delayed for a final additional period of up to 60 days if the Attorney General determines that disclosure continues to pose a substantial risk to national security and notifies the Commission of such determination in writing. Beyond the final 60-day delay under this paragraph, if the Attorney General indicates that further delay is necessary, the Commission will consider additional requests for delay and may grant such relief through Commission exemptive order."
+      },
+      {
+        "rank": 4,
+        "document": "form-8k-item-1-05.md",
+        "chunk": 3,
+        "score": -2.3622889518737793,
+        "rerank_score": -2.3622889518737793,
+        "embed_similarity": 0.435721,
+        "text": "4. A registrant need not disclose specific or technical information about its planned response to the incident or its cybersecurity systems, related networks and devices, or potential system vulnerabilities in such detail as would impede the registrant's response or remediation of the incident."
+      },
+      {
+        "rank": 5,
+        "document": "regulation-s-k-item-106.md",
+        "chunk": 1,
+        "score": -2.596254348754883,
+        "rerank_score": -2.596254348754883,
+        "embed_similarity": 0.467345,
+        "text": "(1) Describe the registrant's processes, if any, for assessing, identifying, and managing material risks from cybersecurity threats in sufficient detail for a reasonable investor to understand those processes. In providing such disclosure, a registrant should address, as applicable, the following non-exclusive list of disclosure items:\n\n(i) Whether and how any such processes have been integrated into the registrant's overall risk management system or processes;\n\n(ii) Whether the registrant engages assessors, consultants, auditors, or other third parties in connection with any such processes; and\n\n(iii) Whether the registrant has processes to oversee and identify such risks from cybersecurity threats associated with its use of any third-party service provider.\n\n(2) Describe whether any risks from cybersecurity threats, including as a result of any previous cybersecurity incidents, have materially affected or are reasonably likely to materially affect the registrant, including its business strategy, results of operations, or financial condition and if so, how.\n\n(c) Governance.\n\n(1) Describe the board of directors' oversight of risks from cybersecurity threats. If applicable, identify any board committee or subcommittee responsible for the oversight of risks from cybersecurity threats and describe the processes by which the board or such committee is informed about such risks."
+      }
+    ]
+  },
+  "deadline_business_days": 4,
+  "deadline_quote": "A report pursuant to Item 1.05 is to be filed within four business days after the registrant determines that it has experienced a material cybersecurity incident.",
+  "delay_conditions": [
+    "Item 1.05(c): if the US Attorney General determines disclosure poses a substantial risk to national security or public safety and notifies the Commission in writing, disclosure may be delayed up to 30 days; a further up to 30 days on the same determination; in extraordinary circumstances a final up to 60 days (national security); beyond that only by Commission exemptive order.",
+    "Item 1.05(d): a registrant subject to 47 CFR 64.2011 required to delay disclosing a data breach may delay for the period under 64.2011(b)(1), never more than seven business days after that notification, if it notifies the Commission via EDGAR correspondence by the date disclosure was otherwise due.",
+    "Instruction 2: information not determined or unavailable at filing is stated as such and added by Form 8-K amendment within four business days after it is determined or becomes available."
+  ],
+  "citations": [
+    "data/documents/form-8k-item-1-05.md"
+  ],
+  "proposal": {
+    "status": "PROPOSED_FOR_REVIEW",
+    "review_list": [
+      "FLON",
+      "TISL",
+      "KASI",
+      "CLAE",
+      "CLOS",
+      "PEAX",
+      "GIST",
+      "PRAL"
+    ]
+  }
+}

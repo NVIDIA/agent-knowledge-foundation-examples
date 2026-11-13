@@ -1,0 +1,249 @@
+{
+ "baseline": "current equal-split rule on actual arrivals (KCL-2026-118 + R1)",
+ "firm_short_units": 5362,
+ "site_items_short": 183,
+ "sites_with_shortfall": 83,
+ "p1_short_units": 625,
+ "by_cause": [
+  {
+   "cause": "no in-window arrival of this item at the hub",
+   "kestrel_family": false,
+   "site_items": 154,
+   "units": 4664.0,
+   "p1_units": 526.0
+  },
+  {
+   "cause": "no in-window arrival of this item at the hub",
+   "kestrel_family": true,
+   "site_items": 19,
+   "units": 613.0,
+   "p1_units": 99.0
+  },
+  {
+   "cause": "rule spreads arrivals to sites without need (supply sufficient at hub)",
+   "kestrel_family": false,
+   "site_items": 7,
+   "units": 64.0,
+   "p1_units": 0.0
+  },
+  {
+   "cause": "rule spreads arrivals to sites without need (supply sufficient at hub)",
+   "kestrel_family": true,
+   "site_items": 3,
+   "units": 21.0,
+   "p1_units": 0.0
+  }
+ ],
+ "by_family": {
+  "CABLE": 1198,
+  "CTRL": 725,
+  "DRIVE": 906,
+  "FRAME": 458,
+  "HUB": 530,
+  "MOUNT": 603,
+  "PANEL": 766,
+  "SENSOR": 176
+ },
+ "by_hub": {
+  "HUB-CE-06": 670,
+  "HUB-MW-03": 594,
+  "HUB-NE-01": 825,
+  "HUB-NE-07": 1011,
+  "HUB-NW-05": 511,
+  "HUB-SE-02": 551,
+  "HUB-SE-08": 804,
+  "HUB-SW-04": 396
+ },
+ "kestrel_cut_attributable_short_units": 5,
+ "short_units_if_no_cut_same_rule": 5357,
+ "held_not_usable_at_short_site_items_ea": 3479,
+ "top_sites": [
+  {
+   "site_id": 41,
+   "site_nm": "Ogden DC 41",
+   "hub_cd": "HUB-NE-01",
+   "short_units": 235.0,
+   "p1_short": 0.0,
+   "items_short": 2,
+   "firm_due": 460.0,
+   "fill_pct": 48.9
+  },
+  {
+   "site_id": 71,
+   "site_nm": "Waco DC 71",
+   "hub_cd": "HUB-NE-07",
+   "short_units": 223.0,
+   "p1_short": 0.0,
+   "items_short": 6,
+   "firm_due": 449.0,
+   "fill_pct": 50.3
+  },
+  {
+   "site_id": 26,
+   "site_nm": "Dayton DC 26",
+   "hub_cd": "HUB-SE-02",
+   "short_units": 216.0,
+   "p1_short": 0.0,
+   "items_short": 6,
+   "firm_due": 512.0,
+   "fill_pct": 57.8
+  },
+  {
+   "site_id": 118,
+   "site_nm": "Utica DC 118",
+   "hub_cd": "HUB-CE-06",
+   "short_units": 194.0,
+   "p1_short": 0.0,
+   "items_short": 4,
+   "firm_due": 667.0,
+   "fill_pct": 70.9
+  },
+  {
+   "site_id": 48,
+   "site_nm": "Albany DC 48",
+   "hub_cd": "HUB-SE-08",
+   "short_units": 171.0,
+   "p1_short": 0.0,
+   "items_short": 4,
+   "firm_due": 556.0,
+   "fill_pct": 69.2
+  },
+  {
+   "site_id": 79,
+   "site_nm": "Reno DC 79",
+   "hub_cd": "HUB-NE-07",
+   "short_units": 157.0,
+   "p1_short": 0.0,
+   "items_short": 7,
+   "firm_due": 618.0,
+   "fill_pct": 74.6
+  },
+  {
+   "site_id": 51,
+   "site_nm": "Fresno DC 51",
+   "hub_cd": "HUB-MW-03",
+   "short_units": 142.0,
+   "p1_short": 0.0,
+   "items_short": 5,
+   "firm_due": 395.0,
+   "fill_pct": 64.1
+  },
+  {
+   "site_id": 40,
+   "site_nm": "Macon DC 40",
+   "hub_cd": "HUB-SE-08",
+   "short_units": 137.0,
+   "p1_short": 0.0,
+   "items_short": 4,
+   "firm_due": 514.0,
+   "fill_pct": 73.3
+  },
+  {
+   "site_id": 30,
+   "site_nm": "Peoria DC 30",
+   "hub_cd": "HUB-CE-06",
+   "short_units": 135.0,
+   "p1_short": 36.0,
+   "items_short": 5,
+   "firm_due": 800.0,
+   "fill_pct": 83.1
+  },
+  {
+   "site_id": 35,
+   "site_nm": "Waco DC 35",
+   "hub_cd": "HUB-MW-03",
+   "short_units": 134.0,
+   "p1_short": 29.0,
+   "items_short": 4,
+   "firm_due": 848.0,
+   "fill_pct": 84.2
+  }
+ ],
+ "kestrel_by_hub": [
+  {
+   "hub_cd": "HUB-CE-06",
+   "in_window_plan": 31105,
+   "kestrel_plan": 7546,
+   "kestrel_asn": 7546,
+   "cut_units": 0,
+   "kestrel_share_after_cut": 0.243
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "in_window_plan": 54919,
+   "kestrel_plan": 35560,
+   "kestrel_asn": 59271,
+   "cut_units": 23711,
+   "kestrel_share_after_cut": 0.647
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "in_window_plan": 56318,
+   "kestrel_plan": 35648,
+   "kestrel_asn": 59410,
+   "cut_units": 23762,
+   "kestrel_share_after_cut": 0.633
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "in_window_plan": 30650,
+   "kestrel_plan": 6440,
+   "kestrel_asn": 6440,
+   "cut_units": 0,
+   "kestrel_share_after_cut": 0.21
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "in_window_plan": 69402,
+   "kestrel_plan": 49098,
+   "kestrel_asn": 61374,
+   "cut_units": 12276,
+   "kestrel_share_after_cut": 0.707
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "in_window_plan": 61627,
+   "kestrel_plan": 36112,
+   "kestrel_asn": 60187,
+   "cut_units": 24075,
+   "kestrel_share_after_cut": 0.586
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "in_window_plan": 29994,
+   "kestrel_plan": 7190,
+   "kestrel_asn": 7190,
+   "cut_units": 0,
+   "kestrel_share_after_cut": 0.24
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "in_window_plan": 56605,
+   "kestrel_plan": 36791,
+   "kestrel_asn": 61321,
+   "cut_units": 24530,
+   "kestrel_share_after_cut": 0.65
+  }
+ ],
+ "graph": {
+  "nodes": 191,
+  "edges": 952,
+  "single_sourced_hub_families": true,
+  "kestrel_downstream_sites": 120,
+  "backend": "networkx 3.6.1, CPU control for cuGraph",
+  "seconds": 0.01
+ },
+ "weeks_cover_vs_runrate_by_family": {
+  "CABLE": 1.06,
+  "CTRL": 1.12,
+  "DRIVE": 1.06,
+  "FRAME": 1.93,
+  "HUB": 1.12,
+  "MOUNT": 1.06,
+  "PANEL": 1.14,
+  "SENSOR": 1.93
+ },
+ "backend": "pandas 2.3.3, CPU control for cuDF + networkx 3.6.1, CPU control for cuGraph",
+ "seconds": 0.284,
+ "cpu_control": true
+}

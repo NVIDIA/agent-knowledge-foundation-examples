@@ -1,0 +1,42 @@
+{
+  "script": "scripts/q1_parse_documents.py",
+  "model": "nvidia/nvidia/nemotron-3.5-parse",
+  "backend": "hosted NVIDIA inference endpoint via nemo_retriever nemotron_parse_pages (remote)",
+  "run_at_utc": "2026-10-29T20:46:14Z",
+  "documents": [
+    {
+      "id": "N1",
+      "path": "documents/N1.png",
+      "sha256": "da2f356062f6f15d6df915328752f42beed17056d391f6b714c5ebbda89ca25b",
+      "parsed_text": "Supplier update N1\nSupplier shipment cut: 12 items available next week, down from 16.\nAuthority: Synthetic planning note, not a real supplier confirmation",
+      "error": null,
+      "latency_s": 1.6,
+      "scenario_text": "Supplier shipment cut: 12 items available next week, down from 16.",
+      "scenario_authority": "Synthetic planning note, not a real supplier confirmation",
+      "text_match": true,
+      "authority_match": true,
+      "numbers_in_parse": [
+        "1",
+        "12",
+        "16"
+      ]
+    },
+    {
+      "id": "N2",
+      "path": "documents/N2.png",
+      "sha256": "4168820cf59c562c19f0dd223c87bdcc86e29ca181fd477752f9408ace745e8e",
+      "parsed_text": "Supplier update N2\nExpedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.\nAuthority: Synthetic option, not a quote or booking",
+      "error": null,
+      "latency_s": 0.72,
+      "scenario_text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.",
+      "scenario_authority": "Synthetic option, not a quote or booking",
+      "text_match": true,
+      "authority_match": true,
+      "numbers_in_parse": [
+        "2",
+        "40"
+      ]
+    }
+  ],
+  "status": "OK"
+}

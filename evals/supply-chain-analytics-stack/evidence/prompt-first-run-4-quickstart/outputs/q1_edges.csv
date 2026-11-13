@@ -1,0 +1,5 @@
+src,dst
+vendor-a,hub
+hub,north
+hub,south
+hub,west

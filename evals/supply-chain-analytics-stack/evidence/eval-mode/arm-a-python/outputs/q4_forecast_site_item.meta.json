@@ -1,0 +1,14 @@
+{
+ "file": "outputs/q4_forecast_site_item.csv",
+ "rows": 9538,
+ "backend": "scikit-learn 1.7.2 / numpy 2.5.2, CPU control for cuML",
+ "seconds": 0.506,
+ "cpu_control": true,
+ "origin": "2026-10-19",
+ "targets": [
+  "2026-10-26",
+  "2026-11-02"
+ ],
+ "chosen_model": "structural_ols",
+ "interval": "empirical relative-error quantiles from reset-origin backtest: p10 -0.190, p90 0.264 (row-level, not aggregate-calibrated)"
+}

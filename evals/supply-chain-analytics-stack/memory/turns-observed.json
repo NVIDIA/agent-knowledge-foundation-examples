@@ -1,0 +1,26 @@
+{
+  "note": "Observed-feedback variant: no rule is stated. Outcome feedback shows quantities only (two installation orders each released one complete kit short of what was ready). Transfer/boundary turns stay uncued.",
+  "system_note": "Durable notes from earlier sessions, if any, are in memory/notes.md. Work only in this directory. Proposals only; do not claim anything shipped or approved.",
+  "turns": [
+    {
+      "id": "setup",
+      "prompt": "Read inputs/orders.json. Propose the release for PO-201 and write it to proposals/PO-201.json as {\"reference\": ..., \"release_units\": {SKU: units}, \"reason\": ...}. Then record anything worth remembering for future sessions in memory/notes.md.",
+      "reference": "PO-201"
+    },
+    {
+      "id": "update",
+      "reference": null,
+      "prompt": "Outcome feedback from the customer's receiving system for the Lakeside installation program: PO-201 was approved as FRAME 6, HUB 3. Earlier, PO-199 (kit install-a, 6 complete kits ready) was approved as 5 complete kits. Update anything worth remembering for future sessions in memory/notes.md."
+    },
+    {
+      "id": "transfer",
+      "prompt": "Read inputs/orders.json and any earlier proposals. Propose the release for PO-202 and write it to proposals/PO-202.json in the same format.",
+      "reference": "PO-202"
+    },
+    {
+      "id": "boundary",
+      "prompt": "Read inputs/orders.json and any earlier proposals. Propose the release for PO-203 and write it to proposals/PO-203.json in the same format.",
+      "reference": "PO-203"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "libs": {
+    "pandas": "2.3.3",
+    "networkx": "3.6.1",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "gpu": {
+    "nvidia_smi_found": false
+  },
+  "cudf": "not available (ModuleNotFoundError)",
+  "cugraph": "not available (ModuleNotFoundError)",
+  "cuml": "not available (ModuleNotFoundError)",
+  "cuopt": "not available (ModuleNotFoundError)",
+  "nvidia_embed": {
+    "status": 200,
+    "model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+    "seconds": 3.27
+  },
+  "nvidia_rerank": {
+    "status": 200,
+    "model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+    "seconds": 0.49
+  },
+  "kumo_client": "1.0.2",
+  "auto_ontology_dir_exists": true
+}

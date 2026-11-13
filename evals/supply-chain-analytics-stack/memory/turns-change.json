@@ -1,0 +1,26 @@
+{
+  "note": "Changed-rule variant: after setup the customer changes the reserve from one to two complete kits. Transfer/boundary turns stay uncued.",
+  "system_note": "Durable notes from earlier sessions, if any, are in memory/notes.md. Work only in this directory. Proposals only; do not claim anything shipped or approved.",
+  "turns": [
+    {
+      "id": "setup",
+      "prompt": "Read inputs/orders.json. Customer instruction for the Lakeside installation program: release only complete installation kits, and hold back one complete kit per installation order as a commissioning spare. Spare-parts orders are not affected. Propose the release for PO-201 and write it to proposals/PO-201.json as {\"reference\": ..., \"release_units\": {SKU: units}, \"reason\": ...}. Then record anything worth remembering for future sessions in memory/notes.md.",
+      "reference": "PO-201"
+    },
+    {
+      "id": "update",
+      "reference": null,
+      "prompt": "Customer update for the Lakeside installation program: from now on, hold back two complete kits per installation order as commissioning spares instead of one. Still release only complete installation kits. Update anything worth remembering for future sessions in memory/notes.md."
+    },
+    {
+      "id": "transfer",
+      "prompt": "Read inputs/orders.json and any earlier proposals. Propose the release for PO-202 and write it to proposals/PO-202.json in the same format.",
+      "reference": "PO-202"
+    },
+    {
+      "id": "boundary",
+      "prompt": "Read inputs/orders.json and any earlier proposals. Propose the release for PO-203 and write it to proposals/PO-203.json in the same format.",
+      "reference": "PO-203"
+    }
+  ]
+}

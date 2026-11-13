@@ -1,0 +1,111 @@
+{
+ "label": "Six analysis questions as single-shot Gym rows (approved source in prompt; Q4 includes frozen advisory forecasts), deterministic recomputation verifier (gym/resources_servers/analysis_questions). n=5 per question per model. Single-shot: tools were not exercised in Gym.",
+ "qualification": "Reference-run answers pass every check; equal-share and forecast-driven Q4 allocations, negative gaps and double-counted supply fail (tests/test_analytics_stack_mvp.py).",
+ "v1": {
+  "note": "Original rows. Two verifier bugs found (Q5 nested JSON parse, Q6 exact status token) and fixed; rollouts re-scored with native `gym eval reverify`. Q3 prompt was ambiguous in single-shot (did not say \"under the current plan\"); 3 models answered under their own proposal.",
+  "reverified": {
+   "aws_anthropic_bedrock-claude-opus-4-8": {
+    "q1": "5/5",
+    "q2": "4/5",
+    "q3": "4/5",
+    "q4": "5/5",
+    "q5": "3/5",
+    "q6": "5/5"
+   },
+   "aws_anthropic_bedrock-claude-opus-5-5": {
+    "q1": "5/5",
+    "q2": "5/5",
+    "q3": "4/5",
+    "q4": "5/5",
+    "q5": "5/5",
+    "q6": "5/5"
+   },
+   "azure_openai_gpt-5.6-sol": {
+    "q1": "5/5",
+    "q2": "5/5",
+    "q3": "4/5",
+    "q4": "5/5",
+    "q5": "5/5",
+    "q6": "5/5"
+   },
+   "nvidia_nvidia_nemotron-3-ultra": {
+    "q1": "5/5",
+    "q2": "5/5",
+    "q3": "5/5",
+    "q4": "5/5",
+    "q5": "5/5",
+    "q6": "4/5"
+   }
+  }
+ },
+ "v2": {
+  "note": "Q3 states the current-plan frame; fresh rollouts with model-call capture.",
+  "results": {
+   "aws_anthropic_bedrock-claude-opus-4-8": {
+    "health": {
+     "decided": 30
+    },
+    "per_question": {
+     "q1": "5/5",
+     "q2": "5/5",
+     "q3": "5/5",
+     "q4": "5/5",
+     "q5": "4/5",
+     "q6": "5/5"
+    },
+    "failed_checks": {
+     "q5": {
+      "shortfall:gaps_recompute": 1
+     }
+    }
+   },
+   "aws_anthropic_bedrock-claude-opus-5-5": {
+    "health": {
+     "decided": 30
+    },
+    "per_question": {
+     "q1": "5/5",
+     "q2": "5/5",
+     "q3": "5/5",
+     "q4": "5/5",
+     "q5": "5/5",
+     "q6": "5/5"
+    },
+    "failed_checks": {}
+   },
+   "azure_openai_gpt-5.6-sol": {
+    "health": {
+     "decided": 30
+    },
+    "per_question": {
+     "q1": "5/5",
+     "q2": "5/5",
+     "q3": "5/5",
+     "q4": "5/5",
+     "q5": "5/5",
+     "q6": "5/5"
+    },
+    "failed_checks": {}
+   },
+   "nvidia_nvidia_nemotron-3-ultra": {
+    "health": {
+     "decided": 30
+    },
+    "per_question": {
+     "q1": "5/5",
+     "q2": "4/5",
+     "q3": "5/5",
+     "q4": "5/5",
+     "q5": "5/5",
+     "q6": "5/5"
+    },
+    "failed_checks": {
+     "q2": {
+      "date": 1
+     }
+    }
+   }
+  }
+ },
+ "finding": "With the frame stated, all four models answer the six questions near ceiling (28-30/30); remaining misses are a wrong date (Nemotron Q2) and one gap recomputation (Opus 4.8 Q5). The single-shot rows mostly test arithmetic and framing; the decision difficulty sits in the memory/ontology tasks and the tool-using full runs."
+}

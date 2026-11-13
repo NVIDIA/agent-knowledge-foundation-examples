@@ -1,0 +1,92 @@
+{
+  "leaders": [
+    {
+      "asset_id": "PEAX",
+      "total_return": 0.356955,
+      "daily_volatility": 0.027517
+    },
+    {
+      "asset_id": "GIST",
+      "total_return": 0.269506,
+      "daily_volatility": 0.042448
+    },
+    {
+      "asset_id": "GIOR",
+      "total_return": 0.245309,
+      "daily_volatility": 0.014048
+    },
+    {
+      "asset_id": "HARE",
+      "total_return": 0.165801,
+      "daily_volatility": 0.015752
+    },
+    {
+      "asset_id": "STIO",
+      "total_return": 0.120851,
+      "daily_volatility": 0.024847
+    },
+    {
+      "asset_id": "SOUS",
+      "total_return": 0.056721,
+      "daily_volatility": 0.016936
+    },
+    {
+      "asset_id": "TISL",
+      "total_return": -0.010521,
+      "daily_volatility": 0.020419
+    },
+    {
+      "asset_id": "PRAL",
+      "total_return": -0.086033,
+      "daily_volatility": 0.019082
+    },
+    {
+      "asset_id": "VIAS",
+      "total_return": -0.088409,
+      "daily_volatility": 0.020385
+    },
+    {
+      "asset_id": "KASI",
+      "total_return": -0.120887,
+      "daily_volatility": 0.023767
+    },
+    {
+      "asset_id": "CLAE",
+      "total_return": -0.162328,
+      "daily_volatility": 0.027707
+    },
+    {
+      "asset_id": "CLOS",
+      "total_return": -0.216698,
+      "daily_volatility": 0.036666
+    }
+  ],
+  "news_reaction": [
+    {
+      "sentiment_label": "positive",
+      "items": 10,
+      "mean_forward_return_5": 0.045919
+    },
+    {
+      "sentiment_label": "neutral",
+      "items": 3,
+      "mean_forward_return_5": -0.005132
+    },
+    {
+      "sentiment_label": "negative",
+      "items": 7,
+      "mean_forward_return_5": -0.012087
+    }
+  ],
+  "causal_claim": false,
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

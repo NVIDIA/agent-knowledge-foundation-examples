@@ -1,0 +1,52 @@
+{
+  "evidence_class": "calculation on observed stock + firm orders + proposed (unapproved) plan",
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "receipt_on": "2026-11-01",
+  "need_by": "2026-11-02",
+  "allocation": {
+    "north": 4,
+    "south": 4,
+    "west": 4
+  },
+  "per_site": {
+    "north": {
+      "stock": 4,
+      "allocation": 4,
+      "available_by_need_by": 8,
+      "orders_due": 10,
+      "covered_orders": 8,
+      "order_gap": 2,
+      "unused_units": 0,
+      "coverage_ratio": 0.8
+    },
+    "south": {
+      "stock": 2,
+      "allocation": 4,
+      "available_by_need_by": 6,
+      "orders_due": 10,
+      "covered_orders": 6,
+      "order_gap": 4,
+      "unused_units": 0,
+      "coverage_ratio": 0.6
+    },
+    "west": {
+      "stock": 5,
+      "allocation": 4,
+      "available_by_need_by": 9,
+      "orders_due": 8,
+      "covered_orders": 8,
+      "order_gap": 0,
+      "unused_units": 1,
+      "coverage_ratio": 1.0
+    }
+  },
+  "totals": {
+    "allocation": 12,
+    "available_by_need_by": 23,
+    "orders_due": 28,
+    "covered_orders": 22,
+    "order_gap": 6,
+    "unused_units": 1
+  },
+  "fill_rate_total": 0.7857142857142857
+}

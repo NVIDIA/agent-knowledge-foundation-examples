@@ -1,0 +1,134 @@
+# LOCAL compatibility contract; not an upstream library artifact.
+schema_version: 1
+skill: cuopt-numerical-optimization-api
+role: specialist
+local_origin:
+  kind: repository_compatibility_adapter
+  historical_revision: 649e83c9666a5302d3c2e5eaccdc2b43c3c17cfb
+  historical_roles:
+  - cuopt-solve-and-diagnose
+  - cuopt-scenario-analysis
+execution_authority: none
+execution_boundary: Local task obligations only, not executable implementations or evidence of a
+  passed run. Execution requires a separately approved runtime, permission, and independently verified
+  task-specific receipts.
+judgments:
+- id: interpret_terminal_status
+  inputs:
+  - SolverRunReceipt
+  output: StatusAssessment
+- id: diagnose_unhealthy_result
+  inputs:
+  - status
+  - conflict data
+  - formulation receipt
+  output: DiagnosisPlan
+- id: judge_solution_quality
+  inputs:
+  - incumbent
+  - bound
+  - gap
+  - domain checks
+  output: QualityAssessment
+- id: choose_next_run
+  inputs:
+  - diagnosis
+  - business value
+  - prior runs
+  output: RerunPlan
+- id: classify_failure_status
+  inputs:
+  - CuOptRunReceipt
+  output: InfeasibilityAssessment
+- id: choose_conflict_probe
+  inputs:
+  - formulation
+  - keyed constraints
+  - available diagnostics
+  output: ConflictProbePlan
+- id: choose_permitted_repair
+  inputs:
+  - confirmed conflict
+  - only lever
+  output: RepairSweepPlan
+- id: classify_scenario_operation
+  inputs:
+  - scenario question
+  - supplied parameter object
+  output: ScenarioSolvePlan
+- id: interpret_discrete_sensitivity
+  inputs:
+  - base and scenario receipts
+  output: SensitivityAssessment
+- id: choose_threshold_or_counterfactual_probe
+  inputs:
+  - claim
+  - permitted model variation
+  output: ProbePlan
+deterministic_operations:
+- invoke the pinned solver with explicit limits
+- capture status objective bound gap values diagnostics and timing atomically
+- independently verify returned variables and constraints
+- persist keyed decisions and exact scenario parameters outside shared agent state
+- re-read durable rows and reconcile source parameters feasibility tier service and objective components
+- rebuild and solve a fresh model for each controlled probe
+- preserve literal status and null decision fields on infeasible runs
+- compute source-grounded conflict arithmetic by business key
+- bracket the first feasible repair with a proven infeasible predecessor
+- independently verify the repaired solution and objective premium
+- run approved diagnostic probes; scenario catalog and cross-attempt comparison belong to cuopt-numerical-optimization-api
+- build a fresh base and fresh model for every scenario point
+- mutate only supplied scenario parameters
+- capture status objective bound gap and keyed decisions per solve
+- independently recompute feasibility and scenario deltas
+- detect favorable upstream relaxations with unstable downstream witnesses
+- reconcile optional and forced purchases with inventory accumulation
+- track primary and substitute arrival use and carryover separately
+- bracket thresholds and discrete marginal values with explicit re-solves
+input_artifacts:
+- SolverModelArtifact
+- SolverPlan
+- prior SolverRunReceipt
+- CuOptRunReceipt
+- allowed repair contract
+- scenario parameter contract
+- base CuOptRunReceipt
+output_artifacts:
+- SolverRunReceipt
+- PostSolveValidationReceipt
+- DiagnosisReport
+- ScenarioResultTable
+- InfeasibilityDiagnosisReceipt
+- RepairSweepReceipt
+- RepairedSolutionReceipt
+- ScenarioRunReceipt
+- ScenarioComparisonTable
+- ThresholdProofReceipt
+gates:
+- terminal status is read before objective or variable values
+- optimality language matches status and realized gap
+- infeasibility and unboundedness are diagnosed before presentation
+- post-solve constraint checks pass before downstream use
+- every scenario varies only its declared inputs
+- saved-row semantic validation is separate from transport hash parity and solver status
+- only literal infeasible status licenses an infeasibility claim
+- one conflict report is a lead until confirmed by re-solve
+- repairs change only the permitted lever
+- minimality requires ordered monotone grid bracketing or an independently validated global bound
+  argument
+- valid base evidence survives scenario failure
+- base and scenario identities cannot be confused
+- every unchanged model element is held fixed
+- extraction is independently status-gated per run
+- discrete deltas are not described as continuous dual prices
+- scenario failure does not erase valid base evidence
+- unstable intermediate witnesses block causal downstream interpretation
+handoffs:
+- analytics-problem-discovery
+- cuopt-numerical-optimization-formulation
+- cudf-data-preparation
+- cuopt-numerical-optimization-api
+required_references:
+- cuopt-numerical-optimization-api/SKILL.md
+- shared/result-interpretation.md
+- shared/scenario-comparison.md

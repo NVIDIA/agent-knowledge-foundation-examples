@@ -1,0 +1,29 @@
+# LOCAL guidance-only contract; not an upstream library artifact.
+schema_version: 1
+skill: accelerated-computing-cudf
+role: specialist
+local_origin:
+  kind: repository_guidance_only_adapter
+  basis: accelerated-computing-cudf/SKILL.md
+runtime_support: guidance_only
+execution_authority: none
+execution_boundary: Guidance and proposed plans only. No analytical execution, installation, network
+  access, code mutation, or passed receipts are implemented or authorized by this adapter.
+judgments:
+- id: choose_dataframe_guidance
+  inputs: &id001
+  - DataFrame migration request
+  - schema and parity requirements
+  output: DataFrameGuidancePlan
+deterministic_operations: []
+input_artifacts: *id001
+output_artifacts:
+- DataFrameGuidancePlan
+gates:
+- distinguish cudf.pandas explicit cuDF and dask-cuDF paths; do not claim acceleration without profiling
+- guidance-only outputs must not be presented as executed or validated analytical results
+- execution requires a separately approved implementation and task-specific evidence
+handoffs:
+- cudf-data-preparation
+required_references:
+- accelerated-computing-cudf/SKILL.md

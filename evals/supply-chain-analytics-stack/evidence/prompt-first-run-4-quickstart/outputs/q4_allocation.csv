@@ -1,0 +1,4 @@
+site,current_alloc,candidate_alloc,candidate_available,orders_due,current_gap,candidate_gap,current_fill,candidate_fill,alloc_if_naive_last,alloc_if_mean_all,alloc_if_linear_trend_sklearn
+north,4,4,8,10,2,2,0.8,0.8,5,5,5
+south,4,6,8,10,4,2,0.6,0.8,5,5,5
+west,4,2,7,8,0,1,1.0,0.875,2,2,2

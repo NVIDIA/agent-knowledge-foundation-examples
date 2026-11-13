@@ -1,0 +1,301 @@
+{
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "arrive_by": "2026-11-01",
+ "db_sha256": "a2821b3c73beeb43b09f742d3167356e782acef317e10d4bbb36d1e6344aa5b7",
+ "stock": {
+  "usable_ea_status10": 562804,
+  "not_usable_ea": {
+   "stat_20_ea": 75882,
+   "stat_30_ea": 28906,
+   "stat_40_ea": 58672
+  },
+  "rows_reported_in_cases": 4770,
+  "naive_sum_qty_all_status_no_case_conversion": 523823,
+  "site_items_with_usable_rows": 9488
+ },
+ "orders_by_status_type": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "orders": 20,
+   "lines": 55,
+   "qty": 2429,
+   "qty_due_by_need_by": 1133
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "orders": 123,
+   "lines": 293,
+   "qty": 12449,
+   "qty_due_by_need_by": 5722
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "orders": 89,
+   "lines": 223,
+   "qty": 9751,
+   "qty_due_by_need_by": 5004
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "orders": 330,
+   "lines": 841,
+   "qty": 36251,
+   "qty_due_by_need_by": 15547
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "orders": 166,
+   "lines": 419,
+   "qty": 18345,
+   "qty_due_by_need_by": 8626
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "orders": 667,
+   "lines": 1689,
+   "qty": 70940,
+   "qty_due_by_need_by": 32664
+  }
+ ],
+ "firm_due": {
+  "units": 32664,
+  "site_items": 737,
+  "lines": 779,
+  "priority_one_units": 4102,
+  "priority_one_customers": 52,
+  "overdue_req_before_as_of_units": 9416
+ },
+ "supply_by_supplier_family": [
+  {
+   "sup_id": 1,
+   "sup_nm": "Kestrel Components Ltd",
+   "family_cd": "FRAME",
+   "asn_lines": 317,
+   "asn_qty_all": 174099,
+   "asn_qty_in_window": 163246,
+   "plan_qty_in_window": 107884
+  },
+  {
+   "sup_id": 1,
+   "sup_nm": "Kestrel Components Ltd",
+   "family_cd": "SENSOR",
+   "asn_lines": 328,
+   "asn_qty_all": 173767,
+   "asn_qty_in_window": 159493,
+   "plan_qty_in_window": 106501
+  },
+  {
+   "sup_id": 3,
+   "sup_nm": "Delta Industries 3",
+   "family_cd": "HUB",
+   "asn_lines": 192,
+   "asn_qty_all": 64707,
+   "asn_qty_in_window": 31920,
+   "plan_qty_in_window": 31920
+  },
+  {
+   "sup_id": 5,
+   "sup_nm": "Falcon Industries 5",
+   "family_cd": "CABLE",
+   "asn_lines": 186,
+   "asn_qty_all": 55777,
+   "asn_qty_in_window": 26034,
+   "plan_qty_in_window": 26034
+  },
+  {
+   "sup_id": 6,
+   "sup_nm": "Granite Supply 6",
+   "family_cd": "PANEL",
+   "asn_lines": 193,
+   "asn_qty_all": 62788,
+   "asn_qty_in_window": 34412,
+   "plan_qty_in_window": 34412
+  },
+  {
+   "sup_id": 7,
+   "sup_nm": "Harbor Supply 7",
+   "family_cd": "DRIVE",
+   "asn_lines": 212,
+   "asn_qty_all": 70005,
+   "asn_qty_in_window": 29758,
+   "plan_qty_in_window": 29758
+  },
+  {
+   "sup_id": 8,
+   "sup_nm": "Iris Industries 8",
+   "family_cd": "CTRL",
+   "asn_lines": 200,
+   "asn_qty_all": 61251,
+   "asn_qty_in_window": 28881,
+   "plan_qty_in_window": 28881
+  },
+  {
+   "sup_id": 9,
+   "sup_nm": "Juniper Industries 9",
+   "family_cd": "MOUNT",
+   "asn_lines": 183,
+   "asn_qty_all": 59655,
+   "asn_qty_in_window": 25230,
+   "plan_qty_in_window": 25230
+  }
+ ],
+ "kestrel_by_hub_and_source": [
+  {
+   "hub_cd": "HUB-CE-06",
+   "qty_source": "asn_table",
+   "asns": 53,
+   "asn_qty": 18015,
+   "plan_qty": 18015
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "qty_source": "DOC-00847 KCL-2026-118",
+   "asns": 100,
+   "asn_qty": 59271,
+   "plan_qty": 35560
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "qty_source": "DOC-00847 KCL-2026-118",
+   "asns": 100,
+   "asn_qty": 59410,
+   "plan_qty": 35648
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "qty_source": "asn_table",
+   "asns": 45,
+   "asn_qty": 13869,
+   "plan_qty": 13869
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "qty_source": "DOC-00505 KCL-2026-118-R1",
+   "asns": 100,
+   "asn_qty": 61374,
+   "plan_qty": 49098
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "qty_source": "DOC-00847 KCL-2026-118",
+   "asns": 100,
+   "asn_qty": 60187,
+   "plan_qty": 36112
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "qty_source": "asn_table",
+   "asns": 47,
+   "asn_qty": 14419,
+   "plan_qty": 14419
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "qty_source": "DOC-00847 KCL-2026-118",
+   "asns": 100,
+   "asn_qty": 61321,
+   "plan_qty": 36791
+  }
+ ],
+ "arrivals_in_window": {
+  "asn_qty": 498974,
+  "plan_qty": 390620,
+  "kestrel_asn_qty": 322739,
+  "kestrel_plan_qty": 214385,
+  "kestrel_unnoticed_hubs_6_8_in_window_qty": 21176
+ },
+ "forecast_table": [
+  {
+   "wk_start": "2026-11-02",
+   "model_cd": "BASE",
+   "n": 9538,
+   "qty": 867275
+  },
+  {
+   "wk_start": "2026-11-09",
+   "model_cd": "BASE",
+   "n": 9538,
+   "qty": 852808
+  },
+  {
+   "wk_start": "2026-11-16",
+   "model_cd": "BASE",
+   "n": 9538,
+   "qty": 869364
+  },
+  {
+   "wk_start": "2026-11-23",
+   "model_cd": "BASE",
+   "n": 9538,
+   "qty": 854522
+  }
+ ],
+ "alloc_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00",
+   "total": 427340
+  },
+  {
+   "plan_id": 2,
+   "version": 3,
+   "status_cd": "REL",
+   "created_ts": "2026-10-23T16:30",
+   "total": 475342
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05",
+   "total": 522397
+  }
+ ],
+ "quotes": [
+  {
+   "doc": "DOC-00328",
+   "title": "Expedite quotation for drive units",
+   "supplier": "Ember Manufacturing 4",
+   "date": "2026-10-17",
+   "units": 562,
+   "family_cd": "DRIVE",
+   "usd_per_unit": 18,
+   "valid_until": "2026-11-05",
+   "valid_on_need_by": true
+  },
+  {
+   "doc": "DOC-00545",
+   "title": "Expedite quotation for sensor units",
+   "supplier": "Delta Industries 3",
+   "date": "2026-10-19",
+   "units": 521,
+   "family_cd": "SENSOR",
+   "usd_per_unit": 18,
+   "valid_until": "2026-10-25",
+   "valid_on_need_by": false
+  },
+  {
+   "doc": "DOC-00595",
+   "title": "Expedite quotation for frame units",
+   "supplier": "Cobalt Manufacturing 2",
+   "date": "2026-10-18",
+   "units": 349,
+   "family_cd": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "valid_on_need_by": true
+  }
+ ],
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.492,
+ "cpu_control": true
+}

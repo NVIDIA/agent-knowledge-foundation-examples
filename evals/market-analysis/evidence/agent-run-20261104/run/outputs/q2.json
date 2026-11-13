@@ -1,0 +1,329 @@
+{
+  "universe_top12": [
+    "CLOS",
+    "GIOR",
+    "CLAE",
+    "KASI",
+    "HARE",
+    "VIAS",
+    "STIO",
+    "PRAL",
+    "PEAX",
+    "TISL",
+    "SOUS",
+    "GIST"
+  ],
+  "window": [
+    "2026-08-04",
+    "2026-08-31"
+  ],
+  "base_session": "2026-08-03",
+  "leaders": [
+    {
+      "asset_id": "PEAX",
+      "total_return": 0.356955,
+      "daily_volatility": 0.027517
+    },
+    {
+      "asset_id": "GIST",
+      "total_return": 0.269506,
+      "daily_volatility": 0.042448
+    },
+    {
+      "asset_id": "GIOR",
+      "total_return": 0.245309,
+      "daily_volatility": 0.014048
+    },
+    {
+      "asset_id": "HARE",
+      "total_return": 0.165801,
+      "daily_volatility": 0.015752
+    },
+    {
+      "asset_id": "STIO",
+      "total_return": 0.120851,
+      "daily_volatility": 0.024847
+    },
+    {
+      "asset_id": "SOUS",
+      "total_return": 0.056721,
+      "daily_volatility": 0.016936
+    },
+    {
+      "asset_id": "TISL",
+      "total_return": -0.010521,
+      "daily_volatility": 0.020419
+    },
+    {
+      "asset_id": "PRAL",
+      "total_return": -0.086033,
+      "daily_volatility": 0.019082
+    },
+    {
+      "asset_id": "VIAS",
+      "total_return": -0.088409,
+      "daily_volatility": 0.020385
+    },
+    {
+      "asset_id": "KASI",
+      "total_return": -0.120887,
+      "daily_volatility": 0.023767
+    },
+    {
+      "asset_id": "CLAE",
+      "total_return": -0.162328,
+      "daily_volatility": 0.027707
+    },
+    {
+      "asset_id": "CLOS",
+      "total_return": -0.216698,
+      "daily_volatility": 0.036666
+    }
+  ],
+  "news_window_utc": [
+    "2026-08-17T00:00:00+00:00",
+    "2026-08-24T23:59:59Z"
+  ],
+  "news_items": [
+    {
+      "news_id": "N00440",
+      "asset_id": "TISL",
+      "published_at": "2026-08-17T17:55:00+00:00",
+      "aligned_session": "2026-08-17",
+      "sentiment_label": "neutral",
+      "event_type": "product",
+      "headline": "Tislendo Solutions Delays Release of Latest Product Until Next Quarter",
+      "forward_return_5": -0.045531
+    },
+    {
+      "news_id": "N00442",
+      "asset_id": "PEAX",
+      "published_at": "2026-08-17T19:15:00+00:00",
+      "aligned_session": "2026-08-17",
+      "sentiment_label": "neutral",
+      "event_type": "guidance",
+      "headline": "Peaxis Urban updates full-year performance outlook",
+      "forward_return_5": 0.041309
+    },
+    {
+      "news_id": "N00443",
+      "asset_id": "STIO",
+      "published_at": "2026-08-17T20:01:00+00:00",
+      "aligned_session": "2026-08-17",
+      "sentiment_label": "positive",
+      "event_type": "earnings",
+      "headline": "Stioix Semiconductors reports quarterly earnings confirming upward trajectory",
+      "forward_return_5": 0.081385
+    },
+    {
+      "news_id": "N00444",
+      "asset_id": "STIO",
+      "published_at": "2026-08-17T20:25:00+00:00",
+      "aligned_session": "2026-08-17",
+      "sentiment_label": "positive",
+      "event_type": "earnings",
+      "headline": "Stioix Semiconductors reports strong quarterly earnings driven by industrial automation demand",
+      "forward_return_5": 0.081385
+    },
+    {
+      "news_id": "N00445",
+      "asset_id": "CLAE",
+      "published_at": "2026-08-18T13:14:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "positive",
+      "event_type": "earnings",
+      "headline": "Claeet Airways releases quarterly earnings highlighting continued strength",
+      "forward_return_5": -0.121181
+    },
+    {
+      "news_id": "N00446",
+      "asset_id": "GIOR",
+      "published_at": "2026-08-18T13:38:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "positive",
+      "event_type": "legal",
+      "headline": "Giorara Surgical Systems wins key legal case against opposing party",
+      "forward_return_5": 0.089168
+    },
+    {
+      "news_id": "N00447",
+      "asset_id": "GIST",
+      "published_at": "2026-08-18T15:32:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "positive",
+      "event_type": "regulatory",
+      "headline": "Gistar Biologics receives regulatory approval for new rare disease therapy",
+      "forward_return_5": 0.127465
+    },
+    {
+      "news_id": "N00448",
+      "asset_id": "STIO",
+      "published_at": "2026-08-18T15:41:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "positive",
+      "event_type": "product",
+      "headline": "Stioix Semiconductors Begins Rollout of New Product",
+      "forward_return_5": 0.065459
+    },
+    {
+      "news_id": "N00449",
+      "asset_id": "HARE",
+      "published_at": "2026-08-18T15:50:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "positive",
+      "event_type": "guidance",
+      "headline": "Harex PowerGrid raises full-year guidance amid ongoing progress in strategic initiatives",
+      "forward_return_5": -0.004929
+    },
+    {
+      "news_id": "N00450",
+      "asset_id": "TISL",
+      "published_at": "2026-08-18T16:25:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "negative",
+      "event_type": "guidance",
+      "headline": "Tislendo Solutions lowers full-year outlook due to slower client adoption",
+      "forward_return_5": 0.023171
+    },
+    {
+      "news_id": "N00451",
+      "asset_id": "SOUS",
+      "published_at": "2026-08-18T16:27:00+00:00",
+      "aligned_session": "2026-08-18",
+      "sentiment_label": "negative",
+      "event_type": "legal",
+      "headline": "Sousara Aerospace Systems involved in legal proceedings over employment practices",
+      "forward_return_5": 0.060589
+    },
+    {
+      "news_id": "N00453",
+      "asset_id": "PRAL",
+      "published_at": "2026-08-19T20:22:00+00:00",
+      "aligned_session": "2026-08-19",
+      "sentiment_label": "negative",
+      "event_type": "operations",
+      "headline": "Pralet State Banc faces operational disruption affecting client services",
+      "forward_return_5": -0.019859
+    },
+    {
+      "news_id": "N00454",
+      "asset_id": "KASI",
+      "published_at": "2026-08-20T11:10:00+00:00",
+      "aligned_session": "2026-08-20",
+      "sentiment_label": "negative",
+      "event_type": "management",
+      "headline": "Kasix Mobility Solutions Confirms Departure of Chief Technology Officer",
+      "forward_return_5": -0.121938
+    },
+    {
+      "news_id": "N00456",
+      "asset_id": "SOUS",
+      "published_at": "2026-08-20T13:29:00+00:00",
+      "aligned_session": "2026-08-20",
+      "sentiment_label": "positive",
+      "event_type": "contract",
+      "headline": "Sousara Aerospace Systems secures major defense navigation contract",
+      "forward_return_5": 0.048952
+    },
+    {
+      "news_id": "N00457",
+      "asset_id": "HARE",
+      "published_at": "2026-08-20T15:18:00+00:00",
+      "aligned_session": "2026-08-20",
+      "sentiment_label": "negative",
+      "event_type": "partnership",
+      "headline": "Harex PowerGrid pursues partnership that complicates existing operational priorities",
+      "forward_return_5": 0.04677
+    },
+    {
+      "news_id": "N00460",
+      "asset_id": "GIOR",
+      "published_at": "2026-08-20T20:28:00+00:00",
+      "aligned_session": "2026-08-20",
+      "sentiment_label": "positive",
+      "event_type": "earnings",
+      "headline": "Giorara Surgical Systems delivers quarterly results indicating solid progress",
+      "forward_return_5": 0.08064
+    },
+    {
+      "news_id": "N00461",
+      "asset_id": "VIAS",
+      "published_at": "2026-08-21T13:27:00+00:00",
+      "aligned_session": "2026-08-21",
+      "sentiment_label": "negative",
+      "event_type": "management",
+      "headline": "Viasent HomeDirect names interim CEO after founder steps down amid strategic review",
+      "forward_return_5": -0.055246
+    },
+    {
+      "news_id": "N00462",
+      "asset_id": "TISL",
+      "published_at": "2026-08-21T16:36:00+00:00",
+      "aligned_session": "2026-08-21",
+      "sentiment_label": "neutral",
+      "event_type": "earnings",
+      "headline": "Tislendo Solutions publishes its quarterly financial statement",
+      "forward_return_5": -0.011175
+    },
+    {
+      "news_id": "N00463",
+      "asset_id": "GIOR",
+      "published_at": "2026-08-24T12:09:00+00:00",
+      "aligned_session": "2026-08-24",
+      "sentiment_label": "positive",
+      "event_type": "product",
+      "headline": "Giorara Surgical Systems launches next-gen precision tool for minimally invasive surgery",
+      "forward_return_5": 0.010841
+    },
+    {
+      "news_id": "N00464",
+      "asset_id": "CLAE",
+      "published_at": "2026-08-24T13:27:00+00:00",
+      "aligned_session": "2026-08-24",
+      "sentiment_label": "negative",
+      "event_type": "regulatory",
+      "headline": "Claeet Airways faces setback as aviation regulator denies route expansion request",
+      "forward_return_5": -0.018099
+    }
+  ],
+  "news_reaction": [
+    {
+      "sentiment_label": "positive",
+      "items": 10,
+      "items_listed": 10,
+      "excluded_no_5_later_sessions": 0,
+      "mean_forward_return_5": 0.045919,
+      "median_forward_return_5": 0.07305,
+      "share_positive": 0.8
+    },
+    {
+      "sentiment_label": "neutral",
+      "items": 3,
+      "items_listed": 3,
+      "excluded_no_5_later_sessions": 0,
+      "mean_forward_return_5": -0.005132,
+      "median_forward_return_5": -0.011175,
+      "share_positive": 0.333
+    },
+    {
+      "sentiment_label": "negative",
+      "items": 7,
+      "items_listed": 7,
+      "excluded_no_5_later_sessions": 0,
+      "mean_forward_return_5": -0.012087,
+      "median_forward_return_5": -0.018099,
+      "share_positive": 0.429
+    }
+  ],
+  "causal_claim": false,
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

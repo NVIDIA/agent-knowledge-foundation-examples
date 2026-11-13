@@ -1,0 +1,4 @@
+site,target_period,prediction_origin,firm_orders_due,unit,naive_last,mean_all,linear_trend_sklearn,naive_last_minus_firm,mean_all_minus_firm,linear_trend_sklearn_minus_firm
+north,"next (period 4, due at need_by 2026-11-02)",2026-10-26,10,items,11.0,10.0,12.0,1.0,0.0,2.0
+south,"next (period 4, due at need_by 2026-11-02)",2026-10-26,10,items,9.0,8.0,10.0,-1.0,-2.0,0.0
+west,"next (period 4, due at need_by 2026-11-02)",2026-10-26,8,items,8.0,7.0,9.0,0.0,-1.0,1.0

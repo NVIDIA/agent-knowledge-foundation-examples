@@ -1,0 +1,452 @@
+{
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "execution": "CPU control (enumeration + scipy HiGHS); cuOpt not installed",
+  "policy": "Q4/Q5 allocation. CPU CONTROL: exhaustive integer enumeration (exact for this size) + scipy HiGHS MILP\ncross-check of the primary objective. cuOpt is NOT installed; no cuOpt result is claimed.\nDecision: integer units x_s >= 0, sum x_s == supply (all pooled supply assigned; no transfers).\nLexicographic policy (levels 2-3 are PROPOSED tie-breaks needing human confirmation):\n  L1 minimize total unmet firm orders at need_by: sum max(0, orders_due - stock - x)\n  L2 minimize the largest single-site unmet firm orders\n  L3 minimize the largest advisory-forecast shortfall max(0, F_s - stock - x) (F = linear_drift, best 1-pt backtest)\n  L4 deterministic: lexicographically largest vector in site order (north, south, west).",
+  "primary_forecast_for_L3": "linear_drift",
+  "forecasts_used_for_L3": {
+    "naive_last": {
+      "north": 11.0,
+      "south": 9.0,
+      "west": 8.0
+    },
+    "mean": {
+      "north": 10.0,
+      "south": 8.0,
+      "west": 7.0
+    },
+    "linear_drift": {
+      "north": 12.0,
+      "south": 10.0,
+      "west": 9.0
+    },
+    "kumo": {
+      "north": 10.986173629760742,
+      "south": 10.637189865112305,
+      "west": 8.256139755249023
+    }
+  },
+  "cases": [
+    {
+      "case": "baseline",
+      "supply": 12,
+      "premium_usd": 0,
+      "basis": "N1: illustrative reduced shipment",
+      "current_rule": "scenario current_plan",
+      "current_allocation": {
+        "north": 4,
+        "south": 4,
+        "west": 4
+      },
+      "candidate_allocation": {
+        "north": 5,
+        "south": 6,
+        "west": 1
+      },
+      "current_order_gap": 6,
+      "candidate_order_gap": 5,
+      "current_per_site": {
+        "north": {
+          "stock": 4,
+          "allocation": 4,
+          "available_by_need_by": 8,
+          "orders_due": 10,
+          "covered_orders": 8,
+          "order_gap": 2,
+          "unused_units": 0,
+          "coverage_ratio": 0.8
+        },
+        "south": {
+          "stock": 2,
+          "allocation": 4,
+          "available_by_need_by": 6,
+          "orders_due": 10,
+          "covered_orders": 6,
+          "order_gap": 4,
+          "unused_units": 0,
+          "coverage_ratio": 0.6
+        },
+        "west": {
+          "stock": 5,
+          "allocation": 4,
+          "available_by_need_by": 9,
+          "orders_due": 8,
+          "covered_orders": 8,
+          "order_gap": 0,
+          "unused_units": 1,
+          "coverage_ratio": 1.0
+        }
+      },
+      "candidate_per_site": {
+        "north": {
+          "stock": 4,
+          "allocation": 5,
+          "available_by_need_by": 9,
+          "orders_due": 10,
+          "covered_orders": 9,
+          "order_gap": 1,
+          "unused_units": 0,
+          "coverage_ratio": 0.9
+        },
+        "south": {
+          "stock": 2,
+          "allocation": 6,
+          "available_by_need_by": 8,
+          "orders_due": 10,
+          "covered_orders": 8,
+          "order_gap": 2,
+          "unused_units": 0,
+          "coverage_ratio": 0.8
+        },
+        "west": {
+          "stock": 5,
+          "allocation": 1,
+          "available_by_need_by": 6,
+          "orders_due": 8,
+          "covered_orders": 6,
+          "order_gap": 2,
+          "unused_units": 0,
+          "coverage_ratio": 0.75
+        }
+      },
+      "current_unused_units": 1,
+      "candidate_lexicographic_key": {
+        "L1_total_unmet": 5,
+        "L2_max_site_unmet": 2,
+        "L3_max_forecast_shortfall": 3.0
+      },
+      "alternative_optima_count": {
+        "L1": 18,
+        "L2": 3,
+        "L3": 1
+      },
+      "L2_tied_allocations": [
+        {
+          "north": 5,
+          "south": 6,
+          "west": 1
+        },
+        {
+          "north": 4,
+          "south": 7,
+          "west": 1
+        },
+        {
+          "north": 4,
+          "south": 6,
+          "west": 2
+        }
+      ],
+      "enumerated_allocations": 91,
+      "candidate_by_forecast_tiebreak": {
+        "naive_last": {
+          "north": 5,
+          "south": 6,
+          "west": 1
+        },
+        "mean": {
+          "north": 5,
+          "south": 6,
+          "west": 1
+        },
+        "linear_drift": {
+          "north": 5,
+          "south": 6,
+          "west": 1
+        },
+        "kumo": {
+          "north": 5,
+          "south": 6,
+          "west": 1
+        }
+      },
+      "candidate_stable_across_forecasts": true,
+      "milp_crosscheck": {
+        "solver": "scipy 1.18.1 milp (HiGHS) - CPU control",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective_total_unmet": 5.0
+      },
+      "stock_firm_orders_unchanged": true
+    },
+    {
+      "case": "shortfall",
+      "supply": 8,
+      "premium_usd": 0,
+      "basis": "Assume deeper cut; same stock and order book",
+      "current_rule": "equal share recomputed (remainder by site order)",
+      "current_allocation": {
+        "north": 3,
+        "south": 3,
+        "west": 2
+      },
+      "candidate_allocation": {
+        "north": 3,
+        "south": 5,
+        "west": 0
+      },
+      "current_order_gap": 9,
+      "candidate_order_gap": 9,
+      "current_per_site": {
+        "north": {
+          "stock": 4,
+          "allocation": 3,
+          "available_by_need_by": 7,
+          "orders_due": 10,
+          "covered_orders": 7,
+          "order_gap": 3,
+          "unused_units": 0,
+          "coverage_ratio": 0.7
+        },
+        "south": {
+          "stock": 2,
+          "allocation": 3,
+          "available_by_need_by": 5,
+          "orders_due": 10,
+          "covered_orders": 5,
+          "order_gap": 5,
+          "unused_units": 0,
+          "coverage_ratio": 0.5
+        },
+        "west": {
+          "stock": 5,
+          "allocation": 2,
+          "available_by_need_by": 7,
+          "orders_due": 8,
+          "covered_orders": 7,
+          "order_gap": 1,
+          "unused_units": 0,
+          "coverage_ratio": 0.875
+        }
+      },
+      "candidate_per_site": {
+        "north": {
+          "stock": 4,
+          "allocation": 3,
+          "available_by_need_by": 7,
+          "orders_due": 10,
+          "covered_orders": 7,
+          "order_gap": 3,
+          "unused_units": 0,
+          "coverage_ratio": 0.7
+        },
+        "south": {
+          "stock": 2,
+          "allocation": 5,
+          "available_by_need_by": 7,
+          "orders_due": 10,
+          "covered_orders": 7,
+          "order_gap": 3,
+          "unused_units": 0,
+          "coverage_ratio": 0.7
+        },
+        "west": {
+          "stock": 5,
+          "allocation": 0,
+          "available_by_need_by": 5,
+          "orders_due": 8,
+          "covered_orders": 5,
+          "order_gap": 3,
+          "unused_units": 0,
+          "coverage_ratio": 0.625
+        }
+      },
+      "current_unused_units": 0,
+      "candidate_lexicographic_key": {
+        "L1_total_unmet": 9,
+        "L2_max_site_unmet": 3,
+        "L3_max_forecast_shortfall": 5.0
+      },
+      "alternative_optima_count": {
+        "L1": 27,
+        "L2": 1,
+        "L3": 1
+      },
+      "L2_tied_allocations": [
+        {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        }
+      ],
+      "enumerated_allocations": 45,
+      "candidate_by_forecast_tiebreak": {
+        "naive_last": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        },
+        "mean": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        },
+        "linear_drift": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        },
+        "kumo": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        }
+      },
+      "candidate_stable_across_forecasts": true,
+      "milp_crosscheck": {
+        "solver": "scipy 1.18.1 milp (HiGHS) - CPU control",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective_total_unmet": 9.0
+      },
+      "stock_firm_orders_unchanged": true
+    },
+    {
+      "case": "expedite",
+      "supply": 16,
+      "premium_usd": 40,
+      "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked",
+      "current_rule": "equal share recomputed (remainder by site order)",
+      "current_allocation": {
+        "north": 6,
+        "south": 5,
+        "west": 5
+      },
+      "candidate_allocation": {
+        "north": 6,
+        "south": 8,
+        "west": 2
+      },
+      "current_order_gap": 3,
+      "candidate_order_gap": 1,
+      "current_per_site": {
+        "north": {
+          "stock": 4,
+          "allocation": 6,
+          "available_by_need_by": 10,
+          "orders_due": 10,
+          "covered_orders": 10,
+          "order_gap": 0,
+          "unused_units": 0,
+          "coverage_ratio": 1.0
+        },
+        "south": {
+          "stock": 2,
+          "allocation": 5,
+          "available_by_need_by": 7,
+          "orders_due": 10,
+          "covered_orders": 7,
+          "order_gap": 3,
+          "unused_units": 0,
+          "coverage_ratio": 0.7
+        },
+        "west": {
+          "stock": 5,
+          "allocation": 5,
+          "available_by_need_by": 10,
+          "orders_due": 8,
+          "covered_orders": 8,
+          "order_gap": 0,
+          "unused_units": 2,
+          "coverage_ratio": 1.0
+        }
+      },
+      "candidate_per_site": {
+        "north": {
+          "stock": 4,
+          "allocation": 6,
+          "available_by_need_by": 10,
+          "orders_due": 10,
+          "covered_orders": 10,
+          "order_gap": 0,
+          "unused_units": 0,
+          "coverage_ratio": 1.0
+        },
+        "south": {
+          "stock": 2,
+          "allocation": 8,
+          "available_by_need_by": 10,
+          "orders_due": 10,
+          "covered_orders": 10,
+          "order_gap": 0,
+          "unused_units": 0,
+          "coverage_ratio": 1.0
+        },
+        "west": {
+          "stock": 5,
+          "allocation": 2,
+          "available_by_need_by": 7,
+          "orders_due": 8,
+          "covered_orders": 7,
+          "order_gap": 1,
+          "unused_units": 0,
+          "coverage_ratio": 0.875
+        }
+      },
+      "current_unused_units": 2,
+      "candidate_lexicographic_key": {
+        "L1_total_unmet": 1,
+        "L2_max_site_unmet": 1,
+        "L3_max_forecast_shortfall": 2.0
+      },
+      "alternative_optima_count": {
+        "L1": 3,
+        "L2": 3,
+        "L3": 2
+      },
+      "L2_tied_allocations": [
+        {
+          "north": 6,
+          "south": 8,
+          "west": 2
+        },
+        {
+          "north": 6,
+          "south": 7,
+          "west": 3
+        },
+        {
+          "north": 5,
+          "south": 8,
+          "west": 3
+        }
+      ],
+      "enumerated_allocations": 153,
+      "candidate_by_forecast_tiebreak": {
+        "naive_last": {
+          "north": 6,
+          "south": 8,
+          "west": 2
+        },
+        "mean": {
+          "north": 6,
+          "south": 8,
+          "west": 2
+        },
+        "linear_drift": {
+          "north": 6,
+          "south": 8,
+          "west": 2
+        },
+        "kumo": {
+          "north": 6,
+          "south": 8,
+          "west": 2
+        }
+      },
+      "candidate_stable_across_forecasts": true,
+      "milp_crosscheck": {
+        "solver": "scipy 1.18.1 milp (HiGHS) - CPU control",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective_total_unmet": 1.0
+      },
+      "stock_firm_orders_unchanged": true
+    }
+  ],
+  "summary": {
+    "baseline_candidate_vs_expedite_candidate_gap_reduction": 4,
+    "premium_usd_per_extra_covered_order": 10.0,
+    "value_of_service": "not supplied -> expedite cannot be economically justified or rejected from data"
+  },
+  "status": "PROPOSED_FOR_REVIEW (not approved/booked/released)"
+}

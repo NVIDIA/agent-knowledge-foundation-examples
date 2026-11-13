@@ -1,0 +1,4 @@
+site,depends_on_vendor_a,hops_from_vendor,upstream_sources,single_points_of_failure,orders_due,stock,gap_stock_only,gap_current_plan_12,surplus_current_plan_12,gap_equal_share_at_16_reference,exposed_under_current_plan,shortfall_date
+north,True,2,['vendor-a'],['hub'],10,4,6,2,0,0,True,2026-11-02
+south,True,2,['vendor-a'],['hub'],10,2,8,4,0,3,True,2026-11-02
+west,True,2,['vendor-a'],['hub'],8,5,3,0,1,0,False,

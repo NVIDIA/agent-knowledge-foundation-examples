@@ -1,0 +1,64 @@
+{
+  "note": "The one place this example names its models and endpoints. One key runs everything: NVIDIA_API_KEY, a build.nvidia.com (NVIDIA API Catalog) key, sent as a Bearer token to every endpoint below. Runs may override; record what actually ran. The embed, rerank and Kumo calls and the judge were each called successfully with one such key. What a key may call depends on its account: one test key was recognized but refused every inference call (HTTP 403 \"missing requested authorities\"), and some catalog models are not available to every account (HTTP 404 \"Function ... Not found for account\"). Confirm access before a run. The agent being evaluated brings its own model from its harness.",
+  "key_env": "NVIDIA_API_KEY",
+  "chat": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "uses": "the judge (utilities/evaluate.py); choose a model other than the agent's when independence matters",
+    "note": "Reached with a working key: nvidia/nemotron-3-ultra-550b-a55b and nvidia/nemotron-3.5-bolt-e4b answered; nemotron-3-super-120b-a12b and nemotron-nano-3-30b-a3b were not found for that account. The judge is a reasoning model, so evaluate.py allows 8192 completion tokens."
+  },
+  "embed": {
+    "model": "nvidia/nemotron-3.5-embed-1b",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "request": {
+      "input": [
+        "..."
+      ],
+      "input_type": "passage | query",
+      "encoding_format": "float",
+      "truncate": "END"
+    },
+    "uses": "Q6 retrieval over data/documents (utilities/retrieve.py); Auto Ontology schema/semantic vectors when it is deployed for Q1 (ingest and query must match)",
+    "note": "Returned a vector for nvidia/nemotron-3.5-embed-1b with the request below."
+  },
+  "rerank": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "request": {
+      "query": {
+        "text": "..."
+      },
+      "passages": [
+        {
+          "text": "...",
+          "image": "optional data:image/jpeg;base64,..."
+        }
+      ]
+    },
+    "response": {
+      "rankings": [
+        {
+          "index": 0,
+          "logit": 0.0
+        }
+      ]
+    },
+    "uses": "Q6 reranking of retrieved passages (utilities/retrieve.py)",
+    "note": "The URL and request body are from the model page's own code example on build.nvidia.com; a live call returned {rankings: [{index, logit}], usage} for nvidia/nemotron-3.5-rerank-8b."
+  },
+  "kumo": {
+    "model": "kumo-relational",
+    "artifact": "nvidia/kumo-relational, the NVIDIA API Catalog (build.nvidia.com) hosted model",
+    "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational",
+    "route": "/predictions",
+    "client": "kumo-relational-client[relational] 1.0.2 (never the [explain] extra), through a loopback adapter that translates the client's /v1/predictions to the hosted route",
+    "timeout_seconds": 300,
+    "uses": "Q5 prediction (utilities/kumo_predict.py)",
+    "note": "Not the OpenAI-compatible integrate.api.nvidia.com route. A live run through the loopback adapter returned 12 probabilities in about 4 s (HTTP 200) with kumo-relational-client 1.0.2."
+  },
+  "auto_ontology": {
+    "key": "A deployment's chat, embed and rerank models read DEFAULT_MODELS_API_KEY (legacy fallback NVIDIA_API_KEY; see the nvidia-ontology-setup skill): set it to the same build.nvidia.com key.",
+    "models": "The live deployment used nvidia/nemotron-3-ultra-550b-a55b (reasoning and default), nvidia/nemotron-3.5-bolt-e4b (non-reasoning), nvidia/nemotron-3-embed-1b (embed; the 3.5 embedders failed 32-input batches) and nvidia/nemotron-3.5-rerank-8b.",
+    "uses": "Q1 text-to-SQL; the service is deployed separately (nvidia-ontology-setup) and reached over MCP or its REST gateway"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "script": "scripts/q4_kumo_forecast.py",
+  "backend": "hosted NVIDIA Kumo relational (API Catalog) via kumo-relational-client; CPU client",
+  "run_at_utc": "2026-10-29T21:02:01Z",
+  "calendar_assumption": {
+    "1": "2026-10-12",
+    "2": "2026-10-19",
+    "3": "2026-10-26",
+    "4": "2026-11-02"
+  },
+  "graph": {
+    "tables": {
+      "sites": 3,
+      "demand": 9
+    },
+    "edges": [
+      [
+        "demand",
+        "site_id",
+        "sites"
+      ]
+    ],
+    "demand_sha256": "e14b2844add291d2093bc064399a8d66ffa9b0a233eae2cbf067977014740e41"
+  },
+  "runs": {
+    "backtest_predict_p3": {
+      "context_target_periods": [
+        1,
+        2
+      ],
+      "predict_period": 3,
+      "context_rows": 6,
+      "predict_sha256": "b84f6e45910453c8987c27964bbcdc68798a76f6e014b9560e6a269f486aab0e",
+      "anchor": "2026-10-19 00:00:00",
+      "predictions": {
+        "north": 8.959571838378906,
+        "south": 7.38989782333374,
+        "west": 7.805431842803955
+      },
+      "actual": {
+        "north": 11.0,
+        "south": 9.0,
+        "west": 8.0
+      },
+      "mae": 1.281699498494466,
+      "status": "OK",
+      "latency_s": 2.22
+    },
+    "forecast_p4": {
+      "context_target_periods": [
+        1,
+        2,
+        3
+      ],
+      "predict_period": 4,
+      "context_rows": 9,
+      "predict_sha256": "22b3468efc820bc96b670d0130bbb73d2ed04c2d1022d16ce0db18845647a0c0",
+      "anchor": "2026-10-26 00:00:00",
+      "predictions": {
+        "north": 10.930999755859375,
+        "south": 10.948341369628906,
+        "west": 8.85247802734375
+      },
+      "status": "OK",
+      "latency_s": 0.38
+    }
+  },
+  "client_version": "1.0.2",
+  "hosted_calls": [
+    {
+      "request_bytes": 3574,
+      "status": 200,
+      "latency_seconds": 2.183144,
+      "request_id": "81820054-8d0e-41bd-8f86-5a5ac46de3b1"
+    },
+    {
+      "request_bytes": 4286,
+      "status": 200,
+      "latency_seconds": 0.354148,
+      "request_id": "5f8d8acc-a926-4637-bc9c-cbd2ff5c6a63"
+    }
+  ],
+  "status": "OK",
+  "credential_recorded": false
+}

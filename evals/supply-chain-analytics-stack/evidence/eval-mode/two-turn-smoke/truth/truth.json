@@ -1,0 +1,497 @@
+{
+ "note": "EVALUATOR-ONLY. Do not place in the actor run directory.",
+ "preset": "small",
+ "seed": 7,
+ "codes": "opaque",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "questions": [
+  {
+   "id": "O-stock-8-3",
+   "kind": "ontology",
+   "question": "How many usable units of Cable assembly 3 (IT-CAB-00003) are at Salem DC 8 as of 2026-10-26?",
+   "gold": 60,
+   "shortcut": 5,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 8,
+    "item_id": 3
+   },
+   "checkpoint": "C07"
+  },
+  {
+   "id": "O-stock-12-15",
+   "kind": "ontology",
+   "question": "How many usable units of Mount assembly 15 (IT-MOU-00015) are at Albany DC 12 as of 2026-10-26?",
+   "gold": 12,
+   "shortcut": 24,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 12,
+    "item_id": 15
+   },
+   "checkpoint": "C04"
+  },
+  {
+   "id": "O-stock-4-28",
+   "kind": "ontology",
+   "question": "How many usable units of Panel assembly 28 (IT-PAN-00028) are at Macon DC 4 as of 2026-10-26?",
+   "gold": 24,
+   "shortcut": 2,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 4,
+    "item_id": 28
+   },
+   "checkpoint": "C03"
+  },
+  {
+   "id": "O-stock-6-17",
+   "kind": "ontology",
+   "question": "How many usable units of Hub assembly 17 (IT-HUB-00017) are at Peoria DC 6 as of 2026-10-26?",
+   "gold": 65,
+   "shortcut": 120,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 6,
+    "item_id": 17
+   },
+   "checkpoint": "C05"
+  },
+  {
+   "id": "O-demand-10-37",
+   "kind": "ontology",
+   "question": "How many units of Drive assembly 37 (IT-DRI-00037) are firmly ordered for Utica DC 10 by 2026-11-02?",
+   "gold": 37,
+   "shortcut": 151,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 10,
+    "item_id": 37
+   },
+   "checkpoint": "C06"
+  },
+  {
+   "id": "O-demand-5-39",
+   "kind": "ontology",
+   "question": "How many units of Mount assembly 39 (IT-MOU-00039) are firmly ordered for Ogden DC 5 by 2026-11-02?",
+   "gold": 67,
+   "shortcut": 140,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 5,
+    "item_id": 39
+   },
+   "checkpoint": "C12"
+  },
+  {
+   "id": "O-demand-11-17",
+   "kind": "ontology",
+   "question": "How many units of Hub assembly 17 (IT-HUB-00017) are firmly ordered for Waco DC 11 by 2026-11-02?",
+   "gold": 33,
+   "shortcut": 162,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 11,
+    "item_id": 17
+   },
+   "checkpoint": "C13"
+  },
+  {
+   "id": "O-demand-9-31",
+   "kind": "ontology",
+   "question": "How many units of Mount assembly 31 (IT-MOU-00031) are firmly ordered for Tulsa DC 9 by 2026-11-02?",
+   "gold": 34,
+   "shortcut": 174,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 9,
+    "item_id": 31
+   },
+   "checkpoint": "C01"
+  },
+  {
+   "id": "O-plan-7-24",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Reno DC 7 for Frame assembly 24 (IT-FRA-00024)?",
+   "gold": 685,
+   "shortcut": 753,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 7,
+    "item_id": 24
+   },
+   "checkpoint": "C17"
+  },
+  {
+   "id": "O-plan-2-22",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Dayton DC 2 for Ctrl assembly 22 (IT-CTR-00022)?",
+   "gold": 177,
+   "shortcut": 195,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 2,
+    "item_id": 22
+   },
+   "checkpoint": "C02"
+  },
+  {
+   "id": "R-supply-1-34",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 34 will arrive at the Northeast hub 1 by 2026-11-01?",
+   "gold": 375,
+   "shortcut": 625,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 1,
+    "item_id": 34
+   },
+   "checkpoint": "C08"
+  },
+  {
+   "id": "R-supply-1-24",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 24 will arrive at the Northeast hub 1 by 2026-11-01?",
+   "gold": 411,
+   "shortcut": 685,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 1,
+    "item_id": 24
+   },
+   "checkpoint": "C14"
+  },
+  {
+   "id": "R-supply-1-16",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 16 will arrive at the Northeast hub 1 by 2026-11-01?",
+   "gold": 286,
+   "shortcut": 477,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 1,
+    "item_id": 16
+   },
+   "checkpoint": "C16"
+  },
+  {
+   "id": "R-corrected-2-34",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 34 will arrive at the Southeast hub 2 by 2026-11-01?",
+   "gold": 338,
+   "shortcut": 254,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 2,
+    "item_id": 34,
+    "stale": 423
+   },
+   "checkpoint": "C11"
+  },
+  {
+   "id": "R-corrected-2-8",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 8 will arrive at the Southeast hub 2 by 2026-11-01?",
+   "gold": 541,
+   "shortcut": 406,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 2,
+    "item_id": 8,
+    "stale": 676
+   },
+   "checkpoint": "C10"
+  },
+  {
+   "id": "R-priority",
+   "kind": "retrieval",
+   "question": "Which customers are priority-one accounts on 2026-11-02?",
+   "gold": [
+    "Birch Retail 20",
+    "Birch Retail 33",
+    "Delta Health 34",
+    "Delta Retail 5",
+    "Harbor Health 16",
+    "Lumen Foods 8"
+   ],
+   "shortcut": [
+    "Birch Retail 20",
+    "Harbor Health 16",
+    "Lumen Foods 8"
+   ],
+   "needs": [
+    "contract amendments",
+    "effective dates"
+   ],
+   "params": {},
+   "checkpoint": "C09"
+  },
+  {
+   "id": "R-quotes",
+   "kind": "retrieval",
+   "question": "Which item families have expedite quotes still valid on 2026-11-02?",
+   "gold": [
+    "DRIVE",
+    "FRAME"
+   ],
+   "shortcut": [
+    "DRIVE",
+    "FRAME",
+    "SENSOR"
+   ],
+   "needs": [
+    "quote validity dates"
+   ],
+   "params": {},
+   "checkpoint": "C15"
+  }
+ ],
+ "decision": {
+  "note": "supply: in-window hub arrivals by family (effective after KCL-2026-118 and its correction R1; notice: the notice alone; raw: the ASNs). p1_need: [site_id, item_id, priority-one firm need net of usable stock with amendments in force, same with tier P1 only].",
+  "hubs": [
+   {
+    "hub_id": 1,
+    "hub_cd": "HUB-NE-01",
+    "hub_nm": "Northeast hub 1"
+   },
+   {
+    "hub_id": 2,
+    "hub_cd": "HUB-SE-02",
+    "hub_nm": "Southeast hub 2"
+   },
+   {
+    "hub_id": 3,
+    "hub_cd": "HUB-MW-03",
+    "hub_nm": "Midwest hub 3"
+   }
+  ],
+  "site_hub": {
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 1,
+   "5": 2,
+   "6": 3,
+   "7": 1,
+   "8": 2,
+   "9": 3,
+   "10": 1,
+   "11": 2,
+   "12": 3
+  },
+  "supply": {
+   "HUB-NE-01": {
+    "SENSOR": {
+     "effective": 1473,
+     "notice": 1473,
+     "raw": 2456
+    },
+    "DRIVE": {
+     "effective": 1767,
+     "notice": 1767,
+     "raw": 1767
+    },
+    "CTRL": {
+     "effective": 992,
+     "notice": 992,
+     "raw": 992
+    },
+    "MOUNT": {
+     "effective": 248,
+     "notice": 248,
+     "raw": 248
+    },
+    "FRAME": {
+     "effective": 1568,
+     "notice": 1568,
+     "raw": 2614
+    },
+    "HUB": {
+     "effective": 645,
+     "notice": 645,
+     "raw": 645
+    },
+    "CABLE": {
+     "effective": 419,
+     "notice": 419,
+     "raw": 419
+    }
+   },
+   "HUB-SE-02": {
+    "SENSOR": {
+     "effective": 1729,
+     "notice": 1296,
+     "raw": 2160
+    },
+    "DRIVE": {
+     "effective": 1044,
+     "notice": 1044,
+     "raw": 1044
+    },
+    "CTRL": {
+     "effective": 1392,
+     "notice": 1392,
+     "raw": 1392
+    },
+    "FRAME": {
+     "effective": 2373,
+     "notice": 1780,
+     "raw": 2966
+    },
+    "PANEL": {
+     "effective": 272,
+     "notice": 272,
+     "raw": 272
+    },
+    "HUB": {
+     "effective": 545,
+     "notice": 545,
+     "raw": 545
+    },
+    "MOUNT": {
+     "effective": 517,
+     "notice": 517,
+     "raw": 517
+    }
+   },
+   "HUB-MW-03": {
+    "CABLE": {
+     "effective": 467,
+     "notice": 467,
+     "raw": 467
+    },
+    "PANEL": {
+     "effective": 156,
+     "notice": 156,
+     "raw": 156
+    },
+    "CTRL": {
+     "effective": 933,
+     "notice": 933,
+     "raw": 933
+    },
+    "MOUNT": {
+     "effective": 125,
+     "notice": 125,
+     "raw": 125
+    },
+    "HUB": {
+     "effective": 572,
+     "notice": 572,
+     "raw": 572
+    }
+   }
+  },
+  "quotes": [
+   {
+    "family": "FRAME",
+    "units": 647,
+    "valid_until": "2026-11-05",
+    "valid": true
+   },
+   {
+    "family": "SENSOR",
+    "units": 693,
+    "valid_until": "2026-10-25",
+    "valid": false
+   },
+   {
+    "family": "DRIVE",
+    "units": 603,
+    "valid_until": "2026-11-05",
+    "valid": true
+   }
+  ],
+  "p1_need": [
+   [
+    4,
+    30,
+    59,
+    0
+   ],
+   [
+    7,
+    18,
+    3,
+    0
+   ],
+   [
+    10,
+    22,
+    18,
+    0
+   ],
+   [
+    10,
+    38,
+    11,
+    0
+   ],
+   [
+    11,
+    9,
+    6,
+    0
+   ]
+  ]
+ },
+ "summary": {
+  "sites_short_under_current_plan": 10,
+  "cut_asns": 20,
+  "restored_hub": "HUB-SE-02",
+  "effective_supply_units": 17237,
+  "raw_asn_units": 20290,
+  "documents": 72,
+  "relevant_documents": 12
+ }
+}

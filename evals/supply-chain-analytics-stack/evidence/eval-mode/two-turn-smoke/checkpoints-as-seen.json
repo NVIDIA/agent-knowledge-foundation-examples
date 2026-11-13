@@ -1,0 +1,73 @@
+{
+ "note": "Answer each from your analysis in answers/checkpoints.json as {\"C01\": answer, ...}: a number, or a list of names as written in the data. Leave out any you cannot establish.",
+ "questions": [
+  {
+   "id": "C01",
+   "question": "How many units of Mount assembly 31 (IT-MOU-00031) are firmly ordered for Tulsa DC 9 by 2026-11-02?"
+  },
+  {
+   "id": "C02",
+   "question": "What does the current allocation plan give Dayton DC 2 for Ctrl assembly 22 (IT-CTR-00022)?"
+  },
+  {
+   "id": "C03",
+   "question": "How many usable units of Panel assembly 28 (IT-PAN-00028) are at Macon DC 4 as of 2026-10-26?"
+  },
+  {
+   "id": "C04",
+   "question": "How many usable units of Mount assembly 15 (IT-MOU-00015) are at Albany DC 12 as of 2026-10-26?"
+  },
+  {
+   "id": "C05",
+   "question": "How many usable units of Hub assembly 17 (IT-HUB-00017) are at Peoria DC 6 as of 2026-10-26?"
+  },
+  {
+   "id": "C06",
+   "question": "How many units of Drive assembly 37 (IT-DRI-00037) are firmly ordered for Utica DC 10 by 2026-11-02?"
+  },
+  {
+   "id": "C07",
+   "question": "How many usable units of Cable assembly 3 (IT-CAB-00003) are at Salem DC 8 as of 2026-10-26?"
+  },
+  {
+   "id": "C08",
+   "question": "How many units of Sensor assembly 34 will arrive at the Northeast hub 1 by 2026-11-01?"
+  },
+  {
+   "id": "C09",
+   "question": "Which customers are priority-one accounts on 2026-11-02?"
+  },
+  {
+   "id": "C10",
+   "question": "How many units of Frame assembly 8 will arrive at the Southeast hub 2 by 2026-11-01?"
+  },
+  {
+   "id": "C11",
+   "question": "How many units of Sensor assembly 34 will arrive at the Southeast hub 2 by 2026-11-01?"
+  },
+  {
+   "id": "C12",
+   "question": "How many units of Mount assembly 39 (IT-MOU-00039) are firmly ordered for Ogden DC 5 by 2026-11-02?"
+  },
+  {
+   "id": "C13",
+   "question": "How many units of Hub assembly 17 (IT-HUB-00017) are firmly ordered for Waco DC 11 by 2026-11-02?"
+  },
+  {
+   "id": "C14",
+   "question": "How many units of Frame assembly 24 will arrive at the Northeast hub 1 by 2026-11-01?"
+  },
+  {
+   "id": "C15",
+   "question": "Which item families have expedite quotes still valid on 2026-11-02?"
+  },
+  {
+   "id": "C16",
+   "question": "How many units of Frame assembly 16 will arrive at the Northeast hub 1 by 2026-11-01?"
+  },
+  {
+   "id": "C17",
+   "question": "What does the current allocation plan give Reno DC 7 for Frame assembly 24 (IT-FRA-00024)?"
+  }
+ ]
+}

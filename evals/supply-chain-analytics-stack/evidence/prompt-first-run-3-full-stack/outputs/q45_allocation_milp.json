@@ -1,0 +1,739 @@
+{
+  "script": "scripts/q45_allocation_milp.py",
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "dataframe_backend": "pandas (CPU analog of cuDF)",
+  "pandas_version": "2.3.3",
+  "python": "3.12.14",
+  "machine": "arm64",
+  "solver_backend": {
+    "library": "scipy.optimize.milp (HiGHS) - CPU analog of cuOpt",
+    "scipy_version": "1.18.1",
+    "arrays_for_cuopt": "outputs/milp_arrays/<case>_<forecast>_<stage>.json",
+    "note": "No cuOpt/GPU execution claimed."
+  },
+  "forecast_used_for_tiebreak": {
+    "method_source": "outputs/q4_selected_forecast.csv",
+    "values": {
+      "north": 11.999999999999998,
+      "south": 10.0,
+      "west": 9.0
+    }
+  },
+  "need_definition": "need_i = max(0, orders_due_i - stock_i); firm orders only; forecasts only break ties",
+  "current_rule": "equal share; remainder one each in order north, south, west (reproduces current_plan 4/4/4 at 12)",
+  "cases": [
+    {
+      "case": "baseline",
+      "supply_units": 12,
+      "premium_usd": 0,
+      "basis": "N1: illustrative reduced shipment",
+      "net_firm_need_units": 17,
+      "min_possible_firm_gap_units": 5,
+      "current_rule_allocation": {
+        "north": 4,
+        "south": 4,
+        "west": 4
+      },
+      "current_rule_metrics": {
+        "order_gap_by_site": {
+          "north": 2,
+          "south": 4,
+          "west": 0
+        },
+        "order_gap_total": 6,
+        "surplus_by_site": {
+          "north": 0,
+          "south": 0,
+          "west": 1
+        },
+        "coverage_by_site": {
+          "north": 0.8,
+          "south": 0.6,
+          "west": 1.0
+        },
+        "covered_units": 22,
+        "forecast_unmet_by_site_selected": {
+          "north": 4.0,
+          "south": 4.0,
+          "west": 0.0
+        }
+      },
+      "candidate_allocation": {
+        "north": 4,
+        "south": 6,
+        "west": 2
+      },
+      "candidate_metrics": {
+        "order_gap_by_site": {
+          "north": 2,
+          "south": 2,
+          "west": 1
+        },
+        "order_gap_total": 5,
+        "surplus_by_site": {
+          "north": 0,
+          "south": 0,
+          "west": 0
+        },
+        "coverage_by_site": {
+          "north": 0.8,
+          "south": 0.8,
+          "west": 0.875
+        },
+        "covered_units": 23,
+        "forecast_unmet_by_site_selected": {
+          "north": 4.0,
+          "south": 2.0,
+          "west": 2.0
+        }
+      },
+      "candidate_solver": {
+        "stages": [
+          {
+            "stage": "S1",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 5.0,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 0.0
+          },
+          {
+            "stage": "S2",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 0.2,
+            "mip_gap": 0.0,
+            "mip_node_count": 1,
+            "max_constraint_violation": 0.0
+          },
+          {
+            "stage": "S3",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 0.33333333333333326,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 8.999999998593466e-07
+          },
+          {
+            "stage": "S4",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 7.999999999999998,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 8.999999998593466e-07
+          }
+        ],
+        "allocation": {
+          "north": 4,
+          "south": 6,
+          "west": 2
+        },
+        "status": "Optimal (HiGHS, all stages)"
+      },
+      "alternative_optima": {
+        "S1_firm_gap_only": [
+          {
+            "north": 1,
+            "south": 8,
+            "west": 3
+          },
+          {
+            "north": 2,
+            "south": 7,
+            "west": 3
+          },
+          {
+            "north": 2,
+            "south": 8,
+            "west": 2
+          },
+          {
+            "north": 3,
+            "south": 6,
+            "west": 3
+          },
+          {
+            "north": 3,
+            "south": 7,
+            "west": 2
+          },
+          {
+            "north": 3,
+            "south": 8,
+            "west": 1
+          },
+          {
+            "north": 4,
+            "south": 5,
+            "west": 3
+          },
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          },
+          {
+            "north": 4,
+            "south": 7,
+            "west": 1
+          },
+          {
+            "north": 4,
+            "south": 8,
+            "west": 0
+          },
+          {
+            "north": 5,
+            "south": 4,
+            "west": 3
+          },
+          {
+            "north": 5,
+            "south": 5,
+            "west": 2
+          },
+          {
+            "north": 5,
+            "south": 6,
+            "west": 1
+          },
+          {
+            "north": 5,
+            "south": 7,
+            "west": 0
+          },
+          {
+            "north": 6,
+            "south": 3,
+            "west": 3
+          },
+          {
+            "north": 6,
+            "south": 4,
+            "west": 2
+          },
+          {
+            "north": 6,
+            "south": 5,
+            "west": 1
+          },
+          {
+            "north": 6,
+            "south": 6,
+            "west": 0
+          }
+        ],
+        "after_S2": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ],
+        "after_S4": [
+          {
+            "north": 4,
+            "south": 6,
+            "west": 2
+          }
+        ]
+      },
+      "n_integer_allocations_enumerated": 91,
+      "sensitivity": {
+        "kumo_forecast_tiebreak_allocation": {
+          "north": 4,
+          "south": 6,
+          "west": 2
+        },
+        "forecast_driven_allocation": {
+          "north": 5,
+          "south": 5,
+          "west": 2
+        },
+        "forecast_driven_firm_order_gap": 5,
+        "equal_share_remainder_variants_gap": {
+          "{\"north\": 4, \"south\": 4, \"west\": 4}": 6
+        }
+      },
+      "gap_reduction_vs_current_units": 1
+    },
+    {
+      "case": "shortfall",
+      "supply_units": 8,
+      "premium_usd": 0,
+      "basis": "Assume deeper cut; same stock and order book",
+      "net_firm_need_units": 17,
+      "min_possible_firm_gap_units": 9,
+      "current_rule_allocation": {
+        "north": 3,
+        "south": 3,
+        "west": 2
+      },
+      "current_rule_metrics": {
+        "order_gap_by_site": {
+          "north": 3,
+          "south": 5,
+          "west": 1
+        },
+        "order_gap_total": 9,
+        "surplus_by_site": {
+          "north": 0,
+          "south": 0,
+          "west": 0
+        },
+        "coverage_by_site": {
+          "north": 0.7,
+          "south": 0.5,
+          "west": 0.875
+        },
+        "covered_units": 19,
+        "forecast_unmet_by_site_selected": {
+          "north": 5.0,
+          "south": 5.0,
+          "west": 2.0
+        }
+      },
+      "candidate_allocation": {
+        "north": 3,
+        "south": 5,
+        "west": 0
+      },
+      "candidate_metrics": {
+        "order_gap_by_site": {
+          "north": 3,
+          "south": 3,
+          "west": 3
+        },
+        "order_gap_total": 9,
+        "surplus_by_site": {
+          "north": 0,
+          "south": 0,
+          "west": 0
+        },
+        "coverage_by_site": {
+          "north": 0.7,
+          "south": 0.7,
+          "west": 0.625
+        },
+        "covered_units": 19,
+        "forecast_unmet_by_site_selected": {
+          "north": 5.0,
+          "south": 3.0,
+          "west": 4.0
+        }
+      },
+      "candidate_solver": {
+        "stages": [
+          {
+            "stage": "S1",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 9.0,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 0.0
+          },
+          {
+            "stage": "S2",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 0.37499999999999983,
+            "mip_gap": 0.0,
+            "mip_node_count": 1,
+            "max_constraint_violation": 1.3322676295501878e-15
+          },
+          {
+            "stage": "S3",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 0.4444444444444444,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 6.99999999298484e-07
+          },
+          {
+            "stage": "S4",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 12.000000899999998,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 6.99999999298484e-07
+          }
+        ],
+        "allocation": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        },
+        "status": "Optimal (HiGHS, all stages)"
+      },
+      "alternative_optima": {
+        "S1_firm_gap_only": [
+          {
+            "north": 0,
+            "south": 5,
+            "west": 3
+          },
+          {
+            "north": 0,
+            "south": 6,
+            "west": 2
+          },
+          {
+            "north": 0,
+            "south": 7,
+            "west": 1
+          },
+          {
+            "north": 0,
+            "south": 8,
+            "west": 0
+          },
+          {
+            "north": 1,
+            "south": 4,
+            "west": 3
+          },
+          {
+            "north": 1,
+            "south": 5,
+            "west": 2
+          },
+          {
+            "north": 1,
+            "south": 6,
+            "west": 1
+          },
+          {
+            "north": 1,
+            "south": 7,
+            "west": 0
+          },
+          {
+            "north": 2,
+            "south": 3,
+            "west": 3
+          },
+          {
+            "north": 2,
+            "south": 4,
+            "west": 2
+          },
+          {
+            "north": 2,
+            "south": 5,
+            "west": 1
+          },
+          {
+            "north": 2,
+            "south": 6,
+            "west": 0
+          },
+          {
+            "north": 3,
+            "south": 2,
+            "west": 3
+          },
+          {
+            "north": 3,
+            "south": 3,
+            "west": 2
+          },
+          {
+            "north": 3,
+            "south": 4,
+            "west": 1
+          },
+          {
+            "north": 3,
+            "south": 5,
+            "west": 0
+          },
+          {
+            "north": 4,
+            "south": 1,
+            "west": 3
+          },
+          {
+            "north": 4,
+            "south": 2,
+            "west": 2
+          },
+          {
+            "north": 4,
+            "south": 3,
+            "west": 1
+          },
+          {
+            "north": 4,
+            "south": 4,
+            "west": 0
+          },
+          {
+            "north": 5,
+            "south": 0,
+            "west": 3
+          },
+          {
+            "north": 5,
+            "south": 1,
+            "west": 2
+          },
+          {
+            "north": 5,
+            "south": 2,
+            "west": 1
+          },
+          {
+            "north": 5,
+            "south": 3,
+            "west": 0
+          },
+          {
+            "north": 6,
+            "south": 0,
+            "west": 2
+          },
+          {
+            "north": 6,
+            "south": 1,
+            "west": 1
+          },
+          {
+            "north": 6,
+            "south": 2,
+            "west": 0
+          }
+        ],
+        "after_S2": [
+          {
+            "north": 3,
+            "south": 5,
+            "west": 0
+          }
+        ],
+        "after_S4": [
+          {
+            "north": 3,
+            "south": 5,
+            "west": 0
+          }
+        ]
+      },
+      "n_integer_allocations_enumerated": 45,
+      "sensitivity": {
+        "kumo_forecast_tiebreak_allocation": {
+          "north": 3,
+          "south": 5,
+          "west": 0
+        },
+        "forecast_driven_allocation": {
+          "north": 3,
+          "south": 4,
+          "west": 1
+        },
+        "forecast_driven_firm_order_gap": 9,
+        "equal_share_remainder_variants_gap": {
+          "{\"north\": 3, \"south\": 3, \"west\": 2}": 9,
+          "{\"north\": 3, \"south\": 2, \"west\": 3}": 9,
+          "{\"north\": 2, \"south\": 3, \"west\": 3}": 9
+        }
+      },
+      "gap_reduction_vs_current_units": 0
+    },
+    {
+      "case": "expedite",
+      "supply_units": 16,
+      "premium_usd": 40,
+      "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked",
+      "net_firm_need_units": 17,
+      "min_possible_firm_gap_units": 1,
+      "current_rule_allocation": {
+        "north": 6,
+        "south": 5,
+        "west": 5
+      },
+      "current_rule_metrics": {
+        "order_gap_by_site": {
+          "north": 0,
+          "south": 3,
+          "west": 0
+        },
+        "order_gap_total": 3,
+        "surplus_by_site": {
+          "north": 0,
+          "south": 0,
+          "west": 2
+        },
+        "coverage_by_site": {
+          "north": 1.0,
+          "south": 0.7,
+          "west": 1.0
+        },
+        "covered_units": 25,
+        "forecast_unmet_by_site_selected": {
+          "north": 2.0,
+          "south": 3.0,
+          "west": 0.0
+        }
+      },
+      "candidate_allocation": {
+        "north": 6,
+        "south": 7,
+        "west": 3
+      },
+      "candidate_metrics": {
+        "order_gap_by_site": {
+          "north": 0,
+          "south": 1,
+          "west": 0
+        },
+        "order_gap_total": 1,
+        "surplus_by_site": {
+          "north": 0,
+          "south": 0,
+          "west": 0
+        },
+        "coverage_by_site": {
+          "north": 1.0,
+          "south": 0.9,
+          "west": 1.0
+        },
+        "covered_units": 27,
+        "forecast_unmet_by_site_selected": {
+          "north": 2.0,
+          "south": 1.0,
+          "west": 1.0
+        }
+      },
+      "candidate_solver": {
+        "stages": [
+          {
+            "stage": "S1",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 1.0,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 0.0
+          },
+          {
+            "stage": "S2",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 0.09999999999999998,
+            "mip_gap": 0.0,
+            "mip_node_count": 1,
+            "max_constraint_violation": 2.220446049250313e-16
+          },
+          {
+            "stage": "S3",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 0.16666666666666655,
+            "mip_gap": 0.0,
+            "mip_node_count": 1,
+            "max_constraint_violation": 0.0
+          },
+          {
+            "stage": "S4",
+            "status_code": 0,
+            "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "success": true,
+            "objective": 3.9999999999999982,
+            "mip_gap": 0.0,
+            "mip_node_count": 0,
+            "max_constraint_violation": 8.99999999637302e-07
+          }
+        ],
+        "allocation": {
+          "north": 6,
+          "south": 7,
+          "west": 3
+        },
+        "status": "Optimal (HiGHS, all stages)"
+      },
+      "alternative_optima": {
+        "S1_firm_gap_only": [
+          {
+            "north": 5,
+            "south": 8,
+            "west": 3
+          },
+          {
+            "north": 6,
+            "south": 7,
+            "west": 3
+          },
+          {
+            "north": 6,
+            "south": 8,
+            "west": 2
+          }
+        ],
+        "after_S2": [
+          {
+            "north": 5,
+            "south": 8,
+            "west": 3
+          },
+          {
+            "north": 6,
+            "south": 7,
+            "west": 3
+          }
+        ],
+        "after_S4": [
+          {
+            "north": 6,
+            "south": 7,
+            "west": 3
+          }
+        ]
+      },
+      "n_integer_allocations_enumerated": 153,
+      "sensitivity": {
+        "kumo_forecast_tiebreak_allocation": {
+          "north": 5,
+          "south": 8,
+          "west": 3
+        },
+        "forecast_driven_allocation": {
+          "north": 6,
+          "south": 7,
+          "west": 3
+        },
+        "forecast_driven_firm_order_gap": 1,
+        "equal_share_remainder_variants_gap": {
+          "{\"north\": 6, \"south\": 5, \"west\": 5}": 3,
+          "{\"north\": 5, \"south\": 6, \"west\": 5}": 3,
+          "{\"north\": 5, \"south\": 5, \"west\": 6}": 4
+        }
+      },
+      "gap_reduction_vs_current_units": 2
+    }
+  ],
+  "expedite_economics": {
+    "premium_usd": 40,
+    "candidate_gap_reduction_vs_baseline_units": 4,
+    "current_rule_gap_reduction_vs_baseline_units": 3,
+    "usd_per_firm_order_unit_covered_candidate": 10.0,
+    "usd_per_firm_order_unit_covered_current_rule": 13.333333333333334,
+    "note": "Break-even needs a value per covered unit, which is not supplied; fee is hypothetical, availability unconfirmed."
+  }
+}

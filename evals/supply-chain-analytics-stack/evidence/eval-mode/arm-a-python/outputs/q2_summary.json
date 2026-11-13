@@ -1,0 +1,65 @@
+{
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status": "REL",
+  "created_ts": "2026-10-23T16:30",
+  "why": "SOP-114: highest version with status REL; v4 (plan_id 3) is WIP draft, v2 (plan_id 1) ARC"
+ },
+ "plan_lines": 3328,
+ "plan_units": 475342,
+ "plan_sites": 120,
+ "plan_items": 354,
+ "rule_check": {
+  "lines_compared": 9538,
+  "exact_match_share": 1.0,
+  "plan_total_vs_unrevised_in_window_asn": [
+   475342,
+   498974
+  ]
+ },
+ "rule": "equal split of each hub's in-window ASN qty across the hub's sites carrying the item; ignores stock, firm orders, forecast, priority",
+ "coverage_as_planned_paper": {
+  "firm_due_units": 32664,
+  "firm_covered_units": 27307,
+  "firm_fill_pct": 83.6,
+  "firm_short_units": 5357,
+  "firm_site_items_short": 181,
+  "firm_site_items": 737,
+  "p1_due_units": 4102,
+  "p1_short_units": 625,
+  "p1_site_items_short": 23,
+  "allocated_units": 475342,
+  "allocated_to_site_items_with_firm_need": 2699
+ },
+ "infeasibility_vs_formal_notices": {
+  "hub_items_over_allocated": 475,
+  "units_over_allocated": 103345,
+  "by_family": {
+   "FRAME": 53533,
+   "SENSOR": 49812
+  }
+ },
+ "coverage_same_rule_on_actual_arrivals": {
+  "firm_due_units": 32664,
+  "firm_covered_units": 27302,
+  "firm_fill_pct": 83.58,
+  "firm_short_units": 5362,
+  "firm_site_items_short": 183,
+  "firm_site_items": 737,
+  "p1_due_units": 4102,
+  "p1_short_units": 625,
+  "p1_site_items_short": 23,
+  "allocated_units": 371997,
+  "allocated_to_site_items_with_firm_need": 2694
+ },
+ "stranded_supply_no_carrying_site": {
+  "hub_items": 50,
+  "units": 18623
+ },
+ "firm_due_site_items_with_zero_plan_alloc": 484,
+ "plan_units_to_site_items_without_firm_due": 437898,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.271,
+ "cpu_control": true
+}

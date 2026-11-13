@@ -1,0 +1,10 @@
+site,method,train,actual_p3,pred_p3,abs_err
+north,naive_last,"[9, 10]",11,10.0,1.0
+north,mean_all,"[9, 10]",11,9.5,1.5
+north,linear_trend_sklearn,"[9, 10]",11,11.0,0.0
+south,naive_last,"[7, 8]",9,8.0,1.0
+south,mean_all,"[7, 8]",9,7.5,1.5
+south,linear_trend_sklearn,"[7, 8]",9,9.0,0.0
+west,naive_last,"[6, 7]",8,7.0,1.0
+west,mean_all,"[6, 7]",8,6.5,1.5
+west,linear_trend_sklearn,"[6, 7]",8,8.0,0.0

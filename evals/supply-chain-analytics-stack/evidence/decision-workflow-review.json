@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "historical_prototype_commit": "bab7da4",
+  "current_direction": "../PLAN.md; prior acceptance does not qualify the prompt-first refactor",
+  "scope": "Illustrative development rollouts on ONE synthetic decision task. Prompts, context presentation, models, budgets and bindings changed. NOT a controlled model comparison, pass-rate benchmark, native-stack certification or training result.",
+  "task": "flows/supply-chain.md",
+  "accepted_example": {
+    "run_id": "4a11ae4f-1519-435b-b405-333090502e8d",
+    "actor": "nvidia/nvidia/nemotron-3-ultra",
+    "actor_model_turns": 33,
+    "tool_calls_including_prerequisite_retries_and_evaluation": 32,
+    "structural_gates": "passed",
+    "independent_decision_judge": "passed; all 13 returned criteria true, no issues",
+    "native_embedding": {"requested_and_returned_model": "nvidia/nvidia/nemotron-3-embed-1b", "documents": 2, "dimensions": 2048},
+    "proposed_case": "baseline",
+    "proposed_allocation": {"north": 6, "south": 5, "west": 1},
+    "status": "PROPOSED_FOR_REVIEW",
+    "approved": false,
+    "remote_ontology_published": false,
+    "nemo_gym_executed": false,
+    "weights_or_checkpoints_updated": false,
+    "answer": "accepted-decision-workflow.md",
+    "standalone_report": "https://github.com/NVIDIA-dev/agentic-analytics-experiments/blob/bab7da4/examples/analytics-stack-mvp/evidence/accepted-decision-workflow.html"
+  },
+  "native_boundary": "Real Nemotron actor and embedding service; real separate model judge. Analytical library targets, plain-text parsing, lexical search and seed ontology remain reference/scaffold unless explicitly bound. Embedding vectors are stored for a future cuVS consumer; the lexical reference does not consume them. No operational writes or approvals.",
+  "retained_development_outcomes": [
+    {"probe": 1, "actor": "nvidia/nvidia/nemotron-3.5-lightning", "run_id": "dbccd094-9987-4510-973b-a7c7726c5e2c", "structural": "failed", "decision_judge": "failed", "reason": "Skipped skills, retrieval, graph and model comparison; incorrect numerical claims despite a persisted handoff."},
+    {"probe": 2, "actor": "nvidia/nvidia/nemotron-3.5-lightning", "outcome": "bounded timeout", "decision_judge": "not run", "reason": "Incomplete trajectory; not a semantic failure label or accepted training example."},
+    {"probe": 3, "actor": "nvidia/nvidia/nemotron-3-super-v3", "run_id": "5262d365-0460-467e-9189-e0b167644600", "structural": "passed", "decision_judge": "failed", "reason": "Tool coverage was complete but matched comparisons, producer disclosure and supported economic reasoning were not."},
+    {"probe": 4, "actor": "nvidia/nvidia/nemotron-3-super-v3", "run_id": "c24660c7-d8f8-43c8-b5ef-3695519d8521", "structural": "passed", "decision_judge": "failed", "reason": "Swapped returned forecast-gap values and claimed unsupported optimality in the persisted rationale."},
+    {"probe": 5, "actor": "nvidia/nvidia/nemotron-3-ultra", "run_id": "4f9ae36b-e45d-4c4e-afef-8fa3916bde17", "structural": "failed", "decision_judge": "failed", "reason": "Correct comparisons in the packet were not restated in the final response; memory preceded successful staging. Completion feedback must preserve the original question and handoff requirements."},
+    {"probe": 6, "actor": "nvidia/nvidia/nemotron-3-ultra", "run_id": "4a11ae4f-1519-435b-b405-333090502e8d", "structural": "passed", "decision_judge": "passed", "reason": "Agent-created route and recommendation; corrected prerequisites; grounded within-case comparisons, pending human checks and truthful native/reference boundaries."}
+  ],
+  "post_training_handoff": "Complete reviewed prompt/answer/tool/skill trajectories and criterion results can be converted by an installed NeMo Gym environment adapter. Separate semantic failures from unavailable-service/time-budget failures. Keep review facts and verdicts out of actor prompts; use held-out tasks and independently evaluated checkpoints before any improvement claim."
+}

@@ -1,0 +1,101 @@
+LLM returned None for SQLGenerationModel on attempt 1/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 2/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 3/3 — retrying.
+LLM returned None on attempt 1/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 1/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 2/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 3/3 — retrying.
+LLM returned None on attempt 2/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 1/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 2/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 3/3 — retrying.
+LLM returned None on attempt 3/3 — retrying.
+LLM returned None after 3 attempts.
+Full SQL pipeline attempt 1 returned no SQL; restarting from question intent.
+LLM returned None for SQLGenerationModel on attempt 1/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 2/3 — retrying.
+LLM returned None for SQLGenerationModel on attempt 3/3 — retrying.
+LLM returned None on attempt 1/3 — retrying.
+Retryable LLM error (endpoint saturated/rate-limited) on attempt 1/3 for SQLGenerationModel — retrying in 2.6s
+Failed to read sql_query_timeout_seconds; falling back to 30
+Traceback (most recent call last):
+  File "/Users/cafzal/Documents/analytics-mvp-runs/ose-latest/.venv/lib/python3.13/site-packages/auto_ontology/infra/feature_flags.py", line 128, in read_configuration_int
+    row = _read_configuration_row(key)
+  File "/Users/cafzal/Documents/analytics-mvp-runs/ose-latest/.venv/lib/python3.13/site-packages/auto_ontology/infra/feature_flags.py", line 52, in _read_configuration_row
+    cur.execute(
+    ~~~~~~~~~~~^
+        f"SELECT value FROM {FRONTEND_SCHEMA}.configurations WHERE key = %s",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (key,),
+        ^^^^^^^
+    )
+    ^
+  File "/Users/cafzal/Documents/analytics-mvp-runs/ose-latest/.venv/lib/python3.13/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "frontend.configurations" does not exist
+LINE 1: SELECT value FROM frontend.configurations WHERE key = $1
+                          ^
+Failed to read sql_query_timeout_seconds; falling back to 30
+Traceback (most recent call last):
+  File "/Users/cafzal/Documents/analytics-mvp-runs/ose-latest/.venv/lib/python3.13/site-packages/auto_ontology/infra/feature_flags.py", line 128, in read_configuration_int
+    row = _read_configuration_row(key)
+  File "/Users/cafzal/Documents/analytics-mvp-runs/ose-latest/.venv/lib/python3.13/site-packages/auto_ontology/infra/feature_flags.py", line 52, in _read_configuration_row
+    cur.execute(
+    ~~~~~~~~~~~^
+        f"SELECT value FROM {FRONTEND_SCHEMA}.configurations WHERE key = %s",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (key,),
+        ^^^^^^^
+    )
+    ^
+  File "/Users/cafzal/Documents/analytics-mvp-runs/ose-latest/.venv/lib/python3.13/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "frontend.configurations" does not exist
+LINE 1: SELECT value FROM frontend.configurations WHERE key = $1
+                          ^
+{
+  "backend": "Auto-Ontology text-to-SQL (catalog supply_mvp), calculation_only=True",
+  "queries": [
+    {
+      "question": "For each site, list the usable stock, the firm orders due at need_by, and the current plan allocation.",
+      "sql": [
+        "SELECT s.site_id, s.stock_units, s.orders_due_units, s.current_plan_units FROM sites AS s ORDER BY s.site_id"
+      ],
+      "answer": {
+        "response": "For each site, this lists the usable stock already on hand, the firm orders due at the need-by date (2026-11-02), and the units the current plan allocates. All values come straight from the sites table, one row per site, with no filters. The results are sorted by site.",
+        "sql_code": "SELECT s.site_id, s.stock_units, s.orders_due_units, s.current_plan_units FROM sites AS s ORDER BY s.site_id",
+        "sql_columns": [
+          "54a77663-30fe-4267-bcb7-5f0145b184c1",
+          "f2215f55-e3f7-4b87-acc6-059aac4e4844",
+          "d1a5b2e1-a40a-47bb-ae09-9e14635e1509",
+          "15091896-89af-46b4-8475-f5b84c62b119"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"site_id\":\"north\",\"stock_units\":4,\"orders_due_units\":10,\"current_plan_units\":4},{\"site_id\":\"south\",\"stock_units\":2,\"orders_due_units\":10,\"current_plan_units\":4},{\"site_id\":\"west\",\"stock_units\":5,\"orders_due_units\":8,\"current_plan_units\":4}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks for per-site stock, orders due and plan allocation. Usable stock (sites.stock_units) is the first and main value requested, with the other two listed alongside it.\n- Preparing candidates: Everything the question asks for (stock, orders due, current plan allocation, per site) is in the sites table. The projected-gap analysis uses only the columns in sites. The other tables aren't joined and don't limit which sites are returned.\n- Constructing SQL: This is a plain row-level selection from the sites table. It returns site_id, stock_units, orders_due_units and current_plan_units, in the order the user named them. No aggregation is needed because the table already has one row per site. No time filter is added, because orders_due_units already means firm orders due at the need-by date (2026-11-02). No NULL filtering, because the measure columns can't be NULL, and sites with a NULL site_id are kept. No ranking, so ties don't matter. I left out the gap calculation because the user didn't ask for it. Rows are sorted by site_id so the output is easy to read.\n- Validating SQL and intent: The query takes each site from the sites table and returns stock_units, orders_due_units and current_plan_units. Those are the three values the question asks for, so no joins or aggregations are needed."
+      },
+      "event_types": [
+        "result",
+        "sql",
+        "step"
+      ],
+      "elapsed_s": 782.2
+    },
+    {
+      "question": "What supply cases exist, with their supply quantity and premium in USD?",
+      "sql": [
+        "SELECT sc.case_name, sc.supply_units, sc.premium_usd FROM supply_cases AS sc ORDER BY sc.case_name;"
+      ],
+      "answer": {
+        "response": "This lists every supply case (such as baseline, shortfall and expedite) from the supply cases table. Each row shows the case name, the number of supply units arriving before the need-by date, and the premium in USD. No filters are applied, and the results are sorted by case name.",
+        "sql_code": "SELECT sc.case_name, sc.supply_units, sc.premium_usd FROM supply_cases AS sc ORDER BY sc.case_name;",
+        "sql_columns": [
+          "8afd5844-2f0d-40d5-8aa3-32dafa9e116c",
+          "8f7a62f8-adc9-419c-8c0f-a3fe1841fdd3",
+          "8253a4d0-092d-43fb-a630-1d7379e2e807"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"case_name\":\"baseline\",\"supply_units\":12,\"premium_usd\":0},{\"case_name\":\"expedite\",\"supply_units\":16,\"premium_usd\":40},{\"case_name\":

@@ -1,0 +1,10 @@
+site,period_index,demand
+north,1,9
+north,2,10
+north,3,11
+south,1,7
+south,2,8
+south,3,9
+west,1,6
+west,2,7
+west,3,8

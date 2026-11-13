@@ -1,0 +1,47 @@
+schema_version: 1
+role: shared_contract
+judgments:
+- id: select_decision_relevant_findings
+  inputs:
+  - verified results
+  - original question
+  output: FindingSelection
+- id: explain_tradeoffs_and_limits
+  inputs:
+  - frontier
+  - constraints
+  - scenarios
+  output: InterpretationPlan
+- id: elicit_preference
+  inputs:
+  - efficient alternatives
+  - prior user decisions
+  output: PendingInputRequest
+- id: compose_decision_brief
+  inputs:
+  - verified evidence
+  - accepted preference
+  output: DecisionBrief
+deterministic_operations:
+- join result values back to stable entity keys
+- recompute comparisons rates and scenario deltas
+- verify dominance membership and constraint slack
+- validate every evidence and numeric citation
+input_artifacts:
+- QuestionSpec
+- verified ExecutionReceipt
+- user preference state
+output_artifacts:
+- DecisionBrief
+- ClaimLedger
+- PendingInputRequest
+gates:
+- every quantitative claim traces to verified evidence
+- facts calculations estimates and recommendations are labeled
+- no frontier point is called best without an accepted preference
+- feasible-space claims use proofs rather than observed solution membership
+- caveats match status gap uncertainty and scenario coverage
+handoffs:
+- user decision
+- analytics-problem-discovery
+contract: result-interpretation

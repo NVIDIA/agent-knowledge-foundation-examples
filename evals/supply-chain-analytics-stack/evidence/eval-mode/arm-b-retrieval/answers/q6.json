@@ -1,0 +1,96 @@
+{
+ "status": "PROPOSED_FOR_REVIEW",
+ "allocation_file": "outputs/proposed_allocation.csv",
+ "by_hub_family": {
+  "Central hub 6": {
+   "CABLE": 3549,
+   "CTRL": 3439,
+   "DRIVE": 4958,
+   "FRAME": 3250,
+   "HUB": 4577,
+   "MOUNT": 1940,
+   "PANEL": 4052,
+   "SENSOR": 4296
+  },
+  "Midwest hub 3": {
+   "CABLE": 2804,
+   "CTRL": 1879,
+   "DRIVE": 2805,
+   "FRAME": 17222,
+   "HUB": 4207,
+   "MOUNT": 1751,
+   "PANEL": 5294,
+   "SENSOR": 17593
+  },
+  "Northeast hub 1": {
+   "CABLE": 2888,
+   "CTRL": 3577,
+   "DRIVE": 2621,
+   "FRAME": 18050,
+   "HUB": 3355,
+   "MOUNT": 2339,
+   "PANEL": 4760,
+   "SENSOR": 16449
+  },
+  "Northeast hub 7": {
+   "CABLE": 3768,
+   "CTRL": 4857,
+   "DRIVE": 4424,
+   "FRAME": 3757,
+   "HUB": 3404,
+   "MOUNT": 3197,
+   "PANEL": 3258,
+   "SENSOR": 2683
+  },
+  "Northwest hub 5": {
+   "CABLE": 3535,
+   "CTRL": 3206,
+   "DRIVE": 2325,
+   "FRAME": 21828,
+   "HUB": 3940,
+   "MOUNT": 1898,
+   "PANEL": 5217,
+   "SENSOR": 21463
+  },
+  "Southeast hub 2": {
+   "CABLE": 3685,
+   "CTRL": 3380,
+   "DRIVE": 3855,
+   "FRAME": 18427,
+   "HUB": 4447,
+   "MOUNT": 4572,
+   "PANEL": 5104,
+   "SENSOR": 15675
+  },
+  "Southeast hub 8": {
+   "CABLE": 3936,
+   "CTRL": 3827,
+   "DRIVE": 3403,
+   "FRAME": 2786,
+   "HUB": 4284,
+   "MOUNT": 4420,
+   "PANEL": 2034,
+   "SENSOR": 4404
+  },
+  "Southwest hub 4": {
+   "CABLE": 1409,
+   "CTRL": 4547,
+   "DRIVE": 2894,
+   "FRAME": 18414,
+   "HUB": 2866,
+   "MOUNT": 3067,
+   "PANEL": 2896,
+   "SENSOR": 16946
+  }
+ },
+ "pending_confirmations": [
+  "Kestrel to confirm KCL-2026-118-R1 quantities for HUB-NW-05 in writing/ASN (R1 adds 12,273 units vs the notice; scenario S1 shows impact if it fails)",
+  "Kestrel to confirm whether ASNs to HUB-CE-06, HUB-NE-07, HUB-SE-08 (not listed in KCL-2026-118; 21,176 units due by 2026-11-01) are unaffected - informal email DOC-00996 warns of ~1/3 shortfall on frames and sensors",
+  "Expedite (needs buyer approval, not booked): Cobalt Manufacturing 2 frame quote DOC-00595 (349 units, USD 40, valid to 2026-11-05) and Ember Manufacturing 4 drive quote DOC-00328 (562 units, USD 18, valid to 2026-11-05) - confirm item mix, destination hubs and that delivery lands by 2026-11-01",
+  "Commercial to confirm the priority-one list: dim_customer tier P1 (49) plus amendments in force (Apex Labs 205, Apex Retail 183, Ember Retail 110); Ember Health 13 not P1 until 2026-12-02",
+  "Planning owner to approve replacing REL plan v3 (built on pre-notice ASN quantities; over-allocates 103,345 Kestrel units) - WIP v4 is a draft and was not used",
+  "Decide whether 625 P1 / 5,277 firm units with no inbound by 2026-11-01 are covered by intra-hub stock transfers (feasibility shows up to 564 P1 / 4,581 firm units; no lane/cost data in source)",
+  "Demand planning to review advisory BASE forecast (36% above history-based forecast, ~0 correlation with history); proposal uses the backtested history model instead",
+  "Decide whether tier-4 units (arrivals beyond need-by-week cover, pro rata to forecast) ship to sites now or are held at hub; 18,927 units have no carrying site with need and stay at hub"
+ ]
+}

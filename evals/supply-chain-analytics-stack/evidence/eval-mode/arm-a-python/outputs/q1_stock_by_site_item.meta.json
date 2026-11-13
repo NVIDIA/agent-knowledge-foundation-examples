@@ -1,0 +1,9 @@
+{
+ "file": "outputs/q1_stock_by_site_item.csv",
+ "rows": 9538,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.027,
+ "cpu_control": true,
+ "definition": "SOP-114 (DOC-00708): usable = inv_stat_cd 10; CS->EA via dim_item.case_qty; loc via site_alias",
+ "snapshot": "2026-10-26"
+}

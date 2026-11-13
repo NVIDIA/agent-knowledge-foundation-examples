@@ -1,0 +1,99 @@
+{
+  "backend": "networkx 3.6.1 (CPU analog of cuGraph)",
+  "directed": true,
+  "weighted": false,
+  "vertices": [
+    "vendor-a",
+    "hub",
+    "north",
+    "south",
+    "west"
+  ],
+  "edges": [
+    [
+      "vendor-a",
+      "hub"
+    ],
+    [
+      "hub",
+      "north"
+    ],
+    [
+      "hub",
+      "south"
+    ],
+    [
+      "hub",
+      "west"
+    ]
+  ],
+  "source_vertices": [
+    "vendor-a"
+  ],
+  "algorithms": [
+    "BFS shortest-path length",
+    "ancestors",
+    "all_simple_paths",
+    "node-removal reachability"
+  ],
+  "by_site": {
+    "north": {
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "hops_from_vendor": 2,
+      "paths": [
+        [
+          "vendor-a",
+          "hub",
+          "north"
+        ]
+      ],
+      "single_points_of_failure": [
+        "hub",
+        "vendor-a"
+      ],
+      "depends_on_disrupted_vendor": true,
+      "sole_source": true
+    },
+    "south": {
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "hops_from_vendor": 2,
+      "paths": [
+        [
+          "vendor-a",
+          "hub",
+          "south"
+        ]
+      ],
+      "single_points_of_failure": [
+        "hub",
+        "vendor-a"
+      ],
+      "depends_on_disrupted_vendor": true,
+      "sole_source": true
+    },
+    "west": {
+      "upstream_sources": [
+        "vendor-a"
+      ],
+      "hops_from_vendor": 2,
+      "paths": [
+        [
+          "vendor-a",
+          "hub",
+          "west"
+        ]
+      ],
+      "single_points_of_failure": [
+        "hub",
+        "vendor-a"
+      ],
+      "depends_on_disrupted_vendor": true,
+      "sole_source": true
+    }
+  },
+  "interpretation": "structural reachability only; not a flow, capacity or quantified loss"
+}

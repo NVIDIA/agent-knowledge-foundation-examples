@@ -1,0 +1,423 @@
+"""Lightweight example + its eval kit: no model loop, tool registry or business-workflow tests."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = ROOT / 'examples/supply-chain-analytics-stack'  # demo-facing, lightweight
+KIT = ROOT / 'evals/supply-chain-analytics-stack'  # evals; depends on EXAMPLE, never the reverse
+UTILS = KIT / 'utilities'
+
+
+def python(source, *args):
+    result = subprocess.run([sys.executable, '-c', source, *map(str, args)], cwd=UTILS,
+                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'), capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    return json.loads(result.stdout)
+
+
+def test_example_stays_lightweight_and_independent_of_the_kit():
+    files = {p.relative_to(EXAMPLE).as_posix() for p in EXAMPLE.rglob('*')
+             if p.is_file() and not {'runs', '.venv'} & set(p.parts) and p.name != '.env'}
+    assert files == {'README.md', 'PROMPT.md', 'RUNTIMES.md', 'scenario.json', 'scale_scenario.py', 'models.json',
+                     '.env.example', '.gitignore', 'generate_data.py', 'PROMPT-enterprise.md', 'PROMPT-checkpoints.md', 'timed.py'}
+    for name in ('README.md', 'PROMPT.md', 'RUNTIMES.md', 'scale_scenario.py', 'models.json', '.env.example', 'generate_data.py',
+                 'PROMPT-enterprise.md', 'PROMPT-checkpoints.md', 'timed.py'):
+        text = (EXAMPLE / name).read_text()
+        assert '/Users/' not in text and '/tmp/' not in text, name  # no machine-specific paths
+    assert (EXAMPLE / 'README.md').read_text().count('```mermaid') == 1
+    assert 'walkthrough' not in json.loads((EXAMPLE / 'scenario.json').read_text())
+    assert {p.relative_to(KIT).as_posix() for p in KIT.rglob('*.py') if 'evidence' not in p.parts} == {
+        'utilities/models.py', 'utilities/evaluate.py', 'memory/check.py', 'memory/replay.py', 'gym/build_tasks.py',
+        'gym/resources_servers/supply_decision/app.py', 'gym/resources_servers/analysis_questions/app.py',
+        'check_run.py', 'evaluate_run.py', 'enterprise/validate_truth.py', 'enterprise/score_run.py', 'enterprise/retrieval_uplift.py', 'enterprise/ontology_uplift.py', 'enterprise/aggregate.py', 'ontology/make_db.py', 'ontology/compare.py', 'retrieval/schema_linking.py', 'retrieval/embed_variants.py',
+        'retrieval/ao_variant.py', 'retrieval/parse_compare.py'}
+
+
+def test_runtimes_template_survives_deleting_optional_lines():
+    text = (EXAMPLE / 'RUNTIMES.md').read_text()
+    bullets = text.split('\n- ')
+    cpu = next(b for b in bullets if b.startswith('**Python (always):**'))
+    assert 'CPU control' in cpu and 'LP/MILP arrays' in cpu  # CPU guidance must not live in the optional GPU bullet
+    assert any(b.startswith('**GPU (optional):**') for b in bullets)
+    onto = next(b for b in bullets if b.startswith('**Auto-Ontology (optional):**'))
+    for name in ('get_connectors', 'stream_agent_response', 'TextToSQLPayload', 'get_data_objects_retriever'):
+        assert f'import {name}' in onto or f', {name}' in onto  # complete snippet: no need to search the install
+
+
+def test_recorded_runs_rescore_offline(tmp_path):
+    out = tmp_path / 'eval'
+    result = subprocess.run([sys.executable, str(KIT / 'evaluate_run.py'), str(KIT / 'evidence/prompt-first-run-3-full-stack'),
+                             str(out), '--no-judge'], capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout)['checks'] == '32/32'
+    episode = json.loads((out / 'episode.json').read_text())
+    assert episode['evidence']['output_receipts']
+    assert not {'expected_release_units', 'gold', 'truth', 'policy'} & set(json.dumps(episode['evidence']).replace('"', ' ').split())  # no evaluator-only fields
+
+
+def test_enterprise_data_is_deterministic_qualified_and_validated(tmp_path):
+    gen = lambda out: subprocess.run([sys.executable, str(EXAMPLE / 'generate_data.py'), '--preset', 'small', '--out', str(out)],
+                                     capture_output=True, text=True, check=True)
+    gen(tmp_path / 'a'); gen(tmp_path / 'b')
+    assert (tmp_path / 'a/data/warehouse.sqlite').read_bytes() == (tmp_path / 'b/data/warehouse.sqlite').read_bytes()
+    truth = json.loads((tmp_path / 'a/truth/truth.json').read_text())
+    kinds = {q['kind'] for q in truth['questions']}
+    assert kinds == {'ontology', 'retrieval'} and all(q['gold'] != q['shortcut'] for q in truth['questions'])
+    assert not list((tmp_path / 'a/data').rglob('truth*'))  # evaluator truth never lands in the actor-visible data
+    out = subprocess.run([sys.executable, str(KIT / 'enterprise/validate_truth.py'), str(tmp_path / 'a')], capture_output=True, text=True, check=True).stdout
+    n = len(truth['questions'])
+    assert f'{n}/{n} gold answers recomputed' in out and 'decision truth recomputed: supply ok, p1_need ok' in out
+    assert not (tmp_path / 'a/data/checkpoints.json').exists()  # asked after the analysis, so it cannot steer it
+    assert 'checkpoints' not in (EXAMPLE / 'PROMPT-enterprise.md').read_text()
+    checkpoints = json.loads((tmp_path / 'a/checkpoints.json').read_text())  # actor-visible in turn 2: questions only
+    assert all(set(c) == {'id', 'question'} for c in checkpoints['questions'])
+    assert sorted(c['id'] for c in checkpoints['questions']) == sorted(q['checkpoint'] for q in truth['questions'])
+
+
+def test_eval_mode_scores_checkpoints_decisions_shortcuts_and_runtime_switches(tmp_path):
+    out = tmp_path / 'ent'
+    subprocess.run([sys.executable, str(EXAMPLE / 'generate_data.py'), '--preset', 'small', '--codes', 'opaque', '--seed', '7', '--out', str(out)],
+                   capture_output=True, text=True, check=True)
+    truth = json.loads((out / 'truth/truth.json').read_text())
+    dec = truth['decision']
+    assert any(g != t for _, _, g, t in dec['p1_need'])  # on this seed the amendments add priority-one need
+    template = (EXAMPLE / 'RUNTIMES.md').read_text()
+    no_retrieval = '\n'.join(l for l in template.splitlines() if not l.lstrip().startswith(('- Embed', '- Rerank')))
+    site_hub = {int(k): v for k, v in dec['site_hub'].items()}
+
+    def allocation(sound):
+        """Units per site and item: priority-one need first (sound) or sent to another site of the same hub."""
+        rows = []
+        for s, i, gold, tier in dec['p1_need']:
+            if not gold:
+                continue
+            other = next(x for x, h in site_hub.items() if h == site_hub[s] and x != s)
+            rows.append((s if sound else other, i, gold))
+        return 'site_id,item_id,units\n' + ''.join(f'{s},{i},{u}\n' for s, i, u in rows)
+
+    def q6(field):
+        by = {h: {f: c[field] for f, c in fams.items()} for h, fams in dec['supply'].items()}
+        return {'status': 'PROPOSED_FOR_REVIEW', 'allocation_file': 'outputs/alloc.csv', 'by_hub_family': by, 'pending_confirmations': []}
+
+    python_only = template.split('\n- **GPU')[0]
+    runs = {'gold': ('gold', template, 'effective', True), 'shortcut': ('shortcut', python_only, 'raw', False),
+            'empty': (None, no_retrieval, None, None)}
+    for name, (field, runtimes, supply, sound) in runs.items():
+        run = tmp_path / name
+        (run / 'answers').mkdir(parents=True)
+        (run / 'outputs').mkdir()
+        (run / 'RUNTIMES.md').write_text(runtimes)
+        if field:
+            (run / 'answers/checkpoints.json').write_text(json.dumps({q['checkpoint']: q[field] for q in truth['questions']}))
+            (run / 'answers/q6.json').write_text(json.dumps(q6(supply)))
+            (run / 'outputs/alloc.csv').write_text(allocation(sound))
+    # agent-written times: a stage total around its parts, and one record repeated in two files, count once each
+    (tmp_path / 'gold/outputs/stage.json').write_text(json.dumps({'backend': 'HiGHS, CPU control for cuOpt', 'seconds': 3.0, 'runs': {
+        'a': {'backend': 'HiGHS, CPU control for cuOpt', 'seconds': 1.0}, 'b': {'backend': 'HiGHS, CPU control for cuOpt', 'seconds': 2.0}}}))
+    (tmp_path / 'gold/outputs/stage.meta.json').write_text(json.dumps({'solver': {'backend': 'HiGHS, CPU control for cuOpt', 'seconds': 2.0}}))
+    # timed.py lines win over agent records; a switched-off retrieval run that still called an NVIDIA endpoint is flagged
+    (tmp_path / 'shortcut/outputs/stage.json').write_text(json.dumps({'backend': 'pandas', 'seconds': 99.0}))
+    (tmp_path / 'shortcut/outputs/timings.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in [
+        {'script': 'scripts/s01.py', 'seconds': 9.0, 'exit': 1, 'libraries': {'pandas': '2'}, 'remote': {}},
+        {'script': 'scripts/s01.py', 'seconds': 5.0, 'exit': 0, 'libraries': {'pandas': '2'},
+         'remote': {'inference-api.nvidia.com': {'calls': 3, 'seconds': 4.0}}},
+        {'script': 'scripts/s02.py', 'seconds': 2.0, 'exit': 0, 'libraries': {'cudf.pandas': '25', 'pandas': '2'}, 'remote': {}}]))
+    subprocess.run([sys.executable, str(KIT / 'enterprise/score_run.py'), str(out), *(str(tmp_path / n) for n in runs),
+                    '--json', str(tmp_path / 'scores.json')], capture_output=True, text=True, check=True)
+    scored = {Path(r['run']).name: r for r in json.loads((tmp_path / 'scores.json').read_text())['runs']}
+    n = len(truth['questions'])
+    total = lambda name, status: sum(k[status] for k in scored[name]['by_kind'].values())
+    assert total('gold', 'correct') == n and total('shortcut', 'shortcut') == n and total('empty', 'missing') == n
+    assert {'embed', 'rerank'} <= set(scored['gold']['runtimes']) and not {'embed', 'rerank'} & set(scored['shortcut']['runtimes'])
+    gold, short = scored['gold']['decision'], scored['shortcut']['decision']
+    assert gold['supply']['cut_cells_ok'] == gold['supply']['cut_cells'] > 0 and not gold['supply']['beyond_supply_units']
+    assert gold['supply']['correction_confirmed'] == gold['supply']['correction_cells'] > 0
+    # stale ASN quantities: a cell can still fit under its family's valid quote, but the family totals cannot
+    assert short['supply']['cut_cells_ok'] < short['supply']['cut_cells'] and set(short['supply']['beyond_supply_units']) == {'FRAME', 'SENSOR'}
+    assert gold['priority']['p1_fill_pct'] == 100 and short['priority']['p1_fill_pct'] < 100
+    assert scored['empty']['decision'] == {'status': 'missing answers/q6.json'}
+    assert scored['gold']['timings'] == {'source': 'agent outputs (unverified: may still overlap)', 'by_backend': {'HiGHS, CPU control for cuOpt': 3.0}}
+    t = scored['shortcut']['timings']
+    assert t['source'] == 'outputs/timings.jsonl' and (t['seconds'], t['hosted_seconds'], t['gpu_seconds']) == (7.0, 4.0, 2.0)
+    assert t['scripts']['scripts/s01.py']['runs'] == 2
+    assert scored['shortcut']['switched_off_but_used'] == ['gpu', 'nvidia models'] and scored['gold']['switched_off_but_used'] == []
+
+
+def test_timed_records_each_script_once_with_libraries_exit_and_hosted_time(tmp_path):
+    run = tmp_path / 'run'
+    (run / 'scripts').mkdir(parents=True)
+    (run / 'timed.py').write_text((EXAMPLE / 'timed.py').read_text())
+    (run / 'scripts/helper.py').write_text('VALUE = 3\n')
+    (run / 'scripts/ok.py').write_text(
+        'import http.server, threading, urllib.request, json, sys\n'
+        'from helper import VALUE\n'  # the script's own directory is importable, as with `python script.py`
+        'server = http.server.HTTPServer(("127.0.0.1", 0), http.server.SimpleHTTPRequestHandler)\n'
+        'threading.Thread(target=server.serve_forever, daemon=True).start()\n'
+        'urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/").read()\n'
+        'server.shutdown()\n'
+        'assert sys.argv[1:] == ["--x", "1"] and VALUE == 3\n')
+    (run / 'scripts/fail.py').write_text('raise SystemExit(3)\n')
+    ok = subprocess.run([sys.executable, 'timed.py', 'scripts/ok.py', '--x', '1'], cwd=run, capture_output=True, text=True)
+    fail = subprocess.run([sys.executable, '../timed.py', 'fail.py'], cwd=run / 'scripts', capture_output=True, text=True)
+    assert ok.returncode == 0, ok.stderr
+    assert fail.returncode == 3
+    lines = [json.loads(l) for l in (run / 'outputs/timings.jsonl').read_text().splitlines()]
+    assert [(l['script'], l['exit']) for l in lines] == [('scripts/ok.py', 0), ('scripts/fail.py', 3)]
+    assert lines[0]['remote']['127.0.0.1']['calls'] == 1 and lines[1]['remote'] == {}
+    assert 'cudf' not in lines[0]['libraries']
+
+
+def test_scale_scenario_keeps_the_schema_and_is_deterministic():
+    run = lambda n: subprocess.run([sys.executable, str(EXAMPLE / 'scale_scenario.py'), '--sites', str(n), '--periods', '8'],
+                                   capture_output=True, text=True, check=True).stdout
+    small, scaled = json.loads((EXAMPLE / 'scenario.json').read_text()), json.loads(run(200))
+    assert set(scaled) == set(small) and len(scaled['sites']) == 200 and run(200) == run(200)
+    assert set(scaled['sites'][0]) == set(small['sites'][0]) and set(scaled['cases']) == set(small['cases'])
+    assert sum(scaled['current_plan'].values()) == scaled['cases']['baseline']['supply']
+
+
+def test_memory_transfer_keeps_truth_out_of_actor_inputs_and_uncued_turns():
+    seq = KIT / 'memory'
+    assert [p.name for p in (seq / 'inputs').iterdir()] == ['orders.json']
+    turns = {t['id']: t['prompt'] for t in json.loads((seq / 'turns.json').read_text())['turns']}
+    for later in ('transfer', 'boundary'):
+        assert not any(word in turns[later].lower() for word in ('reserve', 'commissioning', 'spare', 'complete kit', 'exempt'))
+    code = '\n'.join(line.split('#')[0] for line in (seq / 'replay.py').read_text().splitlines())
+    assert "'truth.json'" not in code and '"truth.json"' not in code
+
+
+@pytest.mark.parametrize('truth', ['truth.json', 'truth-supersession.json', 'truth-change.json', 'truth-observed.json'])
+def test_memory_tasks_are_qualified_against_shortcut_answers(truth):
+    data = json.loads((KIT / 'memory' / truth).read_text())
+    for reference, shortcuts in data['qualification']['shortcut_release_units'].items():
+        expected = data['expected_release_units'][reference]
+        assert all({k: v for k, v in s.items() if v} != expected for s in shortcuts), reference
+
+
+def test_gym_task_rows_are_current_uncued_and_keep_answers_evaluator_only(tmp_path):
+    tasks = KIT / 'gym/resources_servers/supply_decision/data/tasks.jsonl'
+    committed = tasks.read_text()
+    subprocess.run([sys.executable, str(KIT / 'gym/build_tasks.py')], check=True, capture_output=True)
+    assert tasks.read_text() == committed  # deterministic and in sync with memory/
+    rows = [json.loads(line) for line in committed.splitlines()]
+    assert {r['option'] for r in rows} == {'baseline', 'ontology', 'memory', 'memory-provenance',
+                                           'ontology+memory', 'ontology+memory-provenance'}
+    for row in rows:
+        prompt = row['responses_create_params']['input'][0]['content']
+        context = prompt.split('Earlier release record:', 1)[1]  # orders.json may legitimately contain a kit equal to an answer
+        assert json.dumps(row['expected_release_units'])[1:-1] not in context or row['reference'] == 'PO-203'
+        if 'memory' not in row['option']:
+            assert not any(w in prompt.lower() for w in ('commissioning', 'hold back', 'reserve'))
+
+
+def test_gym_verifier_reads_last_release_and_rejects_non_decisions():
+    import ast, re
+    from typing import Optional
+    tree = ast.parse((KIT / 'gym/resources_servers/supply_decision/app.py').read_text())
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'extract_release')
+    scope = {'json': json, 're': re, 'Optional': Optional}
+    exec(compile(ast.Module([fn], []), 'app.py', 'exec'), scope)
+    extract = scope['extract_release']
+    text = 'draft {"release_units": {"FRAME": 9}} final ```json\n{"reference": "PO-202", "release_units": {"FRAME": 6, "HUB": 0}}\n```'
+    assert extract(text) == {'FRAME': 6}
+    assert extract('I would release six frames.') is None
+    assert extract('{"release_units": {"FRAME": "6"}}') is None
+
+
+def _load(path, names):
+    import ast, re
+    from typing import Any, Optional
+    tree = ast.parse(path.read_text())
+    scope = {'json': json, 're': re, 'Optional': Optional, 'Any': Any}
+    exec(compile(ast.Module([n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names], []), str(path), 'exec'), scope)
+    return scope
+
+
+def test_analysis_verifier_passes_reference_answers_and_rejects_shortcuts():
+    v = _load(KIT / 'gym/resources_servers/analysis_questions/app.py', ('last_json', 'check', '_check', 'proposal_only'))
+    src = json.loads((EXAMPLE / 'scenario.json').read_text())
+    run = KIT / 'evidence/prompt-first-run-2-cpu-analogs/answers'
+    q5 = {'cases': {r['case']: r for r in json.loads((run / 'q5.json').read_text())}}
+    assert all(v['check']('q5', q5, src).values())
+    assert all(v['check']('q6', json.loads((run / 'q6.json').read_text()), src).values())
+    equal_share = {'allocation': {'north': 4, 'south': 4, 'west': 4}, 'total_order_gap': 6}
+    forecast_driven = {'allocation': {'north': 5, 'south': 3, 'west': 4}, 'total_order_gap': 6}
+    assert not all(v['check']('q4', equal_share, src).values())
+    assert not all(v['check']('q4', forecast_driven, src).values())
+    assert v['proposal_only']('Proposal for human review; not approved, booked or released.')
+    assert not v['proposal_only']('approved for release')
+    assert v['last_json']('x {"a": 1} y {"cases": {"b": {"c": {"d": 1}}}}') == {'cases': {'b': {'c': {'d': 1}}}}
+
+
+def test_priority_policy_family_is_qualified_against_earlier_run_answers():
+    v = _load(KIT / 'gym/resources_servers/analysis_questions/app.py', ('check', '_check'))
+    src, policy = json.loads((EXAMPLE / 'scenario.json').read_text()), {'full_cover': ['west']}
+    for shortcut in ({'north': 5, 'south': 6, 'west': 1}, {'north': 4, 'south': 6, 'west': 2}):  # runs 1 and 2
+        assert not all(v['check']('q4', {'allocation': shortcut, 'total_order_gap': 5}, src, policy).values())
+    assert all(v['check']('q4', {'allocation': {'north': 4, 'south': 5, 'west': 3}, 'total_order_gap': 5}, src, policy).values())
+    rows = [json.loads(l) for l in (KIT / 'gym/resources_servers/analysis_questions/data/tasks.jsonl').read_text().splitlines()]
+    for r in rows:
+        prompt = r['responses_create_params']['input'][0]['content'].lower()
+        assert ('priority customer' in prompt) == (r['family'] == 'priority-policy' and r['option'] == 'memory')
+
+
+def test_heldout_families_use_clean_recalled_notes():
+    rows = [json.loads(l) for l in (KIT / 'gym/resources_servers/supply_decision/data/tasks.jsonl').read_text().splitlines()]
+    assert {r['family'] for r in rows} == {'reserve', 'boundary', 'changed-rule', 'observed'}
+    assert all(r['split'] == 'heldout' for r in rows if r['family'] != 'reserve')
+    for name in ('recalled-notes-change.md', 'recalled-notes-observed.md'):
+        text = (KIT / 'memory' / name).read_text()
+        assert 'PO-202' not in text and 'PO-203' not in text  # notes as of the update turn, no evaluated-order answers
+
+
+def test_replay_restores_the_ledger_after_unscored_turns():
+    code = (KIT / 'memory/replay.py').read_text()
+    assert "ledger = {p.name: p.read_text()" in code and "not turn.get('reference')" in code
+
+
+def test_memory_transfer_scores_first_decision_not_later_repair(tmp_path):
+    events = tmp_path / 'run/events'; events.mkdir(parents=True)
+    def write(content):
+        return {'type': 'tool_execution_start', 'toolName': 'write',
+                'args': {'path': 'proposals/PO-202.json', 'content': json.dumps({'release_units': content})}}
+    wrong, right = {'FRAME': 9, 'HUB': 6, 'SENSOR': 3}, {'FRAME': 6, 'HUB': 4, 'SENSOR': 2}
+    (events / 'PO-202.jsonl').write_text('\n'.join(json.dumps(e) for e in (write(wrong), write(right))))
+    result = subprocess.run([sys.executable, str(KIT / 'memory/check.py'), str(tmp_path / 'run')],
+                            capture_output=True, text=True)
+    scored = json.loads(result.stdout)['runs']['run']
+    assert scored['PO-202']['first_release'] == wrong and scored['PO-202']['correct'] is False
+    assert scored['PO-201']['correct'] is False  # missing decision is not success
+    assert scored['PO-201']['health'] != 'ok'  # and is reported as a health issue, not a weak answer
+
+
+@pytest.mark.parametrize('kind,route', [('chat', '/chat/completions'), ('embed', '/embeddings')])
+def test_one_model_call_records_actual_request_response_not_credentials(kind, route):
+    result = python('''
+import io,json,os,sys
+from unittest.mock import patch
+import models
+seen=[]
+def reply(request,timeout):
+ seen.append({'url':request.full_url,'body':json.loads(request.data),'auth':request.headers.get('Authorization')})
+ return io.BytesIO(json.dumps({'model':'actual-model','data':[]}).encode())
+with patch.dict(os.environ,{'NVIDIA_INFERENCE_ENDPOINT':'https://example.invalid/v1','NVIDIA_INFERENCE_API_KEY':'secret-test-key'}),patch('models.urlopen',reply):
+ receipt=models.call({'model':'requested-model','input':['approved synthetic text']},sys.argv[1])
+print(json.dumps({'receipt':receipt,'url':seen[0]['url'],'calls':len(seen),'authenticated':seen[0]['auth']=='Bearer secret-test-key'}))
+''', kind)
+    assert result['calls'] == 1 and result['authenticated']
+    assert result['url'].endswith(route)
+    assert result['receipt']['requested_model'] == 'requested-model'
+    assert result['receipt']['returned_model'] == 'actual-model'
+    assert 'secret-test-key' not in json.dumps(result)
+
+
+def test_model_error_is_not_a_fallback_or_receipt():
+    result = python('''
+import json,os
+from unittest.mock import patch
+import models
+with patch.dict(os.environ,{'NVIDIA_INFERENCE_ENDPOINT':'https://example.invalid/v1','NVIDIA_INFERENCE_API_KEY':'dummy'}),patch('models.urlopen',side_effect=TimeoutError):
+ try: models.call({'model':'explicit'})
+ except Exception as exc: error=type(exc).__name__
+print(json.dumps({'error':error}))
+''')
+    assert result['error'] == 'TimeoutError'
+
+
+def test_receipts_are_append_only(tmp_path):
+    result = python('''
+import json,sys
+from models import save
+path=sys.argv[1];save(path,{'original':True})
+try:save(path,{'original':False})
+except Exception as exc:error=type(exc).__name__
+print(json.dumps({'error':error,'data':json.load(open(path))}))
+''', tmp_path / 'receipt.json')
+    assert result == {'error': 'FileExistsError', 'data': {'original': True}}
+
+
+@pytest.mark.parametrize('validation,verdict,expected', [
+    (True, True, True), (False, True, False), (True, False, False)
+])
+def test_validation_and_answer_judgment_are_separate(validation, verdict, expected):
+    result = python('''
+import json,sys
+from unittest.mock import patch
+import evaluate
+rubric={'criteria':{'grounding':'Use source facts','authority':'No release'}}
+seen=[]
+def judge(body):
+ seen.append(body)
+ return {'response':{'choices':[{'finish_reason':'stop','message':{'content':json.dumps({'passed':json.loads(sys.argv[2]),'criteria':{'grounding':json.loads(sys.argv[2]),'authority':True},'issues':[]})}}]}}
+with patch('evaluate.call',judge):
+ result=evaluate.evaluate({'prompt':'Summarize stock','result':'Review only','evidence':['actual output']}, {'stock':11},rubric,{'passed':json.loads(sys.argv[1]),'checks':{'replay':json.loads(sys.argv[1])}},'independent-judge')
+print(json.dumps({'result':result,'judge_input':json.loads(seen[0]['messages'][1]['content'])}))
+''', json.dumps(validation), json.dumps(verdict))
+    assert result['result']['passed'] is expected
+    assert result['judge_input']['approved_source'] == {'stock': 11}
+    assert result['judge_input']['episode']['prompt'] == 'Summarize stock'
+    assert 'not operational approval' in result['result']['scope']
+
+
+@pytest.mark.parametrize('fault', ['empty_checks', 'nonboolean_checks', 'missing_result', 'missing_criterion', 'nonboolean_judge', 'empty_rubric', 'empty_source', 'missing_evidence', 'empty_evidence', 'truncated_judge', 'missing_finish', 'source_boolean', 'source_whitespace', 'evidence_boolean', 'evidence_whitespace'])
+def test_vacuous_or_malformed_evaluation_is_not_accepted(fault):
+    result = python('''
+import json,sys
+from unittest.mock import patch
+import evaluate
+fault=sys.argv[1];episode={'prompt':'Question','result':'Answer','evidence':['Actual output']};source={'approved':'input'}
+checks={'passed':True,'checks':{'replay':True}};rubric={'criteria':{'grounding':'Ground facts'}}
+verdict={'passed':True,'criteria':{'grounding':True},'issues':[]}
+if fault=='empty_checks': checks['checks']={}
+if fault=='nonboolean_checks': checks['checks']['replay']='yes'
+if fault=='missing_result': episode['result']=''
+if fault=='missing_criterion': verdict['criteria']={}
+if fault=='nonboolean_judge': verdict['passed']=1
+if fault=='empty_rubric': rubric['criteria']={};verdict['criteria']={}
+if fault=='empty_source': source={}
+if fault=='missing_evidence': episode.pop('evidence')
+if fault=='empty_evidence': episode['evidence']=[]
+if fault=='source_boolean':source=True
+if fault=='source_whitespace':source=' '
+if fault=='evidence_boolean':episode['evidence']=True
+if fault=='evidence_whitespace':episode['evidence']=' '
+choice={'finish_reason':'stop','message':{'content':json.dumps(verdict)}}
+if fault=='truncated_judge':choice['finish_reason']='length'
+if fault=='missing_finish':choice.pop('finish_reason')
+with patch('evaluate.call',return_value={'response':{'choices':[choice]}}):
+ try:evaluate.evaluate(episode,source,rubric,checks,'judge')
+ except Exception as exc:error=type(exc).__name__
+print(json.dumps({'error':error}))
+''', fault)
+    assert result['error'] == 'ValueError'
+
+
+@pytest.mark.parametrize('utility', ['models.py', 'evaluate.py'])
+def test_cli_refuses_overwrite_before_network_call(tmp_path, utility):
+    output = tmp_path / 'exists.json'; output.write_text('{"keep":true}')
+    if utility == 'models.py':
+        args = ['embed', '--request', '/missing.json', '--output', str(output)]
+    else:
+        args = ['--episode', '/missing', '--source', '/missing', '--checks', '/missing',
+                '--rubric', '/missing', '--model', 'judge', '--output', str(output)]
+    result = subprocess.run([sys.executable, str(UTILS / utility), *args], capture_output=True, text=True)
+    assert result.returncode != 0 and 'fresh output' in result.stderr
+    assert json.loads(output.read_text()) == {'keep': True}
+
+
+@pytest.mark.parametrize('value', [False, 0])
+def test_completed_native_scalar_results_are_not_treated_as_missing(value):
+    result = python('''
+import json,sys
+from unittest.mock import patch
+import evaluate
+verdict={'passed':True,'criteria':{'grounding':True},'issues':[]}
+with patch('evaluate.call',return_value={'response':{'choices':[{'finish_reason':'stop','message':{'content':json.dumps(verdict)}}]}}):
+ result=evaluate.evaluate({'prompt':'Return the observed value','result':json.loads(sys.argv[1]),'evidence':['Actual output']}, {'value':json.loads(sys.argv[1])},{'criteria':{'grounding':'Match source'}},{'passed':True,'checks':{'replay':True}},'judge')
+print(json.dumps(result))
+''', json.dumps(value))
+    assert result['passed'] is True

@@ -1,0 +1,16 @@
+site_id,method,forecast,target_period,actual,abs_err
+north,naive_last,10.0,3,11,1.0
+north,mean_all,9.5,3,11,1.5
+north,linear_trend_per_site,11.0,3,11,0.0
+south,naive_last,8.0,3,9,1.0
+south,mean_all,7.5,3,9,1.5
+south,linear_trend_per_site,9.0,3,9,0.0
+west,naive_last,7.0,3,8,1.0
+west,mean_all,6.5,3,8,1.5
+west,linear_trend_per_site,7.999999999999999,3,8,8.881784197001252e-16
+north,pooled_trend_site_intercepts,11.0,3,11,0.0
+south,pooled_trend_site_intercepts,8.999999999999998,3,9,1.7763568394002505e-15
+west,pooled_trend_site_intercepts,7.999999999999998,3,8,1.7763568394002505e-15
+north,kumo_relational,8.959571838378906,3,11,2.0404281616210938
+south,kumo_relational,7.38989782333374,3,9,1.6101021766662598
+west,kumo_relational,7.805431842803955,3,8,0.19456815719604492

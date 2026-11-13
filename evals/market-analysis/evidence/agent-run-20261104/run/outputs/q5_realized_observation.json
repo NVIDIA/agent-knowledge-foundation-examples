@@ -1,0 +1,17 @@
+{
+  "note": "Realized adjusted-close return 2026-08-24 -> 2026-08-31 (five sessions), computed after the prediction for context only; 12 outcomes in one week is not an accuracy test.",
+  "realized_return_5": {
+    "CLAE": -0.018099,
+    "CLOS": -0.121771,
+    "GIOR": 0.010841,
+    "GIST": -0.069749,
+    "HARE": 0.069572,
+    "KASI": -0.14257,
+    "PEAX": 0.24341,
+    "PRAL": -0.039533,
+    "SOUS": 0.026451,
+    "STIO": -0.037488,
+    "TISL": -0.021599,
+    "VIAS": -0.042743
+  }
+}

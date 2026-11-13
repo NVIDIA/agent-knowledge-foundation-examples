@@ -1,0 +1,169 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.2878,
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status_cd": "REL",
+  "created_ts": "2026-10-23T16:30"
+ },
+ "other_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 2,
+   "version": 3,
+   "status_cd": "REL",
+   "created_ts": "2026-10-23T16:30"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "plan_totals": [
+  {
+   "plan_id": 1,
+   "u": 427340,
+   "n": 3328
+  },
+  {
+   "plan_id": 2,
+   "u": 475342,
+   "n": 3328
+  },
+  {
+   "plan_id": 3,
+   "u": 522397,
+   "n": 3328
+  }
+ ],
+ "rule": {
+  "hub_items_with_plan": 1068,
+  "plan_total_equals_original_asn_qty": 1.0,
+  "equal_split_within_1_unit_across_all_carrying_sites": 1.0,
+  "inferred_rule": "each hub's ASN quantity arriving by 2026-11-01, as recorded before the supplier notice, split equally (remainder to lowest site ids) across every site in the hub that carries the item; ignores stock, firm orders and priority",
+  "asns_by_cutoff_without_plan_lines": 50,
+  "their_units_planning": 18623,
+  "their_hub_items_have_carrying_sites": 0
+ },
+ "coverage": {
+  "plan_as_released (assumes original ASN qty arrives)": {
+   "allocated_units": 475342,
+   "firm_due_units": 32664,
+   "covered_units": 27307,
+   "coverage_pct": 83.6,
+   "short_units": 5357,
+   "site_items_short": 181,
+   "sites_short": 83,
+   "p1_due": 4102,
+   "p1_covered": 3477,
+   "p1_short_units": 625,
+   "units_to_site_items_with_no_firm_due": 437898
+  },
+  "same rule re-run on supplier-revised arrivals": {
+   "allocated_units": 371997,
+   "firm_due_units": 32664,
+   "covered_units": 27302,
+   "coverage_pct": 83.58,
+   "short_units": 5362,
+   "site_items_short": 183,
+   "sites_short": 83,
+   "p1_due": 4102,
+   "p1_covered": 3477,
+   "p1_short_units": 625,
+   "units_to_site_items_with_no_firm_due": 342235
+  },
+  "stock_only (no allocation)": {
+   "covered_units": 24608,
+   "coverage_pct": 75.34,
+   "short_units": 8056,
+   "site_items_short": 267
+  },
+  "plan_exceeds_revised_arrivals": {
+   "hub_items": 475,
+   "units": 103345,
+   "all_kestrel": true
+  }
+ },
+ "by_family": [
+  {
+   "family_cd": "CABLE",
+   "plan_alloc": 25574,
+   "firm_due": 4513,
+   "covered_plan": 3315,
+   "covered_revised": 3315,
+   "cov_pct_plan": 73.45,
+   "cov_pct_revised": 73.45
+  },
+  {
+   "family_cd": "CTRL",
+   "plan_alloc": 28712,
+   "firm_due": 4673,
+   "covered_plan": 3948,
+   "covered_revised": 3948,
+   "cov_pct_plan": 84.49,
+   "cov_pct_revised": 84.49
+  },
+  {
+   "family_cd": "DRIVE",
+   "plan_alloc": 27285,
+   "firm_due": 3534,
+   "covered_plan": 2628,
+   "covered_revised": 2628,
+   "cov_pct_plan": 74.36,
+   "cov_pct_revised": 74.36
+  },
+  {
+   "family_cd": "FRAME",
+   "plan_alloc": 157267,
+   "firm_due": 4293,
+   "covered_plan": 3836,
+   "covered_revised": 3835,
+   "cov_pct_plan": 89.35,
+   "cov_pct_revised": 89.33
+  },
+  {
+   "family_cd": "HUB",
+   "plan_alloc": 31080,
+   "firm_due": 3954,
+   "covered_plan": 3424,
+   "covered_revised": 3424,
+   "cov_pct_plan": 86.6,
+   "cov_pct_revised": 86.6
+  },
+  {
+   "family_cd": "MOUNT",
+   "plan_alloc": 23184,
+   "firm_due": 3743,
+   "covered_plan": 3140,
+   "covered_revised": 3140,
+   "cov_pct_plan": 83.89,
+   "cov_pct_revised": 83.89
+  },
+  {
+   "family_cd": "PANEL",
+   "plan_alloc": 32919,
+   "firm_due": 3892,
+   "covered_plan": 3126,
+   "covered_revised": 3126,
+   "cov_pct_plan": 80.32,
+   "cov_pct_revised": 80.32
+  },
+  {
+   "family_cd": "SENSOR",
+   "plan_alloc": 149321,
+   "firm_due": 4062,
+   "covered_plan": 3890,
+   "covered_revised": 3886,
+   "cov_pct_plan": 95.77,
+   "cov_pct_revised": 95.67
+  }
+ ]
+}

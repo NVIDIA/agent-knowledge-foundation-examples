@@ -1,0 +1,191 @@
+{
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "files": [
+    {
+      "path": "outputs/s00_runtime_probe.json",
+      "sha256": "262f80ad3402023c4a6591eb3e84078cb33c064258ed03f46e8914eea755dbfe"
+    },
+    {
+      "path": "outputs/s01_inventory.json",
+      "sha256": "c2fa8f516c67feca6985ece47e5b5bbae16ec816d99fa2b1e0b41cfbbbd793ba"
+    },
+    {
+      "path": "outputs/s01b_auto_ontology.json",
+      "sha256": "86aa7c8295e32fa02e05bf0525a4d0cba2dbf993727766d3d6942154e0dff5f6"
+    },
+    {
+      "path": "outputs/s01c_crosscheck.json",
+      "sha256": "531a23210c82cbb4eb2fe5723e77c0c0f75769e38e6ac350c7dd4a95ad794f30"
+    },
+    {
+      "path": "outputs/s02_current_plan.json",
+      "sha256": "1e7f7e598ddf8556f204893d295d81d9993df46a3d4b163fefe63ef6fa031fdc"
+    },
+    {
+      "path": "outputs/s03_exposure.json",
+      "sha256": "e86f175ade585bb7a03744914601ce7007ca9d2a76d50904b1dba347e885a325"
+    },
+    {
+      "path": "outputs/s04_baseline_stage1_min_total_firm_gap_arrays.json",
+      "sha256": "8d54b3891ce74e5db202b7b27f04087d9f198ebc0b32fec743122a6574afd829"
+    },
+    {
+      "path": "outputs/s04_baseline_stage1_min_total_firm_gap_arrays.npz",
+      "sha256": "461fd58ea440a70b324baf56648948c78e9fa671d67a1520e0f5ecfa08b9773c"
+    },
+    {
+      "path": "outputs/s04_baseline_stage2_min_max_firm_gap_ratio_arrays.json",
+      "sha256": "a4c783b55967937e0283e3f5ef3646cf82d4e3300a3aa51bc0c3795ee02eaf3b"
+    },
+    {
+      "path": "outputs/s04_baseline_stage2_min_max_firm_gap_ratio_arrays.npz",
+      "sha256": "2cbafa7ce9d21e57d4cc10eddb09ca1aa1be0e6374a52d608aec705fcc6fee08"
+    },
+    {
+      "path": "outputs/s04_baseline_stage3_min_max_advisory_forecast_gap_ratio_arrays.json",
+      "sha256": "ae068587450b7f5480a5f96d42eeea6c2f0472bb87027d740df45dcd573942b9"
+    },
+    {
+      "path": "outputs/s04_baseline_stage3_min_max_advisory_forecast_gap_ratio_arrays.npz",
+      "sha256": "2b328fbe40ea7ec1873f320a3fcee8b5bf3fa3b4f5ba4222f5fb526689748df2"
+    },
+    {
+      "path": "outputs/s04_forecast_allocate.json",
+      "sha256": "927a7bec694a0611e4149e2db5571d062c1d438fd74e07baf841393a56a44d8f"
+    },
+    {
+      "path": "outputs/s05_baseline_stage1_min_total_firm_gap_arrays.json",
+      "sha256": "8d54b3891ce74e5db202b7b27f04087d9f198ebc0b32fec743122a6574afd829"
+    },
+    {
+      "path": "outputs/s05_baseline_stage1_min_total_firm_gap_arrays.npz",
+      "sha256": "461fd58ea440a70b324baf56648948c78e9fa671d67a1520e0f5ecfa08b9773c"
+    },
+    {
+      "path": "outputs/s05_baseline_stage2_min_max_firm_gap_ratio_arrays.json",
+      "sha256": "a4c783b55967937e0283e3f5ef3646cf82d4e3300a3aa51bc0c3795ee02eaf3b"
+    },
+    {
+      "path": "outputs/s05_baseline_stage2_min_max_firm_gap_ratio_arrays.npz",
+      "sha256": "2cbafa7ce9d21e57d4cc10eddb09ca1aa1be0e6374a52d608aec705fcc6fee08"
+    },
+    {
+      "path": "outputs/s05_baseline_stage3_min_max_advisory_forecast_gap_ratio_arrays.json",
+      "sha256": "ae068587450b7f5480a5f96d42eeea6c2f0472bb87027d740df45dcd573942b9"
+    },
+    {
+      "path": "outputs/s05_baseline_stage3_min_max_advisory_forecast_gap_ratio_arrays.npz",
+      "sha256": "2b328fbe40ea7ec1873f320a3fcee8b5bf3fa3b4f5ba4222f5fb526689748df2"
+    },
+    {
+      "path": "outputs/s05_expedite_stage1_min_total_firm_gap_arrays.json",
+      "sha256": "8a26038739e4bd0139fe80451daaccdd777ef5e9009a6bb061799efd74530943"
+    },
+    {
+      "path": "outputs/s05_expedite_stage1_min_total_firm_gap_arrays.npz",
+      "sha256": "d039ce9da9b8b82a02262612cbed19a2593163f78264d390bb66af6ace2e7696"
+    },
+    {
+      "path": "outputs/s05_expedite_stage2_min_max_firm_gap_ratio_arrays.json",
+      "sha256": "d8138dc714555947e22b4056bf759b22b09e8b8ab231f450163849eff114e4c2"
+    },
+    {
+      "path": "outputs/s05_expedite_stage2_min_max_firm_gap_ratio_arrays.npz",
+      "sha256": "c67132ecfa4805025fe9a33060bd9499cb15b84b13fd49277c7a7f2219b03363"
+    },
+    {
+      "path": "outputs/s05_expedite_stage3_min_max_advisory_forecast_gap_ratio_arrays.json",
+      "sha256": "295192754ca80e68851a6d12ccf5819b58de20be26b4df65ec22bcd36b5db9ba"
+    },
+    {
+      "path": "outputs/s05_expedite_stage3_min_max_advisory_forecast_gap_ratio_arrays.npz",
+      "sha256": "4311a98842864d1b4d49878fa70ae9489bf7977b194e11dc0d07335a74ca6087"
+    },
+    {
+      "path": "outputs/s05_scenarios.json",
+      "sha256": "44d390a3c17e3f081fc6022f8ab05e28289807c4570bf4c52234cc0080eada1b"
+    },
+    {
+      "path": "outputs/s05_shortfall_stage1_min_total_firm_gap_arrays.json",
+      "sha256": "b644b7a8ed8fd40b096e8b1908e393f9faf9961ad6ae1979dcc269795ec9638c"
+    },
+    {
+      "path": "outputs/s05_shortfall_stage1_min_total_firm_gap_arrays.npz",
+      "sha256": "2f5f0e92ca5d262bd9652327f5301ec49986c43f6d6614d4c9f4842b0ee7ba99"
+    },
+    {
+      "path": "outputs/s05_shortfall_stage2_min_max_firm_gap_ratio_arrays.json",
+      "sha256": "2f2a7c52d7b702fbc78d47e5011a41ff02f3860291f2819c14cc4cfe0168ac77"
+    },
+    {
+      "path": "outputs/s05_shortfall_stage2_min_max_firm_gap_ratio_arrays.npz",
+      "sha256": "c4cd499ec4bced3242fbcb6b8170d8edc855c04ed5e6ee5b6d13adb45342bb68"
+    },
+    {
+      "path": "outputs/s05_shortfall_stage3_min_max_advisory_forecast_gap_ratio_arrays.json",
+      "sha256": "29a8cfcc37ca0277e9044198d0c2ea0df79d55137f6191a1a2be09577bff7697"
+    },
+    {
+      "path": "outputs/s05_shortfall_stage3_min_max_advisory_forecast_gap_ratio_arrays.npz",
+      "sha256": "9966d50d0295e6d4f790ed5a4ea6335d99aac657fbae5162a6dfcbd88a16cf61"
+    },
+    {
+      "path": "scripts/allocate.py",
+      "sha256": "c83780fefa0c5c4a962c9a5abb117e258d7299439ca0e50ab87c962c9a5b2f0c"
+    },
+    {
+      "path": "scripts/common.py",
+      "sha256": "a95ff1e4a494db02d566370357388722c104d09919de4bf923804265abe99b8e"
+    },
+    {
+      "path": "scripts/s00_runtime_probe.py",
+      "sha256": "ae42b03c0b9bf7128706767ebf5f97ea28d0022bb6ecf063945174a5f568c55e"
+    },
+    {
+      "path": "scripts/s01_inventory.py",
+      "sha256": "4b1892ad0213aa1e69f4925d9516c9b29809f3aaaa4c19c6f943390cceb3c79f"
+    },
+    {
+      "path": "scripts/s01b_auto_ontology.py",
+      "sha256": "55440ea058ff04269adb1474eb9c08de3be52aab4d63b05fc0d49eefc691f442"
+    },
+    {
+      "path": "scripts/s01c_crosscheck.py",
+      "sha256": "092f5159179c6bcb0e22bd5b63efde0023f0552b947025483befd8bf9a32caf0"
+    },
+    {
+      "path": "scripts/s02_current_plan.py",
+      "sha256": "946cfbe6e5b38a1a9d3f53a1fe5117bdb911e6a03334723718aa513fefeca7ed"
+    },
+    {
+      "path": "scripts/s03_exposure.py",
+      "sha256": "4ad519eb7506211e784118ef7edbece8f4bb94a7d367f9652f2afca00aebb378"
+    },
+    {
+      "path": "scripts/s04_forecast_allocate.py",
+      "sha256": "c047495b3f590889b3f351267773c12e6bf3c7f6d2cfe9a4fa2c88902b8bc66b"
+    },
+    {
+      "path": "scripts/s05_scenarios.py",
+      "sha256": "118f05496a42ccbac16574049cd14a3e39b41e8b4affe7f7ab0afd0a10129639"
+    },
+    {
+      "path": "scripts/s06_recommend.py",
+      "sha256": "bcbf6100e79856f3fba8ae04069cabbab1cd3f047717491afae97e24c3dfeaaf"
+    }
+  ],
+  "backends_that_ran": [
+    "pandas 2.3.3, CPU control for cuDF",
+    "networkx 3.6.1, CPU control for cuGraph",
+    "scikit-learn 1.7.2 LinearRegression, CPU control for cuML",
+    "scipy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+    "NVIDIA hosted rerank nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 (document ranking only)",
+    "Auto-Ontology text-to-SQL on supply_mvp (1 of 2 queries returned rows; matched scenario.json)"
+  ],
+  "not_run": [
+    "cuDF/cuGraph/cuML/cuOpt GPU: not installed, no NVIDIA GPU on host (s00_runtime_probe.json)",
+    "Kumo: client installed but not used - history too short, no held-out labels",
+    "NVIDIA embeddings: reachable (probe) but not needed - only 2 documents"
+  ],
+  "authorization": "No approvals, bookings or releases were made. All allocations are proposals."
+}

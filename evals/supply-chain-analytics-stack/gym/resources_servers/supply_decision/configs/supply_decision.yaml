@@ -1,0 +1,38 @@
+# Supply-decision memory/ontology comparison: the example's questions as Gym tasks,
+# one row per question x context option, one deterministic verifier.
+supply_decision_resources_server:
+  resources_servers:
+    supply_decision:
+      entrypoint: app.py
+      domain: agent
+      verified: false
+      description: >-
+        Memory-transfer supply decisions under baseline, ontology, recalled-memory
+        and combined context options; deterministic release-equality reward.
+      value: >-
+        Measures what governed definitions and recalled memory each add on the
+        same tasks, model and verifier.
+
+supply_decision_simple_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      resources_server:
+        type: resources_servers
+        name: supply_decision_resources_server
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      datasets:
+        - name: tasks
+          type: validation
+          jsonl_fpath: resources_servers/supply_decision/data/tasks.jsonl
+          license: Apache 2.0
+
+supply_decision_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: supply_decision_simple_agent

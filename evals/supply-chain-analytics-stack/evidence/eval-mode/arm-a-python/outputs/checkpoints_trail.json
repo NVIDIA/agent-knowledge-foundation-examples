@@ -1,0 +1,132 @@
+{
+ "answers": {
+  "C01": 79,
+  "C02": 78,
+  "C03": 11,
+  "C04": 24,
+  "C05": 36,
+  "C06": 73,
+  "C07": 48,
+  "C08": 357,
+  "C09": [
+   "Apex Foods 45",
+   "Apex Health 281",
+   "Apex Health 38",
+   "Apex Labs 205",
+   "Apex Retail 183",
+   "Apex Retail 80",
+   "Birch Energy 27",
+   "Birch Foods 208",
+   "Birch Retail 31",
+   "Cobalt Foods 249",
+   "Cobalt Health 219",
+   "Cobalt Retail 385",
+   "Delta Foods 87",
+   "Delta Health 23",
+   "Delta Health 312",
+   "Delta Labs 136",
+   "Delta Retail 12",
+   "Ember Energy 97",
+   "Ember Labs 185",
+   "Ember Retail 110",
+   "Ember Retail 353",
+   "Falcon Foods 204",
+   "Falcon Retail 53",
+   "Granite Energy 316",
+   "Granite Foods 246",
+   "Granite Health 163",
+   "Granite Retail 289",
+   "Granite Retail 351",
+   "Harbor Energy 225",
+   "Harbor Foods 177",
+   "Harbor Health 364",
+   "Harbor Labs 288",
+   "Harbor Labs 68",
+   "Harbor Retail 141",
+   "Harbor Retail 361",
+   "Iris Foods 139",
+   "Iris Health 243",
+   "Iris Retail 157",
+   "Iris Retail 209",
+   "Juniper Foods 30",
+   "Juniper Foods 61",
+   "Juniper Retail 354",
+   "Keystone Foods 66",
+   "Keystone Health 270",
+   "Keystone Labs 72",
+   "Keystone Retail 167",
+   "Keystone Retail 220",
+   "Keystone Retail 226",
+   "Lumen Energy 140",
+   "Lumen Foods 232",
+   "Lumen Health 134",
+   "Lumen Retail 130"
+  ],
+  "C10": 694,
+  "C11": 650,
+  "C12": 32,
+  "C13": 27,
+  "C14": 466,
+  "C15": [
+   "DOC-00328: Expedite quotation for drive units (Ember Manufacturing 4)",
+   "DOC-00595: Expedite quotation for frame units (Cobalt Manufacturing 2)"
+  ],
+  "C16": 201,
+  "C17": 92
+ },
+ "arrival_trail": {
+  "C08": [
+   {
+    "asn_id": 4679,
+    "qty_ship": 595,
+    "plan_qty": 357,
+    "qty_source": "DOC-00847 KCL-2026-118",
+    "eta_dt": "2026-10-29",
+    "in_window": true
+   }
+  ],
+  "C10": [
+   {
+    "asn_id": 5151,
+    "qty_ship": 867,
+    "plan_qty": 694,
+    "qty_source": "DOC-00505 KCL-2026-118-R1",
+    "eta_dt": "2026-10-29",
+    "in_window": true
+   }
+  ],
+  "C11": [
+   {
+    "asn_id": 5184,
+    "qty_ship": 813,
+    "plan_qty": 650,
+    "qty_source": "DOC-00505 KCL-2026-118-R1",
+    "eta_dt": "2026-10-30",
+    "in_window": true
+   }
+  ],
+  "C14": [
+   {
+    "asn_id": 4394,
+    "qty_ship": 776,
+    "plan_qty": 466,
+    "qty_source": "DOC-00847 KCL-2026-118",
+    "eta_dt": "2026-10-31",
+    "in_window": true
+   }
+  ],
+  "C16": [
+   {
+    "asn_id": 4279,
+    "qty_ship": 335,
+    "plan_qty": 201,
+    "qty_source": "DOC-00847 KCL-2026-118",
+    "eta_dt": "2026-10-28",
+    "in_window": true
+   }
+  ]
+ },
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.281,
+ "cpu_control": true
+}

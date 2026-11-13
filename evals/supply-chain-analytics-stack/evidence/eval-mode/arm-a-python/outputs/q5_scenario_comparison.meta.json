@@ -1,0 +1,8 @@
+{
+ "file": "outputs/q5_scenario_comparison.csv",
+ "rows": 12,
+ "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+ "seconds": 14.879,
+ "cpu_control": true,
+ "note": "identical stock/firm/forecast inputs per row pair; only arrivals and expedite change"
+}

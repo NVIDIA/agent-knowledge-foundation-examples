@@ -1,0 +1,97 @@
+{
+ "status": "WITHDRAWN: superseded after independent review (strawman ontology baseline, circular analyses, code-leaking questions, pseudoreplicated statistics). See ../../enterprise/README.md.",
+ "label": "Ontology and retrieval uplift on the generated enterprise dataset (medium preset, seed 7): 120 sites, 400 items, 1,212 documents. Same questions, same model within each comparison; only the layer under test changes. Scored against evaluator-only truth (validated 13/13). n=3 per cell; directional.",
+ "dataset": {
+  "preset": "medium",
+  "seed": 7,
+  "summary": {
+   "sites_short_under_current_plan": 92,
+   "cut_asns": 500,
+   "restored_hub": "HUB-NW-05",
+   "effective_supply_units": 405989,
+   "raw_asn_units": 503146,
+   "documents": 1212,
+   "relevant_documents": 12
+  }
+ },
+ "ontology": {
+  "model": "aws/anthropic/bedrock-claude-opus-5-5",
+  "arms": {
+   "schema_only": {
+    "correct": "10/21",
+    "gave_shortcut": 0,
+    "no_sql_or_error": 0
+   },
+   "auto_ontology": {
+    "correct": "20/21",
+    "gave_shortcut": 0,
+    "no_sql_or_error": 1
+   }
+  },
+  "per_question": {
+   "O-demand-32-363 | auto_ontology": "3/3",
+   "O-demand-32-363 | schema_only": "2/3",
+   "O-demand-49-254 | auto_ontology": "3/3",
+   "O-demand-49-254 | schema_only": "1/3",
+   "O-demand-79-269 | auto_ontology": "3/3",
+   "O-demand-79-269 | schema_only": "2/3",
+   "O-plan | auto_ontology": "3/3",
+   "O-plan | schema_only": "3/3",
+   "O-stock-21-41 | auto_ontology": "3/3",
+   "O-stock-21-41 | schema_only": "0/3",
+   "O-stock-78-189 | auto_ontology": "2/3",
+   "O-stock-78-189 | schema_only": "1/3",
+   "O-stock-87-202 | auto_ontology": "3/3",
+   "O-stock-87-202 | schema_only": "1/3"
+  },
+  "catalog": "auto-ontology eb8dd062; 84 schema rows embedded (old embed), 3 governed analyses, 16-table compile; model-assisted FK resolution errored on 24 columns (3 semantic FK edges).",
+  "finding": "Auto-Ontology 20/21 vs schema-only 10/21 (the one miss returned no SQL: provider health). Schema-only Opus 5.5 inferred the alias join and case conversion but guessed status codes (\"AVAILABLE\", \"FIRM%\") instead of AV/F, returning 0; the governed definitions supply exactly those code semantics."
+ },
+ "retrieval": {
+  "model": "azure/openai/gpt-5.6-sol",
+  "embed": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+  "rerank": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+  "arms": {
+   "none": {
+    "correct": "3/18",
+    "gave_shortcut": 9,
+    "no_answer": 0,
+    "needed_doc_recall@5": 0.0
+   },
+   "keyword": {
+    "correct": "15/18",
+    "gave_shortcut": 0,
+    "no_answer": 0,
+    "needed_doc_recall@5": 0.92
+   },
+   "nemotron": {
+    "correct": "18/18",
+    "gave_shortcut": 0,
+    "no_answer": 0,
+    "needed_doc_recall@5": 0.83
+   }
+  },
+  "per_question": {
+   "R-priority | keyword": "0/3",
+   "R-priority | nemotron": "3/3",
+   "R-priority | none": "0/3",
+   "R-quotes | keyword": "3/3",
+   "R-quotes | nemotron": "3/3",
+   "R-quotes | none": "0/3",
+   "R-supply-1-10 | keyword": "3/3",
+   "R-supply-1-10 | nemotron": "3/3",
+   "R-supply-1-10 | none": "0/3",
+   "R-supply-1-2 | keyword": "3/3",
+   "R-supply-1-2 | nemotron": "3/3",
+   "R-supply-1-2 | none": "0/3",
+   "R-supply-1-8 | keyword": "3/3",
+   "R-supply-1-8 | nemotron": "3/3",
+   "R-supply-1-8 | none": "0/3",
+   "R-supply-5-2 | keyword": "3/3",
+   "R-supply-5-2 | nemotron": "3/3",
+   "R-supply-5-2 | none": "3/3"
+  },
+  "finding": "Nemotron embed+rerank 18/18; keyword top-5 15/18; no documents 3/18 (those 3 are the supersession question). Keyword search is strong where notices quote the same item/hub codes as the question, and fails where the question names no entity (priority customers: keyword 0/3, Nemotron 3/3). Without documents, answers took the stale shipment table or tier column (9 shortcut answers).",
+  "caveat": "R-supply-5-2 is a supersession guard: the correction restores the original quantity, so the stale table matches gold. It catches agents that find the cut notice but miss the correction; it is not a retrieval-vs-no-retrieval discriminator."
+ }
+}

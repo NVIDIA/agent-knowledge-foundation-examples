@@ -1,0 +1,39 @@
+{
+  "backend": "Auto-Ontology text-to-SQL (supply_mvp catalog), hosted chat model per models.json auto_ontology_env",
+  "queries": [
+    {
+      "question": "For each site, list the usable stock and the firm orders due, ordered by site.",
+      "sql": [
+        "SELECT s.site_id, s.stock_units, s.orders_due_units FROM sites AS s ORDER BY s.site_id"
+      ],
+      "answer": {
+        "response": "This lists every site with the usable stock already there (Stock Units) and its firm orders due (Orders Due Units), both from the sites table. The orders are firm sampled orders due by the need-by date of 2 November 2026, not forecasts. No filters are applied, and the results are sorted by site ID.",
+        "sql_code": "SELECT s.site_id, s.stock_units, s.orders_due_units FROM sites AS s ORDER BY s.site_id",
+        "sql_columns": [
+          "d1a5b2e1-a40a-47bb-ae09-9e14635e1509",
+          "15091896-89af-46b4-8475-f5b84c62b119",
+          "f2215f55-e3f7-4b87-acc6-059aac4e4844"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"site_id\":\"north\",\"stock_units\":4,\"orders_due_units\":10},{\"site_id\":\"south\",\"stock_units\":2,\"orders_due_units\":10},{\"site_id\":\"west\",\"stock_units\":5,\"orders_due_units\":8}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks for two measures per site, usable stock and firm orders due. Usable stock is named first and maps directly to main.sites.stock_units, so I picked it as the main measure. Site is only the grouping and ordering key.\n- Preparing candidates: The question only needs sites (stock_units, orders_due_units per site), and the projected order gap analysis uses sites too. purchase_orders and demand_history add no needed columns, and the question doesn't limit results to sites that have records in either table.\n- Constructing SQL: I select the site ID, stock units and orders due units from the sites table and sort by site ID. All of these values sit on one row per site, so no aggregation is needed. Assumptions: no rows are filtered out, because the question asks for every site. NULL site IDs are kept and SQLite sorts them first. There are no ties to break because this isn't a ranking. No time window applies; the orders due already refer to the 2026-11-02 need-by date.\n- Validating SQL and intent: The query returns site_id, usable stock (stock_units) and firm orders due (orders_due_units) from sites, ordered by site_id. That is exactly what the question asks for, with no joins or aggregations needed."
+      },
+      "seconds": 36.8
+    },
+    {
+      "question": "For each supply case, list the supply quantity and the premium in USD.",
+      "sql": [],
+      "answer": {
+        "response": "LLM failed to produce a response.",
+        "sql_code": "",
+        "sql_columns": [],
+        "custom_analyses_used": [],
+        "sql_response_from_db": null,
+        "thoughts": "- Preparing candidates: The question asks for supply quantity per supply case first, with the premium as a secondary column, so supply_units is the main focus."
+      },
+      "seconds": 95.6
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "evidence_class": "advisory forecast (modeled), not firm orders",
+  "target": "site demand units in the period ending need_by (placeholder anchor)",
+  "firm_orders_due_for_reference": {
+    "north": 10,
+    "south": 10,
+    "west": 8
+  },
+  "cpu": {
+    "execution": "CPU control (python), not cuML",
+    "methods": {
+      "naive_last": {
+        "backtest_origin_p2": {
+          "north": {
+            "pred_p3_from_p1p2": 10.0,
+            "actual_p3": 11,
+            "abs_err": 1.0
+          },
+          "south": {
+            "pred_p3_from_p1p2": 8.0,
+            "actual_p3": 9,
+            "abs_err": 1.0
+          },
+          "west": {
+            "pred_p3_from_p1p2": 7.0,
+            "actual_p3": 8,
+            "abs_err": 1.0
+          }
+        },
+        "backtest_MAE": 1.0,
+        "next_period_forecast": {
+          "north": 11.0,
+          "south": 9.0,
+          "west": 8.0
+        }
+      },
+      "mean": {
+        "backtest_origin_p2": {
+          "north": {
+            "pred_p3_from_p1p2": 9.5,
+            "actual_p3": 11,
+            "abs_err": 1.5
+          },
+          "south": {
+            "pred_p3_from_p1p2": 7.5,
+            "actual_p3": 9,
+            "abs_err": 1.5
+          },
+          "west": {
+            "pred_p3_from_p1p2": 6.5,
+            "actual_p3": 8,
+            "abs_err": 1.5
+          }
+        },
+        "backtest_MAE": 1.5,
+        "next_period_forecast": {
+          "north": 10.0,
+          "south": 8.0,
+          "west": 7.0
+        }
+      },
+      "linear_drift": {
+        "backtest_origin_p2": {
+          "north": {
+            "pred_p3_from_p1p2": 11.0,
+            "actual_p3": 11,
+            "abs_err": 0.0
+          },
+          "south": {
+            "pred_p3_from_p1p2": 9.0,
+            "actual_p3": 9,
+            "abs_err": 0.0
+          },
+          "west": {
+            "pred_p3_from_p1p2": 8.0,
+            "actual_p3": 8,
+            "abs_err": 0.0
+          }
+        },
+        "backtest_MAE": 0.0,
+        "next_period_forecast": {
+          "north": 12.0,
+          "south": 10.0,
+          "west": 9.0
+        }
+      }
+    },
+    "backtest_caveat": "1 in-sample rolling-origin point per site (n=3 total); not held-out accuracy evidence"
+  },
+  "kumo": {
+    "backend": "Kumo Relational via kumo-relational-client (hosted API Catalog, loopback adapter)",
+    "execution": "CPU client; hosted inference",
+    "credential_recorded": false,
+    "timestamp_assumption": [
+      "2026-10-12",
+      "2026-10-19",
+      "2026-10-26",
+      "next=2026-11-02"
+    ],
+    "client_version": "1.0.2",
+    "latency_s": 18.734,
+    "hosted_calls": [
+      {
+        "request_bytes": 3280,
+        "status": 200,
+        "latency_seconds": 14.67137,
+        "request_id": "c6669b7d-985f-4c08-b233-c89064ba1865"
+      },
+      {
+        "request_bytes": 3955,
+        "status": 200,
+        "latency_seconds": 0.485274,
+        "request_id": "76905582-0959-4318-b933-cc0ee54edc3c"
+      }
+    ],
+    "backtest_origin_p2": {
+      "north": {
+        "pred_p3": 7.824780464172363,
+        "actual_p3": 11,
+        "abs_err": 3.1752195358276367
+      },
+      "south": {
+        "pred_p3": 7.002650737762451,
+        "actual_p3": 9,
+        "abs_err": 1.9973492622375488
+      },
+      "west": {
+        "pred_p3": 7.005758285522461,
+        "actual_p3": 8,
+        "abs_err": 0.9942417144775391
+      }
+    },
+    "backtest_MAE": 2.055603504180908,
+    "next_period_forecast": {
+      "north": 10.986173629760742,
+      "south": 10.637189865112305,
+      "west": 8.256139755249023
+    },
+    "graph_fingerprints": {
+      "backtest_demand_sha16": "f8c272bc85b67fc8",
+      "forecast_demand_sha16": "c2db8b8fd5714121"
+    },
+    "output_columns": [
+      "ENTITY",
+      "ANCHOR_TIMESTAMP",
+      "PREDICTION"
+    ],
+    "status": "pass"
+  }
+}

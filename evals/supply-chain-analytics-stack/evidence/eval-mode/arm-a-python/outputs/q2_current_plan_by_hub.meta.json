@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q2_current_plan_by_hub.csv",
+ "rows": 8,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.27,
+ "cpu_control": true
+}

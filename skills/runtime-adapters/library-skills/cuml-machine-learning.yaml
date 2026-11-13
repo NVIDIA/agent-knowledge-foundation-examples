@@ -1,0 +1,97 @@
+# LOCAL compatibility contract; not an upstream library artifact.
+schema_version: 1
+skill: cuml-machine-learning
+role: specialist
+local_origin:
+  kind: repository_compatibility_adapter
+  historical_revision: 649e83c9666a5302d3c2e5eaccdc2b43c3c17cfb
+  historical_roles:
+  - cuml-prediction
+execution_authority: none
+execution_boundary: Local task obligations only, not executable implementations or evidence of a
+  passed run. Execution requires a separately approved runtime, permission, and independently verified
+  task-specific receipts.
+judgments:
+- id: choose_cuml_execution_path
+  inputs:
+  - ModelingPlan
+  - estimator support
+  - scale
+  output: CuMLExecutionPlan
+- id: assess_acceleration_and_parity
+  inputs:
+  - GPU receipt
+  - CPU reference receipt
+  output: AccelerationAssessment
+- id: interpret_held_out_quality
+  inputs:
+  - ModelValidationReceipt
+  - baseline receipt
+  output: ModelFindingPlan
+- id: frame_prediction_task
+  inputs:
+  - QuestionSpec
+  - schema and target semantics
+  output: PredictionTaskSpec
+- id: choose_split_and_metrics
+  inputs:
+  - task grain
+  - time semantics
+  - downstream use
+  output: EvaluationProtocol
+- id: choose_features_and_model_family
+  inputs:
+  - validated sources
+  - baseline evidence
+  output: ModelingPlan
+- id: diagnose_model_behavior
+  inputs:
+  - TrainingRunReceipt
+  - residual and leakage checks
+  output: ModelDiagnosis
+deterministic_operations:
+- materialize leakage-safe keyed feature and split tables
+- fit the pinned estimator with explicit seed and parameters
+- capture GPU acceleration or fallback identity
+- persist keyed predictions and independently recompute metrics
+- check missing duplicate non-finite and misaligned predictions
+- compute model baseline and interval metrics by frozen business-critical segment
+- materialize entity and time keyed splits
+- fit preprocessing baselines and candidate models from training data only
+- persist keyed predictions and run identity
+- recompute metrics residuals ranges and baseline lift
+- run leakage duplication and downstream join checks
+input_artifacts:
+- ModelingPlan
+- SplitManifest
+- FeatureTable
+- GPU runtime identity
+- QuestionSpec
+- SemanticModelSpec
+- ParameterTable
+output_artifacts:
+- CuMLExecutionPlan
+- TrainingRunReceipt
+- PredictionTable
+- ModelValidationReceipt
+- PredictionTaskSpec
+- SplitManifest
+gates:
+- split and feature allowlist are frozen before preprocessing
+- acceleration evidence distinguishes GPU execution from CPU fallback
+- predictions reconcile exactly by complete business key
+- held-out aggregate and segment metrics are compared with frozen baselines
+- small examples support semantic parity but not speedup claims
+- task type follows target cardinality and time semantics
+- split reproduces deployment and has no prohibited overlap
+- every feature is available as of prediction time
+- candidate quality is compared with a frozen baseline on identical rows
+- persisted predictions are finite in range uniquely keyed and leakage-checked
+handoffs:
+- analytics-problem-discovery
+- cuopt-numerical-optimization-formulation
+- nvidia-ontology-management
+required_references:
+- cuml-machine-learning/SKILL.md
+- shared/prediction.md
+- shared/forecast-to-optimization.md

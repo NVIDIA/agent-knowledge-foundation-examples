@@ -1,0 +1,4 @@
+{"script": "scripts/q1_inventory.py", "device": "gpu", "seconds": 0.719}
+{"script": "scripts/q2_leaders_news.py", "device": "gpu", "seconds": 1.167}
+{"script": "scripts/q3_unusual.py", "device": "gpu", "seconds": 0.771}
+{"script": "scripts/q4_peers.py", "device": "gpu", "seconds": 1.31}

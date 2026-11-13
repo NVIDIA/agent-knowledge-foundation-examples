@@ -1,0 +1,178 @@
+{
+ "history": {
+  "site_items": 9538,
+  "weeks": 52,
+  "first": "2025-10-27",
+  "last": "2026-10-19",
+  "aggregate_resets_at": [
+   "2026-01-26",
+   "2026-04-27",
+   "2026-07-27"
+  ],
+  "next_reset_expected": "2026-10-26 (13-week cycle)"
+ },
+ "backtest": [
+  {
+   "model": "naive_last",
+   "eval": "reset_origin",
+   "origins": [
+    "2026-07-20"
+   ],
+   "WAPE": 0.2243,
+   "bias_pct": 17.52
+  },
+  {
+   "model": "naive_last",
+   "eval": "rolling",
+   "origins": [
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05"
+   ],
+   "WAPE": 0.1539,
+   "bias_pct": -2.38
+  },
+  {
+   "model": "seasonal_naive_13",
+   "eval": "reset_origin",
+   "origins": [
+    "2026-07-20"
+   ],
+   "WAPE": 0.1794,
+   "bias_pct": -3.12
+  },
+  {
+   "model": "seasonal_naive_13",
+   "eval": "rolling",
+   "origins": [
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05"
+   ],
+   "WAPE": 0.1605,
+   "bias_pct": -2.68
+  },
+  {
+   "model": "mean_last4",
+   "eval": "reset_origin",
+   "origins": [
+    "2026-07-20"
+   ],
+   "WAPE": 0.1822,
+   "bias_pct": 14.62
+  },
+  {
+   "model": "mean_last4",
+   "eval": "rolling",
+   "origins": [
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05"
+   ],
+   "WAPE": 0.1264,
+   "bias_pct": -3.4
+  },
+  {
+   "model": "structural_ols",
+   "eval": "reset_origin",
+   "origins": [
+    "2026-07-20"
+   ],
+   "WAPE": 0.1332,
+   "bias_pct": -0.23
+  },
+  {
+   "model": "structural_ols",
+   "eval": "rolling",
+   "origins": [
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05"
+   ],
+   "WAPE": 0.1135,
+   "bias_pct": -0.0
+  },
+  {
+   "model": "global_ridge_lags",
+   "eval": "reset_origin",
+   "origins": [
+    "2026-07-20"
+   ],
+   "WAPE": 0.1491,
+   "bias_pct": 7.9
+  },
+  {
+   "model": "global_ridge_lags",
+   "eval": "rolling",
+   "origins": [
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05"
+   ],
+   "WAPE": 0.1219,
+   "bias_pct": -0.53
+  }
+ ],
+ "chosen_model": "structural_ols",
+ "chosen_vs_best_baseline_reset_WAPE": [
+  0.1332,
+  0.1794
+ ],
+ "series_supported": 9169,
+ "series_fallback": 369,
+ "forecast_totals": {
+  "wk_2026_10_26": 627377,
+  "wk_2026_11_02": 637980,
+  "two_week": 1265357,
+  "BASE_wk_2026_11_02": 867275,
+  "last_week_actual_2026_10_19": 733778
+ },
+ "BASE_assessment": {
+  "corr_BASE_vs_our_wk_11_02": 0.002,
+  "corr_BASE_vs_last4_actual": 0.001,
+  "BASE_over_ours_ratio": 1.359,
+  "verdict": "BASE (fcst_weekly) has ~no relation to site-item history; not used as an allocation coefficient; kept as advisory record"
+ },
+ "interval_rel_err_q10_q90": [
+  -0.1902,
+  0.2644
+ ],
+ "backend": "scikit-learn 1.7.2 / numpy 2.5.2, CPU control for cuML",
+ "seconds": 0.553,
+ "cpu_control": true
+}

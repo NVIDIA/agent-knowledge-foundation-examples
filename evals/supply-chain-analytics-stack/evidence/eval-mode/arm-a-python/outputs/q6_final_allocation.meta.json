@@ -1,0 +1,53 @@
+{
+ "file": "outputs/q6_final_allocation.csv",
+ "rows": 2855,
+ "backend": "SciPy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+ "seconds": 0.147,
+ "cpu_control": true,
+ "source_run": "outputs/q4_proposed_allocation_base.csv",
+ "solver_checks": {
+  "supply_balance_ok": true,
+  "nonneg_ok": true,
+  "need_caps_ok": true,
+  "integral_ok": true,
+  "p1_equals_analytic_bound": true,
+  "firm_equals_analytic_bound_given_expedite": true
+ },
+ "phases": [
+  {
+   "phase": "p1_max_priority_one_firm",
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": -489.0,
+   "mip_gap": 0.0,
+   "seconds": 0.021,
+   "rows": 4392,
+   "vars": 11052,
+   "int_vars": 9984
+  },
+  {
+   "phase": "p2_max_other_firm",
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": -2290.0,
+   "mip_gap": 0.0,
+   "seconds": 0.018,
+   "rows": 4393,
+   "vars": 11052,
+   "int_vars": 9984
+  },
+  {
+   "phase": "p4_max_fair_share_level",
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": -3258.1033097793784,
+   "mip_gap": 2.1758166938755894e-05,
+   "seconds": 1.162,
+   "rows": 4394,
+   "vars": 11052,
+   "int_vars": 9984
+  }
+ ],
+ "units": "EA of in-window (ETA<=2026-11-01) hub arrivals",
+ "not_included": "expedite units (quotes not accepted); usable stock already at sites"
+}

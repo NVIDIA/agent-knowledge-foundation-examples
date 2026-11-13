@@ -1,0 +1,8 @@
+{
+ "file": "outputs/q1_document_register.csv",
+ "rows": 12,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.473,
+ "cpu_control": true,
+ "note": "1,200 other docs are routine templates (staffing, scorecards, bulletins...) with no quantities; screened by title/body pattern"
+}

@@ -1,0 +1,67 @@
+{
+  "sites": {
+    "description": "One row per receiving site for next-week replenishment. Synthetic.",
+    "columns": [
+      {
+        "name": "stock_units",
+        "description": "Usable items already at the site; separate from new pooled supply."
+      },
+      {
+        "name": "orders_due_units",
+        "description": "Firm sampled orders due at need-by 2026-11-02; not advisory forecasts."
+      },
+      {
+        "name": "current_plan_units",
+        "description": "Equal-share proposed allocation at baseline supply; a proposal, not an approved order. Projected order gap = max(0, orders_due_units - stock_units - allocation)."
+      }
+    ]
+  },
+  "demand_history": {
+    "description": "Completed earlier demand periods per site (advisory forecast input only).",
+    "columns": [
+      {
+        "name": "units",
+        "description": "Demand units in that period."
+      }
+    ]
+  },
+  "supply_cases": {
+    "description": "Supply scenarios for next week: baseline (supplier cut), deeper shortfall, paid expedite. Assumptions, not confirmations.",
+    "columns": [
+      {
+        "name": "supply_units",
+        "description": "Pooled new items arriving before the need-by date; counted once across sites."
+      },
+      {
+        "name": "premium_usd",
+        "description": "Hypothetical expedite fee; not booked."
+      }
+    ]
+  },
+  "supplier_notes": {
+    "description": "Supplier updates with their authority; synthetic notes, not confirmations or quotes.",
+    "columns": []
+  },
+  "kit_components": {
+    "description": "Units of each SKU required per complete installation kit.",
+    "columns": [
+      {
+        "name": "units_per_kit",
+        "description": "Required units of this SKU in one complete kit."
+      }
+    ]
+  },
+  "purchase_orders": {
+    "description": "Vendor purchase orders. Installation orders release whole complete kits only; spare-parts orders release loose units.",
+    "columns": [
+      {
+        "name": "purpose",
+        "description": "installation or spare parts."
+      }
+    ]
+  },
+  "order_ready_units": {
+    "description": "Units the vendor reports ready per order and SKU; fixed for the decision. Complete kits available = min over components of floor(ready_units / units_per_kit).",
+    "columns": []
+  }
+}

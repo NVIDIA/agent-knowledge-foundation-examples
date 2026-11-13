@@ -1,0 +1,104 @@
+{
+ "note": "Evaluator-only. Each gold is a number quoted in the corpus (the example's utilities/build_corpus.py): `evidence` must appear verbatim in one of the `needed` sections, which retrieval_uplift.py checks before running. Questions describe the rule rather than naming its section. Some answers are widely known; a question counts as qualified for retrieval when the no-documents arm gets it wrong, which the aggregate reports separately.",
+ "questions": [
+  {
+   "id": "R-8k-deadline",
+   "question": "Within how many business days must a registrant file a Form 8-K reporting a material cybersecurity incident, counted from when it determines that the incident is material?",
+   "gold": 4,
+   "needed": [
+    "form-8k-item-1-05"
+   ],
+   "evidence": "is to be filed within four business days after the registrant determines"
+  },
+  {
+   "id": "R-legal-damages",
+   "question": "Under Regulation S-K, a pending legal proceeding that primarily involves a claim for damages need not be described if the amount involved, exclusive of interest and costs, does not exceed what percent of the current assets of the registrant and its subsidiaries on a consolidated basis?",
+   "gold": 10,
+   "needed": [
+    "229.103"
+   ],
+   "evidence": "does not exceed 10 percent of the current assets of the registrant"
+  },
+  {
+   "id": "R-environmental-default",
+   "question": "For an environmental proceeding to which a governmental authority is a party, below what amount of monetary sanctions, exclusive of interest and costs, may a registrant leave the proceeding undisclosed under the default threshold, in US dollars?",
+   "gold": 300000,
+   "needed": [
+    "229.103"
+   ],
+   "evidence": "of less than $300,000 or, at the election of the registrant"
+  },
+  {
+   "id": "R-environmental-elected",
+   "question": "Instead of the default threshold for disclosing environmental proceedings with a governmental party, a registrant may elect its own threshold. Ignoring the alternative based on current assets, what is the most that elected threshold may be, in US dollars?",
+   "gold": 1000000,
+   "needed": [
+    "229.103"
+   ],
+   "evidence": "does not exceed the lesser of $1 million or one percent of the current assets"
+  },
+  {
+   "id": "R-related-person",
+   "question": "Above what amount, in US dollars, must a transaction in which a related person has a material interest be disclosed under Regulation S-K?",
+   "gold": 120000,
+   "needed": [
+    "229.404"
+   ],
+   "evidence": "the amount involved exceeds $120,000"
+  },
+  {
+   "id": "R-13d-days",
+   "question": "Within how many business days after acquiring more than five percent of a registered class of equity securities must a person file a beneficial ownership statement on Schedule 13D?",
+   "gold": 5,
+   "needed": [
+    "240.13d-1"
+   ],
+   "evidence": "within five business days after the date of the acquisition"
+  },
+  {
+   "id": "R-13g-qii",
+   "question": "Within how many days after the end of the calendar quarter in which it became obligated must a qualified institutional investor file its Schedule 13G?",
+   "gold": 45,
+   "needed": [
+    "240.13d-1"
+   ],
+   "evidence": "within 45 days after the end of the calendar quarter in which the person became obligated"
+  },
+  {
+   "id": "R-late-annual",
+   "question": "When a registrant files a notification of late filing for an annual report on Form 10-K, by which calendar day following the prescribed due date must the report then be filed?",
+   "gold": 15,
+   "needed": [
+    "240.12b-25"
+   ],
+   "evidence": "no later than the fifteenth calendar day following the prescribed due date"
+  },
+  {
+   "id": "R-late-quarterly",
+   "question": "When a registrant files a notification of late filing for a quarterly report on Form 10-Q, by which calendar day following the prescribed due date must the report then be filed?",
+   "gold": 5,
+   "needed": [
+    "240.12b-25"
+   ],
+   "evidence": "no later than the fifth calendar day following the prescribed due date"
+  },
+  {
+   "id": "R-risk-summary",
+   "question": "If the risk factor discussion in a prospectus or annual report is longer than how many pages must the registrant add a summary of the principal risk factors?",
+   "gold": 15,
+   "needed": [
+    "229.105"
+   ],
+   "evidence": "If the discussion is longer than 15 pages"
+  },
+  {
+   "id": "R-plan-cooling-off",
+   "question": "Under the affirmative defense for trading plans of directors and officers, what is the longest cooling-off period that can be required, in days?",
+   "gold": 120,
+   "needed": [
+    "240.10b5-1"
+   ],
+   "evidence": "this required cooling-off period is subject to a maximum of 120 days after adoption"
+  }
+ ]
+}

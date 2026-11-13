@@ -1,0 +1,66 @@
+{
+  "backend": "Auto-Ontology native text-to-SQL (stream_agent_response)",
+  "catalog": "supply_mvp",
+  "events": [
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "SELECT s.site_id AS site, s.stock_units AS stock, s.orders_due_units AS orders_due FROM sites AS s"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This lists every site with the usable stock it already has on hand and the number of firm orders due by the 2026-11-02 need-by date. Both values come straight from the sites table's stock units and orders due units columns, with one row per site.",
+        "sql_code": "SELECT s.site_id AS site, s.stock_units AS stock, s.orders_due_units AS orders_due FROM sites AS s",
+        "sql_columns": [
+          "f2215f55-e3f7-4b87-acc6-059aac4e4844",
+          "d1a5b2e1-a40a-47bb-ae09-9e14635e1509",
+          "15091896-89af-46b4-8475-f5b84c62b119"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"site\":\"north\",\"stock\":4,\"orders_due\":10},{\"site\":\"south\",\"stock\":2,\"orders_due\":10},{\"site\":\"west\",\"stock\":5,\"orders_due\":8}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks for usable stock and firm orders due per site. Usable stock (stock_units) comes first and is the main measure; orders_due_units is the second one.\n- Preparing candidates: The sites table already holds stock_units and orders_due_units for each site, and the custom analysis only uses sites. purchase_orders and demand_history aren't needed for this question.\n- Constructing SQL: I'll select from the sites table: site_id, stock_units and orders_due_units, one row per site. No aggregation is needed because the table already has one row per site. The question has no ranking, so ties don't apply. Both quantity columns are non-nullable, so no NULL handling is needed. No time filter is needed, because orders_due_units already covers the 2026-11-02 need-by date.\n- Validating SQL and intent: The query reads one row per site from the sites table and returns the site, its stock units and its orders-due units, which is exactly the projection the question asks for. No joins or aggregation are needed."
+      }
+    }
+  ],
+  "status": "ok",
+  "connectors_seen": [
+    "supply_mvp"
+  ],
+  "question": "For each site, what is the usable stock and the quantity of firm orders due? Return site, stock, orders due.",
+  "latency_s": 33.08,
+  "reference_from_scenario": {
+    "north": {
+      "stock": 4,
+      "orders_due": 10
+    },
+    "south": {
+      "stock": 2,
+      "orders_due": 10
+    },
+    "west": {
+      "stock": 5,
+      "orders_due": 8
+    }
+  },
+  "parity_vs_scenario": {
+    "status": "match",
+    "rows": {
+      "north": {
+        "stock": 4,
+        "orders_due": 10
+      },
+      "south": {
+        "stock": 2,
+        "orders_due": 10
+      },
+      "west": {
+        "stock": 5,
+        "orders_due": 8
+      }
+    }
+  },
+  "note": "Answer is a proposal; numbers used downstream come from scenario.json. Parity compares returned rows with scenario.json."
+}

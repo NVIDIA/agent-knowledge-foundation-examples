@@ -1,0 +1,209 @@
+{
+ "backend": "numpy/pandas 2.3.3 rules + scikit-learn 1.7.2, CPU control for cuML",
+ "seconds": 2.7441,
+ "split": {
+  "train_targets": [
+   "2026-05-04",
+   "2026-05-11",
+   "2026-05-18",
+   "2026-05-25",
+   "2026-06-01",
+   "2026-06-08",
+   "2026-06-15",
+   "2026-06-22",
+   "2026-06-29",
+   "2026-07-06",
+   "2026-07-13",
+   "2026-07-20"
+  ],
+  "test_targets": [
+   "2026-07-27",
+   "2026-08-03",
+   "2026-08-10",
+   "2026-08-17",
+   "2026-08-24",
+   "2026-08-31",
+   "2026-09-07",
+   "2026-09-14",
+   "2026-09-21",
+   "2026-09-28",
+   "2026-10-05",
+   "2026-10-12",
+   "2026-10-19"
+  ],
+  "horizon_weeks": 2,
+  "note": "13-week cycle: targets 2026-07-27 (cycle week 1) and 2026-08-03 (cycle week 2, same position as 2026-11-02)"
+ },
+ "backtest": [
+  {
+   "model": "ridge_scaled_lags_cycle",
+   "abs_err": 1040627.5859077617,
+   "err": 121941.44176428711,
+   "actual": 8725105.0,
+   "WAPE": 0.1193,
+   "bias_pct": 1.4,
+   "WAPE_cycle_week2": 0.1286,
+   "bias_pct_cycle_week2": 0.33
+  },
+  {
+   "model": "ridge_lags_cycle",
+   "abs_err": 1052992.702120706,
+   "err": 72482.71007939325,
+   "actual": 8725105.0,
+   "WAPE": 0.1207,
+   "bias_pct": 0.83,
+   "WAPE_cycle_week2": 0.1346,
+   "bias_pct_cycle_week2": -0.02
+  },
+  {
+   "model": "random_forest_lags_cycle",
+   "abs_err": 1060305.4975889747,
+   "err": 67225.43899248615,
+   "actual": 8725105.0,
+   "WAPE": 0.1215,
+   "bias_pct": 0.77,
+   "WAPE_cycle_week2": 0.1339,
+   "bias_pct_cycle_week2": 3.62
+  },
+  {
+   "model": "ma4",
+   "abs_err": 1180928.0,
+   "err": -63024.0,
+   "actual": 8725105.0,
+   "WAPE": 0.1353,
+   "bias_pct": -0.72,
+   "WAPE_cycle_week2": 0.1751,
+   "bias_pct_cycle_week2": 13.66
+  },
+  {
+   "model": "seasonal13_avg2cycles_x_family_growth",
+   "abs_err": 1320568.6865369328,
+   "err": 5568.224890933188,
+   "actual": 8725105.0,
+   "WAPE": 0.1514,
+   "bias_pct": 0.06,
+   "WAPE_cycle_week2": 0.1655,
+   "bias_pct_cycle_week2": -0.37
+  },
+  {
+   "model": "seasonal13",
+   "abs_err": 1423906.0,
+   "err": -236594.0,
+   "actual": 8725105.0,
+   "WAPE": 0.1632,
+   "bias_pct": -2.71,
+   "WAPE_cycle_week2": 0.1781,
+   "bias_pct_cycle_week2": -3.12
+  },
+  {
+   "model": "seasonal13_x_family_growth",
+   "abs_err": 1424697.895300283,
+   "err": 8559.362383918695,
+   "actual": 8725105.0,
+   "WAPE": 0.1633,
+   "bias_pct": 0.1,
+   "WAPE_cycle_week2": 0.1781,
+   "bias_pct_cycle_week2": -0.25
+  },
+  {
+   "model": "naive_last",
+   "abs_err": 1428174.0,
+   "err": -33780.0,
+   "actual": 8725105.0,
+   "WAPE": 0.1637,
+   "bias_pct": -0.39,
+   "WAPE_cycle_week2": 0.2169,
+   "bias_pct_cycle_week2": 16.54
+  },
+  {
+   "model": "seasonal13_x_series_growth",
+   "abs_err": 1475383.4677171668,
+   "err": 52743.91237646663,
+   "actual": 8725105.0,
+   "WAPE": 0.1691,
+   "bias_pct": 0.6,
+   "WAPE_cycle_week2": 0.1839,
+   "bias_pct_cycle_week2": 0.35
+  }
+ ],
+ "gate": {
+  "baseline": "naive_last",
+  "baseline_WAPE": 0.1637,
+  "selected": "ridge_scaled_lags_cycle",
+  "final_fit": "selected model refit on all targets 2026-05-04..2026-10-19 (data <= origin) before predicting 2026-11-02",
+  "selected_WAPE": 0.1193,
+  "selected_WAPE_cycle_week2": 0.1286,
+  "passes_gate(beats baseline overall and on cycle-week-2 targets)": true
+ },
+ "history_supported_series": 9518,
+ "fallback_series": 20,
+ "comparison": {
+  "ours_total_wk_2026_11_02": 636553.2201276843,
+  "base_advisory_total_wk_2026_11_02": 867275.0,
+  "last_actual_wk_2026_10_19": 733778.0,
+  "same_cycle_week_last_quarter_2026_08_03": 617498.0,
+  "base_vs_ours_ratio": 1.362,
+  "base_vs_ours_rowwise_WAPE": 0.709,
+  "corr_base_vs_ours": 0.001,
+  "corr_base_vs_last_actual": -0.002
+ },
+ "by_family": [
+  {
+   "family_cd": "CABLE",
+   "ours": 79272.0,
+   "base": 107736,
+   "p10": 62749.0,
+   "p90": 95794.0
+  },
+  {
+   "family_cd": "CTRL",
+   "ours": 80989.0,
+   "base": 113054,
+   "p10": 63489.0,
+   "p90": 97832.0
+  },
+  {
+   "family_cd": "DRIVE",
+   "ours": 80133.0,
+   "base": 107351,
+   "p10": 62043.0,
+   "p90": 96087.0
+  },
+  {
+   "family_cd": "FRAME",
+   "ours": 80973.0,
+   "base": 112244,
+   "p10": 63370.0,
+   "p90": 98406.0
+  },
+  {
+   "family_cd": "HUB",
+   "ours": 80650.0,
+   "base": 107983,
+   "p10": 63728.0,
+   "p90": 96807.0
+  },
+  {
+   "family_cd": "MOUNT",
+   "ours": 78671.0,
+   "base": 106374,
+   "p10": 61754.0,
+   "p90": 95383.0
+  },
+  {
+   "family_cd": "PANEL",
+   "ours": 79986.0,
+   "base": 108681,
+   "p10": 62183.0,
+   "p90": 96835.0
+  },
+  {
+   "family_cd": "SENSOR",
+   "ours": 75879.0,
+   "base": 103852,
+   "p10": 59170.0,
+   "p90": 91600.0
+  }
+ ],
+ "interval_note": "p10/p90 = selected forecast x empirical per-family 10th/90th relative residual on the 2026-08-03 holdout target; row-level descriptive bands; summed bands are NOT calibrated aggregate intervals"
+}

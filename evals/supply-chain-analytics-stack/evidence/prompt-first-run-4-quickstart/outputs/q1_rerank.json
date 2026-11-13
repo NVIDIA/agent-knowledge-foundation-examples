@@ -1,0 +1,90 @@
+{
+  "backend": "NVIDIA hosted rerank nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 via https://inference-api.nvidia.com/v1/rerank",
+  "purpose": "rank approved scenario passages per Q1 sub-question; retrieval aid only",
+  "results": [
+    {
+      "query": "Is the reduced supplier shipment quantity confirmed by the supplier?",
+      "top3": [
+        {
+          "rank": 1,
+          "passage": "N1: Supplier shipment cut: 12 items available next week, down from 16. Authority: Synthetic planning note, not a real supplier confirmation",
+          "score": -2.027679443359375
+        },
+        {
+          "rank": 2,
+          "passage": "case baseline: supply 12, premium USD 0. N1: illustrative reduced shipment",
+          "score": -3.0396957397460938
+        },
+        {
+          "rank": 3,
+          "passage": "N2: Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection. Authority: Synthetic option, not a quote or booking",
+          "score": -3.4927444458007812
+        }
+      ],
+      "response_id": "score-2e8d4c49-ca4e-4cbc-92ba-d75ea3d42129"
+    },
+    {
+      "query": "What authority does the expedite option have and what must be confirmed?",
+      "top3": [
+        {
+          "rank": 1,
+          "passage": "N2: Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection. Authority: Synthetic option, not a quote or booking",
+          "score": -1.7157410383224487
+        },
+        {
+          "rank": 2,
+          "passage": "case expedite: supply 16, premium USD 40. Assume four additional items arrive before due date; fee hypothetical, not booked",
+          "score": -3.31014084815979
+        },
+        {
+          "rank": 3,
+          "passage": "N1: Supplier shipment cut: 12 items available next week, down from 16. Authority: Synthetic planning note, not a real supplier confirmation",
+          "score": -3.6330373287200928
+        }
+      ],
+      "response_id": "score-eb8ec0f5-022b-408e-bbc8-bde46766af3e"
+    },
+    {
+      "query": "What limitations or missing data affect the allocation decision?",
+      "top3": [
+        {
+          "rank": 1,
+          "passage": "definition limits: No transfers, WIP, yield or detailed production/capacity model. No economic value-of-service supplied. No operational authorization.",
+          "score": -3.028642177581787
+        },
+        {
+          "rank": 2,
+          "passage": "definition coverage: Single-period stock plus receipts available by due date; not observed delivery/backlog.",
+          "score": -3.298799991607666
+        },
+        {
+          "rank": 3,
+          "passage": "N1: Supplier shipment cut: 12 items available next week, down from 16. Authority: Synthetic planning note, not a real supplier confirmation",
+          "score": -3.359952449798584
+        }
+      ],
+      "response_id": "score-e3c52ee6-fd6c-4d78-a63e-0c829d4e8e23"
+    },
+    {
+      "query": "Is there evidence about forecast accuracy?",
+      "top3": [
+        {
+          "rank": 1,
+          "passage": "history_scope: Three earlier completed periods per site, available by as_of; no held-out future labels or accuracy evidence supplied.",
+          "score": -2.567194700241089
+        },
+        {
+          "rank": 2,
+          "passage": "definition orders_due: Sampled firm orders known at as_of and due at need_by; not advisory forecasts.",
+          "score": -3.191758155822754
+        },
+        {
+          "rank": 3,
+          "passage": "N1: Supplier shipment cut: 12 items available next week, down from 16. Authority: Synthetic planning note, not a real supplier confirmation",
+          "score": -3.440532684326172
+        }
+      ],
+      "response_id": "score-24dd5d56-59c1-440e-896a-166e4203e10f"
+    }
+  ]
+}

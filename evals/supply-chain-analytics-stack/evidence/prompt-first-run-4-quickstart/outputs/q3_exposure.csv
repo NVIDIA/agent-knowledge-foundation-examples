@@ -1,0 +1,4 @@
+site,stock,orders_due,gap_before_any_receipt,current_plan_alloc,gap_under_current_plan,surplus_under_current_plan,short_by_date,exposed_under_current_plan,depends_on_vendor_a,sole_source,single_points_of_failure
+north,4,10,6,4,2,0,2026-11-02,True,True,True,hub;vendor-a
+south,2,10,8,4,4,0,2026-11-02,True,True,True,hub;vendor-a
+west,5,8,3,4,0,1,,False,True,True,hub;vendor-a

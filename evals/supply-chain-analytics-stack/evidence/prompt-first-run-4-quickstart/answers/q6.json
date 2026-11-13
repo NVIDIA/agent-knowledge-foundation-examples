@@ -1,0 +1,36 @@
+{
+  "proposed_case": "baseline",
+  "allocation": {
+    "north": 4,
+    "south": 6,
+    "west": 2
+  },
+  "status": "PROPOSED_FOR_REVIEW",
+  "pending_confirmations": [
+    "Supplier (vendor-a) written confirmation of 12 units and the 2026-11-01 receipt date; N1 is a synthetic planning note, not a confirmation.",
+    "Hub-to-site delivery of all allocated units within one day (receipt 2026-11-01, need_by 2026-11-02); no lead-time or hub-capacity data was supplied.",
+    "Decision owner approval of the tie-break policy: after minimising total firm-order gap (18 allocations tie at gap 5), spread the unavoidable gap by minimising the largest relative site gap.",
+    "West site / account owner acceptance that west moves from fully covered (9 vs 8 under equal share) to 7 of 8 so south can rise from 6 to 8 of 10.",
+    "Order-book completeness: orders_due are sampled firm orders; advisory trend forecasts exceed firm orders at north (+2) and west (+1).",
+    "Expedite (N2): availability, real quote and arrival date must be confirmed before it is selected; USD 40 is hypothetical and no value-of-service was supplied to judge it.",
+    "Shortfall contingency (8 units -> north 3, south 5, west 0) needs explicit review, because west would get no new supply.",
+    "Optional GPU re-solve: rebuild outputs/milp/*.json arrays in cuOpt and confirm the same allocation; only the CPU HiGHS control ran."
+  ],
+  "current_rule_reference": {
+    "north": 4,
+    "south": 4,
+    "west": 4
+  },
+  "order_gap": {
+    "current": 6,
+    "candidate": 5
+  },
+  "not_authorized": "No approval, booking, expedite purchase or release has been made.",
+  "evidence": [
+    "answers/q5.json",
+    "outputs/q5_scenarios.json",
+    "outputs/q4_allocation.json",
+    "outputs/q5_array_replay.json",
+    "outputs/q6_manifest.json"
+  ]
+}

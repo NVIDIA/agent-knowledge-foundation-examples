@@ -1,0 +1,19 @@
+{
+  "proposed_case": "baseline",
+  "allocation": {
+    "north": 4,
+    "south": 6,
+    "west": 2
+  },
+  "status": "PROPOSED_FOR_REVIEW",
+  "pending_confirmations": [
+    "Supplier confirmation of the 12-unit shipment and the 2026-11-01 receipt date (N1 is a synthetic planning note, not a supplier confirmation)",
+    "Physical stock count at north (4), south (2), west (5) as of 2026-10-26",
+    "Firm order book re-check at need_by 2026-11-02 (orders_due are sampled: north 10, south 10, west 8)",
+    "Approval of the allocation policy: stage 1 minimise total firm-order gap; stage 2 minimise the worst site's unfilled share (policy assumption, not a supplied rule)",
+    "Expedite decision owner: confirm availability and a real quote for 4 extra units (N2 is not a quote/booking) and supply a value-of-service to judge USD 40 (~USD 10 per firm-order unit closed)",
+    "Shortfall contingency (supply 8): review that the candidate gives west 0 units (west covered 5/8 from stock) vs equal share 3/3/2; same total gap 9, different distribution",
+    "Advisory forecasts (linear trend north 12, south 10, west 9) exceed firm orders at north (+2) and west (+1); planner review only, not used to override firm orders",
+    "Single-source dependence: all sites depend on vendor-a via hub; no alternate supplier/transfer data supplied"
+  ]
+}

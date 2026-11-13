@@ -1,0 +1,31 @@
+# LOCAL guidance-only contract; not an upstream library artifact.
+schema_version: 1
+skill: cuopt-multi-objective-exploration
+role: specialist
+local_origin:
+  kind: repository_guidance_only_adapter
+  basis: cuopt-multi-objective-exploration/SKILL.md
+runtime_support: guidance_only
+execution_authority: none
+execution_boundary: Guidance and proposed plans only. No analytical execution, installation, network
+  access, code mutation, or passed receipts are implemented or authorized by this adapter.
+judgments:
+- id: plan_multi_objective_guidance
+  inputs: &id001
+  - objective definitions
+  - hard constraints and preference uncertainty
+  output: ParetoExplorationGuidancePlan
+deterministic_operations: []
+input_artifacts: *id001
+output_artifacts:
+- ParetoExplorationGuidancePlan
+gates:
+- preserve non-negotiable constraints; proposed sweeps are not executed frontiers or proof of Pareto
+  completeness
+- guidance-only outputs must not be presented as executed or validated analytical results
+- execution requires a separately approved implementation and task-specific evidence
+handoffs:
+- cuopt-numerical-optimization-formulation
+- cuopt-numerical-optimization-api
+required_references:
+- cuopt-multi-objective-exploration/SKILL.md

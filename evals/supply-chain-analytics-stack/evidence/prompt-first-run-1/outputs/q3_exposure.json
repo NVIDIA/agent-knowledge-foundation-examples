@@ -1,0 +1,104 @@
+{
+  "execution": "CPU control (networkx 3.6.1); cuGraph not available",
+  "graph_contract": {
+    "directed": true,
+    "nodes": [
+      "hub",
+      "north",
+      "south",
+      "vendor-a",
+      "west"
+    ],
+    "edges": [
+      [
+        "hub",
+        "north"
+      ],
+      [
+        "hub",
+        "south"
+      ],
+      [
+        "hub",
+        "west"
+      ],
+      [
+        "vendor-a",
+        "hub"
+      ]
+    ],
+    "isolates": [],
+    "parallel_edges": "none (DiGraph)",
+    "weights": "none",
+    "keys": "business ids used directly; no renumbering"
+  },
+  "dependency": {
+    "north": {
+      "reachable_from_vendor": true,
+      "paths": [
+        [
+          "vendor-a",
+          "hub",
+          "north"
+        ]
+      ],
+      "alternate_sources": [],
+      "single_source_dependent": true,
+      "all_paths_via_hub": true
+    },
+    "south": {
+      "reachable_from_vendor": true,
+      "paths": [
+        [
+          "vendor-a",
+          "hub",
+          "south"
+        ]
+      ],
+      "alternate_sources": [],
+      "single_source_dependent": true,
+      "all_paths_via_hub": true
+    },
+    "west": {
+      "reachable_from_vendor": true,
+      "paths": [
+        [
+          "vendor-a",
+          "hub",
+          "west"
+        ]
+      ],
+      "alternate_sources": [],
+      "single_source_dependent": true,
+      "all_paths_via_hub": true
+    }
+  },
+  "exposure": {
+    "north": {
+      "stock_only_gap": 6,
+      "gap_under_current_plan": 2,
+      "unused_under_current_plan": 0,
+      "exposed": true,
+      "gap_date": "2026-11-02",
+      "depends_on_vendor_a": true
+    },
+    "south": {
+      "stock_only_gap": 8,
+      "gap_under_current_plan": 4,
+      "unused_under_current_plan": 0,
+      "exposed": true,
+      "gap_date": "2026-11-02",
+      "depends_on_vendor_a": true
+    },
+    "west": {
+      "stock_only_gap": 3,
+      "gap_under_current_plan": 0,
+      "unused_under_current_plan": 1,
+      "exposed": false,
+      "gap_date": "2026-11-02",
+      "depends_on_vendor_a": true
+    }
+  },
+  "supply_cut_units": 4,
+  "note": "Exposure = firm orders due need_by not covered by stock + allocation; single-period, no backlog modeled."
+}

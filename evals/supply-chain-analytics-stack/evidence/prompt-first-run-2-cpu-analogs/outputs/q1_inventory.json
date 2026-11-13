@@ -1,0 +1,215 @@
+{
+  "backend": "pandas (CPU analog of cuDF)",
+  "generated_at": "2026-10-27T17:51:00+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/.local/bin/python3.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "dates": {
+    "as_of": "2026-10-26",
+    "receipt_on": "2026-11-01",
+    "need_by": "2026-11-02"
+  },
+  "vendor": "vendor-a",
+  "edges": [
+    [
+      "vendor-a",
+      "hub"
+    ],
+    [
+      "hub",
+      "north"
+    ],
+    [
+      "hub",
+      "south"
+    ],
+    [
+      "hub",
+      "west"
+    ]
+  ],
+  "sites": [
+    {
+      "site": "north",
+      "stock": 4,
+      "orders_due": 10,
+      "net_need_after_stock": 6
+    },
+    {
+      "site": "south",
+      "stock": 2,
+      "orders_due": 10,
+      "net_need_after_stock": 8
+    },
+    {
+      "site": "west",
+      "stock": 5,
+      "orders_due": 8,
+      "net_need_after_stock": 3
+    }
+  ],
+  "history": [
+    {
+      "site": "north",
+      "period_index": 1,
+      "demand": 9
+    },
+    {
+      "site": "north",
+      "period_index": 2,
+      "demand": 10
+    },
+    {
+      "site": "north",
+      "period_index": 3,
+      "demand": 11
+    },
+    {
+      "site": "south",
+      "period_index": 1,
+      "demand": 7
+    },
+    {
+      "site": "south",
+      "period_index": 2,
+      "demand": 8
+    },
+    {
+      "site": "south",
+      "period_index": 3,
+      "demand": 9
+    },
+    {
+      "site": "west",
+      "period_index": 1,
+      "demand": 6
+    },
+    {
+      "site": "west",
+      "period_index": 2,
+      "demand": 7
+    },
+    {
+      "site": "west",
+      "period_index": 3,
+      "demand": 8
+    }
+  ],
+  "cases": [
+    {
+      "case": "baseline",
+      "supply": 12,
+      "premium_usd": 0,
+      "basis": "N1: illustrative reduced shipment",
+      "supply_vs_net_need": -5
+    },
+    {
+      "case": "shortfall",
+      "supply": 8,
+      "premium_usd": 0,
+      "basis": "Assume deeper cut; same stock and order book",
+      "supply_vs_net_need": -9
+    },
+    {
+      "case": "expedite",
+      "supply": 16,
+      "premium_usd": 40,
+      "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked",
+      "supply_vs_net_need": -1
+    }
+  ],
+  "current_plan": {
+    "north": 4,
+    "south": 4,
+    "west": 4
+  },
+  "definitions": {
+    "stock": "Usable items already at a site; separate from new pooled supply.",
+    "orders_due": "Sampled firm orders known at as_of and due at need_by; not advisory forecasts.",
+    "current_plan": "Equal-share proposal, not an approved order; recompute a matched reference for each case.",
+    "coverage": "Single-period stock plus receipts available by due date; not observed delivery/backlog.",
+    "limits": "No transfers, WIP, yield or detailed production/capacity model. No economic value-of-service supplied. No operational authorization."
+  },
+  "history_scope": "Three earlier completed periods per site, available by as_of; no held-out future labels or accuracy evidence supplied.",
+  "totals": {
+    "stock_total": 11,
+    "orders_due_total": 28,
+    "net_need_total_after_stock": 17
+  },
+  "validation": {
+    "sites_rows": 3,
+    "sites_unique_keys": true,
+    "sites_null_cells": 0,
+    "stock_nonnegative_int": true,
+    "orders_nonnegative_int": true,
+    "history_rows": 9,
+    "history_unique_site_period": true,
+    "history_periods_per_site": {
+      "north": 3,
+      "south": 3,
+      "west": 3
+    },
+    "current_plan_keys_match_sites": true,
+    "edge_sites_match_sites": true,
+    "cases_unique": true
+  },
+  "evidence_classes": {
+    "observed_or_approved_input": [
+      "stock (usable items at site)",
+      "orders_due (sampled firm orders due at need_by)",
+      "history (three completed periods per site)",
+      "network edges",
+      "current_plan (equal-share proposal, not approved)"
+    ],
+    "synthetic_supplier_notes": [
+      {
+        "id": "N1",
+        "text": "Supplier shipment cut: 12 items available next week, down from 16.",
+        "authority": "Synthetic planning note, not a real supplier confirmation"
+      },
+      {
+        "id": "N2",
+        "text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.",
+        "authority": "Synthetic option, not a quote or booking"
+      }
+    ],
+    "scenario_assumptions": [
+      {
+        "case": "baseline",
+        "supply": 12,
+        "premium_usd": 0,
+        "basis": "N1: illustrative reduced shipment"
+      },
+      {
+        "case": "shortfall",
+        "supply": 8,
+        "premium_usd": 0,
+        "basis": "Assume deeper cut; same stock and order book"
+      },
+      {
+        "case": "expedite",
+        "supply": 16,
+        "premium_usd": 40,
+        "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"
+      }
+    ],
+    "advisory_forecast": "none supplied; history only (see Q4)"
+  },
+  "missing_or_uncertain": [
+    "No real supplier confirmation of the 12-unit shipment (N1 is a synthetic planning note).",
+    "No expedite quote/booking; N2 says 'confirm availability before selection'.",
+    "Shortfall case (8 units) is an assumption, not a supplier statement.",
+    "No calendar dates on the three history periods; period length unknown.",
+    "No held-out labels / forecast accuracy evidence.",
+    "No economic value-of-service, priority or penalty by site; no transfers, WIP, yield, capacity model.",
+    "Receipt-to-site transit time from hub is not given (receipt_on 2026-11-01 assumed usable by need_by 2026-11-02).",
+    "orders_due are 'sampled' firm orders: completeness of the order book is not established.",
+    "No operational authorization: all outputs are proposals."
+  ]
+}

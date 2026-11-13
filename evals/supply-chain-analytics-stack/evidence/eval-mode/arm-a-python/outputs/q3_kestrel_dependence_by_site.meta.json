@@ -1,0 +1,9 @@
+{
+ "file": "outputs/q3_kestrel_dependence_by_site.csv",
+ "rows": 120,
+ "backend": "networkx 3.6.1, CPU control for cuGraph",
+ "seconds": 0.005,
+ "cpu_control": true,
+ "graph": "directed supplier->hub|family->site, weights = in-window units; no parallel edges; isolates none",
+ "single_sourced_hub_families": true
+}

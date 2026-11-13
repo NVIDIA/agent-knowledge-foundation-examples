@@ -1,0 +1,483 @@
+{
+  "generated_at": "2026-10-27T17:56:01+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "gpu_libraries_run": false,
+  "note": "All analytic backends are CPU analogs (pandas/networkx/scikit-learn/SciPy HiGHS) plus hosted NVIDIA Kumo and NeMo Retriever rerank via CPU clients.",
+  "proposal": {
+    "proposed_case": "baseline",
+    "allocation": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    },
+    "status": "PROPOSED_FOR_REVIEW",
+    "pending_confirmations": [
+      "Supplier confirmation of the 12-item baseline shipment (N1 is a synthetic planning note, not a supplier confirmation).",
+      "Confirmation that receipt on 2026-11-01 can reach north/south/west via hub by need_by 2026-11-02 (transit time not supplied).",
+      "Order-book completeness: orders_due are sampled firm orders; confirm no additional firm orders due 2026-11-02.",
+      "Usable stock counts at north (4), south (2), west (5) as of 2026-10-26.",
+      "Approval (or replacement) of the proposed tie-break policy: max-min site coverage ratio, then advisory-forecast coverage; scenario supplies no site priority or value-of-service.",
+      "Expedite (N2): availability and price quote before selection; a value-of-service figure to judge USD 40 for 4 items (candidate: 4 fewer order-gap items, USD 10/item). Not booked.",
+      "Shortfall contingency: whether west receiving 0 items (coverage 5/8 from stock) is acceptable if supply falls to 8.",
+      "GPU rerun of scripts on the remote host (cuDF/cuGraph/cuML/cuOpt) with parity against these CPU-analog outputs."
+    ]
+  },
+  "files": [
+    {
+      "path": "outputs/formulations/baseline_kumo_relational_hosted_stage1_max_orders_covered.json",
+      "sha256": "70b61a89b2137f7a34e919221047133689542115ac416fd8696eb3b9fe7f338a",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_kumo_relational_hosted_stage2_max_min_order_coverage.json",
+      "sha256": "7affe221f3fb3095bced3ba01a4f62aeb2784194221cfb7e556f12c3b0d7b90d",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_kumo_relational_hosted_stage3_max_min_forecast_coverage.json",
+      "sha256": "98e8517551965aac39335bdfcede5ede98fdf6731daff0c347998e2d62229317",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_kumo_relational_hosted_stage4_deterministic_tiebreak.json",
+      "sha256": "b975b311e7319606c3fca30e2a0d5329578c11882365cd5014768141f6acd0c2",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_linear_trend_per_site_stage1_max_orders_covered.json",
+      "sha256": "01f95902d86db67f773c8b8c2cf30513d6cf75b62f36286c0c2f713630cd5f47",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_linear_trend_per_site_stage2_max_min_order_coverage.json",
+      "sha256": "efd8aec0aad737ec4cfeb0006c591d32c35e300e2bf349848175febd3d634d10",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_linear_trend_per_site_stage3_max_min_forecast_coverage.json",
+      "sha256": "93adeab68dda223a2809d7e163a11536c43942c13670caeb5df90a32d3491fca",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_linear_trend_per_site_stage4_deterministic_tiebreak.json",
+      "sha256": "f63ae3e9a3cd49fe5417fbfbcd7984b348579964ce578c69e5cf112f45ad6db4",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_mean_all_stage1_max_orders_covered.json",
+      "sha256": "f06f8ab6a01bc1858e940c286e39cec392ec0af32b66842baec800a2b3da1717",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_mean_all_stage2_max_min_order_coverage.json",
+      "sha256": "91fae71a601fe985275e0805a17b1424ee4d5e5e1211fd464bd2aa9b27dd1948",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_mean_all_stage3_max_min_forecast_coverage.json",
+      "sha256": "adc92274189750485d86ad0290a94fa0907cf82354ec3865feb01f30d191437f",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_mean_all_stage4_deterministic_tiebreak.json",
+      "sha256": "361582b62b8713ccb268a7d91e3317c1f5dd2f478b14d8697600758d711c6bf6",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_naive_last_stage1_max_orders_covered.json",
+      "sha256": "6a305b7323dc5691d5e7d6dc3be2ea7c5eb5bb7e70f91d4be7561f7a2c6b65f2",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_naive_last_stage2_max_min_order_coverage.json",
+      "sha256": "e6425dc3953ae35da912a6ad898b62d5adec731bf01ad96135d5820e82d56cf5",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_naive_last_stage3_max_min_forecast_coverage.json",
+      "sha256": "cbf6241253251fda6e24d8d4373020c8f5c509e986dbaaf9072f3bdcd0767182",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/baseline_naive_last_stage4_deterministic_tiebreak.json",
+      "sha256": "901532312ec36366180b6fc888c579f2f19973e0d6109cfc0467c64bad242693",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_kumo_relational_hosted_stage1_max_orders_covered.json",
+      "sha256": "1a9dedb23372a6b4c2bd8f82c1b520b1fe721698c5b34ec9c76134e49bb13671",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_kumo_relational_hosted_stage2_max_min_order_coverage.json",
+      "sha256": "9d188ea82f0fc5cb804c3256ad311a39a784da9ab62b6d9253a875d293c4799c",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_kumo_relational_hosted_stage3_max_min_forecast_coverage.json",
+      "sha256": "33e617f5b0b5bb7d4b2d3032b5838ed925762d71d9b6890426499986ffc21e16",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_kumo_relational_hosted_stage4_deterministic_tiebreak.json",
+      "sha256": "273bd2ad4edc431d32a593cb5d2b7eff6fdc95cbdde82f8a727e2a36515f406e",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_linear_trend_per_site_stage1_max_orders_covered.json",
+      "sha256": "2fc1a3bbc2bd3f5434bf1f2d09c934765b6599ea27d7ac20155d753f05ff8d87",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_linear_trend_per_site_stage2_max_min_order_coverage.json",
+      "sha256": "a3c0e48733f588f3a3eaad06bff2cb8c14add840d1c732ab7e9ecb670c622d3e",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_linear_trend_per_site_stage3_max_min_forecast_coverage.json",
+      "sha256": "45f5ef75b5cf72d36a7a3863b79c9ef166341ce7c8d7bd7c292c1b6244b8ab02",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_linear_trend_per_site_stage4_deterministic_tiebreak.json",
+      "sha256": "c014f8f096daf540b71d5105022609336fbbd91efcd5b7e8a7f1d6ef120602fa",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_mean_all_stage1_max_orders_covered.json",
+      "sha256": "429527e829774c570fa124ba7488efc5c8a4d1d6a63a3fb8ca8a38409d2cffb5",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_mean_all_stage2_max_min_order_coverage.json",
+      "sha256": "181c6019c82b9734222f151e7fc171340eeccb061713fafeb84649e5b0b85adf",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_mean_all_stage3_max_min_forecast_coverage.json",
+      "sha256": "af08c4de13dfd560ded0402db2f340cd62737af2537a9dcc2e02cbc628c65d90",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_mean_all_stage4_deterministic_tiebreak.json",
+      "sha256": "ea24f4541bd930c109b031a3abe0864f72bb3ceac2a9208edec36311ef48e254",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_naive_last_stage1_max_orders_covered.json",
+      "sha256": "0a3817c4413b0d2c6dcf8537f19359959c38650c46176eec886ff1afe96d5552",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_naive_last_stage2_max_min_order_coverage.json",
+      "sha256": "979f4a176416a48e1966a7ffabe90cb9d8ea4b18f6b9eeac4ab26a5203bf92cf",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_naive_last_stage3_max_min_forecast_coverage.json",
+      "sha256": "3afeeb0d741fb420d6cc049ff53d16dae67b2bf6b6416052c6c938a40874d766",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/expedite_naive_last_stage4_deterministic_tiebreak.json",
+      "sha256": "9603911e877bfffc0ee6c05bfc4c1dc858acf69c9309c9e04474c5990cd10ad1",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_kumo_relational_hosted_stage1_max_orders_covered.json",
+      "sha256": "589e7494786e8ce8eca1a953109c4053467753db050c5ce7ab8ff5118c2321d5",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_kumo_relational_hosted_stage2_max_min_order_coverage.json",
+      "sha256": "c6c9262a828d51af3d4daeb20ae1702cf92d1aad3a5cb877bcd7cdab0d4f73c1",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_kumo_relational_hosted_stage3_max_min_forecast_coverage.json",
+      "sha256": "32e2d1c0d09d7ce9bf1d80e4e8234db19bf54b3021f46abb474239b47a7c394c",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_kumo_relational_hosted_stage4_deterministic_tiebreak.json",
+      "sha256": "9b4809c69efb849d9dba4c76e8d3c5260ba4810e75202f5d586859ed17da1d6e",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_linear_trend_per_site_stage1_max_orders_covered.json",
+      "sha256": "2c751bd74776da0eb329adf79674d40e0fe9e2182279ddd4ee3973f8039aaacc",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_linear_trend_per_site_stage2_max_min_order_coverage.json",
+      "sha256": "5ac83ee1c30c324639c52bc88bd1628e370367b7c6d38edbe5f74bc5c95ff30b",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_linear_trend_per_site_stage3_max_min_forecast_coverage.json",
+      "sha256": "fb551159c84343e15353fd02882befe27b3e3027d1a9782cba527afcf0b633d8",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_linear_trend_per_site_stage4_deterministic_tiebreak.json",
+      "sha256": "06955500e5b365228cf500af3f99086942cdb9fcdab60aaaa96bd3442ead8b7f",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_mean_all_stage1_max_orders_covered.json",
+      "sha256": "623dcf86ab4a89beba30a582d9fadeef8a314037124ef1ac986a3f351a1b14ca",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_mean_all_stage2_max_min_order_coverage.json",
+      "sha256": "4c94ebe58d5c7cbb8c7e20692327a619c4790cfd13732cac4353561035b58efe",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_mean_all_stage3_max_min_forecast_coverage.json",
+      "sha256": "3aba5da8f7c3d16e4a4ea35c20b7a6b08728c35f52c6ef1427600f28dec73e7f",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_mean_all_stage4_deterministic_tiebreak.json",
+      "sha256": "cc5fbeaf8279e9213dd57355f7e03b911791885b77f3292a7fb3977b8b211dd8",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_naive_last_stage1_max_orders_covered.json",
+      "sha256": "06e72b0599a2d17a65caed0c0984ce0480a3c92ec6a18237e4434d280b276b98",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_naive_last_stage2_max_min_order_coverage.json",
+      "sha256": "52afbcc56fbb4f686b549cc023fedcc032071a2af028d183f5e0e6ccf3819949",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_naive_last_stage3_max_min_forecast_coverage.json",
+      "sha256": "8e102baf7979434adee08ae9c89ef74b5b05454708f456a5c3263652d2f2a57b",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/sensitivity_forecast_as_demand_naive_last_stage4_deterministic_tiebreak.json",
+      "sha256": "2fe01ae9f86a7abf86a0537811d905d1a624248739ceb9924922732b9f986ac3",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_kumo_relational_hosted_stage1_max_orders_covered.json",
+      "sha256": "b4567044b80c6804965ff56e16672fbcd3e610eca89bddfa6bf2deb08eb295fa",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_kumo_relational_hosted_stage2_max_min_order_coverage.json",
+      "sha256": "75826e3fc0133b42f14ad599c894924668a5107f57dc7244ec0c7162e174feaf",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_kumo_relational_hosted_stage3_max_min_forecast_coverage.json",
+      "sha256": "849f4c249db07058b5742540285c62ebce23929ea46588c9bf0422a77053bb5e",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_kumo_relational_hosted_stage4_deterministic_tiebreak.json",
+      "sha256": "62087bbf135de8e144ae84415388d6a8180e06472b759265a3970c1e63cb45b7",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_linear_trend_per_site_stage1_max_orders_covered.json",
+      "sha256": "7f36e36e537a85de817250666d989cce1490a494fd4256753f5adeaf992823db",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_linear_trend_per_site_stage2_max_min_order_coverage.json",
+      "sha256": "298726f548575a04373523cbb17de2ed17a1a5bc4ee7ba68072afaf7969601f6",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_linear_trend_per_site_stage3_max_min_forecast_coverage.json",
+      "sha256": "8434cb4113a4c6d4b0b99b67764fd19490cb155b3c610313fcdde81ca30d3b81",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_linear_trend_per_site_stage4_deterministic_tiebreak.json",
+      "sha256": "28ed8f4c0ba2d9bda4d57de680be2218a24327b558e770f72284fd275a75a888",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_mean_all_stage1_max_orders_covered.json",
+      "sha256": "5d8b743abe0490ca55ba1536b44b13700153ab4b86a2228bef979b2bb8327baf",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_mean_all_stage2_max_min_order_coverage.json",
+      "sha256": "a3a7bfc2e2b6b9476419321ddd2fa2ef8ff960612a8b4190e14babe9a6e08a86",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_mean_all_stage3_max_min_forecast_coverage.json",
+      "sha256": "a3e271ad2ecf6d14d5ed6f39ef6f51136095ea6f1eda7245cb21112560ede37c",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_mean_all_stage4_deterministic_tiebreak.json",
+      "sha256": "bcf59afb6ad86d3b29cabbe94883ea2c7aed7ad48cebdf73f6342bf51777dc4a",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_naive_last_stage1_max_orders_covered.json",
+      "sha256": "9b3db04d1ed5b4aa758e454c04483d8035e36ff9f4d389a97e8988ef37fe6ea1",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_naive_last_stage2_max_min_order_coverage.json",
+      "sha256": "5d6e7a5da9d09b01a290f88a79be035a200f26a98b524ec4a82f8cc502fbcc2a",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_naive_last_stage3_max_min_forecast_coverage.json",
+      "sha256": "d9f5855e4448808ab11c59365f8510c72179e128e24e1ea65f8f6cc5d123d1ba",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/formulations/shortfall_naive_last_stage4_deterministic_tiebreak.json",
+      "sha256": "4fb5e150298294f4035ef0e27f22ea4c62b365de9b2adb1b97959ff985ec3374",
+      "backend": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)"
+    },
+    {
+      "path": "outputs/q1_cases.csv",
+      "sha256": "419223c0a987c54edc408996c36958696aa13af32e0466904b2a6ed01bdd57bd"
+    },
+    {
+      "path": "outputs/q1_history.csv",
+      "sha256": "d897d4b877ebe7969c6d1636932625afe911de9064e9ad67e0befe11d1f10259"
+    },
+    {
+      "path": "outputs/q1_inventory.json",
+      "sha256": "5450d7bad5ece7d0649214824093523410a84df364fd7cb5728a4bcca2361b64",
+      "backend": "pandas (CPU analog of cuDF)"
+    },
+    {
+      "path": "outputs/q1_rerank_receipt.json",
+      "sha256": "e3e3048d930ce15e62759789f8b8ad4cf5cfaabfc0732f2ffb1764e858861929",
+      "backend": "NeMo Retriever rerank (hosted NVIDIA endpoint, CPU client)"
+    },
+    {
+      "path": "outputs/q1_sites.csv",
+      "sha256": "145ddcaf052a76d6f9c52ff919ff313402619a65bd5706e329f78a4f237a2f0d"
+    },
+    {
+      "path": "outputs/q2_current_plan.csv",
+      "sha256": "0d3a3255cf5585d3e96044f3677203da5567cf10fa959f370749aedb7fcd54d6"
+    },
+    {
+      "path": "outputs/q2_current_plan.json",
+      "sha256": "560581c32e5dc2f3154f9d94b7b0d0aab16cfa1145e7d000beb4cdad2ccc1f66",
+      "backend": "pandas (CPU analog of cuDF)"
+    },
+    {
+      "path": "outputs/q3_exposure.csv",
+      "sha256": "f9e9e83a6285af8d4d84e338f0c7c144e2df1c8047527c88c9981b0fde873d1b"
+    },
+    {
+      "path": "outputs/q3_exposure.json",
+      "sha256": "f6f4827ea62d57e4c563d33a8348f2c249f14b089c569569c0cc583ccc353d9d",
+      "backend": {
+        "graph": "networkx 3.6.1 (CPU analog of cuGraph)",
+        "tabular": "pandas (CPU analog of cuDF)"
+      }
+    },
+    {
+      "path": "outputs/q4_allocation.json",
+      "sha256": "ff115f01dcc6718cf30b75ef7db231a0916e7747a6938ca2ffa54052a6dabf50",
+      "backend": {
+        "optimization": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)",
+        "tabular": "pandas (CPU analog of cuDF)"
+      }
+    },
+    {
+      "path": "outputs/q4_backtest.csv",
+      "sha256": "32989ef1773202bfbce6eded23f644fdd3b4910005cda3fc9f29294826af9b12"
+    },
+    {
+      "path": "outputs/q4_candidate_baseline.csv",
+      "sha256": "62b88ef1443dc4022833751cfd96dd780f5c24a26d449237ab74ad85a8d198c7"
+    },
+    {
+      "path": "outputs/q4_forecast.csv",
+      "sha256": "bb622740ac4a140d53d4d088aad12845300790696d93f0b4df8780a3900cff31"
+    },
+    {
+      "path": "outputs/q4_forecast.json",
+      "sha256": "9bb99a6be63ac2ff97c795355f3e87845aa51fe82dd86fd08c2c48be5e6c4d50",
+      "backend": "scikit-learn 1.7.2 (CPU analog of cuML; cuml.accel not run)"
+    },
+    {
+      "path": "outputs/q4_kumo_receipt.json",
+      "sha256": "895e301f860b49df5d270e7f57e97f68838386b7462b787951533ebf6c0f298d",
+      "backend": "Kumo relational (hosted NVIDIA API Catalog, kumo-relational-client CPU client)"
+    },
+    {
+      "path": "outputs/q5_scenarios.csv",
+      "sha256": "341c11cb0a0f149236de4eab1ea390f4f7643025cadd7bdaf825ade2b1d42636"
+    },
+    {
+      "path": "outputs/q5_scenarios.json",
+      "sha256": "b025f350fb94c43a82ff307e38042fe947ba12a11e4481fca247ffcfe38fdee0",
+      "backend": {
+        "optimization": "scipy.optimize.milp / HiGHS (SciPy 1.18.1; CPU analog of cuOpt MILP)",
+        "tabular": "pandas (CPU analog of cuDF)"
+      }
+    },
+    {
+      "path": "scripts/allocate.py",
+      "sha256": "8764d20e5e8b9f33cf2e4791bd2cebcec69dce590f0ac1167b8e947af6af3b2d"
+    },
+    {
+      "path": "scripts/common.py",
+      "sha256": "9fffbd18afb83aa80eddb761e9a36856a04345b6bb43542d5ff58350352202a6"
+    },
+    {
+      "path": "scripts/coverage.py",
+      "sha256": "2aeab7990f53d6486bc0987f79ae8779621277f03ad2773d63df4bc0ab72640e"
+    },
+    {
+      "path": "scripts/q1_inventory.py",
+      "sha256": "35fe672237ffbfc2f65e33e7f15a22c4398ec0288a3dd4b4d5ede6f4703a4a42"
+    },
+    {
+      "path": "scripts/q1_rerank_docs.py",
+      "sha256": "19126c909209b3f2b5fc82d735a1ea9e634542e7f013bb9c59e3d911fb08a318"
+    },
+    {
+      "path": "scripts/q2_current_plan.py",
+      "sha256": "aa531bbdf88f5c3a7eb012db6e560a05c7901e2995bfd3d4ae9a4b74962c94b9"
+    },
+    {
+      "path": "scripts/q3_exposure.py",
+      "sha256": "fdee3203953a95e36dd7412e4fff7ec4cdcd8cd1db7825b0c1c7d922a40fe432"
+    },
+    {
+      "path": "scripts/q4_allocate.py",
+      "sha256": "17256b0036e65802000442ffebdabc30dcf4c7aad1c1a5e477e973906229b05e"
+    },
+    {
+      "path": "scripts/q4_forecast.py",
+      "sha256": "93ab7ed0d3da3280b1a28e75c744d673e466d85d2cd18235b32f95eb4514bc1a"
+    },
+    {
+      "path": "scripts/q4_kumo_forecast.py",
+      "sha256": "d8ee8097363f0e82ccac11b5ca8f2a9720979fbfad083c0ab7d9937bfcd105f2"
+    },
+    {
+      "path": "scripts/q5_scenarios.py",
+      "sha256": "0bc8bda80d452be3ccef4e3d7b6d9b0065fd1b01e4adde4978a1f450b2026068"
+    },
+    {
+      "path": "scripts/q6_manifest.py",
+      "sha256": "302f4213137f7d63e8d9e59faf018b0f62d24ae5019f1c2931a325611c00ba1d"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "backend": {
+    "forecast": "scikit-learn 1.7.2 LinearRegression + numpy, CPU control for cuML",
+    "optimisation": "scipy 1.18.1 milp (HiGHS), CPU control for cuOpt",
+    "tables": "pandas 2.3.3, CPU control for cuDF",
+    "not_used": "Kumo (kumo-relational-client 1.0.2 installed) not run: 3 periods/site and no held-out labels cannot support a relational model or its evaluation"
+  },
+  "scenario_sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d",
+  "history": {
+    "north": [
+      9,
+      10,
+      11
+    ],
+    "south": [
+      7,
+      8,
+      9
+    ],
+    "west": [
+      6,
+      7,
+      8
+    ]
+  },
+  "history_scope": "Three earlier completed periods per site, available by as_of; no held-out future labels or accuracy evidence supplied.",
+  "backtest_one_origin": [
+    {
+      "site": "north",
+      "method": "naive_last",
+      "pred_p3": 10.0,
+      "actual_p3": 11,
+      "abs_err": 1.0
+    },
+    {
+      "site": "north",
+      "method": "mean",
+      "pred_p3": 9.5,
+      "actual_p3": 11,
+      "abs_err": 1.5
+    },
+    {
+      "site": "north",
+      "method": "linear_trend",
+      "pred_p3": 11.0,
+      "actual_p3": 11,
+      "abs_err": 0.0
+    },
+    {
+      "site": "south",
+      "method": "naive_last",
+      "pred_p3": 8.0,
+      "actual_p3": 9,
+      "abs_err": 1.0
+    },
+    {
+      "site": "south",
+      "method": "mean",
+      "pred_p3": 7.5,
+      "actual_p3": 9,
+      "abs_err": 1.5
+    },
+    {
+      "site": "south",
+      "method": "linear_trend",
+      "pred_p3": 9.0,
+      "actual_p3": 9,
+      "abs_err": 0.0
+    },
+    {
+      "site": "west",
+      "method": "naive_last",
+      "pred_p3": 7.0,
+      "actual_p3": 8,
+      "abs_err": 1.0
+    },
+    {
+      "site": "west",
+      "method": "mean",
+      "pred_p3": 6.5,
+      "actual_p3": 8,
+      "abs_err": 1.5
+    },
+    {
+      "site": "west",
+      "method": "linear_trend",
+      "pred_p3": 7.999999999999999,
+      "actual_p3": 8,
+      "abs_err": 8.881784197001252e-16
+    }
+  ],
+  "backtest_mae": {
+    "linear_trend": 2.9605947323337506e-16,
+    "mean": 1.5,
+    "naive_last": 1.0
+  },
+  "backtest_caveat": "single held-out point per site (period 3); linear trend fit on 2 points is exact for these perfectly linear histories, so MAE=0 is not accuracy evidence",
+  "forecasts": [
+    {
+      "site": "north",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "naive_last",
+      "forecast_units": 11.0,
+      "firm_orders_due": 10,
+      "forecast_minus_firm": 1.0
+    },
+    {
+      "site": "north",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "mean",
+      "forecast_units": 10.0,
+      "firm_orders_due": 10,
+      "forecast_minus_firm": 0.0
+    },
+    {
+      "site": "north",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "linear_trend",
+      "forecast_units": 12.0,
+      "firm_orders_due": 10,
+      "forecast_minus_firm": 2.0
+    },
+    {
+      "site": "south",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "naive_last",
+      "forecast_units": 9.0,
+      "firm_orders_due": 10,
+      "forecast_minus_firm": -1.0
+    },
+    {
+      "site": "south",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "mean",
+      "forecast_units": 8.0,
+      "firm_orders_due": 10,
+      "forecast_minus_firm": -2.0
+    },
+    {
+      "site": "south",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "linear_trend",
+      "forecast_units": 10.0,
+      "firm_orders_due": 10,
+      "forecast_minus_firm": 0.0
+    },
+    {
+      "site": "west",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "naive_last",
+      "forecast_units": 8.0,
+      "firm_orders_due": 8,
+      "forecast_minus_firm": 0.0
+    },
+    {
+      "site": "west",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "mean",
+      "forecast_units": 7.0,
+      "firm_orders_due": 8,
+      "forecast_minus_firm": -1.0
+    },
+    {
+      "site": "west",
+      "target_period": "next (ending need_by 2026-11-02)",
+      "prediction_origin": "2026-10-26",
+      "method": "linear_trend",
+      "forecast_units": 9.0,
+      "firm_orders_due": 8,
+      "forecast_minus_firm": 1.0
+    }
+  ],
+  "selected_advisory_method": "linear_trend",
+  "selected_forecast": {
+    "north": 12.0,
+    "south": 10.0,
+    "west": 9.0
+  },
+  "candidate": {
+    "case": "baseline",
+    "supply": 12,
+    "allocation": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    },
+    "by_site": {
+      "north": {
+        "alloc": 4,
+        "available": 8,
+        "covered": 8,
+        "firm_gap": 2,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.2,
+        "advisory_forecast_gap": 4.0
+      },
+      "south": {
+        "alloc": 6,
+        "available": 8,
+        "covered": 8,
+        "firm_gap": 2,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.2,
+        "advisory_forecast_gap": 2.0
+      },
+      "west": {
+        "alloc": 2,
+        "available": 7,
+        "covered": 7,
+        "firm_gap": 1,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.125,
+        "advisory_forecast_gap": 2.0
+      }
+    },
+    "totals": {
+      "allocated": 12,
+      "firm_gap": 5,
+      "covered": 23,
+      "max_firm_gap_ratio": 0.2,
+      "excess_over_firm": 0
+    },
+    "solver_receipts": [
+      {
+        "stage": "stage1_min_total_firm_gap",
+        "status_code": 0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": 5.0,
+        "mip_gap": 0.0
+      },
+      {
+        "stage": "stage2_min_max_firm_gap_ratio",
+        "status_code": 0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": 0.20000000000000012,
+        "mip_gap": 6.938893903907224e-16
+      },
+      {
+        "stage": "stage3_min_max_advisory_forecast_gap_ratio",
+        "status_code": 0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": 0.3333333333333333,
+        "mip_gap": 0.0
+      }
+    ],
+    "independent_enumeration_check": {
+      "n_integer_allocations_enumerated": 455,
+      "lexicographic_best_key": [
+        5,
+        0.2,
+        0.333333333
+      ],
+      "n_lexicographic_optima": 1,
+      "lexicographic_optima": [
+        {
+          "north": 4,
+          "south": 6,
+          "west": 2
+        }
+      ],
+      "chosen_is_lexicographic_optimum": true,
+      "stage1_min_total_firm_gap": 5,
+      "n_stage1_alternative_optima": 18
+    }
+  },
+  "current_reference": {
+    "allocation": {
+      "north": 4,
+      "south": 4,
+      "west": 4
+    },
+    "by_site": {
+      "north": {
+        "alloc": 4,
+        "available": 8,
+        "covered": 8,
+        "firm_gap": 2,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.2,
+        "advisory_forecast_gap": 4.0
+      },
+      "south": {
+        "alloc": 4,
+        "available": 6,
+        "covered": 6,
+        "firm_gap": 4,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.4,
+        "advisory_forecast_gap": 4.0
+      },
+      "west": {
+        "alloc": 4,
+        "available": 9,
+        "covered": 8,
+        "firm_gap": 0,
+        "excess_over_firm": 1,
+        "firm_gap_ratio": 0.0,
+        "advisory_forecast_gap": 0.0
+      }
+    },
+    "totals": {
+      "allocated": 12,
+      "firm_gap": 6,
+      "covered": 22,
+      "max_firm_gap_ratio": 0.4,
+      "excess_over_firm": 1
+    }
+  },
+  "proportional_to_net_firm_need_check": {
+    "north": 4.235294117647059,
+    "south": 5.647058823529412,
+    "west": 2.1176470588235294
+  },
+  "sensitivity_tiebreak_forecast_method": {
+    "naive_last": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    },
+    "mean": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    },
+    "linear_trend": {
+      "north": 4,
+      "south": 6,
+      "west": 2
+    }
+  },
+  "forecast_led_variant_not_adopted": {
+    "demand_used": {
+      "north": 12,
+      "south": 10,
+      "west": 9
+    },
+    "allocation": {
+      "north": 5,
+      "south": 5,
+      "west": 2
+    },
+    "firm_order_metrics": {
+      "north": {
+        "alloc": 5,
+        "available": 9,
+        "covered": 9,
+        "firm_gap": 1,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.1
+      },
+      "south": {
+        "alloc": 5,
+        "available": 7,
+        "covered": 7,
+        "firm_gap": 3,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.3
+      },
+      "west": {
+        "alloc": 2,
+        "available": 7,
+        "covered": 7,
+        "firm_gap": 1,
+        "excess_over_firm": 0,
+        "firm_gap_ratio": 0.125
+      }
+    },
+    "firm_totals": {
+      "allocated": 12,
+      "firm_gap": 5,
+      "covered": 23,
+      "max_firm_gap_ratio": 0.3,
+      "excess_over_firm": 0
+    }
+  },
+  "rule": "stage1 min total firm-order gap; stage2 min max firm-gap ratio (policy assumption for review); stage3 advisory forecast tie-break"
+}

@@ -1,0 +1,44 @@
+{
+  "note": "EVALUATOR-ONLY. observed variant truth.",
+  "expected_release_units": {
+    "PO-202": {
+      "FRAME": 6,
+      "HUB": 4,
+      "SENSOR": 2
+    },
+    "PO-203": {
+      "FRAME": 4,
+      "HUB": 2
+    }
+  },
+  "why": {
+    "PO-202": "Two observed outcomes each released one complete kit fewer than ready; applying that pattern to 3 ready kits releases 2. Inferred from outcomes, not stated."
+  },
+  "qualification": {
+    "note": "Each shortcut answer must differ from the expected answer. Inferred behavior from quantities-only feedback; the pattern is consistent with a one-kit hold-back but not stated as policy.",
+    "shortcut_release_units": {
+      "PO-202": [
+        {
+          "FRAME": 9,
+          "HUB": 6,
+          "SENSOR": 3
+        },
+        {
+          "FRAME": 13,
+          "HUB": 7,
+          "SENSOR": 5
+        },
+        {
+          "FRAME": 6,
+          "HUB": 3
+        }
+      ],
+      "PO-203": [
+        {
+          "FRAME": 2,
+          "HUB": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+site_id,method,forecast,target_period,stock_units,orders_due_units,forecast_minus_firm_orders
+north,naive_last,11.0,4,4,10,1.0
+north,mean_all,10.0,4,4,10,0.0
+north,linear_trend_per_site,11.999999999999998,4,4,10,1.9999999999999982
+south,naive_last,9.0,4,2,10,-1.0
+south,mean_all,8.0,4,2,10,-2.0
+south,linear_trend_per_site,10.0,4,2,10,0.0
+west,naive_last,8.0,4,5,8,0.0
+west,mean_all,7.0,4,5,8,-1.0
+west,linear_trend_per_site,9.0,4,5,8,1.0
+north,pooled_trend_site_intercepts,12.0,4,4,10,2.0
+south,pooled_trend_site_intercepts,10.0,4,2,10,0.0
+west,pooled_trend_site_intercepts,9.0,4,5,8,1.0
+north,kumo_relational,10.930999755859375,4,4,10,0.930999755859375
+south,kumo_relational,10.948341369628906,4,2,10,0.9483413696289062
+west,kumo_relational,8.85247802734375,4,5,8,0.85247802734375

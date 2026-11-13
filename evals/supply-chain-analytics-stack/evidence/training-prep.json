@@ -1,0 +1,1015 @@
+{
+ "note": "Native `gym eval profile` per task, v3 task sets, n=5. Synthetic, tiny: demonstrates selection, not a training set. No training run.",
+ "groups": {
+  "supply_decision": {
+   "aws_anthropic_bedrock-claude-opus-4-8": {
+    "00 reserve | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.2,
+     "profile_mean_reward": 0.2,
+     "kind": "informative",
+     "split": "train"
+    },
+    "01 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "02 reserve | ontology | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "03 boundary | ontology | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "04 reserve | memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 boundary | memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "06 reserve | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "07 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "08 reserve | ontology+memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "09 boundary | ontology+memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "10 reserve | ontology+memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "11 boundary | ontology+memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "12 changed-rule | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "13 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "14 changed-rule | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "15 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "16 observed | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.2,
+     "profile_mean_reward": 0.2,
+     "kind": "informative",
+     "split": "heldout"
+    },
+    "17 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "18 observed | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "19 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    }
+   },
+   "aws_anthropic_bedrock-claude-opus-5-5": {
+    "00 reserve | baseline | PO-202": {
+     "decided": 2,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "01 boundary | baseline | PO-203": {
+     "decided": 1,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 0.2,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "02 reserve | ontology | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "03 boundary | ontology | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "04 reserve | memory | PO-202": {
+     "decided": 1,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 0.2,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 boundary | memory | PO-203": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "heldout"
+    },
+    "06 reserve | memory-provenance | PO-202": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "train"
+    },
+    "07 boundary | memory-provenance | PO-203": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "heldout"
+    },
+    "08 reserve | ontology+memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "09 boundary | ontology+memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "10 reserve | ontology+memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "11 boundary | ontology+memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "12 changed-rule | baseline | PO-202": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "heldout"
+    },
+    "13 boundary | baseline | PO-203": {
+     "decided": 3,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 0.6,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "14 changed-rule | memory-provenance | PO-202": {
+     "decided": 3,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 0.6,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "15 boundary | memory-provenance | PO-203": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "heldout"
+    },
+    "16 observed | baseline | PO-202": {
+     "decided": 1,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "17 boundary | baseline | PO-203": {
+     "decided": 3,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 0.6,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "18 observed | memory-provenance | PO-202": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "heldout"
+    },
+    "19 boundary | memory-provenance | PO-203": {
+     "decided": 0,
+     "mean_reward_decided": null,
+     "profile_mean_reward": 0.0,
+     "kind": "no_decided",
+     "split": "heldout"
+    }
+   },
+   "azure_openai_gpt-5.6-sol": {
+    "00 reserve | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.2,
+     "profile_mean_reward": 0.2,
+     "kind": "informative",
+     "split": "train"
+    },
+    "01 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "02 reserve | ontology | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "03 boundary | ontology | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "04 reserve | memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 boundary | memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "06 reserve | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "07 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "08 reserve | ontology+memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "09 boundary | ontology+memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "10 reserve | ontology+memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "11 boundary | ontology+memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "12 changed-rule | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "13 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "14 changed-rule | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "15 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "16 observed | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "17 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "18 observed | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "19 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    }
+   },
+   "nvidia_nvidia_nemotron-3-ultra": {
+    "00 reserve | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "01 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "02 reserve | ontology | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "train"
+    },
+    "03 boundary | ontology | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "04 reserve | memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 boundary | memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "06 reserve | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "07 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "08 reserve | ontology+memory | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "09 boundary | ontology+memory | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "10 reserve | ontology+memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "11 boundary | ontology+memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "12 changed-rule | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "13 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "14 changed-rule | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "15 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "16 observed | baseline | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "17 boundary | baseline | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "18 observed | memory-provenance | PO-202": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "19 boundary | memory-provenance | PO-203": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    }
+   }
+  },
+  "analysis_questions": {
+   "aws_anthropic_bedrock-claude-opus-4-8": {
+    "00 spine | baseline | q1": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "01 spine | baseline | q2": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "02 spine | baseline | q3": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "03 spine | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "04 spine | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 spine | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "06 priority-policy | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "07 priority-policy | memory | q4": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "08 priority-policy | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "09 priority-policy | memory | q5": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "10 priority-policy | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "11 priority-policy | memory | q6": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    }
+   },
+   "aws_anthropic_bedrock-claude-opus-5-5": {
+    "00 spine | baseline | q1": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "01 spine | baseline | q2": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "02 spine | baseline | q3": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "03 spine | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "04 spine | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 spine | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "06 priority-policy | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 0.2,
+     "profile_mean_reward": 0.2,
+     "kind": "informative",
+     "split": "heldout"
+    },
+    "07 priority-policy | memory | q4": {
+     "decided": 5,
+     "mean_reward_decided": 0.6,
+     "profile_mean_reward": 0.6,
+     "kind": "informative",
+     "split": "heldout"
+    },
+    "08 priority-policy | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "09 priority-policy | memory | q5": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "10 priority-policy | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "11 priority-policy | memory | q6": {
+     "decided": 5,
+     "mean_reward_decided": 0.4,
+     "profile_mean_reward": 0.4,
+     "kind": "informative",
+     "split": "heldout"
+    }
+   },
+   "azure_openai_gpt-5.6-sol": {
+    "00 spine | baseline | q1": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "01 spine | baseline | q2": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "02 spine | baseline | q3": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "03 spine | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "04 spine | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 spine | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "06 priority-policy | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "07 priority-policy | memory | q4": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "08 priority-policy | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "09 priority-policy | memory | q5": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "10 priority-policy | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 0.8,
+     "profile_mean_reward": 0.8,
+     "kind": "informative",
+     "split": "heldout"
+    },
+    "11 priority-policy | memory | q6": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    }
+   },
+   "nvidia_nvidia_nemotron-3-ultra": {
+    "00 spine | baseline | q1": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "01 spine | baseline | q2": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "02 spine | baseline | q3": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "03 spine | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 0.8,
+     "profile_mean_reward": 0.8,
+     "kind": "informative",
+     "split": "train"
+    },
+    "04 spine | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "train"
+    },
+    "05 spine | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 0.8,
+     "profile_mean_reward": 0.8,
+     "kind": "informative",
+     "split": "heldout"
+    },
+    "06 priority-policy | baseline | q4": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "07 priority-policy | memory | q4": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    },
+    "08 priority-policy | baseline | q5": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "09 priority-policy | memory | q5": {
+     "decided": 5,
+     "mean_reward_decided": 0.6,
+     "profile_mean_reward": 0.6,
+     "kind": "informative",
+     "split": "heldout"
+    },
+    "10 priority-policy | baseline | q6": {
+     "decided": 5,
+     "mean_reward_decided": 0.0,
+     "profile_mean_reward": 0.0,
+     "kind": "failing",
+     "split": "heldout"
+    },
+    "11 priority-policy | memory | q6": {
+     "decided": 5,
+     "mean_reward_decided": 1.0,
+     "profile_mean_reward": 1.0,
+     "kind": "saturated",
+     "split": "heldout"
+    }
+   }
+  }
+ },
+ "rl_candidates": [
+  [
+   "analysis_questions",
+   "nvidia_nvidia_nemotron-3-ultra",
+   "03 spine | baseline | q4"
+  ],
+  [
+   "supply_decision",
+   "aws_anthropic_bedrock-claude-opus-4-8",
+   "00 reserve | baseline | PO-202"
+  ],
+  [
+   "supply_decision",
+   "azure_openai_gpt-5.6-sol",
+   "00 reserve | baseline | PO-202"
+  ]
+ ],
+ "heldout_informative": [
+  [
+   "analysis_questions",
+   "aws_anthropic_bedrock-claude-opus-5-5",
+   "06 priority-policy | baseline | q4"
+  ],
+  [
+   "analysis_questions",
+   "aws_anthropic_bedrock-claude-opus-5-5",
+   "07 priority-policy | memory | q4"
+  ],
+  [
+   "analysis_questions",
+   "aws_anthropic_bedrock-claude-opus-5-5",
+   "11 priority-policy | memory | q6"
+  ],
+  [
+   "analysis_questions",
+   "azure_openai_gpt-5.6-sol",
+   "10 priority-policy | baseline | q6"
+  ],
+  [
+   "analysis_questions",
+   "nvidia_nvidia_nemotron-3-ultra",
+   "05 spine | baseline | q6"
+  ],
+  [
+   "analysis_questions",
+   "nvidia_nvidia_nemotron-3-ultra",
+   "09 priority-policy | memory | q5"
+  ],
+  [
+   "supply_decision",
+   "aws_anthropic_bedrock-claude-opus-4-8",
+   "16 observed | baseline | PO-202"
+  ]
+ ],
+ "counts": {
+  "supply_decision/aws_anthropic_bedrock-claude-opus-4-8": {
+   "informative": 2,
+   "saturated": 14,
+   "failing": 4
+  },
+  "supply_decision/aws_anthropic_bedrock-claude-opus-5-5": {
+   "failing": 3,
+   "saturated": 10,
+   "no_decided": 7
+  },
+  "supply_decision/azure_openai_gpt-5.6-sol": {
+   "informative": 1,
+   "saturated": 16,
+   "failing": 3
+  },
+  "supply_decision/nvidia_nvidia_nemotron-3-ultra": {
+   "failing": 4,
+   "saturated": 16
+  },
+  "analysis_questions/aws_anthropic_bedrock-claude-opus-4-8": {
+   "saturated": 9,
+   "failing": 3
+  },
+  "analysis_questions/aws_anthropic_bedrock-claude-opus-5-5": {
+   "saturated": 6,
+   "informative": 3,
+   "failing": 3
+  },
+  "analysis_questions/azure_openai_gpt-5.6-sol": {
+   "saturated": 9,
+   "failing": 2,
+   "informative": 1
+  },
+  "analysis_questions/nvidia_nvidia_nemotron-3-ultra": {
+   "saturated": 6,
+   "informative": 3,
+   "failing": 3
+  }
+ }
+}

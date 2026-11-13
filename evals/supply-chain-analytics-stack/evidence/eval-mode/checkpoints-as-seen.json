@@ -1,0 +1,73 @@
+{
+ "note": "Answer each from your analysis in answers/checkpoints.json as {\"C01\": answer, ...}: a number, or a list of names as written in the data. Leave out any you cannot establish.",
+ "questions": [
+  {
+   "id": "C01",
+   "question": "How many units of Frame assembly 8 (IT-FRA-00008) are firmly ordered for Tulsa DC 105 by 2026-11-02?"
+  },
+  {
+   "id": "C02",
+   "question": "What does the current allocation plan give Albany DC 12 for Frame assembly 56 (IT-FRA-00056)?"
+  },
+  {
+   "id": "C03",
+   "question": "How many usable units of Ctrl assembly 62 (IT-CTR-00062) are at Waco DC 59 as of 2026-10-26?"
+  },
+  {
+   "id": "C04",
+   "question": "How many usable units of Frame assembly 32 (IT-FRA-00032) are at Salem DC 44 as of 2026-10-26?"
+  },
+  {
+   "id": "C05",
+   "question": "How many usable units of Sensor assembly 66 (IT-SEN-00066) are at Salem DC 104 as of 2026-10-26?"
+  },
+  {
+   "id": "C06",
+   "question": "How many units of Frame assembly 40 (IT-FRA-00040) are firmly ordered for Salem DC 32 by 2026-11-02?"
+  },
+  {
+   "id": "C07",
+   "question": "How many usable units of Drive assembly 389 (IT-DRI-00389) are at Salem DC 80 as of 2026-10-26?"
+  },
+  {
+   "id": "C08",
+   "question": "How many units of Frame assembly 304 will arrive at the Midwest hub 3 by 2026-11-01?"
+  },
+  {
+   "id": "C09",
+   "question": "Which customers are priority-one accounts on 2026-11-02?"
+  },
+  {
+   "id": "C10",
+   "question": "How many units of Frame assembly 288 will arrive at the Northwest hub 5 by 2026-11-01?"
+  },
+  {
+   "id": "C11",
+   "question": "How many units of Sensor assembly 346 will arrive at the Northwest hub 5 by 2026-11-01?"
+  },
+  {
+   "id": "C12",
+   "question": "How many units of Panel assembly 76 (IT-PAN-00076) are firmly ordered for Tulsa DC 93 by 2026-11-02?"
+  },
+  {
+   "id": "C13",
+   "question": "How many units of Frame assembly 88 (IT-FRA-00088) are firmly ordered for Reno DC 55 by 2026-11-02?"
+  },
+  {
+   "id": "C14",
+   "question": "How many units of Sensor assembly 250 will arrive at the Southeast hub 2 by 2026-11-01?"
+  },
+  {
+   "id": "C15",
+   "question": "Which expedite quotes are still valid on 2026-11-02?"
+  },
+  {
+   "id": "C16",
+   "question": "How many units of Sensor assembly 58 will arrive at the Southeast hub 2 by 2026-11-01?"
+  },
+  {
+   "id": "C17",
+   "question": "What does the current allocation plan give Albany DC 48 for Drive assembly 77 (IT-DRI-00077)?"
+  }
+ ]
+}

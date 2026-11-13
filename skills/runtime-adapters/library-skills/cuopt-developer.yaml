@@ -1,0 +1,31 @@
+# LOCAL guidance-only contract; not an upstream library artifact.
+schema_version: 1
+skill: cuopt-developer
+role: specialist
+local_origin:
+  kind: repository_guidance_only_adapter
+  basis: cuopt-developer/SKILL.md
+runtime_support: guidance_only
+execution_authority: none
+execution_boundary: Guidance and proposed plans only. No analytical execution, installation, network
+  access, code mutation, or passed receipts are implemented or authorized by this adapter.
+judgments:
+- id: scope_cuopt_development_guidance
+  inputs: &id001
+  - component and change request
+  - supplied repository context
+  output: CuOptDevelopmentGuidancePlan
+deterministic_operations: []
+input_artifacts: *id001
+output_artifacts:
+- CuOptDevelopmentGuidancePlan
+gates:
+- distinguish solver development from SDK use; no builds installs commits or pushes are authorized
+  by this adapter
+- guidance-only outputs must not be presented as executed or validated analytical results
+- execution requires a separately approved implementation and task-specific evidence
+handoffs:
+- cuopt-user-rules
+- cuopt-install
+required_references:
+- cuopt-developer/SKILL.md

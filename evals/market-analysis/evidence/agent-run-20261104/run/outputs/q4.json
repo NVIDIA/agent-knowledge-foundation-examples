@@ -1,0 +1,418 @@
+{
+  "window": [
+    "2026-06-01",
+    "2026-08-31"
+  ],
+  "declared_pairs": 27,
+  "nodes": 32,
+  "edges": 27,
+  "all_pairs": [
+    {
+      "first_asset": "TARI",
+      "second_asset": "THAE",
+      "correlation": 0.676324,
+      "sessions": 64
+    },
+    {
+      "first_asset": "PRAL",
+      "second_asset": "STON",
+      "correlation": 0.612143,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CHEA",
+      "second_asset": "HARE",
+      "correlation": 0.44776,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "THOM",
+      "correlation": 0.442823,
+      "sessions": 64
+    },
+    {
+      "first_asset": "LEAN",
+      "second_asset": "SIOS",
+      "correlation": 0.419187,
+      "sessions": 64
+    },
+    {
+      "first_asset": "TISL",
+      "second_asset": "VENS",
+      "correlation": 0.376506,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "VENS",
+      "correlation": 0.35721,
+      "sessions": 64
+    },
+    {
+      "first_asset": "THOM",
+      "second_asset": "VENS",
+      "correlation": 0.327397,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CERK",
+      "second_asset": "PEAX",
+      "correlation": 0.323347,
+      "sessions": 64
+    },
+    {
+      "first_asset": "GIAN",
+      "second_asset": "STIO",
+      "correlation": 0.320785,
+      "sessions": 64
+    },
+    {
+      "first_asset": "DRER",
+      "second_asset": "SOUS",
+      "correlation": 0.306506,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BELI",
+      "second_asset": "STIO",
+      "correlation": 0.29864,
+      "sessions": 64
+    },
+    {
+      "first_asset": "KASI",
+      "second_asset": "NEMP",
+      "correlation": 0.274503,
+      "sessions": 64
+    },
+    {
+      "first_asset": "GRON",
+      "second_asset": "KUBM",
+      "correlation": 0.254215,
+      "sessions": 64
+    },
+    {
+      "first_asset": "KOUN",
+      "second_asset": "VIAS",
+      "correlation": 0.209544,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CLOS",
+      "second_asset": "THER",
+      "correlation": 0.186866,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BISN",
+      "second_asset": "KOUN",
+      "correlation": 0.184526,
+      "sessions": 64
+    },
+    {
+      "first_asset": "THOM",
+      "second_asset": "TISL",
+      "correlation": 0.182482,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "TISL",
+      "correlation": 0.140536,
+      "sessions": 64
+    },
+    {
+      "first_asset": "KASI",
+      "second_asset": "SHUI",
+      "correlation": 0.127416,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BELI",
+      "second_asset": "GIAN",
+      "correlation": 0.113788,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FLON",
+      "second_asset": "NEMP",
+      "correlation": 0.07711,
+      "sessions": 64
+    },
+    {
+      "first_asset": "NEMP",
+      "second_asset": "SHUI",
+      "correlation": 0.07306,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CHOM",
+      "second_asset": "GIST",
+      "correlation": 0.051997,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FLON",
+      "second_asset": "KASI",
+      "correlation": -0.001798,
+      "sessions": 64
+    },
+    {
+      "first_asset": "BISN",
+      "second_asset": "VIAS",
+      "correlation": -0.047483,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FLON",
+      "second_asset": "SHUI",
+      "correlation": -0.18811,
+      "sessions": 64
+    }
+  ],
+  "top_pairs": [
+    {
+      "first_asset": "TARI",
+      "second_asset": "THAE",
+      "correlation": 0.676324,
+      "sessions": 64
+    },
+    {
+      "first_asset": "PRAL",
+      "second_asset": "STON",
+      "correlation": 0.612143,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CHEA",
+      "second_asset": "HARE",
+      "correlation": 0.44776,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "THOM",
+      "correlation": 0.442823,
+      "sessions": 64
+    },
+    {
+      "first_asset": "LEAN",
+      "second_asset": "SIOS",
+      "correlation": 0.419187,
+      "sessions": 64
+    },
+    {
+      "first_asset": "TISL",
+      "second_asset": "VENS",
+      "correlation": 0.376506,
+      "sessions": 64
+    },
+    {
+      "first_asset": "FIOR",
+      "second_asset": "VENS",
+      "correlation": 0.35721,
+      "sessions": 64
+    },
+    {
+      "first_asset": "THOM",
+      "second_asset": "VENS",
+      "correlation": 0.327397,
+      "sessions": 64
+    },
+    {
+      "first_asset": "CERK",
+      "second_asset": "PEAX",
+      "correlation": 0.323347,
+      "sessions": 64
+    },
+    {
+      "first_asset": "GIAN",
+      "second_asset": "STIO",
+      "correlation": 0.320785,
+      "sessions": 64
+    }
+  ],
+  "pagerank": [
+    {
+      "asset_id": "KOUN",
+      "pagerank": 0.040893,
+      "degree": 2
+    },
+    {
+      "asset_id": "STIO",
+      "pagerank": 0.038828,
+      "degree": 2
+    },
+    {
+      "asset_id": "VENS",
+      "pagerank": 0.035824,
+      "degree": 3
+    },
+    {
+      "asset_id": "NEMP",
+      "pagerank": 0.035009,
+      "degree": 3
+    },
+    {
+      "asset_id": "KASI",
+      "pagerank": 0.033244,
+      "degree": 3
+    },
+    {
+      "asset_id": "SHUI",
+      "pagerank": 0.032967,
+      "degree": 3
+    },
+    {
+      "asset_id": "THOM",
+      "pagerank": 0.032381,
+      "degree": 3
+    },
+    {
+      "asset_id": "FIOR",
+      "pagerank": 0.031971,
+      "degree": 3
+    },
+    {
+      "asset_id": "TARI",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "THAE",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "PRAL",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "STON",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "CHEA",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "HARE",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "LEAN",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "SIOS",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "CERK",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "PEAX",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "DRER",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "SOUS",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "GRON",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "KUBM",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "CLOS",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "THER",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "CHOM",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "GIST",
+      "pagerank": 0.03125,
+      "degree": 1
+    },
+    {
+      "asset_id": "GIAN",
+      "pagerank": 0.028075,
+      "degree": 2
+    },
+    {
+      "asset_id": "VIAS",
+      "pagerank": 0.027567,
+      "degree": 2
+    },
+    {
+      "asset_id": "BELI",
+      "pagerank": 0.026847,
+      "degree": 2
+    },
+    {
+      "asset_id": "BISN",
+      "pagerank": 0.02529,
+      "degree": 2
+    },
+    {
+      "asset_id": "TISL",
+      "pagerank": 0.024824,
+      "degree": 3
+    },
+    {
+      "asset_id": "FLON",
+      "pagerank": 0.02378,
+      "degree": 3
+    }
+  ],
+  "central_assets": [
+    "KOUN",
+    "STIO",
+    "VENS",
+    "NEMP",
+    "KASI",
+    "SHUI",
+    "THOM",
+    "FIOR"
+  ],
+  "centrality_method": "PageRank, damping 0.85, over the undirected declared-peer graph (27 pairs from asset_relationships.csv only), edge weight = |Pearson correlation of total_return_1d| on shared sessions 2026-06-01..2026-08-31",
+  "engine": {
+    "device": "gpu",
+    "host_gpu_usable": true,
+    "settings_gpu": "auto",
+    "libraries": {
+      "pandas": "cudf.pandas 26.6.0",
+      "scikit-learn": "cuml.accel 26.6.0",
+      "networkx": "nx-cugraph 26.6.0"
+    }
+  }
+}

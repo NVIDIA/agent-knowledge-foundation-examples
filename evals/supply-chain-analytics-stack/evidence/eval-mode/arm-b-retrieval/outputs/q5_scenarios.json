@@ -1,0 +1,798 @@
+{
+ "backend": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF",
+ "seconds": 0.4092,
+ "scenarios": {
+  "S0_base": "supplier-revised quantities (KCL-2026-118 + R1), ETA <= 2026-11-01",
+  "S1_R1_recovery_fails": "R1 partial recovery at HUB-NW-05 does not materialise: NW-05 at KCL-2026-118 quantities",
+  "S2_cut_spreads_to_hubs_6_8": "S1 + Kestrel ASNs at hubs 6-8 (not in the notice) cut to the notice's average ratio 0.600",
+  "S3_cut_spreads_and_nov1_slips": "S2 + every Kestrel ASN due 2026-11-01 slips one day past the receipt cutoff",
+  "S4_demand_upside_p90": "S0 supply; advisory forecast at row-level p90 instead of point forecast"
+ },
+ "fixed_across_scenarios": "usable stock, firm due orders, P1 list, forecast (point unless S4), allocation policies",
+ "valid_quotes": [
+  {
+   "doc": "DOC-00328",
+   "title": "Expedite quotation for drive units",
+   "from": "Ember Manufacturing 4 Sales",
+   "date": "2026-10-17",
+   "units": 562,
+   "family": "DRIVE",
+   "usd_per_unit": 18,
+   "valid_until": "2026-11-05",
+   "supplier": "Ember Manufacturing 4",
+   "valid_on_need_by": true
+  },
+  {
+   "doc": "DOC-00595",
+   "title": "Expedite quotation for frame units",
+   "from": "Cobalt Manufacturing 2 Sales",
+   "date": "2026-10-18",
+   "units": 349,
+   "family": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "supplier": "Cobalt Manufacturing 2",
+   "valid_on_need_by": true
+  }
+ ],
+ "excluded_quotes(expired before need-by)": [
+  {
+   "doc": "DOC-00545",
+   "title": "Expedite quotation for sensor units",
+   "from": "Delta Industries 3 Sales",
+   "date": "2026-10-19",
+   "units": 521,
+   "family": "SENSOR",
+   "usd_per_unit": 18,
+   "valid_until": "2026-10-25",
+   "supplier": "Delta Industries 3",
+   "valid_on_need_by": false
+  }
+ ],
+ "results": [
+  {
+   "scenario": "S0_base",
+   "policy": "proposed",
+   "expedite": false,
+   "supply_units": 390620,
+   "allocated_units": 371693,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27387,
+   "firm_coverage_pct": 83.84,
+   "firm_short_units": 5277,
+   "firm_short_site_items": 173,
+   "sites_with_firm_short": 80,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 478747,
+   "fcst_wk_coverage_pct": 75.21,
+   "site_items_projected_stockout_in_need_by_week": 3830,
+   "units_to_site_items_with_no_firm_or_fcst_need": 110603,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S0_base",
+   "policy": "current_rule",
+   "expedite": false,
+   "supply_units": 390620,
+   "allocated_units": 371997,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27302,
+   "firm_coverage_pct": 83.58,
+   "firm_short_units": 5362,
+   "firm_short_site_items": 183,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 470887,
+   "fcst_wk_coverage_pct": 73.97,
+   "site_items_projected_stockout_in_need_by_week": 4023,
+   "units_to_site_items_with_no_firm_or_fcst_need": 155861,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S0_base",
+   "policy": "proposed",
+   "expedite": true,
+   "supply_units": 391531,
+   "allocated_units": 372604,
+   "firm_due_units": 32664,
+   "firm_covered_units": 28298,
+   "firm_coverage_pct": 86.63,
+   "firm_short_units": 4366,
+   "firm_short_site_items": 143,
+   "sites_with_firm_short": 71,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3629,
+   "p1_short_units": 473,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 478747,
+   "fcst_wk_coverage_pct": 75.21,
+   "site_items_projected_stockout_in_need_by_week": 3830,
+   "units_to_site_items_with_no_firm_or_fcst_need": 110603,
+   "expedite_usd": 24076.0,
+   "firm_units_closed_by_expedite": 911.0,
+   "p1_units_closed_by_expedite": 152.0,
+   "usd_per_firm_unit_closed": 26.43
+  },
+  {
+   "scenario": "S0_base",
+   "policy": "current_rule",
+   "expedite": true,
+   "supply_units": 391531,
+   "allocated_units": 372908,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27626,
+   "firm_coverage_pct": 84.58,
+   "firm_short_units": 5038,
+   "firm_short_site_items": 182,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3522,
+   "p1_short_units": 580,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 471183,
+   "fcst_wk_coverage_pct": 74.02,
+   "site_items_projected_stockout_in_need_by_week": 4019,
+   "units_to_site_items_with_no_firm_or_fcst_need": 156129,
+   "expedite_usd": 24076.0,
+   "firm_units_closed_by_expedite": 324.0,
+   "p1_units_closed_by_expedite": 45.0,
+   "usd_per_firm_unit_closed": 74.31
+  },
+  {
+   "scenario": "S1_R1_recovery_fails",
+   "policy": "proposed",
+   "expedite": false,
+   "supply_units": 378347,
+   "allocated_units": 360870,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27387,
+   "firm_coverage_pct": 83.84,
+   "firm_short_units": 5277,
+   "firm_short_site_items": 173,
+   "sites_with_firm_short": 80,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 478663,
+   "fcst_wk_coverage_pct": 75.2,
+   "site_items_projected_stockout_in_need_by_week": 3833,
+   "units_to_site_items_with_no_firm_or_fcst_need": 106159,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S1_R1_recovery_fails",
+   "policy": "current_rule",
+   "expedite": false,
+   "supply_units": 378347,
+   "allocated_units": 361174,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27289,
+   "firm_coverage_pct": 83.54,
+   "firm_short_units": 5375,
+   "firm_short_site_items": 183,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 470647,
+   "fcst_wk_coverage_pct": 73.94,
+   "site_items_projected_stockout_in_need_by_week": 4035,
+   "units_to_site_items_with_no_firm_or_fcst_need": 150530,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S2_cut_spreads_to_hubs_6_8",
+   "policy": "proposed",
+   "expedite": false,
+   "supply_units": 369840,
+   "allocated_units": 352363,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27367,
+   "firm_coverage_pct": 83.78,
+   "firm_short_units": 5297,
+   "firm_short_site_items": 174,
+   "sites_with_firm_short": 80,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 478219,
+   "fcst_wk_coverage_pct": 75.13,
+   "site_items_projected_stockout_in_need_by_week": 3854,
+   "units_to_site_items_with_no_firm_or_fcst_need": 103070,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S2_cut_spreads_to_hubs_6_8",
+   "policy": "current_rule",
+   "expedite": false,
+   "supply_units": 369840,
+   "allocated_units": 352667,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27264,
+   "firm_coverage_pct": 83.47,
+   "firm_short_units": 5400,
+   "firm_short_site_items": 184,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 469836,
+   "fcst_wk_coverage_pct": 73.81,
+   "site_items_projected_stockout_in_need_by_week": 4055,
+   "units_to_site_items_with_no_firm_or_fcst_need": 146688,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S3_cut_spreads_and_nov1_slips",
+   "policy": "proposed",
+   "expedite": false,
+   "supply_units": 367444,
+   "allocated_units": 349967,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27367,
+   "firm_coverage_pct": 83.78,
+   "firm_short_units": 5297,
+   "firm_short_site_items": 174,
+   "sites_with_firm_short": 80,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 477416,
+   "fcst_wk_coverage_pct": 75.0,
+   "site_items_projected_stockout_in_need_by_week": 3870,
+   "units_to_site_items_with_no_firm_or_fcst_need": 101985,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S3_cut_spreads_and_nov1_slips",
+   "policy": "current_rule",
+   "expedite": false,
+   "supply_units": 367444,
+   "allocated_units": 350271,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27264,
+   "firm_coverage_pct": 83.47,
+   "firm_short_units": 5400,
+   "firm_short_site_items": 184,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 469220,
+   "fcst_wk_coverage_pct": 73.71,
+   "site_items_projected_stockout_in_need_by_week": 4068,
+   "units_to_site_items_with_no_firm_or_fcst_need": 145333,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S3_cut_spreads_and_nov1_slips",
+   "policy": "proposed",
+   "expedite": true,
+   "supply_units": 368355,
+   "allocated_units": 350878,
+   "firm_due_units": 32664,
+   "firm_covered_units": 28278,
+   "firm_coverage_pct": 86.57,
+   "firm_short_units": 4386,
+   "firm_short_site_items": 144,
+   "sites_with_firm_short": 71,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3629,
+   "p1_short_units": 473,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 477416,
+   "fcst_wk_coverage_pct": 75.0,
+   "site_items_projected_stockout_in_need_by_week": 3870,
+   "units_to_site_items_with_no_firm_or_fcst_need": 101985,
+   "expedite_usd": 24076.0,
+   "firm_units_closed_by_expedite": 911.0,
+   "p1_units_closed_by_expedite": 152.0,
+   "usd_per_firm_unit_closed": 26.43
+  },
+  {
+   "scenario": "S3_cut_spreads_and_nov1_slips",
+   "policy": "current_rule",
+   "expedite": true,
+   "supply_units": 368355,
+   "allocated_units": 351182,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27588,
+   "firm_coverage_pct": 84.46,
+   "firm_short_units": 5076,
+   "firm_short_site_items": 183,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3522,
+   "p1_short_units": 580,
+   "fcst_wk_demand_units": 636553,
+   "fcst_wk_covered_after_firm_units": 469515,
+   "fcst_wk_coverage_pct": 73.76,
+   "site_items_projected_stockout_in_need_by_week": 4064,
+   "units_to_site_items_with_no_firm_or_fcst_need": 145601,
+   "expedite_usd": 24076.0,
+   "firm_units_closed_by_expedite": 324.0,
+   "p1_units_closed_by_expedite": 45.0,
+   "usd_per_firm_unit_closed": 74.31
+  },
+  {
+   "scenario": "S4_demand_upside_p90",
+   "policy": "proposed",
+   "expedite": false,
+   "supply_units": 390620,
+   "allocated_units": 371693,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27387,
+   "firm_coverage_pct": 83.84,
+   "firm_short_units": 5277,
+   "firm_short_site_items": 173,
+   "sites_with_firm_short": 80,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 768757,
+   "fcst_wk_covered_after_firm_units": 541562,
+   "fcst_wk_coverage_pct": 70.45,
+   "site_items_projected_stockout_in_need_by_week": 4481,
+   "units_to_site_items_with_no_firm_or_fcst_need": 77273,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  },
+  {
+   "scenario": "S4_demand_upside_p90",
+   "policy": "current_rule",
+   "expedite": false,
+   "supply_units": 390620,
+   "allocated_units": 371997,
+   "firm_due_units": 32664,
+   "firm_covered_units": 27302,
+   "firm_coverage_pct": 83.58,
+   "firm_short_units": 5362,
+   "firm_short_site_items": 183,
+   "sites_with_firm_short": 83,
+   "p1_due_units": 4102,
+   "p1_covered_units": 3477,
+   "p1_short_units": 625,
+   "fcst_wk_demand_units": 768757,
+   "fcst_wk_covered_after_firm_units": 528757,
+   "fcst_wk_coverage_pct": 68.78,
+   "site_items_projected_stockout_in_need_by_week": 4705,
+   "units_to_site_items_with_no_firm_or_fcst_need": 124585,
+   "expedite_usd": NaN,
+   "firm_units_closed_by_expedite": NaN,
+   "p1_units_closed_by_expedite": NaN,
+   "usd_per_firm_unit_closed": NaN
+  }
+ ],
+ "expedite": {
+  "S0_base": {
+   "expedite_receipts": [
+    {
+     "doc": "DOC-00328",
+     "supplier": "Ember Manufacturing 4",
+     "family": "DRIVE",
+     "quote_units": 562,
+     "usd_per_unit": 18,
+     "units_bought": 562,
+     "usd": 10116,
+     "p1_units_targeted": 100,
+     "hub_items": 20,
+     "solver": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP (MILP, integrality on)",
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+     "doc": "DOC-00595",
+     "supplier": "Cobalt Manufacturing 2",
+     "family": "FRAME",
+     "quote_units": 349,
+     "usd_per_unit": 40,
+     "units_bought": 349,
+     "usd": 13960,
+     "p1_units_targeted": 52,
+     "hub_items": 12,
+     "solver": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP (MILP, integrality on)",
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+   ],
+   "expedite_by_hub_item": [
+    {
+     "hub_id": 1,
+     "item_id": 205,
+     "units": 18
+    },
+    {
+     "hub_id": 3,
+     "item_id": 45,
+     "units": 29
+    },
+    {
+     "hub_id": 3,
+     "item_id": 341,
+     "units": 23
+    },
+    {
+     "hub_id": 3,
+     "item_id": 349,
+     "units": 51
+    },
+    {
+     "hub_id": 4,
+     "item_id": 125,
+     "units": 15
+    },
+    {
+     "hub_id": 4,
+     "item_id": 245,
+     "units": 26
+    },
+    {
+     "hub_id": 5,
+     "item_id": 61,
+     "units": 4
+    },
+    {
+     "hub_id": 5,
+     "item_id": 125,
+     "units": 18
+    },
+    {
+     "hub_id": 5,
+     "item_id": 189,
+     "units": 53
+    },
+    {
+     "hub_id": 6,
+     "item_id": 53,
+     "units": 5
+    },
+    {
+     "hub_id": 6,
+     "item_id": 181,
+     "units": 3
+    },
+    {
+     "hub_id": 6,
+     "item_id": 389,
+     "units": 8
+    },
+    {
+     "hub_id": 7,
+     "item_id": 253,
+     "units": 59
+    },
+    {
+     "hub_id": 7,
+     "item_id": 309,
+     "units": 47
+    },
+    {
+     "hub_id": 7,
+     "item_id": 397,
+     "units": 27
+    },
+    {
+     "hub_id": 8,
+     "item_id": 13,
+     "units": 57
+    },
+    {
+     "hub_id": 8,
+     "item_id": 141,
+     "units": 63
+    },
+    {
+     "hub_id": 8,
+     "item_id": 221,
+     "units": 7
+    },
+    {
+     "hub_id": 8,
+     "item_id": 229,
+     "units": 34
+    },
+    {
+     "hub_id": 8,
+     "item_id": 293,
+     "units": 15
+    },
+    {
+     "hub_id": 6,
+     "item_id": 48,
+     "units": 16
+    },
+    {
+     "hub_id": 6,
+     "item_id": 200,
+     "units": 36
+    },
+    {
+     "hub_id": 6,
+     "item_id": 384,
+     "units": 8
+    },
+    {
+     "hub_id": 7,
+     "item_id": 8,
+     "units": 4
+    },
+    {
+     "hub_id": 7,
+     "item_id": 88,
+     "units": 10
+    },
+    {
+     "hub_id": 7,
+     "item_id": 136,
+     "units": 4
+    },
+    {
+     "hub_id": 7,
+     "item_id": 168,
+     "units": 6
+    },
+    {
+     "hub_id": 7,
+     "item_id": 240,
+     "units": 70
+    },
+    {
+     "hub_id": 7,
+     "item_id": 384,
+     "units": 32
+    },
+    {
+     "hub_id": 8,
+     "item_id": 32,
+     "units": 46
+    },
+    {
+     "hub_id": 8,
+     "item_id": 96,
+     "units": 57
+    },
+    {
+     "hub_id": 8,
+     "item_id": 232,
+     "units": 60
+    }
+   ]
+  },
+  "S3_cut_spreads_and_nov1_slips": {
+   "expedite_receipts": [
+    {
+     "doc": "DOC-00328",
+     "supplier": "Ember Manufacturing 4",
+     "family": "DRIVE",
+     "quote_units": 562,
+     "usd_per_unit": 18,
+     "units_bought": 562,
+     "usd": 10116,
+     "p1_units_targeted": 100,
+     "hub_items": 20,
+     "solver": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP (MILP, integrality on)",
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+     "doc": "DOC-00595",
+     "supplier": "Cobalt Manufacturing 2",
+     "family": "FRAME",
+     "quote_units": 349,
+     "usd_per_unit": 40,
+     "units_bought": 349,
+     "usd": 13960,
+     "p1_units_targeted": 52,
+     "hub_items": 12,
+     "solver": "SciPy 1.18.1 linprog(method='highs'), CPU control for cuOpt LP (MILP, integrality on)",
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+   ],
+   "expedite_by_hub_item": [
+    {
+     "hub_id": 1,
+     "item_id": 205,
+     "units": 18
+    },
+    {
+     "hub_id": 3,
+     "item_id": 45,
+     "units": 29
+    },
+    {
+     "hub_id": 3,
+     "item_id": 341,
+     "units": 23
+    },
+    {
+     "hub_id": 3,
+     "item_id": 349,
+     "units": 51
+    },
+    {
+     "hub_id": 4,
+     "item_id": 125,
+     "units": 15
+    },
+    {
+     "hub_id": 4,
+     "item_id": 245,
+     "units": 26
+    },
+    {
+     "hub_id": 5,
+     "item_id": 61,
+     "units": 4
+    },
+    {
+     "hub_id": 5,
+     "item_id": 125,
+     "units": 18
+    },
+    {
+     "hub_id": 5,
+     "item_id": 189,
+     "units": 53
+    },
+    {
+     "hub_id": 6,
+     "item_id": 53,
+     "units": 5
+    },
+    {
+     "hub_id": 6,
+     "item_id": 181,
+     "units": 3
+    },
+    {
+     "hub_id": 6,
+     "item_id": 389,
+     "units": 8
+    },
+    {
+     "hub_id": 7,
+     "item_id": 253,
+     "units": 59
+    },
+    {
+     "hub_id": 7,
+     "item_id": 309,
+     "units": 47
+    },
+    {
+     "hub_id": 7,
+     "item_id": 397,
+     "units": 27
+    },
+    {
+     "hub_id": 8,
+     "item_id": 13,
+     "units": 57
+    },
+    {
+     "hub_id": 8,
+     "item_id": 141,
+     "units": 63
+    },
+    {
+     "hub_id": 8,
+     "item_id": 221,
+     "units": 7
+    },
+    {
+     "hub_id": 8,
+     "item_id": 229,
+     "units": 34
+    },
+    {
+     "hub_id": 8,
+     "item_id": 293,
+     "units": 15
+    },
+    {
+     "hub_id": 6,
+     "item_id": 48,
+     "units": 16
+    },
+    {
+     "hub_id": 6,
+     "item_id": 200,
+     "units": 36
+    },
+    {
+     "hub_id": 6,
+     "item_id": 384,
+     "units": 8
+    },
+    {
+     "hub_id": 7,
+     "item_id": 8,
+     "units": 4
+    },
+    {
+     "hub_id": 7,
+     "item_id": 88,
+     "units": 10
+    },
+    {
+     "hub_id": 7,
+     "item_id": 136,
+     "units": 4
+    },
+    {
+     "hub_id": 7,
+     "item_id": 168,
+     "units": 6
+    },
+    {
+     "hub_id": 7,
+     "item_id": 240,
+     "units": 70
+    },
+    {
+     "hub_id": 7,
+     "item_id": 384,
+     "units": 32
+    },
+    {
+     "hub_id": 8,
+     "item_id": 32,
+     "units": 46
+    },
+    {
+     "hub_id": 8,
+     "item_id": 96,
+     "units": 57
+    },
+    {
+     "hub_id": 8,
+     "item_id": 232,
+     "units": 60
+    }
+   ]
+  }
+ },
+ "lateral_rebalancing_option": {
+  "firm_short_units": 5277,
+  "p1_short_units": 625,
+  "closable_from_sister_sites_surplus_after_their_firm_orders": 4581,
+  "p1_closable_same_basis": 564,
+  "closable_without_cutting_sister_sites_forecast_week_cover": 2889,
+  "note": "feasibility only: no transfer lanes, lead times or costs exist in the approved source; requires owner approval"
+ }
+}

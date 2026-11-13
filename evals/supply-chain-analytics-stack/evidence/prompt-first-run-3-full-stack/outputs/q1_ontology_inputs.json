@@ -1,0 +1,479 @@
+{
+  "script": "scripts/q1_ontology_inputs.py",
+  "backend": "Auto-Ontology native (CPU), connector supply_mvp",
+  "run_at_utc": "2026-10-29T20:52:19Z",
+  "connector_type": "SQLiteDatabase",
+  "tables": {
+    "demand_history": [
+      {
+        "site_id": "north",
+        "period": 1,
+        "units": 9
+      },
+      {
+        "site_id": "north",
+        "period": 2,
+        "units": 10
+      },
+      {
+        "site_id": "north",
+        "period": 3,
+        "units": 11
+      },
+      {
+        "site_id": "south",
+        "period": 1,
+        "units": 7
+      },
+      {
+        "site_id": "south",
+        "period": 2,
+        "units": 8
+      },
+      {
+        "site_id": "south",
+        "period": 3,
+        "units": 9
+      },
+      {
+        "site_id": "west",
+        "period": 1,
+        "units": 6
+      },
+      {
+        "site_id": "west",
+        "period": 2,
+        "units": 7
+      },
+      {
+        "site_id": "west",
+        "period": 3,
+        "units": 8
+      }
+    ],
+    "kit_components": [
+      {
+        "kit_id": "install-a",
+        "sku": "FRAME",
+        "units_per_kit": 2
+      },
+      {
+        "kit_id": "install-a",
+        "sku": "HUB",
+        "units_per_kit": 1
+      },
+      {
+        "kit_id": "install-b",
+        "sku": "FRAME",
+        "units_per_kit": 3
+      },
+      {
+        "kit_id": "install-b",
+        "sku": "HUB",
+        "units_per_kit": 2
+      },
+      {
+        "kit_id": "install-b",
+        "sku": "SENSOR",
+        "units_per_kit": 1
+      }
+    ],
+    "kits": [
+      {
+        "kit_id": "install-a"
+      },
+      {
+        "kit_id": "install-b"
+      }
+    ],
+    "order_ready_units": [
+      {
+        "reference": "PO-201",
+        "sku": "FRAME",
+        "ready_units": 8
+      },
+      {
+        "reference": "PO-201",
+        "sku": "HUB",
+        "ready_units": 5
+      },
+      {
+        "reference": "PO-202",
+        "sku": "FRAME",
+        "ready_units": 13
+      },
+      {
+        "reference": "PO-202",
+        "sku": "HUB",
+        "ready_units": 7
+      },
+      {
+        "reference": "PO-202",
+        "sku": "SENSOR",
+        "ready_units": 5
+      },
+      {
+        "reference": "PO-203",
+        "sku": "FRAME",
+        "ready_units": 4
+      },
+      {
+        "reference": "PO-203",
+        "sku": "HUB",
+        "ready_units": 2
+      }
+    ],
+    "purchase_orders": [
+      {
+        "reference": "PO-201",
+        "purpose": "installation",
+        "site": "lakeside",
+        "kit_id": "install-a"
+      },
+      {
+        "reference": "PO-202",
+        "purpose": "installation",
+        "site": "lakeside",
+        "kit_id": "install-b"
+      },
+      {
+        "reference": "PO-203",
+        "purpose": "spare parts",
+        "site": "lakeside",
+        "kit_id": null
+      }
+    ],
+    "sites": [
+      {
+        "site_id": "north",
+        "stock_units": 4,
+        "orders_due_units": 10,
+        "current_plan_units": 4
+      },
+      {
+        "site_id": "south",
+        "stock_units": 2,
+        "orders_due_units": 10,
+        "current_plan_units": 4
+      },
+      {
+        "site_id": "west",
+        "stock_units": 5,
+        "orders_due_units": 8,
+        "current_plan_units": 4
+      }
+    ],
+    "supplier_notes": [
+      {
+        "note_id": "N1",
+        "note_text": "Supplier shipment cut: 12 items available next week, down from 16.",
+        "authority": "Synthetic planning note, not a real supplier confirmation"
+      },
+      {
+        "note_id": "N2",
+        "note_text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.",
+        "authority": "Synthetic option, not a quote or booking"
+      }
+    ],
+    "supply_cases": [
+      {
+        "case_name": "baseline",
+        "supply_units": 12,
+        "premium_usd": 0,
+        "basis": "N1: illustrative reduced shipment"
+      },
+      {
+        "case_name": "shortfall",
+        "supply_units": 8,
+        "premium_usd": 0,
+        "basis": "Assume deeper cut; same stock and order book"
+      },
+      {
+        "case_name": "expedite",
+        "supply_units": 16,
+        "premium_usd": 40,
+        "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"
+      }
+    ]
+  },
+  "reconciliation": [
+    {
+      "check": "sites.north",
+      "scenario": {
+        "stock": 4,
+        "orders_due": 10,
+        "current_plan": 4
+      },
+      "catalog": {
+        "stock": 4,
+        "orders_due": 10,
+        "current_plan": 4
+      },
+      "match": true
+    },
+    {
+      "check": "demand_history.north",
+      "scenario": [
+        9,
+        10,
+        11
+      ],
+      "catalog": [
+        9,
+        10,
+        11
+      ],
+      "match": true
+    },
+    {
+      "check": "sites.south",
+      "scenario": {
+        "stock": 2,
+        "orders_due": 10,
+        "current_plan": 4
+      },
+      "catalog": {
+        "stock": 2,
+        "orders_due": 10,
+        "current_plan": 4
+      },
+      "match": true
+    },
+    {
+      "check": "demand_history.south",
+      "scenario": [
+        7,
+        8,
+        9
+      ],
+      "catalog": [
+        7,
+        8,
+        9
+      ],
+      "match": true
+    },
+    {
+      "check": "sites.west",
+      "scenario": {
+        "stock": 5,
+        "orders_due": 8,
+        "current_plan": 4
+      },
+      "catalog": {
+        "stock": 5,
+        "orders_due": 8,
+        "current_plan": 4
+      },
+      "match": true
+    },
+    {
+      "check": "demand_history.west",
+      "scenario": [
+        6,
+        7,
+        8
+      ],
+      "catalog": [
+        6,
+        7,
+        8
+      ],
+      "match": true
+    },
+    {
+      "check": "supply_cases.baseline",
+      "scenario": {
+        "supply": 12,
+        "premium_usd": 0,
+        "basis": "N1: illustrative reduced shipment"
+      },
+      "catalog": {
+        "supply": 12,
+        "premium_usd": 0,
+        "basis": "N1: illustrative reduced shipment"
+      },
+      "match": true
+    },
+    {
+      "check": "supply_cases.shortfall",
+      "scenario": {
+        "supply": 8,
+        "premium_usd": 0,
+        "basis": "Assume deeper cut; same stock and order book"
+      },
+      "catalog": {
+        "supply": 8,
+        "premium_usd": 0,
+        "basis": "Assume deeper cut; same stock and order book"
+      },
+      "match": true
+    },
+    {
+      "check": "supply_cases.expedite",
+      "scenario": {
+        "supply": 16,
+        "premium_usd": 40,
+        "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"
+      },
+      "catalog": {
+        "supply": 16,
+        "premium_usd": 40,
+        "basis": "Assume four additional items arrive before due date; fee hypothetical, not booked"
+      },
+      "match": true
+    },
+    {
+      "check": "supplier_notes.N1",
+      "scenario": {
+        "text": "Supplier shipment cut: 12 items available next week, down from 16.",
+        "authority": "Synthetic planning note, not a real supplier confirmation"
+      },
+      "catalog": {
+        "text": "Supplier shipment cut: 12 items available next week, down from 16.",
+        "authority": "Synthetic planning note, not a real supplier confirmation"
+      },
+      "match": true
+    },
+    {
+      "check": "supplier_notes.N2",
+      "scenario": {
+        "text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.",
+        "authority": "Synthetic option, not a quote or booking"
+      },
+      "catalog": {
+        "text": "Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.",
+        "authority": "Synthetic option, not a quote or booking"
+      },
+      "match": true
+    }
+  ],
+  "out_of_scope_tables": {
+    "kits": "Present in catalog but not referenced by approved scenario.json (site 'lakeside', kit BOMs); not used.",
+    "kit_components": "Present in catalog but not referenced by approved scenario.json (site 'lakeside', kit BOMs); not used.",
+    "purchase_orders": "Present in catalog but not referenced by approved scenario.json (site 'lakeside', kit BOMs); not used.",
+    "order_ready_units": "Present in catalog but not referenced by approved scenario.json (site 'lakeside', kit BOMs); not used."
+  },
+  "text_to_sql": [
+    {
+      "question": "For each site, what are the stock units, orders due units and current plan units?",
+      "sql": [
+        "SELECT s.site_id, s.stock_units, s.orders_due_units, s.current_plan_units FROM sites AS s ORDER BY s.site_id"
+      ],
+      "answer": {
+        "response": "This lists every site with its stock units (usable items already on site), orders due units (firm orders due by the need-by date) and current plan units (the proposed equal-share allocation). All values come straight from the sites table, with no filters, and the results are sorted by site.",
+        "sql_code": "SELECT s.site_id, s.stock_units, s.orders_due_units, s.current_plan_units FROM sites AS s ORDER BY s.site_id",
+        "sql_columns": [
+          "15091896-89af-46b4-8475-f5b84c62b119",
+          "f2215f55-e3f7-4b87-acc6-059aac4e4844",
+          "d1a5b2e1-a40a-47bb-ae09-9e14635e1509",
+          "54a77663-30fe-4267-bcb7-5f0145b184c1"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"site_id\":\"north\",\"stock_units\":4,\"orders_due_units\":10,\"current_plan_units\":4},{\"site_id\":\"south\",\"stock_units\":2,\"orders_due_units\":10,\"current_plan_units\":4},{\"site_id\":\"west\",\"stock_units\":5,\"orders_due_units\":8,\"current_plan_units\":4}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks for three measures for each site, all stored in main.sites. The site identifier is the entity that ties them together.\n- Preparing candidates: All requested columns (stock_units, orders_due_units, current_plan_units) live in sites. The custom analysis on projected order gap uses only those sites columns too. The question asks for every site, so no other table is needed to decide which rows qualify.\n- Constructing SQL: The sites table has one row per site, and it already holds stock units, orders due units and current plan units, so no join or aggregation is needed. I select the site identifier and then the three requested columns in the order the user named them. No time window applies because the question names no period. All sites are included. The three unit columns are non-nullable, so nothing needs to be coerced to zero. Since there's no ranking, ties don't matter. I order by site ID so the output is easy to read.\n- Validating SQL and intent: The query takes the three columns that were asked for, plus site_id, straight from the sites table. That table has one row per site, so there's no need for joins or aggregation."
+      },
+      "error": null,
+      "result_keys": [
+        "answer",
+        "type"
+      ],
+      "attempts": 1,
+      "failed_attempts": []
+    },
+    {
+      "question": "What is the total supply in units and premium in USD for each supply case?",
+      "sql": [
+        "SELECT sc.case_name, sc.supply_units, sc.premium_usd FROM supply_cases AS sc ORDER BY sc.case_name;"
+      ],
+      "answer": {
+        "response": "This lists each supply scenario (such as baseline, shortfall and expedite) with its supply units and expedite premium in USD, taken from the supply cases table. Each scenario has only one row, so these values are its totals. No filters are applied, and results are sorted by case name.",
+        "sql_code": "SELECT sc.case_name, sc.supply_units, sc.premium_usd FROM supply_cases AS sc ORDER BY sc.case_name;",
+        "sql_columns": [
+          "8253a4d0-092d-43fb-a630-1d7379e2e807",
+          "8afd5844-2f0d-40d5-8aa3-32dafa9e116c",
+          "8f7a62f8-adc9-419c-8c0f-a3fe1841fdd3"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"case_name\":\"baseline\",\"supply_units\":12,\"premium_usd\":0},{\"case_name\":\"expedite\",\"supply_units\":16,\"premium_usd\":40},{\"case_name\":\"shortfall\",\"supply_units\":8,\"premium_usd\":0}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks for supply units per supply case (alongside premium); main.supply_cases.supply_units is the primary measure.\n- Preparing candidates: The question can be answered from supply_cases alone, since it has case_name, supply_units and premium_usd. The sites and order_ready_units tables have no join path to it and supply nothing the answer needs.\n- Constructing SQL: The supply cases table has one row per case, keyed by case name, so it has everything needed without any joins. Because each case has only one row, its total supply is just its supply units value and its premium is its premium USD value. I select these per case without aggregating, because grouping would not change the result. Rows with NULL values are kept and not changed to 0, because the question does not require the values to exist. Time window: none, because no period was named. Ties: not applicable, because nothing is ranked. Rows are ordered by case name so the output is consistent.\n- Validating SQL and intent: case_name is the primary key, so each supply case has exactly one row. Returning supply_units and premium_usd for each case therefore gives the per-case totals without needing SUM. No joins are needed."
+      },
+      "error": null,
+      "result_keys": [
+        "answer",
+        "type"
+      ],
+      "attempts": 1,
+      "failed_attempts": []
+    },
+    {
+      "question": "What are the supplier notes and their authority?",
+      "sql": [
+        "SELECT sn.note_text, sn.authority FROM supplier_notes AS sn"
+      ],
+      "answer": {
+        "response": "This lists every supplier note from the supplier notes table, showing the note text and its authority (where the note comes from and how binding it is). No filters, grouping or sorting are applied.",
+        "sql_code": "SELECT sn.note_text, sn.authority FROM supplier_notes AS sn",
+        "sql_columns": [
+          "2bf17228-28c6-407b-87ea-eee361bf71d6",
+          "e3532cb7-c771-4eb1-84f0-68f7f2fa9234"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"note_text\":\"Supplier shipment cut: 12 items available next week, down from 16.\",\"authority\":\"Synthetic planning note, not a real supplier confirmation\"},{\"note_text\":\"Expedite option: assume four extra items before next week's demand for USD 40. Confirm availability before selection.\",\"authority\":\"Synthetic option, not a quote or booking\"}]"
+        ],
+        "thoughts": "- Preparing candidates: The question asks mainly about the supplier notes, so the note text is the main subject and authority is a secondary attribute.\n- Constructing SQL: The question wants the note text and authority from supplier_notes. I'm projecting just those two columns, in the order the user named them. Assumptions: no time window, because the question doesn't name a period. No NULL filtering, because the question doesn't require the values to exist. No ranking, so ties don't come up. No LIMIT, because no count or superlative was asked for.\n- Validating SQL and intent: The query selects note_text and authority straight from supplier_notes, which is exactly what the question asks for. It needs no joins or aggregations."
+      },
+      "error": null,
+      "result_keys": [
+        "answer",
+        "type"
+      ],
+      "attempts": 1,
+      "failed_attempts": []
+    },
+    {
+      "question": "What is the total demand history units per site across all periods?",
+      "sql": [],
+      "answer": {
+        "response": "LLM failed to produce a response.",
+        "sql_code": "",
+        "sql_columns": [],
+        "custom_analyses_used": [],
+        "sql_response_from_db": null,
+        "thoughts": "- Preparing candidates: The question asks for total demand history units, so the main measure is main.demand_history.units. The site and period columns are only used for grouping.\n- Preparing candidates: demand_history has site_id and units, so it answers the question by itself. I'm keeping sites because joining to it could limit or label which sites appear. purchase_orders has nothing to do with demand history."
+      },
+      "error": null,
+      "result_keys": [
+        "answer",
+        "type"
+      ],
+      "attempts": 2,
+      "failed_attempts": [
+        {
+          "question": "What is the total demand history units per site across all periods?",
+          "sql": [],
+          "answer": {
+            "response": "LLM failed to produce a response.",
+            "sql_code": "",
+            "sql_columns": [],
+            "custom_analyses_used": [],
+            "sql_response_from_db": null,
+            "thoughts": "- Preparing candidates: The question sums demand history units, so the main measure is demand_history.units. Site and period are only used to group the result.\n- Preparing candidates: demand_history has the site_id and units columns needed to sum demand per site. I'm keeping sites as well, because 'per site' may mean joining to the sites table (for example, to list sites with no demand or to limit results to known sites). purchase_orders has nothing to do with demand totals."
+          },
+          "error": null,
+          "result_keys": [
+            "answer",
+            "type"
+          ]
+        }
+      ]
+    }
+  ],
+  "text_to_sql_note": "Native answers are proposals; authority is scenario.json + deterministic table reads above.",
+  "status": "OK"
+}

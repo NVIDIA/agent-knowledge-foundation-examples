@@ -1,0 +1,113 @@
+{
+  "as_of": "2026-06-30",
+  "cudf": "26.06.00",
+  "nx_cugraph": "26.06.00",
+  "networkx": "3.7",
+  "scan": {
+    "rankings_and_scores_match": true,
+    "cpu_seconds": 0.019,
+    "gpu_seconds": 0.049,
+    "top_six": [
+      "P005",
+      "P004",
+      "P002",
+      "P006",
+      "P001",
+      "P003"
+    ]
+  },
+  "clusters": {
+    "P001": {
+      "cpu_cluster": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006"
+      ],
+      "gpu_cluster": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006"
+      ],
+      "match": true,
+      "hub_entities": [
+        {
+          "entity": "bank_account_id:B901",
+          "betweenness": 0.2778
+        },
+        {
+          "entity": "owner_id:O901",
+          "betweenness": 0.2778
+        },
+        {
+          "entity": "address_id:A901",
+          "betweenness": 0.0278
+        }
+      ],
+      "cpu_seconds": 0.016,
+      "gpu_seconds": 0.123
+    },
+    "P010": {
+      "cpu_cluster": [
+        "P010",
+        "P011",
+        "P012"
+      ],
+      "gpu_cluster": [
+        "P010",
+        "P011",
+        "P012"
+      ],
+      "match": true,
+      "hub_entities": [
+        {
+          "entity": "address_id:A910",
+          "betweenness": 0.2857
+        },
+        {
+          "entity": "bank_account_id:B910",
+          "betweenness": 0.2857
+        }
+      ],
+      "cpu_seconds": 0.016,
+      "gpu_seconds": 0.049
+    },
+    "P020": {
+      "cpu_cluster": [
+        "P020"
+      ],
+      "gpu_cluster": [
+        "P020"
+      ],
+      "match": true,
+      "hub_entities": [],
+      "cpu_seconds": 0.013,
+      "gpu_seconds": 0.045
+    },
+    "P030": {
+      "cpu_cluster": [
+        "P030",
+        "P031"
+      ],
+      "gpu_cluster": [
+        "P030",
+        "P031"
+      ],
+      "match": true,
+      "hub_entities": [
+        {
+          "entity": "address_id:A930",
+          "betweenness": 0.6
+        }
+      ],
+      "cpu_seconds": 0.013,
+      "gpu_seconds": 0.047
+    }
+  },
+  "all_match": true
+}

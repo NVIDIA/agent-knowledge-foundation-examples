@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Complete kits available per order",
+    "description": "Complete installation kits that an order can release: minimum over kit components of floor(ready_units / units_per_kit).",
+    "sql": "select p.reference, min(r.ready_units / k.units_per_kit) as complete_kits from purchase_orders p join kit_components k on k.kit_id = p.kit_id join order_ready_units r on r.reference = p.reference and r.sku = k.sku group by p.reference"
+  },
+  {
+    "name": "Projected order gap under current plan",
+    "description": "Unmet firm orders per site after stock and the current plan allocation.",
+    "sql": "select site_id, max(0, orders_due_units - stock_units - current_plan_units) as order_gap from sites"
+  }
+]

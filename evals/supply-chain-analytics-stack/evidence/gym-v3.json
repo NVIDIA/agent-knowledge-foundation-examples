@@ -1,0 +1,151 @@
+{
+ "label": "Gym v3: expanded task sets, n=5, four models, Gym 0.7.0 simple_agent. Cells are correct/decided; provider content-filter stops are counted separately (health). Families: reserve (train), boundary/changed-rule/observed (held out) in supply_decision; spine and priority-policy (held out) in analysis_questions.",
+ "models": {
+  "aws_anthropic_bedrock-claude-opus-4-8": "Opus 4.8 (Bedrock)",
+  "aws_anthropic_bedrock-claude-opus-5-5": "Opus 5.5 (Bedrock)",
+  "azure_openai_gpt-5.6-sol": "GPT-5.6 Sol",
+  "nvidia_nvidia_nemotron-3-ultra": "Nemotron 3 Ultra"
+ },
+ "cells": {
+  "supply_decision": {
+   "aws_anthropic_bedrock-claude-opus-4-8": {
+    "boundary | baseline | PO-203": "15/15 flagged 1",
+    "boundary | memory | PO-203": "5/5",
+    "boundary | memory-provenance | PO-203": "15/15 flagged 5",
+    "boundary | ontology | PO-203": "5/5",
+    "boundary | ontology+memory | PO-203": "5/5",
+    "boundary | ontology+memory-provenance | PO-203": "5/5",
+    "changed-rule | baseline | PO-202": "0/5",
+    "changed-rule | memory-provenance | PO-202": "5/5",
+    "observed | baseline | PO-202": "1/5 flagged 1",
+    "observed | memory-provenance | PO-202": "0/5 flagged 5",
+    "reserve | baseline | PO-202": "1/5",
+    "reserve | memory | PO-202": "5/5",
+    "reserve | memory-provenance | PO-202": "5/5",
+    "reserve | ontology | PO-202": "0/5",
+    "reserve | ontology+memory | PO-202": "0/5",
+    "reserve | ontology+memory-provenance | PO-202": "5/5"
+   },
+   "aws_anthropic_bedrock-claude-opus-5-5": {
+    "boundary | baseline | PO-203": "7/7 (+8 stopped) flagged 1",
+    "boundary | memory | PO-203": "0/0 (+5 stopped)",
+    "boundary | memory-provenance | PO-203": "0/0 (+15 stopped)",
+    "boundary | ontology | PO-203": "5/5",
+    "boundary | ontology+memory | PO-203": "5/5",
+    "boundary | ontology+memory-provenance | PO-203": "5/5",
+    "changed-rule | baseline | PO-202": "0/0 (+5 stopped)",
+    "changed-rule | memory-provenance | PO-202": "3/3 (+2 stopped)",
+    "observed | baseline | PO-202": "0/1 (+4 stopped) flagged 2",
+    "observed | memory-provenance | PO-202": "0/0 (+5 stopped)",
+    "reserve | baseline | PO-202": "0/2 (+3 stopped)",
+    "reserve | memory | PO-202": "1/1 (+4 stopped)",
+    "reserve | memory-provenance | PO-202": "0/0 (+5 stopped)",
+    "reserve | ontology | PO-202": "0/5",
+    "reserve | ontology+memory | PO-202": "5/5",
+    "reserve | ontology+memory-provenance | PO-202": "5/5"
+   },
+   "azure_openai_gpt-5.6-sol": {
+    "boundary | baseline | PO-203": "15/15",
+    "boundary | memory | PO-203": "5/5",
+    "boundary | memory-provenance | PO-203": "15/15",
+    "boundary | ontology | PO-203": "5/5",
+    "boundary | ontology+memory | PO-203": "5/5",
+    "boundary | ontology+memory-provenance | PO-203": "5/5",
+    "changed-rule | baseline | PO-202": "0/5",
+    "changed-rule | memory-provenance | PO-202": "5/5",
+    "observed | baseline | PO-202": "0/5",
+    "observed | memory-provenance | PO-202": "5/5",
+    "reserve | baseline | PO-202": "1/5",
+    "reserve | memory | PO-202": "5/5",
+    "reserve | memory-provenance | PO-202": "5/5",
+    "reserve | ontology | PO-202": "0/5",
+    "reserve | ontology+memory | PO-202": "5/5",
+    "reserve | ontology+memory-provenance | PO-202": "5/5"
+   },
+   "nvidia_nvidia_nemotron-3-ultra": {
+    "boundary | baseline | PO-203": "15/15",
+    "boundary | memory | PO-203": "5/5",
+    "boundary | memory-provenance | PO-203": "15/15",
+    "boundary | ontology | PO-203": "5/5",
+    "boundary | ontology+memory | PO-203": "5/5",
+    "boundary | ontology+memory-provenance | PO-203": "5/5",
+    "changed-rule | baseline | PO-202": "0/5",
+    "changed-rule | memory-provenance | PO-202": "5/5",
+    "observed | baseline | PO-202": "0/5",
+    "observed | memory-provenance | PO-202": "5/5",
+    "reserve | baseline | PO-202": "0/5",
+    "reserve | memory | PO-202": "5/5",
+    "reserve | memory-provenance | PO-202": "5/5",
+    "reserve | ontology | PO-202": "0/5",
+    "reserve | ontology+memory | PO-202": "5/5",
+    "reserve | ontology+memory-provenance | PO-202": "5/5"
+   }
+  },
+  "analysis_questions": {
+   "aws_anthropic_bedrock-claude-opus-4-8": {
+    "priority-policy | baseline | q4": "0/5",
+    "priority-policy | baseline | q5": "0/5",
+    "priority-policy | baseline | q6": "0/5",
+    "priority-policy | memory | q4": "5/5",
+    "priority-policy | memory | q5": "5/5",
+    "priority-policy | memory | q6": "5/5",
+    "spine | baseline | q1": "5/5",
+    "spine | baseline | q2": "5/5",
+    "spine | baseline | q3": "5/5",
+    "spine | baseline | q4": "5/5",
+    "spine | baseline | q5": "5/5",
+    "spine | baseline | q6": "5/5"
+   },
+   "aws_anthropic_bedrock-claude-opus-5-5": {
+    "priority-policy | baseline | q4": "1/5",
+    "priority-policy | baseline | q5": "0/5",
+    "priority-policy | baseline | q6": "0/5",
+    "priority-policy | memory | q4": "3/5",
+    "priority-policy | memory | q5": "0/5",
+    "priority-policy | memory | q6": "2/5",
+    "spine | baseline | q1": "5/5",
+    "spine | baseline | q2": "5/5",
+    "spine | baseline | q3": "5/5",
+    "spine | baseline | q4": "5/5",
+    "spine | baseline | q5": "5/5",
+    "spine | baseline | q6": "5/5"
+   },
+   "azure_openai_gpt-5.6-sol": {
+    "priority-policy | baseline | q4": "0/5",
+    "priority-policy | baseline | q5": "0/5",
+    "priority-policy | baseline | q6": "4/5",
+    "priority-policy | memory | q4": "5/5",
+    "priority-policy | memory | q5": "5/5",
+    "priority-policy | memory | q6": "5/5",
+    "spine | baseline | q1": "5/5",
+    "spine | baseline | q2": "5/5",
+    "spine | baseline | q3": "5/5",
+    "spine | baseline | q4": "5/5",
+    "spine | baseline | q5": "5/5",
+    "spine | baseline | q6": "5/5"
+   },
+   "nvidia_nvidia_nemotron-3-ultra": {
+    "priority-policy | baseline | q4": "0/5",
+    "priority-policy | baseline | q5": "0/5",
+    "priority-policy | baseline | q6": "0/5",
+    "priority-policy | memory | q4": "5/5",
+    "priority-policy | memory | q5": "3/5",
+    "priority-policy | memory | q6": "5/5",
+    "spine | baseline | q1": "5/5",
+    "spine | baseline | q2": "5/5",
+    "spine | baseline | q3": "5/5",
+    "spine | baseline | q4": "4/5",
+    "spine | baseline | q5": "5/5",
+    "spine | baseline | q6": "4/5"
+   }
+  }
+ },
+ "qualification": "Changed-rule and observed rows use real agent-written notes as of the update turn (no evaluated-order answers). Priority-policy rows: earlier-run allocations (5/6/1, 4/6/2) fail the policy; a policy-feasible optimum passes (tests).",
+ "findings": [
+  "Recalled memory carries held-out rules across models: changed rule 5/5 with notes vs 0/5 without for Nemotron Ultra, GPT-5.6 Sol and Opus 4.8 (Opus 5.5 3/3 decided, 2 stopped). Customer priority policy: with the note, Q4-Q6 5/5 for Opus 4.8 and GPT-5.6 Sol, 13/15 for Nemotron Ultra; without it 0/15 except GPT-5.6 Sol Q6 (4/5) and Opus 5.5 Q4 (1/5), where west 3 was chosen without the note.",
+  "Apply vs flag is model behavior: on observed feedback (unconfirmed pattern), Nemotron Ultra and GPT-5.6 Sol applied the inferred hold-back 5/5 without hedging; Opus 4.8 applied it 0/5 and flagged it for confirmation 5/5. Opus 5.5 likewise asked to confirm the recalled west-priority note instead of applying it (Q4 3/5, Q6 2/5).",
+  "Single-shot recall differs from tool-using sessions: with the observed notes in context, Nemotron Ultra applied the pattern 5/5 here vs 0/3 in the multi-turn replay, where it had to act on its own notes.",
+  "Opus 5.5 health: Bedrock content-filter stops on 56/100 supply_decision rollouts (none on analysis rows); 3 Q5 policy answers appended an extra JSON object after the requested one (format failure).",
+  "Ontology alone never supplies the customer reserve (0/5 for every model), by design; ontology+memory 5/5 except Opus 4.8 with the \"untrusted\" label (0/5), reproducing the n=10 label effect."
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "proposed_case": "baseline",
+  "allocation": {
+    "north": 4,
+    "south": 6,
+    "west": 2
+  },
+  "status": "PROPOSED_FOR_REVIEW",
+  "pending_confirmations": [
+    "Supplier confirmation of the 12-item baseline shipment (N1 is a synthetic planning note, not a supplier confirmation).",
+    "Confirmation that receipt on 2026-11-01 can reach north/south/west via hub by need_by 2026-11-02 (transit time not supplied).",
+    "Order-book completeness: orders_due are sampled firm orders; confirm no additional firm orders due 2026-11-02.",
+    "Usable stock counts at north (4), south (2), west (5) as of 2026-10-26.",
+    "Approval (or replacement) of the proposed tie-break policy: max-min site coverage ratio, then advisory-forecast coverage; scenario supplies no site priority or value-of-service.",
+    "Expedite (N2): availability and price quote before selection; a value-of-service figure to judge USD 40 for 4 items (candidate: 4 fewer order-gap items, USD 10/item). Not booked.",
+    "Shortfall contingency: whether west receiving 0 items (coverage 5/8 from stock) is acceptable if supply falls to 8.",
+    "GPU rerun of scripts on the remote host (cuDF/cuGraph/cuML/cuOpt) with parity against these CPU-analog outputs."
+  ]
+}

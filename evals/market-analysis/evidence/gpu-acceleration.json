@@ -1,0 +1,207 @@
+{
+ "study": "gpu acceleration",
+ "gpu": "GPU 0: NVIDIA H100 NVL",
+ "scales": [
+  {
+   "issuers": 36,
+   "price_rows": 5976,
+   "repeats": 5,
+   "load_s": {
+    "cpu": 0.05,
+    "gpu": 1.08
+   },
+   "tools": {
+    "market_scan": {
+     "cpu_warm_ms": 5.52,
+     "gpu_warm_ms": 24.23,
+     "gpu_first_ms": 53.02,
+     "cpu_first_ms": 6.3,
+     "results_agree": true,
+     "warm_speedup": 0.23,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cudf.pandas",
+      "version": "26.06.00",
+      "engine_id": "cudf-gpu.v1"
+     }
+    },
+    "analyze_news_price_relationship": {
+     "cpu_warm_ms": 14.78,
+     "gpu_warm_ms": 109.41,
+     "gpu_first_ms": 202.31,
+     "cpu_first_ms": 15.51,
+     "results_agree": true,
+     "warm_speedup": 0.14,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cudf.pandas",
+      "version": "26.06.00",
+      "engine_id": "cudf-gpu.v1"
+     }
+    },
+    "market_anomaly_scan": {
+     "cpu_warm_ms": 4.83,
+     "gpu_warm_ms": 12.28,
+     "gpu_first_ms": 299.89,
+     "cpu_first_ms": 8.95,
+     "results_agree": true,
+     "warm_speedup": 0.39,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cuml",
+      "version": "26.06.00",
+      "engine_id": "cuml-pca-anomaly-gpu.v1"
+     }
+    },
+    "analyze_market_relationships": {
+     "cpu_warm_ms": 3.14,
+     "gpu_warm_ms": 30.45,
+     "gpu_first_ms": 124.05,
+     "cpu_first_ms": 4.19,
+     "results_agree": true,
+     "warm_speedup": 0.1,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "nx-cugraph",
+      "version": "26.06.00",
+      "engine_id": "cugraph-pagerank-gpu.v1"
+     }
+    }
+   }
+  },
+  {
+   "issuers": 10000,
+   "price_rows": 1660000,
+   "repeats": 5,
+   "load_s": {
+    "cpu": 5.54,
+    "gpu": 1.46
+   },
+   "tools": {
+    "market_scan": {
+     "cpu_warm_ms": 88.46,
+     "gpu_warm_ms": 27.71,
+     "gpu_first_ms": 41.8,
+     "cpu_first_ms": 92.45,
+     "results_agree": true,
+     "warm_speedup": 3.19,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cudf.pandas",
+      "version": "26.06.00",
+      "engine_id": "cudf-gpu.v1"
+     }
+    },
+    "analyze_news_price_relationship": {
+     "cpu_warm_ms": 132.91,
+     "gpu_warm_ms": 92.86,
+     "gpu_first_ms": 147.7,
+     "cpu_first_ms": 136.26,
+     "results_agree": true,
+     "warm_speedup": 1.43,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cudf.pandas",
+      "version": "26.06.00",
+      "engine_id": "cudf-gpu.v1"
+     }
+    },
+    "market_anomaly_scan": {
+     "cpu_warm_ms": 446.34,
+     "gpu_warm_ms": 46.61,
+     "gpu_first_ms": 255.97,
+     "cpu_first_ms": 441.28,
+     "results_agree": true,
+     "warm_speedup": 9.58,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cuml",
+      "version": "26.06.00",
+      "engine_id": "cuml-pca-anomaly-gpu.v1"
+     }
+    },
+    "analyze_market_relationships": {
+     "cpu_warm_ms": 64.28,
+     "gpu_warm_ms": 35.57,
+     "gpu_first_ms": 93.24,
+     "cpu_first_ms": 70.83,
+     "results_agree": true,
+     "warm_speedup": 1.81,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "nx-cugraph",
+      "version": "26.06.00",
+      "engine_id": "cugraph-pagerank-gpu.v1"
+     }
+    }
+   }
+  },
+  {
+   "issuers": 50000,
+   "price_rows": 8300000,
+   "repeats": 5,
+   "load_s": {
+    "cpu": 22.41,
+    "gpu": 4.34
+   },
+   "tools": {
+    "market_scan": {
+     "cpu_warm_ms": 647.85,
+     "gpu_warm_ms": 60.63,
+     "gpu_first_ms": 79.08,
+     "cpu_first_ms": 646.95,
+     "results_agree": true,
+     "warm_speedup": 10.69,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cudf.pandas",
+      "version": "26.06.00",
+      "engine_id": "cudf-gpu.v1"
+     }
+    },
+    "analyze_news_price_relationship": {
+     "cpu_warm_ms": 902.1,
+     "gpu_warm_ms": 154.01,
+     "gpu_first_ms": 211.77,
+     "cpu_first_ms": 907.27,
+     "results_agree": true,
+     "warm_speedup": 5.86,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cudf.pandas",
+      "version": "26.06.00",
+      "engine_id": "cudf-gpu.v1"
+     }
+    },
+    "market_anomaly_scan": {
+     "cpu_warm_ms": 2355.16,
+     "gpu_warm_ms": 174.4,
+     "gpu_first_ms": 680.76,
+     "cpu_first_ms": 2358.74,
+     "results_agree": true,
+     "warm_speedup": 13.5,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "cuml",
+      "version": "26.06.00",
+      "engine_id": "cuml-pca-anomaly-gpu.v1"
+     }
+    },
+    "analyze_market_relationships": {
+     "cpu_warm_ms": 384.48,
+     "gpu_warm_ms": 59.91,
+     "gpu_first_ms": 117.55,
+     "cpu_first_ms": 394.89,
+     "results_agree": true,
+     "warm_speedup": 6.42,
+     "gpu_engine": {
+      "device": "gpu",
+      "library": "nx-cugraph",
+      "version": "26.06.00",
+      "engine_id": "cugraph-pagerank-gpu.v1"
+     }
+    }
+   }
+  }
+ ]
+}

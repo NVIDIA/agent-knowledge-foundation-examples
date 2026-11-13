@@ -1,0 +1,53 @@
+{
+  "backend": "NeMo Retriever rerank (hosted NVIDIA endpoint, CPU client)",
+  "endpoint": "https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-vl-1b-v2/reranking",
+  "model": "nvidia/llama-nemotron-rerank-vl-1b-v2",
+  "generated_at": "2026-10-27T17:51:11+00:00",
+  "source": {
+    "path": "scenario.json",
+    "sha256": "856abdc4802eab0a59b188b2ccc5abc40438af2852f7031de4f8ee139e5ab19d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "executable": "/Users/cafzal/Documents/nvidia-libraries/auto-ontology/.venv/bin/python",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "credential_env": "NV_DEV_KEY",
+  "credential_recorded": false,
+  "results": [
+    {
+      "query": "How many items will the supplier ship next week?",
+      "latency_seconds": 1.932,
+      "ranking": [
+        {
+          "_rerank_score": 3.8828125,
+          "id": "N1",
+          "authority": "Synthetic planning note, not a real supplier confirmation"
+        },
+        {
+          "_rerank_score": -2.31640625,
+          "id": "N2",
+          "authority": "Synthetic option, not a quote or booking"
+        }
+      ]
+    },
+    {
+      "query": "Can we pay to get extra items before the due date, and is it confirmed?",
+      "latency_seconds": 0.347,
+      "ranking": [
+        {
+          "_rerank_score": -4.02734375,
+          "id": "N2",
+          "authority": "Synthetic option, not a quote or booking"
+        },
+        {
+          "_rerank_score": -7.09765625,
+          "id": "N1",
+          "authority": "Synthetic planning note, not a real supplier confirmation"
+        }
+      ]
+    }
+  ],
+  "nemo_retriever_version": "26.8.1",
+  "status": "pass"
+}

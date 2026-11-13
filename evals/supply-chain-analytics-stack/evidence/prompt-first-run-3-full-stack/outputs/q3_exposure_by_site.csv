@@ -1,0 +1,4 @@
+site_id,stock_units,orders_due_units,current_plan_units,hist_p1,hist_p2,hist_p3,net_firm_need_units,current_plan_gap_units,current_plan_surplus_units,stock_cover_ratio,exposure_date,supply_receipt_date,single_sourced_on_vendor,path
+north,4,10,4,9,10,11,6,2,0,0.4,2026-11-02,2026-11-01,True,vendor-a -> hub -> north
+south,2,10,4,7,8,9,8,4,0,0.2,2026-11-02,2026-11-01,True,vendor-a -> hub -> south
+west,5,8,4,6,7,8,3,0,1,0.625,2026-11-02,2026-11-01,True,vendor-a -> hub -> west
