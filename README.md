@@ -1,7 +1,8 @@
-# Agentic analytics examples
+# Agent Knowledge Foundation examples
 
-Business decisions an agent works through with NVIDIA libraries and models. Each example is a prompt and data for
-the agent harness you already use, plus an eval kit that scores the run.
+Business decisions an agent works through with the Agent Knowledge Foundation: Auto Ontology, Kumo, Nemotron
+retrieval and the CUDA-X libraries (cuDF, cuML, cuGraph, cuOpt). Each example is a prompt and data for the agent
+harness you already use, plus an eval kit that scores the run.
 
 | Example | Business decision | What the agent answers | NVIDIA tools | Eval kit |
 | --- | --- | --- | --- | --- |
