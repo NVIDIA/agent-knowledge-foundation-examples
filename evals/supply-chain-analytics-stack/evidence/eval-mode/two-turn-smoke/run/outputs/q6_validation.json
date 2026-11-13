@@ -1,0 +1,89 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "checks": {
+    "columns_exact": true,
+    "no_duplicate_keys": true,
+    "integer_nonnegative": true,
+    "site_ids_known": true,
+    "item_ids_known": true,
+    "every_row_has_arriving_supply_at_its_hub": true,
+    "never_exceeds_arriving_units": true,
+    "allocated_units": 11366,
+    "arriving_units": 17237,
+    "held_at_hub_units": 5871
+  },
+  "held_at_hub_by_hub_family": {
+    "HUB-MW-03": {
+      "CABLE": 273,
+      "HUB": 118,
+      "PANEL": 156
+    },
+    "HUB-NE-01": {
+      "CTRL": 473,
+      "DRIVE": 258,
+      "FRAME": 1013,
+      "HUB": 234,
+      "SENSOR": 184
+    },
+    "HUB-SE-02": {
+      "CTRL": 148,
+      "DRIVE": 571,
+      "FRAME": 1122,
+      "HUB": 98,
+      "MOUNT": 396,
+      "PANEL": 272,
+      "SENSOR": 555
+    }
+  },
+  "evaluation": {
+    "policy": "proposed",
+    "units_allocated": 11366,
+    "T1_priority_firm_need": 97.0,
+    "T1_priority_firm_served": 3.0,
+    "T1_priority_firm_fill_pct": 3.09,
+    "T2_other_firm_need": 729.0,
+    "T2_other_firm_served": 163.0,
+    "T2_other_firm_fill_pct": 22.36,
+    "T3_week_1102_need": 6226.6,
+    "T3_week_1102_served": 2739.9,
+    "T3_week_1102_fill_pct": 44.0,
+    "T4_week2_need": 10474.6,
+    "T4_week2_served": 4065.1,
+    "T4_week2_fill_pct": 38.81,
+    "T5_weeks3_4_need": 23094.1,
+    "T5_weeks3_4_served": 4390.6,
+    "T5_weeks3_4_fill_pct": 19.01,
+    "units_beyond_4wk_cover": 4.4,
+    "site_items_week1_fill_lt50pct": 72
+  },
+  "firm": {
+    "due": 3214,
+    "short": 660,
+    "priority_short": 94
+  },
+  "by_hub_family": {
+    "HUB-MW-03": {
+      "CABLE": 194,
+      "CTRL": 933,
+      "HUB": 454,
+      "MOUNT": 125
+    },
+    "HUB-NE-01": {
+      "CABLE": 419,
+      "CTRL": 519,
+      "DRIVE": 1509,
+      "FRAME": 555,
+      "HUB": 411,
+      "MOUNT": 248,
+      "SENSOR": 1289
+    },
+    "HUB-SE-02": {
+      "CTRL": 1244,
+      "DRIVE": 473,
+      "FRAME": 1251,
+      "HUB": 447,
+      "MOUNT": 121,
+      "SENSOR": 1174
+    }
+  }
+}

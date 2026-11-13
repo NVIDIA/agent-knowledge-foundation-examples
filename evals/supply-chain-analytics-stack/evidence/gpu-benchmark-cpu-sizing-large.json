@@ -1,0 +1,139 @@
+{
+ "engine": "cpu",
+ "accelerators_loaded": [],
+ "data": "generate_data.py --preset large --codes opaque --seed 7",
+ "seed": 7,
+ "rows": {
+  "inv_snapshot": 465824,
+  "site_alias": 2000,
+  "dim_item": 3000,
+  "dim_site": 2000,
+  "dim_customer": 6000,
+  "so_hdr": 20873,
+  "so_line": 52236,
+  "alloc_plan": 3,
+  "alloc_line": 312342,
+  "asn": 51923,
+  "sourcing": 240,
+  "sales_hist_wk": 31226832
+ },
+ "load_s": 3.264,
+ "repeats": 3,
+ "stages": {
+  "usable_stock": {
+   "first_s": 0.2012,
+   "warm_s": [
+    0.1477,
+    0.1334,
+    0.1372
+   ],
+   "warm_median_s": 0.1372,
+   "digest": {
+    "rows": 300258,
+    "units": 17570034
+   }
+  },
+  "firm_demand": {
+   "first_s": 0.0114,
+   "warm_s": [
+    0.0043,
+    0.005,
+    0.0045
+   ],
+   "warm_median_s": 0.0045,
+   "digest": {
+    "rows": 11372,
+    "units": 497391
+   }
+  },
+  "current_plan": {
+   "first_s": 0.0027,
+   "warm_s": [
+    0.0014,
+    0.0008,
+    0.0006
+   ],
+   "warm_median_s": 0.0008,
+   "digest": {
+    "rows": 104114,
+    "units": 13409329
+   }
+  },
+  "exposure": {
+   "first_s": 0.0148,
+   "warm_s": [
+    0.0135,
+    0.0115,
+    0.0116
+   ],
+   "warm_median_s": 0.0116,
+   "digest": {
+    "short_site_items": 2847,
+    "gap_units": 78790,
+    "hub_family_cells": 240
+   }
+  },
+  "forecast": {
+   "first_s": 10.3001,
+   "warm_s": [
+    8.6004,
+    8.2109,
+    8.9755
+   ],
+   "warm_median_s": 8.6004,
+   "digest": {
+    "series": 300258,
+    "r2": 0.9765,
+    "roll4_mean": 71.9012
+   }
+  },
+  "network": {
+   "first_s": 0.2713,
+   "warm_s": [
+    0.0248,
+    0.0268,
+    0.053
+   ],
+   "warm_median_s": 0.0268,
+   "digest": {
+    "nodes": 8037,
+    "edges": 12129,
+    "top10": [
+     "hub9",
+     "hub20",
+     "hub14",
+     "hub10",
+     "hub17",
+     "hub2",
+     "hub19",
+     "hub4",
+     "hub18",
+     "hub12"
+    ],
+    "sites_on_cut_supplier_hubs": 2000
+   }
+  },
+  "allocation_lp": {
+   "first_s": 1.9341,
+   "warm_s": [
+    1.8537,
+    1.8472,
+    1.7628
+   ],
+   "warm_median_s": 1.8472,
+   "digest": {
+    "variables": 134203,
+    "rows": 134203,
+    "status": 0,
+    "objective": -163606.967708
+   }
+  }
+ },
+ "host": {
+  "python": "3.12.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cpus": 18
+ },
+ "solver": "HiGHS (scipy.optimize.linprog) on both engines; arrays saved for cuOpt",
+ "note": "CPU sizing on a laptop (Apple silicon, 18 cores, 48 GB), not a CPU-versus-GPU comparison: the study compares both engines on the same GPU host. Warm pipeline about 10.6 s; the LP arrays (.lp.npz) are not kept."
+}

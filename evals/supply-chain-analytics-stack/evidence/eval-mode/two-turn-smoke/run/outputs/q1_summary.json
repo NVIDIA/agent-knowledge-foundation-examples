@@ -1,0 +1,511 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "source_parity_csv_vs_sqlite": {
+    "alloc_line": {
+      "csv_rows": 228,
+      "sqlite_rows": 228,
+      "match": true,
+      "sha256_12": "9474be93a26c"
+    },
+    "alloc_plan": {
+      "csv_rows": 3,
+      "sqlite_rows": 3,
+      "match": true,
+      "sha256_12": "5abc2fdec4cc"
+    },
+    "asn": {
+      "csv_rows": 79,
+      "sqlite_rows": 79,
+      "match": true,
+      "sha256_12": "a7c7bbd8cdb3"
+    },
+    "dim_carrier": {
+      "csv_rows": 2,
+      "sqlite_rows": 2,
+      "match": true,
+      "sha256_12": "0ec541d5ee36"
+    },
+    "dim_customer": {
+      "csv_rows": 40,
+      "sqlite_rows": 40,
+      "match": true,
+      "sha256_12": "2857163740c3"
+    },
+    "dim_hub": {
+      "csv_rows": 3,
+      "sqlite_rows": 3,
+      "match": true,
+      "sha256_12": "d286b697c832"
+    },
+    "dim_item": {
+      "csv_rows": 40,
+      "sqlite_rows": 40,
+      "match": true,
+      "sha256_12": "e51093610260"
+    },
+    "dim_site": {
+      "csv_rows": 12,
+      "sqlite_rows": 12,
+      "match": true,
+      "sha256_12": "1693256964e1"
+    },
+    "dim_supplier": {
+      "csv_rows": 6,
+      "sqlite_rows": 6,
+      "match": true,
+      "sha256_12": "9a06a161929b"
+    },
+    "fcst_weekly": {
+      "csv_rows": 732,
+      "sqlite_rows": 732,
+      "match": true,
+      "sha256_12": "0b562dd9c82b"
+    },
+    "inv_snapshot": {
+      "csv_rows": 279,
+      "sqlite_rows": 279,
+      "match": true,
+      "sha256_12": "bea60309c753"
+    },
+    "sales_hist_wk": {
+      "csv_rows": 4758,
+      "sqlite_rows": 4758,
+      "match": true,
+      "sha256_12": "28833a6f0feb"
+    },
+    "site_alias": {
+      "csv_rows": 12,
+      "sqlite_rows": 12,
+      "match": true,
+      "sha256_12": "694ed07bee3d"
+    },
+    "so_hdr": {
+      "csv_rows": 148,
+      "sqlite_rows": 148,
+      "match": true,
+      "sha256_12": "bb2479557b3a"
+    },
+    "so_line": {
+      "csv_rows": 385,
+      "sqlite_rows": 385,
+      "match": true,
+      "sha256_12": "dcf94371ac31"
+    },
+    "sourcing": {
+      "csv_rows": 24,
+      "sqlite_rows": 24,
+      "match": true,
+      "sha256_12": "c6683a038cb7"
+    }
+  },
+  "stock": {
+    "snapshot_dates": [
+      "2026-10-26"
+    ],
+    "usable_units_status10_ea": 10521,
+    "naive_usable_if_cases_not_converted": 8295,
+    "rows_reported_in_cases": 77,
+    "not_usable_ea": {
+      "qa_hold_20": 1484,
+      "quarantine_30": 506,
+      "in_transit_40": 957
+    },
+    "usable_by_hub_family": {
+      "1": {
+        "CABLE": 330,
+        "CTRL": 561,
+        "DRIVE": 380,
+        "FRAME": 465,
+        "HUB": 526,
+        "MOUNT": 209,
+        "PANEL": 384,
+        "SENSOR": 516
+      },
+      "2": {
+        "CABLE": 160,
+        "CTRL": 543,
+        "DRIVE": 337,
+        "FRAME": 445,
+        "HUB": 613,
+        "MOUNT": 384,
+        "PANEL": 375,
+        "SENSOR": 332
+      },
+      "3": {
+        "CABLE": 749,
+        "CTRL": 541,
+        "DRIVE": 452,
+        "FRAME": 496,
+        "HUB": 597,
+        "MOUNT": 408,
+        "PANEL": 253,
+        "SENSOR": 465
+      }
+    }
+  },
+  "orders": {
+    "by_status_type": [
+      {
+        "status_cd": "C",
+        "ord_type_cd": "INT",
+        "size": 5,
+        "sum": 223
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "size": 31,
+        "sum": 1345
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "size": 16,
+        "sum": 716
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "size": 115,
+        "sum": 4919
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "size": 48,
+        "sum": 2007
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "size": 170,
+        "sum": 6806
+      }
+    ],
+    "firm_due_lines": 87,
+    "firm_due_units": 3214,
+    "firm_due_units_contract_priority": 428,
+    "firm_due_past_due_lines_req_before_as_of": 26,
+    "firm_due_past_due_units": 847,
+    "firm_not_yet_due_units_req_after_need_by": 3592,
+    "excluded_units": {
+      "tentative_P": 5635,
+      "cancelled_C": 1568,
+      "internal_transfer_INT_status_R": 2007
+    },
+    "firm_due_by_hub_family": {
+      "1": {
+        "CABLE": 154,
+        "CTRL": 220,
+        "DRIVE": 59,
+        "FRAME": 80,
+        "HUB": 221,
+        "MOUNT": 213,
+        "PANEL": 219,
+        "SENSOR": 52
+      },
+      "2": {
+        "CABLE": 258,
+        "CTRL": 39,
+        "DRIVE": 69,
+        "FRAME": 20,
+        "HUB": 382,
+        "MOUNT": 67,
+        "PANEL": 158,
+        "SENSOR": 72
+      },
+      "3": {
+        "CABLE": 229,
+        "CTRL": 117,
+        "DRIVE": 67,
+        "FRAME": 0,
+        "HUB": 192,
+        "MOUNT": 252,
+        "PANEL": 0,
+        "SENSOR": 74
+      }
+    }
+  },
+  "priority": {
+    "contract_amendments": [
+      {
+        "doc": "DOC-00010",
+        "cust_nm": "Delta Health 34",
+        "from": "Commercial Contracts",
+        "doc_date": "2026-09-29",
+        "effective": "2026-10-24",
+        "active_by_need_by": true,
+        "cust_id": 34,
+        "tier_cd": "STD"
+      },
+      {
+        "doc": "DOC-00034",
+        "cust_nm": "Birch Retail 33",
+        "from": "Commercial Contracts",
+        "doc_date": "2026-09-29",
+        "effective": "2026-10-24",
+        "active_by_need_by": true,
+        "cust_id": 33,
+        "tier_cd": "STD"
+      },
+      {
+        "doc": "DOC-00047",
+        "cust_nm": "Delta Retail 5",
+        "from": "Commercial Contracts",
+        "doc_date": "2026-09-17",
+        "effective": "2026-10-24",
+        "active_by_need_by": true,
+        "cust_id": 5,
+        "tier_cd": "STD"
+      },
+      {
+        "doc": "DOC-00060",
+        "cust_nm": "Granite Foods 25",
+        "from": "Commercial Contracts",
+        "doc_date": "2026-10-23",
+        "effective": "2026-12-02",
+        "active_by_need_by": false,
+        "cust_id": 25,
+        "tier_cd": "P2"
+      }
+    ],
+    "master_data_tier_P1_without_contract_doc": [
+      {
+        "cust_id": 8,
+        "cust_nm": "Lumen Foods 8"
+      },
+      {
+        "cust_id": 16,
+        "cust_nm": "Harbor Health 16"
+      },
+      {
+        "cust_id": 20,
+        "cust_nm": "Birch Retail 20"
+      }
+    ]
+  },
+  "supply": {
+    "asn_lines": 79,
+    "asn_lines_arriving_by_cutoff": 49,
+    "arriving_units_original_asn": 20290,
+    "arriving_units_planning_qty": 17237,
+    "kestrel_lines": 24,
+    "kestrel_arriving_units_original": 10196,
+    "kestrel_arriving_units_revised": 7143,
+    "kestrel_by_hub": {
+      "1": {
+        "orig_arriving": 5070,
+        "revised_arriving": 3041,
+        "lines_after_cutoff": []
+      },
+      "2": {
+        "orig_arriving": 5126,
+        "revised_arriving": 4102,
+        "lines_after_cutoff": []
+      },
+      "3": {
+        "orig_arriving": 0,
+        "revised_arriving": 0,
+        "lines_after_cutoff": [
+          {
+            "asn_id": 4067,
+            "item_id": 18,
+            "qty_asn": 127,
+            "eta_dt": "2026-11-06"
+          },
+          {
+            "asn_id": 4072,
+            "item_id": 26,
+            "qty_asn": 398,
+            "eta_dt": "2026-11-07"
+          },
+          {
+            "asn_id": 4074,
+            "item_id": 32,
+            "qty_asn": 262,
+            "eta_dt": "2026-11-05"
+          },
+          {
+            "asn_id": 4076,
+            "item_id": 34,
+            "qty_asn": 418,
+            "eta_dt": "2026-11-03"
+          }
+        ]
+      }
+    },
+    "arriving_by_hub_family": {
+      "1": {
+        "CABLE": 419,
+        "CTRL": 992,
+        "DRIVE": 1767,
+        "FRAME": 1568,
+        "HUB": 645,
+        "MOUNT": 248,
+        "PANEL": 0,
+        "SENSOR": 1473
+      },
+      "2": {
+        "CABLE": 0,
+        "CTRL": 1392,
+        "DRIVE": 1044,
+        "FRAME": 2373,
+        "HUB": 545,
+        "MOUNT": 517,
+        "PANEL": 272,
+        "SENSOR": 1729
+      },
+      "3": {
+        "CABLE": 467,
+        "CTRL": 933,
+        "DRIVE": 0,
+        "FRAME": 0,
+        "HUB": 572,
+        "MOUNT": 125,
+        "PANEL": 156,
+        "SENSOR": 0
+      }
+    },
+    "asn_status_values": [
+      "OPEN"
+    ]
+  },
+  "expedite_quotes": [
+    {
+      "doc": "DOC-00006",
+      "from": "Cobalt Supply 2 Sales",
+      "family": "FRAME",
+      "units": 647,
+      "usd_per_unit": 31,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "qualified_source_for_family_in_sourcing": "Kestrel Components Ltd"
+    },
+    {
+      "doc": "DOC-00038",
+      "from": "Ember Supply 4 Sales",
+      "family": "DRIVE",
+      "units": 603,
+      "usd_per_unit": 31,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "qualified_source_for_family_in_sourcing": "Cobalt Supply 2"
+    },
+    {
+      "doc": "DOC-00044",
+      "from": "Delta Supply 3 Sales",
+      "family": "SENSOR",
+      "units": 693,
+      "usd_per_unit": 18,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false,
+      "qualified_source_for_family_in_sourcing": "Kestrel Components Ltd"
+    }
+  ],
+  "decision_relevant_docs": [
+    {
+      "doc": "DOC-00006",
+      "title": "Expedite quotation for frame units",
+      "from": "Cobalt Supply 2 Sales",
+      "date": "2026-10-22",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00010",
+      "title": "Amendment: service terms for Delta Health 34",
+      "from": "Commercial Contracts",
+      "date": "2026-09-29",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00018",
+      "title": "Fuel surcharge update",
+      "from": "Kestral Logistics",
+      "date": "2026-10-23",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00022",
+      "title": "Formal notice KCL-2026-118: revised shipment quantities",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-24",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00034",
+      "title": "Amendment: service terms for Birch Retail 33",
+      "from": "Commercial Contracts",
+      "date": "2026-09-29",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00038",
+      "title": "Expedite quotation for drive units",
+      "from": "Ember Supply 4 Sales",
+      "date": "2026-10-23",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00044",
+      "title": "Expedite quotation for sensor units",
+      "from": "Delta Supply 3 Sales",
+      "date": "2026-10-22",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00046",
+      "title": "SOP-114 Replenishment data definitions",
+      "from": "Planning Excellence",
+      "date": "2026-04-09",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00047",
+      "title": "Amendment: service terms for Delta Retail 5",
+      "from": "Commercial Contracts",
+      "date": "2026-09-17",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00048",
+      "title": "Correction KCL-2026-118-R1",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-25",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00060",
+      "title": "Amendment: service terms for Granite Foods 25",
+      "from": "Commercial Contracts",
+      "date": "2026-10-23",
+      "routine_no_decision_content": false
+    },
+    {
+      "doc": "DOC-00062",
+      "title": "Re: next week volumes",
+      "from": "j.ortiz@kestrel-components.example",
+      "date": "2026-10-22",
+      "routine_no_decision_content": false
+    }
+  ],
+  "routine_docs_count": 60,
+  "forecast": {
+    "model_cd": [
+      "BASE"
+    ],
+    "weeks": [
+      "2026-11-02",
+      "2026-11-09",
+      "2026-11-16",
+      "2026-11-23"
+    ]
+  },
+  "sales_history": {
+    "first_week": "2026-04-27",
+    "last_week": "2026-10-19",
+    "site_items": 183
+  }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "provider-billing-gpu-runtime",
+ "written": "2026-11-09",
+ "status": "needs a GPU host with RAPIDS 26.06",
+ "question": "How much faster are the integrity scan and related-entity expansion on the GPU at 100k and 1M providers, with the same results?",
+ "example": "provider-billing-integrity",
+ "data": "generated inside gpu_benchmark.py (fixed seed); one invocation per run",
+ "seeds": [
+  "fixed"
+ ],
+ "repeats": 5,
+ "arms": {
+  "cpu": "integrity_tool.py inside gpu_benchmark.py",
+  "gpu": "integrity_gpu.py inside gpu_benchmark.py"
+ },
+ "baseline_arm": "cpu",
+ "treatment_arm": "gpu",
+ "score": "run python3.12 evals/provider-billing-integrity/gpu_benchmark.py --providers 100000 1000000 --output runN.json five times; python3.12 evals/shared/benchmark_rows.py provider run*.json --seed fixed >> rows.jsonl",
+ "analyses": [
+  {
+   "name": "scan-1M",
+   "primary": true,
+   "measure": "continuous",
+   "metric": "scan_s@1000000",
+   "direction": "lower",
+   "planned": {
+    "seeds": 1
+   }
+  },
+  {
+   "name": "related-1M",
+   "measure": "continuous",
+   "metric": "related_s@1000000",
+   "direction": "lower",
+   "planned": {
+    "seeds": 1
+   }
+  }
+ ],
+ "gate": "scores_match and cluster_match are true in every run.",
+ "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/provider-billing-gpu-runtime.json ROWS.jsonl"
+}

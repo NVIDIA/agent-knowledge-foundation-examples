@@ -1,0 +1,57 @@
+{
+ "id": "supply-chain-ontology",
+ "written": "2026-11-09",
+ "status": "needs an Auto Ontology deployment with a catalog built from runs/sc-SEED/ontology (database warehouse)",
+ "question": "Does Auto Ontology, built with the governed definitions, make the analysis more accurate or cheaper than the SOP among the documents?",
+ "example": "supply-chain-analytics-stack",
+ "data": "python3.12 examples/supply-chain-analytics-stack/generate_data.py --preset large --codes opaque --checkpoints study --seed SEED --out runs/sc-SEED",
+ "seeds": [
+  3,
+  11,
+  23,
+  31,
+  47
+ ],
+ "repeats": 3,
+ "harness": "Pi with azure/anthropic/claude-opus-5-5 (record the exact model and Pi version); two turns in one session: PROMPT-enterprise.md, then after `chmod a-w answers/q*` and copying checkpoints.json, PROMPT-checkpoints.md (pi --continue); traces saved beside the run as RUN-turn1.jsonl and RUN-turn2.jsonl",
+ "arms": {
+  "python-only": "RUNTIMES.md keeps the Python and Skills lines; AUTO_ONTOLOGY_DIR unset",
+  "auto_ontology": "RUNTIMES.md keeps the Python, Skills and Auto-Ontology lines; AUTO_ONTOLOGY_DIR set"
+ },
+ "baseline_arm": "python-only",
+ "treatment_arm": "auto_ontology",
+ "score": "python3.12 evals/supply-chain-analytics-stack/enterprise/score_run.py runs/sc-SEED RUN [RUN ...] --rows runs/rows.jsonl",
+ "analyses": [
+  {
+   "name": "ontology-checkpoints",
+   "primary": true,
+   "measure": "accuracy",
+   "kind": "ontology",
+   "planned": {
+    "baseline": 0.8,
+    "treatment": 0.95
+   }
+  },
+  {
+   "name": "wall-clock",
+   "measure": "continuous",
+   "metric": "wall_clock_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 5
+   }
+  },
+  {
+   "name": "tokens",
+   "measure": "continuous",
+   "metric": "tokens",
+   "direction": "lower",
+   "planned": {
+    "seeds": 5
+   }
+  }
+ ],
+ "units": "16 ontology checkpoints per seed x 5 seeds = 80 paired units; 78 are needed to show 0.8 -> 0.95",
+ "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/supply-chain-ontology.json ROWS.jsonl"
+}

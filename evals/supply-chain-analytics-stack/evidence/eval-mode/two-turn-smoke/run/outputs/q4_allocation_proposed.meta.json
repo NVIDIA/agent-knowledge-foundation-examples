@@ -1,0 +1,23 @@
+{
+  "file": "outputs/q4_allocation_proposed.csv",
+  "backend": "SciPy 1.18.1 HiGHS (scipy.optimize.milp), CPU control for cuOpt",
+  "data_backend": "pandas 2.3.3, CPU control for cuDF",
+  "supply_scenario": "base (ASN + KCL-2026-118 + KCL-2026-118-R1, ETA <= 2026-11-01)",
+  "forecast": "ma4 (advisory)",
+  "status": "PROPOSED_FOR_REVIEW",
+  "solver": {
+    "status": "Optimal",
+    "mip_gap": 3.458641814494833e-07,
+    "objective_min": -520985.88337157795,
+    "n_vars": 720,
+    "n_int": 76,
+    "n_cons": 322,
+    "max_constraint_violation": 1.4210854715202004e-14,
+    "max_units_over_supply": 0.0,
+    "backend": "SciPy 1.18.1 HiGHS (scipy.optimize.milp), CPU control for cuOpt",
+    "cross_hub": false,
+    "cross_hub_units": 0,
+    "expedite": [],
+    "cross_hub_moves": []
+  }
+}

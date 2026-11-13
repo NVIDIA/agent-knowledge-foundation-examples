@@ -1,0 +1,10 @@
+{
+  "files": [
+    "outputs/q4_lp_base_A.npz",
+    "outputs/q4_lp_base_arrays.npz"
+  ],
+  "backend": "SciPy 1.18.1 HiGHS (scipy.optimize.milp), CPU control for cuOpt",
+  "form": "min c^T x s.t. row_lower <= A x <= row_upper, var bounds, integrality (1 = integer); for a cuOpt re-solve",
+  "status": "Optimal",
+  "objective_min": -520985.88337157795
+}

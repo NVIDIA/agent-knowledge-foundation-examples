@@ -35,7 +35,7 @@ def test_example_stays_lightweight_and_independent_of_the_kit():
         'utilities/models.py', 'utilities/evaluate.py', 'memory/check.py', 'memory/replay.py', 'gym/build_tasks.py',
         'gym/resources_servers/supply_decision/app.py', 'gym/resources_servers/analysis_questions/app.py',
         'check_run.py', 'evaluate_run.py', 'enterprise/validate_truth.py', 'enterprise/score_run.py', 'enterprise/retrieval_uplift.py', 'enterprise/ontology_uplift.py', 'enterprise/aggregate.py', 'ontology/make_db.py', 'ontology/compare.py', 'retrieval/schema_linking.py', 'retrieval/embed_variants.py',
-        'retrieval/ao_variant.py', 'retrieval/parse_compare.py'}
+        'retrieval/ao_variant.py', 'retrieval/parse_compare.py', 'gpu/benchmark.py'}
 
 
 def test_runtimes_template_survives_deleting_optional_lines():
@@ -126,9 +126,19 @@ def test_eval_mode_scores_checkpoints_decisions_shortcuts_and_runtime_switches(t
         {'script': 'scripts/s01.py', 'seconds': 5.0, 'exit': 0, 'libraries': {'pandas': '2'},
          'remote': {'inference-api.nvidia.com': {'calls': 3, 'seconds': 4.0}}},
         {'script': 'scripts/s02.py', 'seconds': 2.0, 'exit': 0, 'libraries': {'cudf.pandas': '25', 'pandas': '2'}, 'remote': {}}]))
+    (tmp_path / 'gold-turn1.jsonl').write_text('\n'.join(json.dumps(e) for e in [  # a Pi trace beside the run
+        {'type': 'message_end', 'message': {'role': 'user', 'timestamp': 0}},
+        {'type': 'message_end', 'message': {'role': 'assistant', 'timestamp': 90_000, 'usage': {'output': 7, 'cost': {'total': 0.1}}}},
+        {'type': 'tool_execution_end', 'durationMs': 10, 'isError': False}]))
     subprocess.run([sys.executable, str(KIT / 'enterprise/score_run.py'), str(out), *(str(tmp_path / n) for n in runs),
-                    '--json', str(tmp_path / 'scores.json')], capture_output=True, text=True, check=True)
+                    '--json', str(tmp_path / 'scores.json'), '--rows', str(tmp_path / 'rows.jsonl')], capture_output=True, text=True, check=True)
     scored = {Path(r['run']).name: r for r in json.loads((tmp_path / 'scores.json').read_text())['runs']}
+    rows = [json.loads(l) for l in (tmp_path / 'rows.jsonl').read_text().splitlines()]
+    assert len([r for r in rows if 'correct' in r]) == 3 * len(truth['questions'])
+    assert {r['arm'] for r in rows} == {','.join(x['runtimes']) or 'python-only' for x in scored.values()}  # the arm is the runtimes on
+    gold_eff = {r['metric']: r['value'] for r in rows if r['run'] == 'gold' and 'metric' in r}
+    assert gold_eff['wall_clock_s'] == 90.0 and gold_eff['tool_calls'] == 1 and gold_eff['tokens'] == 7
+    assert scored['shortcut']['efficiency'] is None and {r['metric'] for r in rows if r['run'] == 'shortcut' and 'metric' in r} == {'script_seconds'}
     n = len(truth['questions'])
     total = lambda name, status: sum(k[status] for k in scored[name]['by_kind'].values())
     assert total('gold', 'correct') == n and total('shortcut', 'shortcut') == n and total('empty', 'missing') == n
@@ -421,3 +431,38 @@ with patch('evaluate.call',return_value={'response':{'choices':[{'finish_reason'
 print(json.dumps(result))
 ''', json.dumps(value))
     assert result['passed'] is True
+
+
+def test_study_checkpoints_double_the_units_and_validate(tmp_path):
+    out = tmp_path / 'study'
+    subprocess.run([sys.executable, str(EXAMPLE / 'generate_data.py'), '--preset', 'small', '--codes', 'opaque', '--seed', '3',
+                    '--checkpoints', 'study', '--out', str(out)], capture_output=True, text=True, check=True)
+    truth = json.loads((out / 'truth/truth.json').read_text())
+    kinds = [q['kind'] for q in truth['questions']]
+    assert truth['checkpoint_set'] == 'study' and kinds.count('ontology') == 16 and kinds.count('retrieval') == 16
+    report = subprocess.run([sys.executable, str(KIT / 'enterprise/validate_truth.py'), str(out)], capture_output=True, text=True, check=True).stdout
+    assert '32/32 gold answers recomputed' in report and 'supply ok, p1_need ok' in report
+
+
+def test_gpu_benchmark_cpu_side_matches_the_governed_sql(tmp_path):
+    out = tmp_path / 'ent'
+    subprocess.run([sys.executable, str(EXAMPLE / 'generate_data.py'), '--preset', 'small', '--codes', 'opaque', '--out', str(out)],
+                   capture_output=True, text=True, check=True)
+    result, rows = tmp_path / 'cpu.json', tmp_path / 'rows.jsonl'
+    subprocess.run([sys.executable, str(KIT / 'gpu/benchmark.py'), str(out), str(result), '--engine', 'cpu', '--repeats', '1',
+                    '--rows', str(rows)], capture_output=True, text=True, check=True)
+    r = json.loads(result.read_text())
+    import sqlite3
+    sql = {x['name']: x['sql'] for x in json.loads((out / 'ontology/custom_analyses.json').read_text())}
+    con = sqlite3.connect(out / 'data/warehouse.sqlite')
+    for stage, name in [('usable_stock', 'Usable stock by site and item'), ('firm_demand', 'Firm demand due by need-by'),
+                        ('current_plan', 'Current approved allocation')]:
+        got = con.execute(sql[name]).fetchall()
+        assert r['stages'][stage]['digest'] == {'rows': len(got), 'units': sum(x[2] for x in got)}, stage
+    assert r['stages']['allocation_lp']['digest']['status'] == 0 and r['accelerators_loaded'] == []
+    assert result.with_suffix('.lp.npz').exists()
+    metrics = {json.loads(l)['metric'] for l in rows.read_text().splitlines()}
+    assert {'pipeline_s', 'load_s', 'forecast_s'} <= metrics
+    compared = json.loads(subprocess.run([sys.executable, str(KIT / 'gpu/benchmark.py'), '--compare', str(result), str(result)],
+                                         capture_output=True, text=True, check=True).stdout)
+    assert all(s['agree'] for s in compared['stages'].values())

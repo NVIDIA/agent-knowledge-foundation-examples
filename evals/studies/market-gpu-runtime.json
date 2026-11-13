@@ -1,0 +1,45 @@
+{
+ "id": "market-gpu-runtime",
+ "written": "2026-11-09",
+ "status": "needs a GPU host with RAPIDS 26.06",
+ "question": "How much faster do the market analyses run on the GPU at 10k and 50k issuers, with the same results?",
+ "example": "market-analysis",
+ "data": "python3.12 examples/market-analysis/utilities/scale_data.py runs/mk-ISSUERS-SEED --issuers ISSUERS --seed SEED (ISSUERS 10000 and 50000)",
+ "seeds": [
+  7,
+  11,
+  23
+ ],
+ "repeats": 5,
+ "arms": {
+  "cpu": "evals/market-analysis/gpu/benchmark.py --engine cpu",
+  "gpu": "the same with --engine gpu on the same host"
+ },
+ "baseline_arm": "cpu",
+ "treatment_arm": "gpu",
+ "score": "python3.12 evals/shared/benchmark_rows.py market cpu.json gpu.json --seed SEED >> rows.jsonl; evals/market-analysis/gpu/compare.py for agreement",
+ "analyses": [
+  {
+   "name": "pipeline-10k",
+   "primary": true,
+   "measure": "continuous",
+   "metric": "pipeline_ms@10000",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "pipeline-50k",
+   "measure": "continuous",
+   "metric": "pipeline_ms@50000",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  }
+ ],
+ "gate": "compare.py reports the engines agree; a disagreement voids the timing claim for that tool.",
+ "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/market-gpu-runtime.json ROWS.jsonl"
+}

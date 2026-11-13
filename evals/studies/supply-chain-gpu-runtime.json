@@ -1,0 +1,54 @@
+{
+ "id": "supply-chain-gpu-runtime",
+ "written": "2026-11-09",
+ "status": "needs a GPU host with RAPIDS 26.06 (cudf.pandas, cuml.accel, nx-cugraph); CPU side validated on CPU",
+ "question": "How much faster does the supply-chain analysis run on the GPU at enterprise scale, with the same results?",
+ "example": "supply-chain-analytics-stack",
+ "data": "python3.12 examples/supply-chain-analytics-stack/generate_data.py --preset large --codes opaque --seed SEED --out runs/sc-large-SEED",
+ "seeds": [
+  7,
+  11,
+  23
+ ],
+ "repeats": 5,
+ "arms": {
+  "cpu": "benchmark.py --engine cpu on the GPU host",
+  "gpu": "benchmark.py --engine gpu on the same host"
+ },
+ "baseline_arm": "cpu",
+ "treatment_arm": "gpu",
+ "score": "python3.12 evals/supply-chain-analytics-stack/gpu/benchmark.py runs/sc-large-SEED cpu.json --engine cpu --repeats 5 --rows rows.jsonl (then --engine gpu), and --compare cpu.json gpu.json",
+ "analyses": [
+  {
+   "name": "pipeline",
+   "primary": true,
+   "measure": "continuous",
+   "metric": "pipeline_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "load",
+   "measure": "continuous",
+   "metric": "load_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "forecast",
+   "measure": "continuous",
+   "metric": "forecast_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  }
+ ],
+ "gate": "Every stage digest agrees between engines (--compare); a disagreement voids the timing claim for that stage.",
+ "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/supply-chain-gpu-runtime.json ROWS.jsonl"
+}

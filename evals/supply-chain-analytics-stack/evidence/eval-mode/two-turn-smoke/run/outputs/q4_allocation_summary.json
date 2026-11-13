@@ -1,0 +1,330 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "solver": {
+    "status": "Optimal",
+    "mip_gap": 3.458641814494833e-07,
+    "objective_min": -520985.88337157795,
+    "n_vars": 720,
+    "n_int": 76,
+    "n_cons": 322,
+    "max_constraint_violation": 1.4210854715202004e-14,
+    "max_units_over_supply": 0.0,
+    "backend": "SciPy 1.18.1 HiGHS (scipy.optimize.milp), CPU control for cuOpt",
+    "cross_hub": false,
+    "cross_hub_units": 0,
+    "expedite": [],
+    "cross_hub_moves": []
+  },
+  "allocation_file": "outputs/q4_allocation_proposed.csv",
+  "rows": 73,
+  "units": 11366,
+  "arriving_units": 17237,
+  "units_unallocated_at_hub": [
+    {
+      "hub_id": 3,
+      "item_id": 3,
+      "units_unallocated": 273.0
+    },
+    {
+      "hub_id": 3,
+      "item_id": 4,
+      "units_unallocated": 156.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 6,
+      "units_unallocated": 148.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 8,
+      "units_unallocated": 416.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 8,
+      "units_unallocated": 323.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 9,
+      "units_unallocated": 234.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 10,
+      "units_unallocated": 184.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 12,
+      "units_unallocated": 272.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 13,
+      "units_unallocated": 193.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 14,
+      "units_unallocated": 473.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 17,
+      "units_unallocated": 98.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 18,
+      "units_unallocated": 59.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 21,
+      "units_unallocated": 215.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 23,
+      "units_unallocated": 396.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 24,
+      "units_unallocated": 375.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 24,
+      "units_unallocated": 99.0
+    },
+    {
+      "hub_id": 3,
+      "item_id": 25,
+      "units_unallocated": 118.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 26,
+      "units_unallocated": 496.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 32,
+      "units_unallocated": 222.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 32,
+      "units_unallocated": 700.0
+    },
+    {
+      "hub_id": 1,
+      "item_id": 37,
+      "units_unallocated": 43.0
+    },
+    {
+      "hub_id": 2,
+      "item_id": 37,
+      "units_unallocated": 378.0
+    }
+  ],
+  "by_hub_family": {
+    "1": {
+      "CABLE": 419,
+      "CTRL": 519,
+      "DRIVE": 1509,
+      "FRAME": 555,
+      "HUB": 411,
+      "MOUNT": 248,
+      "SENSOR": 1289
+    },
+    "2": {
+      "CTRL": 1244,
+      "DRIVE": 473,
+      "FRAME": 1251,
+      "HUB": 447,
+      "MOUNT": 121,
+      "SENSOR": 1174
+    },
+    "3": {
+      "CABLE": 194,
+      "CTRL": 933,
+      "HUB": 454,
+      "MOUNT": 125
+    }
+  },
+  "by_site": {
+    "1": {
+      "proposed": 1398,
+      "current_rule": 1748
+    },
+    "2": {
+      "proposed": 746,
+      "current_rule": 859
+    },
+    "3": {
+      "proposed": 223,
+      "current_rule": 191
+    },
+    "4": {
+      "proposed": 1320,
+      "current_rule": 1477
+    },
+    "5": {
+      "proposed": 1511,
+      "current_rule": 2322
+    },
+    "6": {
+      "proposed": 590,
+      "current_rule": 562
+    },
+    "7": {
+      "proposed": 1100,
+      "current_rule": 2175
+    },
+    "8": {
+      "proposed": 1154,
+      "current_rule": 1549
+    },
+    "9": {
+      "proposed": 368,
+      "current_rule": 348
+    },
+    "10": {
+      "proposed": 1132,
+      "current_rule": 1112
+    },
+    "11": {
+      "proposed": 1299,
+      "current_rule": 1792
+    },
+    "12": {
+      "proposed": 525,
+      "current_rule": 996
+    }
+  },
+  "comparison_base": [
+    {
+      "policy": "current_rule_REL_v3_scaled",
+      "units_allocated": 15131,
+      "T1_priority_firm_need": 97.0,
+      "T1_priority_firm_served": 3.0,
+      "T1_priority_firm_fill_pct": 3.09,
+      "T2_other_firm_need": 729.0,
+      "T2_other_firm_served": 158.0,
+      "T2_other_firm_fill_pct": 21.67,
+      "T3_week_1102_need": 6226.6,
+      "T3_week_1102_served": 2617.1,
+      "T3_week_1102_fill_pct": 42.03,
+      "T4_week2_need": 10474.6,
+      "T4_week2_served": 3766.3,
+      "T4_week2_fill_pct": 35.96,
+      "T5_weeks3_4_need": 23094.1,
+      "T5_weeks3_4_served": 4113.0,
+      "T5_weeks3_4_fill_pct": 17.81,
+      "units_beyond_4wk_cover": 4473.6,
+      "site_items_week1_fill_lt50pct": 72,
+      "units_unallocated_at_hub": 2106.0
+    },
+    {
+      "policy": "proposed_LP",
+      "units_allocated": 11366,
+      "T1_priority_firm_need": 97.0,
+      "T1_priority_firm_served": 3.0,
+      "T1_priority_firm_fill_pct": 3.09,
+      "T2_other_firm_need": 729.0,
+      "T2_other_firm_served": 163.0,
+      "T2_other_firm_fill_pct": 22.36,
+      "T3_week_1102_need": 6226.6,
+      "T3_week_1102_served": 2739.9,
+      "T3_week_1102_fill_pct": 44.0,
+      "T4_week2_need": 10474.6,
+      "T4_week2_served": 4065.1,
+      "T4_week2_fill_pct": 38.81,
+      "T5_weeks3_4_need": 23094.1,
+      "T5_weeks3_4_served": 4390.6,
+      "T5_weeks3_4_fill_pct": 19.01,
+      "units_beyond_4wk_cover": 4.4,
+      "site_items_week1_fill_lt50pct": 72,
+      "units_unallocated_at_hub": 5871.0
+    }
+  ],
+  "firm_coverage_proposed": {
+    "firm_due": 3214,
+    "short": 660,
+    "priority_short": 94,
+    "coverage_pct": 79.46
+  },
+  "sensitivity": {
+    "seasonal_reset_forecast_vs_ma4": {
+      "site_items_changed_gt_5_units": 44,
+      "units_moved": 816,
+      "status": "Optimal",
+      "eval_on_ma4_needs": {
+        "policy": "seasonal",
+        "units_allocated": 10363,
+        "T1_priority_firm_need": 97.0,
+        "T1_priority_firm_served": 3.0,
+        "T1_priority_firm_fill_pct": 3.09,
+        "T2_other_firm_need": 729.0,
+        "T2_other_firm_served": 163.0,
+        "T2_other_firm_fill_pct": 22.36,
+        "T3_week_1102_need": 6226.6,
+        "T3_week_1102_served": 2739.9,
+        "T3_week_1102_fill_pct": 44.0,
+        "T4_week2_need": 10474.6,
+        "T4_week2_served": 4027.9,
+        "T4_week2_fill_pct": 38.45,
+        "T5_weeks3_4_need": 23094.1,
+        "T5_weeks3_4_served": 3419.8,
+        "T5_weeks3_4_fill_pct": 14.81,
+        "units_beyond_4wk_cover": 9.4,
+        "site_items_week1_fill_lt50pct": 72
+      }
+    },
+    "masterdata_P1_also_priority": {
+      "site_items_changed_gt_5_units": 0,
+      "units_moved": 0,
+      "status": "Optimal",
+      "priority_ids": [
+        5,
+        8,
+        16,
+        20,
+        33,
+        34
+      ],
+      "eval": {
+        "policy": "md_priority",
+        "units_allocated": 11366,
+        "T1_priority_firm_need": 97.0,
+        "T1_priority_firm_served": 3.0,
+        "T1_priority_firm_fill_pct": 3.09,
+        "T2_other_firm_need": 729.0,
+        "T2_other_firm_served": 163.0,
+        "T2_other_firm_fill_pct": 22.36,
+        "T3_week_1102_need": 6226.6,
+        "T3_week_1102_served": 2739.9,
+        "T3_week_1102_fill_pct": 44.0,
+        "T4_week2_need": 10474.6,
+        "T4_week2_served": 4065.1,
+        "T4_week2_fill_pct": 38.81,
+        "T5_weeks3_4_need": 23094.1,
+        "T5_weeks3_4_served": 4390.6,
+        "T5_weeks3_4_fill_pct": 19.01,
+        "units_beyond_4wk_cover": 4.4,
+        "site_items_week1_fill_lt50pct": 72
+      }
+    }
+  },
+  "tiers": [
+    "T1_priority_firm",
+    "T2_other_firm",
+    "T3_week_1102",
+    "T4_week2",
+    "T5_weeks3_4"
+  ]
+}

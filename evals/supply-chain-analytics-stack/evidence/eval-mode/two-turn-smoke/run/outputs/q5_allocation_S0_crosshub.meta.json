@@ -1,0 +1,8 @@
+{
+  "file": "outputs/q5_allocation_S0_crosshub.csv",
+  "backend": "SciPy 1.18.1 HiGHS (scipy.optimize.milp), CPU control for cuOpt",
+  "data_backend": "pandas 2.3.3, CPU control for cuDF",
+  "status": "CONDITIONAL_VARIANT (inter-hub lanes unconfirmed)",
+  "solver_status": "Optimal",
+  "cross_hub_units": 2527
+}

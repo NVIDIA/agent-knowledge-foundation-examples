@@ -1,0 +1,765 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "graph": {
+    "backend": "networkx 3.6.1, CPU control for cuGraph",
+    "directed": true,
+    "nodes": 364,
+    "edges": 473,
+    "seed": "sup 1 (Kestrel Components Ltd)",
+    "algorithm": "descendants (BFS reachability)",
+    "reachable_site_items": 46,
+    "reachable_customers_with_firm_orders": 18,
+    "isolates": 0
+  },
+  "firm_short_lines": [
+    {
+      "site_id": 1,
+      "hub_id": 1,
+      "item_id": 23,
+      "family_cd": "MOUNT",
+      "firm_due": 39.0,
+      "prio_units": 0.0,
+      "usable": 6,
+      "units_current_rule": 0.0,
+      "firm_short": 33.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 3,
+      "hub_id": 3,
+      "item_id": 29,
+      "family_cd": "DRIVE",
+      "firm_due": 42.0,
+      "prio_units": 0.0,
+      "usable": 16,
+      "units_current_rule": 0.0,
+      "firm_short": 26.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 4,
+      "hub_id": 1,
+      "item_id": 30,
+      "family_cd": "CTRL",
+      "firm_due": 65.0,
+      "prio_units": 65.0,
+      "usable": 6,
+      "units_current_rule": 0.0,
+      "firm_short": 59.0,
+      "prio_short": 59.0,
+      "arriving": 0.0,
+      "late_units": 529.0,
+      "late_eta": "2026-11-04",
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 5,
+      "hub_id": 2,
+      "item_id": 25,
+      "family_cd": "HUB",
+      "firm_due": 82.0,
+      "prio_units": 0.0,
+      "usable": 44,
+      "units_current_rule": 0.0,
+      "firm_short": 38.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": 231.0,
+      "late_eta": "2026-11-02",
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 6,
+      "hub_id": 3,
+      "item_id": 27,
+      "family_cd": "CABLE",
+      "firm_due": 21.0,
+      "prio_units": 0.0,
+      "usable": 19,
+      "units_current_rule": 0.0,
+      "firm_short": 2.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 7,
+      "hub_id": 1,
+      "item_id": 17,
+      "family_cd": "HUB",
+      "firm_due": 143.0,
+      "prio_units": 0.0,
+      "usable": 82,
+      "units_current_rule": 56.0,
+      "firm_short": 5.0,
+      "prio_short": 0.0,
+      "arriving": 112.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "supply arrives but current plan sends it to other sites / not here"
+    },
+    {
+      "site_id": 8,
+      "hub_id": 2,
+      "item_id": 3,
+      "family_cd": "CABLE",
+      "firm_due": 97.0,
+      "prio_units": 17.0,
+      "usable": 60,
+      "units_current_rule": 0.0,
+      "firm_short": 37.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 9,
+      "hub_id": 3,
+      "item_id": 15,
+      "family_cd": "MOUNT",
+      "firm_due": 137.0,
+      "prio_units": 0.0,
+      "usable": 66,
+      "units_current_rule": 0.0,
+      "firm_short": 71.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 9,
+      "hub_id": 3,
+      "item_id": 18,
+      "family_cd": "SENSOR",
+      "firm_due": 74.0,
+      "prio_units": 0.0,
+      "usable": 42,
+      "units_current_rule": 0.0,
+      "firm_short": 32.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": 127.0,
+      "late_eta": "2026-11-06",
+      "kestrel_dependent": true,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 10,
+      "hub_id": 1,
+      "item_id": 12,
+      "family_cd": "PANEL",
+      "firm_due": 53.0,
+      "prio_units": 0.0,
+      "usable": 48,
+      "units_current_rule": 0.0,
+      "firm_short": 5.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": 80.0,
+      "late_eta": "2026-11-04",
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 10,
+      "hub_id": 1,
+      "item_id": 20,
+      "family_cd": "PANEL",
+      "firm_due": 95.0,
+      "prio_units": 0.0,
+      "usable": 18,
+      "units_current_rule": 0.0,
+      "firm_short": 77.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": 396.0,
+      "late_eta": "2026-11-05",
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 10,
+      "hub_id": 1,
+      "item_id": 22,
+      "family_cd": "CTRL",
+      "firm_due": 44.0,
+      "prio_units": 30.0,
+      "usable": 12,
+      "units_current_rule": 0.0,
+      "firm_short": 32.0,
+      "prio_short": 18.0,
+      "arriving": 0.0,
+      "late_units": 271.0,
+      "late_eta": "2026-11-06",
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 10,
+      "hub_id": 1,
+      "item_id": 38,
+      "family_cd": "CTRL",
+      "firm_due": 35.0,
+      "prio_units": 35.0,
+      "usable": 24,
+      "units_current_rule": 0.0,
+      "firm_short": 11.0,
+      "prio_short": 11.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 10,
+      "hub_id": 1,
+      "item_id": 39,
+      "family_cd": "MOUNT",
+      "firm_due": 75.0,
+      "prio_units": 0.0,
+      "usable": 48,
+      "units_current_rule": 0.0,
+      "firm_short": 27.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 11,
+      "hub_id": 2,
+      "item_id": 9,
+      "family_cd": "HUB",
+      "firm_due": 140.0,
+      "prio_units": 71.0,
+      "usable": 65,
+      "units_current_rule": 0.0,
+      "firm_short": 75.0,
+      "prio_short": 6.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 11,
+      "hub_id": 2,
+      "item_id": 20,
+      "family_cd": "PANEL",
+      "firm_due": 80.0,
+      "prio_units": 0.0,
+      "usable": 45,
+      "units_current_rule": 0.0,
+      "firm_short": 35.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    },
+    {
+      "site_id": 11,
+      "hub_id": 2,
+      "item_id": 35,
+      "family_cd": "CABLE",
+      "firm_due": 123.0,
+      "prio_units": 0.0,
+      "usable": 23,
+      "units_current_rule": 0.0,
+      "firm_short": 100.0,
+      "prio_short": 0.0,
+      "arriving": 0.0,
+      "late_units": NaN,
+      "late_eta": NaN,
+      "kestrel_dependent": false,
+      "short_cause": "no supply arriving at hub by 2026-11-01"
+    }
+  ],
+  "firm_short_by_cause": {
+    "no supply arriving at hub by 2026-11-01": 660,
+    "supply arrives but current plan sends it to other sites / not here": 5
+  },
+  "rebalance_option": {
+    "firm_short_units": 665,
+    "closable_by_intra_hub_transfer": 333,
+    "priority_short_units": 94,
+    "priority_closable": 83,
+    "lines": [
+      {
+        "site_id": 1,
+        "item_id": 23,
+        "hub_id": 1,
+        "firm_short": 33.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 83.0,
+        "donors": [
+          {
+            "site_id": 7,
+            "donor_surplus": 83.0
+          }
+        ],
+        "closable_by_transfer": 33.0
+      },
+      {
+        "site_id": 3,
+        "item_id": 29,
+        "hub_id": 3,
+        "firm_short": 26.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 85.0,
+        "donors": [
+          {
+            "site_id": 6,
+            "donor_surplus": 71.0
+          },
+          {
+            "site_id": 12,
+            "donor_surplus": 14.0
+          }
+        ],
+        "closable_by_transfer": 26.0
+      },
+      {
+        "site_id": 4,
+        "item_id": 30,
+        "hub_id": 1,
+        "firm_short": 59.0,
+        "prio_short": 59.0,
+        "donor_surplus_same_hub": 113.0,
+        "donors": [
+          {
+            "site_id": 1,
+            "donor_surplus": 23.0
+          },
+          {
+            "site_id": 10,
+            "donor_surplus": 90.0
+          }
+        ],
+        "closable_by_transfer": 59.0
+      },
+      {
+        "site_id": 5,
+        "item_id": 25,
+        "hub_id": 2,
+        "firm_short": 38.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 12.0,
+        "donors": [
+          {
+            "site_id": 11,
+            "donor_surplus": 12.0
+          }
+        ],
+        "closable_by_transfer": 12.0
+      },
+      {
+        "site_id": 6,
+        "item_id": 27,
+        "hub_id": 3,
+        "firm_short": 2.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 84.0,
+        "donors": [
+          {
+            "site_id": 3,
+            "donor_surplus": 22.0
+          },
+          {
+            "site_id": 12,
+            "donor_surplus": 62.0
+          }
+        ],
+        "closable_by_transfer": 2.0
+      },
+      {
+        "site_id": 7,
+        "item_id": 17,
+        "hub_id": 1,
+        "firm_short": 5.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 24.0,
+        "donors": [
+          {
+            "site_id": 10,
+            "donor_surplus": 24.0
+          }
+        ],
+        "closable_by_transfer": 5.0
+      },
+      {
+        "site_id": 8,
+        "item_id": 3,
+        "hub_id": 2,
+        "firm_short": 37.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 0.0,
+        "donors": [],
+        "closable_by_transfer": 0.0
+      },
+      {
+        "site_id": 9,
+        "item_id": 15,
+        "hub_id": 3,
+        "firm_short": 71.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 17.0,
+        "donors": [
+          {
+            "site_id": 6,
+            "donor_surplus": 5.0
+          },
+          {
+            "site_id": 12,
+            "donor_surplus": 12.0
+          }
+        ],
+        "closable_by_transfer": 17.0
+      },
+      {
+        "site_id": 9,
+        "item_id": 18,
+        "hub_id": 3,
+        "firm_short": 32.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 119.0,
+        "donors": [
+          {
+            "site_id": 6,
+            "donor_surplus": 119.0
+          }
+        ],
+        "closable_by_transfer": 32.0
+      },
+      {
+        "site_id": 10,
+        "item_id": 12,
+        "hub_id": 1,
+        "firm_short": 5.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 80.0,
+        "donors": [
+          {
+            "site_id": 7,
+            "donor_surplus": 80.0
+          }
+        ],
+        "closable_by_transfer": 5.0
+      },
+      {
+        "site_id": 10,
+        "item_id": 20,
+        "hub_id": 1,
+        "firm_short": 77.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 0.0,
+        "donors": [],
+        "closable_by_transfer": 0.0
+      },
+      {
+        "site_id": 10,
+        "item_id": 22,
+        "hub_id": 1,
+        "firm_short": 32.0,
+        "prio_short": 18.0,
+        "donor_surplus_same_hub": 163.0,
+        "donors": [
+          {
+            "site_id": 1,
+            "donor_surplus": 92.0
+          },
+          {
+            "site_id": 7,
+            "donor_surplus": 71.0
+          }
+        ],
+        "closable_by_transfer": 32.0
+      },
+      {
+        "site_id": 10,
+        "item_id": 38,
+        "hub_id": 1,
+        "firm_short": 11.0,
+        "prio_short": 11.0,
+        "donor_surplus_same_hub": 0.0,
+        "donors": [],
+        "closable_by_transfer": 0.0
+      },
+      {
+        "site_id": 10,
+        "item_id": 39,
+        "hub_id": 1,
+        "firm_short": 27.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 0.0,
+        "donors": [],
+        "closable_by_transfer": 0.0
+      },
+      {
+        "site_id": 11,
+        "item_id": 9,
+        "hub_id": 2,
+        "firm_short": 75.0,
+        "prio_short": 6.0,
+        "donor_surplus_same_hub": 171.0,
+        "donors": [
+          {
+            "site_id": 5,
+            "donor_surplus": 51.0
+          },
+          {
+            "site_id": 8,
+            "donor_surplus": 120.0
+          }
+        ],
+        "closable_by_transfer": 75.0
+      },
+      {
+        "site_id": 11,
+        "item_id": 20,
+        "hub_id": 2,
+        "firm_short": 35.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 138.0,
+        "donors": [
+          {
+            "site_id": 2,
+            "donor_surplus": 42.0
+          },
+          {
+            "site_id": 5,
+            "donor_surplus": 96.0
+          }
+        ],
+        "closable_by_transfer": 35.0
+      },
+      {
+        "site_id": 11,
+        "item_id": 35,
+        "hub_id": 2,
+        "firm_short": 100.0,
+        "prio_short": 0.0,
+        "donor_surplus_same_hub": 0.0,
+        "donors": [],
+        "closable_by_transfer": 0.0
+      }
+    ]
+  },
+  "kestrel_dependent_firm_due_units": 298,
+  "kestrel_dependent_firm_due_lines_customers": 10,
+  "kestrel_dependent_firm_short_units": 32,
+  "priority_customer_firm_due_on_kestrel_items": [
+    {
+      "so_id": 21,
+      "cust_id": 5,
+      "site_id": 7,
+      "item_id": 18,
+      "qty_ord": 5,
+      "req_dt": "2026-11-02"
+    },
+    {
+      "so_id": 122,
+      "cust_id": 33,
+      "site_id": 1,
+      "item_id": 16,
+      "qty_ord": 50,
+      "req_dt": "2026-10-31"
+    }
+  ],
+  "units_lost_to_cut_by_hub_family": [
+    {
+      "hub_id": 1,
+      "family_cd": "FRAME",
+      "units_lost_to_cut": 769.0
+    },
+    {
+      "hub_id": 1,
+      "family_cd": "SENSOR",
+      "units_lost_to_cut": 860.0
+    },
+    {
+      "hub_id": 2,
+      "family_cd": "FRAME",
+      "units_lost_to_cut": 418.0
+    },
+    {
+      "hub_id": 2,
+      "family_cd": "SENSOR",
+      "units_lost_to_cut": 431.0
+    }
+  ],
+  "by_hub": [
+    {
+      "hub_id": 1,
+      "firm_due": 1218.0,
+      "firm_short": 249.0,
+      "prio_short": 88.0,
+      "run_rate_4wk": 4077.5,
+      "runrate_gap_1wk": 822.5,
+      "units_lost_to_cut": 1629.0,
+      "kestrel_run_rate": 1447.8,
+      "kestrel_firm_due": 132.0,
+      "kestrel_share_of_run_rate_pct": 35.5,
+      "firm_coverage_pct": 79.6
+    },
+    {
+      "hub_id": 2,
+      "firm_due": 1065.0,
+      "firm_short": 285.0,
+      "prio_short": 6.0,
+      "run_rate_4wk": 3598.2,
+      "runrate_gap_1wk": 1001.5,
+      "units_lost_to_cut": 849.0,
+      "kestrel_run_rate": 1005.0,
+      "kestrel_firm_due": 92.0,
+      "kestrel_share_of_run_rate_pct": 27.9,
+      "firm_coverage_pct": 73.2
+    },
+    {
+      "hub_id": 3,
+      "firm_due": 931.0,
+      "firm_short": 131.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 4161.5,
+      "runrate_gap_1wk": 1474.0,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 830.8,
+      "kestrel_firm_due": 74.0,
+      "kestrel_share_of_run_rate_pct": 20.0,
+      "firm_coverage_pct": 85.9
+    }
+  ],
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 641.0,
+      "firm_short": 139.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 1751.8,
+      "runrate_gap_1wk": 951.5,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 0.0,
+      "kestrel_firm_due": 0.0,
+      "kestrel_share_of_run_rate_pct": 0.0,
+      "firm_coverage_pct": 78.3
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 376.0,
+      "firm_short": 102.0,
+      "prio_short": 88.0,
+      "run_rate_4wk": 2060.8,
+      "runrate_gap_1wk": 373.0,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 0.0,
+      "kestrel_firm_due": 0.0,
+      "kestrel_share_of_run_rate_pct": 0.0,
+      "firm_coverage_pct": 72.9
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 195.0,
+      "firm_short": 26.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 1218.8,
+      "runrate_gap_1wk": 223.5,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 0.0,
+      "kestrel_firm_due": 0.0,
+      "kestrel_share_of_run_rate_pct": 0.0,
+      "firm_coverage_pct": 86.7
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 100.0,
+      "firm_short": 0.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 1612.5,
+      "runrate_gap_1wk": 175.8,
+      "units_lost_to_cut": 1187.0,
+      "kestrel_run_rate": 1612.5,
+      "kestrel_firm_due": 100.0,
+      "kestrel_share_of_run_rate_pct": 100.0,
+      "firm_coverage_pct": 100.0
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 795.0,
+      "firm_short": 118.0,
+      "prio_short": 6.0,
+      "run_rate_4wk": 1453.5,
+      "runrate_gap_1wk": 490.8,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 0.0,
+      "kestrel_firm_due": 0.0,
+      "kestrel_share_of_run_rate_pct": 0.0,
+      "firm_coverage_pct": 85.2
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 532.0,
+      "firm_short": 131.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 1152.8,
+      "runrate_gap_1wk": 575.5,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 0.0,
+      "kestrel_firm_due": 0.0,
+      "kestrel_share_of_run_rate_pct": 0.0,
+      "firm_coverage_pct": 75.4
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 377.0,
+      "firm_short": 117.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 916.2,
+      "runrate_gap_1wk": 450.5,
+      "units_lost_to_cut": 0.0,
+      "kestrel_run_rate": 0.0,
+      "kestrel_firm_due": 0.0,
+      "kestrel_share_of_run_rate_pct": 0.0,
+      "firm_coverage_pct": 69.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 198.0,
+      "firm_short": 32.0,
+      "prio_short": 0.0,
+      "run_rate_4wk": 1671.0,
+      "runrate_gap_1wk": 57.5,
+      "units_lost_to_cut": 1291.0,
+      "kestrel_run_rate": 1671.0,
+      "kestrel_firm_due": 198.0,
+      "kestrel_share_of_run_rate_pct": 100.0,
+      "firm_coverage_pct": 83.8
+    }
+  ]
+}

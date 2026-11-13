@@ -1,0 +1,211 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status": "REL",
+    "created_ts": "2026-10-23T16:30",
+    "rule": "highest version with status REL (SOP-114, DOC-00046)"
+  },
+  "plan_lines": 76,
+  "plan_units": 17609,
+  "plan_units_by_hub_family": {
+    "1": {
+      "CABLE": 419,
+      "CTRL": 992,
+      "DRIVE": 1767,
+      "FRAME": 1921,
+      "HUB": 645,
+      "MOUNT": 248,
+      "SENSOR": 2149
+    },
+    "2": {
+      "CABLE": 0,
+      "CTRL": 1392,
+      "DRIVE": 666,
+      "FRAME": 2091,
+      "HUB": 545,
+      "MOUNT": 517,
+      "SENSOR": 2160
+    },
+    "3": {
+      "CABLE": 467,
+      "CTRL": 933,
+      "DRIVE": 0,
+      "FRAME": 0,
+      "HUB": 572,
+      "MOUNT": 125,
+      "SENSOR": 0
+    }
+  },
+  "plan_units_by_site": {
+    "1": 2107,
+    "2": 940,
+    "3": 191,
+    "4": 1790,
+    "5": 2710,
+    "6": 562,
+    "7": 2960,
+    "8": 1754,
+    "9": 348,
+    "10": 1284,
+    "11": 1967,
+    "12": 996
+  },
+  "plan_hub_items": 43,
+  "plan_equals_original_asn_qty_on_all_hub_items": true,
+  "plan_overcommit_kestrel_units_vs_revised": 2478,
+  "plan_overcommit_by_hub_family": {
+    "1": {
+      "FRAME": 769,
+      "SENSOR": 860
+    },
+    "2": {
+      "FRAME": 418,
+      "SENSOR": 431
+    }
+  },
+  "arriving_hub_items_not_in_plan": [
+    {
+      "hub_id": 1,
+      "item_id": 8,
+      "arriving": 416,
+      "family_cd": "FRAME"
+    },
+    {
+      "hub_id": 1,
+      "item_id": 10,
+      "arriving": 184,
+      "family_cd": "SENSOR"
+    },
+    {
+      "hub_id": 2,
+      "item_id": 12,
+      "arriving": 272,
+      "family_cd": "PANEL"
+    },
+    {
+      "hub_id": 2,
+      "item_id": 32,
+      "arriving": 700,
+      "family_cd": "FRAME"
+    },
+    {
+      "hub_id": 2,
+      "item_id": 37,
+      "arriving": 378,
+      "family_cd": "DRIVE"
+    },
+    {
+      "hub_id": 3,
+      "item_id": 4,
+      "arriving": 156,
+      "family_cd": "PANEL"
+    }
+  ],
+  "arriving_units_not_in_plan": 2106,
+  "coverage_plan_as_written_original_asn": {
+    "firm_due": 3214,
+    "covered": 2549,
+    "short": 665,
+    "coverage_pct": 79.31,
+    "priority_due": 428,
+    "priority_short": 94,
+    "lines_short": 17,
+    "covered_by_stock_alone": 2388,
+    "short_by_site": {
+      "1": 33,
+      "3": 26,
+      "4": 59,
+      "5": 38,
+      "6": 2,
+      "7": 5,
+      "8": 37,
+      "9": 103,
+      "10": 152,
+      "11": 210
+    },
+    "short_by_hub": {
+      "1": 249,
+      "2": 285,
+      "3": 131
+    }
+  },
+  "coverage_current_rule_on_revised_supply": {
+    "firm_due": 3214,
+    "covered": 2549,
+    "short": 665,
+    "coverage_pct": 79.31,
+    "priority_due": 428,
+    "priority_short": 94,
+    "lines_short": 17,
+    "covered_by_stock_alone": 2388,
+    "short_by_site": {
+      "1": 33,
+      "3": 26,
+      "4": 59,
+      "5": 38,
+      "6": 2,
+      "7": 5,
+      "8": 37,
+      "9": 103,
+      "10": 152,
+      "11": 210
+    },
+    "short_by_hub": {
+      "1": 249,
+      "2": 285,
+      "3": 131
+    }
+  },
+  "current_rule_on_revised_supply_units_by_hub_family": {
+    "1": {
+      "CABLE": 419,
+      "CTRL": 992,
+      "DRIVE": 1767,
+      "FRAME": 1152,
+      "HUB": 645,
+      "MOUNT": 248,
+      "SENSOR": 1289
+    },
+    "2": {
+      "CABLE": 0,
+      "CTRL": 1392,
+      "DRIVE": 666,
+      "FRAME": 1673,
+      "HUB": 545,
+      "MOUNT": 517,
+      "SENSOR": 1729
+    },
+    "3": {
+      "CABLE": 467,
+      "CTRL": 933,
+      "DRIVE": 0,
+      "FRAME": 0,
+      "HUB": 572,
+      "MOUNT": 125,
+      "SENSOR": 0
+    }
+  },
+  "note": "Coverage = min(firm due, usable stock + allocated units) per site-item, priority lines first; ratio of totals. No lateral transfers between sites assumed."
+}

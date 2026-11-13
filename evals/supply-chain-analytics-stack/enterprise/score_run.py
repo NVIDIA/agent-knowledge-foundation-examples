@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score agent runs of the example on enterprise data: checkpoint answers, the q6 decision, and seconds per script.
 
-python3.12 evals/supply-chain-analytics-stack/enterprise/score_run.py OUT RUN_DIR [RUN_DIR ...] [--json FILE]
+python3.12 evals/supply-chain-analytics-stack/enterprise/score_run.py OUT RUN_DIR [RUN_DIR ...] [--json FILE] [--rows FILE]
 
 OUT is the generate_data.py output (its truth/ is evaluator-only). Each RUN_DIR is a run of PROMPT-enterprise.md, with
 answers/checkpoints.json from the second turn. Runs that differ by one runtime (retrieval, Auto-Ontology, GPU) show
@@ -14,13 +14,20 @@ what that component adds. Per run it reports:
 - seconds per script from outputs/timings.jsonl (timed.py), with time waiting on hosted models apart. Runs without
   that file fall back to the agent's own records, counted once each, and are marked unverified: agents nest stage
   totals around their parts and reuse timers, so those records overlap;
-- runtimes used although their RUNTIMES.md line was off (GPU libraries loaded, NVIDIA endpoints called).
+- runtimes used although their RUNTIMES.md line was off (GPU libraries loaded, NVIDIA endpoints called);
+- efficiency from the harness traces saved beside the run as RUN_DIR-turn1.jsonl (analysis) and RUN_DIR-turn2.jsonl
+  (checkpoints): wall clock, tool calls, tokens and cost (evals/shared/trace_metrics.py).
+--rows writes one JSON line per scored checkpoint and per efficiency metric, the input of evals/shared/uplift_stats.py.
 """
 import argparse
 import csv
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'shared'))
+from trace_metrics import metrics as trace_metrics  # noqa: E402
 
 RUNTIMES = {'gpu': r'\*\*GPU', 'parse': r'^\s*- Parse', 'embed': r'^\s*- Embed', 'rerank': r'^\s*- Rerank',
             'kumo': r'\*\*Kumo', 'auto_ontology': r'\*\*Auto-Ontology'}
@@ -244,7 +251,7 @@ def score(truth, run):
     runtimes = sorted(k for k, p in RUNTIMES.items() if re.search(p, text, re.M))
     seconds = timings(run)
     result = {'run': str(run), 'runtimes': runtimes, 'by_kind': {}, 'items': [], 'decision': decision(truth, run),
-              'timings': seconds, 'switched_off_but_used': switched_off_but_used(runtimes, seconds)}
+              'timings': seconds, 'switched_off_but_used': switched_off_but_used(runtimes, seconds), 'efficiency': efficiency(run)}
     for q in truth['questions']:
         given = answers.get(q['checkpoint'])
         traps = [q['shortcut']] + ([q['params']['stale']] if 'stale' in q['params'] else [])
@@ -287,11 +294,38 @@ def seconds_cell(t):
             f"slowest {slow[0]} {slow[1]['seconds']:g}")
 
 
+def efficiency(run):
+    """Trace metrics for the analysis turn and for both turns; None without traces."""
+    turns = sorted(run.parent.glob(f'{run.name}-turn*.jsonl'))
+    if not turns:
+        return None
+    analysis = [t for t in turns if t.name == f'{run.name}-turn1.jsonl']
+    return {'analysis': trace_metrics(analysis) if analysis else None, 'total': trace_metrics(turns)}
+
+
+def rows(truth, result):
+    """One line per scored checkpoint and per efficiency metric, for uplift_stats.py."""
+    arm = ','.join(result['runtimes']) or 'python-only'
+    base = {'arm': arm, 'seed': truth['seed'], 'run': Path(result['run']).name}
+    out = [{**base, 'unit': i['id'], 'kind': i['kind'], 'correct': int(i['status'] == 'correct'), 'status': i['status']}
+           for i in result['items']]
+    eff = (result.get('efficiency') or {}).get('analysis')
+    if eff:
+        for metric, value in (('wall_clock_s', eff['wall_clock_s']), ('tool_calls', eff['tool_calls']),
+                              ('tokens', eff['tokens']['total']), ('cost_usd', eff['cost_usd'])):
+            out.append({**base, 'metric': metric, 'value': value})
+    t = result.get('timings') or {}
+    if 'scripts' in t:
+        out.append({**base, 'metric': 'script_seconds', 'value': t['seconds']})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('out', type=Path, help='generate_data.py output directory (holds truth/)')
     ap.add_argument('runs', type=Path, nargs='+')
     ap.add_argument('--json', type=Path, help='also write the full results here')
+    ap.add_argument('--rows', type=Path, help='append JSON lines for evals/shared/uplift_stats.py')
     args = ap.parse_args()
     missing = [str(r) for r in args.runs if not r.is_dir()]
     if missing:
@@ -309,6 +343,11 @@ def main():
         print(f"| {Path(r['run']).name} | {', '.join(r['runtimes']) or 'Python only'}{off} | {cell('ontology')} | {cell('retrieval')} | "
               f"{sum(v['shortcut'] for v in k.values())} | {sum(v['missing'] for v in k.values())} | {decision_cell(r['decision'])} | "
               f"{seconds_cell(r['timings'])} |")
+    if args.rows:
+        with open(args.rows, 'a') as f:
+            for r in results:
+                for line in rows(truth, r):
+                    f.write(json.dumps(line) + '\n')
     if args.json:
         args.json.write_text(json.dumps({'truth': {'seed': truth['seed'], 'preset': truth['preset'], 'codes': truth['codes']},
                                          'runs': results}, indent=1) + '\n')

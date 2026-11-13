@@ -1,0 +1,155 @@
+{
+  "backend": "scikit-learn 1.7.2 + pandas 2.3.3, CPU control for cuML",
+  "task": "weekly units per site-item, horizon 2 weeks (origin 2026-10-19 -> week 2026-11-02)",
+  "history": {
+    "series": 183,
+    "weeks": 26,
+    "first": "2026-04-27",
+    "last": "2026-10-19",
+    "gaps": 0,
+    "zero_weeks": 0
+  },
+  "backtest": {
+    "origins": [
+      "2026-08-24",
+      "2026-08-31",
+      "2026-09-07",
+      "2026-09-14",
+      "2026-09-21",
+      "2026-09-28",
+      "2026-10-05"
+    ],
+    "horizon_weeks": 2,
+    "scores": [
+      {
+        "method": "gbr_pooled",
+        "abs_err": 10400.017190025108,
+        "err": -5081.507883366566,
+        "actual": 80790.0,
+        "wape_pct": 12.87,
+        "bias_pct": -6.29
+      },
+      {
+        "method": "ma4",
+        "abs_err": 10409.0,
+        "err": -3907.5,
+        "actual": 80790.0,
+        "wape_pct": 12.88,
+        "bias_pct": -4.84
+      },
+      {
+        "method": "ma8",
+        "abs_err": 10452.875,
+        "err": -4895.125,
+        "actual": 80790.0,
+        "wape_pct": 12.94,
+        "bias_pct": -6.06
+      },
+      {
+        "method": "naive_last",
+        "abs_err": 12224.0,
+        "err": -2274.0,
+        "actual": 80790.0,
+        "wape_pct": 15.13,
+        "bias_pct": -2.81
+      },
+      {
+        "method": "seasonal13_scaled",
+        "abs_err": 14052.041648813178,
+        "err": 1490.9091391886457,
+        "actual": 80790.0,
+        "wape_pct": 17.39,
+        "bias_pct": 1.85
+      }
+    ],
+    "cycle_reset_check": [
+      {
+        "target_week": "2026-07-27",
+        "method": "naive_last",
+        "wape_pct": 21.86,
+        "bias_pct": 15.63
+      },
+      {
+        "target_week": "2026-07-27",
+        "method": "ma4",
+        "wape_pct": 17.36,
+        "bias_pct": 13.39
+      },
+      {
+        "target_week": "2026-07-27",
+        "method": "ma8",
+        "wape_pct": 14.49,
+        "bias_pct": 9.24
+      },
+      {
+        "target_week": "2026-07-27",
+        "method": "gbr_pooled",
+        "wape_pct": 23.13,
+        "bias_pct": 21.55
+      },
+      {
+        "target_week": "2026-08-03",
+        "method": "naive_last",
+        "wape_pct": 24.0,
+        "bias_pct": 17.83
+      },
+      {
+        "target_week": "2026-08-03",
+        "method": "ma4",
+        "wape_pct": 18.67,
+        "bias_pct": 14.21
+      },
+      {
+        "target_week": "2026-08-03",
+        "method": "ma8",
+        "wape_pct": 16.35,
+        "bias_pct": 10.34
+      },
+      {
+        "target_week": "2026-08-03",
+        "method": "gbr_pooled",
+        "wape_pct": 24.59,
+        "bias_pct": 22.06
+      }
+    ],
+    "baseline": "ma4",
+    "best": "gbr_pooled",
+    "gate_beats_baseline": false,
+    "chosen": "ma4"
+  },
+  "forecast_total_week_2026-11-02": {
+    "naive_last": 12169.0,
+    "ma4": 11837.2,
+    "ma8": 11468.5,
+    "seasonal13_scaled": 10443.1,
+    "gbr_pooled": 11623.7
+  },
+  "chosen_total": 11837.6,
+  "vendor_BASE_total_week_2026-11-02": 16360,
+  "last4_mean_total": 11837.2,
+  "corr_vendor_BASE_vs_recent_sales": -0.086,
+  "corr_chosen_vs_recent_sales": 1.0,
+  "vendor_BASE_ratio_to_recent_sales_quantiles": {
+    "0.05": 0.35,
+    "0.25": 0.8,
+    "0.5": 1.4,
+    "0.75": 2.45,
+    "0.95": 7.22
+  },
+  "materiality_rule": "replace baseline only if WAPE improves >= 2% relative",
+  "series_history_supports_count": 182,
+  "series_backtest_wape_quantiles": {
+    "0.1": 8.64,
+    "0.5": 12.9,
+    "0.9": 17.78
+  },
+  "weak_series": [
+    {
+      "site_id": 2,
+      "item_id": 30,
+      "backtest_wape_pct_chosen": 36.6
+    }
+  ],
+  "seasonal_note": "Aggregate sales show a 13-week ramp with a reset at 2026-07-27; if it repeats, the next reset is 2026-10-26 and MA4 over-forecasts week 2026-11-02 (MA4 bias at the last reset: see cycle_reset_check). The seasonal model could not be tested at a reset (one prior cycle only), so it is carried as a sensitivity, not the base.",
+  "firm_due_site_items_without_history": []
+}

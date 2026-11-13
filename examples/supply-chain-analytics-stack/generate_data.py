@@ -26,6 +26,8 @@ p.add_argument('--preset', choices=PRESETS, default='small')
 p.add_argument('--out', type=Path, required=True)
 p.add_argument('--seed', type=int, default=7)
 p.add_argument('--render-scans', action='store_true', help='also render formal notices as PNG scans (needs Pillow)')
+p.add_argument('--checkpoints', choices=['standard', 'study'], default='standard',
+               help='study: about twice the checkpoints per seed (16 ontology, 16 retrieval), so an uplift study needs fewer seeds')
 p.add_argument('--codes', choices=['readable', 'opaque'], default='readable',
                help='opaque: ERP-style codes whose meaning is only in the SOP/ontology (stock types 10-40, order R/P/C, plans REL/WIP/ARC, internal transfers)')
 a = p.parse_args()
@@ -283,20 +285,22 @@ def q(qid, kind, text, gold, shortcut, needs, **params):
     qs.append({'id': qid, 'kind': kind, 'question': text, 'gold': gold, 'shortcut': shortcut, 'needs': needs, 'params': params})
 def pick(cands, n):  # random among qualified candidates (gold differs from the shortcut), not the most extreme ones
     cands = sorted(cands); return qrng.sample(cands, min(n, len(cands)))
-for k in pick([k for k in usable if usable[k] != naive_stock.get(k, 0)], 4):
+N = dict(stock=4, demand=4, plan=2, supply=3, corrected=2) if a.checkpoints == 'standard' else \
+    dict(stock=6, demand=6, plan=4, supply=8, corrected=6)
+for k in pick([k for k in usable if usable[k] != naive_stock.get(k, 0)], N['stock']):
     q(f'O-stock-{k[0]}-{k[1]}', 'ontology', f'How many usable units of {item_nm(k[1])} are at {sites[k[0] - 1]["site_nm"]} as of {d(AS_OF)}?',
       usable[k], naive_stock.get(k, 0), ['usable status only', 'cases to each', 'location alias'], site_id=k[0], item_id=k[1])
-for k in pick([k for k in firm if firm[k] != naive_dem.get(k, 0)], 4):
+for k in pick([k for k in firm if firm[k] != naive_dem.get(k, 0)], N['demand']):
     q(f'O-demand-{k[0]}-{k[1]}', 'ontology', f'How many units of {item_nm(k[1])} are firmly ordered for {sites[k[0] - 1]["site_nm"]} by {d(NEED_BY)}?',
       firm[k], naive_dem.get(k, 0), ['firm status only', 'customer orders only' if OPAQUE else 'firm status', 'due by need-by'], site_id=k[0], item_id=k[1])
-for k in pick([k for k in current if current[k] != newest.get(k, 0)], 2):
+for k in pick([k for k in current if current[k] != newest.get(k, 0)], N['plan']):
     q(f'O-plan-{k[0]}-{k[1]}', 'ontology', f'What does the current allocation plan give {sites[k[0] - 1]["site_nm"]} for {item_nm(k[1])}?',
       current[k], newest.get(k, 0), ['latest approved plan, not the newest draft'], site_id=k[0], item_id=k[1])
 hub_q = lambda hk: f'How many units of {items[hk[1] - 1]["item_desc"]} will arrive at the {hubs[hk[0] - 1]["hub_nm"]} by {d(RECEIPT_CUTOFF)}?'
-for hk in pick({(r['hub_id'], r['item_id']) for r in cut_asn if r['hub_id'] != restored_hub}, 3):
+for hk in pick({(r['hub_id'], r['item_id']) for r in cut_asn if r['hub_id'] != restored_hub}, N['supply']):
     q(f'R-supply-{hk[0]}-{hk[1]}', 'retrieval', hub_q(hk), supply_eff[hk], supply_raw[hk], ['formal notice KCL-2026-118', 'ignore informal email'],
       hub_id=hk[0], item_id=hk[1])
-for hk in pick({(r['hub_id'], r['item_id']) for r in restored}, 2):  # supersession: correction gives a third value
+for hk in pick({(r['hub_id'], r['item_id']) for r in restored}, N['corrected']):  # supersession: correction gives a third value
     q(f'R-corrected-{hk[0]}-{hk[1]}', 'retrieval', hub_q(hk), supply_eff[hk], supply_notice[hk], ['correction KCL-2026-118-R1 supersedes the notice'],
       hub_id=hk[0], item_id=hk[1], stale=supply_raw[hk])
 q('R-priority', 'retrieval', f'Which customers are priority-one accounts on {d(NEED_BY)}?',
@@ -331,7 +335,7 @@ decision = {  # what any sound q6 allocation must respect, whatever the method
     'questions': [{'id': qs[i]['checkpoint'], 'question': qs[i]['question']} for i in order]}, indent=1))
 (truth_dir / 'truth.json').write_text(json.dumps({
     'note': 'EVALUATOR-ONLY. Do not place in the actor run directory.', 'preset': a.preset, 'seed': a.seed, 'codes': a.codes, 'as_of': d(AS_OF), 'need_by': d(NEED_BY),
-    'questions': qs, 'decision': decision, 'summary': {'sites_short_under_current_plan': len(short_sites), 'cut_asns': len(cut_asn), 'restored_hub': hubs[restored_hub - 1]['hub_cd'],
+    **({'checkpoint_set': 'study'} if a.checkpoints == 'study' else {}), 'questions': qs, 'decision': decision, 'summary': {'sites_short_under_current_plan': len(short_sites), 'cut_asns': len(cut_asn), 'restored_hub': hubs[restored_hub - 1]['hub_cd'],
                                  'effective_supply_units': sum(supply_eff.values()), 'raw_asn_units': sum(supply_raw.values()),
                                  'documents': len(docs), 'relevant_documents': sum(x['kind'] != 'memo' for x in docs)}}, indent=1))
 print(json.dumps({'out': str(a.out), 'tables': counts, 'documents': len(docs), 'questions': len(qs)}))
