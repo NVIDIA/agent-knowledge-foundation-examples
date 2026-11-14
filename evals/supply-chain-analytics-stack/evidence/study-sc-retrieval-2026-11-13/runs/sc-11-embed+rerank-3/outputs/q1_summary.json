@@ -1,0 +1,279 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "qc": {
+    "inv_rows": 463230,
+    "inv_snap_dates": [
+      "2026-10-26"
+    ],
+    "inv_unmapped_locations": 0,
+    "inv_unmapped_items": 0,
+    "inv_negative_qty_rows": 0,
+    "inv_ea_by_status": {
+      "10": 17497867,
+      "20": 2343784,
+      "30": 935098,
+      "40": 1884449
+    },
+    "inv_case_rows_converted": 154688,
+    "usable_if_cases_not_converted_ea": 12509102,
+    "so_lines": 52636,
+    "so_lines_orphan": 0,
+    "so_lines_by_status_type": {
+      "C/INT": 1012,
+      "C/STD": 4189,
+      "P/INT": 3122,
+      "P/STD": 12670,
+      "R/INT": 6325,
+      "R/STD": 25318
+    },
+    "firm_due_lines": 11503,
+    "firm_due_units": 489627,
+    "excluded_due_units": {
+      "tentative_P": 315057,
+      "cancelled_C": 99594,
+      "internal_INT_R": 122666
+    },
+    "firm_due_past_due_lines": 3225,
+    "priority_firm_due": [
+      {
+        "cust_id": 963,
+        "lines": 3,
+        "units": 131
+      },
+      {
+        "cust_id": 2323,
+        "lines": 2,
+        "units": 130
+      }
+    ],
+    "notice_lines": 13500,
+    "correction_lines": 750,
+    "notice_asn_not_found": 0,
+    "notice_hub_mismatch": 0,
+    "notice_item_mismatch": 0,
+    "notice_old_qty_mismatch": 0,
+    "notice_supplier_ids": [
+      1
+    ],
+    "correction_asn_not_in_notice": 0,
+    "asn_dup_hub_item": 0,
+    "asn_eta_in_past": 0,
+    "site_item_rows": 298972,
+    "firm_due_site_items": 11224
+  },
+  "stock_ea": {
+    "usable_status10": 17497867,
+    "not_usable_status_20_30_40": 5163331
+  },
+  "firm_due_units": 489627,
+  "net_firm_need_after_stock": 118026,
+  "supply_in_window": {
+    "asn_original": 13689289,
+    "governing": 10547152,
+    "cut_units": 3142137
+  },
+  "supply_out_of_window_governing": 6848173,
+  "kestrel": {
+    "asns": 17955,
+    "asns_revised": 13500,
+    "hubs_revised": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "hubs_not_mentioned": [
+      "HUB-CE-24",
+      "HUB-CE-30",
+      "HUB-MW-21",
+      "HUB-MW-27",
+      "HUB-NE-19",
+      "HUB-NE-25",
+      "HUB-NW-23",
+      "HUB-NW-29",
+      "HUB-SE-20",
+      "HUB-SE-26",
+      "HUB-SW-22",
+      "HUB-SW-28"
+    ],
+    "in_window_original": 8734954,
+    "in_window_governing": 5592817,
+    "notice_ratio": 0.6,
+    "hub18_ratio_after_correction": 0.8
+  },
+  "by_family_supplier_in_window": [
+    {
+      "family_cd": "CABLE",
+      "sup_id": 5,
+      "asn_qty": 807203,
+      "arriving": 807203
+    },
+    {
+      "family_cd": "CTRL",
+      "sup_id": 8,
+      "asn_qty": 849411,
+      "arriving": 849411
+    },
+    {
+      "family_cd": "DRIVE",
+      "sup_id": 7,
+      "asn_qty": 831073,
+      "arriving": 831073
+    },
+    {
+      "family_cd": "FRAME",
+      "sup_id": 1,
+      "asn_qty": 4370721,
+      "arriving": 2800215
+    },
+    {
+      "family_cd": "HUB",
+      "sup_id": 3,
+      "asn_qty": 798141,
+      "arriving": 798141
+    },
+    {
+      "family_cd": "MOUNT",
+      "sup_id": 9,
+      "asn_qty": 843817,
+      "arriving": 843817
+    },
+    {
+      "family_cd": "PANEL",
+      "sup_id": 6,
+      "asn_qty": 824690,
+      "arriving": 824690
+    },
+    {
+      "family_cd": "SENSOR",
+      "sup_id": 1,
+      "asn_qty": 4364233,
+      "arriving": 2792602
+    }
+  ],
+  "by_family_need": [
+    {
+      "family_cd": "CABLE",
+      "usable": 2182940,
+      "firm_due": 59358,
+      "net_firm_need": 14597,
+      "priority_due": 64,
+      "fcst_wk1": 3361993
+    },
+    {
+      "family_cd": "CTRL",
+      "usable": 2213957,
+      "firm_due": 62003,
+      "net_firm_need": 15372,
+      "priority_due": 50,
+      "fcst_wk1": 3403237
+    },
+    {
+      "family_cd": "DRIVE",
+      "usable": 2187745,
+      "firm_due": 61037,
+      "net_firm_need": 14845,
+      "priority_due": 123,
+      "fcst_wk1": 3357599
+    },
+    {
+      "family_cd": "FRAME",
+      "usable": 2196820,
+      "firm_due": 61749,
+      "net_firm_need": 14281,
+      "priority_due": 24,
+      "fcst_wk1": 3375250
+    },
+    {
+      "family_cd": "HUB",
+      "usable": 2174439,
+      "firm_due": 63210,
+      "net_firm_need": 15744,
+      "priority_due": 0,
+      "fcst_wk1": 3346532
+    },
+    {
+      "family_cd": "MOUNT",
+      "usable": 2169773,
+      "firm_due": 60203,
+      "net_firm_need": 13097,
+      "priority_due": 0,
+      "fcst_wk1": 3338351
+    },
+    {
+      "family_cd": "PANEL",
+      "usable": 2173161,
+      "firm_due": 58011,
+      "net_firm_need": 14580,
+      "priority_due": 0,
+      "fcst_wk1": 3338279
+    },
+    {
+      "family_cd": "SENSOR",
+      "usable": 2199032,
+      "firm_due": 64056,
+      "net_firm_need": 15510,
+      "priority_due": 0,
+      "fcst_wk1": 3383202
+    }
+  ],
+  "contracts": [
+    {
+      "doc": "DOC-00701",
+      "date": "2026-10-12",
+      "effective": "2026-10-24",
+      "cust_nm": "Keystone Foods 963",
+      "cust_id": 963,
+      "tier_cd": "STD",
+      "home_site_id": 943,
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-02689",
+      "date": "2026-10-23",
+      "effective": "2026-12-02",
+      "cust_nm": "Lumen Energy 5297",
+      "cust_id": 5297,
+      "tier_cd": "STD",
+      "home_site_id": 1843,
+      "in_force_by_need_by": false
+    },
+    {
+      "doc": "DOC-05165",
+      "date": "2026-10-21",
+      "effective": "2026-10-24",
+      "cust_nm": "Birch Retail 809",
+      "cust_id": 809,
+      "tier_cd": "STD",
+      "home_site_id": 1788,
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-06846",
+      "date": "2026-10-07",
+      "effective": "2026-10-24",
+      "cust_nm": "Harbor Foods 2323",
+      "cust_id": 2323,
+      "tier_cd": "STD",
+      "home_site_id": 988,
+      "in_force_by_need_by": true
+    }
+  ]
+}

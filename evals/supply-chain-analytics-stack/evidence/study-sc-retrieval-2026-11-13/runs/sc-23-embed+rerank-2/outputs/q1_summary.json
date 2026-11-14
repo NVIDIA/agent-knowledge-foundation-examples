@@ -1,0 +1,324 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "sources": {
+    "definitions": "DOC-03166 (SOP-114)",
+    "revisions": "DOC-04067 KCL-2026-118 + DOC-05188 KCL-2026-118-R1",
+    "tables": [
+      "inv_snapshot",
+      "site_alias",
+      "dim_item",
+      "so_hdr",
+      "so_line",
+      "asn",
+      "fcst_weekly"
+    ]
+  },
+  "stock": {
+    "snapshot_dt": [
+      "2026-10-26"
+    ],
+    "by_status": [
+      {
+        "inv_stat_cd": 10,
+        "rows": 300261,
+        "qty_ea": 17591338
+      },
+      {
+        "inv_stat_cd": 20,
+        "rows": 75132,
+        "qty_ea": 2356859
+      },
+      {
+        "inv_stat_cd": 30,
+        "rows": 30120,
+        "qty_ea": 949787
+      },
+      {
+        "inv_stat_cd": 40,
+        "rows": 59788,
+        "qty_ea": 1873671
+      }
+    ],
+    "usable_ea": 17591338,
+    "usable_site_items": 300261,
+    "case_rows_converted": 100273,
+    "naive_usable_without_case_conversion": 12557479,
+    "unmapped_loc_rows": 0,
+    "unmapped_item_rows": 0
+  },
+  "firm": {
+    "lines": 11580,
+    "units": 489891,
+    "site_items": 11264,
+    "past_due_units": 129585,
+    "priority_units": 187,
+    "priority_lines": [
+      {
+        "so_id": 4102,
+        "line_no": 1,
+        "cust_id": 1151,
+        "site_id": 344,
+        "item_id": 2011,
+        "qty_ord": 69,
+        "req_dt": "2026-10-25"
+      },
+      {
+        "so_id": 4102,
+        "line_no": 2,
+        "cust_id": 1151,
+        "site_id": 344,
+        "item_id": 870,
+        "qty_ord": 43,
+        "req_dt": "2026-10-24"
+      },
+      {
+        "so_id": 13032,
+        "line_no": 1,
+        "cust_id": 3683,
+        "site_id": 572,
+        "item_id": 891,
+        "qty_ord": 68,
+        "req_dt": "2026-10-24"
+      },
+      {
+        "so_id": 13032,
+        "line_no": 2,
+        "cust_id": 3683,
+        "site_id": 572,
+        "item_id": 2325,
+        "qty_ord": 7,
+        "req_dt": "2026-10-24"
+      }
+    ],
+    "excluded_units": {
+      "tentative_P": 671954,
+      "cancelled_C": 226295,
+      "internal_INT_R": 277316,
+      "R_STD_after_need_by": 576064
+    },
+    "firm_net_need_after_stock": 116848,
+    "site_items_with_net_need": 4128,
+    "firm_site_items_outside_panel": 0
+  },
+  "supply": {
+    "by_supplier_family": [
+      {
+        "sup_id": 1,
+        "family_cd": "FRAME",
+        "arrives_by_cutoff": false,
+        "asns": 1180,
+        "qty_asn": 385640,
+        "qty_revised": 385640,
+        "revised": 0,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "sup_id": 1,
+        "family_cd": "FRAME",
+        "arrives_by_cutoff": true,
+        "asns": 7724,
+        "qty_asn": 4389148,
+        "qty_revised": 2804161,
+        "revised": 6750,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "sup_id": 1,
+        "family_cd": "SENSOR",
+        "arrives_by_cutoff": false,
+        "asns": 1210,
+        "qty_asn": 389890,
+        "qty_revised": 389890,
+        "revised": 0,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "sup_id": 1,
+        "family_cd": "SENSOR",
+        "arrives_by_cutoff": true,
+        "asns": 7740,
+        "qty_asn": 4365178,
+        "qty_revised": 2794663,
+        "revised": 6750,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "sup_id": 3,
+        "family_cd": "HUB",
+        "arrives_by_cutoff": false,
+        "asns": 3007,
+        "qty_asn": 981877,
+        "qty_revised": 981877,
+        "revised": 0,
+        "sup_nm": "Delta Industries 3"
+      },
+      {
+        "sup_id": 3,
+        "family_cd": "HUB",
+        "arrives_by_cutoff": true,
+        "asns": 2691,
+        "qty_asn": 850986,
+        "qty_revised": 850986,
+        "revised": 0,
+        "sup_nm": "Delta Industries 3"
+      },
+      {
+        "sup_id": 5,
+        "family_cd": "CABLE",
+        "arrives_by_cutoff": false,
+        "asns": 3028,
+        "qty_asn": 980475,
+        "qty_revised": 980475,
+        "revised": 0,
+        "sup_nm": "Falcon Manufacturing 5"
+      },
+      {
+        "sup_id": 5,
+        "family_cd": "CABLE",
+        "arrives_by_cutoff": true,
+        "asns": 2518,
+        "qty_asn": 812095,
+        "qty_revised": 812095,
+        "revised": 0,
+        "sup_nm": "Falcon Manufacturing 5"
+      },
+      {
+        "sup_id": 6,
+        "family_cd": "PANEL",
+        "arrives_by_cutoff": false,
+        "asns": 3119,
+        "qty_asn": 1012049,
+        "qty_revised": 1012049,
+        "revised": 0,
+        "sup_nm": "Granite Industries 6"
+      },
+      {
+        "sup_id": 6,
+        "family_cd": "PANEL",
+        "arrives_by_cutoff": true,
+        "asns": 2517,
+        "qty_asn": 812346,
+        "qty_revised": 812346,
+        "revised": 0,
+        "sup_nm": "Granite Industries 6"
+      },
+      {
+        "sup_id": 7,
+        "family_cd": "DRIVE",
+        "arrives_by_cutoff": false,
+        "asns": 3098,
+        "qty_asn": 1015074,
+        "qty_revised": 1015074,
+        "revised": 0,
+        "sup_nm": "Harbor Manufacturing 7"
+      },
+      {
+        "sup_id": 7,
+        "family_cd": "DRIVE",
+        "arrives_by_cutoff": true,
+        "asns": 2511,
+        "qty_asn": 826022,
+        "qty_revised": 826022,
+        "revised": 0,
+        "sup_nm": "Harbor Manufacturing 7"
+      },
+      {
+        "sup_id": 8,
+        "family_cd": "CTRL",
+        "arrives_by_cutoff": false,
+        "asns": 3072,
+        "qty_asn": 1001286,
+        "qty_revised": 1001286,
+        "revised": 0,
+        "sup_nm": "Iris Manufacturing 8"
+      },
+      {
+        "sup_id": 8,
+        "family_cd": "CTRL",
+        "arrives_by_cutoff": true,
+        "asns": 2527,
+        "qty_asn": 836288,
+        "qty_revised": 836288,
+        "revised": 0,
+        "sup_nm": "Iris Manufacturing 8"
+      },
+      {
+        "sup_id": 9,
+        "family_cd": "MOUNT",
+        "arrives_by_cutoff": false,
+        "asns": 3104,
+        "qty_asn": 1022035,
+        "qty_revised": 1022035,
+        "revised": 0,
+        "sup_nm": "Juniper Industries 9"
+      },
+      {
+        "sup_id": 9,
+        "family_cd": "MOUNT",
+        "arrives_by_cutoff": true,
+        "asns": 2476,
+        "qty_asn": 789817,
+        "qty_revised": 789817,
+        "revised": 0,
+        "sup_nm": "Juniper Industries 9"
+      }
+    ],
+    "arrive_by_cutoff_asn_units": 13681880,
+    "arrive_by_cutoff_revised_units": 10526378,
+    "after_cutoff_units": 6788326,
+    "asn_status": {
+      "OPEN": 51522
+    },
+    "kestrel_hubs_revised": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "kestrel_hubs_not_in_notice": [
+      "HUB-CE-24",
+      "HUB-CE-30",
+      "HUB-MW-21",
+      "HUB-MW-27",
+      "HUB-NE-19",
+      "HUB-NE-25",
+      "HUB-NW-23",
+      "HUB-NW-29",
+      "HUB-SE-20",
+      "HUB-SE-26",
+      "HUB-SW-22",
+      "HUB-SW-28"
+    ],
+    "hub_items_arriving": 30704
+  },
+  "forecast_base": {
+    "model_cd": [
+      "BASE"
+    ],
+    "weeks": [
+      "2026-11-02",
+      "2026-11-09",
+      "2026-11-16",
+      "2026-11-23"
+    ],
+    "wk1_units": 27002907,
+    "site_items": 300261
+  }
+}

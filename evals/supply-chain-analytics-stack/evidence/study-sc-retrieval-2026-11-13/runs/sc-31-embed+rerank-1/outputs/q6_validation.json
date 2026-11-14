@@ -1,0 +1,60 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "validation": {
+    "columns": true,
+    "duplicate_site_item": 0,
+    "non_positive_or_non_integer": 0,
+    "unknown_site_or_item": 0,
+    "hub_items_over_supply": 0,
+    "units_allocated": 10272688,
+    "units_arriving": 10621733,
+    "units_not_allocated(no site carries item at hub)": 349045,
+    "passed": true
+  },
+  "named_contract_accounts": [
+    {
+      "cust_id": 3254,
+      "cust_nm": "Apex Retail 3254",
+      "doc": "DOC-03383",
+      "effective": "2026-10-24",
+      "master_tier_cd": "STD",
+      "priority_applied": true,
+      "firm_due_lines": 0,
+      "firm_due_units": 0,
+      "projected_covered_units": 0.0
+    },
+    {
+      "cust_id": 2672,
+      "cust_nm": "Cobalt Retail 2672",
+      "doc": "DOC-03824",
+      "effective": "2026-10-24",
+      "master_tier_cd": "P2",
+      "priority_applied": true,
+      "firm_due_lines": 0,
+      "firm_due_units": 0,
+      "projected_covered_units": 0.0
+    },
+    {
+      "cust_id": 3910,
+      "cust_nm": "Keystone Labs 3910",
+      "doc": "DOC-07345",
+      "effective": "2026-10-24",
+      "master_tier_cd": "STD",
+      "priority_applied": true,
+      "firm_due_lines": 1,
+      "firm_due_units": 69,
+      "projected_covered_units": 69.0
+    },
+    {
+      "cust_id": 3322,
+      "cust_nm": "Harbor Retail 3322",
+      "doc": "DOC-06057",
+      "effective": "2026-12-02",
+      "master_tier_cd": "STD",
+      "priority_applied": false,
+      "firm_due_lines": 3,
+      "firm_due_units": 170,
+      "projected_covered_units": null
+    }
+  ]
+}

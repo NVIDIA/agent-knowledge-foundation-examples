@@ -1,0 +1,451 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "definitions_source": "DOC-06788 SOP-114 (Planning Excellence, 2026-04-09)",
+  "inventory": {
+    "snapshot_dates": [
+      "2026-10-26"
+    ],
+    "by_status_uom": {
+      "10/CS": {
+        "rows": 100184,
+        "qty_raw": 544946,
+        "qty_ea": 5571612
+      },
+      "10/EA": {
+        "rows": 199478,
+        "qty_raw": 11993626,
+        "qty_ea": 11993626
+      },
+      "20/CS": {
+        "rows": 25154,
+        "qty_raw": 71720,
+        "qty_ea": 742386
+      },
+      "20/EA": {
+        "rows": 49918,
+        "qty_raw": 1626167,
+        "qty_ea": 1626167
+      },
+      "30/CS": {
+        "rows": 10125,
+        "qty_raw": 28660,
+        "qty_ea": 295128
+      },
+      "30/EA": {
+        "rows": 19987,
+        "qty_raw": 647542,
+        "qty_ea": 647542
+      },
+      "40/CS": {
+        "rows": 20046,
+        "qty_raw": 57199,
+        "qty_ea": 588282
+      },
+      "40/EA": {
+        "rows": 39825,
+        "qty_raw": 1295590,
+        "qty_ea": 1295590
+      }
+    },
+    "usable_ea_total": 17565238,
+    "naive_status10_sum_without_case_conversion": 12538572,
+    "naive_all_status_sum": 16265450
+  },
+  "orders": {
+    "by_status_type_due": [
+      {
+        "status_cd": "C",
+        "ord_type_cd": "INT",
+        "due": false,
+        "lines": 590,
+        "units": 24828
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "INT",
+        "due": true,
+        "lines": 487,
+        "units": 20070
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "due": false,
+        "lines": 2312,
+        "units": 97911
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "due": true,
+        "lines": 1915,
+        "units": 80689
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "due": false,
+        "lines": 1796,
+        "units": 77893
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "due": true,
+        "lines": 1453,
+        "units": 63044
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "due": false,
+        "lines": 6648,
+        "units": 283593
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "due": true,
+        "lines": 5539,
+        "units": 233032
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "due": false,
+        "lines": 3369,
+        "units": 142683
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "due": true,
+        "lines": 2912,
+        "units": 123670
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "due": false,
+        "lines": 13778,
+        "units": 581922
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "due": true,
+        "lines": 11487,
+        "units": 492010
+      }
+    ]
+  },
+  "firm_demand": {
+    "lines": 11487,
+    "units": 492010,
+    "site_items": 11224,
+    "sites": 1861,
+    "past_due_units_included": 137001,
+    "priority_units_master_or_contract": 51415,
+    "contract_amendment_units": 156,
+    "tentative_P_STD_due_units_excluded": 233032,
+    "internal_INT_R_due_units_excluded": 123670,
+    "order_site_differs_from_customer_home_site_lines": 2332
+  },
+  "priority_customers": {
+    "contract_amendments": [
+      {
+        "cust_id": 137,
+        "cust_nm": "Harbor Retail 137",
+        "tier_cd": "P2",
+        "effective": "2026-10-24",
+        "doc": "DOC-01407",
+        "in_force_by_need_by": true
+      },
+      {
+        "cust_id": 2445,
+        "cust_nm": "Ember Retail 2445",
+        "tier_cd": "P2",
+        "effective": "2026-10-24",
+        "doc": "DOC-01685",
+        "in_force_by_need_by": true
+      },
+      {
+        "cust_id": 1640,
+        "cust_nm": "Ember Labs 1640",
+        "tier_cd": "STD",
+        "effective": "2026-10-24",
+        "doc": "DOC-04571",
+        "in_force_by_need_by": true
+      },
+      {
+        "cust_id": 1313,
+        "cust_nm": "Harbor Health 1313",
+        "tier_cd": "STD",
+        "effective": "2026-12-02",
+        "doc": "DOC-02553",
+        "in_force_by_need_by": false
+      }
+    ],
+    "master_tier_P1_customers": 599,
+    "contract_customers_firm_due": [
+      {
+        "cust_id": 137,
+        "site_id": 534,
+        "item_id": 888,
+        "qty_ord": 33
+      },
+      {
+        "cust_id": 2445,
+        "site_id": 1225,
+        "item_id": 651,
+        "qty_ord": 18
+      },
+      {
+        "cust_id": 2445,
+        "site_id": 1225,
+        "item_id": 781,
+        "qty_ord": 36
+      },
+      {
+        "cust_id": 2445,
+        "site_id": 1225,
+        "item_id": 904,
+        "qty_ord": 69
+      }
+    ]
+  },
+  "notice_reconciliation": {
+    "notice_lines": 13500,
+    "correction_lines": 750,
+    "notice_asn_found": 13500,
+    "notice_hub_item_match": 13500,
+    "notice_from_qty_equals_asn_qty": 13500,
+    "notice_all_supplier_kestrel": true,
+    "correction_asns_in_notice": 750,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "notice_hubs": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "notice_cut_ratio": 0.6
+  },
+  "supply": {
+    "by_window_supplier_source": [
+      {
+        "arrives_in_window": false,
+        "sup_id": 1,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2429,
+        "qty_asn": 792705,
+        "qty_expected": 792705,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "arrives_in_window": false,
+        "sup_id": 3,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 3081,
+        "qty_asn": 987269,
+        "qty_expected": 987269,
+        "sup_nm": "Delta Industries 3"
+      },
+      {
+        "arrives_in_window": false,
+        "sup_id": 5,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 3094,
+        "qty_asn": 1022116,
+        "qty_expected": 1022116,
+        "sup_nm": "Falcon Industries 5"
+      },
+      {
+        "arrives_in_window": false,
+        "sup_id": 6,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 3077,
+        "qty_asn": 990846,
+        "qty_expected": 990846,
+        "sup_nm": "Granite Industries 6"
+      },
+      {
+        "arrives_in_window": false,
+        "sup_id": 7,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 3089,
+        "qty_asn": 1014106,
+        "qty_expected": 1014106,
+        "sup_nm": "Harbor Supply 7"
+      },
+      {
+        "arrives_in_window": false,
+        "sup_id": 8,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 3010,
+        "qty_asn": 974591,
+        "qty_expected": 974591,
+        "sup_nm": "Iris Manufacturing 8"
+      },
+      {
+        "arrives_in_window": false,
+        "sup_id": 9,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 3041,
+        "qty_asn": 1009567,
+        "qty_expected": 1009567,
+        "sup_nm": "Juniper Industries 9"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 1,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2116,
+        "qty_asn": 695514,
+        "qty_expected": 695514,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 1,
+        "qty_source": "DOC-02853 correction KCL-2026-118-R1",
+        "asns": 750,
+        "qty_asn": 456277,
+        "qty_expected": 365010,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 1,
+        "qty_source": "DOC-06881 formal notice KCL-2026-118",
+        "asns": 12750,
+        "qty_asn": 7672030,
+        "qty_expected": 4603296,
+        "sup_nm": "Kestrel Components Ltd"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 3,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2596,
+        "qty_asn": 841646,
+        "qty_expected": 841646,
+        "sup_nm": "Delta Industries 3"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 5,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2560,
+        "qty_asn": 821795,
+        "qty_expected": 821795,
+        "sup_nm": "Falcon Industries 5"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 6,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2510,
+        "qty_asn": 807271,
+        "qty_expected": 807271,
+        "sup_nm": "Granite Industries 6"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 7,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2564,
+        "qty_asn": 834791,
+        "qty_expected": 834791,
+        "sup_nm": "Harbor Supply 7"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 8,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2576,
+        "qty_asn": 832162,
+        "qty_expected": 832162,
+        "sup_nm": "Iris Manufacturing 8"
+      },
+      {
+        "arrives_in_window": true,
+        "sup_id": 9,
+        "qty_source": "ASN table (no supplier revision)",
+        "asns": 2543,
+        "qty_asn": 814627,
+        "qty_expected": 814627,
+        "sup_nm": "Juniper Industries 9"
+      }
+    ],
+    "in_window_asn_units": 13776113,
+    "in_window_expected_units": 10616112,
+    "in_window_kestrel_asn_units": 8823821,
+    "in_window_kestrel_expected_units": 5663820,
+    "in_window_kestrel_unrevised_hubs_19_30_units": 695514,
+    "after_window_units_excluded": 6791200,
+    "by_family_in_window": {
+      "CABLE": {
+        "qty_ship": 821795,
+        "qty_expected": 821795
+      },
+      "CTRL": {
+        "qty_ship": 832162,
+        "qty_expected": 832162
+      },
+      "DRIVE": {
+        "qty_ship": 834791,
+        "qty_expected": 834791
+      },
+      "FRAME": {
+        "qty_ship": 4395258,
+        "qty_expected": 2819520
+      },
+      "HUB": {
+        "qty_ship": 841646,
+        "qty_expected": 841646
+      },
+      "MOUNT": {
+        "qty_ship": 814627,
+        "qty_expected": 814627
+      },
+      "PANEL": {
+        "qty_ship": 807271,
+        "qty_expected": 807271
+      },
+      "SENSOR": {
+        "qty_ship": 4428563,
+        "qty_expected": 2844300
+      }
+    }
+  },
+  "documents_used": {
+    "DOC-06881": "Kestrel formal notice KCL-2026-118, 2026-10-24: binding revised quantities, 13,500 ASNs at hubs 1-18",
+    "DOC-02853": "Kestrel correction KCL-2026-118-R1, 2026-10-25: supersedes notice for 750 HUB-CE-18 ASNs; others stand",
+    "DOC-05746": "informal email from a Kestrel employee, 2026-10-22: \"short roughly a third on frames and sensors\"; not binding, superseded in detail by the formal notice; used only for the downside scenario",
+    "DOC-06788": "SOP-114 data definitions (stock status 10, CS->EA, alias map, firm demand R+STD, REL plan, notices govern ASNs)",
+    "DOC-01407/01685/04571": "contract amendments: priority-one in force 2026-10-24",
+    "DOC-02553": "contract amendment for Harbor Health 1313: effective 2026-12-02, after need-by -> not applied",
+    "DOC-07509/05942/01889": "expedite quotes (see Q5)",
+    "DOC-00815": "Kestral Logistics (carrier, not the supplier Kestrel) fuel surcharge; no quantity change"
+  }
+}

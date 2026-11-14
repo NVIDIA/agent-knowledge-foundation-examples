@@ -1,0 +1,273 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge/RandomForestRegressor, CPU control for cuML; numpy rules",
+  "history": {
+    "rows": 31211752,
+    "site_items": 300113,
+    "weeks": [
+      "2024-10-28",
+      "2026-10-19"
+    ],
+    "complete_grid": true,
+    "drop_weeks(total < 95% of prior week)": [
+      "2025-01-27",
+      "2025-04-28",
+      "2025-07-28",
+      "2025-10-27",
+      "2026-01-26",
+      "2026-04-27",
+      "2026-07-27"
+    ],
+    "cycle_weeks": 13,
+    "next_drop_week": "2026-10-26",
+    "target_phase": "drop + 1"
+  },
+  "origin": "2026-10-19",
+  "target_week": "2026-11-02",
+  "horizon_weeks": 2,
+  "backtest": {
+    "P_phase_matched": {
+      "targets": [
+        "2026-05-04",
+        "2026-08-03"
+      ],
+      "train_targets": [
+        "2025-05-19",
+        "2026-04-20"
+      ],
+      "train_rows": 294000,
+      "wape": {
+        "naive": 0.1944,
+        "ma4": 0.1582,
+        "ma8": 0.1374,
+        "seasonal13_growth": 0.1673,
+        "seasonal_naive52": 0.2381,
+        "ridge": 0.1206,
+        "rf": 0.1154
+      },
+      "bias_pct": {
+        "naive": 14.64,
+        "ma4": 12.29,
+        "ma8": 9.12,
+        "seasonal13_growth": 0.26,
+        "seasonal_naive52": -10.96,
+        "ridge": 0.99,
+        "rf": -0.22
+      },
+      "by_family_wape": {
+        "CABLE": {
+          "naive": 0.1934,
+          "ma4": 0.1571,
+          "ma8": 0.1365,
+          "seasonal13_growth": 0.1669,
+          "seasonal_naive52": 0.2383,
+          "ridge": 0.1199,
+          "rf": 0.115
+        },
+        "CTRL": {
+          "naive": 0.1944,
+          "ma4": 0.1579,
+          "ma8": 0.1371,
+          "seasonal13_growth": 0.1671,
+          "seasonal_naive52": 0.2376,
+          "ridge": 0.1199,
+          "rf": 0.1151
+        },
+        "DRIVE": {
+          "naive": 0.1947,
+          "ma4": 0.1586,
+          "ma8": 0.1375,
+          "seasonal13_growth": 0.1666,
+          "seasonal_naive52": 0.238,
+          "ridge": 0.1206,
+          "rf": 0.1152
+        },
+        "FRAME": {
+          "naive": 0.1949,
+          "ma4": 0.1591,
+          "ma8": 0.1381,
+          "seasonal13_growth": 0.1687,
+          "seasonal_naive52": 0.2376,
+          "ridge": 0.1214,
+          "rf": 0.1161
+        },
+        "HUB": {
+          "naive": 0.1936,
+          "ma4": 0.1571,
+          "ma8": 0.1366,
+          "seasonal13_growth": 0.1666,
+          "seasonal_naive52": 0.2392,
+          "ridge": 0.12,
+          "rf": 0.1148
+        },
+        "MOUNT": {
+          "naive": 0.1951,
+          "ma4": 0.1588,
+          "ma8": 0.1378,
+          "seasonal13_growth": 0.1681,
+          "seasonal_naive52": 0.2391,
+          "ridge": 0.1212,
+          "rf": 0.1158
+        },
+        "PANEL": {
+          "naive": 0.1946,
+          "ma4": 0.1584,
+          "ma8": 0.1378,
+          "seasonal13_growth": 0.1673,
+          "seasonal_naive52": 0.238,
+          "ridge": 0.1209,
+          "rf": 0.1159
+        },
+        "SENSOR": {
+          "naive": 0.1942,
+          "ma4": 0.1584,
+          "ma8": 0.1379,
+          "seasonal13_growth": 0.1675,
+          "seasonal_naive52": 0.2371,
+          "ridge": 0.1206,
+          "rf": 0.1156
+        }
+      }
+    },
+    "R_recent": {
+      "targets": [
+        "2026-09-14",
+        "2026-09-21",
+        "2026-09-28",
+        "2026-10-05",
+        "2026-10-12",
+        "2026-10-19"
+      ],
+      "train_targets": [
+        "2025-05-19",
+        "2026-08-31"
+      ],
+      "train_rows": 408000,
+      "wape": {
+        "naive": 0.1335,
+        "ma4": 0.1116,
+        "ma8": 0.1143,
+        "seasonal13_growth": 0.1503,
+        "seasonal_naive52": 0.2071,
+        "ridge": 0.1002,
+        "rf": 0.0968
+      },
+      "bias_pct": {
+        "naive": -2.76,
+        "ma4": -4.83,
+        "ma8": -6.62,
+        "seasonal13_growth": 0.55,
+        "seasonal_naive52": -9.54,
+        "ridge": 0.17,
+        "rf": 0.3
+      },
+      "by_family_wape": {
+        "CABLE": {
+          "naive": 0.1331,
+          "ma4": 0.111,
+          "ma8": 0.1137,
+          "seasonal13_growth": 0.1504,
+          "seasonal_naive52": 0.2066,
+          "ridge": 0.0997,
+          "rf": 0.0963
+        },
+        "CTRL": {
+          "naive": 0.1337,
+          "ma4": 0.1118,
+          "ma8": 0.1145,
+          "seasonal13_growth": 0.1505,
+          "seasonal_naive52": 0.207,
+          "ridge": 0.1004,
+          "rf": 0.097
+        },
+        "DRIVE": {
+          "naive": 0.1335,
+          "ma4": 0.1115,
+          "ma8": 0.1143,
+          "seasonal13_growth": 0.1502,
+          "seasonal_naive52": 0.207,
+          "ridge": 0.1,
+          "rf": 0.0966
+        },
+        "FRAME": {
+          "naive": 0.1338,
+          "ma4": 0.1116,
+          "ma8": 0.1143,
+          "seasonal13_growth": 0.1504,
+          "seasonal_naive52": 0.2068,
+          "ridge": 0.1003,
+          "rf": 0.097
+        },
+        "HUB": {
+          "naive": 0.1333,
+          "ma4": 0.1115,
+          "ma8": 0.1142,
+          "seasonal13_growth": 0.15,
+          "seasonal_naive52": 0.2075,
+          "ridge": 0.0999,
+          "rf": 0.0966
+        },
+        "MOUNT": {
+          "naive": 0.1337,
+          "ma4": 0.1117,
+          "ma8": 0.1143,
+          "seasonal13_growth": 0.1504,
+          "seasonal_naive52": 0.2077,
+          "ridge": 0.1004,
+          "rf": 0.0969
+        },
+        "PANEL": {
+          "naive": 0.1334,
+          "ma4": 0.1117,
+          "ma8": 0.1144,
+          "seasonal13_growth": 0.1505,
+          "seasonal_naive52": 0.2069,
+          "ridge": 0.1002,
+          "rf": 0.0968
+        },
+        "SENSOR": {
+          "naive": 0.1337,
+          "ma4": 0.1118,
+          "ma8": 0.1143,
+          "seasonal13_growth": 0.1505,
+          "seasonal_naive52": 0.2074,
+          "ridge": 0.1005,
+          "rf": 0.097
+        }
+      }
+    }
+  },
+  "selected_on_phase_matched_fold": "rf",
+  "selected_beats_naive_on_both_folds": true,
+  "support_rule": ">=20 of last 26 weeks with sales",
+  "supported_site_items": 293146,
+  "unsupported_site_items": 6967,
+  "phase_fold_wape_by_support": {
+    "supported": 0.1152,
+    "unsupported_selected": 1.1138,
+    "unsupported_ma4": 2.265,
+    "unsupported_zero": 1.0
+  },
+  "residual_q80_units_by_family(phase fold)": {
+    "CABLE": 8.07,
+    "CTRL": 7.95,
+    "DRIVE": 7.92,
+    "FRAME": 7.92,
+    "HUB": 8.0,
+    "MOUNT": 7.97,
+    "PANEL": 8.08,
+    "SENSOR": 7.92
+  },
+  "final_train_rows": 450000,
+  "forecast_totals_2026-11-02": {
+    "model_selected": 22611695,
+    "model_p80": 25006217,
+    "used(model where supported, else 0)": 22610789,
+    "base_advisory": 27001852,
+    "last_actual_week_2026-10-19": 25809170,
+    "year_ago_ratio(2025-11-03 / 2025-10-20)": 0.8629,
+    "corr_site_item_base_vs_last_actual": -0.0006,
+    "corr_site_item_model_vs_last_actual": 0.971,
+    "unsupported_mean_base_fcst": 89.3,
+    "unsupported_mean_actual_last4wk": 0.49
+  }
+}

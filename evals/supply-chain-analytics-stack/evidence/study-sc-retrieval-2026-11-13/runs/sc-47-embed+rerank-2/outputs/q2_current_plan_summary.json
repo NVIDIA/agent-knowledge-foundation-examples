@@ -1,0 +1,192 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_used": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "rule_check": {
+    "hub_items": 29955,
+    "equal_split_max_minus_min_le_1": true,
+    "plan_sites_equal_forecast_sites": true,
+    "plan_units_equal_original_asn": true,
+    "arriving_hub_items_not_in_plan": 1010,
+    "arriving_units_not_in_plan_expected": 345084,
+    "not_in_plan_with_forecast_sites": 0
+  },
+  "summary": {
+    "firm_units": 492010,
+    "firm_site_items": 11224,
+    "coverage_stock_only": 0.7577,
+    "coverage_plan_as_recorded": 0.8378,
+    "coverage_plan_rule_on_expected_arrivals": 0.837,
+    "short_units_recorded": 79804,
+    "short_units_replay": 80220,
+    "short_site_items_replay": 2860,
+    "plan_units_recorded": 13330873,
+    "plan_units_replay": 10271028,
+    "plan_units_to_firm_site_items_replay": 394594,
+    "phantom_units_in_recorded_plan": 3059845
+  },
+  "firm_coverage_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm": 59683.0,
+      "cov_stock": 45471.0,
+      "cov_recorded": 48758.0,
+      "cov_replay": 48758.0,
+      "plan_recorded": 31135.0,
+      "plan_replay": 31135.0,
+      "cov_stock_pct": 0.7619,
+      "cov_recorded_pct": 0.8169,
+      "cov_replay_pct": 0.8169
+    },
+    {
+      "family_cd": "CTRL",
+      "firm": 64133.0,
+      "cov_stock": 47963.0,
+      "cov_recorded": 51926.0,
+      "cov_replay": 51926.0,
+      "plan_recorded": 31391.0,
+      "plan_replay": 31391.0,
+      "cov_stock_pct": 0.7479,
+      "cov_recorded_pct": 0.8097,
+      "cov_replay_pct": 0.8097
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm": 61141.0,
+      "cov_stock": 46569.0,
+      "cov_recorded": 49616.0,
+      "cov_replay": 49616.0,
+      "plan_recorded": 30297.0,
+      "plan_replay": 30297.0,
+      "cov_stock_pct": 0.7617,
+      "cov_recorded_pct": 0.8115,
+      "cov_replay_pct": 0.8115
+    },
+    {
+      "family_cd": "FRAME",
+      "firm": 61159.0,
+      "cov_stock": 45997.0,
+      "cov_recorded": 56151.0,
+      "cov_replay": 55911.0,
+      "plan_recorded": 168965.0,
+      "plan_replay": 107591.0,
+      "cov_stock_pct": 0.7521,
+      "cov_recorded_pct": 0.9181,
+      "cov_replay_pct": 0.9142
+    },
+    {
+      "family_cd": "HUB",
+      "firm": 62492.0,
+      "cov_stock": 47197.0,
+      "cov_recorded": 50357.0,
+      "cov_replay": 50357.0,
+      "plan_recorded": 30678.0,
+      "plan_replay": 30678.0,
+      "cov_stock_pct": 0.7552,
+      "cov_recorded_pct": 0.8058,
+      "cov_replay_pct": 0.8058
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm": 60553.0,
+      "cov_stock": 45912.0,
+      "cov_recorded": 48467.0,
+      "cov_replay": 48467.0,
+      "plan_recorded": 30502.0,
+      "plan_replay": 30502.0,
+      "cov_stock_pct": 0.7582,
+      "cov_recorded_pct": 0.8004,
+      "cov_replay_pct": 0.8004
+    },
+    {
+      "family_cd": "PANEL",
+      "firm": 61972.0,
+      "cov_stock": 46922.0,
+      "cov_recorded": 49915.0,
+      "cov_replay": 49915.0,
+      "plan_recorded": 28158.0,
+      "plan_replay": 28158.0,
+      "cov_stock_pct": 0.7571,
+      "cov_recorded_pct": 0.8054,
+      "cov_replay_pct": 0.8054
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm": 60877.0,
+      "cov_stock": 46780.0,
+      "cov_recorded": 57016.0,
+      "cov_replay": 56840.0,
+      "plan_recorded": 163253.0,
+      "plan_replay": 104842.0,
+      "cov_stock_pct": 0.7684,
+      "cov_recorded_pct": 0.9366,
+      "cov_replay_pct": 0.9337
+    }
+  ],
+  "plan_units_by_family_all_sites": [
+    {
+      "family_cd": "CABLE",
+      "plan_recorded": 797361.0,
+      "plan_replay": 797361.0
+    },
+    {
+      "family_cd": "CTRL",
+      "plan_recorded": 810458.0,
+      "plan_replay": 810458.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "plan_recorded": 809429.0,
+      "plan_replay": 809429.0
+    },
+    {
+      "family_cd": "FRAME",
+      "plan_recorded": 4251072.0,
+      "plan_replay": 2724144.0
+    },
+    {
+      "family_cd": "HUB",
+      "plan_recorded": 815139.0,
+      "plan_replay": 815139.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "plan_recorded": 786460.0,
+      "plan_replay": 786460.0
+    },
+    {
+      "family_cd": "PANEL",
+      "plan_recorded": 776799.0,
+      "plan_replay": 776799.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "plan_recorded": 4284155.0,
+      "plan_replay": 2751238.0
+    }
+  ]
+}

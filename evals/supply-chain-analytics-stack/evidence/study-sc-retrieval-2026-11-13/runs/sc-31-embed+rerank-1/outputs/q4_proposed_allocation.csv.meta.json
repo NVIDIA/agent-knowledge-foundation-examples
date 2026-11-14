@@ -1,0 +1,5 @@
+{
+  "file": "q4_proposed_allocation.csv",
+  "rows": 97634,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

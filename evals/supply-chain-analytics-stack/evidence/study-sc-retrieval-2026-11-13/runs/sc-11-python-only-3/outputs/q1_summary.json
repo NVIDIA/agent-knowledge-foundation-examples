@@ -1,0 +1,307 @@
+{
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "stock_by_status_uom": [
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "CS",
+      "rows": 99765,
+      "qty_raw": 551845,
+      "qty_ea": 5540610
+    },
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "EA",
+      "rows": 199207,
+      "qty_raw": 11957257,
+      "qty_ea": 11957257
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "CS",
+      "rows": 24946,
+      "qty_raw": 71850,
+      "qty_ea": 730356
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "EA",
+      "rows": 49663,
+      "qty_raw": 1613428,
+      "qty_ea": 1613428
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "CS",
+      "rows": 9889,
+      "qty_raw": 28613,
+      "qty_ea": 289944
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "EA",
+      "rows": 19924,
+      "qty_raw": 645154,
+      "qty_ea": 645154
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "CS",
+      "rows": 20088,
+      "qty_raw": 57974,
+      "qty_ea": 588534
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "EA",
+      "rows": 39748,
+      "qty_raw": 1295915,
+      "qty_ea": 1295915
+    }
+  ],
+  "usable_stock_ea_total": 17497867,
+  "usable_site_items": 298972,
+  "raw_status10_qty_if_cases_not_converted": 12509102,
+  "firm_due_lines": 11503,
+  "firm_due_units": 489627,
+  "firm_due_past_due_units": 137559,
+  "firm_due_priority_one_units": 46380,
+  "firm_due_priority_one_lines": 1107,
+  "firm_due_amended_p1_units": 261,
+  "so_breakdown": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "req_dt": false,
+      "lines": 550,
+      "units": 23630
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "req_dt": true,
+      "lines": 462,
+      "units": 19516
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "req_dt": false,
+      "lines": 2351,
+      "units": 99061
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "req_dt": true,
+      "lines": 1838,
+      "units": 80078
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "req_dt": false,
+      "lines": 1700,
+      "units": 72301
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "req_dt": true,
+      "lines": 1422,
+      "units": 61827
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "req_dt": false,
+      "lines": 6766,
+      "units": 288794
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "req_dt": true,
+      "lines": 5904,
+      "units": 253230
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "req_dt": false,
+      "lines": 3454,
+      "units": 146852
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "req_dt": true,
+      "lines": 2871,
+      "units": 122666
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "req_dt": false,
+      "lines": 13815,
+      "units": 585956
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "req_dt": true,
+      "lines": 11503,
+      "units": 489627
+    }
+  ],
+  "asn_total_units": 20537462,
+  "asn_by_cutoff_units_original": 13689289,
+  "asn_by_cutoff_units_expected": 10547152,
+  "asn_after_cutoff_units_excluded": 6848173,
+  "kestrel_by_cutoff_original": 8734954,
+  "kestrel_by_cutoff_expected": 5592817,
+  "supply_by_family_by_cutoff": [
+    {
+      "family_cd": "CABLE",
+      "asn_units": 807203,
+      "expected_units": 807203
+    },
+    {
+      "family_cd": "CTRL",
+      "asn_units": 849411,
+      "expected_units": 849411
+    },
+    {
+      "family_cd": "DRIVE",
+      "asn_units": 831073,
+      "expected_units": 831073
+    },
+    {
+      "family_cd": "FRAME",
+      "asn_units": 4370721,
+      "expected_units": 2800215
+    },
+    {
+      "family_cd": "HUB",
+      "asn_units": 798141,
+      "expected_units": 798141
+    },
+    {
+      "family_cd": "MOUNT",
+      "asn_units": 843817,
+      "expected_units": 843817
+    },
+    {
+      "family_cd": "PANEL",
+      "asn_units": 824690,
+      "expected_units": 824690
+    },
+    {
+      "family_cd": "SENSOR",
+      "asn_units": 4364233,
+      "expected_units": 2792602
+    }
+  ],
+  "notice_checks": {
+    "notice_lines": 13500,
+    "notice_asn_not_in_table": 0,
+    "notice_from_qty_mismatch": 0,
+    "notice_hub_item_mismatch": 0,
+    "notice_suppliers": [
+      1
+    ],
+    "notice_hubs": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "correction_lines": 750,
+    "correction_asn_not_in_notice": 0,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "notice_cut_ratio": 0.6,
+    "correction_ratio_vs_original": 0.8
+  },
+  "priority_one_customers": 577,
+  "amendments": [
+    {
+      "doc_id": "DOC-00701",
+      "cust_id": 963,
+      "cust_nm": "Keystone Foods 963",
+      "tier_cd": "STD",
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc_id": "DOC-02689",
+      "cust_id": 5297,
+      "cust_nm": "Lumen Energy 5297",
+      "tier_cd": "STD",
+      "effective": "2026-12-02",
+      "in_force_by_need_by": false
+    },
+    {
+      "doc_id": "DOC-05165",
+      "cust_id": 809,
+      "cust_nm": "Birch Retail 809",
+      "tier_cd": "STD",
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc_id": "DOC-06846",
+      "cust_id": 2323,
+      "cust_nm": "Harbor Foods 2323",
+      "tier_cd": "STD",
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    }
+  ],
+  "expedite_quotes": [
+    {
+      "doc_id": "DOC-01695",
+      "supplier": "Delta Industries 3",
+      "family": "SENSOR",
+      "units": 622,
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false
+    },
+    {
+      "doc_id": "DOC-03113",
+      "supplier": "Cobalt Manufacturing 2",
+      "family": "FRAME",
+      "units": 465,
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc_id": "DOC-04612",
+      "supplier": "Ember Industries 4",
+      "family": "DRIVE",
+      "units": 360,
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    }
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

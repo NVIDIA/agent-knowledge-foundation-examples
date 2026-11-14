@@ -1,0 +1,222 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF (no GPU runtime available; cuDF did not run)",
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status": "REL",
+    "created": "2026-10-23T16:30",
+    "rule": "highest version with status REL (SOP-114, DOC-07120)"
+  },
+  "plan_lines": 103247,
+  "plan_units": 13331140,
+  "plan_site_items": 103247,
+  "plan_hub_items": 29864,
+  "plan_total_equals_original_asn_hub_items": 29864,
+  "plan_hub_items_matched": 29864,
+  "reconciliation_vs_arrivals": [
+    {
+      "_merge": "left_only",
+      "kestrel": false,
+      "n": 522,
+      "asn_orig": 160801,
+      "revised": 160801.0,
+      "plan": 0.0
+    },
+    {
+      "_merge": "left_only",
+      "kestrel": true,
+      "n": 516,
+      "asn_orig": 294746,
+      "revised": 188244.0,
+      "plan": 0.0
+    },
+    {
+      "_merge": "both",
+      "kestrel": false,
+      "n": 14849,
+      "asn_orig": 4809897,
+      "revised": 4809897.0,
+      "plan": 4809897.0
+    },
+    {
+      "_merge": "both",
+      "kestrel": true,
+      "n": 15015,
+      "asn_orig": 8521243,
+      "revised": 5462791.0,
+      "plan": 8521243.0
+    }
+  ],
+  "arriving_hub_items_not_in_plan": {
+    "n": 1038,
+    "revised_units": 349045,
+    "eta_dates": {
+      "2026-10-29": 255,
+      "2026-10-28": 243,
+      "2026-10-31": 229,
+      "2026-10-30": 214,
+      "2026-11-01": 97
+    },
+    "kestrel": 516
+  },
+  "plan_over_revised_arrivals_units": 3058452,
+  "firm_coverage": {
+    "stock_only": {
+      "all_firm": {
+        "lines": 11550,
+        "units_due": 493723,
+        "units_filled": 376936,
+        "unit_fill_pct": 76.35,
+        "lines_full": 7249,
+        "line_fill_pct": 62.76,
+        "units_short": 116787
+      },
+      "priority": {
+        "lines": 1130,
+        "units_due": 48689,
+        "units_filled": 37796,
+        "unit_fill_pct": 77.63,
+        "lines_full": 695,
+        "line_fill_pct": 61.5,
+        "units_short": 10893
+      },
+      "non_priority": {
+        "lines": 10420,
+        "units_due": 445034,
+        "units_filled": 339140,
+        "unit_fill_pct": 76.21,
+        "lines_full": 6554,
+        "line_fill_pct": 62.9,
+        "units_short": 105894
+      }
+    },
+    "plan_as_written_original_asn": {
+      "all_firm": {
+        "lines": 11550,
+        "units_due": 493723,
+        "units_filled": 415061,
+        "unit_fill_pct": 84.07,
+        "lines_full": 8620,
+        "line_fill_pct": 74.63,
+        "units_short": 78662
+      },
+      "priority": {
+        "lines": 1130,
+        "units_due": 48689,
+        "units_filled": 41053,
+        "unit_fill_pct": 84.32,
+        "lines_full": 825,
+        "line_fill_pct": 73.01,
+        "units_short": 7636
+      },
+      "non_priority": {
+        "lines": 10420,
+        "units_due": 445034,
+        "units_filled": 374008,
+        "unit_fill_pct": 84.04,
+        "lines_full": 7795,
+        "line_fill_pct": 74.81,
+        "units_short": 71026
+      }
+    },
+    "plan_scaled_to_revised_arrivals": {
+      "all_firm": {
+        "lines": 11550,
+        "units_due": 493723,
+        "units_filled": 414660,
+        "unit_fill_pct": 83.99,
+        "lines_full": 8592,
+        "line_fill_pct": 74.39,
+        "units_short": 79063
+      },
+      "priority": {
+        "lines": 1130,
+        "units_due": 48689,
+        "units_filled": 41051,
+        "unit_fill_pct": 84.31,
+        "lines_full": 824,
+        "line_fill_pct": 72.92,
+        "units_short": 7638
+      },
+      "non_priority": {
+        "lines": 10420,
+        "units_due": 445034,
+        "units_filled": 373609,
+        "unit_fill_pct": 83.95,
+        "lines_full": 7768,
+        "line_fill_pct": 74.55,
+        "units_short": 71425
+      }
+    }
+  },
+  "firm_site_item_view": {
+    "site_items_with_firm_due": 11272,
+    "site_items_short_on_stock_alone": 4198,
+    "units_short_on_stock_alone": 116787,
+    "site_items_short_after_scaled_plan": 2888,
+    "units_short_after_scaled_plan": 79063,
+    "stock_short_site_items_receiving_any_plan_alloc": 1440
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "plan_original": 790601,
+      "plan_scaled": 790601
+    },
+    {
+      "family_cd": "CTRL",
+      "plan_original": 814181,
+      "plan_scaled": 814181
+    },
+    {
+      "family_cd": "DRIVE",
+      "plan_original": 779402,
+      "plan_scaled": 779402
+    },
+    {
+      "family_cd": "FRAME",
+      "plan_original": 4282833,
+      "plan_scaled": 2746035
+    },
+    {
+      "family_cd": "HUB",
+      "plan_original": 799234,
+      "plan_scaled": 799234
+    },
+    {
+      "family_cd": "MOUNT",
+      "plan_original": 821026,
+      "plan_scaled": 821026
+    },
+    {
+      "family_cd": "PANEL",
+      "plan_original": 805453,
+      "plan_scaled": 805453
+    },
+    {
+      "family_cd": "SENSOR",
+      "plan_original": 4238410,
+      "plan_scaled": 2716756
+    }
+  ]
+}

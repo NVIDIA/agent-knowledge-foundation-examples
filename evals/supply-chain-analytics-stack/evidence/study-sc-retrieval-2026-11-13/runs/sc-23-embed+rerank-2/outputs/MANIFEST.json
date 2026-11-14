@@ -1,0 +1,33 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "gpu_runtimes_used": false,
+  "note": "No GPU runtime is listed in RUNTIMES.md for this run; every tabular/ML/LP step is a CPU control.",
+  "files": {
+    "doc_embeddings.npz": "NVIDIA embed nemotron-3.5-embed-1b-nvfp4 (hosted)",
+    "doc_register.csv": "regex parse of embed+rerank retrieved docs; pandas 2.3.3, CPU control for cuDF",
+    "supplier_revisions.csv": "pandas 2.3.3, CPU control for cuDF",
+    "expedite_quotes.csv": "pandas 2.3.3, CPU control for cuDF",
+    "priority_accounts.csv": "pandas 2.3.3, CPU control for cuDF",
+    "s01_doc_retrieval.json": "NVIDIA embed + rerank (hosted); recorded inside",
+    "q1_*": "pandas 2.3.3, CPU control for cuDF",
+    "q2_*": "pandas 2.3.3, CPU control for cuDF",
+    "q3_*": "pandas 2.3.3, CPU control for cuDF",
+    "q4_forecast_*": "numpy closed-form least squares, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+    "q4_allocation_*": "scipy HiGHS LP, CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "lp_*": "LP arrays (A_ub, A_eq, c, b, bounds, integrality=0) exported for cuOpt; built with scipy/numpy on CPU",
+    "q5_*": "scipy HiGHS LP, CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "q6_*": "pandas 2.3.3, CPU control for cuDF",
+    "q4_breakdown_family_noticehub.csv": "pandas 2.3.3, CPU control for cuDF",
+    "timings.jsonl": "written by timed.py"
+  },
+  "scripts_timed": [
+    "scripts/s01_doc_retrieval.py",
+    "scripts/s02_inputs.py",
+    "scripts/s03_current_plan.py",
+    "scripts/s04_exposure.py",
+    "scripts/s05_forecast.py",
+    "scripts/s06_allocate.py",
+    "scripts/s07_scenarios.py",
+    "scripts/s08_recommend.py"
+  ]
+}

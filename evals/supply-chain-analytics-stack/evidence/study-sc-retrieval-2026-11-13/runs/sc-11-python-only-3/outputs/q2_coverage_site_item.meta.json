@@ -1,0 +1,20 @@
+{
+  "file": "q2_coverage_site_item.parquet",
+  "rows": 11224,
+  "columns": [
+    "site_id",
+    "item_id",
+    "firm_due",
+    "usable_ea",
+    "qty_alloc",
+    "alloc_current_rules",
+    "hub_id",
+    "hub_cd",
+    "item_cd",
+    "family_cd",
+    "covered_stock_only",
+    "covered_paper_plan",
+    "covered_current_rules"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

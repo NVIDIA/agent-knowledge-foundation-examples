@@ -1,4 +1,4 @@
-runs/
+/runs/
 .env
 gym/**/.venv/
 gym/**/data/*_metrics.json

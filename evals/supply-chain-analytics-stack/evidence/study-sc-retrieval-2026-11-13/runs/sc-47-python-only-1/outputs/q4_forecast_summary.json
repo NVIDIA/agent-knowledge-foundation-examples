@@ -1,0 +1,183 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "ml_backend": "scikit-learn 1.7.2 Ridge, CPU control for cuML",
+  "history": {
+    "weeks_loaded": "2025-04-07..2026-10-19",
+    "site_items": 299662,
+    "missing_cells": 0
+  },
+  "pattern": "weekly total rises ~1.5%/wk then drops ~15% every 13 weeks (quarter start); next drop in week of 2026-10-26",
+  "weekly_totals_recent": {
+    "2026-07-20": 25213581,
+    "2026-07-27": 21677363,
+    "2026-08-03": 22027689,
+    "2026-08-10": 22358281,
+    "2026-08-17": 22716728,
+    "2026-08-24": 23065403,
+    "2026-08-31": 23401276,
+    "2026-09-07": 23749226,
+    "2026-09-14": 24093920,
+    "2026-09-21": 24429652,
+    "2026-09-28": 24780220,
+    "2026-10-05": 25129990,
+    "2026-10-12": 25472311,
+    "2026-10-19": 25808837
+  },
+  "split": {
+    "train_origins": [
+      "2025-10-20",
+      "2026-01-19",
+      "2026-04-20"
+    ],
+    "test_origin": "2026-07-20",
+    "horizons": [
+      1,
+      2
+    ],
+    "note": "temporal split; test targets 2026-07-27/08-03 are the same cycle phase as 2026-10-26/11-02"
+  },
+  "holdout_eval": [
+    {
+      "horizon": 1,
+      "target_week": "2026-07-27",
+      "method": "naive_last",
+      "wape": 0.2042,
+      "bias": 0.1631,
+      "total_actual": 21677363,
+      "total_pred": 25213581
+    },
+    {
+      "horizon": 1,
+      "target_week": "2026-07-27",
+      "method": "seasonal_naive_13",
+      "wape": 0.1595,
+      "bias": -0.028,
+      "total_actual": 21677363,
+      "total_pred": 21071098
+    },
+    {
+      "horizon": 1,
+      "target_week": "2026-07-27",
+      "method": "seasonal_naive_13_drift",
+      "wape": 0.1628,
+      "bias": -0.0004,
+      "total_actual": 21677363,
+      "total_pred": 21668670
+    },
+    {
+      "horizon": 1,
+      "target_week": "2026-07-27",
+      "method": "ridge_seasonal_lags",
+      "wape": 0.1187,
+      "bias": -0.004,
+      "total_actual": 21677363,
+      "total_pred": 21590477
+    },
+    {
+      "horizon": 2,
+      "target_week": "2026-08-03",
+      "method": "naive_last",
+      "wape": 0.1918,
+      "bias": 0.1446,
+      "total_actual": 22027689,
+      "total_pred": 25213581
+    },
+    {
+      "horizon": 2,
+      "target_week": "2026-08-03",
+      "method": "seasonal_naive_13",
+      "wape": 0.1569,
+      "bias": -0.0274,
+      "total_actual": 22027689,
+      "total_pred": 21424628
+    },
+    {
+      "horizon": 2,
+      "target_week": "2026-08-03",
+      "method": "seasonal_naive_13_drift",
+      "wape": 0.1603,
+      "bias": -0.0002,
+      "total_actual": 22027689,
+      "total_pred": 22022200
+    },
+    {
+      "horizon": 2,
+      "target_week": "2026-08-03",
+      "method": "ridge_seasonal_lags",
+      "wape": 0.1164,
+      "bias": -0.0031,
+      "total_actual": 22027689,
+      "total_pred": 21959487
+    }
+  ],
+  "holdout_cohort_h2": [
+    {
+      "family_cd": "CABLE",
+      "wape_ridge": 0.116,
+      "wape_snaive_drift": 0.1605,
+      "wape_naive_last": 0.1914
+    },
+    {
+      "family_cd": "CTRL",
+      "wape_ridge": 0.1155,
+      "wape_snaive_drift": 0.1589,
+      "wape_naive_last": 0.1898
+    },
+    {
+      "family_cd": "DRIVE",
+      "wape_ridge": 0.1161,
+      "wape_snaive_drift": 0.1597,
+      "wape_naive_last": 0.1917
+    },
+    {
+      "family_cd": "FRAME",
+      "wape_ridge": 0.1167,
+      "wape_snaive_drift": 0.16,
+      "wape_naive_last": 0.1928
+    },
+    {
+      "family_cd": "HUB",
+      "wape_ridge": 0.1165,
+      "wape_snaive_drift": 0.161,
+      "wape_naive_last": 0.1932
+    },
+    {
+      "family_cd": "MOUNT",
+      "wape_ridge": 0.117,
+      "wape_snaive_drift": 0.161,
+      "wape_naive_last": 0.1923
+    },
+    {
+      "family_cd": "PANEL",
+      "wape_ridge": 0.117,
+      "wape_snaive_drift": 0.1604,
+      "wape_naive_last": 0.1908
+    },
+    {
+      "family_cd": "SENSOR",
+      "wape_ridge": 0.1168,
+      "wape_snaive_drift": 0.1612,
+      "wape_naive_last": 0.1922
+    }
+  ],
+  "ridge_coef_h2": {
+    "lag13_target": -0.0095,
+    "lag26_target": -0.0078,
+    "last": 0.0098,
+    "last_minus13": 0.0115,
+    "mean13": 0.9689,
+    "mean13_prev": -0.0237
+  },
+  "interval": {
+    "p10_rel": -0.2324,
+    "p90_rel": 0.1805,
+    "note": "row-level empirical band from holdout residual ratios; summed bands are descriptive only"
+  },
+  "forecast_2026_11_02": {
+    "model_total": 22526741,
+    "snaive_drift_total": 22624948,
+    "BASE_total": 26976457,
+    "fallback_rows": 0,
+    "BASE_over_model_pct": 19.8
+  }
+}

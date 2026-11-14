@@ -1,0 +1,319 @@
+{
+  "status": "PROPOSED_FOR_REVIEW",
+  "allocation_file": "outputs/q6_allocation_proposed.csv",
+  "by_hub_family": {
+    "HUB-CE-06": {
+      "CABLE": 19844,
+      "CTRL": 28103,
+      "DRIVE": 22780,
+      "FRAME": 135428,
+      "HUB": 27296,
+      "MOUNT": 27799,
+      "PANEL": 23804,
+      "SENSOR": 131172
+    },
+    "HUB-CE-12": {
+      "CABLE": 30414,
+      "CTRL": 30667,
+      "DRIVE": 24626,
+      "FRAME": 131168,
+      "HUB": 31040,
+      "MOUNT": 33285,
+      "PANEL": 30104,
+      "SENSOR": 134891
+    },
+    "HUB-CE-18": {
+      "CABLE": 22073,
+      "CTRL": 25961,
+      "DRIVE": 21420,
+      "FRAME": 178874,
+      "HUB": 25308,
+      "MOUNT": 26818,
+      "PANEL": 25188,
+      "SENSOR": 178704
+    },
+    "HUB-CE-24": {
+      "CABLE": 24034,
+      "CTRL": 30160,
+      "DRIVE": 25090,
+      "FRAME": 26758,
+      "HUB": 24378,
+      "MOUNT": 29350,
+      "PANEL": 27338,
+      "SENSOR": 32317
+    },
+    "HUB-CE-30": {
+      "CABLE": 23752,
+      "CTRL": 25116,
+      "DRIVE": 24107,
+      "FRAME": 28670,
+      "HUB": 27907,
+      "MOUNT": 28474,
+      "PANEL": 27326,
+      "SENSOR": 29218
+    },
+    "HUB-MW-03": {
+      "CABLE": 30157,
+      "CTRL": 30214,
+      "DRIVE": 24770,
+      "FRAME": 133942,
+      "HUB": 25496,
+      "MOUNT": 27039,
+      "PANEL": 19776,
+      "SENSOR": 129847
+    },
+    "HUB-MW-09": {
+      "CABLE": 20665,
+      "CTRL": 25603,
+      "DRIVE": 25400,
+      "FRAME": 132356,
+      "HUB": 21650,
+      "MOUNT": 27440,
+      "PANEL": 29358,
+      "SENSOR": 130100
+    },
+    "HUB-MW-15": {
+      "CABLE": 28016,
+      "CTRL": 25320,
+      "DRIVE": 26938,
+      "FRAME": 130595,
+      "HUB": 22354,
+      "MOUNT": 24665,
+      "PANEL": 23796,
+      "SENSOR": 131143
+    },
+    "HUB-MW-21": {
+      "CABLE": 24538,
+      "CTRL": 22172,
+      "DRIVE": 28629,
+      "FRAME": 25311,
+      "HUB": 28096,
+      "MOUNT": 22478,
+      "PANEL": 33330,
+      "SENSOR": 26551
+    },
+    "HUB-MW-27": {
+      "CABLE": 23281,
+      "CTRL": 28442,
+      "DRIVE": 29765,
+      "FRAME": 26651,
+      "HUB": 27235,
+      "MOUNT": 26096,
+      "PANEL": 31519,
+      "SENSOR": 19536
+    },
+    "HUB-NE-01": {
+      "CABLE": 24283,
+      "CTRL": 27034,
+      "DRIVE": 31501,
+      "FRAME": 129740,
+      "HUB": 31187,
+      "MOUNT": 23586,
+      "PANEL": 27840,
+      "SENSOR": 130403
+    },
+    "HUB-NE-07": {
+      "CABLE": 28298,
+      "CTRL": 23649,
+      "DRIVE": 27276,
+      "FRAME": 129518,
+      "HUB": 22764,
+      "MOUNT": 32281,
+      "PANEL": 26692,
+      "SENSOR": 128027
+    },
+    "HUB-NE-13": {
+      "CABLE": 21341,
+      "CTRL": 24863,
+      "DRIVE": 22104,
+      "FRAME": 130220,
+      "HUB": 23436,
+      "MOUNT": 33827,
+      "PANEL": 27514,
+      "SENSOR": 129520
+    },
+    "HUB-NE-19": {
+      "CABLE": 22398,
+      "CTRL": 29816,
+      "DRIVE": 21254,
+      "FRAME": 28149,
+      "HUB": 24845,
+      "MOUNT": 24608,
+      "PANEL": 28217,
+      "SENSOR": 27903
+    },
+    "HUB-NE-25": {
+      "CABLE": 27647,
+      "CTRL": 31841,
+      "DRIVE": 23614,
+      "FRAME": 21265,
+      "HUB": 23127,
+      "MOUNT": 31300,
+      "PANEL": 25710,
+      "SENSOR": 30883
+    },
+    "HUB-NW-05": {
+      "CABLE": 30660,
+      "CTRL": 28238,
+      "DRIVE": 28114,
+      "FRAME": 128478,
+      "HUB": 25783,
+      "MOUNT": 23379,
+      "PANEL": 29225,
+      "SENSOR": 129634
+    },
+    "HUB-NW-11": {
+      "CABLE": 26744,
+      "CTRL": 25520,
+      "DRIVE": 24891,
+      "FRAME": 131659,
+      "HUB": 28376,
+      "MOUNT": 24145,
+      "PANEL": 22693,
+      "SENSOR": 128385
+    },
+    "HUB-NW-17": {
+      "CABLE": 24341,
+      "CTRL": 29125,
+      "DRIVE": 26591,
+      "FRAME": 133059,
+      "HUB": 32287,
+      "MOUNT": 30813,
+      "PANEL": 26594,
+      "SENSOR": 129047
+    },
+    "HUB-NW-23": {
+      "CABLE": 24432,
+      "CTRL": 22867,
+      "DRIVE": 24607,
+      "FRAME": 26698,
+      "HUB": 28389,
+      "MOUNT": 26571,
+      "PANEL": 27668,
+      "SENSOR": 25685
+    },
+    "HUB-NW-29": {
+      "CABLE": 27800,
+      "CTRL": 22321,
+      "DRIVE": 20627,
+      "FRAME": 26152,
+      "HUB": 25567,
+      "MOUNT": 29179,
+      "PANEL": 24281,
+      "SENSOR": 26272
+    },
+    "HUB-SE-02": {
+      "CABLE": 27668,
+      "CTRL": 21123,
+      "DRIVE": 26787,
+      "FRAME": 129167,
+      "HUB": 29629,
+      "MOUNT": 27042,
+      "PANEL": 23883,
+      "SENSOR": 127267
+    },
+    "HUB-SE-08": {
+      "CABLE": 27965,
+      "CTRL": 29408,
+      "DRIVE": 30023,
+      "FRAME": 133396,
+      "HUB": 24640,
+      "MOUNT": 25625,
+      "PANEL": 25744,
+      "SENSOR": 129553
+    },
+    "HUB-SE-14": {
+      "CABLE": 29699,
+      "CTRL": 29945,
+      "DRIVE": 28286,
+      "FRAME": 129885,
+      "HUB": 24459,
+      "MOUNT": 28183,
+      "PANEL": 28383,
+      "SENSOR": 133974
+    },
+    "HUB-SE-20": {
+      "CABLE": 28270,
+      "CTRL": 30744,
+      "DRIVE": 25505,
+      "FRAME": 32664,
+      "HUB": 29471,
+      "MOUNT": 25147,
+      "PANEL": 28029,
+      "SENSOR": 22811
+    },
+    "HUB-SE-26": {
+      "CABLE": 27169,
+      "CTRL": 24960,
+      "DRIVE": 29879,
+      "FRAME": 31668,
+      "HUB": 25074,
+      "MOUNT": 25696,
+      "PANEL": 28469,
+      "SENSOR": 27947
+    },
+    "HUB-SW-04": {
+      "CABLE": 27841,
+      "CTRL": 28199,
+      "DRIVE": 26986,
+      "FRAME": 134269,
+      "HUB": 22405,
+      "MOUNT": 26170,
+      "PANEL": 27802,
+      "SENSOR": 131199
+    },
+    "HUB-SW-10": {
+      "CABLE": 30246,
+      "CTRL": 29315,
+      "DRIVE": 25051,
+      "FRAME": 131613,
+      "HUB": 28061,
+      "MOUNT": 28310,
+      "PANEL": 25476,
+      "SENSOR": 131015
+    },
+    "HUB-SW-16": {
+      "CABLE": 32428,
+      "CTRL": 30829,
+      "DRIVE": 28761,
+      "FRAME": 133624,
+      "HUB": 30675,
+      "MOUNT": 29438,
+      "PANEL": 28092,
+      "SENSOR": 130276
+    },
+    "HUB-SW-22": {
+      "CABLE": 29202,
+      "CTRL": 26080,
+      "DRIVE": 27186,
+      "FRAME": 23956,
+      "HUB": 31708,
+      "MOUNT": 28553,
+      "PANEL": 27229,
+      "SENSOR": 27726
+    },
+    "HUB-SW-28": {
+      "CABLE": 25395,
+      "CTRL": 26546,
+      "DRIVE": 26834,
+      "FRAME": 31102,
+      "HUB": 26591,
+      "MOUNT": 23729,
+      "PANEL": 24373,
+      "SENSOR": 25750
+    }
+  },
+  "pending_confirmations": [
+    "Kestrel (KCL-2026-118-R1, 2026-10-25): confirm HUB-CE-18 partial recovery quantities (80%) will ship; if not, S1 applies (proposal unchanged for firm/priority orders)",
+    "Kestrel: confirm 2,031 frame/sensor ASNs at 12 hubs (HUB-*-19..30 group) not listed in KCL-2026-118 are unaffected (S2 stress shows firm/priority cover unchanged under the proposed rule)",
+    "Kestrel: confirm ETAs; a 2-day slip (S3) removes ~1.5M arriving units and adds ~5.5k firm units short",
+    "Cobalt Supply 2 frame expedite (DOC-02556, 344 units @ USD 18, valid to 2026-11-05): needs supplier qualification (not in sourcing table for FRAME), item-level mix and delivery hubs before any purchase decision",
+    "Ember Supply 4 drive expedite (DOC-05578, 749 units @ USD 31, valid to 2026-11-05): drive is not affected by the Kestrel cut; optional for structural drive shortfalls; Ember is not in the sourcing table; needs approval",
+    "Delta Industries 3 sensor quote (DOC-00109) expired 2026-10-25: request a re-quote if sensor expedite is wanted",
+    "Hold-at-hub: 349,045 arriving units at 1038 hub-items with no site demand, forecast or plan line: confirm disposition (cross-hub transfer needs lane data)",
+    "Priority firm orders with no arriving supply at their hub (structural): confirm cross-hub transfer or customer communication with Commercial Contracts",
+    "Hub-to-site transit times are not in the data: confirm allocated arrivals reach sites by 2026-11-02",
+    "Harbor Retail 3322 amendment is effective 2026-12-02, so treated as standard for this need-by date: confirm",
+    "Planner review of forecast for wk 2026-11-02 (quarter-start step; model biased about +6% on past step weeks)"
+  ]
+}

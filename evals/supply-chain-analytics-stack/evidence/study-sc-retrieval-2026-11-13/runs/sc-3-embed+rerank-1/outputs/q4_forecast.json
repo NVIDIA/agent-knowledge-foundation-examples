@@ -1,0 +1,276 @@
+{
+  "backend": "scikit-learn 1.7.2 HistGradientBoostingRegressor, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+  "history": {
+    "site_items": 300074,
+    "weeks": 104,
+    "first_week": "2024-10-28",
+    "last_week": "2026-10-19",
+    "missing_cells": 0,
+    "site_items_intermittent_gt25pct_zero": 3867
+  },
+  "split": {
+    "train_origins_weeks": [
+      "2026-01-19",
+      "2026-06-29"
+    ],
+    "train_rows": 480000,
+    "test_origins": [
+      "2026-07-13",
+      "2026-08-10",
+      "2026-09-07",
+      "2026-10-05"
+    ],
+    "horizon_weeks": 2,
+    "leakage_guard": "features use weeks <= origin only; test targets never in training"
+  },
+  "backtest": [
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "naive_last",
+      "wape": 0.19525283575057983,
+      "bias_pct": 14.770732879638672
+    },
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "ma4",
+      "wape": 0.15901875495910645,
+      "bias_pct": 12.364578247070312
+    },
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "ma13",
+      "wape": 0.1270579695701599,
+      "bias_pct": 6.582395076751709
+    },
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "seasonal_naive",
+      "wape": 0.23826028406620026,
+      "bias_pct": -10.87813663482666
+    },
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "seasonal_x_growth",
+      "wape": 0.16552288830280304,
+      "bias_pct": 0.33643245697021484
+    },
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "linear_trend13",
+      "wape": 0.17774637043476105,
+      "bias_pct": 14.576496124267578
+    },
+    {
+      "origin_week": "2026-07-13",
+      "target_week": "2026-07-27",
+      "method": "hgb_global",
+      "wape": 0.16870938123042875,
+      "bias_pct": 14.70101842832924
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "naive_last",
+      "wape": 0.14484260976314545,
+      "bias_pct": -2.9577324390411377
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "ma4",
+      "wape": 0.11407679319381714,
+      "bias_pct": -0.9849913716316223
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "ma13",
+      "wape": 0.10879278928041458,
+      "bias_pct": 1.035653829574585
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "seasonal_naive",
+      "wape": 0.22499357163906097,
+      "bias_pct": -10.232627868652344
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "seasonal_x_growth",
+      "wape": 0.15635016560554504,
+      "bias_pct": 0.7436397671699524
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "linear_trend13",
+      "wape": 0.12185131758451462,
+      "bias_pct": 1.8986684083938599
+    },
+    {
+      "origin_week": "2026-08-10",
+      "target_week": "2026-08-24",
+      "method": "hgb_global",
+      "wape": 0.12605025250726914,
+      "bias_pct": 8.259576156943233
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "naive_last",
+      "wape": 0.13664743304252625,
+      "bias_pct": -2.810993194580078
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "ma4",
+      "wape": 0.11391022801399231,
+      "bias_pct": -4.930832386016846
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "ma13",
+      "wape": 0.10644052922725677,
+      "bias_pct": -3.9371137619018555
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "seasonal_naive",
+      "wape": 0.21154116094112396,
+      "bias_pct": -9.661523818969727
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "seasonal_x_growth",
+      "wape": 0.14777812361717224,
+      "bias_pct": 1.0854474306106567
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "linear_trend13",
+      "wape": 0.12832410633563995,
+      "bias_pct": -7.326455593109131
+    },
+    {
+      "origin_week": "2026-09-07",
+      "target_week": "2026-09-21",
+      "method": "hgb_global",
+      "wape": 0.10290311575337924,
+      "bias_pct": 3.1715209791996632
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "naive_last",
+      "wape": 0.1288762092590332,
+      "bias_pct": -2.6652536392211914
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "ma4",
+      "wape": 0.1080140471458435,
+      "bias_pct": -4.681690692901611
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "ma13",
+      "wape": 0.11822009086608887,
+      "bias_pct": -8.373805046081543
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "seasonal_naive",
+      "wape": 0.20019041001796722,
+      "bias_pct": -9.202266693115234
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "seasonal_x_growth",
+      "wape": 0.14050933718681335,
+      "bias_pct": 1.2972151041030884
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "linear_trend13",
+      "wape": 0.1148492842912674,
+      "bias_pct": -4.971984386444092
+    },
+    {
+      "origin_week": "2026-10-05",
+      "target_week": "2026-10-19",
+      "method": "hgb_global",
+      "wape": 0.09495532291729607,
+      "bias_pct": -1.4005734215030965
+    }
+  ],
+  "backtest_mean": [
+    {
+      "method": "ma13",
+      "wape": 0.11512784473598003,
+      "bias_pct": -1.1732174754142761
+    },
+    {
+      "method": "hgb_global",
+      "wape": 0.1231545181020933,
+      "bias_pct": 6.18288553574226
+    },
+    {
+      "method": "ma4",
+      "wape": 0.12375495582818985,
+      "bias_pct": 0.4417659491300583
+    },
+    {
+      "method": "linear_trend13",
+      "wape": 0.13569276966154575,
+      "bias_pct": 1.0441811382770538
+    },
+    {
+      "method": "naive_last",
+      "wape": 0.15140477195382118,
+      "bias_pct": 1.5841884016990662
+    },
+    {
+      "method": "seasonal_x_growth",
+      "wape": 0.15254012867808342,
+      "bias_pct": 0.8656836897134781
+    },
+    {
+      "method": "seasonal_naive",
+      "wape": 0.2187463566660881,
+      "bias_pct": -9.993638753890991
+    }
+  ],
+  "selected_method": "ma13",
+  "p80_additive_residual": 9.615386962890625,
+  "forecast_total_point": 23756952.0,
+  "forecast_total_p80_rowsum": 26642296.0,
+  "p80_note": "row-level P80 sums are descriptive; aggregate coverage not established",
+  "base_advisory": {
+    "total": 27028108,
+    "corr_with_last_week_sales": 0.0019414523157164003,
+    "corr_ours_with_last_week": 0.9725089202841986,
+    "wape_vs_last_observed_week": 0.5729477138364503,
+    "min": 20,
+    "max": 160,
+    "verdict": "not supported by history (near-zero correlation with site-item sales); not used"
+  },
+  "last_week_actual_total": 25827636.0
+}

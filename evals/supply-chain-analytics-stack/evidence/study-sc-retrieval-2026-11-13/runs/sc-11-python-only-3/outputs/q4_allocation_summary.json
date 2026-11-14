@@ -1,0 +1,180 @@
+{
+  "solve": {
+    "tag": "q4_base",
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -44574671.93418606,
+    "n_vars": 639808,
+    "n_cons": 30803,
+    "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt",
+    "check_supply_ok": true,
+    "check_need_ok": true,
+    "units_allocated": 9319713,
+    "supply_units": 10547152.0
+  },
+  "comparison": [
+    {
+      "label": "stock only",
+      "p1_due": 46380.0,
+      "p1_short": 11129.0,
+      "firm_due": 489627.0,
+      "firm_short": 118026.0,
+      "fcst_wk1102": 22478081.92137903,
+      "fcst_short": 9364151.786207926,
+      "fcst_wk1109_1123": 69569208.85518181,
+      "fcst_wk1109_1123_short": 66477939.89828551,
+      "units_allocated": 0.0,
+      "p1_fill": 0.7600474342388961,
+      "firm_fill": 0.7589471168869364,
+      "fcst_fill_after_firm": 0.5834096601764927,
+      "fcst_wk1109_1123_fill": 0.04443444172739153,
+      "sites_firm_short": 1560,
+      "sites_p1_short": 269
+    },
+    {
+      "label": "current rules (REL v3 pro-rated)",
+      "p1_due": 46380.0,
+      "p1_short": 7407.0,
+      "firm_due": 489627.0,
+      "firm_short": 79564.0,
+      "fcst_wk1102": 22478081.92137903,
+      "fcst_short": 6713385.092749177,
+      "fcst_wk1109_1123": 69569208.85518181,
+      "fcst_wk1109_1123_short": 60872062.79900659,
+      "units_allocated": 10157474.0,
+      "p1_fill": 0.8402975420439844,
+      "firm_fill": 0.8375007914187739,
+      "fcst_fill_after_firm": 0.701336389989573,
+      "fcst_wk1109_1123_fill": 0.12501430157527837,
+      "sites_firm_short": 1379,
+      "sites_p1_short": 197
+    },
+    {
+      "label": "proposed (LP)",
+      "p1_due": 46380.0,
+      "p1_short": 7179.0,
+      "firm_due": 489627.0,
+      "firm_short": 76745.0,
+      "fcst_wk1102": 22478081.92137903,
+      "fcst_short": 6356464.640778601,
+      "fcst_wk1109_1123": 69569208.85518181,
+      "fcst_wk1109_1123_short": 60208294.01686184,
+      "units_allocated": 9319713.0,
+      "p1_fill": 0.8452134540750323,
+      "firm_fill": 0.8432582353505832,
+      "fcst_fill_after_firm": 0.7172149891164454,
+      "fcst_wk1109_1123_fill": 0.13455543037446416,
+      "sites_firm_short": 1339,
+      "sites_p1_short": 187
+    }
+  ],
+  "unallocated_supply_units": 1227439,
+  "alloc_rows": 87521,
+  "by_hub_family_total": 9319713,
+  "supply_by_hub_family_total": 10547152,
+  "remaining_firm_short_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_short": 11547.0,
+      "p1_short": 990.0
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_short": 11622.0,
+      "p1_short": 1445.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_short": 11593.0,
+      "p1_short": 1347.0
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_short": 4308.0,
+      "p1_short": 254.0
+    },
+    {
+      "family_cd": "HUB",
+      "firm_short": 12086.0,
+      "p1_short": 1391.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_short": 9820.0,
+      "p1_short": 943.0
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_short": 11405.0,
+      "p1_short": 587.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_short": 4364.0,
+      "p1_short": 222.0
+    }
+  ],
+  "amended_p1_orders": [
+    {
+      "so_id": 3369,
+      "line_no": 1,
+      "cust_nm": "Keystone Foods 963",
+      "site_id": 943,
+      "item_id": 640,
+      "qty_ord": 24,
+      "req_dt": "2026-11-02",
+      "usable_ea": 97,
+      "units": 40.0,
+      "p1_short": 0.0
+    },
+    {
+      "so_id": 3369,
+      "line_no": 2,
+      "cust_nm": "Keystone Foods 963",
+      "site_id": 943,
+      "item_id": 2429,
+      "qty_ord": 43,
+      "req_dt": "2026-10-24",
+      "usable_ea": 66,
+      "units": 0.0,
+      "p1_short": 0.0
+    },
+    {
+      "so_id": 3370,
+      "line_no": 1,
+      "cust_nm": "Keystone Foods 963",
+      "site_id": 943,
+      "item_id": 1403,
+      "qty_ord": 64,
+      "req_dt": "2026-10-30",
+      "usable_ea": 113,
+      "units": 0.0,
+      "p1_short": 0.0
+    },
+    {
+      "so_id": 8119,
+      "line_no": 1,
+      "cust_nm": "Harbor Foods 2323",
+      "site_id": 988,
+      "item_id": 2669,
+      "qty_ord": 80,
+      "req_dt": "2026-11-01",
+      "usable_ea": 84,
+      "units": 0.0,
+      "p1_short": 0.0
+    },
+    {
+      "so_id": 8119,
+      "line_no": 3,
+      "cust_nm": "Harbor Foods 2323",
+      "site_id": 988,
+      "item_id": 2406,
+      "qty_ord": 50,
+      "req_dt": "2026-10-29",
+      "usable_ea": 108,
+      "units": 0.0,
+      "p1_short": 0.0
+    }
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

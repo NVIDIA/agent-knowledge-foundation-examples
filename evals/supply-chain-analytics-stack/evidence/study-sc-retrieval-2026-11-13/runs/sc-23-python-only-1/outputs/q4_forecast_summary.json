@@ -1,0 +1,240 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2, CPU control for cuML",
+  "load_seconds": 20.3,
+  "series": 300261,
+  "weeks": [
+    "2024-10-28",
+    "2026-10-19"
+  ],
+  "aggregate_drop_weeks": [
+    "2025-01-27",
+    "2025-04-28",
+    "2025-07-28",
+    "2025-10-27",
+    "2026-01-26",
+    "2026-04-27",
+    "2026-07-27"
+  ],
+  "cycle_weeks": 13,
+  "split": {
+    "train_targets": "weeks 60-88 (2025-12-22..2026-07-06), 12k series/origin",
+    "embargo": "weeks 89-90",
+    "holdout_targets": "weeks 91-103 (2026-07-27..2026-10-19), 40k series, includes cycle-start week 2026-07-27"
+  },
+  "backtest_mean_by_method": [
+    {
+      "method": "mean_4wk",
+      "h": 1,
+      "wape": 0.1182,
+      "bias": -0.0027
+    },
+    {
+      "method": "mean_4wk",
+      "h": 2,
+      "wape": 0.1217,
+      "bias": -0.004
+    },
+    {
+      "method": "naive_last",
+      "h": 1,
+      "wape": 0.1427,
+      "bias": -0.0009
+    },
+    {
+      "method": "naive_last",
+      "h": 2,
+      "wape": 0.1466,
+      "bias": -0.002
+    },
+    {
+      "method": "random_forest",
+      "h": 1,
+      "wape": 0.1026,
+      "bias": 0.0005
+    },
+    {
+      "method": "random_forest",
+      "h": 2,
+      "wape": 0.103,
+      "bias": -0.002
+    },
+    {
+      "method": "ridge",
+      "h": 1,
+      "wape": 0.1054,
+      "bias": -0.0
+    },
+    {
+      "method": "ridge",
+      "h": 2,
+      "wape": 0.106,
+      "bias": 0.0004
+    },
+    {
+      "method": "seasonal_13_plus_drift",
+      "h": 1,
+      "wape": 0.1551,
+      "bias": -0.0002
+    },
+    {
+      "method": "seasonal_13_plus_drift",
+      "h": 2,
+      "wape": 0.1552,
+      "bias": -0.0003
+    },
+    {
+      "method": "seasonal_naive_13",
+      "h": 1,
+      "wape": 0.1459,
+      "bias": -0.0262
+    },
+    {
+      "method": "seasonal_naive_13",
+      "h": 2,
+      "wape": 0.1459,
+      "bias": -0.0262
+    }
+  ],
+  "backtest_cycle_start_week": [
+    {
+      "method": "mean_4wk",
+      "h": 1,
+      "wape": 0.1681,
+      "bias": 0.1389
+    },
+    {
+      "method": "mean_4wk",
+      "h": 2,
+      "wape": 0.1586,
+      "bias": 0.1228
+    },
+    {
+      "method": "naive_last",
+      "h": 1,
+      "wape": 0.2034,
+      "bias": 0.1622
+    },
+    {
+      "method": "naive_last",
+      "h": 2,
+      "wape": 0.1935,
+      "bias": 0.1457
+    },
+    {
+      "method": "random_forest",
+      "h": 1,
+      "wape": 0.1139,
+      "bias": 0.0041
+    },
+    {
+      "method": "random_forest",
+      "h": 2,
+      "wape": 0.1144,
+      "bias": 0.0012
+    },
+    {
+      "method": "ridge",
+      "h": 1,
+      "wape": 0.1241,
+      "bias": 0.0017
+    },
+    {
+      "method": "ridge",
+      "h": 2,
+      "wape": 0.1245,
+      "bias": 0.0002
+    },
+    {
+      "method": "seasonal_13_plus_drift",
+      "h": 1,
+      "wape": 0.1693,
+      "bias": -0.0012
+    },
+    {
+      "method": "seasonal_13_plus_drift",
+      "h": 2,
+      "wape": 0.1693,
+      "bias": -0.0018
+    },
+    {
+      "method": "seasonal_naive_13",
+      "h": 1,
+      "wape": 0.1597,
+      "bias": -0.0285
+    },
+    {
+      "method": "seasonal_naive_13",
+      "h": 2,
+      "wape": 0.1597,
+      "bias": -0.0285
+    }
+  ],
+  "chosen": {
+    "h1": "random_forest",
+    "h2": "random_forest"
+  },
+  "comparison": {
+    "total_last_actual_2026_10_19": 25824364.0,
+    "total_same_cycle_week_last_year_2025_10_27": 19898428.0,
+    "our_wk1_2026_10_26": 22385528.0,
+    "our_wk2_2026_11_02": 22583703.4,
+    "base_2026_11_02": 27002907.0,
+    "base_vs_ours_wk2_pct": 19.6,
+    "wape_base_vs_ours_wk2": 0.632,
+    "unsupported_series": 8279,
+    "unsupported_base_1102": 746020.0,
+    "unsupported_our_wk2": 8635.0,
+    "unsupported_last4_actual": 4.178886413574219
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "fcst_wk1": 2812480.0,
+      "fcst_wk2": 2837107.0,
+      "base_1102": 3378572
+    },
+    {
+      "family_cd": "CTRL",
+      "fcst_wk1": 2791891.0,
+      "fcst_wk2": 2817183.0,
+      "base_1102": 3359037
+    },
+    {
+      "family_cd": "DRIVE",
+      "fcst_wk1": 2799864.0,
+      "fcst_wk2": 2824642.0,
+      "base_1102": 3382019
+    },
+    {
+      "family_cd": "FRAME",
+      "fcst_wk1": 2803560.0,
+      "fcst_wk2": 2828262.0,
+      "base_1102": 3367985
+    },
+    {
+      "family_cd": "HUB",
+      "fcst_wk1": 2786804.0,
+      "fcst_wk2": 2811671.0,
+      "base_1102": 3375961
+    },
+    {
+      "family_cd": "MOUNT",
+      "fcst_wk1": 2810406.0,
+      "fcst_wk2": 2835020.0,
+      "base_1102": 3386636
+    },
+    {
+      "family_cd": "PANEL",
+      "fcst_wk1": 2796152.0,
+      "fcst_wk2": 2821407.0,
+      "base_1102": 3395310
+    },
+    {
+      "family_cd": "SENSOR",
+      "fcst_wk1": 2784372.0,
+      "fcst_wk2": 2808413.0,
+      "base_1102": 3357387
+    }
+  ],
+  "horizon_contract": "wk1 = 2026-10-26 (as-of to need-by); wk2 = 2026-11-02 (after need-by; pre-positioning only)"
+}

@@ -1,0 +1,5 @@
+{
+  "file": "q5_expedite_placement_S3_kestrel_at_40pct+expedite.csv",
+  "rows": 50,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

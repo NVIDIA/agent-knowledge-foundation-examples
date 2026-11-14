@@ -1,0 +1,40 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "residual_firm_short_units": 78180,
+ "residual_site_items": 2755,
+ "residual_with_late_asn_by_2026_11_07": 24892,
+ "residual_transfer_coverable_from_sibling_surplus": 42592,
+ "residual_by_family": {
+  "CABLE": 11988,
+  "CTRL": 11156,
+  "DRIVE": 11134,
+  "FRAME": 4363,
+  "HUB": 11387,
+  "MOUNT": 12242,
+  "PANEL": 11687,
+  "SENSOR": 4223
+ },
+ "dim_customer_tier_firm_due": [
+  {
+   "tier_cd": "P1",
+   "lines": 1212,
+   "units": 50671
+  },
+  {
+   "tier_cd": "P2",
+   "lines": 2266,
+   "units": 97285
+  },
+  {
+   "tier_cd": "STD",
+   "lines": 8102,
+   "units": 341935
+  }
+ ],
+ "contract_vs_master_tier": {
+  "1151": "STD",
+  "3683": "STD",
+  "4866": "STD",
+  "5694": "P2"
+ }
+}

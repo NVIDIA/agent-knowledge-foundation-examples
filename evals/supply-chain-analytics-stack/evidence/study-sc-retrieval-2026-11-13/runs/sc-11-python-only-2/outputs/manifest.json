@@ -1,0 +1,187 @@
+{
+  "lp_q4_base.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_allocation.json",
+    "sha256": "519bde22a95c9221"
+  },
+  "lp_q5_base.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "519bde22a95c9221"
+  },
+  "lp_q5_base_expedite.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "35ece0df931e0655"
+  },
+  "lp_q5_severe.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "f6955aa645accac8"
+  },
+  "lp_q5_severe_expedite.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "dcb430e8a42cae92"
+  },
+  "lp_q5_worse.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "8697e8b4ad7191ed"
+  },
+  "lp_q5_worse_expedite.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "594bc546256fa2de"
+  },
+  "lp_q6_sens_tierP1.npz": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q6_summary.json",
+    "sha256": "a3c7d21c639450c2"
+  },
+  "q1_asn_effective.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "0ef22e8f44b43f1b"
+  },
+  "q1_firm_due.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "4d1c7c531a43199b"
+  },
+  "q1_order_lines_classified.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "d6b5ca3652a89aa4"
+  },
+  "q1_priority_amendments.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "fcb43096fd7301f4"
+  },
+  "q1_quotes.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "e22c88b92ea36b46"
+  },
+  "q1_relevant_documents.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "ed0149feb3797768"
+  },
+  "q1_summary.json": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "ec5be3ccc8d990a8"
+  },
+  "q1_usable_stock.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q1_summary.json",
+    "sha256": "3de1fd11c423dc2f"
+  },
+  "q2_coverage_by_family.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q2_current_plan.json",
+    "sha256": "c5be963f3f93294f"
+  },
+  "q2_coverage_site_item.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q2_current_plan.json",
+    "sha256": "adbc5ff453c4cfe6"
+  },
+  "q2_current_plan.json": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q2_current_plan.json",
+    "sha256": "cf07e8b129a35f87"
+  },
+  "q2_current_rule_on_revised_supply.csv": {
+    "backend": "pandas 2.3.3, CPU control for cuDF",
+    "summary": "q2_current_plan.json",
+    "sha256": "93ed2c96f5269f0b"
+  },
+  "q3_by_hub.csv": {
+    "backend": "networkx 3.6.1, CPU control for cuGraph; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q3_exposure.json",
+    "sha256": "b26606d17ef89a63"
+  },
+  "q3_by_site.csv": {
+    "backend": "networkx 3.6.1, CPU control for cuGraph; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q3_exposure.json",
+    "sha256": "52b09e18d1860004"
+  },
+  "q3_exposure.json": {
+    "backend": "networkx 3.6.1, CPU control for cuGraph; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q3_exposure.json",
+    "sha256": "fe364c903d620a55"
+  },
+  "q3_short_by_hub_family.csv": {
+    "backend": "networkx 3.6.1, CPU control for cuGraph; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q3_exposure.json",
+    "sha256": "b6d1c9869c580f8e"
+  },
+  "q3_site_item_exposure.csv": {
+    "backend": "networkx 3.6.1, CPU control for cuGraph; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q3_exposure.json",
+    "sha256": "8d7deca8411be488"
+  },
+  "q4_alloc_by_hub_family.csv": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_allocation.json",
+    "sha256": "aad7446e658846bb"
+  },
+  "q4_allocation.json": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_allocation.json",
+    "sha256": "7442634057417a35"
+  },
+  "q4_backtest.csv": {
+    "backend": "scikit-learn 1.7.2, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_forecast.json",
+    "sha256": "9102a5d2f2b93ddf"
+  },
+  "q4_forecast.json": {
+    "backend": "scikit-learn 1.7.2, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_forecast.json",
+    "sha256": "d29700a79781e803"
+  },
+  "q4_forecast_2026-11-02.csv": {
+    "backend": "scikit-learn 1.7.2, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_forecast.json",
+    "sha256": "32c1d98ff7c643d7"
+  },
+  "q4_priority_customer_lines.csv": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_allocation.json",
+    "sha256": "97c83545e1562ef3"
+  },
+  "q4_proposed_allocation.csv": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_allocation.json",
+    "sha256": "f536184056d44f71"
+  },
+  "q4_proposed_allocation_detail.csv": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q4_allocation.json",
+    "sha256": "aaa3fe5e977c6eff"
+  },
+  "q5_expedite_placement.csv": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "d7437893acb51f73"
+  },
+  "q5_scenarios.csv": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "6f80d9e511792765"
+  },
+  "q5_scenarios.json": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q5_scenarios.json",
+    "sha256": "db84b5bededbbcc5"
+  },
+  "q6_summary.json": {
+    "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+    "summary": "q6_summary.json",
+    "sha256": "2cbbc43e0fa92a68"
+  }
+}

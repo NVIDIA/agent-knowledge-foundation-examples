@@ -1,0 +1,574 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "embed_model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+  "rerank_model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+  "endpoint": "https://inference-api.nvidia.com/v1",
+  "n_docs": 8012,
+  "embed_seconds": 290.6,
+  "queries": {
+    "supplier_revision": {
+      "query": "formal supplier notice revising shipment quantities for advance shipment notices",
+      "top": [
+        {
+          "doc": "DOC-07593",
+          "rerank_score": -1.247,
+          "cosine": 0.6115,
+          "margin_over_median": 2.245,
+          "title": "Formal notice KCL-2026-118: revised shipment quantities"
+        },
+        {
+          "doc": "DOC-07361",
+          "rerank_score": -2.14,
+          "cosine": 0.3629,
+          "margin_over_median": 1.353,
+          "title": "Correction KCL-2026-118-R1"
+        },
+        {
+          "doc": "DOC-07132",
+          "rerank_score": -3.401,
+          "cosine": 0.2372,
+          "margin_over_median": 0.091,
+          "title": "Packaging Spec Change #2766"
+        },
+        {
+          "doc": "DOC-00366",
+          "rerank_score": -3.406,
+          "cosine": 0.2377,
+          "margin_over_median": 0.086,
+          "title": "Packaging Spec Change #948"
+        },
+        {
+          "doc": "DOC-03657",
+          "rerank_score": -3.414,
+          "cosine": 0.2353,
+          "margin_over_median": 0.079,
+          "title": "Packaging Spec Change #4581"
+        },
+        {
+          "doc": "DOC-04978",
+          "rerank_score": -3.426,
+          "cosine": 0.2425,
+          "margin_over_median": 0.066,
+          "title": "Packaging Spec Change #6638"
+        },
+        {
+          "doc": "DOC-06938",
+          "rerank_score": -3.44,
+          "cosine": 0.2366,
+          "margin_over_median": 0.052,
+          "title": "Packaging Spec Change #6740"
+        },
+        {
+          "doc": "DOC-01530",
+          "rerank_score": -3.444,
+          "cosine": 0.2347,
+          "margin_over_median": 0.048,
+          "title": "Packaging Spec Change #7755"
+        }
+      ],
+      "pool_median_score": -3.492
+    },
+    "supplier_correction": {
+      "query": "supplier correction superseding an earlier revised shipment notice",
+      "top": [
+        {
+          "doc": "DOC-07361",
+          "rerank_score": -2.298,
+          "cosine": 0.3927,
+          "margin_over_median": 1.311,
+          "title": "Correction KCL-2026-118-R1"
+        },
+        {
+          "doc": "DOC-07593",
+          "rerank_score": -2.709,
+          "cosine": 0.4155,
+          "margin_over_median": 0.9,
+          "title": "Formal notice KCL-2026-118: revised shipment quantities"
+        },
+        {
+          "doc": "DOC-06434",
+          "rerank_score": -3.532,
+          "cosine": 0.2402,
+          "margin_over_median": 0.078,
+          "title": "Supplier Onboarding Checklist #4772"
+        },
+        {
+          "doc": "DOC-02377",
+          "rerank_score": -3.537,
+          "cosine": 0.2379,
+          "margin_over_median": 0.073,
+          "title": "Supplier Onboarding Checklist #1154"
+        },
+        {
+          "doc": "DOC-04650",
+          "rerank_score": -3.538,
+          "cosine": 0.2397,
+          "margin_over_median": 0.071,
+          "title": "Supplier Onboarding Checklist #2765"
+        },
+        {
+          "doc": "DOC-05841",
+          "rerank_score": -3.544,
+          "cosine": 0.2397,
+          "margin_over_median": 0.065,
+          "title": "Supplier Onboarding Checklist #4987"
+        },
+        {
+          "doc": "DOC-02290",
+          "rerank_score": -3.576,
+          "cosine": 0.2421,
+          "margin_over_median": 0.033,
+          "title": "Supplier Onboarding Checklist #4048"
+        },
+        {
+          "doc": "DOC-01679",
+          "rerank_score": -3.58,
+          "cosine": 0.2374,
+          "margin_over_median": 0.029,
+          "title": "Supplier Onboarding Checklist #7606"
+        }
+      ],
+      "pool_median_score": -3.609
+    },
+    "priority_contract": {
+      "query": "contract amendment designating a customer priority-one account fill firm orders first",
+      "top": [
+        {
+          "doc": "DOC-06846",
+          "rerank_score": -1.509,
+          "cosine": 0.5311,
+          "margin_over_median": 2.429,
+          "title": "Amendment: service terms for Harbor Foods 2323"
+        },
+        {
+          "doc": "DOC-05165",
+          "rerank_score": -1.515,
+          "cosine": 0.5354,
+          "margin_over_median": 2.423,
+          "title": "Amendment: service terms for Birch Retail 809"
+        },
+        {
+          "doc": "DOC-00701",
+          "rerank_score": -1.528,
+          "cosine": 0.5202,
+          "margin_over_median": 2.41,
+          "title": "Amendment: service terms for Keystone Foods 963"
+        },
+        {
+          "doc": "DOC-02689",
+          "rerank_score": -2.407,
+          "cosine": 0.4295,
+          "margin_over_median": 1.531,
+          "title": "Amendment: service terms for Lumen Energy 5297"
+        },
+        {
+          "doc": "DOC-07361",
+          "rerank_score": -3.724,
+          "cosine": 0.1294,
+          "margin_over_median": 0.214,
+          "title": "Correction KCL-2026-118-R1"
+        },
+        {
+          "doc": "DOC-05444",
+          "rerank_score": -3.769,
+          "cosine": 0.144,
+          "margin_over_median": 0.169,
+          "title": "SOP-114 Replenishment data definitions"
+        },
+        {
+          "doc": "DOC-07593",
+          "rerank_score": -3.807,
+          "cosine": 0.1087,
+          "margin_over_median": 0.131,
+          "title": "Formal notice KCL-2026-118: revised shipment quantities"
+        },
+        {
+          "doc": "DOC-03155",
+          "rerank_score": -3.904,
+          "cosine": 0.106,
+          "margin_over_median": 0.034,
+          "title": "Packaging Spec Change #5301"
+        }
+      ],
+      "pool_median_score": -3.938
+    },
+    "expedite_quote": {
+      "query": "expedite quotation price per unit delivered before need-by date validity",
+      "top": [
+        {
+          "doc": "DOC-04612",
+          "rerank_score": -1.9,
+          "cosine": 0.6352,
+          "margin_over_median": 2.227,
+          "title": "Expedite quotation for drive units"
+        },
+        {
+          "doc": "DOC-01695",
+          "rerank_score": -1.983,
+          "cosine": 0.6157,
+          "margin_over_median": 2.145,
+          "title": "Expedite quotation for sensor units"
+        },
+        {
+          "doc": "DOC-03113",
+          "rerank_score": -1.991,
+          "cosine": 0.5884,
+          "margin_over_median": 2.137,
+          "title": "Expedite quotation for frame units"
+        },
+        {
+          "doc": "DOC-00701",
+          "rerank_score": -3.777,
+          "cosine": 0.1551,
+          "margin_over_median": 0.351,
+          "title": "Amendment: service terms for Keystone Foods 963"
+        },
+        {
+          "doc": "DOC-07361",
+          "rerank_score": -3.842,
+          "cosine": 0.1573,
+          "margin_over_median": 0.286,
+          "title": "Correction KCL-2026-118-R1"
+        },
+        {
+          "doc": "DOC-06360",
+          "rerank_score": -3.854,
+          "cosine": 0.1572,
+          "margin_over_median": 0.274,
+          "title": "Re: next week volumes"
+        },
+        {
+          "doc": "DOC-07593",
+          "rerank_score": -3.887,
+          "cosine": 0.1854,
+          "margin_over_median": 0.24,
+          "title": "Formal notice KCL-2026-118: revised shipment quantities"
+        },
+        {
+          "doc": "DOC-05444",
+          "rerank_score": -4.051,
+          "cosine": 0.1823,
+          "margin_over_median": 0.076,
+          "title": "SOP-114 Replenishment data definitions"
+        }
+      ],
+      "pool_median_score": -4.128
+    },
+    "data_definitions": {
+      "query": "SOP definitions usable stock firm demand allocation plan status units of measure",
+      "top": [
+        {
+          "doc": "DOC-05444",
+          "rerank_score": -2.255,
+          "cosine": 0.634,
+          "margin_over_median": 1.82,
+          "title": "SOP-114 Replenishment data definitions"
+        },
+        {
+          "doc": "DOC-05680",
+          "rerank_score": -4.006,
+          "cosine": 0.1884,
+          "margin_over_median": 0.069,
+          "title": "Demand Review Minutes #4160"
+        },
+        {
+          "doc": "DOC-06943",
+          "rerank_score": -4.007,
+          "cosine": 0.19,
+          "margin_over_median": 0.068,
+          "title": "Demand Review Minutes #2070"
+        },
+        {
+          "doc": "DOC-00823",
+          "rerank_score": -4.016,
+          "cosine": 0.202,
+          "margin_over_median": 0.059,
+          "title": "Demand Review Minutes #6350"
+        },
+        {
+          "doc": "DOC-04700",
+          "rerank_score": -4.018,
+          "cosine": 0.191,
+          "margin_over_median": 0.057,
+          "title": "Demand Review Minutes #1965"
+        },
+        {
+          "doc": "DOC-05136",
+          "rerank_score": -4.02,
+          "cosine": 0.1876,
+          "margin_over_median": 0.055,
+          "title": "Demand Review Minutes #7668"
+        },
+        {
+          "doc": "DOC-05129",
+          "rerank_score": -4.026,
+          "cosine": 0.1872,
+          "margin_over_median": 0.048,
+          "title": "Demand Review Minutes #7931"
+        },
+        {
+          "doc": "DOC-04510",
+          "rerank_score": -4.03,
+          "cosine": 0.1874,
+          "margin_over_median": 0.045,
+          "title": "Demand Review Minutes #5403"
+        }
+      ],
+      "pool_median_score": -4.075
+    },
+    "informal_supply_signal": {
+      "query": "email heads up supplier short next week volumes",
+      "top": [
+        {
+          "doc": "DOC-06360",
+          "rerank_score": -1.911,
+          "cosine": 0.5513,
+          "margin_over_median": 1.581,
+          "title": "Re: next week volumes"
+        },
+        {
+          "doc": "DOC-06093",
+          "rerank_score": -3.43,
+          "cosine": 0.2769,
+          "margin_over_median": 0.061,
+          "title": "Supplier Onboarding Checklist #733"
+        },
+        {
+          "doc": "DOC-02799",
+          "rerank_score": -3.442,
+          "cosine": 0.2807,
+          "margin_over_median": 0.049,
+          "title": "Supplier Onboarding Checklist #4679"
+        },
+        {
+          "doc": "DOC-05248",
+          "rerank_score": -3.447,
+          "cosine": 0.2865,
+          "margin_over_median": 0.045,
+          "title": "Supplier Onboarding Checklist #71"
+        },
+        {
+          "doc": "DOC-07521",
+          "rerank_score": -3.449,
+          "cosine": 0.292,
+          "margin_over_median": 0.043,
+          "title": "Supplier Onboarding Checklist #4658"
+        },
+        {
+          "doc": "DOC-03328",
+          "rerank_score": -3.453,
+          "cosine": 0.291,
+          "margin_over_median": 0.038,
+          "title": "Supplier Onboarding Checklist #4628"
+        },
+        {
+          "doc": "DOC-05559",
+          "rerank_score": -3.454,
+          "cosine": 0.2765,
+          "margin_over_median": 0.038,
+          "title": "Supplier Onboarding Checklist #5472"
+        },
+        {
+          "doc": "DOC-06020",
+          "rerank_score": -3.46,
+          "cosine": 0.2762,
+          "margin_over_median": 0.031,
+          "title": "Supplier Onboarding Checklist #2444"
+        }
+      ],
+      "pool_median_score": -3.491
+    },
+    "logistics_notice": {
+      "query": "carrier or logistics notice about shipments, surcharges or delays",
+      "top": [
+        {
+          "doc": "DOC-07557",
+          "rerank_score": -2.364,
+          "cosine": 0.4667,
+          "margin_over_median": 0.603,
+          "title": "Fuel surcharge update"
+        },
+        {
+          "doc": "DOC-06108",
+          "rerank_score": -2.926,
+          "cosine": 0.2973,
+          "margin_over_median": 0.041,
+          "title": "Carrier Scorecard #4567"
+        },
+        {
+          "doc": "DOC-06755",
+          "rerank_score": -2.933,
+          "cosine": 0.3012,
+          "margin_over_median": 0.034,
+          "title": "Carrier Scorecard #767"
+        },
+        {
+          "doc": "DOC-04626",
+          "rerank_score": -2.935,
+          "cosine": 0.2986,
+          "margin_over_median": 0.032,
+          "title": "Carrier Scorecard #4519"
+        },
+        {
+          "doc": "DOC-00096",
+          "rerank_score": -2.937,
+          "cosine": 0.2983,
+          "margin_over_median": 0.029,
+          "title": "Carrier Scorecard #1595"
+        },
+        {
+          "doc": "DOC-08007",
+          "rerank_score": -2.945,
+          "cosine": 0.3004,
+          "margin_over_median": 0.022,
+          "title": "Carrier Scorecard #5856"
+        },
+        {
+          "doc": "DOC-05503",
+          "rerank_score": -2.95,
+          "cosine": 0.3143,
+          "margin_over_median": 0.016,
+          "title": "Carrier Scorecard #1197"
+        },
+        {
+          "doc": "DOC-04565",
+          "rerank_score": -2.951,
+          "cosine": 0.2979,
+          "margin_over_median": 0.016,
+          "title": "Carrier Scorecard #3990"
+        }
+      ],
+      "pool_median_score": -2.967
+    }
+  },
+  "retrieved_by_embed_rerank": [
+    "DOC-00701",
+    "DOC-01695",
+    "DOC-02689",
+    "DOC-03113",
+    "DOC-04612",
+    "DOC-05165",
+    "DOC-05444",
+    "DOC-06360",
+    "DOC-06846",
+    "DOC-07361",
+    "DOC-07593"
+  ],
+  "lexical_control_non_routine": [
+    "DOC-00701",
+    "DOC-01695",
+    "DOC-02689",
+    "DOC-03113",
+    "DOC-04612",
+    "DOC-05165",
+    "DOC-05444",
+    "DOC-06360",
+    "DOC-06846",
+    "DOC-07361",
+    "DOC-07557",
+    "DOC-07593"
+  ],
+  "missed_by_retrieval": [
+    "DOC-07557"
+  ],
+  "extra_from_retrieval": [],
+  "documents": [
+    {
+      "doc": "DOC-00701",
+      "title": "Amendment: service terms for Keystone Foods 963",
+      "from": "Commercial Contracts",
+      "date": "2026-10-12",
+      "body": "Effective 2026-10-24, Keystone Foods 963 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-01695",
+      "title": "Expedite quotation for sensor units",
+      "from": "Delta Industries 3 Sales",
+      "date": "2026-10-17",
+      "body": "We can expedite 622 sensor units at USD 40 per unit, delivered before the need-by date. This quotation is valid until 2026-10-25.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-02689",
+      "title": "Amendment: service terms for Lumen Energy 5297",
+      "from": "Commercial Contracts",
+      "date": "2026-10-23",
+      "body": "Effective 2026-12-02, Lumen Energy 5297 becomes a priority-one account.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-03113",
+      "title": "Expedite quotation for frame units",
+      "from": "Cobalt Manufacturing 2 Sales",
+      "date": "2026-10-18",
+      "body": "We can expedite 465 frame units at USD 18 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-04612",
+      "title": "Expedite quotation for drive units",
+      "from": "Ember Industries 4 Sales",
+      "date": "2026-10-23",
+      "body": "We can expedite 360 drive units at USD 18 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-05165",
+      "title": "Amendment: service terms for Birch Retail 809",
+      "from": "Commercial Contracts",
+      "date": "2026-10-21",
+      "body": "Effective 2026-10-24, Birch Retail 809 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-05444",
+      "title": "SOP-114 Replenishment data definitions",
+      "from": "Planning Excellence",
+      "date": "2026-04-09",
+      "body": "Usable stock means on-hand units with inventory status 10 only; status 20 (QA hold), 30 (quarantine) and 40 (in transit) are not usable. Some warehouse systems still report quantities in cases; convert to each using the item case quantity. Warehouse location codes (WH-...) map to planning sites through the site alias table. Firm demand means sales-order lines on headers with status R and order ty",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-06360",
+      "title": "Re: next week volumes",
+      "from": "j.ortiz@kestrel-components.example",
+      "date": "2026-10-22",
+      "body": "Heads up - looks like we will be short roughly a third on frames and sensors next week, details to follow from our planning team.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-06846",
+      "title": "Amendment: service terms for Harbor Foods 2323",
+      "from": "Commercial Contracts",
+      "date": "2026-10-07",
+      "body": "Effective 2026-10-24, Harbor Foods 2323 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-07361",
+      "title": "Correction KCL-2026-118-R1",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-25",
+      "body": "Correction to KCL-2026-118: partial recovery at the plant means shipments to HUB-CE-18 are revised again: All other revisions stand.",
+      "asn_lines": 750
+    },
+    {
+      "doc": "DOC-07557",
+      "title": "Fuel surcharge update",
+      "from": "Kestral Logistics",
+      "date": "2026-10-23",
+      "body": "Kestral Logistics freight surcharge rises 2% for all lanes from next month. No shipment quantities change.",
+      "asn_lines": 0
+    },
+    {
+      "doc": "DOC-07593",
+      "title": "Formal notice KCL-2026-118: revised shipment quantities",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-24",
+      "body": "Due to a die-casting outage, the following advance shipment notices are revised. Quantities are binding for planning.",
+      "asn_lines": 13500
+    }
+  ]
+}

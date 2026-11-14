@@ -1,0 +1,4 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rows": 25
+}

@@ -1,0 +1,161 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "arrive_by": "2026-11-01",
+  "stock": {
+    "usable_ea_total": 17586928,
+    "usable_by_family": {
+      "CABLE": 2191524,
+      "CTRL": 2200736,
+      "DRIVE": 2197536,
+      "FRAME": 2189765,
+      "HUB": 2181847,
+      "MOUNT": 2205127,
+      "PANEL": 2212015,
+      "SENSOR": 2208378
+    },
+    "unusable_ea_by_status": {
+      "20": 2364452,
+      "30": 941532,
+      "40": 1886609
+    },
+    "cs_rows_converted": 155420,
+    "snapshot_dates": [
+      "2026-10-26"
+    ]
+  },
+  "firm_due": {
+    "lines": 11401,
+    "units": 484401,
+    "by_priority_source": [
+      {
+        "priority_src": "contract amendment",
+        "lines": 7,
+        "units": 307,
+        "customers": 3
+      },
+      {
+        "priority_src": "dim_customer.tier_cd=P1",
+        "lines": 1145,
+        "units": 48545,
+        "customers": 432
+      },
+      {
+        "priority_src": "none",
+        "lines": 10249,
+        "units": 435549,
+        "customers": 3835
+      }
+    ],
+    "by_family": {
+      "CABLE": 61482,
+      "CTRL": 59827,
+      "DRIVE": 58955,
+      "FRAME": 62479,
+      "HUB": 58804,
+      "MOUNT": 61481,
+      "PANEL": 62589,
+      "SENSOR": 58784
+    },
+    "past_due_units_req_before_as_of": 132136,
+    "firm_units_with_no_arriving_supply_at_hub": 314750
+  },
+  "excluded_orders": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "lines": 979,
+      "units": 42575
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "lines": 4190,
+      "units": 178001
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "lines": 3159,
+      "units": 136603
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "lines": 12835,
+      "units": 546266
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "lines": 6375,
+      "units": 270949
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "lines": 25015,
+      "units": 1057594
+    }
+  ],
+  "priority_customers": {
+    "tier_P1": 593,
+    "added_by_amendment": [
+      "Lumen Energy 4430",
+      "Cobalt Energy 5442",
+      "Cobalt Retail 2005"
+    ],
+    "amendment_not_in_force": [
+      "Iris Health 5652"
+    ]
+  },
+  "supply": {
+    "asn_total_qty": 20459230,
+    "arriving_by_qty_asn": 13789005,
+    "arriving_by_qty_expected": 10639481,
+    "kestrel_arriving_qty_asn": 8763480,
+    "kestrel_arriving_qty_expected": 5613956
+  },
+  "revision_checks": {
+    "notice_rows": 13500,
+    "correction_rows": 750,
+    "notice_asn_missing_from_table": 0,
+    "notice_hub_or_item_mismatch": 0,
+    "notice_old_qty_mismatch": 0,
+    "notice_non_kestrel": 0,
+    "notice_ratio_mean": 0.5999998195541443,
+    "correction_ratio_mean_vs_asn": 0.8000243673733958,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "kestrel_arriving_asns_not_in_notice": 2040
+  },
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "forecast": "fcst_weekly model_cd=BASE only, weeks 2026-11-02..2026-11-23; advisory, no provenance/accuracy metadata"
+}

@@ -1,0 +1,32 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "priority_exceptions": 293,
+ "priority_short_units": 8512.0,
+ "transfer_could_cover": 261,
+ "transfer_could_cover_units": 7425.0,
+ "with_later_asn": 109,
+ "named_amendment_exceptions": [
+  {
+   "site_id": 534,
+   "item_id": 888,
+   "contract_amendment_cust": 137.0,
+   "prio": 33,
+   "usable_ea": 22,
+   "prio_short": 11.0,
+   "sibling_surplus": 8.0,
+   "next_eta": NaN,
+   "later_units": NaN
+  },
+  {
+   "site_id": 1225,
+   "item_id": 904,
+   "contract_amendment_cust": 2445.0,
+   "prio": 69,
+   "usable_ea": 1,
+   "prio_short": 68.0,
+   "sibling_surplus": 269.0,
+   "next_eta": NaN,
+   "later_units": NaN
+  }
+ ]
+}

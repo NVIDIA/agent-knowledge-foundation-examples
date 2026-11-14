@@ -1,0 +1,76 @@
+{
+  "backend": "numpy 2.5.2 closed-form least squares, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+  "history": {
+    "series": 300261,
+    "weeks": 104,
+    "first": "2024-10-28",
+    "last": "2026-10-19",
+    "complete": true
+  },
+  "backtest": {
+    "origins": [
+      "2026-06-22",
+      "2026-07-20",
+      "2026-08-17",
+      "2026-09-14"
+    ],
+    "horizons": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "window_weeks": 39,
+    "overall_wape": {
+      "ols_season": 0.1182,
+      "ols_trend": 0.1151,
+      "ma4": 0.1263,
+      "snaive13": 0.1443
+    },
+    "primary_model": "ols_trend",
+    "primary_rule": "single model with lowest WAPE on the held-out last origin",
+    "selection_honest_check": {
+      "selected_on": [
+        "2026-06-22",
+        "2026-07-20",
+        "2026-08-17"
+      ],
+      "scored_on": "2026-09-14",
+      "wape_selected": 0.1167,
+      "wape_single_model": {
+        "ols_season": 0.112,
+        "ols_trend": 0.1118,
+        "ma4": 0.1182,
+        "snaive13": 0.1367
+      }
+    },
+    "primary_wape_supported_series": 0.1139,
+    "ma4_wape_supported_series": 0.125
+  },
+  "supported_series": 289242,
+  "fallback_series": 11019,
+  "fallback_reason": "primary-model backtest WAPE > 0.35 (mostly intermittent / phasing-out series)",
+  "fallback_recent_zero_share_median": 0.154,
+  "forecast_totals": {
+    "2026-11-02": 24834687,
+    "2026-11-09": 24915385,
+    "2026-11-16": 24996084,
+    "2026-11-23": 25076782
+  },
+  "upside_p90_relative_uplift": 0.2034,
+  "base_forecast_check": {
+    "base_wk1_total": 27002907,
+    "corr_base_vs_last_week": -0.0023,
+    "corr_base_vs_our_forecast": -0.0032,
+    "base_over_our_wk1": 1.0873,
+    "verdict": "BASE (fcst_weekly, model_cd BASE) is uncorrelated with each series history; treated as advisory only, not used for allocation (no backtestable BASE vintages exist)"
+  },
+  "aggregate_last_weeks": {
+    "2026-09-14": 24090392,
+    "2026-09-21": 24454407,
+    "2026-09-28": 24787763,
+    "2026-10-05": 25129873,
+    "2026-10-12": 25487007,
+    "2026-10-19": 25824363
+  }
+}

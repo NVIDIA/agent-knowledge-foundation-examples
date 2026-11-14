@@ -1,0 +1,10 @@
+{"script": "scripts/q1_retrieve.py", "seconds": 453.856, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {"inference-api.nvidia.com": {"calls": 142, "seconds": 383.817}}, "python": "3.12.14", "finished": "2026-11-13T14:03:04-0800"}
+{"script": "scripts/q1_inputs.py", "seconds": 3.265, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:04:28-0800"}
+{"script": "scripts/q2_current_plan.py", "seconds": 1.806, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:06:03-0800"}
+{"script": "scripts/q3_exposure.py", "seconds": 15.257, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:06:44-0800"}
+{"script": "scripts/q4_forecast.py", "seconds": 13.83, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "sklearn": "1.7.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:08:14-0800"}
+{"script": "scripts/q4_allocate.py", "seconds": 5.809, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:09:24-0800"}
+{"script": "scripts/q5_scenarios.py", "seconds": 30.172, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:10:20-0800"}
+{"script": "scripts/q6_recommend.py", "seconds": 0.809, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:10:54-0800"}
+{"script": "scripts/manifest.py", "seconds": 0.318, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:11:09-0800"}
+{"script": "scripts/checkpoints_lookup.py", "seconds": 0.398, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:13:38-0800"}

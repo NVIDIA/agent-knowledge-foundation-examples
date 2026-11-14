@@ -1,0 +1,261 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipts_count_if_eta_on_or_before": "2026-11-01",
+  "documents": {
+    "total": 8012,
+    "routine_noise": 8000,
+    "decision_relevant": 12,
+    "routine_types": {
+      "It Maintenance Window": 865,
+      "Carrier Scorecard": 826,
+      "Returns Policy Reminder": 817,
+      "Cycle Count Results": 814,
+      "Quarterly Business Review Notes": 804,
+      "Packaging Spec Change": 789,
+      "Warehouse Safety Bulletin": 778,
+      "Demand Review Minutes": 778,
+      "Supplier Onboarding Checklist": 771,
+      "Holiday Staffing Plan": 758
+    }
+  },
+  "stock": {
+    "snapshot_dates": [
+      "2026-10-26"
+    ],
+    "by_status_uom": [
+      {
+        "inv_stat_cd": "10",
+        "uom_cd": "CS",
+        "rows": 99765,
+        "qty_raw": 551845,
+        "qty_ea": 5540610
+      },
+      {
+        "inv_stat_cd": "10",
+        "uom_cd": "EA",
+        "rows": 199207,
+        "qty_raw": 11957257,
+        "qty_ea": 11957257
+      },
+      {
+        "inv_stat_cd": "20",
+        "uom_cd": "CS",
+        "rows": 24946,
+        "qty_raw": 71850,
+        "qty_ea": 730356
+      },
+      {
+        "inv_stat_cd": "20",
+        "uom_cd": "EA",
+        "rows": 49663,
+        "qty_raw": 1613428,
+        "qty_ea": 1613428
+      },
+      {
+        "inv_stat_cd": "30",
+        "uom_cd": "CS",
+        "rows": 9889,
+        "qty_raw": 28613,
+        "qty_ea": 289944
+      },
+      {
+        "inv_stat_cd": "30",
+        "uom_cd": "EA",
+        "rows": 19924,
+        "qty_raw": 645154,
+        "qty_ea": 645154
+      },
+      {
+        "inv_stat_cd": "40",
+        "uom_cd": "CS",
+        "rows": 20088,
+        "qty_raw": 57974,
+        "qty_ea": 588534
+      },
+      {
+        "inv_stat_cd": "40",
+        "uom_cd": "EA",
+        "rows": 39748,
+        "qty_raw": 1295915,
+        "qty_ea": 1295915
+      }
+    ],
+    "usable_ea_total": 17497867,
+    "usable_site_items": 298972,
+    "case_rows_converted_status10": 99765
+  },
+  "orders": {
+    "buckets": [
+      {
+        "bucket": "cancelled",
+        "lines": 5201,
+        "units": 222285
+      },
+      {
+        "bucket": "firm_due",
+        "lines": 11503,
+        "units": 489627
+      },
+      {
+        "bucket": "firm_later",
+        "lines": 13815,
+        "units": 585956
+      },
+      {
+        "bucket": "internal_transfer_INT",
+        "lines": 9447,
+        "units": 403646
+      },
+      {
+        "bucket": "tentative_P",
+        "lines": 12670,
+        "units": 542024
+      }
+    ],
+    "firm_due_site_items": 11224,
+    "contract_priority_customers_in_force": [
+      963,
+      809,
+      2323
+    ],
+    "contract_priority_firm_due_lines": 5,
+    "contract_priority_firm_due_units": 261,
+    "dim_customer_tier_P1_firm_due_units": 46119
+  },
+  "supply": {
+    "asn_rows": 51851,
+    "asn_status": {
+      "OPEN": 51851
+    },
+    "units_original_all": 20537462,
+    "units_original_arriving": 13689289,
+    "units_effective_arriving": 10547152,
+    "kestrel_asn_rows": 17955,
+    "kestrel_rows_revised": 13500,
+    "kestrel_unrevised_rows": 4455,
+    "kestrel_unrevised_eta_range": [
+      "2026-10-28",
+      "2026-11-07"
+    ],
+    "kestrel_unrevised_arriving_by_need_by": 2027,
+    "kestrel_revised_eta_range": [
+      "2026-10-28",
+      "2026-10-31"
+    ],
+    "kestrel_arriving_original": 8734954,
+    "kestrel_arriving_effective": 5592817,
+    "arriving_by_family": {
+      "CABLE": {
+        "qty_ship": 807203,
+        "qty_effective": 807203,
+        "cut_units": 0
+      },
+      "CTRL": {
+        "qty_ship": 849411,
+        "qty_effective": 849411,
+        "cut_units": 0
+      },
+      "DRIVE": {
+        "qty_ship": 831073,
+        "qty_effective": 831073,
+        "cut_units": 0
+      },
+      "FRAME": {
+        "qty_ship": 4370721,
+        "qty_effective": 2800215,
+        "cut_units": 1570506
+      },
+      "HUB": {
+        "qty_ship": 798141,
+        "qty_effective": 798141,
+        "cut_units": 0
+      },
+      "MOUNT": {
+        "qty_ship": 843817,
+        "qty_effective": 843817,
+        "cut_units": 0
+      },
+      "PANEL": {
+        "qty_ship": 824690,
+        "qty_effective": 824690,
+        "cut_units": 0
+      },
+      "SENSOR": {
+        "qty_ship": 4364233,
+        "qty_effective": 2792602,
+        "cut_units": 1571631
+      }
+    }
+  },
+  "notice_checks": {
+    "notice_lines": 13500,
+    "notice_asn_not_in_db": 0,
+    "notice_hub_mismatch": 0,
+    "notice_item_mismatch": 0,
+    "notice_old_qty_mismatch_vs_asn_table": 0,
+    "notice_lines_not_kestrel": 0,
+    "notice_mean_cut_ratio": 0.6,
+    "correction_lines": 750,
+    "correction_asn_not_in_notice": 0,
+    "correction_asn_not_in_db": 0,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "correction_units_vs_notice": {
+      "notice": 270956,
+      "correction": 361280,
+      "original_asn": 451589
+    }
+  },
+  "quotes": [
+    {
+      "doc_id": "DOC-01695",
+      "sender": "Delta Industries 3 Sales",
+      "family_cd": "SENSOR",
+      "units": 622,
+      "usd_per_unit": 40.0,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false
+    },
+    {
+      "doc_id": "DOC-03113",
+      "sender": "Cobalt Manufacturing 2 Sales",
+      "family_cd": "FRAME",
+      "units": 465,
+      "usd_per_unit": 18.0,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc_id": "DOC-04612",
+      "sender": "Ember Industries 4 Sales",
+      "family_cd": "DRIVE",
+      "units": 360,
+      "usd_per_unit": 18.0,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    }
+  ],
+  "alloc_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rule": "tiered waterfall per hub-item: T1 priority firm net, T2 other firm net, T3 forecast (history-supported) net, T4 remainder pro-rata to forecast (else released plan qty)",
+  "supply_units": 10621733,
+  "allocated_units": 10272688,
+  "unallocated_units_at_hub": 349045,
+  "hub_items_without_candidate_site": 1038,
+  "allocation_rows": 99515,
+  "tier_units": {
+    "t1_prio_firm": 3365,
+    "t2_firm": 36493,
+    "t3_fcst": 3314245,
+    "t4_rest": 6918585
+  },
+  "tier_need": {
+    "t1_prio_firm": 3365,
+    "t2_firm": 36539,
+    "t3_fcst": 3560730
+  },
+  "proposed": {
+    "firm_units": 493723,
+    "firm_short": 76929,
+    "firm_fill": 0.8442,
+    "priority_units": 48689,
+    "priority_short": 7528,
+    "site_items_firm_short": 2763,
+    "sites_firm_short": 1314,
+    "fcst_units_supported": 23725814,
+    "fcst_cover_after_firm": 16749675,
+    "fcst_cover_rate": 0.706,
+    "allocated_units": 10272688
+  },
+  "current_rule_same_inputs": {
+    "firm_units": 493723,
+    "firm_short": 79063,
+    "firm_fill": 0.8399,
+    "priority_units": 48689,
+    "priority_short": 7638,
+    "site_items_firm_short": 2888,
+    "sites_firm_short": 1339,
+    "fcst_units_supported": 23725814,
+    "fcst_cover_after_firm": 16342476,
+    "fcst_cover_rate": 0.6888,
+    "allocated_units": 10272688
+  },
+  "priority_firm_net_unserved_units": 7528,
+  "priority_unserved_no_arriving_supply": 294,
+  "lp_check": {
+    "solver": "scipy 1.18.1 linprog HiGHS, CPU control for cuOpt LP",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "variables": 68504,
+    "constraints": 29864,
+    "objective_lp": -3404807245.0,
+    "objective_waterfall": -3404807245.0,
+    "relative_gap": 0.0,
+    "tier_units_lp": {
+      "t1_prio_firm": 3365.0,
+      "t2_firm": 36493.0,
+      "t3_fcst": 3314245.0
+    },
+    "tier_units_waterfall": {
+      "t1_prio_firm": 3365,
+      "t2_firm": 36493,
+      "t3_fcst": 3314245
+    },
+    "note": "LP is continuous; waterfall is integer with largest-remainder rounding, so gap <= rounding"
+  },
+  "units_moved_vs_current_rule_by_family": [
+    {
+      "family_cd": "CABLE",
+      "prop": 790601,
+      "cur": 790601,
+      "moved": 328326,
+      "moved_pct_of_prop": 0.2076
+    },
+    {
+      "family_cd": "CTRL",
+      "prop": 814181,
+      "cur": 814181,
+      "moved": 329976,
+      "moved_pct_of_prop": 0.2026
+    },
+    {
+      "family_cd": "DRIVE",
+      "prop": 779402,
+      "cur": 779402,
+      "moved": 310510,
+      "moved_pct_of_prop": 0.1992
+    },
+    {
+      "family_cd": "FRAME",
+      "prop": 2746035,
+      "cur": 2746035,
+      "moved": 1111760,
+      "moved_pct_of_prop": 0.2024
+    },
+    {
+      "family_cd": "HUB",
+      "prop": 799234,
+      "cur": 799234,
+      "moved": 328516,
+      "moved_pct_of_prop": 0.2055
+    },
+    {
+      "family_cd": "MOUNT",
+      "prop": 821026,
+      "cur": 821026,
+      "moved": 343754,
+      "moved_pct_of_prop": 0.2093
+    },
+    {
+      "family_cd": "PANEL",
+      "prop": 805453,
+      "cur": 805453,
+      "moved": 319662,
+      "moved_pct_of_prop": 0.1984
+    },
+    {
+      "family_cd": "SENSOR",
+      "prop": 2716756,
+      "cur": 2716756,
+      "moved": 1117302,
+      "moved_pct_of_prop": 0.2056
+    }
+  ]
+}

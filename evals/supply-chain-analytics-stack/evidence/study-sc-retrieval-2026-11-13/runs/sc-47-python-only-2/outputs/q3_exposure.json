@@ -1,0 +1,428 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "basis": "outputs/q2_site_item_coverage.csv (plan v3 REL equal-split rule applied to binding supply) + outputs/q1_expected_supply_asn.csv",
+  "shortfall_reasons": [
+    {
+      "reason": "equal_split_misallocates_(hub_supply_would_cover)",
+      "site_items": 104,
+      "short_units": 2111
+    },
+    {
+      "reason": "hub_supply_insufficient",
+      "site_items": 2,
+      "short_units": 108
+    },
+    {
+      "reason": "kestrel_cut_created_shortfall",
+      "site_items": 29,
+      "short_units": 351
+    },
+    {
+      "reason": "no_open_supply_for_hub_item",
+      "site_items": 1760,
+      "short_units": 50841
+    },
+    {
+      "reason": "supply_arrives_after_cutoff",
+      "site_items": 965,
+      "short_units": 26809
+    }
+  ],
+  "totals": {
+    "short_site_items": 2860,
+    "short_units": 80220,
+    "short_sites": 1342,
+    "kestrel_units_lost_vs_released_plan": 3059845,
+    "released_plan_units_to_site_items_with_zero_net_firm_need": 13130089
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "net_firm": 14212,
+      "short": 10925,
+      "cut_units": 0
+    },
+    {
+      "family_cd": "CTRL",
+      "net_firm": 16170,
+      "short": 12207,
+      "cut_units": 0
+    },
+    {
+      "family_cd": "DRIVE",
+      "net_firm": 14572,
+      "short": 11525,
+      "cut_units": 0
+    },
+    {
+      "family_cd": "FRAME",
+      "net_firm": 15162,
+      "short": 5248,
+      "cut_units": 1526928
+    },
+    {
+      "family_cd": "HUB",
+      "net_firm": 15295,
+      "short": 12135,
+      "cut_units": 0
+    },
+    {
+      "family_cd": "MOUNT",
+      "net_firm": 14641,
+      "short": 12086,
+      "cut_units": 0
+    },
+    {
+      "family_cd": "PANEL",
+      "net_firm": 15050,
+      "short": 12057,
+      "cut_units": 0
+    },
+    {
+      "family_cd": "SENSOR",
+      "net_firm": 14097,
+      "short": 4037,
+      "cut_units": 1532917
+    }
+  ],
+  "by_hub_top10_short": [
+    {
+      "hub_id": 22,
+      "hub_cd": "HUB-SW-22",
+      "net_firm": 4712,
+      "short": 3850,
+      "alloc_released": 199736,
+      "alloc_binding": 199736,
+      "cut_units": 0
+    },
+    {
+      "hub_id": 26,
+      "hub_cd": "HUB-SE-26",
+      "net_firm": 4726,
+      "short": 3799,
+      "alloc_released": 205756,
+      "alloc_binding": 205756,
+      "cut_units": 0
+    },
+    {
+      "hub_id": 21,
+      "hub_cd": "HUB-MW-21",
+      "net_firm": 4189,
+      "short": 3496,
+      "alloc_released": 205501,
+      "alloc_binding": 205501,
+      "cut_units": 0
+    },
+    {
+      "hub_id": 28,
+      "hub_cd": "HUB-SW-28",
+      "net_firm": 4020,
+      "short": 3210,
+      "alloc_released": 229758,
+      "alloc_binding": 229758,
+      "cut_units": 0
+    },
+    {
+      "hub_id": 29,
+      "hub_cd": "HUB-NW-29",
+      "net_firm": 3677,
+      "short": 3030,
+      "alloc_released": 211231,
+      "alloc_binding": 211231,
+      "cut_units": 0
+    },
+    {
+      "hub_id": 9,
+      "hub_cd": "HUB-MW-09",
+      "net_firm": 4359,
+      "short": 2903,
+      "alloc_released": 596541,
+      "alloc_binding": 425664,
+      "cut_units": 170877
+    },
+    {
+      "hub_id": 25,
+      "hub_cd": "HUB-NE-25",
+      "net_firm": 3521,
+      "short": 2902,
+      "alloc_released": 219712,
+      "alloc_binding": 219712,
+      "cut_units": 0
+    },
+    {
+      "hub_id": 1,
+      "hub_cd": "HUB-NE-01",
+      "net_firm": 4602,
+      "short": 2884,
+      "alloc_released": 583377,
+      "alloc_binding": 412578,
+      "cut_units": 170799
+    },
+    {
+      "hub_id": 10,
+      "hub_cd": "HUB-SW-10",
+      "net_firm": 4828,
+      "short": 2873,
+      "alloc_released": 602790,
+      "alloc_binding": 425575,
+      "cut_units": 177215
+    },
+    {
+      "hub_id": 27,
+      "hub_cd": "HUB-MW-27",
+      "net_firm": 3576,
+      "short": 2860,
+      "alloc_released": 207821,
+      "alloc_binding": 207821,
+      "cut_units": 0
+    }
+  ],
+  "kestrel_dependence_by_family": [
+    {
+      "family_cd": "CABLE",
+      "inbound_recorded": 821795,
+      "kestrel_recorded": 0,
+      "share": 0.0
+    },
+    {
+      "family_cd": "CTRL",
+      "inbound_recorded": 832162,
+      "kestrel_recorded": 0,
+      "share": 0.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "inbound_recorded": 834791,
+      "kestrel_recorded": 0,
+      "share": 0.0
+    },
+    {
+      "family_cd": "FRAME",
+      "inbound_recorded": 4395258,
+      "kestrel_recorded": 4395258,
+      "share": 1.0
+    },
+    {
+      "family_cd": "HUB",
+      "inbound_recorded": 841646,
+      "kestrel_recorded": 0,
+      "share": 0.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "inbound_recorded": 814627,
+      "kestrel_recorded": 0,
+      "share": 0.0
+    },
+    {
+      "family_cd": "PANEL",
+      "inbound_recorded": 807271,
+      "kestrel_recorded": 0,
+      "share": 0.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "inbound_recorded": 4428563,
+      "kestrel_recorded": 4428563,
+      "share": 1.0
+    }
+  ],
+  "sourcing_table_says": "sup 1 = 100% share of FRAME and SENSOR at all 30 hubs (sourcing table)",
+  "top15_sites_short": [
+    {
+      "site_id": 142,
+      "hub_id": 22,
+      "firm_due": 1391,
+      "net_firm": 428,
+      "short": 396,
+      "cut_units": 0,
+      "fs_items_short": 1,
+      "coverage_pct": 71.5,
+      "hub_cd": "HUB-SW-22",
+      "site_nm": "Utica DC 142",
+      "region_cd": "NW"
+    },
+    {
+      "site_id": 717,
+      "hub_id": 27,
+      "firm_due": 991,
+      "net_firm": 375,
+      "short": 375,
+      "cut_units": 0,
+      "fs_items_short": 4,
+      "coverage_pct": 62.2,
+      "hub_cd": "HUB-MW-27",
+      "site_nm": "Tulsa DC 717",
+      "region_cd": "SW"
+    },
+    {
+      "site_id": 340,
+      "hub_id": 10,
+      "firm_due": 803,
+      "net_firm": 439,
+      "short": 356,
+      "cut_units": 2452,
+      "fs_items_short": 0,
+      "coverage_pct": 55.7,
+      "hub_cd": "HUB-SW-10",
+      "site_nm": "Macon DC 340",
+      "region_cd": "NW"
+    },
+    {
+      "site_id": 1881,
+      "hub_id": 21,
+      "firm_due": 885,
+      "net_firm": 370,
+      "short": 344,
+      "cut_units": 0,
+      "fs_items_short": 0,
+      "coverage_pct": 61.1,
+      "hub_cd": "HUB-MW-21",
+      "site_nm": "Tulsa DC 1881",
+      "region_cd": "SW"
+    },
+    {
+      "site_id": 114,
+      "hub_id": 24,
+      "firm_due": 844,
+      "net_firm": 331,
+      "short": 326,
+      "cut_units": 0,
+      "fs_items_short": 1,
+      "coverage_pct": 61.4,
+      "hub_cd": "HUB-CE-24",
+      "site_nm": "Peoria DC 114",
+      "region_cd": "NE"
+    },
+    {
+      "site_id": 1834,
+      "hub_id": 4,
+      "firm_due": 1117,
+      "net_firm": 389,
+      "short": 317,
+      "cut_units": 2822,
+      "fs_items_short": 0,
+      "coverage_pct": 71.6,
+      "hub_cd": "HUB-SW-04",
+      "site_nm": "Utica DC 1834",
+      "region_cd": "NW"
+    },
+    {
+      "site_id": 1388,
+      "hub_id": 8,
+      "firm_due": 941,
+      "net_firm": 476,
+      "short": 280,
+      "cut_units": 2936,
+      "fs_items_short": 0,
+      "coverage_pct": 70.2,
+      "hub_cd": "HUB-SE-08",
+      "site_nm": "Salem DC 1388",
+      "region_cd": "MW"
+    },
+    {
+      "site_id": 535,
+      "hub_id": 25,
+      "firm_due": 801,
+      "net_firm": 279,
+      "short": 279,
+      "cut_units": 0,
+      "fs_items_short": 5,
+      "coverage_pct": 65.2,
+      "hub_cd": "HUB-NE-25",
+      "site_nm": "Reno DC 535",
+      "region_cd": "SE"
+    },
+    {
+      "site_id": 1759,
+      "hub_id": 19,
+      "firm_due": 1103,
+      "net_firm": 330,
+      "short": 256,
+      "cut_units": 0,
+      "fs_items_short": 0,
+      "coverage_pct": 76.8,
+      "hub_cd": "HUB-NE-19",
+      "site_nm": "Reno DC 1759",
+      "region_cd": "SE"
+    },
+    {
+      "site_id": 1226,
+      "hub_id": 26,
+      "firm_due": 636,
+      "net_firm": 252,
+      "short": 252,
+      "cut_units": 0,
+      "fs_items_short": 4,
+      "coverage_pct": 60.4,
+      "hub_cd": "HUB-SE-26",
+      "site_nm": "Dayton DC 1226",
+      "region_cd": "MW"
+    },
+    {
+      "site_id": 774,
+      "hub_id": 24,
+      "firm_due": 967,
+      "net_firm": 273,
+      "short": 244,
+      "cut_units": 0,
+      "fs_items_short": 1,
+      "coverage_pct": 74.8,
+      "hub_cd": "HUB-CE-24",
+      "site_nm": "Peoria DC 774",
+      "region_cd": "NE"
+    },
+    {
+      "site_id": 1217,
+      "hub_id": 17,
+      "firm_due": 671,
+      "net_firm": 235,
+      "short": 235,
+      "cut_units": 3136,
+      "fs_items_short": 0,
+      "coverage_pct": 65.0,
+      "hub_cd": "HUB-NW-17",
+      "site_nm": "Ogden DC 1217",
+      "region_cd": "CE"
+    },
+    {
+      "site_id": 349,
+      "hub_id": 19,
+      "firm_due": 654,
+      "net_firm": 254,
+      "short": 232,
+      "cut_units": 0,
+      "fs_items_short": 2,
+      "coverage_pct": 64.5,
+      "hub_cd": "HUB-NE-19",
+      "site_nm": "Boise DC 349",
+      "region_cd": "SE"
+    },
+    {
+      "site_id": 1351,
+      "hub_id": 1,
+      "firm_due": 591,
+      "net_firm": 236,
+      "short": 231,
+      "cut_units": 2753,
+      "fs_items_short": 0,
+      "coverage_pct": 60.9,
+      "hub_cd": "HUB-NE-01",
+      "site_nm": "Reno DC 1351",
+      "region_cd": "SE"
+    },
+    {
+      "site_id": 866,
+      "hub_id": 26,
+      "firm_due": 687,
+      "net_firm": 218,
+      "short": 218,
+      "cut_units": 0,
+      "fs_items_short": 0,
+      "coverage_pct": 68.3,
+      "hub_cd": "HUB-SE-26",
+      "site_nm": "Dayton DC 866",
+      "region_cd": "MW"
+    }
+  ]
+}

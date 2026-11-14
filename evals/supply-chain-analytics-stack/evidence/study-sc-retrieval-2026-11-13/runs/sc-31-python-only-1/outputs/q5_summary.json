@@ -1,0 +1,223 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF (no GPU runtime available; cuDF did not run)",
+  "as_of": "2026-10-26",
+  "quotes": [
+    {
+      "doc": "DOC-00109.md",
+      "from": "Delta Industries 3 Sales",
+      "family_cd": "SENSOR",
+      "units": 548,
+      "usd_per_unit": 18,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false,
+      "supplier_in_sourcing_for_family": false,
+      "backend": "pandas 2.3.3, CPU control for cuDF (no GPU runtime available; cuDF did not run)"
+    },
+    {
+      "doc": "DOC-02556.md",
+      "from": "Cobalt Supply 2 Sales",
+      "family_cd": "FRAME",
+      "units": 344,
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "supplier_in_sourcing_for_family": false,
+      "backend": "pandas 2.3.3, CPU control for cuDF (no GPU runtime available; cuDF did not run)"
+    },
+    {
+      "doc": "DOC-05578.md",
+      "from": "Ember Supply 4 Sales",
+      "family_cd": "DRIVE",
+      "units": 749,
+      "usd_per_unit": 31,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "supplier_in_sourcing_for_family": false,
+      "backend": "pandas 2.3.3, CPU control for cuDF (no GPU runtime available; cuDF did not run)"
+    }
+  ],
+  "quotes_used": [
+    "DOC-02556.md",
+    "DOC-05578.md"
+  ],
+  "quotes_excluded": [
+    {
+      "doc": "DOC-00109.md",
+      "valid_until": "2026-10-25"
+    }
+  ],
+  "scenario_definitions": {
+    "S0_base": "KCL-2026-118 + R1 revised quantities; other ASNs as recorded; receipts by 2026-11-01",
+    "S1_worse": "R1 recovery at HUB-CE-18 fails (back to KCL-2026-118 qty); Kestrel 2026-11-01 ASNs not in the notice also cut to 60%",
+    "S2_severe": "all Kestrel ASNs at 45% of original; 2026-11-01 receipts (all suppliers) slip past cutoff",
+    "S3_base_plus_expedite": "S0 + valid quotes (DOC-02556 Cobalt FRAME 344 @ USD18, DOC-05578 Ember DRIVE 749 @ USD31) placed on uncovered firm need",
+    "S4_worse_plus_expedite": "S1 + same valid quotes"
+  },
+  "fixed_inputs": "usable stock (status 10, CS->EA), firm due lines (R/STD, req<=2026-11-02), priority set, q4 forecast; current rule = REL v3 shares scaled pro rata, never above plan qty",
+  "expedite": {
+    "S3_base_plus_expedite": {
+      "units": 1093,
+      "usd": 29411.0,
+      "by_doc": {
+        "DOC-02556.md": 344.0,
+        "DOC-05578.md": 749.0
+      },
+      "firm_units_gained": 1093,
+      "p1_units_gained": 1007,
+      "usd_per_firm_unit_gained": 26.91
+    },
+    "S4_worse_plus_expedite": {
+      "units": 1093,
+      "usd": 29411.0,
+      "by_doc": {
+        "DOC-02556.md": 344.0,
+        "DOC-05578.md": 749.0
+      },
+      "firm_units_gained": 1093,
+      "p1_units_gained": 1007,
+      "usd_per_firm_unit_gained": 26.91
+    }
+  },
+  "results": [
+    {
+      "scenario": "S0_base",
+      "rule": "proposed_tiered",
+      "supply_units": 10621733,
+      "allocated_units": 10250986,
+      "firm_unit_fill_pct": 84.42,
+      "firm_units_short": 76929,
+      "p1_unit_fill_pct": 84.54,
+      "p1_units_short": 7528,
+      "p1_lines_full_pct": 73.63,
+      "forecast_coverage_pct": 71.9,
+      "forecast_coverage_frame_sensor_pct": 86.49,
+      "expedite_cost_usd": 0.0
+    },
+    {
+      "scenario": "S0_base",
+      "rule": "current_rel_plan_prorata",
+      "supply_units": 10621733,
+      "allocated_units": 10252501,
+      "firm_unit_fill_pct": 83.98,
+      "firm_units_short": 79076,
+      "p1_unit_fill_pct": 84.31,
+      "p1_units_short": 7639,
+      "p1_lines_full_pct": 72.92,
+      "forecast_coverage_pct": 70.31,
+      "forecast_coverage_frame_sensor_pct": 83.43,
+      "expedite_cost_usd": 0.0
+    },
+    {
+      "scenario": "S1_worse",
+      "rule": "proposed_tiered",
+      "supply_units": 10260289,
+      "allocated_units": 9902042,
+      "firm_unit_fill_pct": 84.42,
+      "firm_units_short": 76929,
+      "p1_unit_fill_pct": 84.54,
+      "p1_units_short": 7528,
+      "p1_lines_full_pct": 73.63,
+      "forecast_coverage_pct": 71.81,
+      "forecast_coverage_frame_sensor_pct": 86.11,
+      "expedite_cost_usd": 0.0
+    },
+    {
+      "scenario": "S1_worse",
+      "rule": "current_rel_plan_prorata",
+      "supply_units": 10260289,
+      "allocated_units": 9899491,
+      "firm_unit_fill_pct": 83.92,
+      "firm_units_short": 79408,
+      "p1_unit_fill_pct": 84.22,
+      "p1_units_short": 7684,
+      "p1_lines_full_pct": 72.65,
+      "forecast_coverage_pct": 70.13,
+      "forecast_coverage_frame_sensor_pct": 82.75,
+      "expedite_cost_usd": 0.0
+    },
+    {
+      "scenario": "S2_severe",
+      "rule": "proposed_tiered",
+      "supply_units": 7876041,
+      "allocated_units": 7597243,
+      "firm_unit_fill_pct": 83.46,
+      "firm_units_short": 81640,
+      "p1_unit_fill_pct": 83.61,
+      "p1_units_short": 7982,
+      "p1_lines_full_pct": 72.21,
+      "forecast_coverage_pct": 70.08,
+      "forecast_coverage_frame_sensor_pct": 84.43,
+      "expedite_cost_usd": 0.0
+    },
+    {
+      "scenario": "S2_severe",
+      "rule": "current_rel_plan_prorata",
+      "supply_units": 7876041,
+      "allocated_units": 7590727,
+      "firm_unit_fill_pct": 82.88,
+      "firm_units_short": 84502,
+      "p1_unit_fill_pct": 83.33,
+      "p1_units_short": 8117,
+      "p1_lines_full_pct": 71.24,
+      "forecast_coverage_pct": 68.28,
+      "forecast_coverage_frame_sensor_pct": 79.89,
+      "expedite_cost_usd": 0.0
+    },
+    {
+      "scenario": "S3_base_plus_expedite",
+      "rule": "proposed_tiered",
+      "supply_units": 10622826,
+      "allocated_units": 10252079,
+      "firm_unit_fill_pct": 84.64,
+      "firm_units_short": 75836,
+      "p1_unit_fill_pct": 86.61,
+      "p1_units_short": 6521,
+      "p1_lines_full_pct": 75.84,
+      "forecast_coverage_pct": 71.9,
+      "forecast_coverage_frame_sensor_pct": 86.49,
+      "expedite_cost_usd": 29411.0
+    },
+    {
+      "scenario": "S3_base_plus_expedite",
+      "rule": "current_rel_plan_prorata",
+      "supply_units": 10622826,
+      "allocated_units": 10252501,
+      "firm_unit_fill_pct": 83.98,
+      "firm_units_short": 79076,
+      "p1_unit_fill_pct": 84.31,
+      "p1_units_short": 7639,
+      "p1_lines_full_pct": 72.92,
+      "forecast_coverage_pct": 70.31,
+      "forecast_coverage_frame_sensor_pct": 83.43,
+      "expedite_cost_usd": 29411.0
+    },
+    {
+      "scenario": "S4_worse_plus_expedite",
+      "rule": "proposed_tiered",
+      "supply_units": 10261382,
+      "allocated_units": 9903135,
+      "firm_unit_fill_pct": 84.64,
+      "firm_units_short": 75836,
+      "p1_unit_fill_pct": 86.61,
+      "p1_units_short": 6521,
+      "p1_lines_full_pct": 75.84,
+      "forecast_coverage_pct": 71.81,
+      "forecast_coverage_frame_sensor_pct": 86.11,
+      "expedite_cost_usd": 29411.0
+    },
+    {
+      "scenario": "S4_worse_plus_expedite",
+      "rule": "current_rel_plan_prorata",
+      "supply_units": 10261382,
+      "allocated_units": 9899491,
+      "firm_unit_fill_pct": 83.92,
+      "firm_units_short": 79408,
+      "p1_unit_fill_pct": 84.22,
+      "p1_units_short": 7684,
+      "p1_lines_full_pct": 72.65,
+      "forecast_coverage_pct": 70.13,
+      "forecast_coverage_frame_sensor_pct": 82.75,
+      "expedite_cost_usd": 29411.0
+    }
+  ]
+}

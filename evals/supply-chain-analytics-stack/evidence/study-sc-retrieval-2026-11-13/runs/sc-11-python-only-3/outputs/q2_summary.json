@@ -1,0 +1,143 @@
+{
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans": [
+    {
+      "plan_id": 1,
+      "size": 102346,
+      "sum": 11877109,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "size": 102346,
+      "sum": 13211672,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "size": 102346,
+      "sum": 14519524,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "plan_vs_asn": {
+    "plan_hub_items": 29736,
+    "asn_hub_items_by_cutoff": 30803,
+    "plan_units": 13211672,
+    "asn_orig_by_cutoff_units": 13689289,
+    "asn_all_units": 13689289,
+    "revised_supply_by_cutoff": 10547152,
+    "plan_hub_items_without_arriving_asn": 0,
+    "plan_units_without_arriving_asn": 0,
+    "hub_items_plan_exceeds_revised_supply": 13037,
+    "plan_units_over_revised_supply": 3034170
+  },
+  "firm_due_units": 489627,
+  "coverage_total": {
+    "firm_due": 489627.0,
+    "covered_stock_only": 371601.0,
+    "covered_paper_plan": 410629.0,
+    "covered_current_rules": 410063.0,
+    "cov_stock_only": 0.7589471168869364,
+    "cov_paper_plan": 0.8386567734214003,
+    "cov_current_rules": 0.8375007914187739
+  },
+  "site_items_with_firm_due": 11224,
+  "site_items_short_current_rules": 2901,
+  "site_items_short_paper_plan": 2860,
+  "sites_short_current_rules": 1379,
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 59358.0,
+      "covered_stock_only": 44761.0,
+      "covered_paper_plan": 47537.0,
+      "covered_current_rules": 47537.0,
+      "cov_stock_only": 0.7540853802351831,
+      "cov_paper_plan": 0.8008524545975269,
+      "cov_current_rules": 0.8008524545975269
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 62003.0,
+      "covered_stock_only": 46631.0,
+      "covered_paper_plan": 49990.0,
+      "covered_current_rules": 49990.0,
+      "cov_stock_only": 0.7520765124268181,
+      "cov_paper_plan": 0.8062513104204635,
+      "cov_current_rules": 0.8062513104204635
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 61037.0,
+      "covered_stock_only": 46192.0,
+      "covered_paper_plan": 49141.0,
+      "covered_current_rules": 49141.0,
+      "cov_stock_only": 0.7567868669823222,
+      "cov_paper_plan": 0.8051018234841162,
+      "cov_current_rules": 0.8051018234841162
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61749.0,
+      "covered_stock_only": 47468.0,
+      "covered_paper_plan": 57323.0,
+      "covered_current_rules": 57034.0,
+      "cov_stock_only": 0.7687249995951352,
+      "cov_paper_plan": 0.9283227258741032,
+      "cov_current_rules": 0.9236424881374597
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 63210.0,
+      "covered_stock_only": 47466.0,
+      "covered_paper_plan": 50634.0,
+      "covered_current_rules": 50634.0,
+      "cov_stock_only": 0.7509254864736592,
+      "cov_paper_plan": 0.8010441385856668,
+      "cov_current_rules": 0.8010441385856668
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60203.0,
+      "covered_stock_only": 47106.0,
+      "covered_paper_plan": 50020.0,
+      "covered_current_rules": 50020.0,
+      "cov_stock_only": 0.7824527016926067,
+      "cov_paper_plan": 0.8308556052023985,
+      "cov_current_rules": 0.8308556052023985
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 58011.0,
+      "covered_stock_only": 43431.0,
+      "covered_paper_plan": 46440.0,
+      "covered_current_rules": 46440.0,
+      "cov_stock_only": 0.748668356001448,
+      "cov_paper_plan": 0.8005378290324249,
+      "cov_current_rules": 0.8005378290324249
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 64056.0,
+      "covered_stock_only": 48546.0,
+      "covered_paper_plan": 59544.0,
+      "covered_current_rules": 59267.0,
+      "cov_stock_only": 0.7578681153990259,
+      "cov_paper_plan": 0.9295616335706257,
+      "cov_current_rules": 0.925237292369177
+    }
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

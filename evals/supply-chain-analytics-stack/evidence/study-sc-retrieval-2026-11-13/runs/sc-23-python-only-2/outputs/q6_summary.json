@@ -1,0 +1,120 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "integrity": {
+    "columns": [
+      "site_id",
+      "item_id",
+      "units"
+    ],
+    "rows": 93235,
+    "duplicate_keys": 0,
+    "negative_or_nonint": 0,
+    "hub_items_over_supply": 0,
+    "hub_items_under_supply_excluding_held": 0,
+    "units_allocated": 10184393,
+    "units_arriving_expected": 10526378,
+    "units_held_at_hub": 341985,
+    "kestrel_units_allocated": 5413877,
+    "kestrel_units_expected": 5598824
+  },
+  "priority_lines": [
+    {
+      "so_id": 4102,
+      "cust_id": 1151,
+      "site_id": 344,
+      "item_id": 2011,
+      "qty_ord": 69,
+      "req_dt": "2026-10-25",
+      "stock": 6,
+      "units": 0.0,
+      "available_by_need_by": 6.0,
+      "gap": 63.0
+    },
+    {
+      "so_id": 4102,
+      "cust_id": 1151,
+      "site_id": 344,
+      "item_id": 870,
+      "qty_ord": 43,
+      "req_dt": "2026-10-24",
+      "stock": 24,
+      "units": 148.0,
+      "available_by_need_by": 172.0,
+      "gap": 0.0
+    },
+    {
+      "so_id": 13032,
+      "cust_id": 3683,
+      "site_id": 572,
+      "item_id": 891,
+      "qty_ord": 68,
+      "req_dt": "2026-10-24",
+      "stock": 96,
+      "units": 304.0,
+      "available_by_need_by": 400.0,
+      "gap": 0.0
+    },
+    {
+      "so_id": 13032,
+      "cust_id": 3683,
+      "site_id": 572,
+      "item_id": 2325,
+      "qty_ord": 7,
+      "req_dt": "2026-10-24",
+      "stock": 90,
+      "units": 0.0,
+      "available_by_need_by": 90.0,
+      "gap": 0.0
+    }
+  ],
+  "lateral_transfer_candidates": [
+    {
+      "cust_id": 1151,
+      "so_id": 4102,
+      "site_id": 344,
+      "item_id": 2011,
+      "gap": 63,
+      "hub_id": 14,
+      "next_asns_for_hub_item": [],
+      "same_hub_sites_with_stock": [
+        {
+          "site_id": 914,
+          "usable_ea": 108,
+          "fcst_wk_2026_10_26": 171.8,
+          "firm_due": 0.0,
+          "surplus_after_own_week_demand": -63.8
+        },
+        {
+          "site_id": 14,
+          "usable_ea": 54,
+          "fcst_wk_2026_10_26": 119.9,
+          "firm_due": 0.0,
+          "surplus_after_own_week_demand": -65.9
+        },
+        {
+          "site_id": 1184,
+          "usable_ea": 36,
+          "fcst_wk_2026_10_26": 135.4,
+          "firm_due": 0.0,
+          "surplus_after_own_week_demand": -99.4
+        },
+        {
+          "site_id": 524,
+          "usable_ea": 6,
+          "fcst_wk_2026_10_26": 172.8,
+          "firm_due": 0.0,
+          "surplus_after_own_week_demand": -166.8
+        }
+      ]
+    }
+  ],
+  "pending_confirmations": [
+    "Planner/S&OP approval of the proposed allocation (outputs/q4_allocation_proposed.csv); nothing has been released or booked.",
+    "Kestrel (KCL-2026-118 and R1): written confirmation that ASNs not listed in the notice (4,354 Kestrel ASNs) ship at full ASN quantity, and that R1 quantities for HUB-CE-18 hold.",
+    "Keystone Foods 1151 (P1 from 2026-10-24, DOC-04408): SO 4102 line 1 item 2011 at site 344 has 63 units uncovered; no receipt for hub HUB-SE-14/item 2011 by 2026-11-01. Confirm a same-hub lateral transfer (candidates in outputs/q6_summary.json) or customer-agreed date.",
+    "Update dim_customer tier for Keystone Foods 1151, Lumen Foods 3683 and Juniper Labs 4866 (table shows STD; contract amendments make them P1 from 2026-10-24). Birch Foods 5694 becomes P1 only on 2026-12-02 (DOC-05282), outside this horizon.",
+    "Disposition of 341,985 arriving units on 998 hub-items with no carrying site in the hub (held at hub; outputs/q4_held_at_hub_no_carrying_site.csv).",
+    "Expedite decision (Finance/Procurement): Cobalt DOC-06981 763 FRAME @ USD 18 (USD 13,734, valid to 2026-11-05) and Ember DOC-00658 600 DRIVE @ USD 40 (USD 24,000, valid to 2026-11-05). Confirm SKU mix, delivery hub(s) and supplier qualification; neither is a current source in `sourcing`. Delta DOC-07726 sensor quote expired 2026-10-25 and was not used.",
+    "Demand planning: BASE forecast in fcst_weekly is uncorrelated with recent sales (r\u22480.00); confirm it should not drive allocation. Proposal uses the backtested history model (advisory)."
+  ]
+}

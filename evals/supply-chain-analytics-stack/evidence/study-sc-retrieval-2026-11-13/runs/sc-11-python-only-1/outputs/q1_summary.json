@@ -1,0 +1,363 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "inventory_by_status_uom": [
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "CS",
+      "rows": 99765,
+      "qty_raw": 551845,
+      "qty_ea": 5540610
+    },
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "EA",
+      "rows": 199207,
+      "qty_raw": 11957257,
+      "qty_ea": 11957257
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "CS",
+      "rows": 24946,
+      "qty_raw": 71850,
+      "qty_ea": 730356
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "EA",
+      "rows": 49663,
+      "qty_raw": 1613428,
+      "qty_ea": 1613428
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "CS",
+      "rows": 9889,
+      "qty_raw": 28613,
+      "qty_ea": 289944
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "EA",
+      "rows": 19924,
+      "qty_raw": 645154,
+      "qty_ea": 645154
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "CS",
+      "rows": 20088,
+      "qty_raw": 57974,
+      "qty_ea": 588534
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "EA",
+      "rows": 39748,
+      "qty_raw": 1295915,
+      "qty_ea": 1295915
+    }
+  ],
+  "usable_stock_ea_total": 17497867,
+  "naive_sum_all_status_raw_qty": 16222036,
+  "sales_orders_by_status_type_window": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "in_window": false,
+      "size": 550,
+      "sum": 23630
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "in_window": true,
+      "size": 462,
+      "sum": 19516
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "in_window": false,
+      "size": 2351,
+      "sum": 99061
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "in_window": true,
+      "size": 1838,
+      "sum": 80078
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "in_window": false,
+      "size": 1700,
+      "sum": 72301
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "in_window": true,
+      "size": 1422,
+      "sum": 61827
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "in_window": false,
+      "size": 6766,
+      "sum": 288794
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "in_window": true,
+      "size": 5904,
+      "sum": 253230
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "in_window": false,
+      "size": 3454,
+      "sum": 146852
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "in_window": true,
+      "size": 2871,
+      "sum": 122666
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "in_window": false,
+      "size": 13815,
+      "sum": 585956
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "in_window": true,
+      "size": 11503,
+      "sum": 489627
+    }
+  ],
+  "firm_due_lines": 11503,
+  "firm_due_units": 489627,
+  "firm_due_past_due_units": 137559,
+  "firm_due_priority_units(master P1 + contract)": 46380,
+  "firm_due_master_p1_units": 46119,
+  "firm_due_contract_priority_units": 261,
+  "contract_priority_firm_lines": [
+    {
+      "so_id": 3369,
+      "line_no": 1,
+      "cust_id": 963,
+      "site_id": 943,
+      "item_id": 640,
+      "qty_ord": 24,
+      "req_dt": "2026-11-02"
+    },
+    {
+      "so_id": 3369,
+      "line_no": 2,
+      "cust_id": 963,
+      "site_id": 943,
+      "item_id": 2429,
+      "qty_ord": 43,
+      "req_dt": "2026-10-24"
+    },
+    {
+      "so_id": 3370,
+      "line_no": 1,
+      "cust_id": 963,
+      "site_id": 943,
+      "item_id": 1403,
+      "qty_ord": 64,
+      "req_dt": "2026-10-30"
+    },
+    {
+      "so_id": 8119,
+      "line_no": 1,
+      "cust_id": 2323,
+      "site_id": 988,
+      "item_id": 2669,
+      "qty_ord": 80,
+      "req_dt": "2026-11-01"
+    },
+    {
+      "so_id": 8119,
+      "line_no": 3,
+      "cust_id": 2323,
+      "site_id": 988,
+      "item_id": 2406,
+      "qty_ord": 50,
+      "req_dt": "2026-10-29"
+    }
+  ],
+  "priority_amendments": [
+    {
+      "doc": "DOC-00701",
+      "customer": "Keystone Foods 963",
+      "doc_date": "2026-10-12",
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true,
+      "cust_id": 963,
+      "cust_nm": "Keystone Foods 963",
+      "tier_cd": "STD"
+    },
+    {
+      "doc": "DOC-02689",
+      "customer": "Lumen Energy 5297",
+      "doc_date": "2026-10-23",
+      "effective": "2026-12-02",
+      "in_force_by_need_by": false,
+      "cust_id": 5297,
+      "cust_nm": "Lumen Energy 5297",
+      "tier_cd": "STD"
+    },
+    {
+      "doc": "DOC-05165",
+      "customer": "Birch Retail 809",
+      "doc_date": "2026-10-21",
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true,
+      "cust_id": 809,
+      "cust_nm": "Birch Retail 809",
+      "tier_cd": "STD"
+    },
+    {
+      "doc": "DOC-06846",
+      "customer": "Harbor Foods 2323",
+      "doc_date": "2026-10-07",
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true,
+      "cust_id": 2323,
+      "cust_nm": "Harbor Foods 2323",
+      "tier_cd": "STD"
+    }
+  ],
+  "forecast_base_wk1_units": 26904443,
+  "asn_all_units": 20537462,
+  "asn_arriving_by_cutoff_units": 13689289,
+  "revised_arriving_by_cutoff_units": 10547152,
+  "notice_only_arriving_by_cutoff_units": 10456828,
+  "supply_by_family": [
+    {
+      "family_cd": "CABLE",
+      "asn": 807203,
+      "revised": 807203,
+      "cut_pct": 0.0
+    },
+    {
+      "family_cd": "CTRL",
+      "asn": 849411,
+      "revised": 849411,
+      "cut_pct": 0.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "asn": 831073,
+      "revised": 831073,
+      "cut_pct": 0.0
+    },
+    {
+      "family_cd": "FRAME",
+      "asn": 4370721,
+      "revised": 2800215,
+      "cut_pct": 0.3593242396391808
+    },
+    {
+      "family_cd": "HUB",
+      "asn": 798141,
+      "revised": 798141,
+      "cut_pct": 0.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "asn": 843817,
+      "revised": 843817,
+      "cut_pct": 0.0
+    },
+    {
+      "family_cd": "PANEL",
+      "asn": 824690,
+      "revised": 824690,
+      "cut_pct": 0.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "asn": 4364233,
+      "revised": 2792602,
+      "cut_pct": 0.36011619911219217
+    }
+  ],
+  "kestrel_arriving": {
+    "asn": 8734954,
+    "revised": 5592817
+  },
+  "notice_checks": {
+    "notice_lines": 13500,
+    "correction_lines": 750,
+    "notice_asn_found": 13500,
+    "notice_old_qty_matches_asn": 13500,
+    "notice_hub_item_matches_asn": 13500,
+    "notice_all_kestrel": true,
+    "correction_all_in_notice": true,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "kestrel_asn_total": 17955,
+    "kestrel_asn_not_in_notice": 4455,
+    "kestrel_asn_not_in_notice_eta_by_cutoff": 2027
+  },
+  "notice_docs": {
+    "correction": {
+      "doc": "DOC-07361",
+      "date": "2026-10-25"
+    },
+    "notice": {
+      "doc": "DOC-07593",
+      "date": "2026-10-24"
+    }
+  },
+  "expedite_quotes": [
+    {
+      "doc": "DOC-01695",
+      "from": "Delta Industries 3 Sales",
+      "date": "2026-10-17",
+      "units": 622,
+      "family": "sensor",
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false
+    },
+    {
+      "doc": "DOC-03113",
+      "from": "Cobalt Manufacturing 2 Sales",
+      "date": "2026-10-18",
+      "units": 465,
+      "family": "frame",
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc": "DOC-04612",
+      "from": "Ember Industries 4 Sales",
+      "date": "2026-10-23",
+      "units": 360,
+      "family": "drive",
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    }
+  ]
+}

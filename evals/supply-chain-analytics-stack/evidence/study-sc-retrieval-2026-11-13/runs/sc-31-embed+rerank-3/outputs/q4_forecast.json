@@ -1,0 +1,135 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "sklearn": "1.7.2",
+  "model_backend": "scikit-learn 1.7.2 HistGradientBoosting, CPU control for cuML",
+  "history_weeks_loaded": [
+    "2025-04-28",
+    "2026-10-19"
+  ],
+  "site_items": 300113,
+  "history_complete_all_site_items_104_weeks": true,
+  "backtest_summary": [
+    {
+      "fold": "phase2",
+      "model": "hgb_cpu",
+      "wape": 0.1289525738884073,
+      "bias": 0.06898003308727395
+    },
+    {
+      "fold": "phase2",
+      "model": "ma13",
+      "wape": 0.12395835513453372,
+      "bias": 0.052590255817658825
+    },
+    {
+      "fold": "phase2",
+      "model": "ma4",
+      "wape": 0.1608424259449476,
+      "bias": 0.1250834230779627
+    },
+    {
+      "fold": "phase2",
+      "model": "naive_last",
+      "wape": 0.19767641978001513,
+      "bias": 0.14915664676869989
+    },
+    {
+      "fold": "phase2",
+      "model": "seasonal13",
+      "wape": 0.16167103479072867,
+      "bias": -0.028108635344055614
+    },
+    {
+      "fold": "phase2",
+      "model": "seasonal13_trend",
+      "wape": 0.16577464650626011,
+      "bias": 0.003452554982840675
+    },
+    {
+      "fold": "recent",
+      "model": "hgb_cpu",
+      "wape": 0.10226502547835487,
+      "bias": -0.03876584639973902
+    },
+    {
+      "fold": "recent",
+      "model": "ma13",
+      "wape": 0.11292074052930509,
+      "bias": -0.06760277185355755
+    },
+    {
+      "fold": "recent",
+      "model": "ma4",
+      "wape": 0.11014834431197164,
+      "bias": -0.0477880987739696
+    },
+    {
+      "fold": "recent",
+      "model": "naive_last",
+      "wape": 0.13176593915728013,
+      "bias": -0.027391074816441197
+    },
+    {
+      "fold": "recent",
+      "model": "seasonal13",
+      "wape": 0.13659355042413168,
+      "bias": -0.0238713173922801
+    },
+    {
+      "fold": "recent",
+      "model": "seasonal13_trend",
+      "wape": 0.14154531884817165,
+      "bias": 0.004718464866370265
+    }
+  ],
+  "selected_model": "ma13",
+  "selection_rule": "lowest mean WAPE on phase-2 folds (same 13-week-cycle phase as 2026-11-02), horizon 2",
+  "forecast_total_wk_2026_11_02": 23744957.47,
+  "base_total_wk_2026_11_02": 27001852.0,
+  "last_actual_week_total_2026_10_19": 25809170.0,
+  "same_phase_last_cycle_2026_08_03": 22021887.0,
+  "base_vs_own_site_item_corr": -0.0005673188219218387,
+  "base_vs_last_actual_site_item_wape": 0.5747241774919535,
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "fcst_wk_2026_11_02": 2986341.0,
+      "base_fcst": 3381493
+    },
+    {
+      "family_cd": "CTRL",
+      "fcst_wk_2026_11_02": 2962179.0,
+      "base_fcst": 3380005
+    },
+    {
+      "family_cd": "DRIVE",
+      "fcst_wk_2026_11_02": 2941077.0,
+      "base_fcst": 3337354
+    },
+    {
+      "family_cd": "FRAME",
+      "fcst_wk_2026_11_02": 2974205.0,
+      "base_fcst": 3374020
+    },
+    {
+      "family_cd": "HUB",
+      "fcst_wk_2026_11_02": 2984495.0,
+      "base_fcst": 3389589
+    },
+    {
+      "family_cd": "MOUNT",
+      "fcst_wk_2026_11_02": 2949588.0,
+      "base_fcst": 3358444
+    },
+    {
+      "family_cd": "PANEL",
+      "fcst_wk_2026_11_02": 2969691.0,
+      "base_fcst": 3366819
+    },
+    {
+      "family_cd": "SENSOR",
+      "fcst_wk_2026_11_02": 2977381.0,
+      "base_fcst": 3414128
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "file": "q3_exposure_by_site.csv",
+  "rows": 1851,
+  "columns": [
+    "site_id",
+    "hub_cd",
+    "firm_due",
+    "covered",
+    "short",
+    "p1_due",
+    "p1_short",
+    "site_cd",
+    "site_nm",
+    "coverage",
+    "k_due",
+    "k_cut_due",
+    "k_short",
+    "kestrel_dependence",
+    "kestrel_cut_dependence"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

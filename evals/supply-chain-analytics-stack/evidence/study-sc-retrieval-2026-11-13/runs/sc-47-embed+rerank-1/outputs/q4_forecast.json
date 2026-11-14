@@ -1,0 +1,249 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML; numpy OLS",
+  "task": {
+    "grain": "site_id x item_id",
+    "target_week": "2026-11-02",
+    "origin": "2026-10-19 (last observed week)",
+    "horizon_weeks": 2,
+    "history": "2024-10-28..2026-10-19, 104 weeks x 299662 series, complete",
+    "seasonality": "13-week sawtooth; 2026-10-26 is a reset week so 2026-11-02 is cycle position 1",
+    "split": "rolling origin; 3 folds with same horizon and cycle position; ridge trained only on targets <= origin"
+  },
+  "backtest": [
+    {
+      "origin": "2026-07-20",
+      "target": "2026-08-03",
+      "method": "naive_last",
+      "wape": 0.1918,
+      "bias_pct": 14.463,
+      "wape_active": 0.1914,
+      "wape_declining": 1.3487,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-07-20",
+      "target": "2026-08-03",
+      "method": "mean_last4",
+      "wape": 0.1561,
+      "bias_pct": 12.144,
+      "wape_active": 0.1558,
+      "wape_declining": 1.2095,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-07-20",
+      "target": "2026-08-03",
+      "method": "seasonal_naive_13",
+      "wape": 0.1569,
+      "bias_pct": -2.738,
+      "wape_active": 0.1566,
+      "wape_declining": 1.2606,
+      "wape_zero_last_4w": 18.4167
+    },
+    {
+      "origin": "2026-07-20",
+      "target": "2026-08-03",
+      "method": "seasonal_naive_13_drift",
+      "wape": 0.16,
+      "bias_pct": 0.007,
+      "wape_active": 0.1597,
+      "wape_declining": 0.9668,
+      "wape_zero_last_4w": 7.7436
+    },
+    {
+      "origin": "2026-07-20",
+      "target": "2026-08-03",
+      "method": "ols_trend_cycle_52w",
+      "wape": 0.1131,
+      "bias_pct": -0.012,
+      "wape_active": 0.1129,
+      "wape_declining": 0.671,
+      "wape_zero_last_4w": 1.081
+    },
+    {
+      "origin": "2026-07-20",
+      "target": "2026-08-03",
+      "method": "ridge_global_lags",
+      "wape": 0.1255,
+      "bias_pct": 4.213,
+      "wape_active": 0.1253,
+      "wape_declining": 0.7335,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-04-20",
+      "target": "2026-05-04",
+      "method": "naive_last",
+      "wape": 0.1977,
+      "bias_pct": 14.917,
+      "wape_active": 0.1973,
+      "wape_declining": 1.3733,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-04-20",
+      "target": "2026-05-04",
+      "method": "mean_last4",
+      "wape": 0.1607,
+      "bias_pct": 12.487,
+      "wape_active": 0.1603,
+      "wape_declining": 1.1986,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-04-20",
+      "target": "2026-05-04",
+      "method": "seasonal_naive_13",
+      "wape": 0.161,
+      "bias_pct": -2.755,
+      "wape_active": 0.1606,
+      "wape_declining": 1.2964,
+      "wape_zero_last_4w": 11.1111
+    },
+    {
+      "origin": "2026-04-20",
+      "target": "2026-05-04",
+      "method": "seasonal_naive_13_drift",
+      "wape": 0.1646,
+      "bias_pct": 0.044,
+      "wape_active": 0.1643,
+      "wape_declining": 0.9343,
+      "wape_zero_last_4w": 4.3761
+    },
+    {
+      "origin": "2026-04-20",
+      "target": "2026-05-04",
+      "method": "ols_trend_cycle_52w",
+      "wape": 0.1162,
+      "bias_pct": -0.016,
+      "wape_active": 0.116,
+      "wape_declining": 0.6751,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-04-20",
+      "target": "2026-05-04",
+      "method": "ridge_global_lags",
+      "wape": 0.1299,
+      "bias_pct": 4.787,
+      "wape_active": 0.1297,
+      "wape_declining": 0.7359,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-01-19",
+      "target": "2026-02-02",
+      "method": "naive_last",
+      "wape": 0.2034,
+      "bias_pct": 15.333,
+      "wape_active": 0.2031,
+      "wape_declining": 1.2842,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-01-19",
+      "target": "2026-02-02",
+      "method": "mean_last4",
+      "wape": 0.1654,
+      "bias_pct": 12.843,
+      "wape_active": 0.165,
+      "wape_declining": 1.1478,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-01-19",
+      "target": "2026-02-02",
+      "method": "seasonal_naive_13",
+      "wape": 0.1665,
+      "bias_pct": -2.904,
+      "wape_active": 0.1661,
+      "wape_declining": 1.3256,
+      "wape_zero_last_4w": 21.6
+    },
+    {
+      "origin": "2026-01-19",
+      "target": "2026-02-02",
+      "method": "seasonal_naive_13_drift",
+      "wape": 0.1698,
+      "bias_pct": -0.061,
+      "wape_active": 0.1695,
+      "wape_declining": 0.8914,
+      "wape_zero_last_4w": 6.9538
+    },
+    {
+      "origin": "2026-01-19",
+      "target": "2026-02-02",
+      "method": "ols_trend_cycle_52w",
+      "wape": 0.1199,
+      "bias_pct": -0.038,
+      "wape_active": 0.1198,
+      "wape_declining": 0.6272,
+      "wape_zero_last_4w": 1.0
+    },
+    {
+      "origin": "2026-01-19",
+      "target": "2026-02-02",
+      "method": "ridge_global_lags",
+      "wape": 0.14,
+      "bias_pct": 7.484,
+      "wape_active": 0.1398,
+      "wape_declining": 0.8191,
+      "wape_zero_last_4w": 1.0647
+    }
+  ],
+  "backtest_mean": [
+    {
+      "method": "ols_trend_cycle_52w",
+      "wape": 0.1164,
+      "bias_pct": -0.022000000000000002
+    },
+    {
+      "method": "ridge_global_lags",
+      "wape": 0.1318,
+      "bias_pct": 5.494666666666667
+    },
+    {
+      "method": "mean_last4",
+      "wape": 0.1607333333333333,
+      "bias_pct": 12.491333333333335
+    },
+    {
+      "method": "seasonal_naive_13",
+      "wape": 0.16146666666666668,
+      "bias_pct": -2.799
+    },
+    {
+      "method": "seasonal_naive_13_drift",
+      "wape": 0.1648,
+      "bias_pct": -0.003333333333333334
+    },
+    {
+      "method": "naive_last",
+      "wape": 0.19763333333333333,
+      "bias_pct": 14.904333333333334
+    }
+  ],
+  "selected_method": "ols_trend_cycle_52w",
+  "baseline_method": "seasonal_naive_13",
+  "lift_vs_seasonal_naive_wape_pts": 0.0451,
+  "history_supported_series": 293927,
+  "fallback_series": 5735,
+  "cohorts": {
+    "active": 291249,
+    "zero_last_4w": 4623,
+    "declining": 3790
+  },
+  "totals_week_2026_11_02": {
+    "fcst_used": 22649151,
+    "fcst_model": 22629172,
+    "base_advisory": 26976457,
+    "last_observed_week_2026_10_19": 25808837
+  },
+  "base_vs_model": {
+    "wape_base_vs_model": 0.6324,
+    "corr": 0.0013,
+    "base_positive_where_zero_last_4w": 4623,
+    "base_on_zero_last_4w_units": 414904
+  },
+  "file": "outputs/q4_forecast.parquet"
+}

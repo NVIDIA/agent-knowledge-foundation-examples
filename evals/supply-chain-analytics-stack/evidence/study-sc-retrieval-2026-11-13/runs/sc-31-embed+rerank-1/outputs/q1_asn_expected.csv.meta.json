@@ -1,0 +1,5 @@
+{
+  "file": "q1_asn_expected.csv",
+  "rows": 51936,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

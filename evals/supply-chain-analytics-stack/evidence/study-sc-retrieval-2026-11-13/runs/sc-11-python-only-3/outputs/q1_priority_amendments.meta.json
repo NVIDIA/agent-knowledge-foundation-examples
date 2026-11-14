@@ -1,0 +1,20 @@
+{
+  "file": "q1_priority_amendments.csv",
+  "rows": 4,
+  "columns": [
+    "doc_id",
+    "title",
+    "from",
+    "date",
+    "routine",
+    "n_lines",
+    "doc_class",
+    "authority_rank",
+    "cust_nm",
+    "effective",
+    "in_force_by_need_by",
+    "cust_id",
+    "tier_cd"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

@@ -1,0 +1,364 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "usable_stock_ea": 17579901,
+  "usable_stock_site_items": 300113,
+  "inventory_by_status_uom": [
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "CS",
+      "rows": 100277,
+      "raw_qty": 548337,
+      "qty_ea": 5575980
+    },
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "EA",
+      "rows": 199836,
+      "raw_qty": 12003921,
+      "qty_ea": 12003921
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "CS",
+      "rows": 25255,
+      "raw_qty": 72265,
+      "qty_ea": 740484
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "EA",
+      "rows": 49543,
+      "raw_qty": 1610568,
+      "qty_ea": 1610568
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "CS",
+      "rows": 10146,
+      "raw_qty": 29026,
+      "qty_ea": 297540
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "EA",
+      "rows": 19942,
+      "raw_qty": 647974,
+      "qty_ea": 647974
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "CS",
+      "rows": 19968,
+      "raw_qty": 56791,
+      "qty_ea": 584172
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "EA",
+      "rows": 40035,
+      "raw_qty": 1302205,
+      "qty_ea": 1302205
+    }
+  ],
+  "naive_status10_sum_ignoring_uom": 12552258,
+  "order_mix": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "due": false,
+      "size": 589,
+      "sum": 24641
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "due": true,
+      "size": 444,
+      "sum": 19315
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "due": false,
+      "size": 2279,
+      "sum": 97604
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "due": true,
+      "size": 1890,
+      "sum": 79685
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "due": false,
+      "size": 1736,
+      "sum": 75951
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "due": true,
+      "size": 1452,
+      "sum": 61624
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "due": false,
+      "size": 6569,
+      "sum": 278672
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "due": true,
+      "size": 5684,
+      "sum": 242024
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "due": false,
+      "size": 3565,
+      "sum": 150767
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "due": true,
+      "size": 2927,
+      "sum": 123622
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "due": false,
+      "size": 13820,
+      "sum": 587616
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "due": true,
+      "size": 11550,
+      "sum": 493723
+    }
+  ],
+  "firm_due_units": 493723,
+  "firm_due_lines": 11550,
+  "firm_due_site_items": 11272,
+  "firm_past_due_units": 135524,
+  "priority_due_units": 48689,
+  "priority_by_basis": {
+    "contract DOC-07345": 69,
+    "tier P1": 48620
+  },
+  "amended_customers_firm": [
+    {
+      "cust_nm": "Harbor Retail 3322",
+      "tier_cd": "STD",
+      "priority": false,
+      "size": 3,
+      "sum": 170
+    },
+    {
+      "cust_nm": "Keystone Labs 3910",
+      "tier_cd": "STD",
+      "priority": true,
+      "size": 1,
+      "sum": 69
+    }
+  ],
+  "harbor_3322_all_orders_by_status": {
+    "R/STD": 201
+  },
+  "arriving_supply_by_supplier_source": [
+    {
+      "sup_id": 1,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2031,
+      "asn_qty": 673316,
+      "planning_qty": 673316.0
+    },
+    {
+      "sup_id": 1,
+      "qty_source": "KCL-2026-118 (DOC-05691)",
+      "asns": 12750,
+      "asn_qty": 7682095,
+      "planning_qty": 4609254.0
+    },
+    {
+      "sup_id": 1,
+      "qty_source": "KCL-2026-118-R1 (DOC-01483)",
+      "asns": 750,
+      "asn_qty": 460578,
+      "planning_qty": 368465.0
+    },
+    {
+      "sup_id": 3,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2535,
+      "asn_qty": 821986,
+      "planning_qty": 821986.0
+    },
+    {
+      "sup_id": 5,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2543,
+      "asn_qty": 814507,
+      "planning_qty": 814507.0
+    },
+    {
+      "sup_id": 6,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2567,
+      "asn_qty": 835282,
+      "planning_qty": 835282.0
+    },
+    {
+      "sup_id": 7,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2523,
+      "asn_qty": 808342,
+      "planning_qty": 808342.0
+    },
+    {
+      "sup_id": 8,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2598,
+      "asn_qty": 841316,
+      "planning_qty": 841316.0
+    },
+    {
+      "sup_id": 9,
+      "qty_source": "ASN table (no revision)",
+      "asns": 2605,
+      "asn_qty": 849265,
+      "planning_qty": 849265.0
+    }
+  ],
+  "arriving_supply_by_family": [
+    {
+      "family_cd": "CABLE",
+      "asn_qty": 814507,
+      "planning_qty": 814507.0
+    },
+    {
+      "family_cd": "CTRL",
+      "asn_qty": 841316,
+      "planning_qty": 841316.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "asn_qty": 808342,
+      "planning_qty": 808342.0
+    },
+    {
+      "family_cd": "FRAME",
+      "asn_qty": 4424573,
+      "planning_qty": 2836719.0
+    },
+    {
+      "family_cd": "HUB",
+      "asn_qty": 821986,
+      "planning_qty": 821986.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "asn_qty": 849265,
+      "planning_qty": 849265.0
+    },
+    {
+      "family_cd": "PANEL",
+      "asn_qty": 835282,
+      "planning_qty": 835282.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "asn_qty": 4391416,
+      "planning_qty": 2814316.0
+    }
+  ],
+  "arriving_planning_units": 10621733,
+  "arriving_asn_units": 13786687,
+  "kestrel_unconfirmed_hubs": [
+    "HUB-CE-24",
+    "HUB-CE-30",
+    "HUB-MW-21",
+    "HUB-MW-27",
+    "HUB-NE-19",
+    "HUB-NE-25",
+    "HUB-NW-23",
+    "HUB-NW-29",
+    "HUB-SE-20",
+    "HUB-SE-26",
+    "HUB-SW-22",
+    "HUB-SW-28"
+  ],
+  "kestrel_unconfirmed_arriving_units": 673316,
+  "notice_checks": {
+    "notice_lines": 13500,
+    "notice_matched_asn": 13500,
+    "notice_hub_item_old_qty_match": true,
+    "notice_supplier_ids": [
+      1
+    ],
+    "r1_lines": 750,
+    "r1_all_in_notice": true,
+    "r1_hubs": [
+      "HUB-CE-18"
+    ],
+    "notice_hubs": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ]
+  },
+  "forecast_table": {
+    "q": 108026535,
+    "n": 1200452,
+    "a": "2026-11-02",
+    "b": "2026-11-23"
+  },
+  "alloc_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ]
+}

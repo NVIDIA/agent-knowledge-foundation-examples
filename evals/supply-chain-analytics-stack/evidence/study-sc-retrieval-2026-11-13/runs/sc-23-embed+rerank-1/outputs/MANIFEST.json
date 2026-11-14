@@ -1,0 +1,119 @@
+{
+  "doc_retrieval.json": {
+    "script": "scripts/q0_*.py",
+    "backend": "NVIDIA hosted embed (nemotron-3.5-embed-1b-nvfp4) + rerank (nemotron-3.5-rerank-8b-bf16); numpy/regex on CPU"
+  },
+  "doc_facts.json": {
+    "script": "scripts/q0_*.py",
+    "backend": "NVIDIA hosted embed (nemotron-3.5-embed-1b-nvfp4) + rerank (nemotron-3.5-rerank-8b-bf16); numpy/regex on CPU"
+  },
+  "doc_embeddings.npy": {
+    "script": "scripts/q0_*.py",
+    "backend": "NVIDIA hosted embed (nemotron-3.5-embed-1b-nvfp4) + rerank (nemotron-3.5-rerank-8b-bf16); numpy/regex on CPU"
+  },
+  "doc_embeddings_ids.json": {
+    "script": "scripts/q0_*.py",
+    "backend": "NVIDIA hosted embed (nemotron-3.5-embed-1b-nvfp4) + rerank (nemotron-3.5-rerank-8b-bf16); numpy/regex on CPU"
+  },
+  "firm_due_lines.csv": {
+    "script": "scripts/q1_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "asn_expected.csv": {
+    "script": "scripts/q1_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "arrivals_hub_item.csv": {
+    "script": "scripts/q1_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "site_item_base.csv": {
+    "script": "scripts/q1_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q1_summary.json": {
+    "script": "scripts/q1_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_current_plan_lines.csv": {
+    "script": "scripts/q2_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_coverage_site_item.csv": {
+    "script": "scripts/q2_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_summary.json": {
+    "script": "scripts/q2_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q3_shortfall_site_item.csv": {
+    "script": "scripts/q3_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; networkx, CPU control for cuGraph"
+  },
+  "q3_hub_exposure.csv": {
+    "script": "scripts/q3_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; networkx, CPU control for cuGraph"
+  },
+  "q3_hub_family_exposure.csv": {
+    "script": "scripts/q3_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; networkx, CPU control for cuGraph"
+  },
+  "q3_site_exposure.csv": {
+    "script": "scripts/q3_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; networkx, CPU control for cuGraph"
+  },
+  "q3_priority_lines.csv": {
+    "script": "scripts/q3_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; networkx, CPU control for cuGraph"
+  },
+  "q3_summary.json": {
+    "script": "scripts/q3_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; networkx, CPU control for cuGraph"
+  },
+  "q4_forecast_site_item.csv": {
+    "script": "scripts/q4a_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn Ridge, CPU control for cuML"
+  },
+  "q4_forecast_summary.json": {
+    "script": "scripts/q4a_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn Ridge, CPU control for cuML"
+  },
+  "q4_proposed_allocation.csv": {
+    "script": "scripts/q4b_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP check, CPU control for cuOpt (npz = LP arrays for cuOpt, not run on cuOpt)"
+  },
+  "q4_allocation_detail.csv": {
+    "script": "scripts/q4b_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP check, CPU control for cuOpt (npz = LP arrays for cuOpt, not run on cuOpt)"
+  },
+  "q4_family_compare.csv": {
+    "script": "scripts/q4b_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP check, CPU control for cuOpt (npz = LP arrays for cuOpt, not run on cuOpt)"
+  },
+  "q4_lp_arrays_hub18_hub1KS.npz": {
+    "script": "scripts/q4b_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP check, CPU control for cuOpt (npz = LP arrays for cuOpt, not run on cuOpt)"
+  },
+  "q4_allocation_summary.json": {
+    "script": "scripts/q4b_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP check, CPU control for cuOpt (npz = LP arrays for cuOpt, not run on cuOpt)"
+  },
+  "q5_scenarios.csv": {
+    "script": "scripts/q5_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; same engine as q4b, CPU control for cuOpt"
+  },
+  "q5_scenarios_by_family.csv": {
+    "script": "scripts/q5_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; same engine as q4b, CPU control for cuOpt"
+  },
+  "q5_summary.json": {
+    "script": "scripts/q5_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF; same engine as q4b, CPU control for cuOpt"
+  },
+  "q6_summary.json": {
+    "script": "scripts/q6_*.py",
+    "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "_note": "No GPU runtime (cuDF/cuML/cuGraph/cuOpt) was available or used; all compute is CPU control. Times in timings.jsonl."
+}

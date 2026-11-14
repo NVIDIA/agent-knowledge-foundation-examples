@@ -1,0 +1,74 @@
+{
+  "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+  "lp": {
+    "tag": "q4_base",
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -52726612.0,
+    "n_vars": 445795,
+    "n_rows": 30803,
+    "solver": "scipy 1.18.1 linprog(method=highs)",
+    "max_integrality_violation": 0.0,
+    "supply_violation_max": 0.0,
+    "bound_violation_max": 0.0,
+    "held_at_hub_units": 369650,
+    "held_at_hub_rows": 1067,
+    "negative_held": 0
+  },
+  "balance": {
+    "arriving_units": 10547152,
+    "allocated_units": 10177502,
+    "held_at_hub": 369650,
+    "balance_ok": true,
+    "rows": 96801,
+    "sites": 2000,
+    "site_items_changed_by_ge_5_units": 92085,
+    "units_moved": 2207879
+  },
+  "metrics": [
+    {
+      "scenario": "current rule on revised supply",
+      "allocated_units": 10177502,
+      "firm_due_units": 489627,
+      "firm_covered": 410088,
+      "firm_short": 79539,
+      "firm_coverage_pct": 83.755,
+      "priority_firm_due": 261,
+      "priority_short": 0,
+      "sites_with_firm_short": 1379,
+      "advisory_fc_units": 22473601,
+      "advisory_fc_covered": 15771859,
+      "advisory_fc_coverage_pct": 70.179,
+      "frame_firm_short": 4702,
+      "frame_advisory_coverage_pct": 83.114,
+      "sensor_firm_short": 4777,
+      "sensor_advisory_coverage_pct": 83.268
+    },
+    {
+      "scenario": "proposed LP on revised supply",
+      "allocated_units": 10177502,
+      "firm_due_units": 489627,
+      "firm_covered": 412882,
+      "firm_short": 76745,
+      "firm_coverage_pct": 84.326,
+      "priority_firm_due": 261,
+      "priority_short": 0,
+      "sites_with_firm_short": 1339,
+      "advisory_fc_units": 22473601,
+      "advisory_fc_covered": 16127252,
+      "advisory_fc_coverage_pct": 71.761,
+      "frame_firm_short": 4308,
+      "frame_advisory_coverage_pct": 86.119,
+      "sensor_firm_short": 4364,
+      "sensor_advisory_coverage_pct": 86.413
+    }
+  ],
+  "lp_arrays": "outputs/lp_q4_base.npz (c, CSR A, b_ub, lb, ub, integrality) for cuOpt replay",
+  "assumptions": [
+    "supply = revised ASN units (formal notice DOC-07593, correction DOC-07361) with ETA <= 2026-11-01, by hub and item",
+    "sites receive only from their own hub (dim_site.hub_id); no inter-hub transfer data exists",
+    "usable stock (status 10, EA) nets firm due first, contract-priority lines first",
+    "advisory tier = history-model forecast for week 2026-11-02 net of stock left after firm due; BASE not used",
+    "leftover after tiers spread to hub forecast-row sites in proportion to history forecast"
+  ]
+}

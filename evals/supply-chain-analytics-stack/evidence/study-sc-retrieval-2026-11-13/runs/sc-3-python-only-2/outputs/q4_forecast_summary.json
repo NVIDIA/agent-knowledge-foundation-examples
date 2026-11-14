@@ -1,0 +1,99 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "estimator_backend": "scikit-learn 1.7.2 Ridge, CPU control for cuML; numpy baselines",
+  "history": {
+    "series": 300074,
+    "weeks": 104,
+    "first": "2024-10-28",
+    "last": "2026-10-19"
+  },
+  "split": {
+    "test_targets": [
+      "2026-08-31",
+      "2026-09-07",
+      "2026-09-14",
+      "2026-09-21",
+      "2026-09-28",
+      "2026-10-05",
+      "2026-10-12",
+      "2026-10-19"
+    ],
+    "train_origins": "2025-12-22..2026-07-27",
+    "horizon_weeks": 2,
+    "train_sample_per_origin": 20000
+  },
+  "backtest_mean_by_model": [
+    {
+      "model": "ridge_global",
+      "wape": 0.10528026273474322,
+      "bias": -0.028933511820425372,
+      "wape_regular": 0.10497583745251306,
+      "wape_intermittent": 0.8030896807821873
+    },
+    {
+      "model": "ma13",
+      "wape": 0.10948727099926704,
+      "bias": -0.0444532151314462,
+      "wape_regular": 0.10915674645583452,
+      "wape_intermittent": 0.8816939216265074
+    },
+    {
+      "model": "ma4",
+      "wape": 0.11339125142214405,
+      "bias": -0.049141553297369016,
+      "wape_regular": 0.1130912935515086,
+      "wape_intermittent": 0.7962375775579357
+    },
+    {
+      "model": "naive_last",
+      "wape": 0.1356185072772248,
+      "bias": -0.028101053928279815,
+      "wape_regular": 0.13525350221498977,
+      "wape_intermittent": 0.965279536487284
+    },
+    {
+      "model": "snaive13",
+      "wape": 0.14061432517658337,
+      "bias": -0.024279743306150122,
+      "wape_regular": 0.14007691426475466,
+      "wape_intermittent": 1.3712398648287007
+    },
+    {
+      "model": "snaive13_x_growth",
+      "wape": 0.14528044547674482,
+      "bias": 0.004473910813230753,
+      "wape_regular": 0.14491361547135528,
+      "wape_intermittent": 0.9837475690987647
+    },
+    {
+      "model": "snaive52",
+      "wape": 0.21032011434461187,
+      "bias": -0.09633971895536478,
+      "wape_regular": 0.20795372920881847,
+      "wape_intermittent": 5.685586575776304
+    }
+  ],
+  "selected_model": "ridge_global",
+  "base_fcst_validation": "not possible: fcst_weekly holds only future weeks, no archived BASE forecasts to score",
+  "totals_wk_2026_11_02": {
+    "our_fcst": 23964444.410204798,
+    "base_fcst": 27028108.0,
+    "last_actual_wk_2026_10_19": 25827635.0
+  },
+  "by_history_support": [
+    {
+      "history_support": "intermittent_or_phaseout",
+      "series": 9064,
+      "our_fcst": 13961.75,
+      "base_fcst": 818977,
+      "last_week_actual": 14821.0
+    },
+    {
+      "history_support": "regular",
+      "series": 291010,
+      "our_fcst": 23950482.660204794,
+      "base_fcst": 26209131,
+      "last_week_actual": 25812814.0
+    }
+  ]
+}

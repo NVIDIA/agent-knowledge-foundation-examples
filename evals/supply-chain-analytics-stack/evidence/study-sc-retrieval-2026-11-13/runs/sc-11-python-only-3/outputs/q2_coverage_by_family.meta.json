@@ -1,0 +1,15 @@
+{
+  "file": "q2_coverage_by_family.csv",
+  "rows": 8,
+  "columns": [
+    "family_cd",
+    "firm_due",
+    "covered_stock_only",
+    "covered_paper_plan",
+    "covered_current_rules",
+    "cov_stock_only",
+    "cov_paper_plan",
+    "cov_current_rules"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

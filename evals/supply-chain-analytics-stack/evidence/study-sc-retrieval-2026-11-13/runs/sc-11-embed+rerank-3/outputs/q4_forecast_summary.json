@@ -1,0 +1,250 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; sklearn 1.7.2 Ridge, CPU control for cuML",
+  "history": {
+    "series": 298972,
+    "weeks": 104,
+    "first": "2024-10-28",
+    "last": "2026-10-19"
+  },
+  "split": {
+    "train_target_weeks": [
+      "2026-01-05",
+      "2026-08-10"
+    ],
+    "test_target_weeks": [
+      "2026-08-31",
+      "2026-10-19"
+    ],
+    "horizon_wks": 2
+  },
+  "holdout_metrics": {
+    "naive8": {
+      "wape": 0.1123,
+      "bias": -0.0523
+    },
+    "snaive": {
+      "wape": 0.2102,
+      "bias": -0.0967
+    },
+    "snaive_growth": {
+      "wape": 0.15,
+      "bias": 0.0106
+    },
+    "ridge": {
+      "wape": 0.1022,
+      "bias": -0.0188
+    }
+  },
+  "chosen_method": "ridge",
+  "family_wape": [
+    {
+      "method": "naive8",
+      "family_cd": "CABLE",
+      "wape": 0.1126
+    },
+    {
+      "method": "naive8",
+      "family_cd": "CTRL",
+      "wape": 0.1126
+    },
+    {
+      "method": "naive8",
+      "family_cd": "DRIVE",
+      "wape": 0.1123
+    },
+    {
+      "method": "naive8",
+      "family_cd": "FRAME",
+      "wape": 0.1119
+    },
+    {
+      "method": "naive8",
+      "family_cd": "HUB",
+      "wape": 0.1124
+    },
+    {
+      "method": "naive8",
+      "family_cd": "MOUNT",
+      "wape": 0.1125
+    },
+    {
+      "method": "naive8",
+      "family_cd": "PANEL",
+      "wape": 0.112
+    },
+    {
+      "method": "naive8",
+      "family_cd": "SENSOR",
+      "wape": 0.1122
+    },
+    {
+      "method": "snaive",
+      "family_cd": "CABLE",
+      "wape": 0.2097
+    },
+    {
+      "method": "snaive",
+      "family_cd": "CTRL",
+      "wape": 0.2099
+    },
+    {
+      "method": "snaive",
+      "family_cd": "DRIVE",
+      "wape": 0.2096
+    },
+    {
+      "method": "snaive",
+      "family_cd": "FRAME",
+      "wape": 0.2106
+    },
+    {
+      "method": "snaive",
+      "family_cd": "HUB",
+      "wape": 0.2106
+    },
+    {
+      "method": "snaive",
+      "family_cd": "MOUNT",
+      "wape": 0.2101
+    },
+    {
+      "method": "snaive",
+      "family_cd": "PANEL",
+      "wape": 0.2104
+    },
+    {
+      "method": "snaive",
+      "family_cd": "SENSOR",
+      "wape": 0.2109
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "CABLE",
+      "wape": 0.1505
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "CTRL",
+      "wape": 0.1502
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "DRIVE",
+      "wape": 0.1501
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "FRAME",
+      "wape": 0.1498
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "HUB",
+      "wape": 0.1498
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "MOUNT",
+      "wape": 0.1496
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "PANEL",
+      "wape": 0.15
+    },
+    {
+      "method": "snaive_growth",
+      "family_cd": "SENSOR",
+      "wape": 0.1499
+    },
+    {
+      "method": "ridge",
+      "family_cd": "CABLE",
+      "wape": 0.1025
+    },
+    {
+      "method": "ridge",
+      "family_cd": "CTRL",
+      "wape": 0.1025
+    },
+    {
+      "method": "ridge",
+      "family_cd": "DRIVE",
+      "wape": 0.1022
+    },
+    {
+      "method": "ridge",
+      "family_cd": "FRAME",
+      "wape": 0.1017
+    },
+    {
+      "method": "ridge",
+      "family_cd": "HUB",
+      "wape": 0.1022
+    },
+    {
+      "method": "ridge",
+      "family_cd": "MOUNT",
+      "wape": 0.1022
+    },
+    {
+      "method": "ridge",
+      "family_cd": "PANEL",
+      "wape": 0.1019
+    },
+    {
+      "method": "ridge",
+      "family_cd": "SENSOR",
+      "wape": 0.102
+    }
+  ],
+  "seasonal_boundary_check_2025": {
+    "2025-10-27": {
+      "naive8_wape": 0.1513,
+      "snaive_wape": 0.262,
+      "naive8_bias": 0.1004
+    },
+    "2025-11-03": {
+      "naive8_wape": 0.1486,
+      "snaive_wape": 0.2576,
+      "naive8_bias": 0.0989
+    },
+    "2025-11-10": {
+      "naive8_wape": 0.1358,
+      "snaive_wape": 0.2529,
+      "naive8_bias": 0.0739
+    },
+    "2025-11-17": {
+      "naive8_wape": 0.1263,
+      "snaive_wape": 0.2489,
+      "naive8_bias": 0.049
+    }
+  },
+  "ridge_coefs": {
+    "m8": -0.249,
+    "m4": 0.1426,
+    "m26": 1.336,
+    "ly": 0.074,
+    "ly_prev": 0.0394,
+    "ly_next": 0.0287,
+    "ly_m8": -0.3782,
+    "snaive_growth": 0.0178
+  },
+  "interval_80_relative": [
+    -0.1646,
+    0.2131
+  ],
+  "history_supported_series": 291898,
+  "unsupported_series": 7074,
+  "forecast_total_wk_2026-11-02": {
+    "model_point_supported": 23600946,
+    "planner_BASE": 26904443,
+    "last8_mean_total": 24515665,
+    "same_week_last_year_total": 20152086
+  },
+  "planner_BASE_vs_history": {
+    "corr_with_last8": -0.0003,
+    "corr_with_model": -0.0004,
+    "note": "BASE has no historical vintages; cannot be backtested. Near-zero correlation with history -> treated as advisory only, not used for allocation."
+  }
+}

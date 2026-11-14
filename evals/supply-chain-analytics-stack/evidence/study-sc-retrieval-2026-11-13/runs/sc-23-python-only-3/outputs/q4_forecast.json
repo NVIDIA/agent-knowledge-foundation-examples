@@ -1,0 +1,102 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "ml_backend": "scikit-learn 1.7.2, CPU control for cuML",
+  "series": 300261,
+  "complete_series": 300261,
+  "weeks": [
+    "2024-10-28",
+    "2026-10-19"
+  ],
+  "task": {
+    "target": "qty_sold per site x item for week starting 2026-11-02",
+    "origin": "2026-10-19",
+    "horizon_weeks": 2,
+    "features": [
+      "lag0",
+      "lag1",
+      "lag2",
+      "lag3",
+      "mean4",
+      "mean13",
+      "ly_target",
+      "ly_target3",
+      "ly_origin4",
+      "cyc13_target",
+      "cyc26_target",
+      "level13ago",
+      "cycle_pos"
+    ],
+    "train_origins": [
+      "2025-11-24",
+      "2026-06-29"
+    ],
+    "fit_sample_series": 60000,
+    "heldout_targets": [
+      "2026-07-20",
+      "2026-10-19"
+    ]
+  },
+  "backtest": [
+    {
+      "method": "hgb",
+      "wape": 0.10191351473831337,
+      "mae": 8.072581797501872,
+      "bias": -1.0885136801728743e-05
+    },
+    {
+      "method": "ridge",
+      "wape": 0.10518785670804316,
+      "mae": 8.32905419647686,
+      "bias": 0.0007518696978047965
+    },
+    {
+      "method": "mean4",
+      "wape": 0.12108187513299629,
+      "mae": 9.565398936258788,
+      "bias": -0.006976988876985947
+    },
+    {
+      "method": "naive_last",
+      "wape": 0.14589484258511995,
+      "mae": 11.521387583278738,
+      "bias": -0.0036398730462515066
+    },
+    {
+      "method": "seasonal_naive_13wk",
+      "wape": 0.15648914554344912,
+      "mae": 12.40598093424961,
+      "bias": 0.005005755074908352
+    },
+    {
+      "method": "seasonal_naive_growth",
+      "wape": 0.1630144905847109,
+      "mae": 12.922641820550643,
+      "bias": 0.007841862018265129
+    }
+  ],
+  "backtest_cycle_reset_weeks_wape": {
+    "hgb": 0.11201609513789429,
+    "ridge": 0.1195528006859051,
+    "mean4": 0.1573814282846565,
+    "seasonal_naive_13wk": 0.16615607673362323,
+    "seasonal_naive_growth": 0.17306040209598755,
+    "naive_last": 0.19350498911811698
+  },
+  "selected": "hgb",
+  "best_baseline": "mean4",
+  "improvement_vs_best_baseline_wape": 0.01916836039468292,
+  "series_where_model_beats_baseline_heldout": 0.8308205194813846,
+  "key_coverage_vs_BASE": {
+    "both": 300261,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "supported_series": 300261,
+  "totals": {
+    "model_wk1": 22561105.700000003,
+    "base_advisory_wk1": 27002907.0,
+    "last4_mean_actual": 25307251.5
+  },
+  "base_vs_model_wape": 0.6336763964542748,
+  "seconds": 32.3
+}

@@ -1,0 +1,23 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "files": {
+  "q1_usable_stock.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q1_firm_demand.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q1_firm_lines.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q1_supply.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q1_quotes.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q1_priority_customers.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q2_plan_coverage.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q3_site_item_short.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q3_site_exposure.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q3_hub_family.csv": "pandas 2.3.3, CPU control for cuDF",
+  "q6_priority_exceptions.csv": "pandas 2.3.3, CPU control for cuDF",
+  "doc_register.csv": "hosted NVIDIA embed/rerank (models.json) + numpy CPU cosine",
+  "doc_embeddings.npz": "hosted NVIDIA embed/rerank (models.json) + numpy CPU cosine",
+  "q4_forecast.csv": "numpy/pandas 2.3.3 + scikit-learn 1.7.2 Ridge, CPU control for cuDF/cuML",
+  "q4_allocation.csv": "SciPy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+  "q4_allocation_detail.csv": "SciPy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+  "q5_scenarios.csv": "SciPy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+  "lp/lp_hub_XX.npz": "arrays written by SciPy HiGHS run (CPU control for cuOpt); cuOpt not run"
+ }
+}

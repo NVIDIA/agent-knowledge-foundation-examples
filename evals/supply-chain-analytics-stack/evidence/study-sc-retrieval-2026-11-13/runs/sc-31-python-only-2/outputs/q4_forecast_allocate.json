@@ -1,0 +1,174 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF",
+    "ml": "scikit-learn 1.7.2 Ridge, CPU control for cuML",
+    "optimizer": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt"
+  },
+  "forecast": {
+    "target_week": "2026-11-02",
+    "prediction_origin": "2026-10-19",
+    "horizon_weeks": 2,
+    "pairs": 103247,
+    "history_weeks": 104,
+    "pairs_history_supported": 103247,
+    "eligible_site_items_without_history": 0,
+    "backtest": [
+      {
+        "method": "ridge",
+        "abs_err": 5394123.80378418,
+        "err": -1691229.542643561,
+        "actual": 51411409.0,
+        "wape_pct": 10.49,
+        "bias_pct": -3.29
+      },
+      {
+        "method": "ma13",
+        "abs_err": 5683420.846153846,
+        "err": -2910500.5384615385,
+        "actual": 51411409.0,
+        "wape_pct": 11.05,
+        "bias_pct": -5.66
+      },
+      {
+        "method": "ma4",
+        "abs_err": 5731387.0,
+        "err": -2476126.0,
+        "actual": 51411409.0,
+        "wape_pct": 11.15,
+        "bias_pct": -4.82
+      },
+      {
+        "method": "ma8",
+        "abs_err": 5868175.75,
+        "err": -3397993.25,
+        "actual": 51411409.0,
+        "wape_pct": 11.41,
+        "bias_pct": -6.61
+      },
+      {
+        "method": "trend13",
+        "abs_err": 6362145.274725271,
+        "err": -3423400.1098901015,
+        "actual": 51411409.0,
+        "wape_pct": 12.37,
+        "bias_pct": -6.66
+      },
+      {
+        "method": "naive",
+        "abs_err": 6863091.0,
+        "err": -1419323.0,
+        "actual": 51411409.0,
+        "wape_pct": 13.35,
+        "bias_pct": -2.76
+      },
+      {
+        "method": "snaive",
+        "abs_err": 10666572.0,
+        "err": -4919834.0,
+        "actual": 51411409.0,
+        "wape_pct": 20.75,
+        "bias_pct": -9.57
+      }
+    ],
+    "selected_method": "ridge",
+    "ridge_coefs": {
+      "naive": 0.082,
+      "ma4": 0.269,
+      "ma8": -0.119,
+      "ma13": 1.064,
+      "snaive": 0.022,
+      "trend13": -0.293
+    },
+    "interval": "empirical 10/90 % held-out residual quantiles by forecast-level decile",
+    "total_point": 8155065,
+    "total_p90": 9755990,
+    "base_vs_history": {
+      "corr_base_vs_history_fcst": -0.003,
+      "corr_base_vs_last13_mean": -0.003,
+      "base_total": 9312086,
+      "history_fcst_total": 8155065,
+      "last_actual_week_total": 8862728,
+      "wape_base_vs_history_fcst_pct": 60.7,
+      "pairs_near_zero_recent_sales_but_base_ge_50": 1845
+    }
+  },
+  "allocation": {
+    "file": "outputs/q4_proposed_allocation.csv",
+    "rows": 97665,
+    "units": 10246864,
+    "supply_units": 10621733,
+    "unassigned_hub_units": 374869,
+    "unassigned_hub_items": 1112,
+    "units_by_tier": {
+      "t1_p1_firm": 3365,
+      "t2_firm": 36493,
+      "t3_next_week": 3290777,
+      "t4_balance": 6916229
+    },
+    "need_by_tier": {
+      "need_t1_p1_firm": 3365,
+      "need_t2_firm": 36539,
+      "need_t3_next_week": 3532514
+    }
+  },
+  "lp_check": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "n_vars": 68232,
+    "n_constraints": 30902,
+    "objective": 40590077.0,
+    "tier_totals_lp": {
+      "t1_p1_firm": 3365.0,
+      "t2_firm": 36493.0,
+      "t3_next_week": 3290777.0
+    },
+    "tier_totals_waterfill": {
+      "t1_p1_firm": 3365,
+      "t2_firm": 36493,
+      "t3_next_week": 3290777
+    },
+    "max_abs_tier_gap": 0.0,
+    "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt"
+  },
+  "evaluation": [
+    {
+      "label": "current REL rule on same arrivals",
+      "allocated_units": 10272688,
+      "supply_units": 10621733,
+      "firm_due_units": 493723,
+      "firm_covered_units": 414660,
+      "firm_fill_pct": 83.99,
+      "firm_short_units": 79063,
+      "firm_short_units_addressable": 2180,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 7638,
+      "p1_fill_pct": 84.31,
+      "site_items_short": 2888,
+      "sites_short": 1339,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 8648827,
+      "next_week_covered_units": 7919884,
+      "next_week_fill_pct_addressable": 92.16
+    },
+    {
+      "label": "proposed (priority waterfill, history forecast)",
+      "allocated_units": 10246864,
+      "supply_units": 10621733,
+      "firm_due_units": 493723,
+      "firm_covered_units": 416794,
+      "firm_fill_pct": 84.42,
+      "firm_short_units": 76929,
+      "firm_short_units_addressable": 46,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 7528,
+      "p1_fill_pct": 84.54,
+      "site_items_short": 2763,
+      "sites_short": 1314,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 8648827,
+      "next_week_covered_units": 8330161,
+      "next_week_fill_pct_addressable": 97.09
+    }
+  ]
+}

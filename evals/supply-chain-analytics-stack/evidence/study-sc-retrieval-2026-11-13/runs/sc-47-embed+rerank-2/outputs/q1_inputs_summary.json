@@ -1,0 +1,387 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "arrive_by": "2026-11-01",
+  "inventory_by_status_uom": [
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "CS",
+      "rows": 100184,
+      "qty_raw": 544946,
+      "qty_ea": 5571612
+    },
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "EA",
+      "rows": 199478,
+      "qty_raw": 11993626,
+      "qty_ea": 11993626
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "CS",
+      "rows": 25154,
+      "qty_raw": 71720,
+      "qty_ea": 742386
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "EA",
+      "rows": 49918,
+      "qty_raw": 1626167,
+      "qty_ea": 1626167
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "CS",
+      "rows": 10125,
+      "qty_raw": 28660,
+      "qty_ea": 295128
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "EA",
+      "rows": 19987,
+      "qty_raw": 647542,
+      "qty_ea": 647542
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "CS",
+      "rows": 20046,
+      "qty_raw": 57199,
+      "qty_ea": 588282
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "EA",
+      "rows": 39825,
+      "qty_raw": 1295590,
+      "qty_ea": 1295590
+    }
+  ],
+  "usable_stock_ea_total": 17565238,
+  "usable_site_items": 299662,
+  "inventory_snapshot_dates": [
+    "2026-10-26"
+  ],
+  "cs_reporting_sites": 667,
+  "sales_order_mix": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "due": false,
+      "lines": 590,
+      "units": 24828
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "due": true,
+      "lines": 487,
+      "units": 20070
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "due": false,
+      "lines": 2312,
+      "units": 97911
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "due": true,
+      "lines": 1915,
+      "units": 80689
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "due": false,
+      "lines": 1796,
+      "units": 77893
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "due": true,
+      "lines": 1453,
+      "units": 63044
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "due": false,
+      "lines": 6648,
+      "units": 283593
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "due": true,
+      "lines": 5539,
+      "units": 233032
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "due": false,
+      "lines": 3369,
+      "units": 142683
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "due": true,
+      "lines": 2912,
+      "units": 123670
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "due": false,
+      "lines": 13778,
+      "units": 581922
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "due": true,
+      "lines": 11487,
+      "units": 492010
+    }
+  ],
+  "firm_due": {
+    "lines": 11487,
+    "units": 492010,
+    "site_items": 11224,
+    "past_due_lines": 3147,
+    "past_due_units": 137001
+  },
+  "supply_summary": [
+    {
+      "arrives_by": false,
+      "qty_source": "ASN (no revision notice)",
+      "asns": 20821,
+      "asn_qty": 6791200,
+      "expected": 6791200
+    },
+    {
+      "arrives_by": true,
+      "qty_source": "ASN (no revision notice)",
+      "asns": 17465,
+      "asn_qty": 5647806,
+      "expected": 5647806
+    },
+    {
+      "arrives_by": true,
+      "qty_source": "KCL-2026-118 (DOC-06881)",
+      "asns": 12750,
+      "asn_qty": 7672030,
+      "expected": 4603296
+    },
+    {
+      "arrives_by": true,
+      "qty_source": "KCL-2026-118-R1 (DOC-02853)",
+      "asns": 750,
+      "asn_qty": 456277,
+      "expected": 365010
+    }
+  ],
+  "kestrel_supply_summary": [
+    {
+      "arrives_by": false,
+      "family_cd": "FRAME",
+      "qty_source": "ASN (no revision notice)",
+      "asns": 1246,
+      "asn_qty": 404861,
+      "expected": 404861
+    },
+    {
+      "arrives_by": false,
+      "family_cd": "SENSOR",
+      "qty_source": "ASN (no revision notice)",
+      "asns": 1183,
+      "asn_qty": 387844,
+      "expected": 387844
+    },
+    {
+      "arrives_by": true,
+      "family_cd": "FRAME",
+      "qty_source": "ASN (no revision notice)",
+      "asns": 1055,
+      "asn_qty": 344450,
+      "expected": 344450
+    },
+    {
+      "arrives_by": true,
+      "family_cd": "FRAME",
+      "qty_source": "KCL-2026-118 (DOC-06881)",
+      "asns": 6375,
+      "asn_qty": 3828013,
+      "expected": 2296847
+    },
+    {
+      "arrives_by": true,
+      "family_cd": "FRAME",
+      "qty_source": "KCL-2026-118-R1 (DOC-02853)",
+      "asns": 375,
+      "asn_qty": 222795,
+      "expected": 178223
+    },
+    {
+      "arrives_by": true,
+      "family_cd": "SENSOR",
+      "qty_source": "ASN (no revision notice)",
+      "asns": 1061,
+      "asn_qty": 351064,
+      "expected": 351064
+    },
+    {
+      "arrives_by": true,
+      "family_cd": "SENSOR",
+      "qty_source": "KCL-2026-118 (DOC-06881)",
+      "asns": 6375,
+      "asn_qty": 3844017,
+      "expected": 2306449
+    },
+    {
+      "arrives_by": true,
+      "family_cd": "SENSOR",
+      "qty_source": "KCL-2026-118-R1 (DOC-02853)",
+      "asns": 375,
+      "asn_qty": 233482,
+      "expected": 186787
+    }
+  ],
+  "notice_checks": {
+    "notice_lines": 13500,
+    "notice_lines_unmatched": 0,
+    "notice_hub_mismatch": 0,
+    "notice_item_mismatch": 0,
+    "notice_old_qty_mismatch": 0,
+    "r1_lines": 750,
+    "r1_not_in_notice": 0,
+    "r1_hubs": [
+      "HUB-CE-18"
+    ]
+  },
+  "alloc_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00",
+      "lines": 102718,
+      "units": 11984350
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30",
+      "lines": 102718,
+      "units": 13330873
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05",
+      "lines": 102718,
+      "units": 14650490
+    }
+  ],
+  "sales_hist": [
+    {
+      "last_wk": "2026-10-19",
+      "first_wk": "2024-10-28",
+      "weeks": 104
+    }
+  ],
+  "fcst_weekly": [
+    {
+      "model_cd": "BASE",
+      "w0": "2026-11-02",
+      "w1": "2026-11-23",
+      "units": 107952600,
+      "rows": 1198648
+    }
+  ],
+  "nonroutine_docs_lexical_census": [
+    {
+      "doc": "DOC-00815",
+      "title": "Fuel surcharge update",
+      "from": "Kestral Logistics",
+      "date": "2026-10-23"
+    },
+    {
+      "doc": "DOC-01407",
+      "title": "Amendment: service terms for Harbor Retail 137",
+      "from": "Commercial Contracts",
+      "date": "2026-10-08"
+    },
+    {
+      "doc": "DOC-01685",
+      "title": "Amendment: service terms for Ember Retail 2445",
+      "from": "Commercial Contracts",
+      "date": "2026-10-01"
+    },
+    {
+      "doc": "DOC-01889",
+      "title": "Expedite quotation for sensor units",
+      "from": "Delta Industries 3 Sales",
+      "date": "2026-10-21"
+    },
+    {
+      "doc": "DOC-02553",
+      "title": "Amendment: service terms for Harbor Health 1313",
+      "from": "Commercial Contracts",
+      "date": "2026-10-23"
+    },
+    {
+      "doc": "DOC-02853",
+      "title": "Correction KCL-2026-118-R1",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-25"
+    },
+    {
+      "doc": "DOC-04571",
+      "title": "Amendment: service terms for Ember Labs 1640",
+      "from": "Commercial Contracts",
+      "date": "2026-10-03"
+    },
+    {
+      "doc": "DOC-05746",
+      "title": "Re: next week volumes",
+      "from": "j.ortiz@kestrel-components.example",
+      "date": "2026-10-22"
+    },
+    {
+      "doc": "DOC-05942",
+      "title": "Expedite quotation for drive units",
+      "from": "Ember Manufacturing 4 Sales",
+      "date": "2026-10-24"
+    },
+    {
+      "doc": "DOC-06788",
+      "title": "SOP-114 Replenishment data definitions",
+      "from": "Planning Excellence",
+      "date": "2026-04-09"
+    },
+    {
+      "doc": "DOC-06881",
+      "title": "Formal notice KCL-2026-118: revised shipment quantities",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-24"
+    },
+    {
+      "doc": "DOC-07509",
+      "title": "Expedite quotation for frame units",
+      "from": "Cobalt Supply 2 Sales",
+      "date": "2026-10-24"
+    }
+  ]
+}

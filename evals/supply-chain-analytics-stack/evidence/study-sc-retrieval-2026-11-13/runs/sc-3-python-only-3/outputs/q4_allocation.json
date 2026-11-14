@@ -1,0 +1,164 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF",
+    "lp": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP"
+  },
+  "supply_units": 10639481,
+  "supply_hub_items": 31065,
+  "held_at_hub_units": 339965,
+  "orphan_hub_items_no_site_carries_item": 985,
+  "orphan_units": 339965,
+  "need_totals": {
+    "n1": 11701,
+    "n2": 102202,
+    "n3": 20080627
+  },
+  "need_site_items": 300074,
+  "forecast_validation_probes": {
+    "clean": [],
+    "duplicate_key": [
+      "duplicate key",
+      "missing/extra keys"
+    ],
+    "non_finite": [
+      "non-finite"
+    ],
+    "wrong_unit": [
+      "wrong unit"
+    ],
+    "stale_origin": [
+      "stale origin"
+    ],
+    "missing_key": [
+      "missing/extra keys"
+    ],
+    "permuted_rows": []
+  },
+  "lp_check": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective_max": 51945839.0,
+    "n_vars": 120513,
+    "n_eq": 31065,
+    "n_ub": 0,
+    "backend": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+    "max_eq_violation": 0.0,
+    "max_ub_violation": 0.0,
+    "max_bound_violation": 0.0,
+    "fractional_vars": 0,
+    "tier_total_max_abs_diff_vs_greedy": 0.0,
+    "greedy_objective": 51945839.0,
+    "arrays": "outputs/q4_lp_arrays.npz (c, A_eq CSR, b_eq, lb, ub, integrality; minimize) for cuOpt replay"
+  },
+  "proposed": {
+    "units_allocated": 10299516,
+    "firm_units": 484401,
+    "firm_covered": 409811,
+    "firm_coverage": 0.846,
+    "firm_short": 74590,
+    "priority_units": 48852,
+    "priority_covered": 41417,
+    "priority_short": 7435,
+    "priority_lines_short_site_items": 265,
+    "firm_need_from_supply": 113903,
+    "firm_need_met_by_alloc": 39313,
+    "advisory_need_units": 20080627,
+    "advisory_need_met": 5781139,
+    "advisory_fill": 0.2879,
+    "units_beyond_stated_need": 4479064,
+    "site_items_with_alloc": 97750
+  },
+  "current_rules_realized": {
+    "units_allocated": 10299516,
+    "firm_units": 484401,
+    "firm_covered": 407545,
+    "firm_coverage": 0.8413,
+    "firm_short": 76856,
+    "priority_units": 48852,
+    "priority_covered": 41226,
+    "priority_short": 7626,
+    "priority_lines_short_site_items": 277,
+    "firm_need_from_supply": 113903,
+    "firm_need_met_by_alloc": 37047,
+    "advisory_need_units": 20080627,
+    "advisory_need_met": 5183725,
+    "advisory_fill": 0.2581,
+    "units_beyond_stated_need": 5078744,
+    "site_items_with_alloc": 103931
+  },
+  "tier_units": {
+    "priority_firm": 4266,
+    "other_firm": 35047,
+    "advisory_wk_2026_11_02": 5781139,
+    "beyond_need_to_fc_share": 4479064
+  },
+  "site_items_changed_vs_current_gt5_units": 88606,
+  "rows_allocation_file": 97750,
+  "allocation_file": "outputs/q4_allocation_proposed.csv",
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "a1": 322,
+      "a2": 2977,
+      "a3": 453988,
+      "a4": 346331,
+      "units": 803618
+    },
+    {
+      "family_cd": "CTRL",
+      "a1": 490,
+      "a2": 3067,
+      "a3": 455608,
+      "a4": 351985,
+      "units": 811150
+    },
+    {
+      "family_cd": "DRIVE",
+      "a1": 359,
+      "a2": 2522,
+      "a3": 452051,
+      "a4": 367020,
+      "units": 821952
+    },
+    {
+      "family_cd": "FRAME",
+      "a1": 1387,
+      "a2": 9044,
+      "a3": 1526415,
+      "a4": 1169938,
+      "units": 2706784
+    },
+    {
+      "family_cd": "HUB",
+      "a1": 336,
+      "a2": 2788,
+      "a3": 446081,
+      "a4": 352462,
+      "units": 801667
+    },
+    {
+      "family_cd": "MOUNT",
+      "a1": 192,
+      "a2": 3078,
+      "a3": 462017,
+      "a4": 347946,
+      "units": 813233
+    },
+    {
+      "family_cd": "PANEL",
+      "a1": 338,
+      "a2": 2734,
+      "a3": 453145,
+      "a4": 364391,
+      "units": 820608
+    },
+    {
+      "family_cd": "SENSOR",
+      "a1": 842,
+      "a2": 8837,
+      "a3": 1531834,
+      "a4": 1178991,
+      "units": 2720504
+    }
+  ]
+}

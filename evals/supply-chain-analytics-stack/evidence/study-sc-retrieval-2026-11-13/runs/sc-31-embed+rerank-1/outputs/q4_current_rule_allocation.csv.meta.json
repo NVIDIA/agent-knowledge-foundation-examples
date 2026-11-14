@@ -1,0 +1,5 @@
+{
+  "file": "q4_current_rule_allocation.csv",
+  "rows": 103247,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

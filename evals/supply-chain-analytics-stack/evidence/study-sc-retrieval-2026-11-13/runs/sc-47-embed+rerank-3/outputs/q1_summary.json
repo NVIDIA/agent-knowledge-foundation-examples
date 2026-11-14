@@ -1,0 +1,197 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "receipt_cutoff": "2026-11-01",
+ "need_by": "2026-11-02",
+ "stock": {
+  "usable_ea": 17565238,
+  "qa_hold_ea": 2368553,
+  "quarantine_ea": 942670,
+  "in_transit_ea": 1883872,
+  "usable_if_cases_not_converted": 12538572,
+  "unmapped_loc_rows": 0,
+  "unmapped_item_rows": 0,
+  "snapshot_dates": [
+   "2026-10-26"
+  ]
+ },
+ "demand": {
+  "firm_lines": 11487,
+  "firm_units": 492010,
+  "firm_site_items": 11224,
+  "firm_past_due_units(req<as_of)": 137001,
+  "tentative_P_units": 233032,
+  "excluded_INT_R_due_units": 123670,
+  "excluded_cancelled_due_units": 100759,
+  "R_STD_after_need_by_units": 581922,
+  "firm_lines_site_ne_customer_home": 2332
+ },
+ "supply_by_cutoff": {
+  "asn_count": 30965,
+  "asn_units_original": 13776113,
+  "units_revised": 10616112,
+  "kestrel_original": 8823821,
+  "kestrel_revised": 5663820,
+  "by_family": {
+   "CABLE": {
+    "qty_ship": 821795,
+    "revised_qty": 821795
+   },
+   "CTRL": {
+    "qty_ship": 832162,
+    "revised_qty": 832162
+   },
+   "DRIVE": {
+    "qty_ship": 834791,
+    "revised_qty": 834791
+   },
+   "FRAME": {
+    "qty_ship": 4395258,
+    "revised_qty": 2819520
+   },
+   "HUB": {
+    "qty_ship": 841646,
+    "revised_qty": 841646
+   },
+   "MOUNT": {
+    "qty_ship": 814627,
+    "revised_qty": 814627
+   },
+   "PANEL": {
+    "qty_ship": 807271,
+    "revised_qty": 807271
+   },
+   "SENSOR": {
+    "qty_ship": 4428563,
+    "revised_qty": 2844300
+   }
+  },
+  "after_cutoff_units_not_counted": 6791200
+ },
+ "forecast": {
+  "model_cd": [
+   "BASE"
+  ],
+  "weeks": [
+   "2026-11-02",
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-23"
+  ],
+  "wk_2026-11-02_units": 26976457
+ },
+ "quotes": [
+  {
+   "doc": "DOC-05942",
+   "supplier": "Ember Manufacturing 4",
+   "sup_id": 4,
+   "family_cd": "DRIVE",
+   "units": 365,
+   "usd_per_unit": 24.0,
+   "valid_until": "2026-11-05",
+   "quote_date": "2026-10-24",
+   "valid_as_of": true,
+   "family_disrupted": false
+  },
+  {
+   "doc": "DOC-01889",
+   "supplier": "Delta Industries 3",
+   "sup_id": 3,
+   "family_cd": "SENSOR",
+   "units": 328,
+   "usd_per_unit": 31.0,
+   "valid_until": "2026-10-25",
+   "quote_date": "2026-10-21",
+   "valid_as_of": false,
+   "family_disrupted": true
+  },
+  {
+   "doc": "DOC-07509",
+   "supplier": "Cobalt Supply 2",
+   "sup_id": 2,
+   "family_cd": "FRAME",
+   "units": 445,
+   "usd_per_unit": 24.0,
+   "valid_until": "2026-11-05",
+   "quote_date": "2026-10-24",
+   "valid_as_of": true,
+   "family_disrupted": true
+  }
+ ],
+ "priority_customers": [
+  {
+   "doc": "DOC-01407",
+   "cust_nm": "Harbor Retail 137",
+   "cust_id": 137,
+   "tier_cd_in_table": "P2",
+   "effective": "2026-10-24",
+   "in_force_by_need_by": true,
+   "doc_date": "2026-10-08",
+   "firm_lines": 1.0,
+   "firm_units": 33.0,
+   "sites": 1.0
+  },
+  {
+   "doc": "DOC-01685",
+   "cust_nm": "Ember Retail 2445",
+   "cust_id": 2445,
+   "tier_cd_in_table": "P2",
+   "effective": "2026-10-24",
+   "in_force_by_need_by": true,
+   "doc_date": "2026-10-01",
+   "firm_lines": 3.0,
+   "firm_units": 123.0,
+   "sites": 1.0
+  },
+  {
+   "doc": "DOC-04571",
+   "cust_nm": "Ember Labs 1640",
+   "cust_id": 1640,
+   "tier_cd_in_table": "STD",
+   "effective": "2026-10-24",
+   "in_force_by_need_by": true,
+   "doc_date": "2026-10-03",
+   "firm_lines": NaN,
+   "firm_units": NaN,
+   "sites": NaN
+  },
+  {
+   "doc": "DOC-02553",
+   "cust_nm": "Harbor Health 1313",
+   "cust_id": 1313,
+   "tier_cd_in_table": "STD",
+   "effective": "2026-12-02",
+   "in_force_by_need_by": false,
+   "doc_date": "2026-10-23",
+   "firm_lines": NaN,
+   "firm_units": NaN,
+   "sites": NaN
+  }
+ ],
+ "notice_validation": {
+  "notice_doc": "DOC-06881",
+  "correction_doc": "DOC-02853",
+  "notice_lines": 13500,
+  "notice_dup_asn": 0,
+  "notice_asn_not_in_table": 0,
+  "notice_asn_other_supplier": 0,
+  "notice_hub_mismatch": 0,
+  "notice_item_mismatch": 0,
+  "notice_old_qty_mismatch": 0,
+  "notice_new_gt_old": 0,
+  "notice_ratio_new_over_old": 0.6,
+  "notice_lines_eta_after_cutoff": 0,
+  "correction_lines": 750,
+  "correction_hub": "HUB-CE-18",
+  "correction_asn_not_in_notice": 0,
+  "correction_asn_not_in_table": 0,
+  "correction_asn_other_hub": 0,
+  "correction_new_gt_original": 0,
+  "correction_vs_notice_units": 91249,
+  "notice_lines_for_corr_hub_not_in_correction": 0,
+  "kestrel_asn_total": 18045,
+  "kestrel_asn_by_cutoff": 15616,
+  "kestrel_asn_by_cutoff_not_in_notice": 2116,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ }
+}

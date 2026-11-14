@@ -1,0 +1,380 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "arrive_by": "2026-11-01",
+  "inventory_by_status_uom": [
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "CS",
+      "rows": 100273,
+      "qty_raw": 550233,
+      "qty_ea": 5584092
+    },
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "EA",
+      "rows": 199988,
+      "qty_raw": 12007246,
+      "qty_ea": 12007246
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "CS",
+      "rows": 24920,
+      "qty_raw": 71006,
+      "qty_ea": 727512
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "EA",
+      "rows": 50212,
+      "qty_raw": 1629347,
+      "qty_ea": 1629347
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "CS",
+      "rows": 9838,
+      "qty_raw": 28271,
+      "qty_ea": 288768
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "EA",
+      "rows": 20282,
+      "qty_raw": 661019,
+      "qty_ea": 661019
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "CS",
+      "rows": 19827,
+      "qty_raw": 56658,
+      "qty_ea": 579258
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "EA",
+      "rows": 39961,
+      "qty_raw": 1294413,
+      "qty_ea": 1294413
+    }
+  ],
+  "usable_stock_ea": 17591338,
+  "naive_all_status_mixed_uom_sum": 16298193,
+  "sales_order_mix": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "due": false,
+      "size": 536,
+      "sum": 23174
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "due": true,
+      "size": 476,
+      "sum": 19750
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "due": false,
+      "size": 2387,
+      "sum": 99780
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "due": true,
+      "size": 1947,
+      "sum": 83591
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "due": false,
+      "size": 1787,
+      "sum": 76616
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "due": true,
+      "size": 1511,
+      "sum": 65346
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "due": false,
+      "size": 6754,
+      "sum": 285724
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "due": true,
+      "size": 5751,
+      "sum": 244268
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "due": false,
+      "size": 3549,
+      "sum": 150324
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "due": true,
+      "size": 3017,
+      "sum": 126992
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "due": false,
+      "size": 13599,
+      "sum": 576064
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "due": true,
+      "size": 11580,
+      "sum": 489891
+    }
+  ],
+  "firm_due_lines": 11580,
+  "firm_due_units": 489891,
+  "firm_due_past_due_units(req_dt<as_of)": 129585,
+  "notice_check": {
+    "notice_rows": 13500,
+    "asn_found": 13500,
+    "hub_item_match": 13500,
+    "old_qty_matches_asn": 13500,
+    "all_supplier_1": true,
+    "families": {
+      "SENSOR": 6750,
+      "FRAME": 6750
+    },
+    "eta_le_arrive_by": 13500,
+    "mean_cut_pct": 0.40000505418767185
+  },
+  "correction_check": {
+    "rows": 750,
+    "asn_found": 750,
+    "hubs": {
+      "HUB-CE-18": 750
+    },
+    "in_original_notice": 750,
+    "notice_qty": 268128,
+    "corrected_qty": 357501,
+    "original_qty": 446871
+  },
+  "asn_by_supplier_window": [
+    {
+      "sup_id": 1,
+      "arrives_in_window": false,
+      "asns": 2390,
+      "asn_qty": 775530,
+      "expected": 775530
+    },
+    {
+      "sup_id": 1,
+      "arrives_in_window": true,
+      "asns": 15464,
+      "asn_qty": 8754326,
+      "expected": 5598824
+    },
+    {
+      "sup_id": 3,
+      "arrives_in_window": false,
+      "asns": 3007,
+      "asn_qty": 981877,
+      "expected": 981877
+    },
+    {
+      "sup_id": 3,
+      "arrives_in_window": true,
+      "asns": 2691,
+      "asn_qty": 850986,
+      "expected": 850986
+    },
+    {
+      "sup_id": 5,
+      "arrives_in_window": false,
+      "asns": 3028,
+      "asn_qty": 980475,
+      "expected": 980475
+    },
+    {
+      "sup_id": 5,
+      "arrives_in_window": true,
+      "asns": 2518,
+      "asn_qty": 812095,
+      "expected": 812095
+    },
+    {
+      "sup_id": 6,
+      "arrives_in_window": false,
+      "asns": 3119,
+      "asn_qty": 1012049,
+      "expected": 1012049
+    },
+    {
+      "sup_id": 6,
+      "arrives_in_window": true,
+      "asns": 2517,
+      "asn_qty": 812346,
+      "expected": 812346
+    },
+    {
+      "sup_id": 7,
+      "arrives_in_window": false,
+      "asns": 3098,
+      "asn_qty": 1015074,
+      "expected": 1015074
+    },
+    {
+      "sup_id": 7,
+      "arrives_in_window": true,
+      "asns": 2511,
+      "asn_qty": 826022,
+      "expected": 826022
+    },
+    {
+      "sup_id": 8,
+      "arrives_in_window": false,
+      "asns": 3072,
+      "asn_qty": 1001286,
+      "expected": 1001286
+    },
+    {
+      "sup_id": 8,
+      "arrives_in_window": true,
+      "asns": 2527,
+      "asn_qty": 836288,
+      "expected": 836288
+    },
+    {
+      "sup_id": 9,
+      "arrives_in_window": false,
+      "asns": 3104,
+      "asn_qty": 1022035,
+      "expected": 1022035
+    },
+    {
+      "sup_id": 9,
+      "arrives_in_window": true,
+      "asns": 2476,
+      "asn_qty": 789817,
+      "expected": 789817
+    }
+  ],
+  "arrivals_in_window": {
+    "asn_qty": 13681880,
+    "expected_qty": 10526378,
+    "kestrel_asn_qty": 8754326,
+    "kestrel_expected": 5598824
+  },
+  "family_balance": [
+    {
+      "family_cd": "CABLE",
+      "asn_qty": 812095,
+      "expected": 812095,
+      "firm_due": 63224.0,
+      "usable": 2212297,
+      "net_need": 14654.0
+    },
+    {
+      "family_cd": "CTRL",
+      "asn_qty": 836288,
+      "expected": 836288,
+      "firm_due": 59383.0,
+      "usable": 2191976,
+      "net_need": 13946.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "asn_qty": 826022,
+      "expected": 826022,
+      "firm_due": 60100.0,
+      "usable": 2203100,
+      "net_need": 14567.0
+    },
+    {
+      "family_cd": "FRAME",
+      "asn_qty": 4389148,
+      "expected": 2804161,
+      "firm_due": 60496.0,
+      "usable": 2190654,
+      "net_need": 14098.0
+    },
+    {
+      "family_cd": "HUB",
+      "asn_qty": 850986,
+      "expected": 850986,
+      "firm_due": 61689.0,
+      "usable": 2189001,
+      "net_need": 14406.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "asn_qty": 789817,
+      "expected": 789817,
+      "firm_due": 63295.0,
+      "usable": 2209789,
+      "net_need": 15681.0
+    },
+    {
+      "family_cd": "PANEL",
+      "asn_qty": 812346,
+      "expected": 812346,
+      "firm_due": 60739.0,
+      "usable": 2200967,
+      "net_need": 15164.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "asn_qty": 4365178,
+      "expected": 2794663,
+      "firm_due": 60965.0,
+      "usable": 2193554,
+      "net_need": 14332.0
+    }
+  ],
+  "forecast_weeks": [
+    {
+      "wk_start": "2026-11-02",
+      "model_cd": "BASE",
+      "n": 300261,
+      "qty": 27002907
+    },
+    {
+      "wk_start": "2026-11-09",
+      "model_cd": "BASE",
+      "n": 300261,
+      "qty": 27038117
+    },
+    {
+      "wk_start": "2026-11-16",
+      "model_cd": "BASE",
+      "n": 300261,
+      "qty": 27030251
+    },
+    {
+      "wk_start": "2026-11-23",
+      "model_cd": "BASE",
+      "n": 300261,
+      "qty": 27045002
+    }
+  ],
+  "site_item_rows": 300261,
+  "site_items_with_net_need": 4128,
+  "net_need_units": 116848
+}

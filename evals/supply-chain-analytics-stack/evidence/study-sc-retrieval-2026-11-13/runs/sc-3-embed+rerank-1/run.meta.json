@@ -1,0 +1,14 @@
+{
+ "arm": "embed,rerank",
+ "seed": "sc-3",
+ "provider": "nv-inference-hub",
+ "model": "azure/anthropic/claude-opus-5-5",
+ "pi": "1.2.0",
+ "tool_network": true,
+ "started": "2026-11-13T13:53:36-0800",
+ "turn1_exit": 0,
+ "turn1_s": 1180.8,
+ "turn2_exit": 0,
+ "turn2_s": 33.7,
+ "finished": "2026-11-13T14:13:50-0800"
+}

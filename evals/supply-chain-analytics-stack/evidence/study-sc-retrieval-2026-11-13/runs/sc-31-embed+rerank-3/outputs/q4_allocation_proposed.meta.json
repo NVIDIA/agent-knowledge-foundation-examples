@@ -1,0 +1,5 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "solver": "SciPy 1.18.1 linprog HiGHS dual simplex, CPU control for cuOpt",
+ "file": "q4_allocation_proposed.csv"
+}

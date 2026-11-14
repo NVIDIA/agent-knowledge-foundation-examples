@@ -1,0 +1,40 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_rows": 100218,
+  "allocation_units": 10299516,
+  "priority_customers": 435,
+  "priority_customers_fully_filled": 239,
+  "priority_units_ordered": 48852.0,
+  "priority_units_short": 7435.0,
+  "amendment_customers": [
+    {
+      "cust_id": 2005,
+      "cust_nm": "Cobalt Retail 2005",
+      "priority_src": "contract amendment",
+      "lines": 2,
+      "ordered": 86,
+      "filled": 73.0,
+      "short": 13.0
+    },
+    {
+      "cust_id": 4430,
+      "cust_nm": "Lumen Energy 4430",
+      "priority_src": "contract amendment",
+      "lines": 2,
+      "ordered": 96,
+      "filled": 96.0,
+      "short": 0.0
+    },
+    {
+      "cust_id": 5442,
+      "cust_nm": "Cobalt Energy 5442",
+      "priority_src": "contract amendment",
+      "lines": 3,
+      "ordered": 125,
+      "filled": 125.0,
+      "short": 0.0
+    }
+  ],
+  "priority_short_lines": 266,
+  "priority_short_lines_with_late_asn": 99
+}

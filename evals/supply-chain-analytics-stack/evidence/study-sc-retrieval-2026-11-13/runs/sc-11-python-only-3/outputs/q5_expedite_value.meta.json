@@ -1,0 +1,13 @@
+{
+  "file": "q5_expedite_value.csv",
+  "rows": 3,
+  "columns": [
+    "scenario",
+    "expedite_units",
+    "cost_usd",
+    "firm_units_closed",
+    "p1_units_closed",
+    "usd_per_firm_unit_closed"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

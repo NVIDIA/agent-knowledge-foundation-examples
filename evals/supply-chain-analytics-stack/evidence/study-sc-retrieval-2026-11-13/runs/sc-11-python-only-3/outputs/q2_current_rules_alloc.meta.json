@@ -1,0 +1,15 @@
+{
+  "file": "q2_current_rules_alloc.parquet",
+  "rows": 102346,
+  "columns": [
+    "site_id",
+    "item_id",
+    "hub_id",
+    "qty_alloc",
+    "alloc_current_rules"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_id": 2,
+  "plan_version": 3,
+  "rule": "REL v3 site shares within hub x item, pro-rated to revised supply arriving by 2026-11-01 (floor)"
+}

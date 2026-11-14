@@ -1,0 +1,95 @@
+{
+  "load_seconds": 20.8,
+  "series": 298972,
+  "weeks_history": 104,
+  "history_range": [
+    "2024-10-28",
+    "2026-10-19"
+  ],
+  "train_rows": 1520000,
+  "model_beats_baselines_on_supported": true,
+  "backtest_mean": [
+    {
+      "segment": "all",
+      "wape_model": 0.09597984249609783,
+      "wape_naive_last": 0.13163654133677483,
+      "wape_seasonal13": 0.13658172637224197,
+      "wape_ma13": 0.11277846619486809,
+      "bias_model": 0.0014339112366650308,
+      "bias_naive_last": -0.026893720030784607
+    },
+    {
+      "segment": "supported",
+      "wape_model": 0.09581331742464866,
+      "wape_naive_last": 0.13143672794103622,
+      "wape_seasonal13": 0.13623728975653648,
+      "wape_ma13": 0.11259531229734421,
+      "bias_model": 0.0014693483671611163,
+      "bias_naive_last": -0.026862800121307373
+    },
+    {
+      "segment": "supported_blockstart_refit",
+      "wape_model": 0.11391124912211986,
+      "wape_naive_last": 0.19336779415607452,
+      "wape_seasonal13": 0.15830814093351364,
+      "wape_ma13": 0.12346089631319046,
+      "bias_model": -0.0029374866468497296,
+      "bias_naive_last": 0.14585554599761963
+    },
+    {
+      "segment": "unsupported",
+      "wape_model": 0.9465594879227953,
+      "wape_naive_last": 1.1518846452236176,
+      "wape_seasonal13": 1.9038918018341064,
+      "wape_ma13": 1.0572528094053268,
+      "bias_model": -0.1756854156719001,
+      "bias_naive_last": -0.18224188685417175
+    }
+  ],
+  "aggregate_history_last_weeks": {
+    "2026-10-05": 25027740.0,
+    "2026-10-12": 25363028.0,
+    "2026-10-19": 25711584.0
+  },
+  "aggregate_13wk_block_starts": {
+    "2024-10-28": 17478142.0,
+    "2025-01-27": 18058346.0,
+    "2025-04-28": 18645434.0,
+    "2025-07-28": 19229062.0,
+    "2025-10-27": 19812132.0,
+    "2026-01-26": 20396592.0,
+    "2026-04-27": 20998844.0,
+    "2026-07-27": 21602040.0
+  },
+  "forecast_wk1102_total_used": 22478081.92137903,
+  "forecast_wk1102_total_model": 22474676.51713657,
+  "base_fcst_wk1102_total": 26904443.0,
+  "forecast_wk1109_1123_total_used": 69569208.85518181,
+  "horizon_backtest_mean": [
+    {
+      "horizon": 3,
+      "wape_model": 0.0959132739822995,
+      "wape_naive_last": 0.13374797254800797,
+      "wape_ma13": 0.11393968388438225,
+      "bias_model": 0.0018185373593249121
+    },
+    {
+      "horizon": 4,
+      "wape_model": 0.09602774126290649,
+      "wape_naive_last": 0.1370776742696762,
+      "wape_ma13": 0.11538466438651085,
+      "bias_model": 0.002774221102501695
+    },
+    {
+      "horizon": 5,
+      "wape_model": 0.09624120197245964,
+      "wape_naive_last": 0.1414235420525074,
+      "wape_ma13": 0.11686611361801624,
+      "bias_model": 0.0021324055302996414
+    }
+  ],
+  "series_supported": 291266,
+  "series_fallback": 7706,
+  "library": "scikit-learn 1.7.2, CPU control for cuML",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

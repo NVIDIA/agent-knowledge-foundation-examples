@@ -1,0 +1,17 @@
+{
+  "file": "q1_doc_register.csv",
+  "rows": 12,
+  "columns": [
+    "doc_id",
+    "title",
+    "from",
+    "date",
+    "routine",
+    "n_lines",
+    "doc_class",
+    "authority_rank"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "note": "non-routine documents; 8002 routine docs (10 templated types) carry no quantities, terms or decisions",
+  "routine_docs": 8000
+}

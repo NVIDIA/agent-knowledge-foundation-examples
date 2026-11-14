@@ -1,0 +1,8 @@
+{
+ "backend": "SciPy 1.18.1 HiGHS dual simplex, CPU control for cuOpt",
+ "sense": "minimize c@x s.t. A_ub@x <= b_ub, lb<=x<=ub",
+ "variables": "x_prio[nv], x_firm[nv], e[ne] (expedite)",
+ "rows": "hub-item supply (+ one per quote)",
+ "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "objective": -7014300.0
+}

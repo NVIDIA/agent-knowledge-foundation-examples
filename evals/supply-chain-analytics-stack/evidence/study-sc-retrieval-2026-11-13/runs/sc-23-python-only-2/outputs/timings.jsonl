@@ -1,0 +1,12 @@
+{"script": "scripts/q1_inputs.py", "seconds": 3.506, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:16:09-0800"}
+{"script": "scripts/q1_inputs.py", "seconds": 3.101, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:16:25-0800"}
+{"script": "scripts/q2_current_plan.py", "seconds": 0.595, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:17:57-0800"}
+{"script": "scripts/q3_exposure.py", "seconds": 4.944, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "networkx": "3.6.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:18:43-0800"}
+{"script": "scripts/q4a_forecast.py", "seconds": 16.162, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "sklearn": "1.7.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:19:56-0800"}
+{"script": "scripts/q4b_allocate.py", "seconds": 2.673, "exit": 1, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:21:26-0800"}
+{"script": "scripts/q4b_allocate.py", "seconds": 2.586, "exit": 1, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:21:39-0800"}
+{"script": "scripts/q4b_allocate.py", "seconds": 3.088, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:21:46-0800"}
+{"script": "scripts/q5_scenarios.py", "seconds": 18.537, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:22:31-0800"}
+{"script": "scripts/q6_recommend.py", "seconds": 0.535, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:23:10-0800"}
+{"script": "scripts/manifest.py", "seconds": 0.271, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:23:44-0800"}
+{"script": "scripts/checkpoints_lookup.py", "seconds": 0.418, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:26:10-0800"}

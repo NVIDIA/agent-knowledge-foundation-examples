@@ -1,0 +1,569 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "docs": {
+    "total": 8012,
+    "routine_boilerplate": 8000,
+    "non_routine": 12
+  },
+  "inventory_snapshot_dates": [
+    "2026-10-26"
+  ],
+  "inventory_by_status_uom": [
+    {
+      "inv_stat_cd": 10,
+      "uom_cd": "CS",
+      "rows": 100184,
+      "qty_raw": 544946,
+      "units_ea": 5571612
+    },
+    {
+      "inv_stat_cd": 10,
+      "uom_cd": "EA",
+      "rows": 199478,
+      "qty_raw": 11993626,
+      "units_ea": 11993626
+    },
+    {
+      "inv_stat_cd": 20,
+      "uom_cd": "CS",
+      "rows": 25154,
+      "qty_raw": 71720,
+      "units_ea": 742386
+    },
+    {
+      "inv_stat_cd": 20,
+      "uom_cd": "EA",
+      "rows": 49918,
+      "qty_raw": 1626167,
+      "units_ea": 1626167
+    },
+    {
+      "inv_stat_cd": 30,
+      "uom_cd": "CS",
+      "rows": 10125,
+      "qty_raw": 28660,
+      "units_ea": 295128
+    },
+    {
+      "inv_stat_cd": 30,
+      "uom_cd": "EA",
+      "rows": 19987,
+      "qty_raw": 647542,
+      "units_ea": 647542
+    },
+    {
+      "inv_stat_cd": 40,
+      "uom_cd": "CS",
+      "rows": 20046,
+      "qty_raw": 57199,
+      "units_ea": 588282
+    },
+    {
+      "inv_stat_cd": 40,
+      "uom_cd": "EA",
+      "rows": 39825,
+      "qty_raw": 1295590,
+      "units_ea": 1295590
+    }
+  ],
+  "usable_stock": {
+    "site_items": 299662,
+    "units_ea": 17565238,
+    "naive_sum_all_status_raw_qty": 16265450,
+    "cs_rows_converted": 100184
+  },
+  "so_hdr_status_type": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "n": 432
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "n": 1698
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "n": 1299
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "n": 4915
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "n": 2535
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "n": 10096
+    }
+  ],
+  "firm_due": {
+    "lines": 11487,
+    "orders": 7349,
+    "units": 492010,
+    "past_due_lines_req_before_as_of": 3147,
+    "past_due_units": 137001,
+    "site_items": 11224
+  },
+  "order_lines_due_by_status_type": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "lines_due": 487,
+      "units_due": 20070
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "lines_due": 1915,
+      "units_due": 80689
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "lines_due": 1453,
+      "units_due": 63044
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "lines_due": 5539,
+      "units_due": 233032
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "lines_due": 2912,
+      "units_due": 123670
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "lines_due": 11487,
+      "units_due": 492010
+    }
+  ],
+  "notice_validation": {
+    "kcl_118_asns": 13500,
+    "r1_corrections": 750,
+    "r1_asns_not_in_118": 0,
+    "missing_in_asn_table": 0,
+    "not_kestrel": 0,
+    "original_qty_matches_asn": 13500,
+    "hubs_covered": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "kestrel_asns_total": 18045,
+    "kestrel_asns_in_window": 15616,
+    "kestrel_asns_in_window_not_in_notice": 2116,
+    "cut_pct_118": 40.0,
+    "r1_cut_pct_vs_original": 20.0
+  },
+  "kestrel_asn_notice_coverage_by_hub": [
+    {
+      "hub_id": 1,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 2,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 3,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 4,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 5,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 6,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 7,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 8,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 9,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 10,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 11,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 12,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 13,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 14,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 15,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 16,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 17,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 18,
+      "in_window": true,
+      "in_notice": true,
+      "asns": 750
+    },
+    {
+      "hub_id": 19,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 178
+    },
+    {
+      "hub_id": 19,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 177
+    },
+    {
+      "hub_id": 20,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 213
+    },
+    {
+      "hub_id": 20,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 186
+    },
+    {
+      "hub_id": 21,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 195
+    },
+    {
+      "hub_id": 21,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 189
+    },
+    {
+      "hub_id": 22,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 201
+    },
+    {
+      "hub_id": 22,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 161
+    },
+    {
+      "hub_id": 23,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 213
+    },
+    {
+      "hub_id": 23,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 166
+    },
+    {
+      "hub_id": 24,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 204
+    },
+    {
+      "hub_id": 24,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 160
+    },
+    {
+      "hub_id": 25,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 205
+    },
+    {
+      "hub_id": 25,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 175
+    },
+    {
+      "hub_id": 26,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 209
+    },
+    {
+      "hub_id": 26,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 170
+    },
+    {
+      "hub_id": 27,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 195
+    },
+    {
+      "hub_id": 27,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 181
+    },
+    {
+      "hub_id": 28,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 171
+    },
+    {
+      "hub_id": 28,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 204
+    },
+    {
+      "hub_id": 29,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 217
+    },
+    {
+      "hub_id": 29,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 180
+    },
+    {
+      "hub_id": 30,
+      "in_window": false,
+      "in_notice": false,
+      "asns": 228
+    },
+    {
+      "hub_id": 30,
+      "in_window": true,
+      "in_notice": false,
+      "asns": 167
+    }
+  ],
+  "expected_supply_in_window": {
+    "asn_rows": 30965,
+    "asn_units_as_recorded": 13776113,
+    "units_after_binding_revisions": 10616112,
+    "kestrel_units_recorded": 8823821,
+    "kestrel_units_binding": 5663820,
+    "asn_after_cutoff_rows": 20821,
+    "asn_after_cutoff_units": 6791200,
+    "status_values": [
+      "OPEN"
+    ]
+  },
+  "expected_supply_by_family": [
+    {
+      "family_cd": "CABLE",
+      "qty_ship": 821795,
+      "qty_expected": 821795
+    },
+    {
+      "family_cd": "CTRL",
+      "qty_ship": 832162,
+      "qty_expected": 832162
+    },
+    {
+      "family_cd": "DRIVE",
+      "qty_ship": 834791,
+      "qty_expected": 834791
+    },
+    {
+      "family_cd": "FRAME",
+      "qty_ship": 4395258,
+      "qty_expected": 2819520
+    },
+    {
+      "family_cd": "HUB",
+      "qty_ship": 841646,
+      "qty_expected": 841646
+    },
+    {
+      "family_cd": "MOUNT",
+      "qty_ship": 814627,
+      "qty_expected": 814627
+    },
+    {
+      "family_cd": "PANEL",
+      "qty_ship": 807271,
+      "qty_expected": 807271
+    },
+    {
+      "family_cd": "SENSOR",
+      "qty_ship": 4428563,
+      "qty_expected": 2844300
+    }
+  ],
+  "sourcing_disrupted_supplier": [
+    {
+      "family_cd": "FRAME",
+      "hubs": 30,
+      "share": 100.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "hubs": 30,
+      "share": 100.0
+    }
+  ],
+  "customers_named_in_amendments": [
+    {
+      "cust_id": 137,
+      "cust_nm": "Harbor Retail 137",
+      "tier_cd": "P2",
+      "home_site_id": 534
+    },
+    {
+      "cust_id": 1313,
+      "cust_nm": "Harbor Health 1313",
+      "tier_cd": "STD",
+      "home_site_id": 254
+    },
+    {
+      "cust_id": 1640,
+      "cust_nm": "Ember Labs 1640",
+      "tier_cd": "STD",
+      "home_site_id": 1935
+    },
+    {
+      "cust_id": 2445,
+      "cust_nm": "Ember Retail 2445",
+      "tier_cd": "P2",
+      "home_site_id": 1225
+    }
+  ],
+  "dim_customer_tier_counts": [
+    {
+      "tier_cd": "P1",
+      "n": 599
+    },
+    {
+      "tier_cd": "P2",
+      "n": 1241
+    },
+    {
+      "tier_cd": "STD",
+      "n": 4160
+    }
+  ],
+  "alloc_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ]
+}

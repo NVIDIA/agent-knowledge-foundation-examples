@@ -1,0 +1,251 @@
+{
+  "backend": "numpy 2.5.2 + pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 (Ridge, HistGradientBoosting), CPU control for cuML",
+  "data_checks": {
+    "series": 300261,
+    "weeks": 104,
+    "first_week": "2024-10-28",
+    "last_week": "2026-10-19",
+    "missing_cells": 0,
+    "negative_cells": 0,
+    "weeks_contiguous": true
+  },
+  "split": {
+    "train_target_weeks": [
+      "2025-12-22",
+      "2026-08-31"
+    ],
+    "embargo_weeks": [
+      "2026-09-07",
+      "2026-09-21"
+    ],
+    "validation_target_weeks": [
+      "2026-09-28",
+      "2026-10-19"
+    ],
+    "train_rows_sampled": 444000
+  },
+  "backtest": [
+    {
+      "horizon": 1,
+      "method": "naive_last",
+      "wape": 0.1303,
+      "bias_pct": -1.353,
+      "worst_family_wape": 0.1308,
+      "wape_by_family": {
+        "CABLE": 0.1294,
+        "CTRL": 0.1299,
+        "DRIVE": 0.1308,
+        "FRAME": 0.1299,
+        "HUB": 0.1308,
+        "MOUNT": 0.1306,
+        "PANEL": 0.1302,
+        "SENSOR": 0.1304
+      }
+    },
+    {
+      "horizon": 1,
+      "method": "ma4",
+      "wape": 0.1065,
+      "bias_pct": -3.402,
+      "worst_family_wape": 0.107,
+      "wape_by_family": {
+        "CABLE": 0.1062,
+        "CTRL": 0.1063,
+        "DRIVE": 0.107,
+        "FRAME": 0.106,
+        "HUB": 0.1069,
+        "MOUNT": 0.1068,
+        "PANEL": 0.1067,
+        "SENSOR": 0.1063
+      }
+    },
+    {
+      "horizon": 1,
+      "method": "ma4_drift",
+      "wape": 0.1217,
+      "bias_pct": 0.007,
+      "worst_family_wape": 0.1221,
+      "wape_by_family": {
+        "CABLE": 0.1216,
+        "CTRL": 0.1215,
+        "DRIVE": 0.1221,
+        "FRAME": 0.1212,
+        "HUB": 0.122,
+        "MOUNT": 0.1218,
+        "PANEL": 0.1218,
+        "SENSOR": 0.1216
+      }
+    },
+    {
+      "horizon": 1,
+      "method": "seasonal_yoy",
+      "wape": 0.1534,
+      "bias_pct": 0.868,
+      "worst_family_wape": 0.1541,
+      "wape_by_family": {
+        "CABLE": 0.1527,
+        "CTRL": 0.1529,
+        "DRIVE": 0.1538,
+        "FRAME": 0.153,
+        "HUB": 0.1541,
+        "MOUNT": 0.1539,
+        "PANEL": 0.1531,
+        "SENSOR": 0.1533
+      }
+    },
+    {
+      "horizon": 1,
+      "method": "ridge",
+      "wape": 0.1037,
+      "bias_pct": -3.753,
+      "worst_family_wape": 0.1041,
+      "wape_by_family": {
+        "CABLE": 0.1033,
+        "CTRL": 0.1035,
+        "DRIVE": 0.1041,
+        "FRAME": 0.1032,
+        "HUB": 0.1041,
+        "MOUNT": 0.1041,
+        "PANEL": 0.1039,
+        "SENSOR": 0.1035
+      }
+    },
+    {
+      "horizon": 1,
+      "method": "hgb",
+      "wape": 0.1036,
+      "bias_pct": -3.921,
+      "worst_family_wape": 0.104,
+      "wape_by_family": {
+        "CABLE": 0.1033,
+        "CTRL": 0.1034,
+        "DRIVE": 0.104,
+        "FRAME": 0.1031,
+        "HUB": 0.104,
+        "MOUNT": 0.104,
+        "PANEL": 0.1036,
+        "SENSOR": 0.1033
+      }
+    },
+    {
+      "horizon": 2,
+      "method": "naive_last",
+      "wape": 0.1318,
+      "bias_pct": -2.733,
+      "worst_family_wape": 0.1324,
+      "wape_by_family": {
+        "CABLE": 0.1314,
+        "CTRL": 0.1313,
+        "DRIVE": 0.1323,
+        "FRAME": 0.1315,
+        "HUB": 0.1324,
+        "MOUNT": 0.1319,
+        "PANEL": 0.1318,
+        "SENSOR": 0.1317
+      }
+    },
+    {
+      "horizon": 2,
+      "method": "ma4",
+      "wape": 0.1101,
+      "bias_pct": -4.765,
+      "worst_family_wape": 0.1106,
+      "wape_by_family": {
+        "CABLE": 0.1098,
+        "CTRL": 0.11,
+        "DRIVE": 0.1104,
+        "FRAME": 0.1096,
+        "HUB": 0.1103,
+        "MOUNT": 0.1106,
+        "PANEL": 0.1102,
+        "SENSOR": 0.1099
+      }
+    },
+    {
+      "horizon": 2,
+      "method": "ma4_drift",
+      "wape": 0.1321,
+      "bias_pct": 0.01,
+      "worst_family_wape": 0.1326,
+      "wape_by_family": {
+        "CABLE": 0.1317,
+        "CTRL": 0.1323,
+        "DRIVE": 0.1325,
+        "FRAME": 0.1314,
+        "HUB": 0.1322,
+        "MOUNT": 0.1326,
+        "PANEL": 0.132,
+        "SENSOR": 0.1322
+      }
+    },
+    {
+      "horizon": 2,
+      "method": "seasonal_yoy",
+      "wape": 0.1543,
+      "bias_pct": 1.064,
+      "worst_family_wape": 0.1548,
+      "wape_by_family": {
+        "CABLE": 0.1536,
+        "CTRL": 0.1539,
+        "DRIVE": 0.1547,
+        "FRAME": 0.154,
+        "HUB": 0.1547,
+        "MOUNT": 0.1548,
+        "PANEL": 0.154,
+        "SENSOR": 0.1544
+      }
+    },
+    {
+      "horizon": 2,
+      "method": "ridge",
+      "wape": 0.1073,
+      "bias_pct": -4.992,
+      "worst_family_wape": 0.1078,
+      "wape_by_family": {
+        "CABLE": 0.1071,
+        "CTRL": 0.1071,
+        "DRIVE": 0.1077,
+        "FRAME": 0.1069,
+        "HUB": 0.1075,
+        "MOUNT": 0.1078,
+        "PANEL": 0.1074,
+        "SENSOR": 0.1071
+      }
+    },
+    {
+      "horizon": 2,
+      "method": "hgb",
+      "wape": 0.1074,
+      "bias_pct": -5.229,
+      "worst_family_wape": 0.1079,
+      "wape_by_family": {
+        "CABLE": 0.1072,
+        "CTRL": 0.1072,
+        "DRIVE": 0.1078,
+        "FRAME": 0.107,
+        "HUB": 0.1076,
+        "MOUNT": 0.1079,
+        "PANEL": 0.1074,
+        "SENSOR": 0.107
+      }
+    }
+  ],
+  "selected": {
+    "h1_week_2026_10_26": "hgb",
+    "h2_week_2026_11_02": "ridge"
+  },
+  "forecast_totals": {
+    "wk_2026_10_26": 24597781.77,
+    "wk_2026_11_02": 25118966.0
+  },
+  "base_forecast_comparison": {
+    "our_h2_total": 25118966.0,
+    "base_total": 27002907.0,
+    "last_week_actual_total": 25824364.0,
+    "corr_base_vs_last_week_series": -0.002315448801814811,
+    "corr_ours_h2_vs_last_week_series": 0.9800037272064858,
+    "corr_base_vs_ours_h2": -0.0030622784852922,
+    "base_wape_vs_last_week_actual(proxy, not a backtest)": 0.5754328741648778,
+    "ours_h2_wape_vs_last_week_actual(proxy)": 0.0774010419845581
+  }
+}

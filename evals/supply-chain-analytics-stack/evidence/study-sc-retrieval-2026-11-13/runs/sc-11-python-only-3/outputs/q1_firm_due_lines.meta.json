@@ -1,0 +1,24 @@
+{
+  "file": "q1_firm_due_lines.parquet",
+  "rows": 11503,
+  "columns": [
+    "so_id",
+    "line_no",
+    "item_id",
+    "qty_ord",
+    "req_dt",
+    "cust_id",
+    "site_id",
+    "ord_dt",
+    "status_cd",
+    "ord_type_cd",
+    "cust_nm",
+    "tier_cd",
+    "priority_one",
+    "priority_source",
+    "firm_due",
+    "past_due"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rule": "SOP-114: hdr status R and type STD, req_dt <= 2026-11-02; P tentative, C cancelled, INT = internal transfer"
+}

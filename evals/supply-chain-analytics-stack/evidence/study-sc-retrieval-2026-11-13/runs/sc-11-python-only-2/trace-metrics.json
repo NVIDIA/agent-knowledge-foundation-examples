@@ -1,0 +1,62 @@
+{
+ "analysis": {
+  "turns": 1,
+  "wall_clock_s": 915.38,
+  "assistant_messages": 62,
+  "tool_calls": 60,
+  "tool_errors": 0,
+  "tool_s": 184.599,
+  "cost_usd": 1.79,
+  "retries": 8,
+  "rate_limited": 8,
+  "retry_wait_s": 24.0,
+  "tokens": {
+   "input": 110,
+   "output": 71316,
+   "cacheRead": 3404095,
+   "cacheWrite": 121778,
+   "total": 3597299
+  },
+  "per_turn": [
+   {
+    "file": "sc-11-python-only-2-turn1.jsonl",
+    "wall_clock_s": 915.38,
+    "tool_calls": 60,
+    "tokens": 3597299
+   }
+  ]
+ },
+ "total": {
+  "turns": 2,
+  "wall_clock_s": 953.558,
+  "assistant_messages": 67,
+  "tool_calls": 64,
+  "tool_errors": 0,
+  "tool_s": 185.156,
+  "cost_usd": 1.94,
+  "retries": 8,
+  "rate_limited": 8,
+  "retry_wait_s": 24.0,
+  "tokens": {
+   "input": 122,
+   "output": 74272,
+   "cacheRead": 4033045,
+   "cacheWrite": 129607,
+   "total": 4237046
+  },
+  "per_turn": [
+   {
+    "file": "sc-11-python-only-2-turn1.jsonl",
+    "wall_clock_s": 915.38,
+    "tool_calls": 60,
+    "tokens": 3597299
+   },
+   {
+    "file": "sc-11-python-only-2-turn2.jsonl",
+    "wall_clock_s": 38.178,
+    "tool_calls": 4,
+    "tokens": 639747
+   }
+  ]
+ }
+}

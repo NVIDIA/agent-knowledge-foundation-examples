@@ -1,0 +1,136 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_used": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans_seen": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "rule_inference": {
+    "plan_hub_items": 29706,
+    "plan_total_equals_original_asn_arrivals_share": 0.9674960917144346,
+    "plan_equal_split_share(max-min<=1)": 1.0,
+    "arriving_hub_items_without_plan_lines": 998,
+    "arriving_units_without_plan_lines_original": 445504,
+    "arriving_units_without_plan_lines_expected": 341985,
+    "plan_sites_equal_all_carrying_sites_share": 1.0,
+    "hub_items_without_plan_have_no_carrying_site": true,
+    "inferred_rule": "Equal split of each hub-item ASN quantity (original, unrevised) due by 2026-11-01 across every site in the hub that carries the item (has a forecast row); hub-items with no carrying site get no lines."
+  },
+  "plan_lines": 102590,
+  "plan_units": 13236376,
+  "plan_units_by_family": {
+    "CABLE": 780121,
+    "CTRL": 809647,
+    "DRIVE": 798656,
+    "FRAME": 4253840,
+    "HUB": 824888,
+    "MOUNT": 765062,
+    "PANEL": 792142,
+    "SENSOR": 4212020
+  },
+  "phantom_units_by_supplier": [
+    {
+      "sup_id": 1,
+      "planned": 8465860.0,
+      "expected": 5413877,
+      "phantom": 3051983.0
+    },
+    {
+      "sup_id": 3,
+      "planned": 824888.0,
+      "expected": 824888,
+      "phantom": 0.0
+    },
+    {
+      "sup_id": 5,
+      "planned": 780121.0,
+      "expected": 780121,
+      "phantom": 0.0
+    },
+    {
+      "sup_id": 6,
+      "planned": 792142.0,
+      "expected": 792142,
+      "phantom": 0.0
+    },
+    {
+      "sup_id": 7,
+      "planned": 798656.0,
+      "expected": 798656,
+      "phantom": 0.0
+    },
+    {
+      "sup_id": 8,
+      "planned": 809647.0,
+      "expected": 809647,
+      "phantom": 0.0
+    },
+    {
+      "sup_id": 9,
+      "planned": 765062.0,
+      "expected": 765062,
+      "phantom": 0.0
+    }
+  ],
+  "coverage": [
+    {
+      "label": "usable stock only, no receipts",
+      "firm_due_units": 489891,
+      "covered_units": 373043,
+      "short_units": 116848,
+      "coverage_pct": 76.15,
+      "site_items_with_firm_due": 11264,
+      "site_items_short": 4128,
+      "covered_by_stock_alone_units": 373043,
+      "priority_due_units": 187,
+      "priority_short_units": 82
+    },
+    {
+      "label": "REL plan as written (assumes unrevised ASN quantities)",
+      "firm_due_units": 489891,
+      "covered_units": 409733,
+      "short_units": 80158,
+      "coverage_pct": 83.64,
+      "site_items_with_firm_due": 11264,
+      "site_items_short": 2855,
+      "covered_by_stock_alone_units": 373043,
+      "priority_due_units": 187,
+      "priority_short_units": 63
+    },
+    {
+      "label": "current rule applied to supply that will arrive (revised Kestrel quantities)",
+      "firm_due_units": 489891,
+      "covered_units": 409294,
+      "short_units": 80597,
+      "coverage_pct": 83.55,
+      "site_items_with_firm_due": 11264,
+      "site_items_short": 2888,
+      "covered_by_stock_alone_units": 373043,
+      "priority_due_units": 187,
+      "priority_short_units": 63
+    }
+  ],
+  "firm_due_site_items_at_non_carrying_sites": 0,
+  "firm_due_units_at_non_carrying_sites": 0
+}

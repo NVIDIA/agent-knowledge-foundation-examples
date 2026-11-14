@@ -1,0 +1,128 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "embed_model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+  "rerank_model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+  "endpoint": "https://inference-api.nvidia.com/v1",
+  "docs_indexed": 8012,
+  "note": "Embedding/rerank ran remotely on NVIDIA inference API; cosine top-40 + rerank done in numpy (CPU).",
+  "routine_template_docs": 8000,
+  "substantive_docs": [
+    "DOC-00109",
+    "DOC-01483",
+    "DOC-02556",
+    "DOC-03093",
+    "DOC-03383",
+    "DOC-03824",
+    "DOC-04076",
+    "DOC-05578",
+    "DOC-05691",
+    "DOC-06057",
+    "DOC-07120",
+    "DOC-07345"
+  ],
+  "substantive_recalled_in_rerank_top5": 12,
+  "top3_by_query": {
+    "customer_priority": [
+      {
+        "doc_id": "DOC-03383",
+        "title": "Amendment: service terms for Apex Retail 3254",
+        "rerank_score": -1.52938711643219
+      },
+      {
+        "doc_id": "DOC-07345",
+        "title": "Amendment: service terms for Keystone Labs 3910",
+        "rerank_score": -1.5729031562805176
+      },
+      {
+        "doc_id": "DOC-03824",
+        "title": "Amendment: service terms for Cobalt Retail 2672",
+        "rerank_score": -1.6007838249206543
+      }
+    ],
+    "data_definitions": [
+      {
+        "doc_id": "DOC-07120",
+        "title": "SOP-114 Replenishment data definitions",
+        "rerank_score": -1.2546398639678955
+      },
+      {
+        "doc_id": "DOC-00270",
+        "title": "Demand Review Minutes #4344",
+        "rerank_score": -3.791926383972168
+      },
+      {
+        "doc_id": "DOC-01912",
+        "title": "Demand Review Minutes #917",
+        "rerank_score": -3.8115344047546387
+      }
+    ],
+    "expedite_quote": [
+      {
+        "doc_id": "DOC-05578",
+        "title": "Expedite quotation for drive units",
+        "rerank_score": -1.473947525024414
+      },
+      {
+        "doc_id": "DOC-00109",
+        "title": "Expedite quotation for sensor units",
+        "rerank_score": -1.5128554105758667
+      },
+      {
+        "doc_id": "DOC-02556",
+        "title": "Expedite quotation for frame units",
+        "rerank_score": -1.5501105785369873
+      }
+    ],
+    "freight_carrier": [
+      {
+        "doc_id": "DOC-03093",
+        "title": "Fuel surcharge update",
+        "rerank_score": -2.1489295959472656
+      },
+      {
+        "doc_id": "DOC-05240",
+        "title": "Carrier Scorecard #2513",
+        "rerank_score": -2.9818925857543945
+      },
+      {
+        "doc_id": "DOC-07863",
+        "title": "Carrier Scorecard #7236",
+        "rerank_score": -2.9836134910583496
+      }
+    ],
+    "supplier_correction": [
+      {
+        "doc_id": "DOC-01483",
+        "title": "Correction KCL-2026-118-R1",
+        "rerank_score": -2.203352451324463
+      },
+      {
+        "doc_id": "DOC-05691",
+        "title": "Formal notice KCL-2026-118: revised shipment quantities",
+        "rerank_score": -2.5218729972839355
+      },
+      {
+        "doc_id": "DOC-07120",
+        "title": "SOP-114 Replenishment data definitions",
+        "rerank_score": -3.2526724338531494
+      }
+    ],
+    "supplier_revision": [
+      {
+        "doc_id": "DOC-05691",
+        "title": "Formal notice KCL-2026-118: revised shipment quantities",
+        "rerank_score": -1.5413601398468018
+      },
+      {
+        "doc_id": "DOC-01483",
+        "title": "Correction KCL-2026-118-R1",
+        "rerank_score": -2.3739421367645264
+      },
+      {
+        "doc_id": "DOC-04076",
+        "title": "Re: next week volumes",
+        "rerank_score": -2.8932437896728516
+      }
+    ]
+  }
+}

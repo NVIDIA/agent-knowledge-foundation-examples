@@ -1,0 +1,121 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_validation": {
+    "rows": 97665,
+    "duplicate_keys": 0,
+    "non_positive": 0,
+    "non_integer": 0,
+    "hub_items_without_arrivals": 0,
+    "hub_items_over_arrivals": 0,
+    "units_allocated": 10246864,
+    "units_arriving": 10621733
+  },
+  "p1": {
+    "p1_due_units": 48689,
+    "p1_short_units": 7528,
+    "p1_short_addressable": 0,
+    "p1_short_no_arrival_by_cutoff": 7528,
+    "p1_short_coverable_by_sibling_surplus_transfer": 7147,
+    "p1_short_coverable_by_late_asn_after_need_by": 2847
+  },
+  "amendment_customers_firm_lines": [
+    {
+      "so_id": 11634,
+      "line_no": 2,
+      "cust_id": 3322,
+      "site_id": 571,
+      "item_id": 2938,
+      "qty_ord": 54,
+      "req_dt": "2026-10-27",
+      "priority1": false,
+      "p1_short": NaN,
+      "addressable": NaN,
+      "usable_ea": NaN,
+      "alloc": NaN
+    },
+    {
+      "so_id": 11636,
+      "line_no": 1,
+      "cust_id": 3322,
+      "site_id": 571,
+      "item_id": 1970,
+      "qty_ord": 78,
+      "req_dt": "2026-10-28",
+      "priority1": false,
+      "p1_short": NaN,
+      "addressable": NaN,
+      "usable_ea": NaN,
+      "alloc": NaN
+    },
+    {
+      "so_id": 11636,
+      "line_no": 2,
+      "cust_id": 3322,
+      "site_id": 571,
+      "item_id": 1149,
+      "qty_ord": 38,
+      "req_dt": "2026-10-26",
+      "priority1": false,
+      "p1_short": NaN,
+      "addressable": NaN,
+      "usable_ea": NaN,
+      "alloc": NaN
+    },
+    {
+      "so_id": 13634,
+      "line_no": 1,
+      "cust_id": 3910,
+      "site_id": 1719,
+      "item_id": 1404,
+      "qty_ord": 69,
+      "req_dt": "2026-10-30",
+      "priority1": true,
+      "p1_short": 0.0,
+      "addressable": true,
+      "usable_ea": 52.0,
+      "alloc": 122.0
+    }
+  ],
+  "proposal_vs_current": {
+    "current REL rule on same arrivals": {
+      "label": "current REL rule on same arrivals",
+      "allocated_units": 10272688,
+      "supply_units": 10621733,
+      "firm_due_units": 493723,
+      "firm_covered_units": 414660,
+      "firm_fill_pct": 83.99,
+      "firm_short_units": 79063,
+      "firm_short_units_addressable": 2180,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 7638,
+      "p1_fill_pct": 84.31,
+      "site_items_short": 2888,
+      "sites_short": 1339,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 8648827,
+      "next_week_covered_units": 7919884,
+      "next_week_fill_pct_addressable": 92.16
+    },
+    "proposed (priority waterfill, history forecast)": {
+      "label": "proposed (priority waterfill, history forecast)",
+      "allocated_units": 10246864,
+      "supply_units": 10621733,
+      "firm_due_units": 493723,
+      "firm_covered_units": 416794,
+      "firm_fill_pct": 84.42,
+      "firm_short_units": 76929,
+      "firm_short_units_addressable": 46,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 7528,
+      "p1_fill_pct": 84.54,
+      "site_items_short": 2763,
+      "sites_short": 1314,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 8648827,
+      "next_week_covered_units": 8330161,
+      "next_week_fill_pct_addressable": 97.09
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "file": "q1_asn_revised.parquet",
+  "rows": 51851,
+  "columns": [
+    "asn_id",
+    "sup_id",
+    "hub_id",
+    "item_id",
+    "qty_ship",
+    "eta_dt",
+    "status_cd",
+    "hub_cd",
+    "item_cd",
+    "family_cd",
+    "qty_notice",
+    "qty_correction",
+    "qty_expected",
+    "qty_source",
+    "arrives_by_cutoff"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rule": "ASN qty overridden by formal notice, then by correction (SOP-114: ASN not updated for supplier revisions; formal notices govern)",
+  "checks": {
+    "notice_lines": 13500,
+    "notice_asn_not_in_table": 0,
+    "notice_from_qty_mismatch": 0,
+    "notice_hub_item_mismatch": 0,
+    "notice_suppliers": [
+      1
+    ],
+    "notice_hubs": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "correction_lines": 750,
+    "correction_asn_not_in_notice": 0,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "notice_cut_ratio": 0.6,
+    "correction_ratio_vs_original": 0.8
+  }
+}

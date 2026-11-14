@@ -1,0 +1,396 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; LP: SciPy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt",
+  "method": {
+    "rule": "per hub-item: (0) contract-amendment priority firm net need, (1) master-tier P1 firm net need, (2) other firm net need, (3) forecast week 2026-11-02 net need; pro-rata within the tier when short (integer largest remainder); leftover pro-rata to forecast",
+    "netting": "usable stock (status 10, EA) nets tiers in order; no other consumption assumed before arrival",
+    "forecast": "q4_forecast.parquet fcst_used (OLS trend+cycle where history supports, else mean of last 4 weeks)",
+    "supply": "in-window ASN quantities after DOC-06881 and DOC-02853 (Kestrel); others per ASN table"
+  },
+  "supply_units": 10616112,
+  "allocated_units": 10249085,
+  "held_at_hub_units": 367027,
+  "tier_needs_on_supplied_hub_items": {
+    "need_contract": 0,
+    "need_p1": 4443,
+    "need_firm_other": 37106,
+    "need_fcst": 3241302
+  },
+  "tier_needs_all_site_items": {
+    "need_contract": 79,
+    "need_p1": 12876,
+    "need_firm_other": 106244,
+    "need_fcst": 9491359
+  },
+  "waterfall_tier_totals": {
+    "need_contract": 0,
+    "need_p1": 4443,
+    "need_firm_other": 37093,
+    "need_fcst": 3041832
+  },
+  "excess_units": 7165717,
+  "lp_check": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective_max": 3857062.0,
+    "variables": 410872,
+    "constraints": 29955,
+    "tier_totals": {
+      "need_contract": 0.0,
+      "need_p1": 4443.0,
+      "need_firm_other": 37093.0,
+      "need_fcst": 3041832.0
+    },
+    "max_supply_violation": 0.0
+  },
+  "lp_tier_totals_match_waterfall": {
+    "need_contract": true,
+    "need_p1": true,
+    "need_firm_other": true,
+    "need_fcst": true
+  },
+  "lp_arrays": "outputs/q4_lp_arrays_for_cuopt.npz",
+  "scorecards": [
+    {
+      "case": "current rule (REL v3 shares on revised arrivals)",
+      "contract_due": 156,
+      "contract_short": 79,
+      "contract_coverage_pct": 49.359,
+      "priority_p1_or_contract_due": 51415,
+      "priority_p1_or_contract_short": 8687,
+      "priority_p1_or_contract_coverage_pct": 83.104,
+      "all_firm_due": 492010,
+      "all_firm_short": 80220,
+      "all_firm_coverage_pct": 83.695,
+      "fcst_week_units": 22648970,
+      "fcst_week_filled": 15830771,
+      "fcst_week_fill_pct": 69.896,
+      "units_allocated": 10271028,
+      "site_items_firm_short": 2860,
+      "sites_firm_short": 1342
+    },
+    {
+      "case": "proposed tiered fair-share",
+      "contract_due": 156,
+      "contract_short": 79,
+      "contract_coverage_pct": 49.359,
+      "priority_p1_or_contract_due": 51415,
+      "priority_p1_or_contract_short": 8512,
+      "priority_p1_or_contract_coverage_pct": 83.445,
+      "all_firm_due": 492010,
+      "all_firm_short": 77663,
+      "all_firm_coverage_pct": 84.215,
+      "fcst_week_units": 22648970,
+      "fcst_week_filled": 16199443,
+      "fcst_week_fill_pct": 71.524,
+      "units_allocated": 10249085,
+      "site_items_firm_short": 2728,
+      "sites_firm_short": 1318
+    }
+  ],
+  "site_items_changed_vs_current_rule_gt_0": 98462,
+  "units_moved_vs_current_rule": 2252409,
+  "by_hub_family": {
+    "HUB-CE-06": {
+      "CABLE": 28772,
+      "CTRL": 25947,
+      "DRIVE": 24516,
+      "FRAME": 133373,
+      "HUB": 20807,
+      "MOUNT": 32407,
+      "PANEL": 28954,
+      "SENSOR": 129081
+    },
+    "HUB-CE-12": {
+      "CABLE": 30828,
+      "CTRL": 29892,
+      "DRIVE": 24622,
+      "FRAME": 128007,
+      "HUB": 25041,
+      "MOUNT": 26672,
+      "PANEL": 21300,
+      "SENSOR": 131143
+    },
+    "HUB-CE-18": {
+      "CABLE": 28611,
+      "CTRL": 31411,
+      "DRIVE": 30484,
+      "FRAME": 169587,
+      "HUB": 28241,
+      "MOUNT": 27483,
+      "PANEL": 32634,
+      "SENSOR": 182602
+    },
+    "HUB-CE-24": {
+      "CABLE": 26488,
+      "CTRL": 23214,
+      "DRIVE": 31795,
+      "FRAME": 22054,
+      "HUB": 24871,
+      "MOUNT": 37628,
+      "PANEL": 26575,
+      "SENSOR": 27594
+    },
+    "HUB-CE-30": {
+      "CABLE": 20105,
+      "CTRL": 25242,
+      "DRIVE": 26037,
+      "FRAME": 27527,
+      "HUB": 24678,
+      "MOUNT": 24153,
+      "PANEL": 30660,
+      "SENSOR": 25524
+    },
+    "HUB-MW-03": {
+      "CABLE": 24453,
+      "CTRL": 27523,
+      "DRIVE": 25517,
+      "FRAME": 134372,
+      "HUB": 21239,
+      "MOUNT": 30305,
+      "PANEL": 21193,
+      "SENSOR": 131393
+    },
+    "HUB-MW-09": {
+      "CABLE": 31132,
+      "CTRL": 29677,
+      "DRIVE": 30499,
+      "FRAME": 127041,
+      "HUB": 26841,
+      "MOUNT": 24144,
+      "PANEL": 26676,
+      "SENSOR": 128974
+    },
+    "HUB-MW-15": {
+      "CABLE": 27505,
+      "CTRL": 31671,
+      "DRIVE": 26306,
+      "FRAME": 125814,
+      "HUB": 28632,
+      "MOUNT": 20834,
+      "PANEL": 31298,
+      "SENSOR": 132098
+    },
+    "HUB-MW-21": {
+      "CABLE": 21568,
+      "CTRL": 30250,
+      "DRIVE": 22978,
+      "FRAME": 31201,
+      "HUB": 22561,
+      "MOUNT": 26750,
+      "PANEL": 22598,
+      "SENSOR": 27164
+    },
+    "HUB-MW-27": {
+      "CABLE": 24261,
+      "CTRL": 27525,
+      "DRIVE": 27021,
+      "FRAME": 29590,
+      "HUB": 27808,
+      "MOUNT": 21902,
+      "PANEL": 22327,
+      "SENSOR": 27387
+    },
+    "HUB-NE-01": {
+      "CABLE": 27963,
+      "CTRL": 21970,
+      "DRIVE": 20637,
+      "FRAME": 127108,
+      "HUB": 29454,
+      "MOUNT": 28260,
+      "PANEL": 27568,
+      "SENSOR": 127759
+    },
+    "HUB-NE-07": {
+      "CABLE": 26513,
+      "CTRL": 31341,
+      "DRIVE": 24170,
+      "FRAME": 130029,
+      "HUB": 23129,
+      "MOUNT": 26316,
+      "PANEL": 27517,
+      "SENSOR": 125916
+    },
+    "HUB-NE-13": {
+      "CABLE": 27700,
+      "CTRL": 27296,
+      "DRIVE": 26200,
+      "FRAME": 128596,
+      "HUB": 27300,
+      "MOUNT": 30707,
+      "PANEL": 22308,
+      "SENSOR": 128582
+    },
+    "HUB-NE-19": {
+      "CABLE": 21685,
+      "CTRL": 27852,
+      "DRIVE": 27670,
+      "FRAME": 26696,
+      "HUB": 24629,
+      "MOUNT": 28275,
+      "PANEL": 29276,
+      "SENSOR": 28438
+    },
+    "HUB-NE-25": {
+      "CABLE": 27404,
+      "CTRL": 28436,
+      "DRIVE": 24014,
+      "FRAME": 32179,
+      "HUB": 32548,
+      "MOUNT": 25290,
+      "PANEL": 24983,
+      "SENSOR": 24041
+    },
+    "HUB-NW-05": {
+      "CABLE": 29012,
+      "CTRL": 26251,
+      "DRIVE": 27726,
+      "FRAME": 128742,
+      "HUB": 28929,
+      "MOUNT": 24122,
+      "PANEL": 26789,
+      "SENSOR": 132173
+    },
+    "HUB-NW-11": {
+      "CABLE": 25060,
+      "CTRL": 24390,
+      "DRIVE": 29613,
+      "FRAME": 134747,
+      "HUB": 30270,
+      "MOUNT": 28442,
+      "PANEL": 19967,
+      "SENSOR": 131868
+    },
+    "HUB-NW-17": {
+      "CABLE": 24923,
+      "CTRL": 24716,
+      "DRIVE": 25220,
+      "FRAME": 133669,
+      "HUB": 28490,
+      "MOUNT": 24979,
+      "PANEL": 31387,
+      "SENSOR": 131523
+    },
+    "HUB-NW-23": {
+      "CABLE": 24369,
+      "CTRL": 26385,
+      "DRIVE": 23386,
+      "FRAME": 26497,
+      "HUB": 25949,
+      "MOUNT": 22561,
+      "PANEL": 24441,
+      "SENSOR": 24862
+    },
+    "HUB-NW-29": {
+      "CABLE": 25368,
+      "CTRL": 27759,
+      "DRIVE": 27840,
+      "FRAME": 26219,
+      "HUB": 25500,
+      "MOUNT": 21099,
+      "PANEL": 25204,
+      "SENSOR": 31608
+    },
+    "HUB-SE-02": {
+      "CABLE": 29512,
+      "CTRL": 28318,
+      "DRIVE": 30503,
+      "FRAME": 132342,
+      "HUB": 24666,
+      "MOUNT": 23970,
+      "PANEL": 20344,
+      "SENSOR": 130987
+    },
+    "HUB-SE-08": {
+      "CABLE": 23034,
+      "CTRL": 26130,
+      "DRIVE": 28308,
+      "FRAME": 130843,
+      "HUB": 30448,
+      "MOUNT": 19567,
+      "PANEL": 26244,
+      "SENSOR": 130173
+    },
+    "HUB-SE-14": {
+      "CABLE": 31888,
+      "CTRL": 26404,
+      "DRIVE": 30605,
+      "FRAME": 130856,
+      "HUB": 31056,
+      "MOUNT": 30402,
+      "PANEL": 24908,
+      "SENSOR": 134556
+    },
+    "HUB-SE-20": {
+      "CABLE": 25927,
+      "CTRL": 25308,
+      "DRIVE": 25721,
+      "FRAME": 22765,
+      "HUB": 31104,
+      "MOUNT": 29598,
+      "PANEL": 23961,
+      "SENSOR": 37169
+    },
+    "HUB-SE-26": {
+      "CABLE": 20504,
+      "CTRL": 25473,
+      "DRIVE": 27697,
+      "FRAME": 26601,
+      "HUB": 24455,
+      "MOUNT": 29456,
+      "PANEL": 26593,
+      "SENSOR": 24977
+    },
+    "HUB-SW-04": {
+      "CABLE": 27712,
+      "CTRL": 26381,
+      "DRIVE": 28717,
+      "FRAME": 132392,
+      "HUB": 31897,
+      "MOUNT": 24971,
+      "PANEL": 28844,
+      "SENSOR": 136947
+    },
+    "HUB-SW-10": {
+      "CABLE": 25975,
+      "CTRL": 27493,
+      "DRIVE": 26654,
+      "FRAME": 133077,
+      "HUB": 32988,
+      "MOUNT": 22267,
+      "PANEL": 24180,
+      "SENSOR": 131462
+    },
+    "HUB-SW-16": {
+      "CABLE": 28912,
+      "CTRL": 26953,
+      "DRIVE": 27240,
+      "FRAME": 132262,
+      "HUB": 26213,
+      "MOUNT": 27356,
+      "PANEL": 23587,
+      "SENSOR": 129318
+    },
+    "HUB-SW-22": {
+      "CABLE": 30168,
+      "CTRL": 21234,
+      "DRIVE": 26273,
+      "FRAME": 24638,
+      "HUB": 27663,
+      "MOUNT": 21625,
+      "PANEL": 22592,
+      "SENSOR": 25408
+    },
+    "HUB-SW-28": {
+      "CABLE": 28872,
+      "CTRL": 27210,
+      "DRIVE": 29810,
+      "FRAME": 30711,
+      "HUB": 26323,
+      "MOUNT": 22560,
+      "PANEL": 29114,
+      "SENSOR": 33315
+    }
+  },
+  "allocation_file": "outputs/q4_proposed_allocation.csv",
+  "rows": 97200
+}

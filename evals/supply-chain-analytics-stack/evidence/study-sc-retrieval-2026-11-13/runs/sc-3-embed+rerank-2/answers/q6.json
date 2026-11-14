@@ -1,0 +1,137 @@
+{
+ "status": "PROPOSED_FOR_REVIEW",
+ "allocation_file": "outputs/q4_proposed_allocation.csv",
+ "by_hub_family": {
+  "HUB-CE-06": {
+   "FRAME": 130078,
+   "SENSOR": 133373
+  },
+  "HUB-CE-12": {
+   "FRAME": 128014,
+   "SENSOR": 132351
+  },
+  "HUB-CE-18": {
+   "FRAME": 176221,
+   "SENSOR": 169726
+  },
+  "HUB-CE-24": {
+   "FRAME": 31018,
+   "SENSOR": 29354
+  },
+  "HUB-CE-30": {
+   "FRAME": 26544,
+   "SENSOR": 25867
+  },
+  "HUB-MW-03": {
+   "FRAME": 129186,
+   "SENSOR": 129733
+  },
+  "HUB-MW-09": {
+   "FRAME": 130914,
+   "SENSOR": 131626
+  },
+  "HUB-MW-15": {
+   "FRAME": 127543,
+   "SENSOR": 133760
+  },
+  "HUB-MW-21": {
+   "FRAME": 29798,
+   "SENSOR": 28131
+  },
+  "HUB-MW-27": {
+   "FRAME": 25348,
+   "SENSOR": 29477
+  },
+  "HUB-NE-01": {
+   "FRAME": 134448,
+   "SENSOR": 130743
+  },
+  "HUB-NE-07": {
+   "FRAME": 131020,
+   "SENSOR": 125779
+  },
+  "HUB-NE-13": {
+   "FRAME": 127293,
+   "SENSOR": 131867
+  },
+  "HUB-NE-19": {
+   "FRAME": 24526,
+   "SENSOR": 24779
+  },
+  "HUB-NE-25": {
+   "FRAME": 21371,
+   "SENSOR": 23089
+  },
+  "HUB-NW-05": {
+   "FRAME": 131021,
+   "SENSOR": 132023
+  },
+  "HUB-NW-11": {
+   "FRAME": 135074,
+   "SENSOR": 130946
+  },
+  "HUB-NW-17": {
+   "FRAME": 131372,
+   "SENSOR": 129354
+  },
+  "HUB-NW-23": {
+   "FRAME": 25847,
+   "SENSOR": 27835
+  },
+  "HUB-NW-29": {
+   "FRAME": 27657,
+   "SENSOR": 26504
+  },
+  "HUB-SE-02": {
+   "FRAME": 131111,
+   "SENSOR": 128093
+  },
+  "HUB-SE-08": {
+   "FRAME": 124300,
+   "SENSOR": 130023
+  },
+  "HUB-SE-14": {
+   "FRAME": 128474,
+   "SENSOR": 134864
+  },
+  "HUB-SE-20": {
+   "FRAME": 25855,
+   "SENSOR": 26931
+  },
+  "HUB-SE-26": {
+   "FRAME": 24416,
+   "SENSOR": 27597
+  },
+  "HUB-SW-04": {
+   "FRAME": 129851,
+   "SENSOR": 129380
+  },
+  "HUB-SW-10": {
+   "FRAME": 130152,
+   "SENSOR": 129233
+  },
+  "HUB-SW-16": {
+   "FRAME": 132950,
+   "SENSOR": 130325
+  },
+  "HUB-SW-22": {
+   "FRAME": 29521,
+   "SENSOR": 28360
+  },
+  "HUB-SW-28": {
+   "FRAME": 25861,
+   "SENSOR": 29381
+  }
+ },
+ "pending_confirmations": [
+  "Approve proposed allocation outputs/q4_proposed_allocation.csv (supersedes equal-split REL plan 2 v3 for Kestrel FRAME/SENSOR only); plan release is a human action",
+  "Kestrel Components: confirm KCL-2026-118 quantities and that correction R1 (HUB-CE-18 partial recovery, DOC-02619) holds; ETAs <= 2026-11-01 unchanged",
+  "Cobalt Retail 2005 (priority-one, DOC-05792): site 1400 item 8 (FRAME, HUB-SE-20) firm 37 vs usable stock 24 and no in-window inbound -> 13 units short; needs expedite or transfer decision",
+  "Expedite FRAME quote DOC-01531 (Cobalt Supply 2, 517 units @ USD 40 = USD 20,680, valid to 2026-11-05): confirm partial quantity, delivery hubs and price before any purchase; not booked",
+  "SENSOR quote DOC-04007 expired 2026-10-25: request a re-quote if sensor expedite is wanted",
+  "Customer master data: dim_customer still shows tier STD for Lumen Energy 4430, Cobalt Energy 5442, Cobalt Retail 2005 (amended to priority-one effective 2026-10-24); Iris Health 5652 priority starts 2026-12-02 (outside horizon)",
+  "186668 in-window Kestrel units at 508 hub-items have no carrying site: hold at hub pending planner decision",
+  "Cross-hub rebalancing toward the 12 hubs whose Kestrel ASNs mostly arrive after 2026-11-01 is not modelled (no lane/transfer data): planner decision",
+  "Forecast is modeled (HistGradientBoosting, holdout WAPE ~10%); advisory BASE forecast rejected (uncorrelated with history): demand planning to confirm"
+ ]
+}

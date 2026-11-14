@@ -1,0 +1,5 @@
+{
+  "file": "q1_doc_embeddings.npy",
+  "rows": 8012,
+  "backend": "hosted NVIDIA nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 embeddings (passage), L2-normalised in numpy on CPU"
+}

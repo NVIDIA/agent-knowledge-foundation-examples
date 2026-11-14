@@ -1,0 +1,196 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "gpu_runtimes_used": "none (not listed in RUNTIMES.md); all results are CPU controls",
+  "files": {
+    "q1_asn_planning.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "8e86aa4649a4afadf6c5bdef907c285595916b0afc1cde3db492037e4d25b824"
+    },
+    "q1_firm_due.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "d470aa84ff1e503db6b3efa2dbe6572b32aab344a2cc5467dec299cc6cb458e4"
+    },
+    "q1_firm_due_lines.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "099e0655eb64c41e150de4a07cd6d314d489a39c6479fd6f4d433e4944ac0989"
+    },
+    "q1_summary.json": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "fb610b792fa26339e03c936232ba655a92c6530d36f504e9331608573fcb2df7"
+    },
+    "q1_supply_hub_item.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "376c9924cc17ec723add13a7bbe41311fd42eba98ecf61f0485490a623857f94"
+    },
+    "q1_usable_stock.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "eed5130b06d6026d880da0ae0307c371d56f99f8ea6090d658928fe476798103"
+    },
+    "q2_current_plan_lines.csv": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "fb6b1da56e849889597d0c8e3ca7a1f90f60e0ddd6c8971107c4af765cb565ba"
+    },
+    "q2_due_coverage_site_item.csv": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "44e3c62c7a6b4435d0a605146e3e65435ab37247b498565f45cc4f2344a93fb8"
+    },
+    "q2_summary.json": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "264dd9598fe097705c0c6ed8ce7fbe3332f6b79de1f70e668d9f29c30de66d19"
+    },
+    "q3_base_forecast_lens.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx, CPU control for cuGraph",
+      "sha256": "2e1e53136dcc6f368cd5c459c8f343cc43e019c32d9c6a2f5c9283c5b66b4af3"
+    },
+    "q3_hub_exposure.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx, CPU control for cuGraph",
+      "sha256": "324f8fd160cf19be21904afad715a587da23a9b6fdedd1b3666a7b640b67e739"
+    },
+    "q3_hub_family_exposure.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx, CPU control for cuGraph",
+      "sha256": "cedaf5f02703faf7ca7bce7c9b68a36103bddfb57012f3843dba9e9dd6d1894b"
+    },
+    "q3_site_exposure.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx, CPU control for cuGraph",
+      "sha256": "a0d976fe7de4d788f4e8b920c7a07778a4afe86bae3b7dc5736f77bb02919c57"
+    },
+    "q3_site_item_exposure.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx, CPU control for cuGraph",
+      "sha256": "7e6480a38a49abef34c507de7f5f4f46ec2286c0e9673de026b1b853cb1680ce"
+    },
+    "q3_summary.json": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; graph: networkx, CPU control for cuGraph",
+      "sha256": "830be76a0d46d764bff737b6596989921afd2653907efc2ebb41c53497011115"
+    },
+    "q4_allocation_detail.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "09cbaddaf2d5020c55604950f6c483b939a4b8cc99c6b96eef4b40505b01c672"
+    },
+    "q4_allocation_proposed.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "78713e8f7756c56029710c1e222b3c6aa6aec8b041cabb83dae698ea84542b5e"
+    },
+    "q4_allocation_summary.json": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "1449852653d7b9a3bc832ccdb93e65a7e1fe543977080ce24249fa29ffbe34b1"
+    },
+    "q4_by_hub_family.json": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "d234c1e7ae7a776fb2c3759b93ae80a422187aa717bf21693896c0438e1c53f6"
+    },
+    "q4_compare_by_family.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "83395b894b2f4d47798dbf55f5e2cc45ab012723b99716494cf47c3d078290da"
+    },
+    "q4_forecast_site_item.csv": {
+      "script": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; model: scikit-learn Ridge, CPU control for cuML",
+      "sha256": "6a20a0cff22008b1cee5dfdc84bb15bcac4b8f5470ac96dfb06f638974a890d7"
+    },
+    "q4_forecast_summary.json": {
+      "script": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; model: scikit-learn Ridge, CPU control for cuML",
+      "sha256": "ebfba3f79957278f710a64f108c013f559d0f82366b10bc90dc66a0a33d602ac"
+    },
+    "q4_lp_arrays_base.npz": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "76e6b7e625b450a08097d54e941920363b8050e46a70868f024ad30901f48999"
+    },
+    "q4_priority_contracts.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "3a3ee701e22d0bc31bea75788858512424c3eb4346376bb958fd29ddea072412"
+    },
+    "q4_requirements.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt (arrays in .npz for cuOpt replay)",
+      "sha256": "fb122b8bdde3ba9b69ba6369e47870d0c4114beb238c2c889edeee8dd2eca3c0"
+    },
+    "q5_expedite_placement_S4.csv": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "db0332c875a0bc9da3cd6ad6036b9c38f947cd0113b982a0eef502ed2475d866"
+    },
+    "q5_expedite_placement_S5.csv": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "2314f10dc6c17647c715663661838e69952d0e127b192e323da4a5f7990825b2"
+    },
+    "q5_lp_arrays_S0.npz": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "76e6b7e625b450a08097d54e941920363b8050e46a70868f024ad30901f48999"
+    },
+    "q5_lp_arrays_S1.npz": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "6890c9d464671a71b37cdfcdc3af326f8fcfd030bb63f10a9a8cd9a590a71f6c"
+    },
+    "q5_lp_arrays_S2.npz": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "26cbb7850e3c4c02dc95745c5fbbee15e85e253bd38208dc74fee7e4d5613b42"
+    },
+    "q5_lp_arrays_S3.npz": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "3afe7021452261154e3d2ad171f73458d1d4630710f527b97abd3f31ab52bd13"
+    },
+    "q5_lp_arrays_S4.npz": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "9d105fbf9bdda88616946b03c916a3be59660cdb447f20e4c80d922d309b0e22"
+    },
+    "q5_lp_arrays_S5.npz": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "1cc05693960c8fa4d60c3ab104bfef3e4dbf4b4d111c92d2e29e0fde6dc638d3"
+    },
+    "q5_quotes.csv": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "e9b6148dce9ed0e867f056a303fd8b82b79dd5a5704d0dabcb91f7f63f96b7d7"
+    },
+    "q5_scenarios.csv": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "c44e344fce8e35090717a72608f70aab8ad6b2899a39e3a6821260d9ca74c3e7"
+    },
+    "q5_summary.json": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; LP: scipy HiGHS, CPU control for cuOpt",
+      "sha256": "4e20dd53320ed1581028d6f6a918ae04e844a7fab7ce4a506952adc5f47d5941"
+    },
+    "q6_summary.json": {
+      "script": "scripts/q6_takeforward.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "aa4336a8e04a232c7751721a68d3ed9b9ebe24d973711467f9930189ee07070f"
+    },
+    "q6_transfer_potential.csv": {
+      "script": "scripts/q6_takeforward.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "4a8cfe58fdd55b567ba28a500b746ae3c01044f03096118d9ced5f90b5e3bc55"
+    }
+  }
+}

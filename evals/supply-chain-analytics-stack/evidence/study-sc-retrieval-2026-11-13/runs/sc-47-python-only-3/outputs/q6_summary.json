@@ -1,0 +1,156 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "priority_lines": [
+    {
+      "so_id": 478,
+      "line_no": 1,
+      "item_id": 888,
+      "qty_ord": 33,
+      "req_dt": "2026-10-26",
+      "cust_id": 137,
+      "site_id": 534,
+      "ord_dt": "2026-09-30",
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "contract_priority": true,
+      "tier_cd": "P2",
+      "past_due": false,
+      "cust_nm": "Harbor Retail 137",
+      "family_cd": "FRAME",
+      "hub_id": 24,
+      "usable_ea": 22,
+      "units": 0.0,
+      "covered_prio": 22.0,
+      "short": 11.0,
+      "next_eta": NaN,
+      "by_cutoff_ea": NaN
+    },
+    {
+      "so_id": 8534,
+      "line_no": 2,
+      "item_id": 904,
+      "qty_ord": 69,
+      "req_dt": "2026-10-29",
+      "cust_id": 2445,
+      "site_id": 1225,
+      "ord_dt": "2026-10-11",
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "contract_priority": true,
+      "tier_cd": "P2",
+      "past_due": false,
+      "cust_nm": "Ember Retail 2445",
+      "family_cd": "FRAME",
+      "hub_id": 25,
+      "usable_ea": 1,
+      "units": 0.0,
+      "covered_prio": 1.0,
+      "short": 68.0,
+      "next_eta": NaN,
+      "by_cutoff_ea": NaN
+    },
+    {
+      "so_id": 8536,
+      "line_no": 1,
+      "item_id": 651,
+      "qty_ord": 18,
+      "req_dt": "2026-11-01",
+      "cust_id": 2445,
+      "site_id": 1225,
+      "ord_dt": "2026-09-26",
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "contract_priority": true,
+      "tier_cd": "P2",
+      "past_due": false,
+      "cust_nm": "Ember Retail 2445",
+      "family_cd": "CABLE",
+      "hub_id": 25,
+      "usable_ea": 119,
+      "units": 0.0,
+      "covered_prio": 18.0,
+      "short": 0.0,
+      "next_eta": NaN,
+      "by_cutoff_ea": NaN
+    },
+    {
+      "so_id": 8536,
+      "line_no": 4,
+      "item_id": 781,
+      "qty_ord": 36,
+      "req_dt": "2026-10-31",
+      "cust_id": 2445,
+      "site_id": 1225,
+      "ord_dt": "2026-09-26",
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "contract_priority": true,
+      "tier_cd": "P2",
+      "past_due": false,
+      "cust_nm": "Ember Retail 2445",
+      "family_cd": "DRIVE",
+      "hub_id": 25,
+      "usable_ea": 70,
+      "units": 0.0,
+      "covered_prio": 36.0,
+      "short": 0.0,
+      "next_eta": NaN,
+      "by_cutoff_ea": NaN
+    }
+  ],
+  "lateral_options": [
+    {
+      "cust_nm": "Harbor Retail 137",
+      "site_id": 534,
+      "item_id": 888,
+      "short": 11,
+      "same_hub_sites_with_surplus": 1,
+      "same_hub_surplus_ea": 8,
+      "top_donors": [
+        {
+          "site_id": 624,
+          "surplus_after_firm": 8
+        }
+      ]
+    },
+    {
+      "cust_nm": "Ember Retail 2445",
+      "site_id": 1225,
+      "item_id": 904,
+      "short": 68,
+      "same_hub_sites_with_surplus": 3,
+      "same_hub_surplus_ea": 269,
+      "top_donors": [
+        {
+          "site_id": 1735,
+          "surplus_after_firm": 96
+        },
+        {
+          "site_id": 1255,
+          "surplus_after_firm": 91
+        },
+        {
+          "site_id": 1105,
+          "surplus_after_firm": 82
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "firm_due": 492010,
+    "firm_covered": 414347,
+    "firm_short": 77663,
+    "firm_fill": 0.8422,
+    "prio_due": 156,
+    "prio_covered": 77,
+    "fcst_wk1102": 22524924,
+    "fcst_covered_after_firm": 16185498,
+    "site_items_short": 2728,
+    "sites_short": 1318,
+    "allocated_units": 10271028
+  },
+  "allocation_rows": 97518,
+  "allocation_units": 10271028
+}

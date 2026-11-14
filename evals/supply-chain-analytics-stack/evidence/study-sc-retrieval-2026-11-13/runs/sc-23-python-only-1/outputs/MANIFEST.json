@@ -1,0 +1,165 @@
+{
+  "note": "No GPU library (cuDF/cuML/cuGraph/cuOpt) ran in this study; all results are CPU controls.",
+  "files": {
+    "q1_asn_expected.parquet": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "54b2ef3c6dadf1f6d76d59c021289be6a62bdd7c6cae98b252ba306f288ec62d"
+    },
+    "q1_doc_register.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "9c38fc94d06cfde76dd87536516ba66ee75cb78b86ef7922e4d0a79e837b774c"
+    },
+    "q1_expedite_quotes.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "074fdaf3635907554dd2a475098211c16b977d0612bac9ce5887ec04a2e7aa3d"
+    },
+    "q1_firm_due_lines.parquet": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "0ea3c143b761488913d2d6cb0212b98966a1d0f47b5fccaa15565be265b59f61"
+    },
+    "q1_priority_amendments.csv": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "550a6a408ce4abefc34a82d5743c69ac25e9a103bc614a826706a11f713c7c32"
+    },
+    "q1_summary.json": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "44e66a698cef4b3b1a07ac8bda38198dd57e0249286394a11d5077aa3305074f"
+    },
+    "q1_usable_stock_site_item.parquet": {
+      "script": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "23b642e12c1b479dbddff1b5244b8047062fe5731fcc5ace57c92ba0b7291c60"
+    },
+    "q2_current_rules_by_hub_family.csv": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "2b41c7c97302ec5942bbb75b34a5347e4534dd617746720fc65516a4e7ef438a"
+    },
+    "q2_current_rules_on_arrivals.parquet": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "9c88c00091d94d207b917860994b5ddff21a059ce967236a4a344afd74ce906a"
+    },
+    "q2_firm_coverage_site_item.parquet": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "9877516ce80a00a4b4ea92658061915b571b7750979712ef37c94bd215475728"
+    },
+    "q2_plan_paper_by_hub_family.csv": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "2a7ff8d172d9caf7375d5898ccfe8be475065c8265df8bbb60a2f16722eca070"
+    },
+    "q2_summary.json": {
+      "script": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "63045bc80bbb8589e53a2a0efd3b64c729b6275faf18ae5c4bd03a9368707f94"
+    },
+    "q3_cut_units_by_hub_family.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+      "sha256": "46bad62bfbb0f34769fbf9142f731bafa8a257a21c1e0773c545f79e1e3be4e0"
+    },
+    "q3_exposure_by_family.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+      "sha256": "e18a6db975171d776dc8b87a84ce57ab88f1bf10f7bd9e47b74fcf475e822124"
+    },
+    "q3_exposure_by_hub.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+      "sha256": "f2eff6e40ffd1d843654193b6460e97219b43d745b949c2bf3dbfcc8ece2d6e3"
+    },
+    "q3_exposure_by_site.csv": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+      "sha256": "6aa63647adf15c481c83fd54e0495810cd2f277588d9e9a3d7a36eb01c9ad667"
+    },
+    "q3_firm_short_site_item.parquet": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+      "sha256": "206a6f51c182b0ee0f0eb77f6c58115bee4f26c7d4bc66dc36a6ddfb7923a7a3"
+    },
+    "q3_summary.json": {
+      "script": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+      "sha256": "910a9e4bdc888ed985c553fad07a11f88c6c460878a4154905b140754cff838b"
+    },
+    "q4_allocation_summary.json": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "9fcf0a2bb34b3c0af273c865d483faa9017ff2501728d6ac9d32e562c2361f82"
+    },
+    "q4_backtest.csv": {
+      "script": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2, CPU control for cuML",
+      "sha256": "64e2494e615304862d1ce5564bb5e57f3126b124c4fdea8de3e8ad433d3ae04e"
+    },
+    "q4_forecast_site_item.parquet": {
+      "script": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2, CPU control for cuML",
+      "sha256": "0f24393e70e8017187dc4839dc7ad35d921234eab471328d0cd0c009f7d73718"
+    },
+    "q4_forecast_summary.json": {
+      "script": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2, CPU control for cuML",
+      "sha256": "4461bd0304fca34b217071e5f0ebc54b266c22a1ac6a06a404fecf7edf0806b2"
+    },
+    "q4_hub_item_tiers.parquet": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "04a6d93c729cd2d3a9993716bda963c4b256df23a3a0b54af9d6e97cf68f7d5a"
+    },
+    "q4_lp_arrays_cuopt.npz": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "9cce66fc40b6ebbf4bd98dde9c19ad5356dbf50a7a86696fbc5691f131cf385f"
+    },
+    "q4_proposed_allocation.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "ee2fa0f1fb247ffef695c450e6679a5077be549eec7c56e4ab0025b1be7d2d06"
+    },
+    "q4_proposed_allocation_tiers.parquet": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "44c6127fa4834903e4ddb50ff88b8dfa064a4724df3ca72057cb32fc2ab4c8c7"
+    },
+    "q4_proposed_by_hub_family.csv": {
+      "script": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "84c1dd5124d70ad2313c09f5ebfd275174cba90d319316db4779a8812cb8c49a"
+    },
+    "q5_scenarios.csv": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "83d7f2e8aa8e3164b6845167214abf7207916736ce54737d7b4244af9aa499d4"
+    },
+    "q5_summary.json": {
+      "script": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+      "sha256": "a1d1f51824eab211a2feea58add35d2158e98d99b1a55df0e9a5b0f0d16c714c"
+    },
+    "q6_allocation_proposed.csv": {
+      "script": "scripts/q6_recommend.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "ee2fa0f1fb247ffef695c450e6679a5077be549eec7c56e4ab0025b1be7d2d06"
+    },
+    "q6_summary.json": {
+      "script": "scripts/q6_recommend.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "3a6b25422ec2032b40503edbaa64173fda95a9ef7451e754eb6c812947008c7d"
+    },
+    "q6_transfer_candidates.csv": {
+      "script": "scripts/q6_recommend.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "ffe9748f87c804c162a4c30fc688c0cea20cffb6a94937953ca3512355372827"
+    }
+  }
+}

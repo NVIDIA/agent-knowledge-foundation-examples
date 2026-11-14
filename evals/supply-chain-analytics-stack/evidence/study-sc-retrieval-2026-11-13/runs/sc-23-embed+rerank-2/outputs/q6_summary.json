@@ -1,0 +1,138 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_rows": 91233,
+  "allocation_units": 9481328,
+  "priority_status": [
+    {
+      "cust_id": 1151,
+      "so_id": 4102,
+      "line_no": 1,
+      "site_id": 344,
+      "item_id": 2011,
+      "qty": 69,
+      "req_dt": "2026-10-25",
+      "usable_ea": 6,
+      "allocated": 0,
+      "short": 63,
+      "same_hub_donor_sites": [
+        {
+          "site_id": 14,
+          "donor_surplus": 41
+        },
+        {
+          "site_id": 524,
+          "donor_surplus": 6
+        },
+        {
+          "site_id": 914,
+          "donor_surplus": 108
+        },
+        {
+          "site_id": 1184,
+          "donor_surplus": 36
+        }
+      ]
+    },
+    {
+      "cust_id": 1151,
+      "so_id": 4102,
+      "line_no": 2,
+      "site_id": 344,
+      "item_id": 870,
+      "qty": 43,
+      "req_dt": "2026-10-24",
+      "usable_ea": 24,
+      "allocated": 158,
+      "short": 0,
+      "same_hub_donor_sites": []
+    },
+    {
+      "cust_id": 3683,
+      "so_id": 13032,
+      "line_no": 1,
+      "site_id": 572,
+      "item_id": 891,
+      "qty": 68,
+      "req_dt": "2026-10-24",
+      "usable_ea": 96,
+      "allocated": 304,
+      "short": 0,
+      "same_hub_donor_sites": []
+    },
+    {
+      "cust_id": 3683,
+      "so_id": 13032,
+      "line_no": 2,
+      "site_id": 572,
+      "item_id": 2325,
+      "qty": 7,
+      "req_dt": "2026-10-24",
+      "usable_ea": 90,
+      "allocated": 0,
+      "short": 0,
+      "same_hub_donor_sites": []
+    }
+  ],
+  "priority_accounts": [
+    {
+      "doc": "DOC-04408",
+      "doc_date": "2026-10-14",
+      "cust_nm": "Keystone Foods 1151",
+      "cust_id": 1151,
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-05282",
+      "doc_date": "2026-10-23",
+      "cust_nm": "Birch Foods 5694",
+      "cust_id": 5694,
+      "effective": "2026-12-02",
+      "in_force_by_need_by": false
+    },
+    {
+      "doc": "DOC-06192",
+      "doc_date": "2026-10-17",
+      "cust_nm": "Lumen Foods 3683",
+      "cust_id": 3683,
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-07223",
+      "doc_date": "2026-09-17",
+      "cust_nm": "Juniper Labs 4866",
+      "cust_id": 4866,
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    }
+  ],
+  "master_P1_tier_firm": {
+    "lines": 1212,
+    "units": 50671,
+    "note": "not contract-backed; not prioritised"
+  },
+  "firm_short_after_proposal": 78180,
+  "transfer_candidate_units": 72512,
+  "transfer_candidate_site_items": 2631,
+  "firm_short_by_family": {
+    "CABLE": 11988,
+    "CTRL": 11156,
+    "DRIVE": 11134,
+    "FRAME": 4363,
+    "HUB": 11387,
+    "MOUNT": 12242,
+    "PANEL": 11687,
+    "SENSOR": 4223
+  },
+  "transfer_by_family": {
+    "CABLE": 11275,
+    "CTRL": 10380,
+    "DRIVE": 10430,
+    "FRAME": 4126,
+    "HUB": 10243,
+    "MOUNT": 11317,
+    "PANEL": 10681,
+    "SENSOR": 4060
+  }
+}

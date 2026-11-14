@@ -1,0 +1,157 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn Ridge, CPU control for cuML",
+  "target": "units sold per site-item in week starting 2026-11-02 (horizon 2 weeks from last observed week 2026-10-19)",
+  "backtest": {
+    "test_targets": [
+      "2026-10-05",
+      "2026-10-12",
+      "2026-10-19"
+    ],
+    "train_targets_max": "2026-09-21",
+    "wape": {
+      "naive": 0.13085150904728224,
+      "ma4": 0.10936506160686058,
+      "ma8": 0.11549209109537897,
+      "ma4_trend": 0.13126847309377215,
+      "seasonal_ratio": 0.14552498025449256,
+      "ridge": 0.10211797642482338
+    },
+    "per_origin": {
+      "naive": [
+        {
+          "target": "2026-10-05",
+          "wape": 0.13246314456105687,
+          "bias": -0.02687900571562777
+        },
+        {
+          "target": "2026-10-12",
+          "wape": 0.13108443843563114,
+          "bias": -0.02743531243193836
+        },
+        {
+          "target": "2026-10-19",
+          "wape": 0.12905332844027945,
+          "bias": -0.026892822099813266
+        }
+      ],
+      "ma4": [
+        {
+          "target": "2026-10-05",
+          "wape": 0.11058637264103961,
+          "bias": -0.047699863027560865
+        },
+        {
+          "target": "2026-10-12",
+          "wape": 0.10952684636528723,
+          "bias": -0.04758964047838179
+        },
+        {
+          "target": "2026-10-19",
+          "wape": 0.10801692378627113,
+          "bias": -0.04680674020884852
+        }
+      ],
+      "ma8": [
+        {
+          "target": "2026-10-05",
+          "wape": 0.11689639756635459,
+          "bias": -0.0752564338466812
+        },
+        {
+          "target": "2026-10-12",
+          "wape": 0.11563391888266833,
+          "bias": -0.07466830059724157
+        },
+        {
+          "target": "2026-10-19",
+          "wape": 0.11398557536540205,
+          "bias": -0.07342475882173745
+        }
+      ],
+      "ma4_trend": [
+        {
+          "target": "2026-10-05",
+          "wape": 0.13281647031204655,
+          "bias": 0.0005241359058997234
+        },
+        {
+          "target": "2026-10-12",
+          "wape": 0.13132507084884468,
+          "bias": -0.00020198527037717688
+        },
+        {
+          "target": "2026-10-19",
+          "wape": 0.12970624749776016,
+          "bias": -0.00022520763629290682
+        }
+      ],
+      "seasonal_ratio": [
+        {
+          "target": "2026-10-05",
+          "wape": 0.14758173809942887,
+          "bias": 0.012894600665930348
+        },
+        {
+          "target": "2026-10-12",
+          "wape": 0.14555651179741946,
+          "bias": 0.011784569457391973
+        },
+        {
+          "target": "2026-10-19",
+          "wape": 0.14349241480107552,
+          "bias": 0.011686479125228135
+        }
+      ],
+      "ridge": [
+        {
+          "target": "2026-10-05",
+          "wape": 0.10346513878766414,
+          "bias": -0.037307205397569404
+        },
+        {
+          "target": "2026-10-12",
+          "wape": 0.10225171665800499,
+          "bias": -0.03676968775564029
+        },
+        {
+          "target": "2026-10-19",
+          "wape": 0.10067504993916912,
+          "bias": -0.03555658556876363
+        }
+      ]
+    },
+    "selected": "ridge",
+    "baseline": "naive",
+    "lift_vs_naive_wape": 0.028733532622458854,
+    "ridge_coef": {
+      "lag8": 0.0968,
+      "lag7": 0.0887,
+      "lag6": 0.0995,
+      "lag5": 0.1298,
+      "lag4": 0.1074,
+      "lag3": 0.1103,
+      "lag2": 0.11,
+      "lag1": 0.1087,
+      "ly_target": 0.0483,
+      "ly_level": 0.0486,
+      "ma4_trend": 0.1139,
+      "seasonal_ratio": -0.0014
+    }
+  },
+  "support_rule": "recent 8-wk sales > 0 and site-item backtest WAPE of selected method <= 0.35",
+  "site_items": 300261,
+  "history_supported": 286643,
+  "weak_history_not_supported": 13618,
+  "totals_wk_2026_11_02": {
+    "history_forecast": 26016153.793591037,
+    "BASE_fcst_weekly": 27002907.0,
+    "demand_used": 26001800.78209752,
+    "last_4wk_avg_actual": 25307251.5
+  },
+  "BASE_vs_recent_actuals": {
+    "wape_BASE_vs_last4avg": 0.5765272258032446,
+    "corr_BASE_last4avg": -0.002857917755164595,
+    "corr_history_fcst_last4avg": 0.9979478489250057
+  },
+  "evidence_class": "modelled prediction (advisory); not firm demand"
+}

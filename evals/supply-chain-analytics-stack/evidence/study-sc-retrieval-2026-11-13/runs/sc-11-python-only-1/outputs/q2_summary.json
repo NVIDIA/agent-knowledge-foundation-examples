@@ -1,0 +1,145 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plans": [
+    {
+      "plan_id": 1,
+      "size": 102346,
+      "sum": 11877109,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "size": 102346,
+      "sum": 13211672,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "size": 102346,
+      "sum": 14519524,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status": "REL",
+    "created": "2026-10-23T16:30",
+    "reason": "highest version with status REL per SOP-114 (DOC-05444); plan 3 v4 is WIP draft, plan 1 v2 ARC"
+  },
+  "rule_detection": {
+    "hub_items": 29736,
+    "plan_equals_asn_arriving": 29736,
+    "equal_split_max_spread_le_1": 29736,
+    "hub_items_with_arriving_supply": 30803,
+    "supply_hub_items_not_in_plan": 1067,
+    "equal_split_rule_reproduces_plan_rows": 102346,
+    "plan_rows": 102346
+  },
+  "plan_units_total": 13211672,
+  "plan_units_kestrel_families": 8435138,
+  "current_rule_on_revised_supply_units": 10177502,
+  "firm_due_units": 489627,
+  "firm_due_site_items": 11224,
+  "firm_due_site_items_without_plan_line": 7347,
+  "coverage": {
+    "stock_only": {
+      "units_covered": 371601,
+      "pct": 0.7589471168869364,
+      "site_items_short": 4179,
+      "units_short": 118026
+    },
+    "rel_plan_as_written_(ASN_qty, not achievable)": {
+      "units_covered": 410629,
+      "pct": 0.8386567734214003,
+      "site_items_short": 2860,
+      "units_short": 78998
+    },
+    "current_rule_on_revised_supply_(projected)": {
+      "units_covered": 410088,
+      "pct": 0.8375518506945082,
+      "site_items_short": 2901,
+      "units_short": 79539
+    }
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 59358,
+      "usable_stock": 2182940,
+      "alloc_rel_plan": 788580,
+      "alloc_current_rule_revised": 788580,
+      "short_plan_paper": 11821,
+      "short_current_rule_revised": 11821
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 62003,
+      "usable_stock": 2213957,
+      "alloc_rel_plan": 813490,
+      "alloc_current_rule_revised": 813490,
+      "short_plan_paper": 12013,
+      "short_current_rule_revised": 12013
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 61037,
+      "usable_stock": 2187745,
+      "alloc_rel_plan": 802975,
+      "alloc_current_rule_revised": 802975,
+      "short_plan_paper": 11896,
+      "short_current_rule_revised": 11896
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61749,
+      "usable_stock": 2196820,
+      "alloc_rel_plan": 4231621,
+      "alloc_current_rule_revised": 2710114,
+      "short_plan_paper": 4426,
+      "short_current_rule_revised": 4702
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 63210,
+      "usable_stock": 2174439,
+      "alloc_rel_plan": 764432,
+      "alloc_current_rule_revised": 764432,
+      "short_plan_paper": 12576,
+      "short_current_rule_revised": 12576
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60203,
+      "usable_stock": 2169773,
+      "alloc_rel_plan": 813483,
+      "alloc_current_rule_revised": 813483,
+      "short_plan_paper": 10183,
+      "short_current_rule_revised": 10183
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 58011,
+      "usable_stock": 2173161,
+      "alloc_rel_plan": 793574,
+      "alloc_current_rule_revised": 793574,
+      "short_plan_paper": 11571,
+      "short_current_rule_revised": 11571
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 64056,
+      "usable_stock": 2199032,
+      "alloc_rel_plan": 4203517,
+      "alloc_current_rule_revised": 2690854,
+      "short_plan_paper": 4512,
+      "short_current_rule_revised": 4777
+    }
+  ]
+}

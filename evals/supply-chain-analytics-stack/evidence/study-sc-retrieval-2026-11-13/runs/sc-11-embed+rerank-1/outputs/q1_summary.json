@@ -1,0 +1,357 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "arrive_by": "2026-11-01",
+  "inventory_by_status_uom": [
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "CS",
+      "rows": 99765,
+      "raw_qty": 551845,
+      "units_ea": 5540610
+    },
+    {
+      "inv_stat_cd": "10",
+      "uom_cd": "EA",
+      "rows": 199207,
+      "raw_qty": 11957257,
+      "units_ea": 11957257
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "CS",
+      "rows": 24946,
+      "raw_qty": 71850,
+      "units_ea": 730356
+    },
+    {
+      "inv_stat_cd": "20",
+      "uom_cd": "EA",
+      "rows": 49663,
+      "raw_qty": 1613428,
+      "units_ea": 1613428
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "CS",
+      "rows": 9889,
+      "raw_qty": 28613,
+      "units_ea": 289944
+    },
+    {
+      "inv_stat_cd": "30",
+      "uom_cd": "EA",
+      "rows": 19924,
+      "raw_qty": 645154,
+      "units_ea": 645154
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "CS",
+      "rows": 20088,
+      "raw_qty": 57974,
+      "units_ea": 588534
+    },
+    {
+      "inv_stat_cd": "40",
+      "uom_cd": "EA",
+      "rows": 39748,
+      "raw_qty": 1295915,
+      "units_ea": 1295915
+    }
+  ],
+  "usable_stock_units": 17497867,
+  "usable_stock_site_items": 298972,
+  "naive_all_status_raw_qty": 16222036,
+  "firm_due": {
+    "lines": 11503,
+    "units": 489627,
+    "past_due_units": 137559,
+    "site_items": 11224,
+    "by_family": {
+      "CABLE": 59358,
+      "CTRL": 62003,
+      "DRIVE": 61037,
+      "FRAME": 61749,
+      "HUB": 63210,
+      "MOUNT": 60203,
+      "PANEL": 58011,
+      "SENSOR": 64056
+    },
+    "priority_split": [
+      {
+        "priority_contract": false,
+        "priority_tier_p1": false,
+        "qty_ord": 443247
+      },
+      {
+        "priority_contract": false,
+        "priority_tier_p1": true,
+        "qty_ord": 46119
+      },
+      {
+        "priority_contract": true,
+        "priority_tier_p1": false,
+        "qty_ord": 261
+      }
+    ],
+    "excluded_units": {
+      "tentative_P_due": 253230,
+      "cancelled_C_due": 99594,
+      "internal_INT_R_due": 122666,
+      "firm_after_need_by": 585956
+    }
+  },
+  "priority_contracts": [
+    {
+      "doc": "DOC-00701",
+      "cust_nm": "Keystone Foods 963",
+      "effective": "2026-10-24",
+      "doc_date": "2026-10-12",
+      "cust_id": 963,
+      "tier_cd": "STD",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-05165",
+      "cust_nm": "Birch Retail 809",
+      "effective": "2026-10-24",
+      "doc_date": "2026-10-21",
+      "cust_id": 809,
+      "tier_cd": "STD",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-06846",
+      "cust_nm": "Harbor Foods 2323",
+      "effective": "2026-10-24",
+      "doc_date": "2026-10-07",
+      "cust_id": 2323,
+      "tier_cd": "STD",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-02689",
+      "cust_nm": "Lumen Energy 5297",
+      "effective": "2026-12-02",
+      "doc_date": "2026-10-23",
+      "cust_id": 5297,
+      "tier_cd": "STD",
+      "in_force_by_need_by": false
+    }
+  ],
+  "tier_p1_master_customers": 574,
+  "supply_notice_checks": {
+    "notice_lines": 13500,
+    "notice_asn_not_in_db": 0,
+    "notice_hub_mismatch": 0,
+    "notice_item_mismatch": 0,
+    "notice_original_qty_mismatch": 0,
+    "notice_non_kestrel": 0,
+    "notice_hubs": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "notice_cut_ratio_mean": 0.6,
+    "correction_lines": 750,
+    "correction_asn_not_in_db": 0,
+    "correction_hubs": [
+      "HUB-CE-18"
+    ],
+    "correction_ratio_mean_vs_asn": 0.8
+  },
+  "supply_in_window_by_family": [
+    {
+      "family_cd": "CABLE",
+      "asn_units": 807203,
+      "revised_units": 807203
+    },
+    {
+      "family_cd": "CTRL",
+      "asn_units": 849411,
+      "revised_units": 849411
+    },
+    {
+      "family_cd": "DRIVE",
+      "asn_units": 831073,
+      "revised_units": 831073
+    },
+    {
+      "family_cd": "FRAME",
+      "asn_units": 4370721,
+      "revised_units": 2800215
+    },
+    {
+      "family_cd": "HUB",
+      "asn_units": 798141,
+      "revised_units": 798141
+    },
+    {
+      "family_cd": "MOUNT",
+      "asn_units": 843817,
+      "revised_units": 843817
+    },
+    {
+      "family_cd": "PANEL",
+      "asn_units": 824690,
+      "revised_units": 824690
+    },
+    {
+      "family_cd": "SENSOR",
+      "asn_units": 4364233,
+      "revised_units": 2792602
+    }
+  ],
+  "supply_in_window_by_source": [
+    {
+      "qty_source": "DOC-07361 KCL-2026-118-R1 (supersedes notice)",
+      "lines": 750,
+      "asn_units": 451589,
+      "revised_units": 361280
+    },
+    {
+      "qty_source": "DOC-07593 KCL-2026-118",
+      "lines": 12750,
+      "asn_units": 7629618,
+      "revised_units": 4577790
+    },
+    {
+      "qty_source": "asn table (no revision)",
+      "lines": 17303,
+      "asn_units": 5608082,
+      "revised_units": 5608082
+    }
+  ],
+  "supply_after_window_units": 6848173,
+  "quotes": [
+    {
+      "doc": "DOC-01695",
+      "supplier": "Delta Industries 3",
+      "family_cd": "SENSOR",
+      "units": 622,
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_on_as_of": false,
+      "status": "EXPIRED before as-of date; not usable"
+    },
+    {
+      "doc": "DOC-03113",
+      "supplier": "Cobalt Manufacturing 2",
+      "family_cd": "FRAME",
+      "units": 465,
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_on_as_of": true,
+      "status": "VALID (quote only; item/hub split and PO need confirmation)"
+    },
+    {
+      "doc": "DOC-04612",
+      "supplier": "Ember Industries 4",
+      "family_cd": "DRIVE",
+      "units": 360,
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_on_as_of": true,
+      "status": "VALID (quote only; item/hub split and PO need confirmation)"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "DOC-07593",
+      "what": "Formal notice KCL-2026-118 from Kestrel Components Ltd Supply Planning, 2026-10-24: 13,500 ASNs at 18 hubs cut to ~60%",
+      "authority": "binding for planning (formal supplier notice; SOP-114 says notices govern over ASN)",
+      "used": true
+    },
+    {
+      "doc": "DOC-07361",
+      "what": "Correction KCL-2026-118-R1, 2026-10-25: HUB-CE-18 revised again to ~80% of ASN; other revisions stand",
+      "authority": "binding, latest; supersedes DOC-07593 for HUB-CE-18",
+      "used": true
+    },
+    {
+      "doc": "DOC-06360",
+      "what": "Informal email j.ortiz@kestrel, 2026-10-22: \"short roughly a third on frames and sensors\"",
+      "authority": "informal, superseded by formal notice; not used for quantities",
+      "used": false
+    },
+    {
+      "doc": "DOC-07557",
+      "what": "Kestral Logistics (carrier KSTL, not supplier Kestrel) fuel surcharge +2%; no quantity change",
+      "authority": "not relevant to quantities (name look-alike)",
+      "used": false
+    },
+    {
+      "doc": "DOC-05444",
+      "what": "SOP-114 data definitions (usable stock, firm demand, plan selection, notices govern ASNs)",
+      "authority": "governing definitions",
+      "used": true
+    },
+    {
+      "doc": "DOC-00701/05165/06846",
+      "what": "Priority-one amendments effective 2026-10-24 (Keystone Foods 963, Birch Retail 809, Harbor Foods 2323)",
+      "authority": "contract, in force",
+      "used": true
+    },
+    {
+      "doc": "DOC-02689",
+      "what": "Lumen Energy 5297 priority-one effective 2026-12-02",
+      "authority": "contract, NOT in force before need-by",
+      "used": false
+    },
+    {
+      "doc": "DOC-01695",
+      "what": "Sensor expedite quote, 622 @ USD 40, valid until 2026-10-25",
+      "authority": "expired",
+      "used": false
+    },
+    {
+      "doc": "DOC-03113",
+      "what": "Frame expedite quote, 465 @ USD 18, valid until 2026-11-05",
+      "authority": "valid quote",
+      "used": true
+    },
+    {
+      "doc": "DOC-04612",
+      "what": "Drive expedite quote, 360 @ USD 18, valid until 2026-11-05",
+      "authority": "valid quote",
+      "used": true
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ]
+}

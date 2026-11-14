@@ -1,0 +1,78 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_rows": 98485,
+  "allocation_units": 10299516,
+  "expedite_file_units": 10300693,
+  "contract_p1_lines": [
+    {
+      "so_id": 7045,
+      "line_no": 3,
+      "cust_nm": "Cobalt Retail 2005",
+      "site_id": 1400,
+      "item_id": 8,
+      "qty_ord": 37,
+      "short_base": 13.0,
+      "short_with_expedite": 0.0
+    },
+    {
+      "so_id": 7045,
+      "line_no": 4,
+      "cust_nm": "Cobalt Retail 2005",
+      "site_id": 1400,
+      "item_id": 2042,
+      "qty_ord": 49,
+      "short_base": 0.0,
+      "short_with_expedite": 0.0
+    },
+    {
+      "so_id": 15556,
+      "line_no": 1,
+      "cust_nm": "Lumen Energy 4430",
+      "site_id": 85,
+      "item_id": 1970,
+      "qty_ord": 25,
+      "short_base": 0.0,
+      "short_with_expedite": 0.0
+    },
+    {
+      "so_id": 15556,
+      "line_no": 2,
+      "cust_nm": "Lumen Energy 4430",
+      "site_id": 85,
+      "item_id": 754,
+      "qty_ord": 71,
+      "short_base": 0.0,
+      "short_with_expedite": 0.0
+    },
+    {
+      "so_id": 19036,
+      "line_no": 3,
+      "cust_nm": "Cobalt Energy 5442",
+      "site_id": 605,
+      "item_id": 2435,
+      "qty_ord": 65,
+      "short_base": 0.0,
+      "short_with_expedite": 0.0
+    },
+    {
+      "so_id": 19037,
+      "line_no": 3,
+      "cust_nm": "Cobalt Energy 5442",
+      "site_id": 971,
+      "item_id": 1527,
+      "qty_ord": 17,
+      "short_base": 0.0,
+      "short_with_expedite": 0.0
+    },
+    {
+      "so_id": 19038,
+      "line_no": 1,
+      "cust_nm": "Cobalt Energy 5442",
+      "site_id": 971,
+      "item_id": 2615,
+      "qty_ord": 43,
+      "short_base": 0.0,
+      "short_with_expedite": 0.0
+    }
+  ]
+}

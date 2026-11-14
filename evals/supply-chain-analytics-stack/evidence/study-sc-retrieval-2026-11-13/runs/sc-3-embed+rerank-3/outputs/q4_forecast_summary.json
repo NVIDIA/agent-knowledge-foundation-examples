@@ -1,0 +1,66 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 HistGradientBoosting, CPU control for cuML",
+  "history_weeks": 104,
+  "first_week": "2024-10-28",
+  "last_week": "2026-10-19",
+  "cycle_period_weeks": 13,
+  "cycle_reset_weeks": [
+    "2025-01-27",
+    "2025-04-28",
+    "2025-07-28",
+    "2025-10-27",
+    "2026-01-26",
+    "2026-04-27",
+    "2026-07-27"
+  ],
+  "next_reset_week": "2026-10-26",
+  "aggregate_reset_steps": [
+    0.8362,
+    0.8401,
+    0.8448,
+    0.8484,
+    0.8529,
+    0.856,
+    0.8596
+  ],
+  "mean_wape_supported_cycle_end_origins": {
+    "HGB": 0.1266,
+    "MA4": 0.1723,
+    "SN": 0.1681,
+    "SNG": 0.1765
+  },
+  "mean_wape_supported_in_cycle_control": {
+    "HGB": 0.0952,
+    "MA4": 0.1086,
+    "SN": 0.1362,
+    "SNG": 0.1477
+  },
+  "selected_model": "HGB",
+  "fallback_model": "SNG",
+  "fallback_mean_wape_unsupported_cycle_end": {
+    "HGB": 6.86,
+    "MA4": 4.965,
+    "SN": 6.828,
+    "SNG": 2.427
+  },
+  "fallback_caveat": "sparse/intermittent series are poorly predicted by every candidate (WAPE > 1); treat as low confidence",
+  "selection_rule": "lowest mean WAPE on held-out cycle-end origins (the decision analog)",
+  "series": 300074,
+  "supported_series": 292522,
+  "fallback_series": 7552,
+  "total_fcst_2026-10-26": 22204815.54,
+  "total_fcst_2026-11-02": 22571656.38,
+  "total_BASE_advisory_2026-11-02": 27028108.0,
+  "last_actual_week_total": 25827636.0,
+  "ma4_total": 25311426.0,
+  "handoff": {
+    "keys": [
+      "site_id",
+      "item_id",
+      "target_week"
+    ],
+    "unit": "EA/week",
+    "origin": "2026-10-19",
+    "file": "outputs/q4_forecast.parquet"
+  }
+}

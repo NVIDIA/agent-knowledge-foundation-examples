@@ -1,0 +1,109 @@
+{
+ "backend": "SciPy 1.18.1 linprog(method=highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF",
+ "lp": {
+  "tag": "base",
+  "scenario": "base",
+  "expedite": false,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": -1318731452.0,
+  "n_vars": 354951,
+  "n_cons": 30902,
+  "nnz": 354951,
+  "fractional_vars": 0,
+  "hub_items": 30902,
+  "arrivals_in_scope": 10621733,
+  "units_allocated": 10240938,
+  "units_against_need_tiers": 7401359,
+  "surplus_units_pro_rata_forecast": 2839579,
+  "hub_reserve_unallocated": 380795,
+  "expedite_units_used": {},
+  "expedite_cost_usd": 0.0,
+  "solver": "SciPy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+  "checks": {
+   "supply_respected": true,
+   "bounds_respected": true,
+   "quote_caps_respected": true
+  }
+ },
+ "tier_need_units_all_site_items": {
+  "n1": 17,
+  "n2": 116770,
+  "n3": 10338043,
+  "n4": 21726003
+ },
+ "metrics": [
+  {
+   "policy": "proposed_lp",
+   "units_allocated": 10240938,
+   "p1_due": 69,
+   "p1_covered": 69,
+   "firm_due": 493723,
+   "firm_covered": 416794,
+   "firm_fill": 0.8441859099130484,
+   "firm_short_site_items": 2762,
+   "firm_short_sites": 1314,
+   "req_thru_1102": 24322551,
+   "req_covered": 17217728,
+   "req_fill": 0.7078915365415412,
+   "frame_sensor_req": 6095697,
+   "frame_sensor_req_covered": 5231205,
+   "frame_sensor_req_fill": 0.8581799587479496,
+   "frame_sensor_firm_fill": 0.9304926548169792,
+   "frame_sensor_site_fill_p10": 0.6185217380496839,
+   "frame_sensor_site_fill_min": 0.4587588373919874,
+   "frame_sensor_sites_below_80pct": 783
+  },
+  {
+   "policy": "current_rule_REL_v3_prorated",
+   "units_allocated": 10272688,
+   "p1_due": 69,
+   "p1_covered": 69,
+   "firm_due": 493723,
+   "firm_covered": 414660,
+   "firm_fill": 0.839863648240005,
+   "firm_short_site_items": 2888,
+   "firm_short_sites": 1339,
+   "req_thru_1102": 24322551,
+   "req_covered": 16804069,
+   "req_fill": 0.6908843155473289,
+   "frame_sensor_req": 6095697,
+   "frame_sensor_req_covered": 5030197,
+   "frame_sensor_req_fill": 0.8252045664343225,
+   "frame_sensor_firm_fill": 0.9259556854151448,
+   "frame_sensor_site_fill_p10": 0.6085626717395899,
+   "frame_sensor_site_fill_min": 0.4519507724535219,
+   "frame_sensor_sites_below_80pct": 788
+  }
+ ],
+ "by_family_units": {
+  "CABLE": 787791,
+  "CTRL": 813602,
+  "DRIVE": 777528,
+  "FRAME": 2737258,
+  "HUB": 796539,
+  "MOUNT": 818312,
+  "PANEL": 802459,
+  "SENSOR": 2707449
+ },
+ "arrivals_by_family": {
+  "CABLE": 814507,
+  "CTRL": 841316,
+  "DRIVE": 808342,
+  "FRAME": 2836719,
+  "HUB": 821986,
+  "MOUNT": 849265,
+  "PANEL": 835282,
+  "SENSOR": 2814316
+ },
+ "reserve_by_family": {
+  "CABLE": 26716,
+  "CTRL": 27714,
+  "DRIVE": 30814,
+  "FRAME": 99461,
+  "HUB": 25447,
+  "MOUNT": 30953,
+  "PANEL": 32823,
+  "SENSOR": 106867
+ }
+}

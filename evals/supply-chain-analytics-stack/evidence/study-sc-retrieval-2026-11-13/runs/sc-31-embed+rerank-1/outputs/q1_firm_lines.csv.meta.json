@@ -1,0 +1,5 @@
+{
+  "file": "q1_firm_lines.csv",
+  "rows": 11550,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

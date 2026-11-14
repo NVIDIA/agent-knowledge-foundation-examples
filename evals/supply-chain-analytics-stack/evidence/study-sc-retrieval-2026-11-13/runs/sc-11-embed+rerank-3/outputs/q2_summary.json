@@ -1,0 +1,190 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_status_table": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status": "REL",
+    "created": "2026-10-23T16:30",
+    "why": "SOP-114: current plan = highest version with status REL; plan 3 v4 is WIP (draft), plan 1 v2 is ARC"
+  },
+  "plan_lines": 102346,
+  "plan_units": 13211672,
+  "plan_sites": 2000,
+  "plan_items": 2998,
+  "rule": {
+    "plan_total_equals_original_asn_share": 1.0,
+    "plan_hub_items": 29736,
+    "in_window_hub_items": 30803,
+    "in_window_hub_items_without_plan_lines": 1067,
+    "units_in_window_without_plan_lines": 369650,
+    "max_abs_deviation_from_equal_split": 0.9166666666666643,
+    "inferred_rule": "equal split of the original ASN quantity across the hub's stocking sites (largest remainder), independent of orders, stock or forecast",
+    "rule_replay_exact_match_share": 1.0
+  },
+  "coverage_as_written": {
+    "firm_due_units": 489627,
+    "covered_units": 410629,
+    "short_units": 78998,
+    "coverage": 0.8387,
+    "site_items_with_firm_due": 11224,
+    "site_items_short": 2860,
+    "sites_short": 1367,
+    "stock_only_coverage": 0.7589,
+    "allocated_units_total": 13211672,
+    "allocated_to_site_items_without_firm_need": 13027686,
+    "by_family": [
+      {
+        "family_cd": "CABLE",
+        "firm_due": 59358,
+        "covered": 47537,
+        "short": 11821,
+        "coverage": 0.8009
+      },
+      {
+        "family_cd": "CTRL",
+        "firm_due": 62003,
+        "covered": 49990,
+        "short": 12013,
+        "coverage": 0.8063
+      },
+      {
+        "family_cd": "DRIVE",
+        "firm_due": 61037,
+        "covered": 49141,
+        "short": 11896,
+        "coverage": 0.8051
+      },
+      {
+        "family_cd": "FRAME",
+        "firm_due": 61749,
+        "covered": 57323,
+        "short": 4426,
+        "coverage": 0.9283
+      },
+      {
+        "family_cd": "HUB",
+        "firm_due": 63210,
+        "covered": 50634,
+        "short": 12576,
+        "coverage": 0.801
+      },
+      {
+        "family_cd": "MOUNT",
+        "firm_due": 60203,
+        "covered": 50020,
+        "short": 10183,
+        "coverage": 0.8309
+      },
+      {
+        "family_cd": "PANEL",
+        "firm_due": 58011,
+        "covered": 46440,
+        "short": 11571,
+        "coverage": 0.8005
+      },
+      {
+        "family_cd": "SENSOR",
+        "firm_due": 64056,
+        "covered": 59544,
+        "short": 4512,
+        "coverage": 0.9296
+      }
+    ]
+  },
+  "coverage_rule_on_governing_arrivals": {
+    "firm_due_units": 489627,
+    "covered_units": 410088,
+    "short_units": 79539,
+    "coverage": 0.8376,
+    "site_items_with_firm_due": 11224,
+    "site_items_short": 2901,
+    "sites_short": 1379,
+    "stock_only_coverage": 0.7589,
+    "allocated_units_total": 10177502,
+    "allocated_to_site_items_without_firm_need": 10036415,
+    "by_family": [
+      {
+        "family_cd": "CABLE",
+        "firm_due": 59358,
+        "covered": 47537,
+        "short": 11821,
+        "coverage": 0.8009
+      },
+      {
+        "family_cd": "CTRL",
+        "firm_due": 62003,
+        "covered": 49990,
+        "short": 12013,
+        "coverage": 0.8063
+      },
+      {
+        "family_cd": "DRIVE",
+        "firm_due": 61037,
+        "covered": 49141,
+        "short": 11896,
+        "coverage": 0.8051
+      },
+      {
+        "family_cd": "FRAME",
+        "firm_due": 61749,
+        "covered": 57047,
+        "short": 4702,
+        "coverage": 0.9239
+      },
+      {
+        "family_cd": "HUB",
+        "firm_due": 63210,
+        "covered": 50634,
+        "short": 12576,
+        "coverage": 0.801
+      },
+      {
+        "family_cd": "MOUNT",
+        "firm_due": 60203,
+        "covered": 50020,
+        "short": 10183,
+        "coverage": 0.8309
+      },
+      {
+        "family_cd": "PANEL",
+        "firm_due": 58011,
+        "covered": 46440,
+        "short": 11571,
+        "coverage": 0.8005
+      },
+      {
+        "family_cd": "SENSOR",
+        "firm_due": 64056,
+        "covered": 59279,
+        "short": 4777,
+        "coverage": 0.9254
+      }
+    ]
+  },
+  "plan_units_not_arriving": 3034170,
+  "other_plans_units": {
+    "1": 11877109,
+    "2": 13211672,
+    "3": 14519524
+  }
+}

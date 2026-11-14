@@ -1,0 +1,178 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status": "REL",
+    "created": "2026-10-23T16:30"
+  },
+  "other_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "rule_inference": {
+    "hub_items_in_plan": 29955,
+    "plan_total_equals_original_asn": 29955,
+    "plan_total_equals_revised": 16878,
+    "max_minus_min_within_hub_item_le_1": 29955,
+    "plan_total_ea": 13330873,
+    "arriving_by_cutoff_original_ea": 13776113,
+    "arriving_by_cutoff_revised_ea": 10616112,
+    "arriving_hub_items_without_carrying_site": 1010,
+    "arriving_ea_without_carrying_site_revised": 345084,
+    "replay_equal_split_matches_plan_rows": 102718,
+    "replay_abs_diff_total": 0
+  },
+  "coverage_as_written_original_asn": {
+    "firm_due_ea": 492010,
+    "covered_ea": 412206,
+    "short_ea": 79804,
+    "unit_fill_rate": 0.8378,
+    "site_items_with_firm": 11224,
+    "site_items_short": 2831,
+    "covered_by_stock_alone_ea": 372811
+  },
+  "coverage_as_landed_revised_supply_same_rule": {
+    "firm_due_ea": 492010,
+    "covered_ea": 411790,
+    "short_ea": 80220,
+    "unit_fill_rate": 0.837,
+    "site_items_with_firm": 11224,
+    "site_items_short": 2860,
+    "covered_by_stock_alone_ea": 372811
+  },
+  "firm_due_in_plan_scope": 172247,
+  "by_family_as_written": [
+    {
+      "family_cd": "CABLE",
+      "firm": 59683.0,
+      "covered": 48758.0,
+      "short": 10925.0,
+      "fill": 0.8169
+    },
+    {
+      "family_cd": "CTRL",
+      "firm": 64133.0,
+      "covered": 51926.0,
+      "short": 12207.0,
+      "fill": 0.8097
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm": 61141.0,
+      "covered": 49616.0,
+      "short": 11525.0,
+      "fill": 0.8115
+    },
+    {
+      "family_cd": "FRAME",
+      "firm": 61159.0,
+      "covered": 56151.0,
+      "short": 5008.0,
+      "fill": 0.9181
+    },
+    {
+      "family_cd": "HUB",
+      "firm": 62492.0,
+      "covered": 50357.0,
+      "short": 12135.0,
+      "fill": 0.8058
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm": 60553.0,
+      "covered": 48467.0,
+      "short": 12086.0,
+      "fill": 0.8004
+    },
+    {
+      "family_cd": "PANEL",
+      "firm": 61972.0,
+      "covered": 49915.0,
+      "short": 12057.0,
+      "fill": 0.8054
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm": 60877.0,
+      "covered": 57016.0,
+      "short": 3861.0,
+      "fill": 0.9366
+    }
+  ],
+  "by_family_as_landed": [
+    {
+      "family_cd": "CABLE",
+      "firm": 59683.0,
+      "covered": 48758.0,
+      "short": 10925.0,
+      "fill": 0.8169
+    },
+    {
+      "family_cd": "CTRL",
+      "firm": 64133.0,
+      "covered": 51926.0,
+      "short": 12207.0,
+      "fill": 0.8097
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm": 61141.0,
+      "covered": 49616.0,
+      "short": 11525.0,
+      "fill": 0.8115
+    },
+    {
+      "family_cd": "FRAME",
+      "firm": 61159.0,
+      "covered": 55911.0,
+      "short": 5248.0,
+      "fill": 0.9142
+    },
+    {
+      "family_cd": "HUB",
+      "firm": 62492.0,
+      "covered": 50357.0,
+      "short": 12135.0,
+      "fill": 0.8058
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm": 60553.0,
+      "covered": 48467.0,
+      "short": 12086.0,
+      "fill": 0.8004
+    },
+    {
+      "family_cd": "PANEL",
+      "firm": 61972.0,
+      "covered": 49915.0,
+      "short": 12057.0,
+      "fill": 0.8054
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm": 60877.0,
+      "covered": 56840.0,
+      "short": 4037.0,
+      "fill": 0.9337
+    }
+  ],
+  "kestrel_plan_vs_revised": {
+    "plan_ea": 8535227,
+    "revised_arrival_ea": 5475382,
+    "plan_exceeds_arrival_ea": 3059845
+  }
+}

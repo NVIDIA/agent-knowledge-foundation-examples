@@ -1,0 +1,161 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "graph": {
+    "library": "networkx 3.6.1, CPU control for cuGraph",
+    "directed": true,
+    "nodes": 2247,
+    "edges": 16048,
+    "kestrel_hub_family_nodes": 60,
+    "kestrel_single_source_hub_family_nodes": 60,
+    "sites_reachable_from_kestrel": 2000
+  },
+  "totals": {
+    "firm_priority": 48852.0,
+    "firm_other": 435549.0,
+    "usable_ea": 17586928.0,
+    "qty_alloc": 13343513.0,
+    "alloc_rel_scaled": 10299516.0,
+    "short_after_cut": 76856.0,
+    "cut_loss": 436.0,
+    "no_hub_supply": 74589.0,
+    "plan_misallocation": 1831.0,
+    "base_fcst_wk1": 27028108.0,
+    "fcst_gap_as_written": 8905779.0,
+    "fcst_gap_after_cut": 9114761.0
+  },
+  "sites_short_after_cut": 1317,
+  "sites_with_priority_short": 197,
+  "site_items_with_cut_loss": 33,
+  "kestrel_dependence_planned_inbound": {
+    "count": 2000.0,
+    "mean": 0.5364178905110476,
+    "std": 0.246266861766018,
+    "min": 0.02459016393442623,
+    "25%": 0.2704989688771509,
+    "50%": 0.6623753551185715,
+    "75%": 0.7429243419942781,
+    "max": 0.8892988929889298
+  },
+  "kestrel_dependence_firm_due": {
+    "count": 2000.0,
+    "mean": 0.23250762965236083,
+    "std": 0.2442129452210779,
+    "min": 0.0,
+    "25%": 0.0,
+    "50%": 0.18687998748239712,
+    "75%": 0.36814679036360914,
+    "max": 1.0
+  },
+  "top_sites": [
+    {
+      "site_id": 1730,
+      "hub_cd": "HUB-SE-20",
+      "firm": 1450.0,
+      "short_after_cut": 431.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 390.0,
+      "plan_misallocation": 41.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.1172069825436409
+    },
+    {
+      "site_id": 531,
+      "hub_cd": "HUB-MW-21",
+      "firm": 1245.0,
+      "short_after_cut": 429.0,
+      "priority_short_after_cut": 121.0,
+      "no_hub_supply": 422.0,
+      "plan_misallocation": 7.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.21739130434782608
+    },
+    {
+      "site_id": 960,
+      "hub_cd": "HUB-CE-30",
+      "firm": 605.0,
+      "short_after_cut": 309.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 309.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.10153396639883126
+    },
+    {
+      "site_id": 1347,
+      "hub_cd": "HUB-MW-27",
+      "firm": 656.0,
+      "short_after_cut": 296.0,
+      "priority_short_after_cut": 179.0,
+      "no_hub_supply": 223.0,
+      "plan_misallocation": 73.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.19014669249930805
+    },
+    {
+      "site_id": 1493,
+      "hub_cd": "HUB-NW-23",
+      "firm": 680.0,
+      "short_after_cut": 263.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 263.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.3533935138749582
+    },
+    {
+      "site_id": 352,
+      "hub_cd": "HUB-SW-22",
+      "firm": 941.0,
+      "short_after_cut": 259.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 259.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.1377551020408163
+    },
+    {
+      "site_id": 1828,
+      "hub_cd": "HUB-SW-28",
+      "firm": 498.0,
+      "short_after_cut": 231.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 231.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.2957306490801805
+    },
+    {
+      "site_id": 446,
+      "hub_cd": "HUB-SE-26",
+      "firm": 493.0,
+      "short_after_cut": 228.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 228.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.26174496644295303
+    },
+    {
+      "site_id": 839,
+      "hub_cd": "HUB-NW-29",
+      "firm": 642.0,
+      "short_after_cut": 228.0,
+      "priority_short_after_cut": 15.0,
+      "no_hub_supply": 228.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.20943837753510142
+    },
+    {
+      "site_id": 894,
+      "hub_cd": "HUB-CE-24",
+      "firm": 640.0,
+      "short_after_cut": 228.0,
+      "priority_short_after_cut": 0.0,
+      "no_hub_supply": 228.0,
+      "plan_misallocation": 0.0,
+      "cut_loss": 0.0,
+      "kestrel_share_of_planned_inbound": 0.13027387120651368
+    }
+  ]
+}

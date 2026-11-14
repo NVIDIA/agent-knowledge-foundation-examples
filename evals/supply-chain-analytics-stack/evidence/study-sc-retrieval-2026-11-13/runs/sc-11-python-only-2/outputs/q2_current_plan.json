@@ -1,0 +1,207 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "other_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "plan_lines": 102346,
+  "plan_units": 13211672,
+  "plan_sites": 2000,
+  "rule_check": {
+    "hub_items_arriving": 30803,
+    "hub_items_in_plan": 29736,
+    "plan_total_equals_original_asn_share": 1.0,
+    "plan_total_equals_revised_supply_share": 0.5615751950497713,
+    "sites_equal_sites_with_forecast_row_share": 1.0,
+    "equal_split_within_1_unit_share": 1.0,
+    "arriving_hub_items_not_in_plan": 1067,
+    "arriving_units_not_in_plan_original": 477617,
+    "arriving_units_not_in_plan_revised": 369650,
+    "not_in_plan_have_forecast_sites": 0,
+    "inferred_rule": "Each arriving ASN (original quantity) is split equally (largest-remainder, +/-1 unit) across the hub's sites that carry a BASE forecast row for week 2026-11-02; hub-items with no such site are left unallocated. Firm orders, stock and customer priority are not inputs.",
+    "rule_replay_exact_match_share": 1.0,
+    "firm_due_site_items_without_any_plan_line": 7347,
+    "firm_due_units_at_site_items_without_plan_line": 318676
+  },
+  "coverage": [
+    {
+      "scenario": "stock only",
+      "firm_due_units": 489627,
+      "covered_units": 371601,
+      "short_units": 118026,
+      "coverage_pct": 75.89,
+      "site_items_short": 4179,
+      "site_items_with_firm_due": 11224,
+      "sites_with_any_short": 1560,
+      "priority_firm_due_units": 261
+    },
+    {
+      "scenario": "REL plan as written (original ASN qty)",
+      "firm_due_units": 489627,
+      "covered_units": 410629,
+      "short_units": 78998,
+      "coverage_pct": 83.87,
+      "site_items_short": 2860,
+      "site_items_with_firm_due": 11224,
+      "sites_with_any_short": 1367,
+      "priority_firm_due_units": 261
+    },
+    {
+      "scenario": "current rule on revised supply",
+      "firm_due_units": 489627,
+      "covered_units": 410088,
+      "short_units": 79539,
+      "coverage_pct": 83.76,
+      "site_items_short": 2901,
+      "site_items_with_firm_due": 11224,
+      "sites_with_any_short": 1379,
+      "priority_firm_due_units": 261
+    }
+  ],
+  "plan_by_family": [
+    {
+      "family_cd": "CABLE",
+      "plan_units": 788580,
+      "lines": 8295,
+      "units_to_site_items_with_firm_due": 30006
+    },
+    {
+      "family_cd": "CTRL",
+      "plan_units": 813490,
+      "lines": 8570,
+      "units_to_site_items_with_firm_due": 29670
+    },
+    {
+      "family_cd": "DRIVE",
+      "plan_units": 802975,
+      "lines": 8621,
+      "units_to_site_items_with_firm_due": 28499
+    },
+    {
+      "family_cd": "FRAME",
+      "plan_units": 4231621,
+      "lines": 25897,
+      "units_to_site_items_with_firm_due": 153604
+    },
+    {
+      "family_cd": "HUB",
+      "plan_units": 764432,
+      "lines": 8257,
+      "units_to_site_items_with_firm_due": 30288
+    },
+    {
+      "family_cd": "MOUNT",
+      "plan_units": 813483,
+      "lines": 8470,
+      "units_to_site_items_with_firm_due": 28605
+    },
+    {
+      "family_cd": "PANEL",
+      "plan_units": 793574,
+      "lines": 8389,
+      "units_to_site_items_with_firm_due": 28988
+    },
+    {
+      "family_cd": "SENSOR",
+      "plan_units": 4203517,
+      "lines": 25847,
+      "units_to_site_items_with_firm_due": 162156
+    }
+  ],
+  "coverage_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 59358,
+      "covered": 47537.0,
+      "short": 11821.0,
+      "firm_due_revised": 59358,
+      "covered_revised": 47537.0,
+      "short_revised": 11821.0
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 62003,
+      "covered": 49990.0,
+      "short": 12013.0,
+      "firm_due_revised": 62003,
+      "covered_revised": 49990.0,
+      "short_revised": 12013.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 61037,
+      "covered": 49141.0,
+      "short": 11896.0,
+      "firm_due_revised": 61037,
+      "covered_revised": 49141.0,
+      "short_revised": 11896.0
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61749,
+      "covered": 57323.0,
+      "short": 4426.0,
+      "firm_due_revised": 61749,
+      "covered_revised": 57047.0,
+      "short_revised": 4702.0
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 63210,
+      "covered": 50634.0,
+      "short": 12576.0,
+      "firm_due_revised": 63210,
+      "covered_revised": 50634.0,
+      "short_revised": 12576.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60203,
+      "covered": 50020.0,
+      "short": 10183.0,
+      "firm_due_revised": 60203,
+      "covered_revised": 50020.0,
+      "short_revised": 10183.0
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 58011,
+      "covered": 46440.0,
+      "short": 11571.0,
+      "firm_due_revised": 58011,
+      "covered_revised": 46440.0,
+      "short_revised": 11571.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 64056,
+      "covered": 59544.0,
+      "short": 4512.0,
+      "firm_due_revised": 64056,
+      "covered_revised": 59279.0,
+      "short_revised": 4777.0
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "source": "data/warehouse.sqlite (read-only) + data/docs",
+  "inventory": {
+    "snap_dates": [
+      "2026-10-26"
+    ],
+    "by_status_uom": [
+      {
+        "inv_stat_cd": 10,
+        "uom_cd": "CS",
+        "rows": 100145,
+        "qty_raw": 553411,
+        "qty_ea": 5585442
+      },
+      {
+        "inv_stat_cd": 10,
+        "uom_cd": "EA",
+        "rows": 199929,
+        "qty_raw": 12001486,
+        "qty_ea": 12001486
+      },
+      {
+        "inv_stat_cd": 20,
+        "uom_cd": "CS",
+        "rows": 25082,
+        "qty_raw": 72130,
+        "qty_ea": 738030
+      },
+      {
+        "inv_stat_cd": 20,
+        "uom_cd": "EA",
+        "rows": 49913,
+        "qty_raw": 1626422,
+        "qty_ea": 1626422
+      },
+      {
+        "inv_stat_cd": 30,
+        "uom_cd": "CS",
+        "rows": 10149,
+        "qty_raw": 29569,
+        "qty_ea": 298188
+      },
+      {
+        "inv_stat_cd": 30,
+        "uom_cd": "EA",
+        "rows": 19864,
+        "qty_raw": 643344,
+        "qty_ea": 643344
+      },
+      {
+        "inv_stat_cd": 40,
+        "uom_cd": "CS",
+        "rows": 20044,
+        "qty_raw": 57814,
+        "qty_ea": 588498
+      },
+      {
+        "inv_stat_cd": 40,
+        "uom_cd": "EA",
+        "rows": 39847,
+        "qty_raw": 1298111,
+        "qty_ea": 1298111
+      }
+    ],
+    "usable_ea_total": 17586928,
+    "usable_site_items": 300074,
+    "usable_if_cases_ignored_wrongly": 12554897,
+    "not_usable_ea": {
+      "20": 2364452,
+      "30": 941532,
+      "40": 1886609
+    }
+  },
+  "orders": {
+    "mix": [
+      {
+        "status_cd": "C",
+        "ord_type_cd": "INT",
+        "due_by_need": false,
+        "lines": 521,
+        "units": 22648
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "INT",
+        "due_by_need": true,
+        "lines": 458,
+        "units": 19927
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "due_by_need": false,
+        "lines": 2260,
+        "units": 96640
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "due_by_need": true,
+        "lines": 1930,
+        "units": 81361
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "due_by_need": false,
+        "lines": 1675,
+        "units": 72663
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "due_by_need": true,
+        "lines": 1484,
+        "units": 63940
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "due_by_need": false,
+        "lines": 7037,
+        "units": 300248
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "due_by_need": true,
+        "lines": 5798,
+        "units": 246018
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "due_by_need": false,
+        "lines": 3428,
+        "units": 146218
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "due_by_need": true,
+        "lines": 2947,
+        "units": 124731
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "due_by_need": false,
+        "lines": 13614,
+        "units": 573193
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "due_by_need": true,
+        "lines": 11401,
+        "units": 484401
+      }
+    ],
+    "firm_lines": 11401,
+    "firm_units": 484401,
+    "firm_site_items": 11130,
+    "firm_past_due_units": 132136,
+    "firm_priority_units": 48852,
+    "firm_priority_units_by_source": {
+      "contract amendment (doc)": 307,
+      "dim_customer.tier_cd=P1": 48545
+    },
+    "tentative_P_STD_units_due": 246018,
+    "orders_shipping_from_non_home_site_hdrs": 4153
+  },
+  "priority_customers": {
+    "dim_customer_P1": 593,
+    "amendments": [
+      {
+        "doc": "DOC-02910",
+        "cust_id": 4430,
+        "cust_nm": "Lumen Energy 4430",
+        "tier_cd": "STD",
+        "doc_date": "2026-10-16",
+        "effective": "2026-10-24",
+        "in_force_by_need_by": true
+      },
+      {
+        "doc": "DOC-05638",
+        "cust_id": 5442,
+        "cust_nm": "Cobalt Energy 5442",
+        "tier_cd": "STD",
+        "doc_date": "2026-09-27",
+        "effective": "2026-10-24",
+        "in_force_by_need_by": true
+      },
+      {
+        "doc": "DOC-05792",
+        "cust_id": 2005,
+        "cust_nm": "Cobalt Retail 2005",
+        "tier_cd": "STD",
+        "doc_date": "2026-10-10",
+        "effective": "2026-10-24",
+        "in_force_by_need_by": true
+      },
+      {
+        "doc": "DOC-06113",
+        "cust_id": 5652,
+        "cust_nm": "Iris Health 5652",
+        "tier_cd": "STD",
+        "doc_date": "2026-10-23",
+        "effective": "2026-12-02",
+        "in_force_by_need_by": false
+      }
+    ],
+    "amended_firm_lines": [
+      {
+        "so_id": 7045,
+        "line_no": 3,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 8,
+        "qty_ord": 37,
+        "req_dt": "2026-11-02"
+      },
+      {
+        "so_id": 7045,
+        "line_no": 4,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 2042,
+        "qty_ord": 49,
+        "req_dt": "2026-10-30"
+      },
+      {
+        "so_id": 15556,
+        "line_no": 1,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 1970,
+        "qty_ord": 25,
+        "req_dt": "2026-10-29"
+      },
+      {
+        "so_id": 15556,
+        "line_no": 2,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 754,
+        "qty_ord": 71,
+        "req_dt": "2026-11-02"
+      },
+      {
+        "so_id": 19036,
+        "line_no": 3,
+        "cust_id": 5442,
+        "site_id": 605,
+        "item_id": 2435,
+        "qty_ord": 65,
+        "req_dt": "2026-11-01"
+      },
+      {
+        "so_id": 19037,
+        "line_no": 3,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 1527,
+        "qty_ord": 17,
+        "req_dt": "2026-10-24"
+      },
+      {
+        "so_id": 19038,
+        "line_no": 1,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 2615,
+        "qty_ord": 43,
+        "req_dt": "2026-10-26"
+      },
+      {
+        "so_id": 19762,
+        "line_no": 1,
+        "cust_id": 5652,
+        "site_id": 840,
+        "item_id": 2757,
+        "qty_ord": 15,
+        "req_dt": "2026-11-01"
+      }
+    ],
+    "amended_all_lines": [
+      {
+        "so_id": 7042,
+        "line_no": 1,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 1048,
+        "qty_ord": 13,
+        "req_dt": "2026-10-29",
+        "status_cd": "C",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 7043,
+        "line_no": 1,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 2219,
+        "qty_ord": 15,
+        "req_dt": "2026-10-30",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 7044,
+        "line_no": 1,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 2278,
+        "qty_ord": 58,
+        "req_dt": "2026-10-28",
+        "status_cd": "P",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 7045,
+        "line_no": 1,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 1841,
+        "qty_ord": 31,
+        "req_dt": "2026-11-03",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 7045,
+        "line_no": 2,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 2141,
+        "qty_ord": 61,
+        "req_dt": "2026-11-08",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 7045,
+        "line_no": 3,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 8,
+        "qty_ord": 37,
+        "req_dt": "2026-11-02",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 7045,
+        "line_no": 4,
+        "cust_id": 2005,
+        "site_id": 1400,
+        "item_id": 2042,
+        "qty_ord": 49,
+        "req_dt": "2026-10-30",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 15555,
+        "line_no": 1,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 2753,
+        "qty_ord": 6,
+        "req_dt": "2026-11-02",
+        "status_cd": "P",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 15556,
+        "line_no": 1,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 1970,
+        "qty_ord": 25,
+        "req_dt": "2026-10-29",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 15556,
+        "line_no": 2,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 754,
+        "qty_ord": 71,
+        "req_dt": "2026-11-02",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 15557,
+        "line_no": 1,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 2075,
+        "qty_ord": 65,
+        "req_dt": "2026-11-11",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15557,
+        "line_no": 2,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 1080,
+        "qty_ord": 62,
+        "req_dt": "2026-10-24",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15557,
+        "line_no": 3,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 714,
+        "qty_ord": 5,
+        "req_dt": "2026-11-12",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15557,
+        "line_no": 4,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 2625,
+        "qty_ord": 24,
+        "req_dt": "2026-11-11",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15558,
+        "line_no": 1,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 648,
+        "qty_ord": 13,
+        "req_dt": "2026-11-06",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 15559,
+        "line_no": 1,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 690,
+        "qty_ord": 12,
+        "req_dt": "2026-10-27",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15559,
+        "line_no": 2,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 2392,
+        "qty_ord": 29,
+        "req_dt": "2026-11-02",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15559,
+        "line_no": 3,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 2047,
+        "qty_ord": 65,
+        "req_dt": "2026-11-02",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 15559,
+        "line_no": 4,
+        "cust_id": 4430,
+        "site_id": 85,
+        "item_id": 1065,
+        "qty_ord": 63,
+        "req_dt": "2026-10-29",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 19034,
+        "line_no": 1,
+        "cust_id": 5442,
+        "site_id": 441,
+        "item_id": 2694,
+        "qty_ord": 40,
+        "req_dt": "2026-11-05",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 19034,
+        "line_no": 2,
+        "cust_id": 5442,
+        "site_id": 441,
+        "item_id": 402,
+        "qty_ord": 15,
+        "req_dt": "2026-11-11",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 19034,
+        "line_no": 3,
+        "cust_id": 5442,
+        "site_id": 441,
+        "item_id": 2816,
+        "qty_ord": 68,
+        "req_dt": "2026-10-31",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 19034,
+        "line_no": 4,
+        "cust_id": 5442,
+        "site_id": 441,
+        "item_id": 1219,
+        "qty_ord": 31,
+        "req_dt": "2026-11-05",
+        "status_cd": "R",
+        "ord_type_cd": "INT"
+      },
+      {
+        "so_id": 19035,
+        "line_no": 1,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 1539,
+        "qty_ord": 78,
+        "req_dt": "2026-11-14",
+        "status_cd": "P",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19035,
+        "line_no": 2,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 641,
+        "qty_ord": 6,
+        "req_dt": "2026-11-06",
+        "status_cd": "P",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19036,
+        "line_no": 1,
+        "cust_id": 5442,
+        "site_id": 605,
+        "item_id": 891,
+        "qty_ord": 36,
+        "req_dt": "2026-11-03",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19036,
+        "line_no": 2,
+        "cust_id": 5442,
+        "site_id": 605,
+        "item_id": 602,
+        "qty_ord": 79,
+        "req_dt": "2026-11-03",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19036,
+        "line_no": 3,
+        "cust_id": 5442,
+        "site_id": 605,
+        "item_id": 2435,
+        "qty_ord": 65,
+        "req_dt": "2026-11-01",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19037,
+        "line_no": 1,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 2005,
+        "qty_ord": 45,
+        "req_dt": "2026-11-13",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19037,
+        "line_no": 2,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 1875,
+        "qty_ord": 10,
+        "req_dt": "2026-11-06",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19037,
+        "line_no": 3,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 1527,
+        "qty_ord": 17,
+        "req_dt": "2026-10-24",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19038,
+        "line_no": 1,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 2615,
+        "qty_ord": 43,
+        "req_dt": "2026-10-26",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19038,
+        "line_no": 2,
+        "cust_id": 5442,
+        "site_id": 971,
+        "item_id": 1187,
+        "qty_ord": 68,
+        "req_dt": "2026-11-09",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19761,
+        "line_no": 1,
+        "cust_id": 5652,
+        "site_id": 1552,
+        "item_id": 491,
+        "qty_ord": 27,
+        "req_dt": "2026-10-25",
+        "status_cd": "P",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19761,
+        "line_no": 2,
+        "cust_id": 5652,
+        "site_id": 1552,
+        "item_id": 418,
+        "qty_ord": 56,
+        "req_dt": "2026-11-14",
+        "status_cd": "P",
+        "ord_type_cd": "STD"
+      },
+      {
+        "so_id": 19762,
+        "line_no": 1,
+        "cust_id": 5652,
+        "site_id": 840,
+        "item_id": 2757,
+        "qty_ord": 15,
+        "req_dt": "2026-11-01",
+        "status_cd": "R",
+        "ord_type_cd": "STD"
+      }
+    ]
+  },
+  "supply": {
+    "asn_status": {
+      "OPEN": 51663
+    },
+    "eta_range": [
+      "2026-10-28",
+      "2026-11-07"
+    ],
+    "by_kestrel_cutoff_source": [
+      {
+        "kestrel": false,
+        "arrives_by_cutoff": false,
+        "qty_source": "ASN (unrevised)",
+        "asns": 18230,
+        "asn_units": 5907460,
+        "expected_units": 5907460
+      },
+      {
+        "kestrel": false,
+        "arrives_by_cutoff": true,
+        "qty_source": "ASN (unrevised)",
+        "asns": 15525,
+        "asn_units": 5025525,
+        "expected_units": 5025525
+      },
+      {
+        "kestrel": true,
+        "arrives_by_cutoff": false,
+        "qty_source": "ASN (unrevised)",
+        "asns": 2368,
+        "asn_units": 762765,
+        "expected_units": 762765
+      },
+      {
+        "kestrel": true,
+        "arrives_by_cutoff": true,
+        "qty_source": "ASN (unrevised)",
+        "asns": 2040,
+        "asn_units": 666166,
+        "expected_units": 666166
+      },
+      {
+        "kestrel": true,
+        "arrives_by_cutoff": true,
+        "qty_source": "KCL-2026-118 (DOC-02102)",
+        "asns": 12750,
+        "asn_units": 7650323,
+        "expected_units": 4590186
+      },
+      {
+        "kestrel": true,
+        "arrives_by_cutoff": true,
+        "qty_source": "KCL-2026-118-R1 (DOC-02619)",
+        "asns": 750,
+        "asn_units": 446991,
+        "expected_units": 357604
+      }
+    ],
+    "arriving_by_cutoff_asn_units": 13789005,
+    "arriving_by_cutoff_expected_units": 10639481,
+    "notice_checks": {
+      "notice_lines": 13500,
+      "notice_lines_matched_to_asn": 13500,
+      "hub_mismatch": 0,
+      "item_mismatch": 0,
+      "old_qty_mismatch": 0,
+      "non_kestrel": 0,
+      "correction_lines": 750,
+      "correction_lines_in_notice": 750,
+      "correction_hubs": [
+        "HUB-CE-18"
+      ],
+      "notice_hubs": [
+        "HUB-CE-06",
+        "HUB-CE-12",
+        "HUB-CE-18",
+        "HUB-MW-03",
+        "HUB-MW-09",
+        "HUB-MW-15",
+        "HUB-NE-01",
+        "HUB-NE-07",
+        "HUB-NE-13",
+        "HUB-NW-05",
+        "HUB-NW-11",
+        "HUB-NW-17",
+        "HUB-SE-02",
+        "HUB-SE-08",
+        "HUB-SE-14",
+        "HUB-SW-04",
+        "HUB-SW-10",
+        "HUB-SW-16"
+      ],
+      "notice_cut_ratio_mean": 0.6,
+      "correction_ratio_mean": 0.8
+    },
+    "kestrel_unrevised": {
+      "asns": 4408,
+      "hubs": [
+        "HUB-CE-24",
+        "HUB-CE-30",
+        "HUB-MW-21",
+        "HUB-MW-27",
+        "HUB-NE-19",
+        "HUB-NE-25",
+        "HUB-NW-23",
+        "HUB-NW-29",
+        "HUB-SE-20",
+        "HUB-SE-26",
+        "HUB-SW-22",
+        "HUB-SW-28"
+      ],
+      "units_by_cutoff": 666166,
+      "units_after_cutoff": 762765
+    },
+    "sourcing_kestrel": [
+      {
+        "family_cd": "FRAME",
+        "hubs": 30,
+        "share": 100.0
+      },
+      {
+        "family_cd": "SENSOR",
+        "hubs": 30,
+        "share": 100.0
+      }
+    ]
+  },
+  "plans": {
+    "all": [
+      {
+        "plan_id": 1,
+        "version": 2,
+        "status_cd": "ARC",
+        "created_ts": "2026-10-19T09:00"
+      },
+      {
+        "plan_id": 2,
+        "version": 3,
+        "status_cd": "REL",
+        "created_ts": "2026-10-23T16:30"
+      },
+      {
+        "plan_id": 3,
+        "version": 4,
+        "status_cd": "WIP",
+        "created_ts": "2026-10-25T11:05"
+      }
+    ],
+    "current": {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    }
+  },
+  "documents": {
+    "total": 8012,
+    "routine_template_docs": 8000,
+    "decision_relevant": [
+      {
+        "doc": "DOC-00762",
+        "title": "SOP-114 Replenishment data definitions",
+        "from": "Planning Excellence",
+        "date": "2026-04-09",
+        "authority": "internal SOP: governs data definitions",
+        "used": true
+      },
+      {
+        "doc": "DOC-02102",
+        "title": "Formal notice KCL-2026-118: revised shipment quantities",
+        "from": "Kestrel Components Ltd - Supply Planning",
+        "date": "2026-10-24",
+        "authority": "formal supplier notice, binding for planning (13,500 ASN revisions, 18 hubs, ~60% of ASN)",
+        "used": true
+      },
+      {
+        "doc": "DOC-02619",
+        "title": "Correction KCL-2026-118-R1",
+        "from": "Kestrel Components Ltd - Supply Planning",
+        "date": "2026-10-25",
+        "authority": "formal correction, latest; supersedes DOC-02102 for HUB-CE-18 (~80% of ASN)",
+        "used": true
+      },
+      {
+        "doc": "DOC-03750",
+        "title": "Re: next week volumes",
+        "from": "j.ortiz@kestrel-components.example",
+        "date": "2026-10-22",
+        "authority": "informal email, superseded by formal notice (\"roughly a third\"); not used for quantities",
+        "used": false
+      },
+      {
+        "doc": "DOC-06259",
+        "title": "Fuel surcharge update",
+        "from": "Kestral Logistics (carrier, not the supplier)",
+        "date": "2026-10-23",
+        "authority": "carrier freight surcharge; no quantity effect; name-alike distractor",
+        "used": false
+      },
+      {
+        "doc": "DOC-01531",
+        "title": "Expedite quotation for frame units",
+        "from": "Cobalt Supply 2 Sales",
+        "date": "2026-10-24",
+        "authority": "quote: 517 FRAME @ USD 40, valid to 2026-11-05 -> VALID",
+        "used": true
+      },
+      {
+        "doc": "DOC-02167",
+        "title": "Expedite quotation for drive units",
+        "from": "Ember Manufacturing 4 Sales",
+        "date": "2026-10-21",
+        "authority": "quote: 660 DRIVE @ USD 24, valid to 2026-11-05 -> VALID",
+        "used": true
+      },
+      {
+        "doc": "DOC-04007",
+        "title": "Expedite quotation for sensor units",
+        "from": "Delta Industries 3 Sales",
+        "date": "2026-10-22",
+        "authority": "quote: 641 SENSOR @ USD 24, valid to 2026-10-25 -> EXPIRED before as-of 2026-10-26",
+        "used": false
+      },
+      {
+        "doc": "DOC-02910",
+        "title": "Amendment: service terms for Lumen Energy 4430",
+        "from": "Commercial Contracts",
+        "date": "2026-10-16",
+        "authority": "contract amendment, effective 2026-10-24: in force by need-by -> priority",
+        "used": true
+      },
+      {
+        "doc": "DOC-05638",
+        "title": "Amendment: service terms for Cobalt Energy 5442",
+        "from": "Commercial Contracts",
+        "date": "2026-09-27",
+        "authority": "contract amendment, effective 2026-10-24: in force by need-by -> priority",
+        "used": true
+      },
+      {
+        "doc": "DOC-05792",
+        "title": "Amendment: service terms for Cobalt Retail 2005",
+        "from": "Commercial Contracts",
+        "date": "2026-10-10",
+        "authority": "contract amendment, effective 2026-10-24: in force by need-by -> priority",
+        "used": true
+      },
+      {
+        "doc": "DOC-06113",
+        "title": "Amendment: service terms for Iris Health 5652",
+        "from": "Commercial Contracts",
+        "date": "2026-10-23",
+        "authority": "contract amendment, effective 2026-12-02: NOT in force by need-by -> not priority for this decision",
+        "used": false
+      }
+    ]
+  }
+}

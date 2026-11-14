@@ -1,0 +1,175 @@
+{
+ "backend": "numpy/pandas 2.3.3 + scikit-learn 1.7.2 Ridge, CPU control for cuDF/cuML",
+ "series": 299662,
+ "weeks": 104,
+ "history": [
+  "2024-10-28",
+  "2026-10-19"
+ ],
+ "missing_cells_filled_zero": 0,
+ "diff_autocorr_lag13": 1.0,
+ "diff_autocorr_lag26": 1.0,
+ "cycle_length_from_drops_weeks": [
+  13
+ ],
+ "cycle_start_weeks": [
+  "2025-01-27",
+  "2025-04-28",
+  "2025-07-28",
+  "2025-10-27",
+  "2026-01-26",
+  "2026-04-27",
+  "2026-07-27"
+ ],
+ "backtests": {
+  "2025-11-03": {
+   "origin": "2025-10-20",
+   "cycle_position": "week2_of_cycle",
+   "naive_last": {
+    "wape": 0.2098,
+    "agg_bias": 0.1587
+   },
+   "snaive13": {
+    "wape": 0.1719,
+    "agg_bias": -0.029
+   },
+   "snaive13_drift": {
+    "wape": 0.1755,
+    "agg_bias": -0.0001
+   },
+   "ridge": {
+    "wape": 0.1255,
+    "agg_bias": -0.0035
+   }
+  },
+  "2026-02-02": {
+   "origin": "2026-01-19",
+   "cycle_position": "week2_of_cycle",
+   "naive_last": {
+    "wape": 0.2034,
+    "agg_bias": 0.1533
+   },
+   "snaive13": {
+    "wape": 0.1665,
+    "agg_bias": -0.029
+   },
+   "snaive13_drift": {
+    "wape": 0.1698,
+    "agg_bias": -0.0006
+   },
+   "ridge": {
+    "wape": 0.1227,
+    "agg_bias": -0.0042
+   }
+  },
+  "2026-05-04": {
+   "origin": "2026-04-20",
+   "cycle_position": "week2_of_cycle",
+   "naive_last": {
+    "wape": 0.1977,
+    "agg_bias": 0.1492
+   },
+   "snaive13": {
+    "wape": 0.161,
+    "agg_bias": -0.0276
+   },
+   "snaive13_drift": {
+    "wape": 0.1646,
+    "agg_bias": 0.0004
+   },
+   "ridge": {
+    "wape": 0.1196,
+    "agg_bias": -0.0048
+   }
+  },
+  "2026-08-03": {
+   "origin": "2026-07-20",
+   "cycle_position": "week2_of_cycle",
+   "naive_last": {
+    "wape": 0.1918,
+    "agg_bias": 0.1446
+   },
+   "snaive13": {
+    "wape": 0.1569,
+    "agg_bias": -0.0274
+   },
+   "snaive13_drift": {
+    "wape": 0.16,
+    "agg_bias": 0.0001
+   },
+   "ridge": {
+    "wape": 0.1166,
+    "agg_bias": -0.0041
+   }
+  },
+  "2026-10-19": {
+   "origin": "2026-10-05",
+   "cycle_position": "mid_cycle",
+   "naive_last": {
+    "wape": 0.1293,
+    "agg_bias": -0.0263
+   },
+   "snaive13": {
+    "wape": 0.1339,
+    "agg_bias": -0.0231
+   },
+   "snaive13_drift": {
+    "wape": 0.1369,
+    "agg_bias": 0.0002
+   },
+   "ridge": {
+    "wape": 0.0931,
+    "agg_bias": 0.0065
+   }
+  },
+  "2026-09-14": {
+   "origin": "2026-08-31",
+   "cycle_position": "mid_cycle",
+   "naive_last": {
+    "wape": 0.1385,
+    "agg_bias": -0.0287
+   },
+   "snaive13": {
+    "wape": 0.1437,
+    "agg_bias": -0.0253
+   },
+   "snaive13_drift": {
+    "wape": 0.1468,
+    "agg_bias": -0.0002
+   },
+   "ridge": {
+    "wape": 0.1016,
+    "agg_bias": 0.0018
+   }
+  }
+ },
+ "mean_wape_week2_of_cycle": {
+  "naive_last": 0.2007,
+  "snaive13": 0.1641,
+  "snaive13_drift": 0.1675,
+  "ridge": 0.1211
+ },
+ "mean_wape_all_tests": {
+  "naive_last": 0.1784,
+  "snaive13": 0.1557,
+  "snaive13_drift": 0.1589,
+  "ridge": 0.1132
+ },
+ "chosen_method": "ridge",
+ "baseline": "naive_last",
+ "forecast_wk_2026-11-02_total": 22553378,
+ "vendor_BASE_wk_2026-11-02_total": 26976457,
+ "vendor_BASE_vs_ours": 0.1961,
+ "actual_2025-11-03_same_cycle_position_last_year": 20229480,
+ "interval": {
+  "p10_shift": -13.76,
+  "p90_shift": 13.83,
+  "note": "empirical additive residual quantiles from same-position backtests; row-level, aggregate coverage not established"
+ },
+ "key_check_forecast_vs_vendor": {
+  "both": 299662,
+  "left_only": 0,
+  "right_only": 0
+ },
+ "evidence_class": "model estimate (advisory), not firm demand"
+}

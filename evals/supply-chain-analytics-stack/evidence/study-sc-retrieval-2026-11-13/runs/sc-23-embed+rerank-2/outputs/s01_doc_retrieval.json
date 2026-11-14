@@ -1,0 +1,553 @@
+{
+  "backend": "NVIDIA embed nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 + rerank nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 via https://inference-api.nvidia.com/v1; parsing/reconciliation pandas 2.3.3, CPU control for cuDF",
+  "corpus_docs": 8012,
+  "embedded_chars_per_doc": 700,
+  "embed_cosine_topk": 40,
+  "retrieval": {
+    "supplier_notice": {
+      "query": "formal supplier notice revising advance shipment notice quantities due to outage",
+      "top": [
+        {
+          "doc": "DOC-04067",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank": -1.255,
+          "cosine": 0.6097,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-05188",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank": -2.399,
+          "cosine": 0.3694,
+          "embed_rank": 2
+        },
+        {
+          "doc": "DOC-00557",
+          "title": "Packaging Spec Change #3047",
+          "rerank": -3.497,
+          "cosine": 0.2252,
+          "embed_rank": 9
+        },
+        {
+          "doc": "DOC-00628",
+          "title": "Packaging Spec Change #3897",
+          "rerank": -3.506,
+          "cosine": 0.2158,
+          "embed_rank": 28
+        },
+        {
+          "doc": "DOC-03031",
+          "title": "Packaging Spec Change #1807",
+          "rerank": -3.523,
+          "cosine": 0.2161,
+          "embed_rank": 26
+        },
+        {
+          "doc": "DOC-07650",
+          "title": "Packaging Spec Change #1092",
+          "rerank": -3.529,
+          "cosine": 0.2234,
+          "embed_rank": 16
+        },
+        {
+          "doc": "DOC-05783",
+          "title": "Packaging Spec Change #1264",
+          "rerank": -3.532,
+          "cosine": 0.2196,
+          "embed_rank": 20
+        },
+        {
+          "doc": "DOC-07723",
+          "title": "Supplier Onboarding Checklist #7702",
+          "rerank": -3.543,
+          "cosine": 0.2123,
+          "embed_rank": 36
+        }
+      ]
+    },
+    "supplier_correction": {
+      "query": "correction to supplier notice, revised shipment quantities again",
+      "top": [
+        {
+          "doc": "DOC-05188",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank": -1.866,
+          "cosine": 0.4996,
+          "embed_rank": 2
+        },
+        {
+          "doc": "DOC-04067",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank": -2.233,
+          "cosine": 0.5361,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-00628",
+          "title": "Packaging Spec Change #3897",
+          "rerank": -3.256,
+          "cosine": 0.2269,
+          "embed_rank": 34
+        },
+        {
+          "doc": "DOC-07650",
+          "title": "Packaging Spec Change #1092",
+          "rerank": -3.269,
+          "cosine": 0.2383,
+          "embed_rank": 9
+        },
+        {
+          "doc": "DOC-03663",
+          "title": "Packaging Spec Change #6581",
+          "rerank": -3.295,
+          "cosine": 0.239,
+          "embed_rank": 7
+        },
+        {
+          "doc": "DOC-06999",
+          "title": "Supplier Onboarding Checklist #4719",
+          "rerank": -3.307,
+          "cosine": 0.2265,
+          "embed_rank": 36
+        },
+        {
+          "doc": "DOC-05002",
+          "title": "Supplier Onboarding Checklist #7515",
+          "rerank": -3.329,
+          "cosine": 0.229,
+          "embed_rank": 28
+        },
+        {
+          "doc": "DOC-03899",
+          "title": "Supplier Onboarding Checklist #7612",
+          "rerank": -3.331,
+          "cosine": 0.2294,
+          "embed_rank": 26
+        }
+      ]
+    },
+    "informal_supplier": {
+      "query": "informal email from supplier warning of shortage next week",
+      "top": [
+        {
+          "doc": "DOC-02499",
+          "title": "Re: next week volumes",
+          "rerank": -2.002,
+          "cosine": 0.5036,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-00565",
+          "title": "Supplier Onboarding Checklist #5578",
+          "rerank": -3.374,
+          "cosine": 0.2864,
+          "embed_rank": 11
+        },
+        {
+          "doc": "DOC-06422",
+          "title": "Supplier Onboarding Checklist #4012",
+          "rerank": -3.381,
+          "cosine": 0.2842,
+          "embed_rank": 19
+        },
+        {
+          "doc": "DOC-07492",
+          "title": "Supplier Onboarding Checklist #6377",
+          "rerank": -3.395,
+          "cosine": 0.2867,
+          "embed_rank": 10
+        },
+        {
+          "doc": "DOC-02946",
+          "title": "Supplier Onboarding Checklist #2208",
+          "rerank": -3.4,
+          "cosine": 0.2837,
+          "embed_rank": 22
+        },
+        {
+          "doc": "DOC-06782",
+          "title": "Supplier Onboarding Checklist #4735",
+          "rerank": -3.406,
+          "cosine": 0.2876,
+          "embed_rank": 7
+        },
+        {
+          "doc": "DOC-07099",
+          "title": "Supplier Onboarding Checklist #7712",
+          "rerank": -3.418,
+          "cosine": 0.2852,
+          "embed_rank": 17
+        },
+        {
+          "doc": "DOC-07688",
+          "title": "Supplier Onboarding Checklist #6519",
+          "rerank": -3.422,
+          "cosine": 0.2807,
+          "embed_rank": 31
+        }
+      ]
+    },
+    "priority_contract": {
+      "query": "contract amendment designating a priority-one customer account, fill firm orders first",
+      "top": [
+        {
+          "doc": "DOC-04408",
+          "title": "Amendment: service terms for Keystone Foods 1151",
+          "rerank": -1.544,
+          "cosine": 0.512,
+          "embed_rank": 2
+        },
+        {
+          "doc": "DOC-06192",
+          "title": "Amendment: service terms for Lumen Foods 3683",
+          "rerank": -1.546,
+          "cosine": 0.5185,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-07223",
+          "title": "Amendment: service terms for Juniper Labs 4866",
+          "rerank": -1.562,
+          "cosine": 0.5008,
+          "embed_rank": 3
+        },
+        {
+          "doc": "DOC-05282",
+          "title": "Amendment: service terms for Birch Foods 5694",
+          "rerank": -2.237,
+          "cosine": 0.4172,
+          "embed_rank": 4
+        },
+        {
+          "doc": "DOC-05188",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank": -3.693,
+          "cosine": 0.13,
+          "embed_rank": 6
+        },
+        {
+          "doc": "DOC-04067",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank": -3.734,
+          "cosine": 0.1005,
+          "embed_rank": 9
+        },
+        {
+          "doc": "DOC-03166",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank": -3.749,
+          "cosine": 0.1505,
+          "embed_rank": 5
+        },
+        {
+          "doc": "DOC-06981",
+          "title": "Expedite quotation for frame units",
+          "rerank": -3.814,
+          "cosine": 0.0904,
+          "embed_rank": 33
+        }
+      ]
+    },
+    "expedite_quote": {
+      "query": "expedite quotation: units at USD per unit delivered before need-by date, valid until",
+      "top": [
+        {
+          "doc": "DOC-00658",
+          "title": "Expedite quotation for drive units",
+          "rerank": -1.394,
+          "cosine": 0.6472,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-07726",
+          "title": "Expedite quotation for sensor units",
+          "rerank": -1.451,
+          "cosine": 0.6395,
+          "embed_rank": 2
+        },
+        {
+          "doc": "DOC-06981",
+          "title": "Expedite quotation for frame units",
+          "rerank": -1.511,
+          "cosine": 0.6062,
+          "embed_rank": 3
+        },
+        {
+          "doc": "DOC-02499",
+          "title": "Re: next week volumes",
+          "rerank": -3.677,
+          "cosine": 0.17,
+          "embed_rank": 6
+        },
+        {
+          "doc": "DOC-05188",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank": -3.702,
+          "cosine": 0.1681,
+          "embed_rank": 7
+        },
+        {
+          "doc": "DOC-04067",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank": -3.763,
+          "cosine": 0.1893,
+          "embed_rank": 5
+        },
+        {
+          "doc": "DOC-03166",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank": -3.779,
+          "cosine": 0.21,
+          "embed_rank": 4
+        },
+        {
+          "doc": "DOC-07553",
+          "title": "It Maintenance Window #2497",
+          "rerank": -3.88,
+          "cosine": 0.1531,
+          "embed_rank": 11
+        }
+      ]
+    },
+    "data_definitions": {
+      "query": "SOP data definitions: usable stock status, firm demand, current allocation plan version",
+      "top": [
+        {
+          "doc": "DOC-03166",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank": -1.235,
+          "cosine": 0.687,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-07883",
+          "title": "Demand Review Minutes #1956",
+          "rerank": -3.924,
+          "cosine": 0.1696,
+          "embed_rank": 30
+        },
+        {
+          "doc": "DOC-04917",
+          "title": "Demand Review Minutes #4544",
+          "rerank": -3.935,
+          "cosine": 0.1733,
+          "embed_rank": 18
+        },
+        {
+          "doc": "DOC-00469",
+          "title": "Demand Review Minutes #5574",
+          "rerank": -3.936,
+          "cosine": 0.1705,
+          "embed_rank": 27
+        },
+        {
+          "doc": "DOC-04654",
+          "title": "Demand Review Minutes #6550",
+          "rerank": -3.949,
+          "cosine": 0.1757,
+          "embed_rank": 10
+        },
+        {
+          "doc": "DOC-06571",
+          "title": "Demand Review Minutes #7910",
+          "rerank": -3.951,
+          "cosine": 0.186,
+          "embed_rank": 2
+        },
+        {
+          "doc": "DOC-04322",
+          "title": "Demand Review Minutes #7927",
+          "rerank": -3.955,
+          "cosine": 0.1745,
+          "embed_rank": 12
+        },
+        {
+          "doc": "DOC-03002",
+          "title": "Demand Review Minutes #4932",
+          "rerank": -3.965,
+          "cosine": 0.1771,
+          "embed_rank": 8
+        }
+      ]
+    },
+    "logistics_notice": {
+      "query": "logistics carrier notice about shipments or surcharges",
+      "top": [
+        {
+          "doc": "DOC-00753",
+          "title": "Fuel surcharge update",
+          "rerank": -2.034,
+          "cosine": 0.4921,
+          "embed_rank": 1
+        },
+        {
+          "doc": "DOC-01013",
+          "title": "Carrier Scorecard #5545",
+          "rerank": -2.904,
+          "cosine": 0.2984,
+          "embed_rank": 15
+        },
+        {
+          "doc": "DOC-01498",
+          "title": "Carrier Scorecard #7324",
+          "rerank": -2.918,
+          "cosine": 0.3012,
+          "embed_rank": 10
+        },
+        {
+          "doc": "DOC-02075",
+          "title": "Carrier Scorecard #838",
+          "rerank": -2.919,
+          "cosine": 0.2909,
+          "embed_rank": 36
+        },
+        {
+          "doc": "DOC-02382",
+          "title": "Carrier Scorecard #1579",
+          "rerank": -2.926,
+          "cosine": 0.2991,
+          "embed_rank": 14
+        },
+        {
+          "doc": "DOC-00096",
+          "title": "Carrier Scorecard #4987",
+          "rerank": -2.932,
+          "cosine": 0.2906,
+          "embed_rank": 37
+        },
+        {
+          "doc": "DOC-02301",
+          "title": "Carrier Scorecard #1662",
+          "rerank": -2.939,
+          "cosine": 0.2903,
+          "embed_rank": 40
+        },
+        {
+          "doc": "DOC-06491",
+          "title": "Carrier Scorecard #4845",
+          "rerank": -2.947,
+          "cosine": 0.2981,
+          "embed_rank": 16
+        }
+      ]
+    }
+  },
+  "rerank_threshold": -2.5,
+  "selected_by_rerank": [
+    "DOC-00658",
+    "DOC-00753",
+    "DOC-02499",
+    "DOC-03166",
+    "DOC-04067",
+    "DOC-04408",
+    "DOC-05188",
+    "DOC-05282",
+    "DOC-06192",
+    "DOC-06981",
+    "DOC-07223",
+    "DOC-07726"
+  ],
+  "lexical_control_non_routine": [
+    "DOC-00658",
+    "DOC-00753",
+    "DOC-02499",
+    "DOC-03166",
+    "DOC-04067",
+    "DOC-04408",
+    "DOC-05188",
+    "DOC-05282",
+    "DOC-06192",
+    "DOC-06981",
+    "DOC-07223",
+    "DOC-07726"
+  ],
+  "lexical_docs_missed_by_rerank": [],
+  "rerank_selected_not_in_lexical": [],
+  "revisions": {
+    "rows": 13500,
+    "r1_rows": 750,
+    "r1_asns_not_in_118": [],
+    "all_asn_found": true,
+    "hub_mismatch": 0,
+    "item_mismatch": 0,
+    "orig_qty_mismatch": 0,
+    "suppliers": {
+      "1": 13500
+    },
+    "eta_counts": {
+      "2026-10-28": 3453,
+      "2026-10-29": 3362,
+      "2026-10-30": 3367,
+      "2026-10-31": 3318
+    },
+    "units_orig": 8112085,
+    "units_118": 4867210,
+    "units_final": 4956583
+  },
+  "quotes": [
+    {
+      "doc": "DOC-00658",
+      "vendor": "Ember Manufacturing 4",
+      "quote_date": "2026-10-18",
+      "units": 600,
+      "family": "DRIVE",
+      "usd_per_unit": 40,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc": "DOC-06981",
+      "vendor": "Cobalt Manufacturing 2",
+      "quote_date": "2026-10-24",
+      "units": 763,
+      "family": "FRAME",
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc": "DOC-07726",
+      "vendor": "Delta Industries 3",
+      "quote_date": "2026-10-19",
+      "units": 265,
+      "family": "SENSOR",
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false
+    }
+  ],
+  "priority_accounts": [
+    {
+      "doc": "DOC-04408",
+      "doc_date": "2026-10-14",
+      "cust_nm": "Keystone Foods 1151",
+      "cust_id": 1151,
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-05282",
+      "doc_date": "2026-10-23",
+      "cust_nm": "Birch Foods 5694",
+      "cust_id": 5694,
+      "effective": "2026-12-02",
+      "in_force_by_need_by": false
+    },
+    {
+      "doc": "DOC-06192",
+      "doc_date": "2026-10-17",
+      "cust_nm": "Lumen Foods 3683",
+      "cust_id": 3683,
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-07223",
+      "doc_date": "2026-09-17",
+      "cust_nm": "Juniper Labs 4866",
+      "cust_id": 4866,
+      "effective": "2026-10-24",
+      "in_force_by_need_by": true
+    }
+  ]
+}

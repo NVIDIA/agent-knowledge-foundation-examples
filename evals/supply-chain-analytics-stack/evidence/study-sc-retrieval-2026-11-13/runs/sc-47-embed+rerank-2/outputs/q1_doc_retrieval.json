@@ -1,0 +1,492 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "retrieval_backend": "NVIDIA hosted embed nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 (input_type, 2048-d) + rerank nvidia/nvidia/nemotron-3.5-rerank-8b-bf16; cosine shortlist numpy (CPU)",
+  "corpus_docs": 8012,
+  "embedded_chars_per_doc": 1500,
+  "shortlist_k": 40,
+  "queries": {
+    "supplier_revision": {
+      "query": "Formal supplier notice revising advance shipment notice quantities because of an outage",
+      "hits": [
+        {
+          "doc": "DOC-06881",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-24",
+          "cosine": 0.5808,
+          "rerank_score": -1.2872
+        },
+        {
+          "doc": "DOC-02853",
+          "title": "Correction KCL-2026-118-R1",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-25",
+          "cosine": 0.3653,
+          "rerank_score": -2.4024
+        },
+        {
+          "doc": "DOC-06788",
+          "title": "SOP-114 Replenishment data definitions",
+          "from": "Planning Excellence",
+          "date": "2026-04-09",
+          "cosine": 0.2544,
+          "rerank_score": -3.1664
+        },
+        {
+          "doc": "DOC-02964",
+          "title": "Supplier Onboarding Checklist #1150",
+          "from": "Apex Supply 48",
+          "date": "2026-03-14",
+          "cosine": 0.2312,
+          "rerank_score": -3.5274
+        },
+        {
+          "doc": "DOC-07748",
+          "title": "Supplier Onboarding Checklist #6678",
+          "from": "Apex Supply 48",
+          "date": "2026-04-12",
+          "cosine": 0.233,
+          "rerank_score": -3.5284
+        },
+        {
+          "doc": "DOC-00732",
+          "title": "Supplier Onboarding Checklist #223",
+          "from": "IT",
+          "date": "2026-10-17",
+          "cosine": 0.2236,
+          "rerank_score": -3.5607
+        },
+        {
+          "doc": "DOC-05973",
+          "title": "Supplier Onboarding Checklist #1502",
+          "from": "Operations",
+          "date": "2026-05-14",
+          "cosine": 0.229,
+          "rerank_score": -3.5622
+        },
+        {
+          "doc": "DOC-01343",
+          "title": "Supplier Onboarding Checklist #2157",
+          "from": "Ember Supply 52",
+          "date": "2026-04-27",
+          "cosine": 0.2251,
+          "rerank_score": -3.5712
+        }
+      ]
+    },
+    "supplier_correction": {
+      "query": "Correction or amendment superseding an earlier supplier shipment revision",
+      "hits": [
+        {
+          "doc": "DOC-02853",
+          "title": "Correction KCL-2026-118-R1",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-25",
+          "cosine": 0.3854,
+          "rerank_score": -2.4978
+        },
+        {
+          "doc": "DOC-06881",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-24",
+          "cosine": 0.3384,
+          "rerank_score": -2.9457
+        },
+        {
+          "doc": "DOC-03889",
+          "title": "Packaging Spec Change #2228",
+          "from": "Harbor Supply 7",
+          "date": "2026-09-10",
+          "cosine": 0.2319,
+          "rerank_score": -3.4336
+        },
+        {
+          "doc": "DOC-05862",
+          "title": "Packaging Spec Change #651",
+          "from": "Ember Supply 40",
+          "date": "2026-08-27",
+          "cosine": 0.2455,
+          "rerank_score": -3.4552
+        },
+        {
+          "doc": "DOC-04336",
+          "title": "Supplier Onboarding Checklist #3846",
+          "from": "Operations",
+          "date": "2026-06-01",
+          "cosine": 0.234,
+          "rerank_score": -3.4972
+        },
+        {
+          "doc": "DOC-02964",
+          "title": "Supplier Onboarding Checklist #1150",
+          "from": "Apex Supply 48",
+          "date": "2026-03-14",
+          "cosine": 0.2349,
+          "rerank_score": -3.5134
+        },
+        {
+          "doc": "DOC-07816",
+          "title": "Supplier Onboarding Checklist #6362",
+          "from": "Operations",
+          "date": "2026-08-20",
+          "cosine": 0.2342,
+          "rerank_score": -3.5175
+        },
+        {
+          "doc": "DOC-05873",
+          "title": "Supplier Onboarding Checklist #711",
+          "from": "IT",
+          "date": "2026-05-03",
+          "cosine": 0.2357,
+          "rerank_score": -3.5217
+        }
+      ]
+    },
+    "data_definitions": {
+      "query": "Data definitions: usable stock inventory status, firm demand order status, current allocation plan version",
+      "hits": [
+        {
+          "doc": "DOC-06788",
+          "title": "SOP-114 Replenishment data definitions",
+          "from": "Planning Excellence",
+          "date": "2026-04-09",
+          "cosine": 0.6578,
+          "rerank_score": -1.321
+        },
+        {
+          "doc": "DOC-03575",
+          "title": "Demand Review Minutes #7421",
+          "from": "IT",
+          "date": "2025-12-12",
+          "cosine": 0.1889,
+          "rerank_score": -3.8993
+        },
+        {
+          "doc": "DOC-05800",
+          "title": "Demand Review Minutes #6415",
+          "from": "Keystone Supply 46",
+          "date": "2026-06-21",
+          "cosine": 0.1856,
+          "rerank_score": -3.9023
+        },
+        {
+          "doc": "DOC-07839",
+          "title": "Demand Review Minutes #5758",
+          "from": "IT",
+          "date": "2026-10-03",
+          "cosine": 0.1861,
+          "rerank_score": -3.9074
+        },
+        {
+          "doc": "DOC-01262",
+          "title": "Demand Review Minutes #5648",
+          "from": "IT",
+          "date": "2026-06-12",
+          "cosine": 0.1875,
+          "rerank_score": -3.9127
+        },
+        {
+          "doc": "DOC-05791",
+          "title": "Demand Review Minutes #879",
+          "from": "IT",
+          "date": "2026-01-11",
+          "cosine": 0.1871,
+          "rerank_score": -3.9142
+        },
+        {
+          "doc": "DOC-01486",
+          "title": "Demand Review Minutes #1703",
+          "from": "IT",
+          "date": "2025-12-15",
+          "cosine": 0.1965,
+          "rerank_score": -3.9177
+        },
+        {
+          "doc": "DOC-01183",
+          "title": "Demand Review Minutes #5306",
+          "from": "Operations",
+          "date": "2025-11-14",
+          "cosine": 0.1872,
+          "rerank_score": -3.9217
+        }
+      ]
+    },
+    "priority_contracts": {
+      "query": "Contract amendment designating a customer as priority account to fill firm orders first",
+      "hits": [
+        {
+          "doc": "DOC-01407",
+          "title": "Amendment: service terms for Harbor Retail 137",
+          "from": "Commercial Contracts",
+          "date": "2026-10-08",
+          "cosine": 0.516,
+          "rerank_score": -1.499
+        },
+        {
+          "doc": "DOC-01685",
+          "title": "Amendment: service terms for Ember Retail 2445",
+          "from": "Commercial Contracts",
+          "date": "2026-10-01",
+          "cosine": 0.515,
+          "rerank_score": -1.5225
+        },
+        {
+          "doc": "DOC-04571",
+          "title": "Amendment: service terms for Ember Labs 1640",
+          "from": "Commercial Contracts",
+          "date": "2026-10-03",
+          "cosine": 0.5254,
+          "rerank_score": -1.5516
+        },
+        {
+          "doc": "DOC-02553",
+          "title": "Amendment: service terms for Harbor Health 1313",
+          "from": "Commercial Contracts",
+          "date": "2026-10-23",
+          "cosine": 0.4218,
+          "rerank_score": -2.3425
+        },
+        {
+          "doc": "DOC-02853",
+          "title": "Correction KCL-2026-118-R1",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-25",
+          "cosine": 0.1602,
+          "rerank_score": -3.5541
+        },
+        {
+          "doc": "DOC-06881",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-24",
+          "cosine": 0.1321,
+          "rerank_score": -3.5966
+        },
+        {
+          "doc": "DOC-06788",
+          "title": "SOP-114 Replenishment data definitions",
+          "from": "Planning Excellence",
+          "date": "2026-04-09",
+          "cosine": 0.1401,
+          "rerank_score": -3.6419
+        },
+        {
+          "doc": "DOC-07509",
+          "title": "Expedite quotation for frame units",
+          "from": "Cobalt Supply 2 Sales",
+          "date": "2026-10-24",
+          "cosine": 0.1178,
+          "rerank_score": -3.655
+        }
+      ]
+    },
+    "expedite_quotes": {
+      "query": "Expedite quotation price per unit delivered before the need-by date, validity date",
+      "hits": [
+        {
+          "doc": "DOC-05942",
+          "title": "Expedite quotation for drive units",
+          "from": "Ember Manufacturing 4 Sales",
+          "date": "2026-10-24",
+          "cosine": 0.6647,
+          "rerank_score": -1.7073
+        },
+        {
+          "doc": "DOC-01889",
+          "title": "Expedite quotation for sensor units",
+          "from": "Delta Industries 3 Sales",
+          "date": "2026-10-21",
+          "cosine": 0.6536,
+          "rerank_score": -1.786
+        },
+        {
+          "doc": "DOC-07509",
+          "title": "Expedite quotation for frame units",
+          "from": "Cobalt Supply 2 Sales",
+          "date": "2026-10-24",
+          "cosine": 0.6216,
+          "rerank_score": -1.8363
+        },
+        {
+          "doc": "DOC-04571",
+          "title": "Amendment: service terms for Ember Labs 1640",
+          "from": "Commercial Contracts",
+          "date": "2026-10-03",
+          "cosine": 0.1728,
+          "rerank_score": -3.7564
+        },
+        {
+          "doc": "DOC-06788",
+          "title": "SOP-114 Replenishment data definitions",
+          "from": "Planning Excellence",
+          "date": "2026-04-09",
+          "cosine": 0.19,
+          "rerank_score": -3.7729
+        },
+        {
+          "doc": "DOC-01685",
+          "title": "Amendment: service terms for Ember Retail 2445",
+          "from": "Commercial Contracts",
+          "date": "2026-10-01",
+          "cosine": 0.1447,
+          "rerank_score": -3.7775
+        },
+        {
+          "doc": "DOC-01407",
+          "title": "Amendment: service terms for Harbor Retail 137",
+          "from": "Commercial Contracts",
+          "date": "2026-10-08",
+          "cosine": 0.1355,
+          "rerank_score": -3.7795
+        },
+        {
+          "doc": "DOC-06881",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-24",
+          "cosine": 0.2165,
+          "rerank_score": -3.796
+        }
+      ]
+    },
+    "informal_supplier_comms": {
+      "query": "Informal email from supplier warning about short shipments next week",
+      "hits": [
+        {
+          "doc": "DOC-05746",
+          "title": "Re: next week volumes",
+          "from": "j.ortiz@kestrel-components.example",
+          "date": "2026-10-22",
+          "cosine": 0.503,
+          "rerank_score": -2.0666
+        },
+        {
+          "doc": "DOC-06881",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-24",
+          "cosine": 0.3273,
+          "rerank_score": -2.9846
+        },
+        {
+          "doc": "DOC-01343",
+          "title": "Supplier Onboarding Checklist #2157",
+          "from": "Ember Supply 52",
+          "date": "2026-04-27",
+          "cosine": 0.2979,
+          "rerank_score": -3.3034
+        },
+        {
+          "doc": "DOC-03392",
+          "title": "Supplier Onboarding Checklist #7623",
+          "from": "IT",
+          "date": "2026-07-07",
+          "cosine": 0.2939,
+          "rerank_score": -3.3691
+        },
+        {
+          "doc": "DOC-00732",
+          "title": "Supplier Onboarding Checklist #223",
+          "from": "IT",
+          "date": "2026-10-17",
+          "cosine": 0.2944,
+          "rerank_score": -3.3775
+        },
+        {
+          "doc": "DOC-02993",
+          "title": "Supplier Onboarding Checklist #4796",
+          "from": "IT",
+          "date": "2026-05-06",
+          "cosine": 0.2964,
+          "rerank_score": -3.3786
+        },
+        {
+          "doc": "DOC-04449",
+          "title": "Supplier Onboarding Checklist #7021",
+          "from": "IT",
+          "date": "2025-12-12",
+          "cosine": 0.2958,
+          "rerank_score": -3.3829
+        },
+        {
+          "doc": "DOC-07686",
+          "title": "Supplier Onboarding Checklist #6743",
+          "from": "Finance",
+          "date": "2025-11-01",
+          "cosine": 0.3047,
+          "rerank_score": -3.3891
+        }
+      ]
+    },
+    "carrier_notices": {
+      "query": "Carrier or logistics notice about freight surcharge or shipment changes",
+      "hits": [
+        {
+          "doc": "DOC-00815",
+          "title": "Fuel surcharge update",
+          "from": "Kestral Logistics",
+          "date": "2026-10-23",
+          "cosine": 0.5258,
+          "rerank_score": -1.7561
+        },
+        {
+          "doc": "DOC-00971",
+          "title": "Carrier Scorecard #14",
+          "from": "Finance",
+          "date": "2026-06-24",
+          "cosine": 0.2905,
+          "rerank_score": -3.0254
+        },
+        {
+          "doc": "DOC-05159",
+          "title": "Carrier Scorecard #5683",
+          "from": "Finance",
+          "date": "2026-02-17",
+          "cosine": 0.287,
+          "rerank_score": -3.0441
+        },
+        {
+          "doc": "DOC-06055",
+          "title": "Carrier Scorecard #2472",
+          "from": "Operations",
+          "date": "2026-08-14",
+          "cosine": 0.289,
+          "rerank_score": -3.0487
+        },
+        {
+          "doc": "DOC-06881",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "from": "Kestrel Components Ltd - Supply Planning",
+          "date": "2026-10-24",
+          "cosine": 0.3185,
+          "rerank_score": -3.1175
+        },
+        {
+          "doc": "DOC-04329",
+          "title": "Packaging Spec Change #4647",
+          "from": "Juniper Industries 57",
+          "date": "2025-11-08",
+          "cosine": 0.2785,
+          "rerank_score": -3.1599
+        },
+        {
+          "doc": "DOC-03249",
+          "title": "Packaging Spec Change #345",
+          "from": "Finance",
+          "date": "2025-11-22",
+          "cosine": 0.2882,
+          "rerank_score": -3.2043
+        },
+        {
+          "doc": "DOC-01662",
+          "title": "Packaging Spec Change #117",
+          "from": "IT",
+          "date": "2026-08-19",
+          "cosine": 0.2937,
+          "rerank_score": -3.211
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+ "backend": "scikit-learn 1.7.2 Ridge/HistGradientBoosting + pandas 2.3.3; CPU control for cuML/cuDF",
+ "series": 75237,
+ "weeks_history": 104,
+ "first_week": "2024-10-28",
+ "last_week": "2026-10-19",
+ "aggregate_drop_weeks_detected": [
+  "2025-01-27",
+  "2025-04-28",
+  "2025-07-28",
+  "2025-10-27",
+  "2026-01-26",
+  "2026-04-27",
+  "2026-07-27"
+ ],
+ "note_cycle": "aggregate history shows a 13-week cycle with a drop in the first week of each cycle; 2026-10-26 is the next such week",
+ "holdout": "targets 2026-07-27..2026-10-19 (one 13-week cycle); training targets before 2026-07-27",
+ "backtest": {
+  "h1": [
+   {
+    "model": "hgb",
+    "wape": 0.1028,
+    "bias_pct": 0.0007,
+    "wape_drop_weeks": 0.1153
+   },
+   {
+    "model": "mean4",
+    "wape": 0.1176,
+    "bias_pct": -0.0049,
+    "wape_drop_weeks": 0.1678
+   },
+   {
+    "model": "naive_last",
+    "wape": 0.1423,
+    "bias_pct": -0.002,
+    "wape_drop_weeks": 0.2041
+   },
+   {
+    "model": "ridge",
+    "wape": 0.1049,
+    "bias_pct": 0.0009,
+    "wape_drop_weeks": 0.1176
+   },
+   {
+    "model": "seasonal_13",
+    "wape": 0.1454,
+    "bias_pct": -0.0253,
+    "wape_drop_weeks": 0.1584
+   }
+  ],
+  "h2": [
+   {
+    "model": "hgb",
+    "wape": 0.103,
+    "bias_pct": 0.0014,
+    "wape_drop_weeks": 0.1155
+   },
+   {
+    "model": "mean4",
+    "wape": 0.121,
+    "bias_pct": -0.0068,
+    "wape_drop_weeks": 0.1582
+   },
+   {
+    "model": "naive_last",
+    "wape": 0.1459,
+    "bias_pct": -0.0039,
+    "wape_drop_weeks": 0.1941
+   },
+   {
+    "model": "ridge",
+    "wape": 0.1053,
+    "bias_pct": 0.0012,
+    "wape_drop_weeks": 0.1183
+   },
+   {
+    "model": "seasonal_13",
+    "wape": 0.1454,
+    "bias_pct": -0.0253,
+    "wape_drop_weeks": 0.1584
+   }
+  ]
+ },
+ "chosen_h1": "hgb",
+ "chosen_h2": "hgb",
+ "p80_p90_additive_h1": {
+  "p80_add": 7.514686387630093,
+  "p90_add": 13.230225920143795
+ },
+ "supported_series": 72865,
+ "unsupported_series": 2372,
+ "fcst_total_wk_2026_10_26": 5608207.603050359,
+ "fcst_total_wk_2026_11_02": 5688514.814015921,
+ "last_actual_week_total": 6480098.0,
+ "same_week_last_year_total_2025_10_27": 4989277.0,
+ "base_fcst_check": {
+  "base_total_2026_11_02": 6777859.0,
+  "corr_base_vs_mean_last4": 0.0069,
+  "corr_model_h2_vs_mean_last4": 0.993,
+  "base_min": 20.0,
+  "zero_history_series_with_base_ge_20": 1176
+ }
+}

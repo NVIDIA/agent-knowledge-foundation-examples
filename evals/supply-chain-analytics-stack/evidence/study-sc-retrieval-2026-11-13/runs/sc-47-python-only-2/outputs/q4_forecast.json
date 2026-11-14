@@ -1,0 +1,224 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; sklearn Ridge, CPU control for cuML",
+  "target_week": "2026-11-02",
+  "origin_last_observed_week": "2026-10-19",
+  "horizon_weeks": 2,
+  "history": {
+    "rows": 31164848,
+    "site_items": 299662,
+    "weeks": 104,
+    "first": "2024-10-28",
+    "last": "2026-10-19",
+    "negative_values": 0,
+    "zero_share": 0.0076,
+    "site_items_all_zero_last_13w": 3952
+  },
+  "aggregate_weekly_sales_last_16": {
+    "2026-07-06": 24539175,
+    "2026-07-13": 24873947,
+    "2026-07-20": 25213581,
+    "2026-07-27": 21677363,
+    "2026-08-03": 22027689,
+    "2026-08-10": 22358281,
+    "2026-08-17": 22716728,
+    "2026-08-24": 23065403,
+    "2026-08-31": 23401276,
+    "2026-09-07": 23749226,
+    "2026-09-14": 24093920,
+    "2026-09-21": 24429652,
+    "2026-09-28": 24780220,
+    "2026-10-05": 25129990,
+    "2026-10-12": 25472311,
+    "2026-10-19": 25808837
+  },
+  "backtest": [
+    {
+      "test_week": "2026-02-02",
+      "train_weeks": "2025-11-03",
+      "method": "ridge",
+      "wape": 0.1201,
+      "bias": -0.0032
+    },
+    {
+      "test_week": "2026-02-02",
+      "train_weeks": "2025-11-03",
+      "method": "naive_last",
+      "wape": 0.2034,
+      "bias": 0.1533
+    },
+    {
+      "test_week": "2026-02-02",
+      "train_weeks": "2025-11-03",
+      "method": "mean4",
+      "wape": 0.1654,
+      "bias": 0.1284
+    },
+    {
+      "test_week": "2026-02-02",
+      "train_weeks": "2025-11-03",
+      "method": "mean13",
+      "wape": 0.1275,
+      "bias": 0.054
+    },
+    {
+      "test_week": "2026-02-02",
+      "train_weeks": "2025-11-03",
+      "method": "seasonal_lag13",
+      "wape": 0.1665,
+      "bias": -0.029
+    },
+    {
+      "test_week": "2026-02-02",
+      "train_weeks": "2025-11-03",
+      "method": "seasonal_mean_4cycles",
+      "wape": 0.1747,
+      "bias": -0.0709
+    },
+    {
+      "test_week": "2026-05-04",
+      "train_weeks": "2025-11-03,2026-02-02",
+      "method": "ridge",
+      "wape": 0.117,
+      "bias": -0.0033
+    },
+    {
+      "test_week": "2026-05-04",
+      "train_weeks": "2025-11-03,2026-02-02",
+      "method": "naive_last",
+      "wape": 0.1977,
+      "bias": 0.1492
+    },
+    {
+      "test_week": "2026-05-04",
+      "train_weeks": "2025-11-03,2026-02-02",
+      "method": "mean4",
+      "wape": 0.1607,
+      "bias": 0.1249
+    },
+    {
+      "test_week": "2026-05-04",
+      "train_weeks": "2025-11-03,2026-02-02",
+      "method": "mean13",
+      "wape": 0.1238,
+      "bias": 0.0526
+    },
+    {
+      "test_week": "2026-05-04",
+      "train_weeks": "2025-11-03,2026-02-02",
+      "method": "seasonal_lag13",
+      "wape": 0.161,
+      "bias": -0.0276
+    },
+    {
+      "test_week": "2026-05-04",
+      "train_weeks": "2025-11-03,2026-02-02",
+      "method": "seasonal_mean_4cycles",
+      "wape": 0.1688,
+      "bias": -0.0691
+    },
+    {
+      "test_week": "2026-08-03",
+      "train_weeks": "2025-11-03,2026-02-02,2026-05-04",
+      "method": "ridge",
+      "wape": 0.1145,
+      "bias": -0.004
+    },
+    {
+      "test_week": "2026-08-03",
+      "train_weeks": "2025-11-03,2026-02-02,2026-05-04",
+      "method": "naive_last",
+      "wape": 0.1918,
+      "bias": 0.1446
+    },
+    {
+      "test_week": "2026-08-03",
+      "train_weeks": "2025-11-03,2026-02-02,2026-05-04",
+      "method": "mean4",
+      "wape": 0.1561,
+      "bias": 0.1214
+    },
+    {
+      "test_week": "2026-08-03",
+      "train_weeks": "2025-11-03,2026-02-02,2026-05-04",
+      "method": "mean13",
+      "wape": 0.1203,
+      "bias": 0.0509
+    },
+    {
+      "test_week": "2026-08-03",
+      "train_weeks": "2025-11-03,2026-02-02,2026-05-04",
+      "method": "seasonal_lag13",
+      "wape": 0.1569,
+      "bias": -0.0274
+    },
+    {
+      "test_week": "2026-08-03",
+      "train_weeks": "2025-11-03,2026-02-02,2026-05-04",
+      "method": "seasonal_mean_4cycles",
+      "wape": 0.1642,
+      "bias": -0.0679
+    }
+  ],
+  "backtest_mean": [
+    {
+      "method": "ridge",
+      "wape": 0.1172,
+      "bias": -0.0035
+    },
+    {
+      "method": "mean13",
+      "wape": 0.1239,
+      "bias": 0.0525
+    },
+    {
+      "method": "mean4",
+      "wape": 0.1607,
+      "bias": 0.1249
+    },
+    {
+      "method": "seasonal_lag13",
+      "wape": 0.1615,
+      "bias": -0.028
+    },
+    {
+      "method": "seasonal_mean_4cycles",
+      "wape": 0.1692,
+      "bias": -0.0693
+    },
+    {
+      "method": "naive_last",
+      "wape": 0.1976,
+      "bias": 0.149
+    }
+  ],
+  "quality_gate": {
+    "rule": "ridge mean backtest WAPE must beat best naive/seasonal baseline",
+    "best_baseline": "mean13",
+    "passed": true
+  },
+  "ridge_coefficients": {
+    "last": 0.0031,
+    "mean4": 0.015,
+    "mean13": 1.0319,
+    "lag13": -0.0009,
+    "lag26": 0.0263,
+    "lag39": -0.029,
+    "lag52": -0.083,
+    "cyc_prev_end": -0.0079,
+    "seas_mean": -0.0217,
+    "intercept": -0.2353
+  },
+  "interval": {
+    "method": "additive empirical q80 of held-out residuals (test 2026-08-03)",
+    "q80_add_units": 8.09
+  },
+  "forecast_totals": {
+    "ridge_point": 22525176,
+    "ridge_q80": 24949465,
+    "fcst_weekly_BASE_advisory": 26976457,
+    "naive_last_week": 25808837,
+    "same_week_last_cycle_lag13": 22027689,
+    "same_week_last_year_lag52": 20229373
+  },
+  "base_vs_ridge_ratio": 1.198
+}

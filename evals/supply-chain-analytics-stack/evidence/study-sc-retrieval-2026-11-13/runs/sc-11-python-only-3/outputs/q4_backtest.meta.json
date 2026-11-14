@@ -1,0 +1,28 @@
+{
+  "file": "q4_backtest.csv",
+  "rows": 14,
+  "columns": [
+    "target_week",
+    "segment",
+    "series",
+    "actual",
+    "wape_model",
+    "wape_naive_last",
+    "wape_seasonal13",
+    "wape_ma13",
+    "bias_model",
+    "bias_naive_last"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "model": "HistGradientBoostingRegressor(poisson)",
+  "horizon_weeks": 2,
+  "train_target_weeks": [
+    "2025-12-22",
+    "2026-09-07"
+  ],
+  "test_target_weeks": [
+    "2026-09-28",
+    "2026-10-19"
+  ],
+  "library": "scikit-learn 1.7.2, CPU control for cuML"
+}

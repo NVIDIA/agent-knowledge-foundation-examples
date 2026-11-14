@@ -1,0 +1,117 @@
+{
+  "backend": "SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt; pandas 2.3.3, CPU control for cuDF",
+  "metrics_proposed": {
+    "scenario": "proposed (contract priority = 3 amended accounts)",
+    "allocated_units": 10177502,
+    "firm_due_units": 489627,
+    "firm_covered": 412882,
+    "firm_short": 76745,
+    "firm_coverage_pct": 84.326,
+    "priority_firm_due": 261,
+    "priority_short": 0,
+    "sites_with_firm_short": 1339,
+    "advisory_fc_units": 22473601,
+    "advisory_fc_covered": 16127252,
+    "advisory_fc_coverage_pct": 71.761,
+    "frame_firm_short": 4308,
+    "frame_advisory_coverage_pct": 86.119,
+    "sensor_firm_short": 4364,
+    "sensor_advisory_coverage_pct": 86.413
+  },
+  "sensitivity_tier_P1": {
+    "base_firm_short": 76745,
+    "sens_firm_short": 76745,
+    "tier_P1_plus_contract_priority_due_units": 46380,
+    "tier_P1_priority_short_in_sensitivity": 7179,
+    "firm_short_at_site_items_with_P1_orders_base": 7805,
+    "allocation_rows_changed": 0,
+    "lp_status": 0
+  },
+  "sens_metrics": {
+    "scenario": "sensitivity: tier P1 also priority",
+    "allocated_units": 10177502,
+    "firm_due_units": 489627,
+    "firm_covered": 412882,
+    "firm_short": 76745,
+    "firm_coverage_pct": 84.326,
+    "priority_firm_due": 46380,
+    "priority_short": 7179,
+    "sites_with_firm_short": 1339,
+    "advisory_fc_units": 22473601,
+    "advisory_fc_covered": 16127252,
+    "advisory_fc_coverage_pct": 71.761,
+    "frame_firm_short": 4308,
+    "frame_advisory_coverage_pct": 86.119,
+    "sensor_firm_short": 4364,
+    "sensor_advisory_coverage_pct": 86.413
+  },
+  "contract_accounts": {
+    "Keystone Foods 963": {
+      "group": "Keystone Foods 963",
+      "due_units": 131,
+      "site_items": 3,
+      "site_items_where_stock_plus_alloc_lt_total_firm_due": 0,
+      "effective": "2026-10-24",
+      "in_force": true,
+      "doc_id": "DOC-00701",
+      "firm_later_units": 65,
+      "tentative_units": 71
+    },
+    "Lumen Energy 5297": {
+      "group": "Lumen Energy 5297",
+      "due_units": 140,
+      "site_items": 3,
+      "site_items_where_stock_plus_alloc_lt_total_firm_due": 0,
+      "effective": "2026-12-02",
+      "in_force": false,
+      "doc_id": "DOC-02689",
+      "firm_later_units": 66,
+      "tentative_units": 76
+    },
+    "Birch Retail 809": {
+      "group": "Birch Retail 809",
+      "due_units": 0,
+      "site_items": 0,
+      "site_items_where_stock_plus_alloc_lt_total_firm_due": 0,
+      "effective": "2026-10-24",
+      "in_force": true,
+      "doc_id": "DOC-05165",
+      "firm_later_units": 67,
+      "tentative_units": 192
+    },
+    "Harbor Foods 2323": {
+      "group": "Harbor Foods 2323",
+      "due_units": 130,
+      "site_items": 2,
+      "site_items_where_stock_plus_alloc_lt_total_firm_due": 0,
+      "effective": "2026-10-24",
+      "in_force": true,
+      "doc_id": "DOC-06846",
+      "firm_later_units": 77,
+      "tentative_units": 51
+    }
+  },
+  "expedite_increment": [
+    {
+      "scenario": "base",
+      "expedite_units": 825,
+      "cost_usd": 14850.0,
+      "firm_units_gained": 825,
+      "usd_per_firm_unit_gained": 18.0
+    },
+    {
+      "scenario": "worse",
+      "expedite_units": 825,
+      "cost_usd": 14850.0,
+      "firm_units_gained": 825,
+      "usd_per_firm_unit_gained": 18.0
+    },
+    {
+      "scenario": "severe",
+      "expedite_units": 825,
+      "cost_usd": 14850.0,
+      "firm_units_gained": 825,
+      "usd_per_firm_unit_gained": 18.0
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan_id": 2,
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "plan_units_by_version": [
+    {
+      "plan_id": 1,
+      "units": 11899293,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "units": 13236376,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "units": 14546726,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "plan_vs_asn": {
+    "plan_hub_items": 29706,
+    "plan_hub_items_without_asn": 0,
+    "plan_equals_asn_qty": 29706,
+    "plan_hub_items_eta_after_cutoff": 0,
+    "arriving_hub_items_not_in_plan": 998,
+    "arriving_units_not_in_plan": 341985,
+    "plan_units": 13236376,
+    "plan_units_exceeding_expected": 3051983
+  },
+  "coverage": {
+    "plan_on_paper_asn_quantities": {
+      "firm_due_units": 489891,
+      "firm_short_units": 80158,
+      "firm_fill_pct": 83.638,
+      "priority_firm_units": 187,
+      "priority_short_units": 63,
+      "priority_fill_pct": 66.31,
+      "sites_with_firm_short": 1325,
+      "site_items_with_firm_short": 2855,
+      "fcst_units": 0,
+      "fcst_net_need": 0,
+      "fcst_short_units": 0,
+      "fcst_net_need_fill_pct": null,
+      "allocated_units_at_need_site_items": 485443,
+      "excess_over_need_units": 448753
+    },
+    "current_rules_on_expected_arrivals": {
+      "firm_due_units": 489891,
+      "firm_short_units": 80597,
+      "firm_fill_pct": 83.548,
+      "priority_firm_units": 187,
+      "priority_short_units": 63,
+      "priority_fill_pct": 66.31,
+      "sites_with_firm_short": 1336,
+      "site_items_with_firm_short": 2888,
+      "fcst_units": 0,
+      "fcst_net_need": 0,
+      "fcst_short_units": 0,
+      "fcst_net_need_fill_pct": null,
+      "allocated_units_at_need_site_items": 373786,
+      "excess_over_need_units": 337535
+    }
+  },
+  "stock_only": {
+    "firm_due_units": 489891,
+    "firm_short_units": 116848,
+    "firm_fill_pct": 76.148,
+    "priority_firm_units": 187,
+    "priority_short_units": 82,
+    "priority_fill_pct": 56.15,
+    "sites_with_firm_short": 1515,
+    "site_items_with_firm_short": 4128,
+    "fcst_units": 0,
+    "fcst_net_need": 0,
+    "fcst_short_units": 0,
+    "fcst_net_need_fill_pct": null,
+    "allocated_units_at_need_site_items": 0,
+    "excess_over_need_units": 0
+  },
+  "firm_need_reach": {
+    "firm_net_need_after_stock": 116848,
+    "site_items": 4128,
+    "with_arriving_hub_supply_units": 38690,
+    "with_arriving_hub_supply_site_items": 1374,
+    "no_arriving_supply_units": 78158,
+    "no_arriving_supply_site_items": 2754
+  },
+  "family_coverage_current_rules": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 63224,
+      "short": 12258.0,
+      "coverage_pct": 80.61
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 59383,
+      "short": 11299.0,
+      "coverage_pct": 80.97
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 60100,
+      "short": 11361.0,
+      "coverage_pct": 81.1
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 60496,
+      "short": 4741.0,
+      "coverage_pct": 92.16
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 61689,
+      "short": 11728.0,
+      "coverage_pct": 80.99
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 63295,
+      "short": 12603.0,
+      "coverage_pct": 80.09
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 60739,
+      "short": 11995.0,
+      "coverage_pct": 80.25
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 60965,
+      "short": 4612.0,
+      "coverage_pct": 92.44
+    }
+  ],
+  "note": "Coverage = firm due units (R/STD, req<=2026-11-02) met by usable stock + allocation at the same site-item; stock netted to contract-priority lines first. No forecast demand in Q2."
+}

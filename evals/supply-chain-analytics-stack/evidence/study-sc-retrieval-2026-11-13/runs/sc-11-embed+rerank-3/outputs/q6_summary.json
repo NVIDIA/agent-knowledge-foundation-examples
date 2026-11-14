@@ -1,0 +1,147 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "priority_lines": [
+    {
+      "cust_nm": "Keystone Foods 963",
+      "site_id": 943,
+      "item_id": 640,
+      "qty_ord": 24,
+      "usable_ea": 97,
+      "firm_due": 24,
+      "units": 48.0,
+      "covered_total": 24.0
+    },
+    {
+      "cust_nm": "Keystone Foods 963",
+      "site_id": 943,
+      "item_id": 2429,
+      "qty_ord": 43,
+      "usable_ea": 66,
+      "firm_due": 43,
+      "units": 0.0,
+      "covered_total": 43.0
+    },
+    {
+      "cust_nm": "Keystone Foods 963",
+      "site_id": 943,
+      "item_id": 1403,
+      "qty_ord": 64,
+      "usable_ea": 113,
+      "firm_due": 64,
+      "units": 0.0,
+      "covered_total": 64.0
+    },
+    {
+      "cust_nm": "Harbor Foods 2323",
+      "site_id": 988,
+      "item_id": 2669,
+      "qty_ord": 80,
+      "usable_ea": 84,
+      "firm_due": 80,
+      "units": 0.0,
+      "covered_total": 80.0
+    },
+    {
+      "cust_nm": "Harbor Foods 2323",
+      "site_id": 988,
+      "item_id": 2406,
+      "qty_ord": 50,
+      "usable_ea": 108,
+      "firm_due": 50,
+      "units": 0.0,
+      "covered_total": 50.0
+    }
+  ],
+  "priority_by_customer": [
+    {
+      "cust_nm": "Harbor Foods 2323",
+      "lines": 2,
+      "units": 130,
+      "covered": 130.0
+    },
+    {
+      "cust_nm": "Keystone Foods 963",
+      "lines": 3,
+      "units": 131,
+      "covered": 131.0
+    }
+  ],
+  "contracts": [
+    {
+      "doc": "DOC-00701",
+      "date": "2026-10-12",
+      "effective": "2026-10-24",
+      "cust_nm": "Keystone Foods 963",
+      "cust_id": 963,
+      "tier_cd": "STD",
+      "home_site_id": 943,
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-02689",
+      "date": "2026-10-23",
+      "effective": "2026-12-02",
+      "cust_nm": "Lumen Energy 5297",
+      "cust_id": 5297,
+      "tier_cd": "STD",
+      "home_site_id": 1843,
+      "in_force_by_need_by": false
+    },
+    {
+      "doc": "DOC-05165",
+      "date": "2026-10-21",
+      "effective": "2026-10-24",
+      "cust_nm": "Birch Retail 809",
+      "cust_id": 809,
+      "tier_cd": "STD",
+      "home_site_id": 1788,
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-06846",
+      "date": "2026-10-07",
+      "effective": "2026-10-24",
+      "cust_nm": "Harbor Foods 2323",
+      "cust_id": 2323,
+      "tier_cd": "STD",
+      "home_site_id": 988,
+      "in_force_by_need_by": true
+    }
+  ],
+  "evaluation_base": {
+    "current equal-split rule": {
+      "scenario_rule": "current equal-split rule",
+      "allocated_units": 10177502,
+      "firm_due": 489627,
+      "firm_covered": 410088,
+      "firm_short": 79539,
+      "firm_coverage": 0.8376,
+      "priority_due": 261,
+      "priority_covered": 261,
+      "site_items_short": 2901,
+      "sites_short": 1379,
+      "forecast_need_wk1": 23600946,
+      "forecast_need_covered": 16225262,
+      "forecast_cover_ratio": 0.6875,
+      "units_to_site_items_without_firm_or_forecast_need": 246896
+    },
+    "proposed LP": {
+      "scenario_rule": "proposed LP",
+      "allocated_units": 10177502,
+      "firm_due": 489627,
+      "firm_covered": 412882,
+      "firm_short": 76745,
+      "firm_coverage": 0.8433,
+      "priority_due": 261,
+      "priority_covered": 261,
+      "site_items_short": 2754,
+      "sites_short": 1339,
+      "forecast_need_wk1": 23600946,
+      "forecast_need_covered": 16628499,
+      "forecast_cover_ratio": 0.7046,
+      "units_to_site_items_without_firm_or_forecast_need": 28711
+    }
+  },
+  "allocation_rows": 96527,
+  "allocation_units": 10177502
+}

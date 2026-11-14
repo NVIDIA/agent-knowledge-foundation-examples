@@ -1,0 +1,781 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scipy 1.18.1 linprog(HiGHS), CPU control for cuOpt LP",
+  "fixed_inputs": "usable stock (q1_usable_stock.csv), firm due by 2026-11-02 incl. priority contracts (q1_firm_due_site_item.csv), forecast (q4_forecast.csv, hgb h1 / ridge h2), tier weights; only supply changes",
+  "scenarios": {
+    "S0_base_revised": {
+      "desc": "Kestrel per KCL-2026-118 + R1 correction (HUB-CE-18); others per ASN; ETA <= 2026-11-01"
+    },
+    "S1_no_R1_recovery": {
+      "no_r1": true,
+      "desc": "R1 partial recovery at HUB-CE-18 does not materialise (back to KCL-2026-118 -40%)"
+    },
+    "S2_kestrel_50pct": {
+      "kestrel_pct_of_original": 0.5,
+      "desc": "Kestrel ships 50% of original ASN qty on every arriving ASN (incl. ASNs not in the notice)"
+    },
+    "S3_kestrel_50pct_slip": {
+      "kestrel_pct_of_original": 0.5,
+      "kestrel_slip_from": "2026-11-01",
+      "desc": "S2 plus Kestrel ASNs due 2026-11-01 slip past the receipt cutoff"
+    }
+  },
+  "results": [
+    {
+      "scenario": "S0_base_revised",
+      "description": "Kestrel per KCL-2026-118 + R1 correction (HUB-CE-18); others per ASN; ETA <= 2026-11-01",
+      "arriving_units": 10526378,
+      "kestrel_arriving_units": 5598824,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "current rule",
+      "allocated_units": 10184393,
+      "firm_due_units": 489891,
+      "firm_covered": 409294,
+      "firm_short": 80597,
+      "firm_coverage_pct": 83.548,
+      "site_items_firm_short": 2888,
+      "sites_firm_short": 1336,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 16979291,
+      "week_demand_coverage_pct": 68.847,
+      "firm_short_by_family": {
+        "CABLE": 12258,
+        "CTRL": 11299,
+        "DRIVE": 11361,
+        "FRAME": 4741,
+        "HUB": 11728,
+        "MOUNT": 12603,
+        "PANEL": 11995,
+        "SENSOR": 4612
+      }
+    },
+    {
+      "scenario": "S0_base_revised",
+      "description": "Kestrel per KCL-2026-118 + R1 correction (HUB-CE-18); others per ASN; ETA <= 2026-11-01",
+      "arriving_units": 10526378,
+      "kestrel_arriving_units": 5598824,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "proposed LP",
+      "allocated_units": 10184393,
+      "firm_due_units": 489891,
+      "firm_covered": 411711,
+      "firm_short": 78180,
+      "firm_coverage_pct": 84.041,
+      "site_items_firm_short": 2755,
+      "sites_firm_short": 1311,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17384288,
+      "week_demand_coverage_pct": 70.489,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 11134,
+        "FRAME": 4363,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4223
+      }
+    },
+    {
+      "scenario": "S0_base_revised",
+      "description": "Kestrel per KCL-2026-118 + R1 correction (HUB-CE-18); others per ASN; ETA <= 2026-11-01",
+      "arriving_units": 10526978,
+      "kestrel_arriving_units": null,
+      "expedite": "DOC-00658.md 600 DRIVE @ USD 40",
+      "expedite_cost_usd": 24000,
+      "policy": "proposed LP + expedite",
+      "allocated_units": 10184993,
+      "firm_due_units": 489891,
+      "firm_covered": 412311,
+      "firm_short": 77580,
+      "firm_coverage_pct": 84.164,
+      "site_items_firm_short": 2732,
+      "sites_firm_short": 1306,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17384888,
+      "week_demand_coverage_pct": 70.492,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 10534,
+        "FRAME": 4363,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4223
+      }
+    },
+    {
+      "scenario": "S0_base_revised",
+      "description": "Kestrel per KCL-2026-118 + R1 correction (HUB-CE-18); others per ASN; ETA <= 2026-11-01",
+      "arriving_units": 10527141,
+      "kestrel_arriving_units": null,
+      "expedite": "DOC-06981.md 763 FRAME @ USD 18",
+      "expedite_cost_usd": 13734,
+      "policy": "proposed LP + expedite",
+      "allocated_units": 10185156,
+      "firm_due_units": 489891,
+      "firm_covered": 412474,
+      "firm_short": 77417,
+      "firm_coverage_pct": 84.197,
+      "site_items_firm_short": 2723,
+      "sites_firm_short": 1308,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17385051,
+      "week_demand_coverage_pct": 70.492,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 11134,
+        "FRAME": 3600,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4223
+      }
+    },
+    {
+      "scenario": "S1_no_R1_recovery",
+      "description": "R1 partial recovery at HUB-CE-18 does not materialise (back to KCL-2026-118 -40%)",
+      "arriving_units": 10437005,
+      "kestrel_arriving_units": 5509451,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "current rule",
+      "allocated_units": 10096858,
+      "firm_due_units": 489891,
+      "firm_covered": 409277,
+      "firm_short": 80614,
+      "firm_coverage_pct": 83.545,
+      "site_items_firm_short": 2890,
+      "sites_firm_short": 1336,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 16973160,
+      "week_demand_coverage_pct": 68.822,
+      "firm_short_by_family": {
+        "CABLE": 12258,
+        "CTRL": 11299,
+        "DRIVE": 11361,
+        "FRAME": 4741,
+        "HUB": 11728,
+        "MOUNT": 12603,
+        "PANEL": 11995,
+        "SENSOR": 4629
+      }
+    },
+    {
+      "scenario": "S1_no_R1_recovery",
+      "description": "R1 partial recovery at HUB-CE-18 does not materialise (back to KCL-2026-118 -40%)",
+      "arriving_units": 10437005,
+      "kestrel_arriving_units": 5509451,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "proposed LP",
+      "allocated_units": 10096858,
+      "firm_due_units": 489891,
+      "firm_covered": 411711,
+      "firm_short": 78180,
+      "firm_coverage_pct": 84.041,
+      "site_items_firm_short": 2755,
+      "sites_firm_short": 1311,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17382649,
+      "week_demand_coverage_pct": 70.483,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 11134,
+        "FRAME": 4363,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4223
+      }
+    },
+    {
+      "scenario": "S2_kestrel_50pct",
+      "description": "Kestrel ships 50% of original ASN qty on every arriving ASN (incl. ASNs not in the notice)",
+      "arriving_units": 9300882,
+      "kestrel_arriving_units": 4373328,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "current rule",
+      "allocated_units": 8999748,
+      "firm_due_units": 489891,
+      "firm_covered": 408591,
+      "firm_short": 81300,
+      "firm_coverage_pct": 83.404,
+      "site_items_firm_short": 2927,
+      "sites_firm_short": 1344,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 16837947,
+      "week_demand_coverage_pct": 68.274,
+      "firm_short_by_family": {
+        "CABLE": 12258,
+        "CTRL": 11299,
+        "DRIVE": 11361,
+        "FRAME": 5101,
+        "HUB": 11728,
+        "MOUNT": 12603,
+        "PANEL": 11995,
+        "SENSOR": 4955
+      }
+    },
+    {
+      "scenario": "S2_kestrel_50pct",
+      "description": "Kestrel ships 50% of original ASN qty on every arriving ASN (incl. ASNs not in the notice)",
+      "arriving_units": 9300882,
+      "kestrel_arriving_units": 4373328,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "proposed LP",
+      "allocated_units": 8999748,
+      "firm_due_units": 489891,
+      "firm_covered": 411691,
+      "firm_short": 78200,
+      "firm_coverage_pct": 84.037,
+      "site_items_firm_short": 2757,
+      "sites_firm_short": 1311,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17305488,
+      "week_demand_coverage_pct": 70.17,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 11134,
+        "FRAME": 4383,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4223
+      }
+    },
+    {
+      "scenario": "S3_kestrel_50pct_slip",
+      "description": "S2 plus Kestrel ASNs due 2026-11-01 slip past the receipt cutoff",
+      "arriving_units": 9236294,
+      "kestrel_arriving_units": 4308740,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "current rule",
+      "allocated_units": 8937819,
+      "firm_due_units": 489891,
+      "firm_covered": 408192,
+      "firm_short": 81699,
+      "firm_coverage_pct": 83.323,
+      "site_items_firm_short": 2938,
+      "sites_firm_short": 1345,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 16810338,
+      "week_demand_coverage_pct": 68.162,
+      "firm_short_by_family": {
+        "CABLE": 12258,
+        "CTRL": 11299,
+        "DRIVE": 11361,
+        "FRAME": 5273,
+        "HUB": 11728,
+        "MOUNT": 12603,
+        "PANEL": 11995,
+        "SENSOR": 5182
+      }
+    },
+    {
+      "scenario": "S3_kestrel_50pct_slip",
+      "description": "S2 plus Kestrel ASNs due 2026-11-01 slip past the receipt cutoff",
+      "arriving_units": 9236294,
+      "kestrel_arriving_units": 4308740,
+      "expedite": null,
+      "expedite_cost_usd": 0,
+      "policy": "proposed LP",
+      "allocated_units": 8937819,
+      "firm_due_units": 489891,
+      "firm_covered": 411234,
+      "firm_short": 78657,
+      "firm_coverage_pct": 83.944,
+      "site_items_firm_short": 2771,
+      "sites_firm_short": 1312,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17269526,
+      "week_demand_coverage_pct": 70.024,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 11134,
+        "FRAME": 4585,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4478
+      }
+    },
+    {
+      "scenario": "S3_kestrel_50pct_slip",
+      "description": "S2 plus Kestrel ASNs due 2026-11-01 slip past the receipt cutoff",
+      "arriving_units": 9236894,
+      "kestrel_arriving_units": null,
+      "expedite": "DOC-00658.md 600 DRIVE @ USD 40",
+      "expedite_cost_usd": 24000,
+      "policy": "proposed LP + expedite",
+      "allocated_units": 8938419,
+      "firm_due_units": 489891,
+      "firm_covered": 411834,
+      "firm_short": 78057,
+      "firm_coverage_pct": 84.066,
+      "site_items_firm_short": 2746,
+      "sites_firm_short": 1308,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17270126,
+      "week_demand_coverage_pct": 70.026,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 10534,
+        "FRAME": 4585,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4478
+      }
+    },
+    {
+      "scenario": "S3_kestrel_50pct_slip",
+      "description": "S2 plus Kestrel ASNs due 2026-11-01 slip past the receipt cutoff",
+      "arriving_units": 9237057,
+      "kestrel_arriving_units": null,
+      "expedite": "DOC-06981.md 763 FRAME @ USD 18",
+      "expedite_cost_usd": 13734,
+      "policy": "proposed LP + expedite",
+      "allocated_units": 8938582,
+      "firm_due_units": 489891,
+      "firm_covered": 411997,
+      "firm_short": 77894,
+      "firm_coverage_pct": 84.1,
+      "site_items_firm_short": 2747,
+      "sites_firm_short": 1309,
+      "priority_due": 187,
+      "priority_short": 63,
+      "week_demand_units(max(firm,fcst))": 24662319,
+      "week_demand_covered": 17270289,
+      "week_demand_coverage_pct": 70.027,
+      "firm_short_by_family": {
+        "CABLE": 11988,
+        "CTRL": 11156,
+        "DRIVE": 11134,
+        "FRAME": 3822,
+        "HUB": 11387,
+        "MOUNT": 12242,
+        "PANEL": 11687,
+        "SENSOR": 4478
+      }
+    }
+  ],
+  "expedite": [
+    {
+      "scenario": "S0_base_revised",
+      "quote": "DOC-00658.md",
+      "supplier": "Ember Manufacturing 4 Sales",
+      "family": "DRIVE",
+      "units": 600,
+      "cost_usd": 24000,
+      "units_placed": 600.0,
+      "firm_short_reduction_units": 600,
+      "week_demand_coverage_gain_units": 600,
+      "usd_per_firm_unit_recovered": 40.0,
+      "hub_items_receiving": 23,
+      "placement_top": [
+        {
+          "hub_id": 27,
+          "item_id": 2317,
+          "k": 7181,
+          "expedite": 62.0
+        },
+        {
+          "hub_id": 16,
+          "item_id": 933,
+          "k": 37168,
+          "expedite": 57.0
+        },
+        {
+          "hub_id": 15,
+          "item_id": 2421,
+          "k": 35414,
+          "expedite": 50.0
+        },
+        {
+          "hub_id": 6,
+          "item_id": 2101,
+          "k": 16100,
+          "expedite": 50.0
+        },
+        {
+          "hub_id": 22,
+          "item_id": 509,
+          "k": 8513,
+          "expedite": 46.0
+        },
+        {
+          "hub_id": 28,
+          "item_id": 2789,
+          "k": 8773,
+          "expedite": 46.0
+        },
+        {
+          "hub_id": 10,
+          "item_id": 789,
+          "k": 22361,
+          "expedite": 45.0
+        },
+        {
+          "hub_id": 9,
+          "item_id": 1973,
+          "k": 7832,
+          "expedite": 36.0
+        },
+        {
+          "hub_id": 18,
+          "item_id": 573,
+          "k": 27062,
+          "expedite": 26.0
+        },
+        {
+          "hub_id": 19,
+          "item_id": 325,
+          "k": 11429,
+          "expedite": 26.0
+        }
+      ]
+    },
+    {
+      "scenario": "S0_base_revised",
+      "quote": "DOC-06981.md",
+      "supplier": "Cobalt Manufacturing 2 Sales",
+      "family": "FRAME",
+      "units": 763,
+      "cost_usd": 13734,
+      "units_placed": 763.0,
+      "firm_short_reduction_units": 763,
+      "week_demand_coverage_gain_units": 763,
+      "usd_per_firm_unit_recovered": 18.0,
+      "hub_items_receiving": 33,
+      "placement_top": [
+        {
+          "hub_id": 28,
+          "item_id": 760,
+          "k": 8964,
+          "expedite": 68.0
+        },
+        {
+          "hub_id": 23,
+          "item_id": 136,
+          "k": 24061,
+          "expedite": 53.0
+        },
+        {
+          "hub_id": 23,
+          "item_id": 2640,
+          "k": 28680,
+          "expedite": 49.0
+        },
+        {
+          "hub_id": 26,
+          "item_id": 1336,
+          "k": 25119,
+          "expedite": 43.0
+        },
+        {
+          "hub_id": 22,
+          "item_id": 1344,
+          "k": 10002,
+          "expedite": 43.0
+        },
+        {
+          "hub_id": 20,
+          "item_id": 2264,
+          "k": 9949,
+          "expedite": 42.0
+        },
+        {
+          "hub_id": 30,
+          "item_id": 2288,
+          "k": 3397,
+          "expedite": 41.0
+        },
+        {
+          "hub_id": 19,
+          "item_id": 2752,
+          "k": 18952,
+          "expedite": 35.0
+        },
+        {
+          "hub_id": 26,
+          "item_id": 528,
+          "k": 1535,
+          "expedite": 33.0
+        },
+        {
+          "hub_id": 21,
+          "item_id": 1608,
+          "k": 1295,
+          "expedite": 31.0
+        }
+      ]
+    },
+    {
+      "scenario": "S3_kestrel_50pct_slip",
+      "quote": "DOC-00658.md",
+      "supplier": "Ember Manufacturing 4 Sales",
+      "family": "DRIVE",
+      "units": 600,
+      "cost_usd": 24000,
+      "units_placed": 600.0,
+      "firm_short_reduction_units": 600,
+      "week_demand_coverage_gain_units": 600,
+      "usd_per_firm_unit_recovered": 40.0,
+      "hub_items_receiving": 26,
+      "placement_top": [
+        {
+          "hub_id": 27,
+          "item_id": 1573,
+          "k": 25677,
+          "expedite": 58.0
+        },
+        {
+          "hub_id": 20,
+          "item_id": 837,
+          "k": 8349,
+          "expedite": 49.0
+        },
+        {
+          "hub_id": 24,
+          "item_id": 2893,
+          "k": 11497,
+          "expedite": 45.0
+        },
+        {
+          "hub_id": 17,
+          "item_id": 2445,
+          "k": 21532,
+          "expedite": 43.0
+        },
+        {
+          "hub_id": 1,
+          "item_id": 1717,
+          "k": 8805,
+          "expedite": 37.0
+        },
+        {
+          "hub_id": 12,
+          "item_id": 1421,
+          "k": 10916,
+          "expedite": 32.0
+        },
+        {
+          "hub_id": 26,
+          "item_id": 1221,
+          "k": 14266,
+          "expedite": 31.0
+        },
+        {
+          "hub_id": 24,
+          "item_id": 749,
+          "k": 14203,
+          "expedite": 28.0
+        },
+        {
+          "hub_id": 30,
+          "item_id": 1581,
+          "k": 35362,
+          "expedite": 27.0
+        },
+        {
+          "hub_id": 24,
+          "item_id": 1925,
+          "k": 8518,
+          "expedite": 27.0
+        }
+      ]
+    },
+    {
+      "scenario": "S3_kestrel_50pct_slip",
+      "quote": "DOC-06981.md",
+      "supplier": "Cobalt Manufacturing 2 Sales",
+      "family": "FRAME",
+      "units": 763,
+      "cost_usd": 13734,
+      "units_placed": 763.0,
+      "firm_short_reduction_units": 763,
+      "week_demand_coverage_gain_units": 763,
+      "usd_per_firm_unit_recovered": 18.0,
+      "hub_items_receiving": 23,
+      "placement_top": [
+        {
+          "hub_id": 22,
+          "item_id": 2928,
+          "k": 8717,
+          "expedite": 99.0
+        },
+        {
+          "hub_id": 25,
+          "item_id": 712,
+          "k": 10046,
+          "expedite": 93.0
+        },
+        {
+          "hub_id": 25,
+          "item_id": 1912,
+          "k": 1506,
+          "expedite": 78.0
+        },
+        {
+          "hub_id": 25,
+          "item_id": 2632,
+          "k": 1520,
+          "expedite": 70.0
+        },
+        {
+          "hub_id": 29,
+          "item_id": 280,
+          "k": 19807,
+          "expedite": 66.0
+        },
+        {
+          "hub_id": 22,
+          "item_id": 2728,
+          "k": 6027,
+          "expedite": 55.0
+        },
+        {
+          "hub_id": 29,
+          "item_id": 2464,
+          "k": 12584,
+          "expedite": 42.0
+        },
+        {
+          "hub_id": 30,
+          "item_id": 464,
+          "k": 21834,
+          "expedite": 31.0
+        },
+        {
+          "hub_id": 21,
+          "item_id": 1608,
+          "k": 1292,
+          "expedite": 31.0
+        },
+        {
+          "hub_id": 26,
+          "item_id": 248,
+          "k": 10075,
+          "expedite": 28.0
+        }
+      ]
+    }
+  ],
+  "lp_runs": {
+    "S0_base_revised": {
+      "solver": "scipy 1.18.1 linprog HiGHS",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -1487532622.5399964,
+      "variables": 215543,
+      "constraints": 187325,
+      "nnz": 472857,
+      "hub_items": 29706,
+      "seconds": 1.59,
+      "max_violation": {
+        "supply": 1.1368683772161603e-13,
+        "bounds": 0.0,
+        "fairness": 7.80401191697651e-14
+      },
+      "expedite_units_used": 0.0
+    },
+    "S1_no_R1_recovery": {
+      "solver": "scipy 1.18.1 linprog HiGHS",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -1487142637.419999,
+      "variables": 215543,
+      "constraints": 187325,
+      "nnz": 472857,
+      "hub_items": 29706,
+      "seconds": 1.54,
+      "max_violation": {
+        "supply": 1.1368683772161603e-13,
+        "bounds": 0.0,
+        "fairness": 7.80401191697651e-14
+      },
+      "expedite_units_used": 0.0
+    },
+    "S2_kestrel_50pct": {
+      "solver": "scipy 1.18.1 linprog HiGHS",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -1470333954.260001,
+      "variables": 215543,
+      "constraints": 187325,
+      "nnz": 472857,
+      "hub_items": 29706,
+      "seconds": 1.73,
+      "max_violation": {
+        "supply": 1.1368683772161603e-13,
+        "bounds": 0.0,
+        "fairness": 5.336924494292846e-14
+      },
+      "expedite_units_used": 0.0
+    },
+    "S3_kestrel_50pct_slip": {
+      "solver": "scipy 1.18.1 linprog HiGHS",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -1454054615.6799996,
+      "variables": 212690,
+      "constraints": 184842,
+      "nnz": 466578,
+      "hub_items": 29316,
+      "seconds": 1.71,
+      "max_violation": {
+        "supply": 1.1368683772161603e-13,
+        "bounds": 0.0,
+        "fairness": 5.336924494292846e-14
+      },
+      "expedite_units_used": 0.0
+    }
+  },
+  "quotes_excluded": [
+    {
+      "doc": "DOC-07726.md",
+      "from": "Delta Industries 3 Sales",
+      "date": "2026-10-19",
+      "units": 265,
+      "family": "SENSOR",
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false
+    }
+  ],
+  "expedite_assumptions": [
+    "quoted units are fungible across SKUs in the family and can be delivered to any hub before 2026-11-01 (quote says \"before the need-by date\")",
+    "Cobalt Manufacturing 2 and Ember Manufacturing 4 are not current sources in `sourcing`; qualification needs confirmation",
+    "no shortage penalty cost exists in the source, so cost-effectiveness is reported as USD per unit recovered, not a buy decision"
+  ]
+}

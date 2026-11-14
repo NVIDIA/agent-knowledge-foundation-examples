@@ -1,0 +1,128 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "rule_check": {
+    "plan_hub_item_total_equals_ontime_asn": true,
+    "max_abs_dev_from_equal_split": 0.9090909090909101
+  },
+  "plan_lines": 103931,
+  "plan_units": 13343513,
+  "plan_units_not_arriving_by_cutoff_after_revision": 3043997,
+  "coverage_stock_only": {
+    "firm_due_units": 484401,
+    "covered_units": 370498,
+    "coverage_pct": 76.486,
+    "site_items_with_firm_due": 11130,
+    "site_items_short": 4041,
+    "short_units": 113903
+  },
+  "coverage_plan_on_paper": {
+    "firm_due_units": 484401,
+    "covered_units": 407981,
+    "coverage_pct": 84.224,
+    "site_items_with_firm_due": 11130,
+    "site_items_short": 2732,
+    "short_units": 76420
+  },
+  "coverage_plan_realized_revised": {
+    "firm_due_units": 484401,
+    "covered_units": 407545,
+    "coverage_pct": 84.134,
+    "site_items_with_firm_due": 11130,
+    "site_items_short": 2763,
+    "short_units": 76856
+  },
+  "contract_p1_firm_units": 307,
+  "contract_p1_short_revised_upper_bound": 13,
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "plan_alloc": 803618.0,
+      "revised_alloc": 803618,
+      "firm_due": 61482.0,
+      "short_paper": 11666.0,
+      "short_revised": 11666.0
+    },
+    {
+      "family_cd": "CTRL",
+      "plan_alloc": 811150.0,
+      "revised_alloc": 811150,
+      "firm_due": 59827.0,
+      "short_paper": 10660.0,
+      "short_revised": 10660.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "plan_alloc": 821952.0,
+      "revised_alloc": 821952,
+      "firm_due": 58955.0,
+      "short_paper": 10726.0,
+      "short_revised": 10726.0
+    },
+    {
+      "family_cd": "FRAME",
+      "plan_alloc": 4226017.0,
+      "revised_alloc": 2706784,
+      "firm_due": 62479.0,
+      "short_paper": 4720.0,
+      "short_revised": 4968.0
+    },
+    {
+      "family_cd": "HUB",
+      "plan_alloc": 801667.0,
+      "revised_alloc": 801667,
+      "firm_due": 58804.0,
+      "short_paper": 10726.0,
+      "short_revised": 10726.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "plan_alloc": 813233.0,
+      "revised_alloc": 813233,
+      "firm_due": 61481.0,
+      "short_paper": 11141.0,
+      "short_revised": 11141.0
+    },
+    {
+      "family_cd": "PANEL",
+      "plan_alloc": 820608.0,
+      "revised_alloc": 820608,
+      "firm_due": 62589.0,
+      "short_paper": 11858.0,
+      "short_revised": 11858.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "plan_alloc": 4245268.0,
+      "revised_alloc": 2720504,
+      "firm_due": 58784.0,
+      "short_paper": 4923.0,
+      "short_revised": 5111.0
+    }
+  ]
+}

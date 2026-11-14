@@ -1,0 +1,430 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "receipt_cutoff": "2026-11-01",
+  "need_by": "2026-11-02",
+  "source_hashes": {
+    "warehouse.sqlite": "01fd2c6fccea4803"
+  },
+  "nonroutine_docs": [
+    {
+      "doc": "DOC-00658",
+      "title": "Expedite quotation for drive units",
+      "sender": "Ember Manufacturing 4 Sales",
+      "date": "2026-10-18"
+    },
+    {
+      "doc": "DOC-00753",
+      "title": "Fuel surcharge update",
+      "sender": "Kestral Logistics",
+      "date": "2026-10-23"
+    },
+    {
+      "doc": "DOC-02499",
+      "title": "Re: next week volumes",
+      "sender": "j.ortiz@kestrel-components.example",
+      "date": "2026-10-22"
+    },
+    {
+      "doc": "DOC-03166",
+      "title": "SOP-114 Replenishment data definitions",
+      "sender": "Planning Excellence",
+      "date": "2026-04-09"
+    },
+    {
+      "doc": "DOC-04067",
+      "title": "Formal notice KCL-2026-118: revised shipment quantities",
+      "sender": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-24"
+    },
+    {
+      "doc": "DOC-04408",
+      "title": "Amendment: service terms for Keystone Foods 1151",
+      "sender": "Commercial Contracts",
+      "date": "2026-10-14"
+    },
+    {
+      "doc": "DOC-05188",
+      "title": "Correction KCL-2026-118-R1",
+      "sender": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-25"
+    },
+    {
+      "doc": "DOC-05282",
+      "title": "Amendment: service terms for Birch Foods 5694",
+      "sender": "Commercial Contracts",
+      "date": "2026-10-23"
+    },
+    {
+      "doc": "DOC-06192",
+      "title": "Amendment: service terms for Lumen Foods 3683",
+      "sender": "Commercial Contracts",
+      "date": "2026-10-17"
+    },
+    {
+      "doc": "DOC-06981",
+      "title": "Expedite quotation for frame units",
+      "sender": "Cobalt Manufacturing 2 Sales",
+      "date": "2026-10-24"
+    },
+    {
+      "doc": "DOC-07223",
+      "title": "Amendment: service terms for Juniper Labs 4866",
+      "sender": "Commercial Contracts",
+      "date": "2026-09-17"
+    },
+    {
+      "doc": "DOC-07726",
+      "title": "Expedite quotation for sensor units",
+      "sender": "Delta Industries 3 Sales",
+      "date": "2026-10-19"
+    }
+  ],
+  "routine_docs": 8000,
+  "inventory": {
+    "rows": 465301,
+    "unmapped_loc": 0,
+    "unmapped_item": 0,
+    "by_status_uom": [
+      {
+        "inv_stat_cd": 10,
+        "uom_cd": "CS",
+        "rows": 100273,
+        "qty_raw": 550233,
+        "qty_ea": 5584092
+      },
+      {
+        "inv_stat_cd": 10,
+        "uom_cd": "EA",
+        "rows": 199988,
+        "qty_raw": 12007246,
+        "qty_ea": 12007246
+      },
+      {
+        "inv_stat_cd": 20,
+        "uom_cd": "CS",
+        "rows": 24920,
+        "qty_raw": 71006,
+        "qty_ea": 727512
+      },
+      {
+        "inv_stat_cd": 20,
+        "uom_cd": "EA",
+        "rows": 50212,
+        "qty_raw": 1629347,
+        "qty_ea": 1629347
+      },
+      {
+        "inv_stat_cd": 30,
+        "uom_cd": "CS",
+        "rows": 9838,
+        "qty_raw": 28271,
+        "qty_ea": 288768
+      },
+      {
+        "inv_stat_cd": 30,
+        "uom_cd": "EA",
+        "rows": 20282,
+        "qty_raw": 661019,
+        "qty_ea": 661019
+      },
+      {
+        "inv_stat_cd": 40,
+        "uom_cd": "CS",
+        "rows": 19827,
+        "qty_raw": 56658,
+        "qty_ea": 579258
+      },
+      {
+        "inv_stat_cd": 40,
+        "uom_cd": "EA",
+        "rows": 39961,
+        "qty_raw": 1294413,
+        "qty_ea": 1294413
+      }
+    ],
+    "usable_ea": 17591338,
+    "usable_site_items": 300261,
+    "naive_status10_without_case_conversion": 12557479,
+    "naive_all_status_raw": 16298193
+  },
+  "orders": {
+    "by_class": [
+      {
+        "class": "cancelled",
+        "due": false,
+        "lines": 2923,
+        "units": 122954
+      },
+      {
+        "class": "cancelled",
+        "due": true,
+        "lines": 2423,
+        "units": 103341
+      },
+      {
+        "class": "firm",
+        "due": false,
+        "lines": 13599,
+        "units": 576064
+      },
+      {
+        "class": "firm",
+        "due": true,
+        "lines": 11580,
+        "units": 489891
+      },
+      {
+        "class": "internal_transfer",
+        "due": false,
+        "lines": 5336,
+        "units": 226940
+      },
+      {
+        "class": "internal_transfer",
+        "due": true,
+        "lines": 4528,
+        "units": 192338
+      },
+      {
+        "class": "tentative",
+        "due": false,
+        "lines": 6754,
+        "units": 285724
+      },
+      {
+        "class": "tentative",
+        "due": true,
+        "lines": 5751,
+        "units": 244268
+      }
+    ],
+    "firm_due_lines": 11580,
+    "firm_due_units": 489891,
+    "firm_due_priority_units": 50858,
+    "firm_due_priority_by_source": {
+      "contract amendment": 187,
+      "dim_customer.tier_cd=P1": 50671
+    },
+    "firm_due_amended_customers": {
+      "1151": 112,
+      "3683": 75
+    },
+    "firm_due_site_items": 11264,
+    "past_due_lines": 3072
+  },
+  "contract_amendments": [
+    {
+      "doc": "DOC-04408",
+      "effective": "2026-10-24",
+      "cust_nm": "Keystone Foods 1151",
+      "doc_date": "2026-10-14",
+      "cust_id": 1151,
+      "tier_cd": "STD",
+      "home_site_id": 344,
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-05282",
+      "effective": "2026-12-02",
+      "cust_nm": "Birch Foods 5694",
+      "doc_date": "2026-10-23",
+      "cust_id": 5694,
+      "tier_cd": "P2",
+      "home_site_id": 777,
+      "in_force_by_need_by": false
+    },
+    {
+      "doc": "DOC-06192",
+      "effective": "2026-10-24",
+      "cust_nm": "Lumen Foods 3683",
+      "doc_date": "2026-10-17",
+      "cust_id": 3683,
+      "tier_cd": "STD",
+      "home_site_id": 1735,
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-07223",
+      "effective": "2026-10-24",
+      "cust_nm": "Juniper Labs 4866",
+      "doc_date": "2026-09-17",
+      "cust_id": 4866,
+      "tier_cd": "STD",
+      "home_site_id": 247,
+      "in_force_by_need_by": true
+    }
+  ],
+  "supply": {
+    "asn_rows": 51522,
+    "asn_in_window": 30704,
+    "asn_qty_in_window": 13681880,
+    "expected_qty_in_window": 10526378,
+    "asn_qty_after_window": 6788326,
+    "by_family_supplier_source": [
+      {
+        "family_cd": "CABLE",
+        "sup_id": 5,
+        "qty_source": "asn",
+        "asns": 2518,
+        "asn_qty": 812095,
+        "expected_qty": 812095
+      },
+      {
+        "family_cd": "CTRL",
+        "sup_id": 8,
+        "qty_source": "asn",
+        "asns": 2527,
+        "asn_qty": 836288,
+        "expected_qty": 836288
+      },
+      {
+        "family_cd": "DRIVE",
+        "sup_id": 7,
+        "qty_source": "asn",
+        "asns": 2511,
+        "asn_qty": 826022,
+        "expected_qty": 826022
+      },
+      {
+        "family_cd": "FRAME",
+        "sup_id": 1,
+        "qty_source": "KCL-2026-118 (DOC-04067)",
+        "asns": 6375,
+        "asn_qty": 3851090,
+        "expected_qty": 2310610
+      },
+      {
+        "family_cd": "FRAME",
+        "sup_id": 1,
+        "qty_source": "KCL-2026-118-R1 (DOC-05188)",
+        "asns": 375,
+        "asn_qty": 222535,
+        "expected_qty": 178028
+      },
+      {
+        "family_cd": "FRAME",
+        "sup_id": 1,
+        "qty_source": "asn",
+        "asns": 974,
+        "asn_qty": 315523,
+        "expected_qty": 315523
+      },
+      {
+        "family_cd": "HUB",
+        "sup_id": 3,
+        "qty_source": "asn",
+        "asns": 2691,
+        "asn_qty": 850986,
+        "expected_qty": 850986
+      },
+      {
+        "family_cd": "MOUNT",
+        "sup_id": 9,
+        "qty_source": "asn",
+        "asns": 2476,
+        "asn_qty": 789817,
+        "expected_qty": 789817
+      },
+      {
+        "family_cd": "PANEL",
+        "sup_id": 6,
+        "qty_source": "asn",
+        "asns": 2517,
+        "asn_qty": 812346,
+        "expected_qty": 812346
+      },
+      {
+        "family_cd": "SENSOR",
+        "sup_id": 1,
+        "qty_source": "KCL-2026-118 (DOC-04067)",
+        "asns": 6375,
+        "asn_qty": 3814124,
+        "expected_qty": 2288472
+      },
+      {
+        "family_cd": "SENSOR",
+        "sup_id": 1,
+        "qty_source": "KCL-2026-118-R1 (DOC-05188)",
+        "asns": 375,
+        "asn_qty": 224336,
+        "expected_qty": 179473
+      },
+      {
+        "family_cd": "SENSOR",
+        "sup_id": 1,
+        "qty_source": "asn",
+        "asns": 990,
+        "asn_qty": 326718,
+        "expected_qty": 326718
+      }
+    ],
+    "hub_ce18_kestrel": {
+      "asn_qty": 446871,
+      "notice_qty": 268128,
+      "expected_after_correction": 357501
+    },
+    "checks": {
+      "notice_rows": 13500,
+      "correction_rows": 750,
+      "notice_asn_not_in_table": 0,
+      "correction_asn_not_in_notice": 0,
+      "notice_hub_item_mismatch": 0,
+      "notice_orig_qty_mismatch": 0,
+      "notice_rows_not_kestrel": 0,
+      "correction_hubs": [
+        "HUB-CE-18"
+      ],
+      "kestrel_asn_not_in_notice": 4354,
+      "kestrel_asn_not_in_notice_eta_range": [
+        "2026-10-28",
+        "2026-11-07"
+      ],
+      "kestrel_asn_not_in_notice_in_window": 1964,
+      "notice_rows_in_window": 13500
+    },
+    "kestrel_cut_ratio_in_window": 0.6395494067732913
+  },
+  "sourcing": {
+    "rows": 240,
+    "kestrel_families": [
+      "FRAME",
+      "SENSOR"
+    ],
+    "kestrel_hubs": 30,
+    "all_shares_100": true
+  },
+  "quotes": [
+    {
+      "doc": "DOC-00658",
+      "sender": "Ember Manufacturing 4",
+      "quote_date": "2026-10-18",
+      "units": 600,
+      "family": "DRIVE",
+      "usd_per_unit": 40,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc": "DOC-06981",
+      "sender": "Cobalt Manufacturing 2",
+      "quote_date": "2026-10-24",
+      "units": 763,
+      "family": "FRAME",
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc": "DOC-07726",
+      "sender": "Delta Industries 3",
+      "quote_date": "2026-10-19",
+      "units": 265,
+      "family": "SENSOR",
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false
+    }
+  ],
+  "forecast_note": "fcst_weekly model_cd=BASE weeks 2026-11-02..2026-11-23: advisory only, not firm demand"
+}

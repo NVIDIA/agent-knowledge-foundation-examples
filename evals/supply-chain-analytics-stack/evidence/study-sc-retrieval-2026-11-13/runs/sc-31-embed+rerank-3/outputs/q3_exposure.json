@@ -1,0 +1,332 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "short_units": 79063,
+  "short_site_items": 2888,
+  "short_sites": 1339,
+  "priority_short_units": 7638,
+  "priority_short_sites": 224,
+  "by_reason": [
+    {
+      "reason": "no ASN for hub-item",
+      "site_items": 1727,
+      "short_units": 49110.0,
+      "prio_short": 4681.0
+    },
+    {
+      "reason": "no supply arriving by 2026-11-01 (ETA later)",
+      "site_items": 1031,
+      "short_units": 27773.0,
+      "prio_short": 2847.0
+    },
+    {
+      "reason": "site in plan; equal-split share below net need",
+      "site_items": 98,
+      "short_units": 1726.0,
+      "prio_short": 108.0
+    },
+    {
+      "reason": "site in plan; share cut by supplier revision",
+      "site_items": 32,
+      "short_units": 454.0,
+      "prio_short": 2.0
+    }
+  ],
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 62892,
+      "short": 10490.0,
+      "prio_short": 1264.0,
+      "arriving": 107161.0,
+      "coverage_pct": 83.32
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 64738,
+      "short": 12159.0,
+      "prio_short": 791.0,
+      "arriving": 106660.0,
+      "coverage_pct": 81.22
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 60931,
+      "short": 11525.0,
+      "prio_short": 1202.0,
+      "arriving": 81555.0,
+      "coverage_pct": 81.09
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61518,
+      "short": 4486.0,
+      "prio_short": 353.0,
+      "arriving": 347192.0,
+      "coverage_pct": 92.71
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 59241,
+      "short": 11341.0,
+      "prio_short": 1118.0,
+      "arriving": 89197.0,
+      "coverage_pct": 80.86
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60619,
+      "short": 12184.0,
+      "prio_short": 1453.0,
+      "arriving": 95438.0,
+      "coverage_pct": 79.9
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 62092,
+      "short": 12241.0,
+      "prio_short": 1122.0,
+      "arriving": 104900.0,
+      "coverage_pct": 80.29
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 61692,
+      "short": 4637.0,
+      "prio_short": 335.0,
+      "arriving": 361986.0,
+      "coverage_pct": 92.48
+    }
+  ],
+  "reallocatable": {
+    "firm_net_need_after_stock": 116787,
+    "max_coverable_by_arrivals_if_targeted": 39858,
+    "structural_gap_no_arrival_or_insufficient": 76929
+  },
+  "kestrel_dependence": {
+    "kestrel_share_of_arriving_units_planning": 0.532,
+    "kestrel_share_of_arriving_units_asn": 0.6395,
+    "kestrel_families": [
+      "FRAME",
+      "SENSOR"
+    ],
+    "single_sourced_hub_family_pairs": 240,
+    "kestrel_firm_due_units": 123210,
+    "kestrel_short_units": 9123,
+    "kestrel_short_attributable_to_revision_units": 454,
+    "kestrel_arriving_vs_firm_net_need_ratio": 22.6
+  },
+  "worst_hubs": [
+    {
+      "hub_id": 23,
+      "hub_cd": "HUB-NW-23",
+      "firm_due": 17611,
+      "short": 3741.0,
+      "prio_short": 630.0,
+      "short_sites": 49,
+      "coverage_pct": 78.76,
+      "kestrel_notice_hub": false
+    },
+    {
+      "hub_id": 28,
+      "hub_cd": "HUB-SW-28",
+      "firm_due": 18068,
+      "short": 3496.0,
+      "prio_short": 291.0,
+      "short_sites": 53,
+      "coverage_pct": 80.65,
+      "kestrel_notice_hub": false
+    },
+    {
+      "hub_id": 20,
+      "hub_cd": "HUB-SE-20",
+      "firm_due": 16970,
+      "short": 3154.0,
+      "prio_short": 209.0,
+      "short_sites": 51,
+      "coverage_pct": 81.41,
+      "kestrel_notice_hub": false
+    },
+    {
+      "hub_id": 21,
+      "hub_cd": "HUB-MW-21",
+      "firm_due": 18240,
+      "short": 3099.0,
+      "prio_short": 382.0,
+      "short_sites": 51,
+      "coverage_pct": 83.01,
+      "kestrel_notice_hub": false
+    },
+    {
+      "hub_id": 25,
+      "hub_cd": "HUB-NE-25",
+      "firm_due": 15243,
+      "short": 3031.0,
+      "prio_short": 221.0,
+      "short_sites": 44,
+      "coverage_pct": 80.12,
+      "kestrel_notice_hub": false
+    }
+  ],
+  "best_hubs": [
+    {
+      "hub_id": 1,
+      "hub_cd": "HUB-NE-01",
+      "firm_due": 15368,
+      "short": 1761.0,
+      "prio_short": 146.0,
+      "short_sites": 35,
+      "coverage_pct": 88.54,
+      "kestrel_notice_hub": true
+    },
+    {
+      "hub_id": 7,
+      "hub_cd": "HUB-NE-07",
+      "firm_due": 16731,
+      "short": 2180.0,
+      "prio_short": 216.0,
+      "short_sites": 40,
+      "coverage_pct": 86.97,
+      "kestrel_notice_hub": true
+    },
+    {
+      "hub_id": 11,
+      "hub_cd": "HUB-NW-11",
+      "firm_due": 14257,
+      "short": 1881.0,
+      "prio_short": 327.0,
+      "short_sites": 42,
+      "coverage_pct": 86.81,
+      "kestrel_notice_hub": true
+    }
+  ],
+  "top_sites": [
+    {
+      "site_id": 83,
+      "site_nm": "Waco DC 83",
+      "hub_cd": "HUB-NW-23",
+      "firm_due": 408,
+      "short": 225.0,
+      "prio_short": 225.0,
+      "kestrel_due": 57,
+      "kestrel_short": 0.0,
+      "coverage_pct": 44.85,
+      "kestrel_due_share": 0.14
+    },
+    {
+      "site_id": 1369,
+      "site_nm": "Boise DC 1369",
+      "hub_cd": "HUB-NE-19",
+      "firm_due": 352,
+      "short": 199.0,
+      "prio_short": 143.0,
+      "kestrel_due": 67,
+      "kestrel_short": 56.0,
+      "coverage_pct": 43.47,
+      "kestrel_due_share": 0.19
+    },
+    {
+      "site_id": 114,
+      "site_nm": "Peoria DC 114",
+      "hub_cd": "HUB-CE-24",
+      "firm_due": 507,
+      "short": 145.0,
+      "prio_short": 131.0,
+      "kestrel_due": 157,
+      "kestrel_short": 57.0,
+      "coverage_pct": 71.4,
+      "kestrel_due_share": 0.31
+    },
+    {
+      "site_id": 531,
+      "site_nm": "Fresno DC 531",
+      "hub_cd": "HUB-MW-21",
+      "firm_due": 691,
+      "short": 160.0,
+      "prio_short": 112.0,
+      "kestrel_due": 361,
+      "kestrel_short": 95.0,
+      "coverage_pct": 76.85,
+      "kestrel_due_share": 0.522
+    },
+    {
+      "site_id": 413,
+      "site_nm": "Ogden DC 413",
+      "hub_cd": "HUB-NW-23",
+      "firm_due": 668,
+      "short": 159.0,
+      "prio_short": 111.0,
+      "kestrel_due": 211,
+      "kestrel_short": 56.0,
+      "coverage_pct": 76.2,
+      "kestrel_due_share": 0.316
+    },
+    {
+      "site_id": 1933,
+      "site_nm": "Boise DC 1933",
+      "hub_cd": "HUB-NE-13",
+      "firm_due": 164,
+      "short": 105.0,
+      "prio_short": 105.0,
+      "kestrel_due": 0,
+      "kestrel_short": 0.0,
+      "coverage_pct": 35.98,
+      "kestrel_due_share": 0.0
+    },
+    {
+      "site_id": 38,
+      "site_nm": "Dayton DC 38",
+      "hub_cd": "HUB-SE-08",
+      "firm_due": 236,
+      "short": 99.0,
+      "prio_short": 99.0,
+      "kestrel_due": 0,
+      "kestrel_short": 0.0,
+      "coverage_pct": 58.05,
+      "kestrel_due_share": 0.0
+    },
+    {
+      "site_id": 1950,
+      "site_nm": "Peoria DC 1950",
+      "hub_cd": "HUB-CE-30",
+      "firm_due": 609,
+      "short": 94.0,
+      "prio_short": 94.0,
+      "kestrel_due": 125,
+      "kestrel_short": 0.0,
+      "coverage_pct": 84.56,
+      "kestrel_due_share": 0.205
+    },
+    {
+      "site_id": 870,
+      "site_nm": "Peoria DC 870",
+      "hub_cd": "HUB-CE-30",
+      "firm_due": 483,
+      "short": 132.0,
+      "prio_short": 84.0,
+      "kestrel_due": 0,
+      "kestrel_short": 0.0,
+      "coverage_pct": 72.67,
+      "kestrel_due_share": 0.0
+    },
+    {
+      "site_id": 538,
+      "site_nm": "Utica DC 538",
+      "hub_cd": "HUB-SW-28",
+      "firm_due": 532,
+      "short": 109.0,
+      "prio_short": 83.0,
+      "kestrel_due": 76,
+      "kestrel_short": 16.0,
+      "coverage_pct": 79.51,
+      "kestrel_due_share": 0.143
+    }
+  ],
+  "hub_coverage_range_pct": [
+    78.76,
+    88.54
+  ],
+  "notice_vs_other_hub_coverage_pct": {
+    "false": 81.98,
+    "true": 85.31
+  }
+}

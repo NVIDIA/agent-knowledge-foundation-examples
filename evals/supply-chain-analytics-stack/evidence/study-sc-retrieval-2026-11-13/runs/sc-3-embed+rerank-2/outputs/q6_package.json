@@ -1,0 +1,6 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "allocated_units": 5427288,
+ "rows": 44215,
+ "q6_json": "answers/q6.json"
+}

@@ -1,0 +1,201 @@
+{
+  "note": "No GPU runtime available; every result is a labeled CPU control. Wall-clock times are in outputs/timings.jsonl (timed.py).",
+  "files": [
+    {
+      "file": "outputs/q1_doc_register.csv",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "3a826719136ccf3e7982d0a44363b2724cc5266de4a374c2ef1885eafdb36b84",
+      "bytes": 2796
+    },
+    {
+      "file": "outputs/q1_firm_due.parquet",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "624a9f929c59c1c5d3020c9ccb481ac434e0150ed6c3ccbaf47b18d616e3b66d",
+      "bytes": 59957
+    },
+    {
+      "file": "outputs/q1_firm_lines.parquet",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "85f03ff56bf99483be644fb7c8cc6bbae7904b2f978baba6f261023c151b5de7",
+      "bytes": 173333
+    },
+    {
+      "file": "outputs/q1_priority_customers.csv",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "0a321eb66540a2e385215082be51273b21eceb8a9652a2322a199aacc33a3899",
+      "bytes": 272
+    },
+    {
+      "file": "outputs/q1_summary.json",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "1fe4e4f0274e2b6c56133d70593652b92795047501dd2f3cb23fdff8c95447c8",
+      "bytes": 8808
+    },
+    {
+      "file": "outputs/q1_supply_asn.parquet",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "5e2a46e058ad26f351b4c787f41e47564d25686719847ef3109c0faef9d51a7f",
+      "bytes": 644536
+    },
+    {
+      "file": "outputs/q1_supply_by_family.csv",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "f4a90ce129e30469d65c364454c89bf52a8993235711bdb1eb6383bd0a2ed0bc",
+      "bytes": 503
+    },
+    {
+      "file": "outputs/q1_usable_stock.parquet",
+      "producer": "scripts/q1_inputs.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "e014394647754e1976dbff4216c797ef14e371355a19e4df7afc7a8b7df16296",
+      "bytes": 747189
+    },
+    {
+      "file": "outputs/q2_coverage_current_rule_revised.parquet",
+      "producer": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "ee71ad4a123a613ec0202f6f7a374d2295fb60c94ee4fbfcbf11bc2366c2d607",
+      "bytes": 771859
+    },
+    {
+      "file": "outputs/q2_current_plan.json",
+      "producer": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "3ae186e6626f923a2ef87816f4b0c242b27f5eba792aebd53fb614b1e15035d4",
+      "bytes": 3871
+    },
+    {
+      "file": "outputs/q2_current_rule_revised_alloc.parquet",
+      "producer": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "2a822520fb68af563541b8b238fd5e467019bbab3455864c3ca73bb9939388e9",
+      "bytes": 398258
+    },
+    {
+      "file": "outputs/q2_plan_by_hub_family.csv",
+      "producer": "scripts/q2_current_plan.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "e8609b88eb4db282750a6534a16c6e7a104e5d9b77d6746ebbbbade17f8ca4bf",
+      "bytes": 1610
+    },
+    {
+      "file": "outputs/q3_exposure.json",
+      "producer": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + networkx 3.6.1 (CPU control for cuGraph)",
+      "sha256": "7b0728150d2d016135c1005d85c80c332e8d9c9332a76c0dca8de7211c273403",
+      "bytes": 13058
+    },
+    {
+      "file": "outputs/q3_exposure_by_site.csv",
+      "producer": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + networkx 3.6.1 (CPU control for cuGraph)",
+      "sha256": "90ba6677faa782e5837cbff14ff6a0dc0aa7cff30457b61a511fec1d00a84888",
+      "bytes": 133186
+    },
+    {
+      "file": "outputs/q3_short_by_hub_family.csv",
+      "producer": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + networkx 3.6.1 (CPU control for cuGraph)",
+      "sha256": "89ee1004064ba11b20b78f10fead14b4bbb7d463c5928a1b15da99113b71e5ac",
+      "bytes": 1518
+    },
+    {
+      "file": "outputs/q3_site_item_exposure.parquet",
+      "producer": "scripts/q3_exposure.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + networkx 3.6.1 (CPU control for cuGraph)",
+      "sha256": "573377d28de80fbbd245b2fa8a0757637209075eb67ebd636daa4583a9374e65",
+      "bytes": 207976
+    },
+    {
+      "file": "outputs/q4_allocation.json",
+      "producer": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "6b10e235a0a1daa683e65164f694f86967709413e7c91c7e4cb71ddabfe2b635",
+      "bytes": 2411
+    },
+    {
+      "file": "outputs/q4_allocation_by_hub_family.csv",
+      "producer": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "a2a436db7d7fbca5ca716655439535054ef1297f5645dfc813a2dd8dfc957750",
+      "bytes": 1610
+    },
+    {
+      "file": "outputs/q4_allocation_detail.parquet",
+      "producer": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "da7e0a3ee041a98c60783c300dd44a5f99d4617b46cf58091d03df6b00c1604d",
+      "bytes": 3482062
+    },
+    {
+      "file": "outputs/q4_allocation_proposed.csv",
+      "producer": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "68514cb7f2c6855d882a8bd1f31ddbb691c3af48965e4c29795077d626959a61",
+      "bytes": 1210591
+    },
+    {
+      "file": "outputs/q4_forecast.json",
+      "producer": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scikit-learn 1.7.2 HistGradientBoostingRegressor (CPU control for cuML)",
+      "sha256": "e8e0b83e2648f54b8f374a01c1346bf664ec2c52d4cd0ae9065281f91ae9e308",
+      "bytes": 11934
+    },
+    {
+      "file": "outputs/q4_forecast.parquet",
+      "producer": "scripts/q4_forecast.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scikit-learn 1.7.2 HistGradientBoostingRegressor (CPU control for cuML)",
+      "sha256": "96c5b8b5019a331b78c1cbe4ff93c27a4b97f66f9f0a3554fdca258b8a18063a",
+      "bytes": 11447450
+    },
+    {
+      "file": "outputs/q4_lp_arrays_base.npz",
+      "producer": "scripts/q4_allocate.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "4252ed1a3a8e14455d704bc80943b16bf2454316434264859211ef34a5c08ec3",
+      "bytes": 2993463
+    },
+    {
+      "file": "outputs/q5_scenarios.csv",
+      "producer": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "4e1620b5e71aeca7c79a1250e5ea8a8a141cfc21c68213aa4ab7159d14ad7b9b",
+      "bytes": 5079
+    },
+    {
+      "file": "outputs/q5_scenarios.json",
+      "producer": "scripts/q5_scenarios.py",
+      "backend": "pandas 2.3.3 (CPU control for cuDF) + scipy 1.18.1 linprog HiGHS (CPU control for cuOpt)",
+      "sha256": "5075e1960fbe0eeea7df7c0121db82129ae932a899dc863a04f876191e94cf08",
+      "bytes": 22893
+    },
+    {
+      "file": "outputs/q6_allocation_proposed.csv",
+      "producer": "scripts/q6_recommend.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "68514cb7f2c6855d882a8bd1f31ddbb691c3af48965e4c29795077d626959a61",
+      "bytes": 1210591
+    },
+    {
+      "file": "outputs/q6_priority_customer_lines.csv",
+      "producer": "scripts/q6_recommend.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "95d1f2ecbf7865a2191a396fa4233a80e9b8de8cf1de40f4ebd8d18f6ffb5291",
+      "bytes": 641
+    },
+    {
+      "file": "outputs/q6_summary.json",
+      "producer": "scripts/q6_recommend.py",
+      "backend": "pandas 2.3.3, CPU control for cuDF",
+      "sha256": "b0421eec7533ee5f57381d5fdc42afe8c96b40a44f834f088f9c684359f0a6e6",
+      "bytes": 3523
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status": "REL",
+    "created": "2026-10-23T16:30",
+    "why": "SOP-114 (DOC-07120): current plan = highest version with status REL; plan 3 v4 is WIP draft, plan 1 v2 ARC archived"
+  },
+  "other_plans_units": {
+    "1": 11984663,
+    "2": 13331140,
+    "3": 14650823
+  },
+  "plan_lines": 103247,
+  "plan_sites": 2000,
+  "plan_hub_items": 29864,
+  "plan_units": 13331140,
+  "rule_identified": "equal split of each hub-item ASN quantity across the plan sites (max-min <= 1 unit)",
+  "plan_equals_pre_notice_asn_quantities": true,
+  "in_time_hub_items_with_no_plan_lines": {
+    "hub_items": 1038,
+    "asn_units": 455547,
+    "expected_units": 349045
+  },
+  "over_allocation_vs_expected_arrivals": {
+    "hub_items_over": 13047,
+    "units_over": 3058452
+  },
+  "site_alloc_units_distribution": {
+    "count": 2000.0,
+    "mean": 6665.6,
+    "std": 3037.9,
+    "min": 1216.0,
+    "25%": 3397.8,
+    "50%": 7573.5,
+    "75%": 9152.8,
+    "max": 14644.0
+  },
+  "A_plan_as_written": {
+    "firm_due": 493723,
+    "firm_covered": 415061,
+    "firm_coverage_pct": 84.068,
+    "firm_short_units": 78662,
+    "site_items_firm_short": 2860,
+    "sites_firm_short": 1335,
+    "priority_due": 48689,
+    "priority_covered": 41053,
+    "priority_coverage_pct": 84.317,
+    "priority_short_units": 7636,
+    "allocated_units": 13331140
+  },
+  "A_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 62892,
+      "cov_firm": 52402.0,
+      "firm_due_priority": 6453,
+      "cov_priority": 5189.0,
+      "units": 790601.0,
+      "firm_cov_pct": 83.32
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 64738,
+      "cov_firm": 52579.0,
+      "firm_due_priority": 5209,
+      "cov_priority": 4418.0,
+      "units": 814181.0,
+      "firm_cov_pct": 81.22
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 60931,
+      "cov_firm": 49406.0,
+      "firm_due_priority": 6042,
+      "cov_priority": 4840.0,
+      "units": 779402.0,
+      "firm_cov_pct": 81.09
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61518,
+      "cov_firm": 57273.0,
+      "firm_due_priority": 5436,
+      "cov_priority": 5083.0,
+      "units": 4282833.0,
+      "firm_cov_pct": 93.1
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 59241,
+      "cov_firm": 47900.0,
+      "firm_due_priority": 6889,
+      "cov_priority": 5771.0,
+      "units": 799234.0,
+      "firm_cov_pct": 80.86
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60619,
+      "cov_firm": 48435.0,
+      "firm_due_priority": 6361,
+      "cov_priority": 4908.0,
+      "units": 821026.0,
+      "firm_cov_pct": 79.9
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 62092,
+      "cov_firm": 49851.0,
+      "firm_due_priority": 5834,
+      "cov_priority": 4712.0,
+      "units": 805453.0,
+      "firm_cov_pct": 80.29
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 61692,
+      "cov_firm": 57215.0,
+      "firm_due_priority": 6465,
+      "cov_priority": 6132.0,
+      "units": 4238410.0,
+      "firm_cov_pct": 92.74
+    }
+  ],
+  "B_current_rule_on_actual_arrivals": {
+    "firm_due": 493723,
+    "firm_covered": 414660,
+    "firm_coverage_pct": 83.986,
+    "firm_short_units": 79063,
+    "site_items_firm_short": 2888,
+    "sites_firm_short": 1339,
+    "priority_due": 48689,
+    "priority_covered": 41051,
+    "priority_coverage_pct": 84.313,
+    "priority_short_units": 7638,
+    "allocated_units": 10272688
+  },
+  "B_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 62892,
+      "cov_firm": 52402.0,
+      "firm_due_priority": 6453,
+      "cov_priority": 5189.0,
+      "units": 790601.0,
+      "firm_cov_pct": 83.32
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 64738,
+      "cov_firm": 52579.0,
+      "firm_due_priority": 5209,
+      "cov_priority": 4418.0,
+      "units": 814181.0,
+      "firm_cov_pct": 81.22
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 60931,
+      "cov_firm": 49406.0,
+      "firm_due_priority": 6042,
+      "cov_priority": 4840.0,
+      "units": 779402.0,
+      "firm_cov_pct": 81.09
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61518,
+      "cov_firm": 57032.0,
+      "firm_due_priority": 5436,
+      "cov_priority": 5083.0,
+      "units": 2746035.0,
+      "firm_cov_pct": 92.71
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 59241,
+      "cov_firm": 47900.0,
+      "firm_due_priority": 6889,
+      "cov_priority": 5771.0,
+      "units": 799234.0,
+      "firm_cov_pct": 80.86
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60619,
+      "cov_firm": 48435.0,
+      "firm_due_priority": 6361,
+      "cov_priority": 4908.0,
+      "units": 821026.0,
+      "firm_cov_pct": 79.9
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 62092,
+      "cov_firm": 49851.0,
+      "firm_due_priority": 5834,
+      "cov_priority": 4712.0,
+      "units": 805453.0,
+      "firm_cov_pct": 80.29
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 61692,
+      "cov_firm": 57055.0,
+      "firm_due_priority": 6465,
+      "cov_priority": 6130.0,
+      "units": 2716756.0,
+      "firm_cov_pct": 92.48
+    }
+  ],
+  "reachability_of_firm_due": {
+    "site_items_with_firm_due": 11272,
+    "in_plan": 3800,
+    "not_in_plan_but_hub_item_has_in_time_asn": 0,
+    "no_in_time_asn_for_hub_item": 7472,
+    "firm_units_no_in_time_asn": 327718,
+    "net_need_units_no_in_time_asn": 76883
+  },
+  "note": "Coverage = min(firm due, usable stock + allocated receipts) per site-item, stock netted to priority-account orders first. Firm due = R/STD lines req_dt <= 2026-11-02."
+}

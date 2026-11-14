@@ -1,0 +1,55 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "q6_json": "answers/q6.json",
+  "allocation_units": 10184393,
+  "allocation_rows": 97128,
+  "by_hub_family_total": 10184393,
+  "priority_lines": 1216,
+  "priority_units": 50858,
+  "priority_filled": 43003,
+  "priority_lines_short": 282,
+  "priority_short_units": 7855,
+  "priority_short_units_at_hub_items_without_supply": 7855,
+  "amended_customer_lines": [
+    {
+      "so_id": 4102,
+      "line_no": 2,
+      "cust_id": 1151,
+      "site_id": 344,
+      "item_id": 870,
+      "req_dt": "2026-10-24",
+      "qty_ord": 43,
+      "filled": 43.0
+    },
+    {
+      "so_id": 4102,
+      "line_no": 1,
+      "cust_id": 1151,
+      "site_id": 344,
+      "item_id": 2011,
+      "req_dt": "2026-10-25",
+      "qty_ord": 69,
+      "filled": 6.0
+    },
+    {
+      "so_id": 13032,
+      "line_no": 1,
+      "cust_id": 3683,
+      "site_id": 572,
+      "item_id": 891,
+      "req_dt": "2026-10-24",
+      "qty_ord": 68,
+      "filled": 68.0
+    },
+    {
+      "so_id": 13032,
+      "line_no": 2,
+      "cust_id": 3683,
+      "site_id": 572,
+      "item_id": 2325,
+      "req_dt": "2026-10-24",
+      "qty_ord": 7,
+      "filled": 7.0
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "backend": "hosted NVIDIA nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 (embed) + nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 (rerank) at https://inference-api.nvidia.com/v1; numpy cosine on CPU",
+  "corpus_docs": 8012,
+  "routine_template_counts": {
+    "Holiday Staffing Plan": 838,
+    "Supplier Onboarding Checklist": 823,
+    "Quarterly Business Review Notes": 819,
+    "Returns Policy Reminder": 815,
+    "It Maintenance Window": 813,
+    "Packaging Spec Change": 787,
+    "Carrier Scorecard": 787,
+    "Demand Review Minutes": 786,
+    "Warehouse Safety Bulletin": 771,
+    "Cycle Count Results": 761
+  },
+  "needs": {
+    "supplier_revision": {
+      "query": "formal supplier notice revising advance shipment notice quantities because of an outage",
+      "top": [
+        {
+          "doc": "DOC-05691",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank_score": -1.311,
+          "cosine": 0.5939
+        },
+        {
+          "doc": "DOC-01483",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank_score": -2.41,
+          "cosine": 0.3678
+        },
+        {
+          "doc": "DOC-07120",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank_score": -3.163,
+          "cosine": 0.2466
+        },
+        {
+          "doc": "DOC-06384",
+          "title": "Packaging Spec Change #4439",
+          "rerank_score": -3.513,
+          "cosine": 0.2147
+        },
+        {
+          "doc": "DOC-02686",
+          "title": "Packaging Spec Change #6041",
+          "rerank_score": -3.515,
+          "cosine": 0.2328
+        },
+        {
+          "doc": "DOC-04204",
+          "title": "Packaging Spec Change #1613",
+          "rerank_score": -3.52,
+          "cosine": 0.2251
+        },
+        {
+          "doc": "DOC-00294",
+          "title": "Packaging Spec Change #1018",
+          "rerank_score": -3.542,
+          "cosine": 0.2206
+        },
+        {
+          "doc": "DOC-05421",
+          "title": "Packaging Spec Change #4927",
+          "rerank_score": -3.548,
+          "cosine": 0.2154
+        }
+      ]
+    },
+    "supplier_correction": {
+      "query": "correction or update to a supplier shipment quantity notice",
+      "top": [
+        {
+          "doc": "DOC-05691",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank_score": -2.224,
+          "cosine": 0.465
+        },
+        {
+          "doc": "DOC-01483",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank_score": -2.384,
+          "cosine": 0.4024
+        },
+        {
+          "doc": "DOC-03751",
+          "title": "Supplier Onboarding Checklist #7199",
+          "rerank_score": -3.273,
+          "cosine": 0.2517
+        },
+        {
+          "doc": "DOC-03752",
+          "title": "Supplier Onboarding Checklist #5151",
+          "rerank_score": -3.283,
+          "cosine": 0.2482
+        },
+        {
+          "doc": "DOC-04725",
+          "title": "Supplier Onboarding Checklist #3898",
+          "rerank_score": -3.284,
+          "cosine": 0.2473
+        },
+        {
+          "doc": "DOC-01463",
+          "title": "Supplier Onboarding Checklist #5954",
+          "rerank_score": -3.294,
+          "cosine": 0.2472
+        },
+        {
+          "doc": "DOC-02110",
+          "title": "Supplier Onboarding Checklist #1779",
+          "rerank_score": -3.296,
+          "cosine": 0.2542
+        },
+        {
+          "doc": "DOC-01099",
+          "title": "Supplier Onboarding Checklist #3851",
+          "rerank_score": -3.297,
+          "cosine": 0.2502
+        }
+      ]
+    },
+    "informal_supplier_signal": {
+      "query": "email from supplier saying shipments will be short next week",
+      "top": [
+        {
+          "doc": "DOC-04076",
+          "title": "Re: next week volumes",
+          "rerank_score": -1.873,
+          "cosine": 0.5328
+        },
+        {
+          "doc": "DOC-05691",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank_score": -2.705,
+          "cosine": 0.3135
+        },
+        {
+          "doc": "DOC-01918",
+          "title": "Cycle Count Results #6266",
+          "rerank_score": -3.08,
+          "cosine": 0.278
+        },
+        {
+          "doc": "DOC-01664",
+          "title": "Supplier Onboarding Checklist #973",
+          "rerank_score": -3.153,
+          "cosine": 0.2769
+        },
+        {
+          "doc": "DOC-00584",
+          "title": "Supplier Onboarding Checklist #4535",
+          "rerank_score": -3.164,
+          "cosine": 0.2833
+        },
+        {
+          "doc": "DOC-05776",
+          "title": "Supplier Onboarding Checklist #6174",
+          "rerank_score": -3.183,
+          "cosine": 0.2777
+        },
+        {
+          "doc": "DOC-00673",
+          "title": "Supplier Onboarding Checklist #4233",
+          "rerank_score": -3.19,
+          "cosine": 0.3013
+        },
+        {
+          "doc": "DOC-05817",
+          "title": "Supplier Onboarding Checklist #2951",
+          "rerank_score": -3.2,
+          "cosine": 0.302
+        }
+      ]
+    },
+    "expedite_quotes": {
+      "query": "expedite quotation: units delivered before need-by date, price per unit, validity date",
+      "top": [
+        {
+          "doc": "DOC-05578",
+          "title": "Expedite quotation for drive units",
+          "rerank_score": -1.421,
+          "cosine": 0.6496
+        },
+        {
+          "doc": "DOC-00109",
+          "title": "Expedite quotation for sensor units",
+          "rerank_score": -1.459,
+          "cosine": 0.6158
+        },
+        {
+          "doc": "DOC-02556",
+          "title": "Expedite quotation for frame units",
+          "rerank_score": -1.513,
+          "cosine": 0.6043
+        },
+        {
+          "doc": "DOC-04076",
+          "title": "Re: next week volumes",
+          "rerank_score": -3.608,
+          "cosine": 0.1655
+        },
+        {
+          "doc": "DOC-07120",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank_score": -3.654,
+          "cosine": 0.2053
+        },
+        {
+          "doc": "DOC-01483",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank_score": -3.666,
+          "cosine": 0.212
+        },
+        {
+          "doc": "DOC-07345",
+          "title": "Amendment: service terms for Keystone Labs 3910",
+          "rerank_score": -3.68,
+          "cosine": 0.1475
+        },
+        {
+          "doc": "DOC-05691",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank_score": -3.692,
+          "cosine": 0.2295
+        }
+      ]
+    },
+    "priority_contracts": {
+      "query": "contract amendment designating a customer account as priority one for firm orders",
+      "top": [
+        {
+          "doc": "DOC-03383",
+          "title": "Amendment: service terms for Apex Retail 3254",
+          "rerank_score": -1.518,
+          "cosine": 0.5272
+        },
+        {
+          "doc": "DOC-07345",
+          "title": "Amendment: service terms for Keystone Labs 3910",
+          "rerank_score": -1.556,
+          "cosine": 0.5249
+        },
+        {
+          "doc": "DOC-03824",
+          "title": "Amendment: service terms for Cobalt Retail 2672",
+          "rerank_score": -1.596,
+          "cosine": 0.5175
+        },
+        {
+          "doc": "DOC-06057",
+          "title": "Amendment: service terms for Harbor Retail 3322",
+          "rerank_score": -2.292,
+          "cosine": 0.4517
+        },
+        {
+          "doc": "DOC-01483",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank_score": -3.706,
+          "cosine": 0.1318
+        },
+        {
+          "doc": "DOC-05691",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank_score": -3.747,
+          "cosine": 0.1149
+        },
+        {
+          "doc": "DOC-07120",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank_score": -3.813,
+          "cosine": 0.1308
+        },
+        {
+          "doc": "DOC-03922",
+          "title": "Packaging Spec Change #6203",
+          "rerank_score": -3.867,
+          "cosine": 0.1108
+        }
+      ]
+    },
+    "data_definitions": {
+      "query": "SOP definitions of usable stock, firm demand, current allocation plan and ASN authority",
+      "top": [
+        {
+          "doc": "DOC-07120",
+          "title": "SOP-114 Replenishment data definitions",
+          "rerank_score": -1.598,
+          "cosine": 0.5642
+        },
+        {
+          "doc": "DOC-01483",
+          "title": "Correction KCL-2026-118-R1",
+          "rerank_score": -3.619,
+          "cosine": 0.1665
+        },
+        {
+          "doc": "DOC-05691",
+          "title": "Formal notice KCL-2026-118: revised shipment quantities",
+          "rerank_score": -3.647,
+          "cosine": 0.1605
+        },
+        {
+          "doc": "DOC-00270",
+          "title": "Demand Review Minutes #4344",
+          "rerank_score": -3.914,
+          "cosine": 0.1492
+        },
+        {
+          "doc": "DOC-06459",
+          "title": "Demand Review Minutes #5734",
+          "rerank_score": -3.93,
+          "cosine": 0.1282
+        },
+        {
+          "doc": "DOC-01912",
+          "title": "Demand Review Minutes #917",
+          "rerank_score": -3.942,
+          "cosine": 0.1331
+        },
+        {
+          "doc": "DOC-07984",
+          "title": "Demand Review Minutes #3033",
+          "rerank_score": -3.954,
+          "cosine": 0.133
+        },
+        {
+          "doc": "DOC-02858",
+          "title": "Demand Review Minutes #6136",
+          "rerank_score": -3.957,
+          "cosine": 0.128
+        }
+      ]
+    },
+    "logistics_changes": {
+      "query": "carrier or freight change affecting shipments or surcharges",
+      "top": [
+        {
+          "doc": "DOC-03093",
+          "title": "Fuel surcharge update",
+          "rerank_score": -2.406,
+          "cosine": 0.4625
+        },
+        {
+          "doc": "DOC-01891",
+          "title": "Carrier Scorecard #3221",
+          "rerank_score": -3.059,
+          "cosine": 0.2845
+        },
+        {
+          "doc": "DOC-01411",
+          "title": "Carrier Scorecard #7744",
+          "rerank_score": -3.065,
+          "cosine": 0.2801
+        },
+        {
+          "doc": "DOC-02631",
+          "title": "Carrier Scorecard #5972",
+          "rerank_score": -3.069,
+          "cosine": 0.2848
+        },
+        {
+          "doc": "DOC-03282",
+          "title": "Carrier Scorecard #2324",
+          "rerank_score": -3.082,
+          "cosine": 0.2863
+        },
+        {
+          "doc": "DOC-03493",
+          "title": "Carrier Scorecard #5647",
+          "rerank_score": -3.095,
+          "cosine": 0.2968
+        },
+        {
+          "doc": "DOC-07095",
+          "title": "Carrier Scorecard #337",
+          "rerank_score": -3.096,
+          "cosine": 0.2855
+        },
+        {
+          "doc": "DOC-06949",
+          "title": "Carrier Scorecard #1609",
+          "rerank_score": -3.101,
+          "cosine": 0.2921
+        }
+      ]
+    }
+  },
+  "control_oneoff_docs": [
+    {
+      "doc": "DOC-00109",
+      "title": "Expedite quotation for sensor units"
+    },
+    {
+      "doc": "DOC-01483",
+      "title": "Correction KCL-2026-118-R1"
+    },
+    {
+      "doc": "DOC-02556",
+      "title": "Expedite quotation for frame units"
+    },
+    {
+      "doc": "DOC-03093",
+      "title": "Fuel surcharge update"
+    },
+    {
+      "doc": "DOC-03383",
+      "title": "Amendment: service terms for Apex Retail 3254"
+    },
+    {
+      "doc": "DOC-03824",
+      "title": "Amendment: service terms for Cobalt Retail 2672"
+    },
+    {
+      "doc": "DOC-04076",
+      "title": "Re: next week volumes"
+    },
+    {
+      "doc": "DOC-05578",
+      "title": "Expedite quotation for drive units"
+    },
+    {
+      "doc": "DOC-05691",
+      "title": "Formal notice KCL-2026-118: revised shipment quantities"
+    },
+    {
+      "doc": "DOC-06057",
+      "title": "Amendment: service terms for Harbor Retail 3322"
+    },
+    {
+      "doc": "DOC-07120",
+      "title": "SOP-114 Replenishment data definitions"
+    },
+    {
+      "doc": "DOC-07345",
+      "title": "Amendment: service terms for Keystone Labs 3910"
+    }
+  ],
+  "retrieved_top4_union": [
+    "DOC-00109",
+    "DOC-00270",
+    "DOC-01411",
+    "DOC-01483",
+    "DOC-01664",
+    "DOC-01891",
+    "DOC-01918",
+    "DOC-02556",
+    "DOC-02631",
+    "DOC-03093",
+    "DOC-03383",
+    "DOC-03751",
+    "DOC-03752",
+    "DOC-03824",
+    "DOC-04076",
+    "DOC-05578",
+    "DOC-05691",
+    "DOC-06057",
+    "DOC-06384",
+    "DOC-07120",
+    "DOC-07345"
+  ],
+  "control_recall_of_oneoff_in_top4": "12/12",
+  "missed_by_retrieval": []
+}

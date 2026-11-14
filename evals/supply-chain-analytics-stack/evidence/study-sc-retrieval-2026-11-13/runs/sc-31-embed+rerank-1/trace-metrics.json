@@ -1,0 +1,62 @@
+{
+ "analysis": {
+  "turns": 1,
+  "wall_clock_s": 1529.154,
+  "assistant_messages": 61,
+  "tool_calls": 73,
+  "tool_errors": 1,
+  "tool_s": 620.836,
+  "cost_usd": 2.862,
+  "retries": 1,
+  "rate_limited": 1,
+  "retry_wait_s": 2.0,
+  "tokens": {
+   "input": 122,
+   "output": 92697,
+   "cacheRead": 6113001,
+   "cacheWrite": 267690,
+   "total": 6473510
+  },
+  "per_turn": [
+   {
+    "file": "sc-31-embed+rerank-1-turn1.jsonl",
+    "wall_clock_s": 1529.154,
+    "tool_calls": 73,
+    "tokens": 6473510
+   }
+  ]
+ },
+ "total": {
+  "turns": 2,
+  "wall_clock_s": 1575.445,
+  "assistant_messages": 71,
+  "tool_calls": 80,
+  "tool_errors": 1,
+  "tool_s": 622.182,
+  "cost_usd": 3.107,
+  "retries": 4,
+  "rate_limited": 4,
+  "retry_wait_s": 16.0,
+  "tokens": {
+   "input": 138,
+   "output": 95634,
+   "cacheRead": 7446258,
+   "cacheWrite": 275000,
+   "total": 7817030
+  },
+  "per_turn": [
+   {
+    "file": "sc-31-embed+rerank-1-turn1.jsonl",
+    "wall_clock_s": 1529.154,
+    "tool_calls": 73,
+    "tokens": 6473510
+   },
+   {
+    "file": "sc-31-embed+rerank-1-turn2.jsonl",
+    "wall_clock_s": 46.291,
+    "tool_calls": 7,
+    "tokens": 1343520
+   }
+  ]
+ }
+}

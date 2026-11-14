@@ -1,0 +1,110 @@
+{
+  "backend": "scikit-learn 1.7.2, CPU control for cuML; pandas 2.3.3, CPU control for cuDF",
+  "target_week": "2026-11-02",
+  "horizon_weeks_from_last_observed": 2,
+  "history": {
+    "site_items": 298972,
+    "weeks": 104,
+    "first_week": "2024-10-28",
+    "last_week": "2026-10-19",
+    "complete_share": 1.0,
+    "aggregate_cycle_drop_week_indices": [
+      13,
+      26,
+      39,
+      52,
+      65,
+      78,
+      91
+    ],
+    "cycle_note": "13-week sawtooth: aggregate drops ~15% every 13 weeks (next reset week 2026-10-26), grows ~1.5%/week within cycle; 2026-11-02 is cycle position 1"
+  },
+  "split": {
+    "train_target_weeks": [
+      "2025-05-12",
+      "2026-07-27"
+    ],
+    "test_target_weeks": [
+      "2026-08-03",
+      "2026-10-19"
+    ],
+    "horizon": 2,
+    "leakage_check": "features use weeks <= target-2 only; train targets end before first test target"
+  },
+  "backtest_mean_over_12_weeks": [
+    {
+      "method": "gbm_pooled",
+      "wape_mean": 0.1023,
+      "bias_mean": 0.0009
+    },
+    {
+      "method": "ma4",
+      "wape_mean": 0.1188,
+      "bias_mean": -0.0143
+    },
+    {
+      "method": "naive_last",
+      "wape_mean": 0.1429,
+      "bias_mean": -0.0141
+    },
+    {
+      "method": "seasonal13_level",
+      "wape_mean": 0.1493,
+      "bias_mean": 0.0042
+    },
+    {
+      "method": "seasonal52_yoy",
+      "wape_mean": 0.1507,
+      "bias_mean": 0.009
+    }
+  ],
+  "backtest_cycle_position_1_week": [
+    {
+      "method": "naive_last",
+      "target_week": "2026-08-03",
+      "wape": 0.1921,
+      "bias": 0.1449
+    },
+    {
+      "method": "ma4",
+      "target_week": "2026-08-03",
+      "wape": 0.1564,
+      "bias": 0.1215
+    },
+    {
+      "method": "seasonal13_level",
+      "target_week": "2026-08-03",
+      "wape": 0.1609,
+      "bias": 0.0032
+    },
+    {
+      "method": "seasonal52_yoy",
+      "target_week": "2026-08-03",
+      "wape": 0.1626,
+      "bias": 0.0038
+    },
+    {
+      "method": "gbm_pooled",
+      "target_week": "2026-08-03",
+      "wape": 0.1141,
+      "bias": -0.004
+    }
+  ],
+  "selected_method": "gbm_pooled",
+  "forecast_totals_2026-11-02": {
+    "history_model": 22482104.847663652,
+    "gbm": 22482104.847663652,
+    "BASE_fcst_weekly": 26904443.0,
+    "used": 22473601,
+    "last_observed_week_2026-10-19": 25711584.0
+  },
+  "base_vs_history": {
+    "corr_site_item": -0.0003,
+    "ratio_total_base_to_history": 1.1967
+  },
+  "support": {
+    "history_supported_site_items": 288797,
+    "no_forecast_history_insufficient": 10175,
+    "base_used": 0
+  }
+}

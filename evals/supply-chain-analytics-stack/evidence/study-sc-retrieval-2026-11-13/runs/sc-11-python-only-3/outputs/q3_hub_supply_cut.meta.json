@@ -1,0 +1,12 @@
+{
+  "file": "q3_hub_supply_cut.csv",
+  "rows": 30,
+  "columns": [
+    "hub_cd",
+    "asn_orig",
+    "expected",
+    "cut_units",
+    "cut_share"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

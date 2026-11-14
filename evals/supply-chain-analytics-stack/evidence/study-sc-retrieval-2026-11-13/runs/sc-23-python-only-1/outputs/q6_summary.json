@@ -1,0 +1,216 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_rows": 97506,
+  "allocated_units": 10167078,
+  "held_at_hub_units": 359300,
+  "arriving_expected": 10526378,
+  "priority_lines": [
+    {
+      "customer": "Keystone Foods 1151",
+      "so_id": 4102,
+      "line": 1,
+      "site": "S0344",
+      "item": "IT-CAB-02011",
+      "family": "CABLE",
+      "qty": 69,
+      "req_dt": "2026-10-25",
+      "usable_stock": 6,
+      "net_need_after_stock": 63,
+      "allocated": 0,
+      "remaining_gap": 63,
+      "same_hub_surplus": 0
+    },
+    {
+      "customer": "Keystone Foods 1151",
+      "so_id": 4102,
+      "line": 2,
+      "site": "S0344",
+      "item": "IT-CTR-00870",
+      "family": "CTRL",
+      "qty": 43,
+      "req_dt": "2026-10-24",
+      "usable_stock": 24,
+      "net_need_after_stock": 19,
+      "allocated": 177,
+      "remaining_gap": 0,
+      "same_hub_surplus": 0
+    },
+    {
+      "customer": "Lumen Foods 3683",
+      "so_id": 13032,
+      "line": 1,
+      "site": "S0572",
+      "item": "IT-CAB-00891",
+      "family": "CABLE",
+      "qty": 68,
+      "req_dt": "2026-10-24",
+      "usable_stock": 96,
+      "net_need_after_stock": 0,
+      "allocated": 304,
+      "remaining_gap": 0,
+      "same_hub_surplus": 0
+    },
+    {
+      "customer": "Lumen Foods 3683",
+      "so_id": 13032,
+      "line": 2,
+      "site": "S0572",
+      "item": "IT-DRI-02325",
+      "family": "DRIVE",
+      "qty": 7,
+      "req_dt": "2026-10-24",
+      "usable_stock": 90,
+      "net_need_after_stock": 0,
+      "allocated": 0,
+      "remaining_gap": 0,
+      "same_hub_surplus": 0
+    }
+  ],
+  "watch_accounts": [
+    {
+      "cust_id": 4866,
+      "lines": [
+        {
+          "so_id": 17203,
+          "line_no": 2,
+          "status_cd": "P",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-10-25",
+          "item_id": 1418,
+          "qty_ord": 64,
+          "site_id": 247,
+          "usable_ea": 68,
+          "need_firm": 0.0,
+          "units": 30.0,
+          "firm_gap": 0.0
+        },
+        {
+          "so_id": 17205,
+          "line_no": 2,
+          "status_cd": "P",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-11-01",
+          "item_id": 2671,
+          "qty_ord": 35,
+          "site_id": 764,
+          "usable_ea": 78,
+          "need_firm": 0.0,
+          "units": 0.0,
+          "firm_gap": 0.0
+        },
+        {
+          "so_id": 17205,
+          "line_no": 3,
+          "status_cd": "P",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-10-26",
+          "item_id": 1874,
+          "qty_ord": 45,
+          "site_id": 764,
+          "usable_ea": 24,
+          "need_firm": 0.0,
+          "units": 32.0,
+          "firm_gap": 0.0
+        }
+      ]
+    },
+    {
+      "cust_id": 5694,
+      "lines": [
+        {
+          "so_id": 20088,
+          "line_no": 1,
+          "status_cd": "R",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-10-26",
+          "item_id": 565,
+          "qty_ord": 43,
+          "site_id": 777,
+          "usable_ea": 119,
+          "need_firm": 0.0,
+          "units": 45.0,
+          "firm_gap": 0.0
+        },
+        {
+          "so_id": 20089,
+          "line_no": 1,
+          "status_cd": "P",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-10-23",
+          "item_id": 1038,
+          "qty_ord": 44,
+          "site_id": 777,
+          "usable_ea": 113,
+          "need_firm": 0.0,
+          "units": 0.0,
+          "firm_gap": 0.0
+        },
+        {
+          "so_id": 20089,
+          "line_no": 2,
+          "status_cd": "P",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-10-28",
+          "item_id": 2937,
+          "qty_ord": 20,
+          "site_id": 777,
+          "usable_ea": 72,
+          "need_firm": 0.0,
+          "units": 0.0,
+          "firm_gap": 0.0
+        },
+        {
+          "so_id": 20090,
+          "line_no": 1,
+          "status_cd": "R",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-10-23",
+          "item_id": 413,
+          "qty_ord": 21,
+          "site_id": 777,
+          "usable_ea": 120,
+          "need_firm": 0.0,
+          "units": 0.0,
+          "firm_gap": 0.0
+        },
+        {
+          "so_id": 20091,
+          "line_no": 1,
+          "status_cd": "R",
+          "ord_type_cd": "STD",
+          "req_dt": "2026-11-02",
+          "item_id": 1080,
+          "qty_ord": 36,
+          "site_id": 777,
+          "usable_ea": 82,
+          "need_firm": 0.0,
+          "units": 0.0,
+          "firm_gap": 0.0
+        }
+      ]
+    }
+  ],
+  "transfer_potential": {
+    "firm_gap_units": 78180,
+    "coverable_by_same_hub_surplus": 42584,
+    "hub_items": 2682,
+    "rule": "surplus = usable stock minus own firm due minus own wk1 forecast; same hub only; not booked"
+  },
+  "base_metrics": {
+    "firm_due_units": 489891,
+    "firm_short_units": 78180,
+    "firm_fill_pct": 84.041,
+    "priority_firm_units": 187,
+    "priority_short_units": 63,
+    "priority_fill_pct": 66.31,
+    "sites_with_firm_short": 1311,
+    "site_items_with_firm_short": 2755,
+    "fcst_units": 22385137,
+    "fcst_net_need": 9236029,
+    "fcst_short_units": 6273676,
+    "fcst_net_need_fill_pct": 32.074,
+    "allocated_units_at_need_site_items": 10167078,
+    "excess_over_need_units": 7166057
+  },
+  "scenario_table": "outputs/q5_scenarios.csv"
+}

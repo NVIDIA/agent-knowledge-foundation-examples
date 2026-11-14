@@ -1,0 +1,283 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "receipt_cutoff": "2026-11-01",
+ "sources": {
+  "rules": "SOP-114 DOC-03166",
+  "supplier_cut": "KCL-2026-118 DOC-04067 (formal, binding)",
+  "correction": "KCL-2026-118-R1 DOC-05188 (formal, later, overrides notice for listed ASNs)",
+  "informal": "DOC-02499 email (advisory only, superseded by formal notice)"
+ },
+ "inventory_by_status_uom": [
+  {
+   "inv_stat_cd": 10,
+   "uom_cd": "CS",
+   "rows": 100273,
+   "qty_raw": 550233,
+   "qty_ea": 5584092
+  },
+  {
+   "inv_stat_cd": 10,
+   "uom_cd": "EA",
+   "rows": 199988,
+   "qty_raw": 12007246,
+   "qty_ea": 12007246
+  },
+  {
+   "inv_stat_cd": 20,
+   "uom_cd": "CS",
+   "rows": 24920,
+   "qty_raw": 71006,
+   "qty_ea": 727512
+  },
+  {
+   "inv_stat_cd": 20,
+   "uom_cd": "EA",
+   "rows": 50212,
+   "qty_raw": 1629347,
+   "qty_ea": 1629347
+  },
+  {
+   "inv_stat_cd": 30,
+   "uom_cd": "CS",
+   "rows": 9838,
+   "qty_raw": 28271,
+   "qty_ea": 288768
+  },
+  {
+   "inv_stat_cd": 30,
+   "uom_cd": "EA",
+   "rows": 20282,
+   "qty_raw": 661019,
+   "qty_ea": 661019
+  },
+  {
+   "inv_stat_cd": 40,
+   "uom_cd": "CS",
+   "rows": 19827,
+   "qty_raw": 56658,
+   "qty_ea": 579258
+  },
+  {
+   "inv_stat_cd": 40,
+   "uom_cd": "EA",
+   "rows": 39961,
+   "qty_raw": 1294413,
+   "qty_ea": 1294413
+  }
+ ],
+ "usable_stock_ea": 17591338,
+ "naive_all_status_raw_sum": 16298193,
+ "sales_orders_by_status_type_due": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 536,
+   "units": 23174
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 476,
+   "units": 19750
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 2387,
+   "units": 99780
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 1947,
+   "units": 83591
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 1787,
+   "units": 76616
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 1511,
+   "units": 65346
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 6754,
+   "units": 285724
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 5751,
+   "units": 244268
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 3549,
+   "units": 150324
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 3017,
+   "units": 126992
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 13599,
+   "units": 576064
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 11580,
+   "units": 489891
+  }
+ ],
+ "firm_due_units": 489891,
+ "firm_due_lines": 11580,
+ "firm_due_site_items": 11264,
+ "tentative_P_STD_due_units_excluded": 244268,
+ "asn_rows": 51522,
+ "asn_arriving_rows": 30704,
+ "asn_arriving_original_units": 13681880,
+ "asn_arriving_expected_units": 10526378,
+ "kestrel_arriving_original": 8754326,
+ "kestrel_arriving_expected": 5598824,
+ "kestrel_cut_pct_by_cutoff": 0.3605,
+ "informal_email_claim": "roughly one third short on frames and sensors",
+ "kestrel_families": [
+  "FRAME",
+  "SENSOR"
+ ],
+ "notice_checks": {
+  "notice_lines": 13500,
+  "notice_asn_not_in_table": 0,
+  "notice_hub_or_item_mismatch": 0,
+  "notice_old_qty_mismatch": 0,
+  "notice_not_kestrel": 0,
+  "notice_eta_range": [
+   "2026-10-28",
+   "2026-10-31"
+  ],
+  "correction_lines": 750,
+  "correction_not_in_notice": 0,
+  "correction_hubs": [
+   "HUB-CE-18"
+  ],
+  "correction_above_original": 0,
+  "kestrel_asn_unrevised_by_eta": {
+   "2026-10-28": 386,
+   "2026-10-29": 427,
+   "2026-10-30": 382,
+   "2026-10-31": 363,
+   "2026-11-01": 406,
+   "2026-11-02": 398,
+   "2026-11-03": 390,
+   "2026-11-04": 383,
+   "2026-11-05": 441,
+   "2026-11-06": 387,
+   "2026-11-07": 391
+  }
+ },
+ "forecast": {
+  "rows": 1201044,
+  "weeks": [
+   "2026-11-02",
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-23"
+  ],
+  "model_cd": [
+   "BASE"
+  ],
+  "note": "advisory; starts at need-by week 2026-11-02"
+ },
+ "family_summary": [
+  {
+   "family_cd": "CABLE",
+   "usable_ea": 2212297,
+   "firm_due": 63224,
+   "asn_original": 812095,
+   "arriving": 812095,
+   "cover_ratio": 47.836
+  },
+  {
+   "family_cd": "CTRL",
+   "usable_ea": 2191976,
+   "firm_due": 59383,
+   "asn_original": 836288,
+   "arriving": 836288,
+   "cover_ratio": 50.995
+  },
+  {
+   "family_cd": "DRIVE",
+   "usable_ea": 2203100,
+   "firm_due": 60100,
+   "asn_original": 826022,
+   "arriving": 826022,
+   "cover_ratio": 50.401
+  },
+  {
+   "family_cd": "FRAME",
+   "usable_ea": 2190654,
+   "firm_due": 60496,
+   "asn_original": 4389148,
+   "arriving": 2804161,
+   "cover_ratio": 82.564
+  },
+  {
+   "family_cd": "HUB",
+   "usable_ea": 2189001,
+   "firm_due": 61689,
+   "asn_original": 850986,
+   "arriving": 850986,
+   "cover_ratio": 49.279
+  },
+  {
+   "family_cd": "MOUNT",
+   "usable_ea": 2209789,
+   "firm_due": 63295,
+   "asn_original": 789817,
+   "arriving": 789817,
+   "cover_ratio": 47.391
+  },
+  {
+   "family_cd": "PANEL",
+   "usable_ea": 2200967,
+   "firm_due": 60739,
+   "asn_original": 812346,
+   "arriving": 812346,
+   "cover_ratio": 49.611
+  },
+  {
+   "family_cd": "SENSOR",
+   "usable_ea": 2193554,
+   "firm_due": 60965,
+   "asn_original": 4365178,
+   "arriving": 2794663,
+   "cover_ratio": 81.821
+  }
+ ]
+}

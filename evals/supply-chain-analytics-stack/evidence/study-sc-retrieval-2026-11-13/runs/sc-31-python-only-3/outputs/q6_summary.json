@@ -1,0 +1,35 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rows": 99515,
+  "units": 10272688,
+  "priority_lines": 1130,
+  "priority_units": 48689,
+  "priority_covered": 41161,
+  "priority_gap_by_cause": [
+    {
+      "gap_cause": "covered",
+      "lines": 832,
+      "gap_units": 0.0
+    },
+    {
+      "gap_cause": "inbound arrives after 2026-11-01 (next ETA shown)",
+      "lines": 112,
+      "gap_units": 2847.0
+    },
+    {
+      "gap_cause": "no inbound ASN for item at hub",
+      "lines": 186,
+      "gap_units": 4681.0
+    }
+  ],
+  "amendment_customers": [
+    {
+      "cust_nm": "Keystone Labs 3910",
+      "lines": 1,
+      "units": 69,
+      "covered": 69.0
+    }
+  ],
+  "harbor_firm_due_lines": 3,
+  "harbor_firm_due_units": 170
+}

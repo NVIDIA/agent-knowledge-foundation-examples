@@ -1,0 +1,5 @@
+{
+  "file": "q4_forecast_2026-11-02.csv",
+  "rows": 300113,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

@@ -1,0 +1,138 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "rule": "current = highest version with status REL (SOP-114, DOC-03166); WIP v4 is a draft, ARC v2 archived",
+  "plan_lines": 102590,
+  "plan_units": 13236376,
+  "plan_units_executable_after_cut": 10184393,
+  "hub_item_reconciliation": {
+    "hub_items_in_plan": 29706,
+    "hub_items_arriving": 30704,
+    "plan_equals_original_asn": 29706,
+    "arriving_not_in_plan": 998,
+    "arriving_not_in_plan_units_expected": 341985,
+    "not_in_plan_by_eta": {
+      "2026-10-28": 215,
+      "2026-10-29": 228,
+      "2026-10-30": 215,
+      "2026-10-31": 217,
+      "2026-11-01": 123
+    },
+    "plan_hub_items_by_eta": {
+      "2026-10-28": 6669,
+      "2026-10-29": 6582,
+      "2026-10-30": 6585,
+      "2026-10-31": 6480,
+      "2026-11-01": 3390
+    }
+  },
+  "executed_assumption": "plan lines scaled pro rata to the revised expected arrival of each hub-item (largest-remainder integer rounding); assumption, not a documented rule",
+  "coverage_total": {
+    "firm_due": 489891.0,
+    "stock_only": 0.761481635710801,
+    "plan_written": 0.8363758468720593,
+    "plan_executed": 0.8354756466234325,
+    "short_units_executed": 80599.0,
+    "site_items_short_executed": 2887.0
+  },
+  "coverage_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 63224.0,
+      "stock_only": 0.7682209287612299,
+      "plan_written": 0.8061179299000379,
+      "plan_executed": 0.8061179299000379,
+      "short_units_executed": 12258.0,
+      "site_items_short_executed": 418.0
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 59383.0,
+      "stock_only": 0.7651516427260328,
+      "plan_written": 0.8097266894565784,
+      "plan_executed": 0.8097266894565784,
+      "short_units_executed": 11299.0,
+      "site_items_short_executed": 397.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 60100.0,
+      "stock_only": 0.7576206322795341,
+      "plan_written": 0.8109650582362729,
+      "plan_executed": 0.8109650582362729,
+      "short_units_executed": 11361.0,
+      "site_items_short_executed": 380.0
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 60496.0,
+      "stock_only": 0.7669597989949749,
+      "plan_written": 0.924160275059508,
+      "plan_executed": 0.9216146522084104,
+      "short_units_executed": 4742.0,
+      "site_items_short_executed": 175.0
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 61689.0,
+      "stock_only": 0.7664737635559014,
+      "plan_written": 0.809885068650813,
+      "plan_executed": 0.809885068650813,
+      "short_units_executed": 11728.0,
+      "site_items_short_executed": 433.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 63295.0,
+      "stock_only": 0.752255312425942,
+      "plan_written": 0.8008847460304921,
+      "plan_executed": 0.8008847460304921,
+      "short_units_executed": 12603.0,
+      "site_items_short_executed": 447.0
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 60739.0,
+      "stock_only": 0.7503416256441495,
+      "plan_written": 0.802515681851858,
+      "plan_executed": 0.802515681851858,
+      "short_units_executed": 11995.0,
+      "site_items_short_executed": 456.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 60965.0,
+      "stock_only": 0.7649142950873452,
+      "plan_written": 0.929041253178053,
+      "plan_executed": 0.9243336340523252,
+      "short_units_executed": 4613.0,
+      "site_items_short_executed": 181.0
+    }
+  ],
+  "plan_alloc_to_sites_without_firm_due_units": 12750933
+}

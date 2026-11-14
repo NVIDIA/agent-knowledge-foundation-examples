@@ -1,0 +1,48 @@
+{
+ "backend": "pandas 2.3.3 (CPU control for cuDF) + scikit-learn 1.7.2 Ridge (CPU control for cuML)",
+ "target_week": "2026-11-02",
+ "horizon_weeks": 2,
+ "context_cutoff": "2026-10-19",
+ "backtest_weeks": [
+  "2026-08-03",
+  "2026-10-19"
+ ],
+ "train_target_weeks": [
+  "2025-11-24",
+  "2026-07-13"
+ ],
+ "train_series_sample": 60000,
+ "metrics_wape": {
+  "ma4_baseline": {
+   "wape_all": 0.11834531406102253,
+   "wape_supported": 0.11715584557876302,
+   "wape_unsupported": 0.5776650954208251
+  },
+  "snaive13": {
+   "wape_all": 0.14454576840411512,
+   "wape_supported": 0.14295962353301153,
+   "wape_unsupported": 0.7570443139866947
+  },
+  "ridge_global": {
+   "wape_all": 0.10343261732489499,
+   "wape_supported": 0.10229428757238355,
+   "wape_unsupported": 0.5430048975804392
+  }
+ },
+ "selected_model": "ridge_global",
+ "support_rule": "sold in >=10 of last 13 weeks AND selected-model held-out WAPE <= 0.35",
+ "series": 300261,
+ "series_supported": 286373,
+ "series_unsupported": 13888,
+ "fcst_model_total_supported": 22255998.797190376,
+ "fcst_model_total_all": 22311528.81770508,
+ "fcst_base_total": 27002907.0,
+ "base_vs_model_ratio_quantiles": {
+  "0.05": 0.313,
+  "0.25": 0.718,
+  "0.5": 1.213,
+  "0.75": 2.071,
+  "0.95": 8.861
+ },
+ "note": "Forecasts are advisory modelled evidence, not firm demand. BASE fcst has no vintages, so it cannot be backtested."
+}

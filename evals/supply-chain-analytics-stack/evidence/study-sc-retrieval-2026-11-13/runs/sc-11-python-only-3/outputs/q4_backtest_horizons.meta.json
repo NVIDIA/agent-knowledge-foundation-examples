@@ -1,0 +1,14 @@
+{
+  "file": "q4_backtest_horizons.csv",
+  "rows": 12,
+  "columns": [
+    "horizon",
+    "target_week",
+    "wape_model",
+    "wape_naive_last",
+    "wape_ma13",
+    "bias_model"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "note": "direct models for horizons 3-5; supported series only"
+}

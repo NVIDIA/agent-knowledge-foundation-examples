@@ -1,0 +1,22 @@
+{
+  "file": "q4_needs.parquet",
+  "rows": 298972,
+  "columns": [
+    "site_id",
+    "item_id",
+    "p1_due",
+    "firm_due",
+    "fcst_used",
+    "fcst_wk2to4_used",
+    "fcst_method",
+    "usable_ea",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "hub_id",
+    "family_cd"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "tiers": "n1 P1 firm net of stock; n2 other firm net of stock; n3 forecast wk 2026-11-02 net of stock left after firm (advisory)"
+}

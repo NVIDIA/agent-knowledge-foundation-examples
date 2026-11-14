@@ -1,0 +1,8 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "rows": 88068,
+ "units": 10240938,
+ "sites": 2000,
+ "items": 2999,
+ "checks": "unique keys, positive units, per hub-item <= expected arrivals: pass"
+}

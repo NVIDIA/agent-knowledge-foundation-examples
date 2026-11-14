@@ -1,0 +1,172 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "answers": {
+  "C01": 225,
+  "C02": 362,
+  "C03": 305,
+  "C04": 30,
+  "C05": [
+   "Ember Labs 1640",
+   "Ember Retail 2445",
+   "Harbor Retail 137"
+  ],
+  "C06": 33,
+  "C07": 458,
+  "C08": 114,
+  "C09": 49,
+  "C10": 499,
+  "C11": [
+   "DRIVE",
+   "FRAME"
+  ],
+  "C12": 204,
+  "C13": 29,
+  "C14": 513,
+  "C15": 405,
+  "C16": 48,
+  "C17": 515,
+  "C18": 24,
+  "C19": 526,
+  "C20": 666,
+  "C21": 35,
+  "C22": 76,
+  "C23": 261,
+  "C24": 176,
+  "C25": 99,
+  "C26": 120,
+  "C27": 402,
+  "C28": 60,
+  "C29": 302,
+  "C30": 242,
+  "C31": 90,
+  "C32": 6
+ },
+ "arrival_detail": {
+  "C01": [
+   {
+    "asn_id": 8877,
+    "qty_ship": 375,
+    "revised_qty": 225,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-31"
+   }
+  ],
+  "C02": [
+   {
+    "asn_id": 37427,
+    "qty_ship": 452,
+    "revised_qty": 362,
+    "revision_source": "DOC-02853 KCL-2026-118-R1",
+    "eta_dt": "2026-10-29"
+   }
+  ],
+  "C03": [
+   {
+    "asn_id": 14009,
+    "qty_ship": 508,
+    "revised_qty": 305,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-30"
+   }
+  ],
+  "C07": [
+   {
+    "asn_id": 21338,
+    "qty_ship": 763,
+    "revised_qty": 458,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-30"
+   }
+  ],
+  "C10": [
+   {
+    "asn_id": 26281,
+    "qty_ship": 831,
+    "revised_qty": 499,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-28"
+   }
+  ],
+  "C14": [
+   {
+    "asn_id": 37290,
+    "qty_ship": 641,
+    "revised_qty": 513,
+    "revision_source": "DOC-02853 KCL-2026-118-R1",
+    "eta_dt": "2026-10-30"
+   }
+  ],
+  "C15": [
+   {
+    "asn_id": 9196,
+    "qty_ship": 675,
+    "revised_qty": 405,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-29"
+   }
+  ],
+  "C17": [
+   {
+    "asn_id": 7459,
+    "qty_ship": 859,
+    "revised_qty": 515,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-30"
+   }
+  ],
+  "C19": [
+   {
+    "asn_id": 24506,
+    "qty_ship": 877,
+    "revised_qty": 526,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-31"
+   }
+  ],
+  "C20": [
+   {
+    "asn_id": 36098,
+    "qty_ship": 832,
+    "revised_qty": 666,
+    "revision_source": "DOC-02853 KCL-2026-118-R1",
+    "eta_dt": "2026-10-31"
+   }
+  ],
+  "C23": [
+   {
+    "asn_id": 5075,
+    "qty_ship": 435,
+    "revised_qty": 261,
+    "revision_source": "DOC-06881 KCL-2026-118",
+    "eta_dt": "2026-10-28"
+   }
+  ],
+  "C27": [
+   {
+    "asn_id": 37373,
+    "qty_ship": 503,
+    "revised_qty": 402,
+    "revision_source": "DOC-02853 KCL-2026-118-R1",
+    "eta_dt": "2026-10-31"
+   }
+  ],
+  "C29": [
+   {
+    "asn_id": 36052,
+    "qty_ship": 378,
+    "revised_qty": 302,
+    "revision_source": "DOC-02853 KCL-2026-118-R1",
+    "eta_dt": "2026-10-31"
+   }
+  ],
+  "C30": [
+   {
+    "asn_id": 36062,
+    "qty_ship": 303,
+    "revised_qty": 242,
+    "revision_source": "DOC-02853 KCL-2026-118-R1",
+    "eta_dt": "2026-10-29"
+   }
+  ]
+ }
+}

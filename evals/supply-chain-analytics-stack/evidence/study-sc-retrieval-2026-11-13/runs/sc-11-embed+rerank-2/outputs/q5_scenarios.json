@@ -1,0 +1,726 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP, CPU control for cuOpt",
+  "quotes": [
+    {
+      "doc": "DOC-01695",
+      "supplier": "Delta Industries 3",
+      "quote_date": "2026-10-17",
+      "units": 622,
+      "family_cd": "SENSOR",
+      "usd_per_unit": 40.0,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false,
+      "current_sourcing_families_of_supplier": "HUB"
+    },
+    {
+      "doc": "DOC-03113",
+      "supplier": "Cobalt Manufacturing 2",
+      "quote_date": "2026-10-18",
+      "units": 465,
+      "family_cd": "FRAME",
+      "usd_per_unit": 18.0,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "current_sourcing_families_of_supplier": null
+    },
+    {
+      "doc": "DOC-04612",
+      "supplier": "Ember Industries 4",
+      "quote_date": "2026-10-23",
+      "units": 360,
+      "family_cd": "DRIVE",
+      "usd_per_unit": 18.0,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "current_sourcing_families_of_supplier": null
+    }
+  ],
+  "fixed_across_scenarios": "need table (firm due, usable stock, model forecast wk1, forward-cover assumption), site->hub mapping, REL plan site set for the current rule, receipt cutoff 2026-11-01",
+  "scenarios": {
+    "S0_base": {
+      "description": "KCL-2026-118 + R1 (formal notices), no expedite",
+      "supply_arriving": 10547152,
+      "kestrel_arriving": 5592817,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": -15821905.5,
+        "n_vars": 348278,
+        "integral_vertex": true,
+        "feasibility_check": "passed"
+      },
+      "expedite_used": {},
+      "expedite_cost_usd": 0.0,
+      "expedite_destinations": [],
+      "proposed": {
+        "firm_short_units": 76745,
+        "firm_fill_pct_of_due": 84.33,
+        "advisory_filled": 3008966,
+        "advisory_fill_pct": 32.15,
+        "forward_cover_filled": 6245387,
+        "units_beyond_need": 0,
+        "firm_master_p1_filled": 3950,
+        "firm_contract_need": 0
+      },
+      "current_rule": {
+        "firm_short_units": 79539,
+        "firm_fill_pct_of_due": 83.76,
+        "advisory_filled": 2655589,
+        "advisory_fill_pct": 28.37,
+        "forward_cover_filled": 5621956,
+        "units_beyond_need": 1861470,
+        "firm_master_p1_filled": 3724
+      },
+      "proposed_alloc_by_family": {
+        "CABLE": 714895,
+        "CTRL": 742795,
+        "DRIVE": 731088,
+        "FRAME": 2476120,
+        "HUB": 699348,
+        "MOUNT": 744446,
+        "PANEL": 717693,
+        "SENSOR": 2469249
+      }
+    },
+    "S1_r1_recovery_fails": {
+      "description": "HUB-CE-18 back to KCL-2026-118 quantities (R1 partial recovery does not materialise)",
+      "supply_arriving": 10456828,
+      "kestrel_arriving": 5502493,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": -15789591.5,
+        "n_vars": 348278,
+        "integral_vertex": true,
+        "feasibility_check": "passed"
+      },
+      "expedite_used": {},
+      "expedite_cost_usd": 0.0,
+      "expedite_destinations": [],
+      "proposed": {
+        "firm_short_units": 76745,
+        "firm_fill_pct_of_due": 84.33,
+        "advisory_filled": 3007680,
+        "advisory_fill_pct": 32.13,
+        "forward_cover_filled": 6183679,
+        "units_beyond_need": 0,
+        "firm_master_p1_filled": 3950,
+        "firm_contract_need": 0
+      },
+      "current_rule": {
+        "firm_short_units": 79597,
+        "firm_fill_pct_of_due": 83.74,
+        "advisory_filled": 2650666,
+        "advisory_fill_pct": 28.32,
+        "forward_cover_filled": 5572473,
+        "units_beyond_need": 1829098,
+        "firm_master_p1_filled": 3724
+      },
+      "proposed_alloc_by_family": {
+        "CABLE": 714895,
+        "CTRL": 742795,
+        "DRIVE": 731088,
+        "FRAME": 2443525,
+        "HUB": 699348,
+        "MOUNT": 744446,
+        "PANEL": 717693,
+        "SENSOR": 2438850
+      }
+    },
+    "S2_broad_cut": {
+      "description": "S1 + Kestrel ASNs at hubs 19-30 (not in any formal notice) cut to 60% like hubs 1-18; informal email DOC-06360 hints \"roughly a third\"",
+      "supply_arriving": 10195344,
+      "kestrel_arriving": 5241009,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": -15652230.0,
+        "n_vars": 348278,
+        "integral_vertex": true,
+        "feasibility_check": "passed"
+      },
+      "expedite_used": {},
+      "expedite_cost_usd": 0.0,
+      "expedite_destinations": [],
+      "proposed": {
+        "firm_short_units": 76769,
+        "firm_fill_pct_of_due": 84.32,
+        "advisory_filled": 2986687,
+        "advisory_fill_pct": 31.91,
+        "forward_cover_filled": 5991284,
+        "units_beyond_need": 0,
+        "firm_master_p1_filled": 3950,
+        "firm_contract_need": 0
+      },
+      "current_rule": {
+        "firm_short_units": 79860,
+        "firm_fill_pct_of_due": 83.69,
+        "advisory_filled": 2619757,
+        "advisory_fill_pct": 27.99,
+        "forward_cover_filled": 5417198,
+        "units_beyond_need": 1762533,
+        "firm_master_p1_filled": 3700
+      },
+      "proposed_alloc_by_family": {
+        "CABLE": 714895,
+        "CTRL": 742795,
+        "DRIVE": 731088,
+        "FRAME": 2335293,
+        "HUB": 699348,
+        "MOUNT": 744446,
+        "PANEL": 717693,
+        "SENSOR": 2333670
+      }
+    },
+    "S3_base_expedite": {
+      "description": "S0 + valid quotes only (frame DOC-03113, drive DOC-04612); sensor DOC-01695 expired 2026-10-25",
+      "supply_arriving": 10547152,
+      "kestrel_arriving": 5592817,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": -16027204.675000003,
+        "n_vars": 508879,
+        "integral_vertex": true,
+        "feasibility_check": "passed"
+      },
+      "expedite_used": {
+        "DOC-03113:FRAME": 465,
+        "DOC-04612:DRIVE": 360
+      },
+      "expedite_cost_usd": 14850.0,
+      "expedite_destinations": [
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 20,
+          "item_id": 216,
+          "units": 66,
+          "hub_cd": "HUB-SE-20"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 20,
+          "item_id": 760,
+          "units": 19,
+          "hub_cd": "HUB-SE-20"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 20,
+          "item_id": 2920,
+          "units": 25,
+          "hub_cd": "HUB-SE-20"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 21,
+          "item_id": 2592,
+          "units": 43,
+          "hub_cd": "HUB-MW-21"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 22,
+          "item_id": 2304,
+          "units": 46,
+          "hub_cd": "HUB-SW-22"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 23,
+          "item_id": 2952,
+          "units": 16,
+          "hub_cd": "HUB-NW-23"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 23,
+          "item_id": 2984,
+          "units": 13,
+          "hub_cd": "HUB-NW-23"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 24,
+          "item_id": 480,
+          "units": 27,
+          "hub_cd": "HUB-CE-24"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 24,
+          "item_id": 544,
+          "units": 24,
+          "hub_cd": "HUB-CE-24"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 24,
+          "item_id": 1120,
+          "units": 10,
+          "hub_cd": "HUB-CE-24"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 25,
+          "item_id": 2888,
+          "units": 37,
+          "hub_cd": "HUB-NE-25"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 27,
+          "item_id": 1264,
+          "units": 8,
+          "hub_cd": "HUB-MW-27"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 512,
+          "units": 23,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 624,
+          "units": 29,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 1024,
+          "units": 31,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 2808,
+          "units": 16,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 29,
+          "item_id": 2192,
+          "units": 6,
+          "hub_cd": "HUB-NW-29"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 30,
+          "item_id": 2288,
+          "units": 20,
+          "hub_cd": "HUB-CE-30"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 30,
+          "item_id": 2928,
+          "units": 6,
+          "hub_cd": "HUB-CE-30"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 2,
+          "item_id": 549,
+          "units": 7,
+          "hub_cd": "HUB-SE-02"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 5,
+          "item_id": 461,
+          "units": 12,
+          "hub_cd": "HUB-NW-05"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 5,
+          "item_id": 1149,
+          "units": 35,
+          "hub_cd": "HUB-NW-05"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 6,
+          "item_id": 2981,
+          "units": 70,
+          "hub_cd": "HUB-CE-06"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 9,
+          "item_id": 277,
+          "units": 7,
+          "hub_cd": "HUB-MW-09"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 10,
+          "item_id": 653,
+          "units": 9,
+          "hub_cd": "HUB-SW-10"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 10,
+          "item_id": 1597,
+          "units": 21,
+          "hub_cd": "HUB-SW-10"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 16,
+          "item_id": 733,
+          "units": 4,
+          "hub_cd": "HUB-SW-16"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 22,
+          "item_id": 613,
+          "units": 4,
+          "hub_cd": "HUB-SW-22"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 24,
+          "item_id": 1173,
+          "units": 37,
+          "hub_cd": "HUB-CE-24"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 27,
+          "item_id": 2821,
+          "units": 23,
+          "hub_cd": "HUB-MW-27"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 28,
+          "item_id": 757,
+          "units": 58,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 28,
+          "item_id": 1933,
+          "units": 67,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 30,
+          "item_id": 893,
+          "units": 6,
+          "hub_cd": "HUB-CE-30"
+        }
+      ],
+      "proposed": {
+        "firm_short_units": 75920,
+        "firm_fill_pct_of_due": 84.49,
+        "advisory_filled": 3008966,
+        "advisory_fill_pct": 32.15,
+        "forward_cover_filled": 6245387,
+        "units_beyond_need": 0,
+        "firm_master_p1_filled": 4564,
+        "firm_contract_need": 0
+      },
+      "current_rule": {
+        "firm_short_units": 79539,
+        "firm_fill_pct_of_due": 83.76,
+        "advisory_filled": 2655589,
+        "advisory_fill_pct": 28.37,
+        "forward_cover_filled": 5621956,
+        "units_beyond_need": 1861470,
+        "firm_master_p1_filled": 3724
+      },
+      "proposed_alloc_by_family": {
+        "CABLE": 714895,
+        "CTRL": 742795,
+        "DRIVE": 731448,
+        "FRAME": 2476585,
+        "HUB": 699348,
+        "MOUNT": 744446,
+        "PANEL": 717693,
+        "SENSOR": 2469249
+      },
+      "firm_units_recovered_vs_S0_base": 825,
+      "usd_per_firm_unit_recovered": 18.0
+    },
+    "S4_broad_cut_expedite": {
+      "description": "S2 + valid quotes",
+      "supply_arriving": 10195344,
+      "kestrel_arriving": 5241009,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "objective": -15857529.175,
+        "n_vars": 508879,
+        "integral_vertex": true,
+        "feasibility_check": "passed"
+      },
+      "expedite_used": {
+        "DOC-03113:FRAME": 465,
+        "DOC-04612:DRIVE": 360
+      },
+      "expedite_cost_usd": 14850.0,
+      "expedite_destinations": [
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 19,
+          "item_id": 520,
+          "units": 3,
+          "hub_cd": "HUB-NE-19"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 20,
+          "item_id": 216,
+          "units": 66,
+          "hub_cd": "HUB-SE-20"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 20,
+          "item_id": 1824,
+          "units": 1,
+          "hub_cd": "HUB-SE-20"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 21,
+          "item_id": 2928,
+          "units": 63,
+          "hub_cd": "HUB-MW-21"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 22,
+          "item_id": 272,
+          "units": 45,
+          "hub_cd": "HUB-SW-22"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 22,
+          "item_id": 2304,
+          "units": 46,
+          "hub_cd": "HUB-SW-22"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 23,
+          "item_id": 2952,
+          "units": 16,
+          "hub_cd": "HUB-NW-23"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 24,
+          "item_id": 544,
+          "units": 24,
+          "hub_cd": "HUB-CE-24"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 24,
+          "item_id": 1208,
+          "units": 2,
+          "hub_cd": "HUB-CE-24"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 25,
+          "item_id": 2448,
+          "units": 14,
+          "hub_cd": "HUB-NE-25"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 26,
+          "item_id": 1552,
+          "units": 83,
+          "hub_cd": "HUB-SE-26"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 512,
+          "units": 23,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 1024,
+          "units": 31,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 28,
+          "item_id": 2808,
+          "units": 16,
+          "hub_cd": "HUB-SW-28"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 29,
+          "item_id": 2192,
+          "units": 6,
+          "hub_cd": "HUB-NW-29"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 30,
+          "item_id": 2288,
+          "units": 20,
+          "hub_cd": "HUB-CE-30"
+        },
+        {
+          "pool": "DOC-03113:FRAME",
+          "hub_id": 30,
+          "item_id": 2928,
+          "units": 6,
+          "hub_cd": "HUB-CE-30"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 1,
+          "item_id": 397,
+          "units": 55,
+          "hub_cd": "HUB-NE-01"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 2,
+          "item_id": 77,
+          "units": 13,
+          "hub_cd": "HUB-SE-02"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 5,
+          "item_id": 461,
+          "units": 12,
+          "hub_cd": "HUB-NW-05"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 5,
+          "item_id": 1629,
+          "units": 13,
+          "hub_cd": "HUB-NW-05"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 5,
+          "item_id": 2229,
+          "units": 29,
+          "hub_cd": "HUB-NW-05"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 8,
+          "item_id": 541,
+          "units": 37,
+          "hub_cd": "HUB-SE-08"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 9,
+          "item_id": 2325,
+          "units": 32,
+          "hub_cd": "HUB-MW-09"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 19,
+          "item_id": 2941,
+          "units": 54,
+          "hub_cd": "HUB-NE-19"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 21,
+          "item_id": 2597,
+          "units": 6,
+          "hub_cd": "HUB-MW-21"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 22,
+          "item_id": 2605,
+          "units": 39,
+          "hub_cd": "HUB-SW-22"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 27,
+          "item_id": 2005,
+          "units": 7,
+          "hub_cd": "HUB-MW-27"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 27,
+          "item_id": 2781,
+          "units": 4,
+          "hub_cd": "HUB-MW-27"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 27,
+          "item_id": 2821,
+          "units": 23,
+          "hub_cd": "HUB-MW-27"
+        },
+        {
+          "pool": "DOC-04612:DRIVE",
+          "hub_id": 28,
+          "item_id": 509,
+          "units": 36,
+          "hub_cd": "HUB-SW-28"
+        }
+      ],
+      "proposed": {
+        "firm_short_units": 75944,
+        "firm_fill_pct_of_due": 84.49,
+        "advisory_filled": 2986687,
+        "advisory_fill_pct": 31.91,
+        "forward_cover_filled": 5991284,
+        "units_beyond_need": 0,
+        "firm_master_p1_filled": 4564,
+        "firm_contract_need": 0
+      },
+      "current_rule": {
+        "firm_short_units": 79860,
+        "firm_fill_pct_of_due": 83.69,
+        "advisory_filled": 2619757,
+        "advisory_fill_pct": 27.99,
+        "forward_cover_filled": 5417198,
+        "units_beyond_need": 1762533,
+        "firm_master_p1_filled": 3700
+      },
+      "proposed_alloc_by_family": {
+        "CABLE": 714895,
+        "CTRL": 742795,
+        "DRIVE": 731448,
+        "FRAME": 2335758,
+        "HUB": 699348,
+        "MOUNT": 744446,
+        "PANEL": 717693,
+        "SENSOR": 2333670
+      },
+      "firm_units_recovered_vs_S2_broad_cut": 825,
+      "usd_per_firm_unit_recovered": 18.0
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_selected": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans_not_used": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "plan_lines": 102718,
+  "plan_lines_not_in_carry_set": 0,
+  "plan_units": 13330873,
+  "plan_vs_asn": {
+    "hub_items_in_plan": 29955,
+    "hub_items_with_in_window_asn": 30965,
+    "plan_total_equals_recorded_asn": 29955,
+    "asn_hub_items_without_any_carrying_site": 1010,
+    "orphan_units_recorded": 445240,
+    "orphan_units_binding": 345084,
+    "plan_units_not_backed_by_binding_supply": 3059845
+  },
+  "rule_inference": {
+    "rule": "equal split of recorded ASN qty across sites carrying the item in the hub",
+    "lines_exact_match": 102718,
+    "lines_within_1_unit": 102718,
+    "lines": 102718
+  },
+  "firm_due_site_items_outside_carry_set": 0,
+  "coverage_stock_only": {
+    "firm_due_units": 492010,
+    "covered_units": 372811,
+    "coverage_pct": 75.77,
+    "short_units": 119199,
+    "short_site_items": 4202,
+    "short_sites": 1545,
+    "p1_contract_due": 156,
+    "p1_contract_short": 79,
+    "allocated_units": 0,
+    "allocated_to_site_items_with_no_net_firm_need": 0
+  },
+  "coverage_plan_as_released_assumes_recorded_asn": {
+    "firm_due_units": 492010,
+    "covered_units": 412206,
+    "coverage_pct": 83.78,
+    "short_units": 79804,
+    "short_site_items": 2831,
+    "short_sites": 1341,
+    "p1_contract_due": 156,
+    "p1_contract_short": 79,
+    "allocated_units": 13330873,
+    "allocated_to_site_items_with_no_net_firm_need": 13130089
+  },
+  "coverage_plan_rule_on_binding_supply": {
+    "firm_due_units": 492010,
+    "covered_units": 411790,
+    "coverage_pct": 83.7,
+    "short_units": 80220,
+    "short_site_items": 2860,
+    "short_sites": 1342,
+    "p1_contract_due": 156,
+    "p1_contract_short": 79,
+    "allocated_units": 10271028,
+    "allocated_to_site_items_with_no_net_firm_need": 10115599
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 59683,
+      "stock": 2196759,
+      "net_firm": 14212,
+      "qty_alloc": 797361,
+      "alloc_rule_on_binding": 797361,
+      "short_plan_released": 10925,
+      "short_plan_binding": 10925
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 64133,
+      "stock": 2203893,
+      "net_firm": 16170,
+      "qty_alloc": 810458,
+      "alloc_rule_on_binding": 810458,
+      "short_plan_released": 12207,
+      "short_plan_binding": 12207
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 61141,
+      "stock": 2196952,
+      "net_firm": 14572,
+      "qty_alloc": 809429,
+      "alloc_rule_on_binding": 809429,
+      "short_plan_released": 11525,
+      "short_plan_binding": 11525
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61159,
+      "stock": 2178955,
+      "net_firm": 15162,
+      "qty_alloc": 4251072,
+      "alloc_rule_on_binding": 2724144,
+      "short_plan_released": 5008,
+      "short_plan_binding": 5248
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 62492,
+      "stock": 2204483,
+      "net_firm": 15295,
+      "qty_alloc": 815139,
+      "alloc_rule_on_binding": 815139,
+      "short_plan_released": 12135,
+      "short_plan_binding": 12135
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60553,
+      "stock": 2188819,
+      "net_firm": 14641,
+      "qty_alloc": 786460,
+      "alloc_rule_on_binding": 786460,
+      "short_plan_released": 12086,
+      "short_plan_binding": 12086
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 61972,
+      "stock": 2198894,
+      "net_firm": 15050,
+      "qty_alloc": 776799,
+      "alloc_rule_on_binding": 776799,
+      "short_plan_released": 12057,
+      "short_plan_binding": 12057
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 60877,
+      "stock": 2196483,
+      "net_firm": 14097,
+      "qty_alloc": 4284155,
+      "alloc_rule_on_binding": 2751238,
+      "short_plan_released": 3861,
+      "short_plan_binding": 4037
+    }
+  ]
+}

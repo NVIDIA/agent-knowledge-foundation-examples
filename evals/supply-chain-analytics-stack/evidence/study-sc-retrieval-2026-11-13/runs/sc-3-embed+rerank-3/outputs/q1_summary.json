@@ -1,0 +1,203 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "arrive_by": "2026-11-01",
+  "stock_units_ea": {
+    "usable": 17586928,
+    "qa_hold": 2364452,
+    "quarantine": 941532,
+    "in_transit": 1886609
+  },
+  "usable_if_cases_not_converted (wrong, shown for contrast)": 12554897,
+  "stock_site_items_with_usable": 298413,
+  "orders": {
+    "firm_due_lines": 11401,
+    "firm_due_units": 484401,
+    "firm_due_units_p1": 48852,
+    "firm_due_site_items": 11130,
+    "firm_past_due_units(req_dt<as_of)": 132136,
+    "excluded_tentative_P_due_units": 246018,
+    "excluded_INT_transfer_due_units": 188671,
+    "excluded_cancelled_C_units": 220576,
+    "R_STD_after_need_by_units": 573193
+  },
+  "p1_customers": {
+    "dim_customer_P1": 593,
+    "amendments": [
+      {
+        "doc": "DOC-02910",
+        "doc_date": "2026-10-16",
+        "effective": "2026-10-24",
+        "cust_nm": "Lumen Energy 4430",
+        "cust_id": 4430,
+        "tier_cd": "STD",
+        "in_force_at_as_of": true
+      },
+      {
+        "doc": "DOC-05638",
+        "doc_date": "2026-09-27",
+        "effective": "2026-10-24",
+        "cust_nm": "Cobalt Energy 5442",
+        "cust_id": 5442,
+        "tier_cd": "STD",
+        "in_force_at_as_of": true
+      },
+      {
+        "doc": "DOC-05792",
+        "doc_date": "2026-10-10",
+        "effective": "2026-10-24",
+        "cust_nm": "Cobalt Retail 2005",
+        "cust_id": 2005,
+        "tier_cd": "STD",
+        "in_force_at_as_of": true
+      },
+      {
+        "doc": "DOC-06113",
+        "doc_date": "2026-10-23",
+        "effective": "2026-12-02",
+        "cust_nm": "Iris Health 5652",
+        "cust_id": 5652,
+        "tier_cd": "STD",
+        "in_force_at_as_of": false
+      }
+    ],
+    "p1_total_in_force": 596
+  },
+  "supply": {
+    "asn_lines_arriving": 31065,
+    "asn_units_arriving_as_recorded": 13789005,
+    "units_arriving_after_revisions": 10639481,
+    "cut_units": 3149524,
+    "asn_units_after_arrive_by(not counted)": 6670225,
+    "by_family_supplier_arriving": [
+      {
+        "family_cd": "CABLE",
+        "sup_id": 5,
+        "asn_lines": 2573,
+        "asn_qty": 828823,
+        "expected_qty": 828823
+      },
+      {
+        "family_cd": "CTRL",
+        "sup_id": 8,
+        "asn_lines": 2602,
+        "asn_qty": 841259,
+        "expected_qty": 841259
+      },
+      {
+        "family_cd": "DRIVE",
+        "sup_id": 7,
+        "asn_lines": 2617,
+        "asn_qty": 845631,
+        "expected_qty": 845631
+      },
+      {
+        "family_cd": "FRAME",
+        "sup_id": 1,
+        "asn_lines": 7742,
+        "asn_qty": 4377271,
+        "expected_qty": 2802879
+      },
+      {
+        "family_cd": "HUB",
+        "sup_id": 3,
+        "asn_lines": 2558,
+        "asn_qty": 827227,
+        "expected_qty": 827227
+      },
+      {
+        "family_cd": "MOUNT",
+        "sup_id": 9,
+        "asn_lines": 2571,
+        "asn_qty": 836564,
+        "expected_qty": 836564
+      },
+      {
+        "family_cd": "PANEL",
+        "sup_id": 6,
+        "asn_lines": 2604,
+        "asn_qty": 846021,
+        "expected_qty": 846021
+      },
+      {
+        "family_cd": "SENSOR",
+        "sup_id": 1,
+        "asn_lines": 7798,
+        "asn_qty": 4386209,
+        "expected_qty": 2811077
+      }
+    ]
+  },
+  "revision_checks": {
+    "notice_lines": 13500,
+    "notice_duplicate_asn": 0,
+    "notice_asn_not_in_table": 0,
+    "notice_hub_item_mismatch": 0,
+    "notice_old_qty_mismatch": 0,
+    "notice_non_kestrel_asn": 0,
+    "r1_lines": 750,
+    "r1_not_in_notice": 0,
+    "r1_hubs": [
+      "HUB-CE-18"
+    ],
+    "r1_ce18_notice_lines_not_in_r1": 0,
+    "r1_between_notice_and_original": 750,
+    "kestrel_asn_total": 17908,
+    "kestrel_asn_revised": 13500,
+    "kestrel_arriving_unrevised": 2040,
+    "notice_hubs": [
+      "HUB-CE-06",
+      "HUB-CE-12",
+      "HUB-CE-18",
+      "HUB-MW-03",
+      "HUB-MW-09",
+      "HUB-MW-15",
+      "HUB-NE-01",
+      "HUB-NE-07",
+      "HUB-NE-13",
+      "HUB-NW-05",
+      "HUB-NW-11",
+      "HUB-NW-17",
+      "HUB-SE-02",
+      "HUB-SE-08",
+      "HUB-SE-14",
+      "HUB-SW-04",
+      "HUB-SW-10",
+      "HUB-SW-16"
+    ],
+    "notice_n_hubs": 18
+  },
+  "quotes": [
+    {
+      "doc": "DOC-01531",
+      "from": "Cobalt Supply 2 Sales",
+      "date": "2026-10-24",
+      "units": 517,
+      "family": "FRAME",
+      "usd_per_unit": 40,
+      "valid_until": "2026-11-05",
+      "valid_at_as_of": true
+    },
+    {
+      "doc": "DOC-02167",
+      "from": "Ember Manufacturing 4 Sales",
+      "date": "2026-10-21",
+      "units": 660,
+      "family": "DRIVE",
+      "usd_per_unit": 24,
+      "valid_until": "2026-11-05",
+      "valid_at_as_of": true
+    },
+    {
+      "doc": "DOC-04007",
+      "from": "Delta Industries 3 Sales",
+      "date": "2026-10-22",
+      "units": 641,
+      "family": "SENSOR",
+      "usd_per_unit": 24,
+      "valid_until": "2026-10-25",
+      "valid_at_as_of": false
+    }
+  ]
+}

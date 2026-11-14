@@ -1,0 +1,91 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF",
+    "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt"
+  },
+  "supply_basis": "ASN qty revised by KCL-2026-118 and -R1; ETA <= 2026-11-01",
+  "forecast_basis": "q4_forecast.parquet fcst_used (HGB, passed held-out gate vs mean4)",
+  "weights": {
+    "contract_priority_firm": 1000,
+    "other_firm": 100,
+    "forecast": 1
+  },
+  "lp": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -7154892.0,
+    "n_vars": 410872,
+    "n_rows": "132673",
+    "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt"
+  },
+  "checks": {
+    "rows": 102718,
+    "negative": 0,
+    "hub_item_sum_equals_supply": true,
+    "duplicate_keys": 0,
+    "total_allocated": 10271028,
+    "total_supply_to_carried_hub_items": 10271028,
+    "supply_without_carrying_site": 345084,
+    "waterfall_objective": -7154892.0,
+    "lp_objective": -7154892.0,
+    "objective_gap": 0.0,
+    "permutation_invariant": true
+  },
+  "tier_units": {
+    "units_tier_prio": 0,
+    "units_tier_firm": 41536,
+    "units_tier_fcst": 3001292,
+    "units_remainder": 7228200
+  },
+  "coverage_proposed": {
+    "firm_due": 492010,
+    "firm_covered": 414347,
+    "firm_short": 77663,
+    "firm_fill": 0.8422,
+    "prio_due": 156,
+    "prio_covered": 77,
+    "fcst_wk1102": 22524924,
+    "fcst_covered_after_firm": 16185498,
+    "site_items_short": 2728,
+    "sites_short": 1318,
+    "allocated_units": 10271028
+  },
+  "coverage_current_rule_same_supply": {
+    "firm_due": 492010,
+    "firm_covered": 411790,
+    "firm_short": 80220,
+    "firm_fill": 0.837,
+    "prio_due": 156,
+    "prio_covered": 77,
+    "fcst_wk1102": 22524924,
+    "fcst_covered_after_firm": 15830886,
+    "site_items_short": 2860,
+    "sites_short": 1342,
+    "allocated_units": 10271028
+  },
+  "change_vs_current_rule": {
+    "rows_compared": 102718,
+    "rows_changed_ge5": 92527,
+    "units_moved": 2209660
+  },
+  "firm_short_by_family_proposed": {
+    "CABLE": 10739,
+    "CTRL": 11781,
+    "DRIVE": 11332,
+    "FRAME": 4956,
+    "HUB": 11717,
+    "MOUNT": 11676,
+    "PANEL": 11623,
+    "SENSOR": 3839
+  },
+  "firm_short_by_family_current": {
+    "CABLE": 10925,
+    "CTRL": 12207,
+    "DRIVE": 11525,
+    "FRAME": 5248,
+    "HUB": 12135,
+    "MOUNT": 12086,
+    "PANEL": 12057,
+    "SENSOR": 4037
+  }
+}

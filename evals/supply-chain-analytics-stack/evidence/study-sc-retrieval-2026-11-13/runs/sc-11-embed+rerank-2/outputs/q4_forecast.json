@@ -1,0 +1,100 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML; NumPy 2.5.2",
+  "series": 298972,
+  "weeks": 104,
+  "history_rectangular": true,
+  "aggregate_cycle_drop_indices": [
+    13,
+    26,
+    39,
+    52,
+    65,
+    78,
+    91
+  ],
+  "cycle_weeks": 13,
+  "horizon_weeks": 2,
+  "target_week": "2026-11-02",
+  "target_cycle_position": 1,
+  "backtest": {
+    "test_targets": [
+      "2026-07-27",
+      "2026-08-03",
+      "2026-08-10",
+      "2026-08-17",
+      "2026-08-24",
+      "2026-08-31",
+      "2026-09-07",
+      "2026-09-14",
+      "2026-09-21",
+      "2026-09-28",
+      "2026-10-05",
+      "2026-10-12",
+      "2026-10-19"
+    ],
+    "ridge_train_targets": [
+      "2025-11-24",
+      "2026-07-13"
+    ],
+    "ridge_train_rows": 1360000,
+    "metrics": {
+      "naive_last": {
+        "wape_13wk": 0.146,
+        "wape_at_cycle_pos_of_target": 0.1921,
+        "mean_bias": -0.0017
+      },
+      "ma4": {
+        "wape_13wk": 0.1211,
+        "wape_at_cycle_pos_of_target": 0.1564,
+        "mean_bias": -0.0038
+      },
+      "seasonal_lag13": {
+        "wape_13wk": 0.1456,
+        "wape_at_cycle_pos_of_target": 0.1574,
+        "mean_bias": -0.0254
+      },
+      "seasonal_lag13_x_level": {
+        "wape_13wk": 0.1567,
+        "wape_at_cycle_pos_of_target": 0.1648,
+        "mean_bias": 0.0052
+      },
+      "seasonal_lag52": {
+        "wape_13wk": 0.2178,
+        "wape_at_cycle_pos_of_target": 0.2354,
+        "mean_bias": -0.1006
+      },
+      "ridge_global": {
+        "wape_13wk": 0.1055,
+        "wape_at_cycle_pos_of_target": 0.1185,
+        "mean_bias": 0.0006
+      }
+    },
+    "selected": "ridge_global"
+  },
+  "series_history_supports": 293279,
+  "series_fallback_base": 5693,
+  "merge_check": {
+    "both": 298972,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "totals_wk1": {
+    "model": 22418894.0,
+    "base": 26904443.0,
+    "used": 22418652.0
+  },
+  "model_vs_base": {
+    "corr": -0.0002486722142044608,
+    "base_minus_model_mean": 15.003241107080587,
+    "mean_abs_diff_pct_of_model": 0.6294815347584382
+  },
+  "base_vs_last4_corr": -0.00020496157134103926,
+  "model_vs_last4_corr": 0.9952203613637003,
+  "base_mean_on_unsupported_series": 90.73212717372212,
+  "base_weekly_totals": {
+    "2026-11-02": 26904443,
+    "2026-11-09": 26897518,
+    "2026-11-16": 26903124,
+    "2026-11-23": 26879139
+  }
+}

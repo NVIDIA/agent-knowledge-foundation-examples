@@ -1,0 +1,27 @@
+{
+  "file": "q4_forecast_wk1102.parquet",
+  "rows": 298972,
+  "columns": [
+    "site_id",
+    "item_id",
+    "family_cd",
+    "model_fcst",
+    "ma13",
+    "supported",
+    "base_fcst",
+    "fcst_used",
+    "fcst_method",
+    "target_week",
+    "origin_week",
+    "unit",
+    "evidence_class",
+    "fcst_2026-11-09",
+    "fcst_2026-11-16",
+    "fcst_2026-11-23",
+    "fcst_wk2to4_used"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "model_ok": true,
+  "origin_week": "2026-10-19",
+  "target_week": "2026-11-02"
+}

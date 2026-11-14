@@ -1,0 +1,67 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_units": 10271028,
+  "allocation_rows": 96664,
+  "firm_short_after_proposal": 77663,
+  "transfer_potential_strict": 42666,
+  "transfer_potential_firm_only": 72052,
+  "hub_items_with_firm_short": 2671,
+  "p1_lines": [
+    {
+      "site_id": 534,
+      "item_id": 888,
+      "hub_id": 24,
+      "family_cd": "FRAME",
+      "p1": 33.0,
+      "firm": 0.0,
+      "stock": 22,
+      "units": 0.0,
+      "firm_short": 11.0,
+      "sur_strict": 0.0,
+      "sur_firm": 8.0,
+      "expedite_units": 11.0
+    },
+    {
+      "site_id": 1225,
+      "item_id": 651,
+      "hub_id": 25,
+      "family_cd": "CABLE",
+      "p1": 18.0,
+      "firm": 0.0,
+      "stock": 119,
+      "units": 0.0,
+      "firm_short": 0.0,
+      "sur_strict": NaN,
+      "sur_firm": NaN,
+      "expedite_units": 0.0
+    },
+    {
+      "site_id": 1225,
+      "item_id": 781,
+      "hub_id": 25,
+      "family_cd": "DRIVE",
+      "p1": 36.0,
+      "firm": 0.0,
+      "stock": 70,
+      "units": 0.0,
+      "firm_short": 0.0,
+      "sur_strict": NaN,
+      "sur_firm": NaN,
+      "expedite_units": 0.0
+    },
+    {
+      "site_id": 1225,
+      "item_id": 904,
+      "hub_id": 25,
+      "family_cd": "FRAME",
+      "p1": 69.0,
+      "firm": 0.0,
+      "stock": 1,
+      "units": 0.0,
+      "firm_short": 68.0,
+      "sur_strict": 111.72025938751501,
+      "sur_firm": 269.0,
+      "expedite_units": 68.0
+    }
+  ]
+}

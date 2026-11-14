@@ -1,0 +1,5 @@
+{
+  "file": "q2_current_rule_on_arrivals.csv",
+  "rows": 103247,
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

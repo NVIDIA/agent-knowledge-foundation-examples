@@ -1,0 +1,22 @@
+{
+  "file": "q1_expedite_quotes.csv",
+  "rows": 3,
+  "columns": [
+    "doc_id",
+    "title",
+    "from",
+    "date",
+    "routine",
+    "n_lines",
+    "doc_class",
+    "authority_rank",
+    "units",
+    "family",
+    "usd_per_unit",
+    "valid_until",
+    "valid_as_of",
+    "supplier"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rule": "valid if valid_until >= as-of 2026-10-26"
+}

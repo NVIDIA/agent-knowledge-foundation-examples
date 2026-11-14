@@ -1,0 +1,214 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status": "REL",
+  "created": "2026-10-23T16:30"
+ },
+ "plan_versions": {
+  "plan 1 v2 ARC": {
+   "units": 11995664,
+   "ratio_to_in_window_asn_of_plan_hub_items": 0.899
+  },
+  "plan 2 v3 REL": {
+   "units": 13343513,
+   "ratio_to_in_window_asn_of_plan_hub_items": 1.0
+  },
+  "plan 3 v4 WIP": {
+   "units": 14664365,
+   "ratio_to_in_window_asn_of_plan_hub_items": 1.099
+  }
+ },
+ "inferred_rule": {
+  "hub_items_in_plan": 30080,
+  "plan_total_equals_original_asn": 30080,
+  "equal_split_max_minus_min_le_1": 30080,
+  "carrying_site_items_at_hub_items_with_in_window_asn": 103931,
+  "plan_lines": 103931,
+  "carrying_site_items_in_plan": 103931
+ },
+ "plan_units_total": 13343513,
+ "plan_units_kestrel_families": 8471285,
+ "landed_units_kestrel_families": 5427288,
+ "coverage_all_items": {
+  "firm_due_units": 484401,
+  "coverage_stock_only": 0.7649,
+  "coverage_as_planned": 0.8422,
+  "coverage_as_landed": 0.8413,
+  "short_units_as_planned": 76420,
+  "short_units_as_landed": 76856,
+  "site_items_short_as_landed": 2763
+ },
+ "coverage_kestrel_families": {
+  "firm_due_units": 121263,
+  "coverage_stock_only": 0.7573,
+  "coverage_as_planned": 0.9205,
+  "coverage_as_landed": 0.9169,
+  "short_units_as_planned": 9643,
+  "short_units_as_landed": 10079,
+  "site_items_short_as_landed": 357
+ },
+ "coverage_other_families": {
+  "firm_due_units": 363138,
+  "coverage_stock_only": 0.7674,
+  "coverage_as_planned": 0.8161,
+  "coverage_as_landed": 0.8161,
+  "short_units_as_planned": 66777,
+  "short_units_as_landed": 66777,
+  "site_items_short_as_landed": 2406
+ },
+ "coverage_by_family": {
+  "CABLE": {
+   "firm_due_units": 61482,
+   "coverage_stock_only": 0.7598,
+   "coverage_as_planned": 0.8103,
+   "coverage_as_landed": 0.8103,
+   "short_units_as_planned": 11666,
+   "short_units_as_landed": 11666,
+   "site_items_short_as_landed": 428
+  },
+  "CTRL": {
+   "firm_due_units": 59827,
+   "coverage_stock_only": 0.7677,
+   "coverage_as_planned": 0.8218,
+   "coverage_as_landed": 0.8218,
+   "short_units_as_planned": 10660,
+   "short_units_as_landed": 10660,
+   "site_items_short_as_landed": 391
+  },
+  "DRIVE": {
+   "firm_due_units": 58955,
+   "coverage_stock_only": 0.7715,
+   "coverage_as_planned": 0.8181,
+   "coverage_as_landed": 0.8181,
+   "short_units_as_planned": 10726,
+   "short_units_as_landed": 10726,
+   "site_items_short_as_landed": 386
+  },
+  "FRAME": {
+   "firm_due_units": 62479,
+   "coverage_stock_only": 0.7592,
+   "coverage_as_planned": 0.9245,
+   "coverage_as_landed": 0.9205,
+   "short_units_as_planned": 4720,
+   "short_units_as_landed": 4968,
+   "site_items_short_as_landed": 188
+  },
+  "HUB": {
+   "firm_due_units": 58804,
+   "coverage_stock_only": 0.7699,
+   "coverage_as_planned": 0.8176,
+   "coverage_as_landed": 0.8176,
+   "short_units_as_planned": 10726,
+   "short_units_as_landed": 10726,
+   "site_items_short_as_landed": 372
+  },
+  "MOUNT": {
+   "firm_due_units": 61481,
+   "coverage_stock_only": 0.7705,
+   "coverage_as_planned": 0.8188,
+   "coverage_as_landed": 0.8188,
+   "short_units_as_planned": 11141,
+   "short_units_as_landed": 11141,
+   "site_items_short_as_landed": 387
+  },
+  "PANEL": {
+   "firm_due_units": 62589,
+   "coverage_stock_only": 0.7651,
+   "coverage_as_planned": 0.8105,
+   "coverage_as_landed": 0.8105,
+   "short_units_as_planned": 11858,
+   "short_units_as_landed": 11858,
+   "site_items_short_as_landed": 442
+  },
+  "SENSOR": {
+   "firm_due_units": 58784,
+   "coverage_stock_only": 0.7553,
+   "coverage_as_planned": 0.9163,
+   "coverage_as_landed": 0.9131,
+   "short_units_as_planned": 4923,
+   "short_units_as_landed": 5111,
+   "site_items_short_as_landed": 169
+  }
+ },
+ "priority_site_items": [
+  {
+   "site_id": 85,
+   "item_id": 754,
+   "family_cd": "SENSOR",
+   "hub_cd": "HUB-NE-25",
+   "firm_due": 71,
+   "firm_priority": 71,
+   "usable_ea": 108,
+   "qty_alloc": 122.0,
+   "qty_landed": 122.0
+  },
+  {
+   "site_id": 85,
+   "item_id": 1970,
+   "family_cd": "SENSOR",
+   "hub_cd": "HUB-NE-25",
+   "firm_due": 25,
+   "firm_priority": 25,
+   "usable_ea": 110,
+   "qty_alloc": 0.0,
+   "qty_landed": 0.0
+  },
+  {
+   "site_id": 605,
+   "item_id": 2435,
+   "family_cd": "CABLE",
+   "hub_cd": "HUB-NW-05",
+   "firm_due": 65,
+   "firm_priority": 65,
+   "usable_ea": 84,
+   "qty_alloc": 0.0,
+   "qty_landed": 0.0
+  },
+  {
+   "site_id": 971,
+   "item_id": 1527,
+   "family_cd": "MOUNT",
+   "hub_cd": "HUB-NW-11",
+   "firm_due": 17,
+   "firm_priority": 17,
+   "usable_ea": 39,
+   "qty_alloc": 47.0,
+   "qty_landed": 47.0
+  },
+  {
+   "site_id": 971,
+   "item_id": 2615,
+   "family_cd": "MOUNT",
+   "hub_cd": "HUB-NW-11",
+   "firm_due": 43,
+   "firm_priority": 43,
+   "usable_ea": 51,
+   "qty_alloc": 0.0,
+   "qty_landed": 0.0
+  },
+  {
+   "site_id": 1400,
+   "item_id": 8,
+   "family_cd": "FRAME",
+   "hub_cd": "HUB-SE-20",
+   "firm_due": 37,
+   "firm_priority": 37,
+   "usable_ea": 24,
+   "qty_alloc": 0.0,
+   "qty_landed": 0.0
+  },
+  {
+   "site_id": 1400,
+   "item_id": 2042,
+   "family_cd": "SENSOR",
+   "hub_cd": "HUB-SE-20",
+   "firm_due": 49,
+   "firm_priority": 49,
+   "usable_ea": 72,
+   "qty_alloc": 0.0,
+   "qty_landed": 0.0
+  }
+ ]
+}

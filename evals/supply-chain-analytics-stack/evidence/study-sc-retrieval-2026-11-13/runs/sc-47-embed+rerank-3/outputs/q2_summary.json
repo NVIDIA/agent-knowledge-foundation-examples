@@ -1,0 +1,91 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 2,
+   "version": 3,
+   "status_cd": "REL",
+   "created_ts": "2026-10-23T16:30"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status_cd": "REL",
+  "created_ts": "2026-10-23T16:30"
+ },
+ "why": "SOP-114: current plan = highest version with status REL; WIP v4 is a draft, ARC v2 archived",
+ "plan_lines": 102718,
+ "plan_units": 13330873,
+ "plan_sites": 2000,
+ "plan_hub_items": 29955,
+ "plan_equals_original_asn_by_cutoff_for_planned_hub_items": true,
+ "plan_units_executable_after_revision": 10271028.0,
+ "arriving_asns_not_in_plan": {
+  "count": 1010,
+  "units_revised": 345084
+ },
+ "plan_lines_without_firm_due_demand": 98823,
+ "plan_units_to_site_items_without_firm_due_demand": 12816494,
+ "firm_due_units": 492010,
+ "fill_stock_only": 0.7577,
+ "fill_as_planned": 0.8378,
+ "fill_executable_revised_supply": 0.837,
+ "short_units_as_planned": 79804.0,
+ "short_units_executable": 80220.3,
+ "site_items_short_executable": 2861,
+ "fill_by_family": {
+  "CABLE": {
+   "cov_stock_only": 0.7619,
+   "cov_as_planned": 0.8169,
+   "cov_executable": 0.8169
+  },
+  "CTRL": {
+   "cov_stock_only": 0.7479,
+   "cov_as_planned": 0.8097,
+   "cov_executable": 0.8097
+  },
+  "DRIVE": {
+   "cov_stock_only": 0.7617,
+   "cov_as_planned": 0.8115,
+   "cov_executable": 0.8115
+  },
+  "FRAME": {
+   "cov_stock_only": 0.7521,
+   "cov_as_planned": 0.9181,
+   "cov_executable": 0.9142
+  },
+  "HUB": {
+   "cov_stock_only": 0.7552,
+   "cov_as_planned": 0.8058,
+   "cov_executable": 0.8058
+  },
+  "MOUNT": {
+   "cov_stock_only": 0.7582,
+   "cov_as_planned": 0.8004,
+   "cov_executable": 0.8004
+  },
+  "PANEL": {
+   "cov_stock_only": 0.7571,
+   "cov_as_planned": 0.8054,
+   "cov_executable": 0.8054
+  },
+  "SENSOR": {
+   "cov_stock_only": 0.7684,
+   "cov_as_planned": 0.9366,
+   "cov_executable": 0.9337
+  }
+ }
+}

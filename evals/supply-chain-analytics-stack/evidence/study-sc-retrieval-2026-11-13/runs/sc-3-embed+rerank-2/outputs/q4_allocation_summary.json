@@ -1,0 +1,223 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+ "lp": {
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": -19299722.848829076,
+  "variables": 321108,
+  "constraints": 144333,
+  "nonzeros": 467386,
+  "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+  "max_constraint_violation": 2.2737367544323206e-13
+ },
+ "lp_arrays": [
+  "outputs/q4_lp_A_ub.npz",
+  "outputs/q4_lp_vectors.npz"
+ ],
+ "supply_in_window_units": 5613956,
+ "allocated_units": 5427288,
+ "unallocatable_units_no_carrying_site": 186668,
+ "unallocatable_hub_items": 508,
+ "allocation_rows": 44215,
+ "proposed": {
+  "allocated_units": 5427288,
+  "priority_firm_due": 182.0,
+  "priority_firm_short": 13.0,
+  "firm_due": 121263.0,
+  "firm_short": 9319.0,
+  "firm_fill": 0.9232,
+  "wk1_demand": 5626998.0,
+  "wk1_short": 732025.0,
+  "wk1_fill": 0.8699,
+  "wk2_cover_short": 2847149.3,
+  "site_items_firm_short": 312,
+  "site_items_wk1_short": 16478,
+  "sites_wk1_short": 1697,
+  "sites_firm_short": 237
+ },
+ "current_rule_same_inputs": {
+  "allocated_units": 5427288,
+  "priority_firm_due": 182.0,
+  "priority_firm_short": 13.0,
+  "firm_due": 121263.0,
+  "firm_short": 10079.0,
+  "firm_fill": 0.9169,
+  "wk1_demand": 5626998.0,
+  "wk1_short": 889251.3,
+  "wk1_fill": 0.842,
+  "wk2_cover_short": 3285323.0,
+  "site_items_firm_short": 357,
+  "site_items_wk1_short": 20678,
+  "sites_wk1_short": 1978,
+  "sites_firm_short": 275
+ },
+ "priority_site_items": [
+  {
+   "site_id": 1400,
+   "item_id": 8,
+   "family_cd": "FRAME",
+   "hub_cd": "HUB-SE-20",
+   "firm_priority": 37.0,
+   "firm_due": 37.0,
+   "usable_ea": 24,
+   "alloc": 0,
+   "alloc_current_rule": 0
+  },
+  {
+   "site_id": 1400,
+   "item_id": 2042,
+   "family_cd": "SENSOR",
+   "hub_cd": "HUB-SE-20",
+   "firm_priority": 49.0,
+   "firm_due": 49.0,
+   "usable_ea": 72,
+   "alloc": 0,
+   "alloc_current_rule": 0
+  },
+  {
+   "site_id": 85,
+   "item_id": 754,
+   "family_cd": "SENSOR",
+   "hub_cd": "HUB-NE-25",
+   "firm_priority": 71.0,
+   "firm_due": 71.0,
+   "usable_ea": 108,
+   "alloc": 95,
+   "alloc_current_rule": 122
+  },
+  {
+   "site_id": 85,
+   "item_id": 1970,
+   "family_cd": "SENSOR",
+   "hub_cd": "HUB-NE-25",
+   "firm_priority": 25.0,
+   "firm_due": 25.0,
+   "usable_ea": 110,
+   "alloc": 0,
+   "alloc_current_rule": 0
+  }
+ ],
+ "by_hub_family": {
+  "HUB-CE-06": {
+   "FRAME": 130078,
+   "SENSOR": 133373
+  },
+  "HUB-CE-12": {
+   "FRAME": 128014,
+   "SENSOR": 132351
+  },
+  "HUB-CE-18": {
+   "FRAME": 176221,
+   "SENSOR": 169726
+  },
+  "HUB-CE-24": {
+   "FRAME": 31018,
+   "SENSOR": 29354
+  },
+  "HUB-CE-30": {
+   "FRAME": 26544,
+   "SENSOR": 25867
+  },
+  "HUB-MW-03": {
+   "FRAME": 129186,
+   "SENSOR": 129733
+  },
+  "HUB-MW-09": {
+   "FRAME": 130914,
+   "SENSOR": 131626
+  },
+  "HUB-MW-15": {
+   "FRAME": 127543,
+   "SENSOR": 133760
+  },
+  "HUB-MW-21": {
+   "FRAME": 29798,
+   "SENSOR": 28131
+  },
+  "HUB-MW-27": {
+   "FRAME": 25348,
+   "SENSOR": 29477
+  },
+  "HUB-NE-01": {
+   "FRAME": 134448,
+   "SENSOR": 130743
+  },
+  "HUB-NE-07": {
+   "FRAME": 131020,
+   "SENSOR": 125779
+  },
+  "HUB-NE-13": {
+   "FRAME": 127293,
+   "SENSOR": 131867
+  },
+  "HUB-NE-19": {
+   "FRAME": 24526,
+   "SENSOR": 24779
+  },
+  "HUB-NE-25": {
+   "FRAME": 21371,
+   "SENSOR": 23089
+  },
+  "HUB-NW-05": {
+   "FRAME": 131021,
+   "SENSOR": 132023
+  },
+  "HUB-NW-11": {
+   "FRAME": 135074,
+   "SENSOR": 130946
+  },
+  "HUB-NW-17": {
+   "FRAME": 131372,
+   "SENSOR": 129354
+  },
+  "HUB-NW-23": {
+   "FRAME": 25847,
+   "SENSOR": 27835
+  },
+  "HUB-NW-29": {
+   "FRAME": 27657,
+   "SENSOR": 26504
+  },
+  "HUB-SE-02": {
+   "FRAME": 131111,
+   "SENSOR": 128093
+  },
+  "HUB-SE-08": {
+   "FRAME": 124300,
+   "SENSOR": 130023
+  },
+  "HUB-SE-14": {
+   "FRAME": 128474,
+   "SENSOR": 134864
+  },
+  "HUB-SE-20": {
+   "FRAME": 25855,
+   "SENSOR": 26931
+  },
+  "HUB-SE-26": {
+   "FRAME": 24416,
+   "SENSOR": 27597
+  },
+  "HUB-SW-04": {
+   "FRAME": 129851,
+   "SENSOR": 129380
+  },
+  "HUB-SW-10": {
+   "FRAME": 130152,
+   "SENSOR": 129233
+  },
+  "HUB-SW-16": {
+   "FRAME": 132950,
+   "SENSOR": 130325
+  },
+  "HUB-SW-22": {
+   "FRAME": 29521,
+   "SENSOR": 28360
+  },
+  "HUB-SW-28": {
+   "FRAME": 25861,
+   "SENSOR": 29381
+  }
+ },
+ "evidence_class": "recommended allocation (proposal for human review); forecasts are modeled, firm orders observed"
+}

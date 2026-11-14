@@ -1,0 +1,314 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "scenarios": [
+    {
+      "scenario": "S0_base",
+      "policy": "proposed_lp",
+      "arriving_units": 10547152.0,
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "lp_max_violation": 1.1368683772161603e-13,
+      "expedite_units_used": 0,
+      "expedite_cost_usd": 0.0,
+      "hub_items_over_supply": 0.0,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 412882.0,
+      "firm_due_coverage": 0.8432582353505832,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 39201.0,
+      "firm_short_units": 76745.0,
+      "firm_short_site_items": 2754,
+      "firm_short_sites": 1339,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 3579309.0,
+      "allocated_units": 10177502.0
+    },
+    {
+      "scenario": "S0_base",
+      "policy": "current_rule",
+      "arriving_units": 10547152.0,
+      "lp_status": NaN,
+      "lp_max_violation": NaN,
+      "expedite_units_used": 0,
+      "expedite_cost_usd": 0.0,
+      "hub_items_over_supply": NaN,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 410088.0,
+      "firm_due_coverage": 0.8375518506945082,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 38975.0,
+      "firm_short_units": 79539.0,
+      "firm_short_site_items": 2901,
+      "firm_short_sites": 1379,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 3115657.0,
+      "allocated_units": 10177502.0
+    },
+    {
+      "scenario": "S1_worse",
+      "policy": "proposed_lp",
+      "arriving_units": 8219671.0,
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "lp_max_violation": 1.1368683772161603e-13,
+      "expedite_units_used": 0,
+      "expedite_cost_usd": 0.0,
+      "hub_items_over_supply": 0.0,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 408632.0,
+      "firm_due_coverage": 0.8345781584757377,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 38807.0,
+      "firm_short_units": 80995.0,
+      "firm_short_site_items": 2911,
+      "firm_short_sites": 1377,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 3099446.0,
+      "allocated_units": 7930067.0
+    },
+    {
+      "scenario": "S1_worse",
+      "policy": "current_rule",
+      "arriving_units": 8219671.0,
+      "lp_status": NaN,
+      "lp_max_violation": NaN,
+      "expedite_units_used": 0,
+      "expedite_cost_usd": 0.0,
+      "hub_items_over_supply": NaN,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 405280.0,
+      "firm_due_coverage": 0.8277321307852712,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 38566.0,
+      "firm_short_units": 84347.0,
+      "firm_short_site_items": 3073,
+      "firm_short_sites": 1420,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 2628710.0,
+      "allocated_units": 7930067.0
+    },
+    {
+      "scenario": "S2_base_expedite",
+      "policy": "proposed_lp",
+      "arriving_units": 10547152.0,
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "lp_max_violation": 1.1368683772161603e-13,
+      "expedite_units_used": 825,
+      "expedite_cost_usd": 14850.0,
+      "hub_items_over_supply": 0.0,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 413707.0,
+      "firm_due_coverage": 0.8449431914498179,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 39815.0,
+      "firm_short_units": 75920.0,
+      "firm_short_site_items": 2727,
+      "firm_short_sites": 1333,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 3579309.0,
+      "allocated_units": 10178327.0
+    },
+    {
+      "scenario": "S2_base_expedite",
+      "policy": "current_rule",
+      "arriving_units": 10547152.0,
+      "lp_status": NaN,
+      "lp_max_violation": NaN,
+      "expedite_units_used": 825,
+      "expedite_cost_usd": 14850.0,
+      "hub_items_over_supply": NaN,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 410088.0,
+      "firm_due_coverage": 0.8375518506945082,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 38975.0,
+      "firm_short_units": 79539.0,
+      "firm_short_site_items": 2901,
+      "firm_short_sites": 1379,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 3115657.0,
+      "allocated_units": 10178327.0
+    },
+    {
+      "scenario": "S3_worse_expedite",
+      "policy": "proposed_lp",
+      "arriving_units": 8219671.0,
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "lp_max_violation": 1.1368683772161603e-13,
+      "expedite_units_used": 825,
+      "expedite_cost_usd": 14850.0,
+      "hub_items_over_supply": 0.0,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 409457.0,
+      "firm_due_coverage": 0.8362631145749724,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 39425.0,
+      "firm_short_units": 80170.0,
+      "firm_short_site_items": 2878,
+      "firm_short_sites": 1373,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 3099446.0,
+      "allocated_units": 7930892.0
+    },
+    {
+      "scenario": "S3_worse_expedite",
+      "policy": "current_rule",
+      "arriving_units": 8219671.0,
+      "lp_status": NaN,
+      "lp_max_violation": NaN,
+      "expedite_units_used": 825,
+      "expedite_cost_usd": 14850.0,
+      "hub_items_over_supply": NaN,
+      "firm_due_units": 489627.0,
+      "firm_due_covered": 405280.0,
+      "firm_due_coverage": 0.8277321307852712,
+      "priority_due_units": 46380.0,
+      "priority_due_covered": 38566.0,
+      "firm_short_units": 84347.0,
+      "firm_short_site_items": 3073,
+      "firm_short_sites": 1420,
+      "forecast_net_need_units": 11399574.0,
+      "forecast_net_need_covered": 2628710.0,
+      "allocated_units": 7930892.0
+    }
+  ],
+  "expedite_gain": {
+    "proposed_lp:S2_base_expedite": {
+      "firm_due_units_gained": 825.0,
+      "priority_units_gained": 614.0,
+      "forecast_units_gained": 0.0,
+      "cost_usd": 14850.0,
+      "usd_per_firm_unit": 18.0
+    },
+    "proposed_lp:S3_worse_expedite": {
+      "firm_due_units_gained": 825.0,
+      "priority_units_gained": 618.0,
+      "forecast_units_gained": 0.0,
+      "cost_usd": 14850.0,
+      "usd_per_firm_unit": 18.0
+    },
+    "current_rule:S2_base_expedite": {
+      "firm_due_units_gained": 0.0,
+      "priority_units_gained": 0.0,
+      "forecast_units_gained": 0.0,
+      "cost_usd": 14850.0,
+      "usd_per_firm_unit": null
+    },
+    "current_rule:S3_worse_expedite": {
+      "firm_due_units_gained": 0.0,
+      "priority_units_gained": 0.0,
+      "forecast_units_gained": 0.0,
+      "cost_usd": 14850.0,
+      "usd_per_firm_unit": null
+    }
+  },
+  "quotes_used": {
+    "FRAME": {
+      "units": 465,
+      "usd_per_unit": 18.0,
+      "doc": "DOC-03113"
+    },
+    "DRIVE": {
+      "units": 360,
+      "usd_per_unit": 18.0,
+      "doc": "DOC-04612"
+    }
+  },
+  "quotes_excluded": [
+    {
+      "doc": "DOC-01695",
+      "family": "SENSOR",
+      "reason": "valid until 2026-10-25, before as-of 2026-10-26"
+    }
+  ],
+  "expedite_placement_S2_by_hub_family": [
+    {
+      "hub_id": 4,
+      "family_cd": "DRIVE",
+      "units_exp": 22
+    },
+    {
+      "hub_id": 7,
+      "family_cd": "DRIVE",
+      "units_exp": 1
+    },
+    {
+      "hub_id": 8,
+      "family_cd": "DRIVE",
+      "units_exp": 31
+    },
+    {
+      "hub_id": 9,
+      "family_cd": "DRIVE",
+      "units_exp": 7
+    },
+    {
+      "hub_id": 11,
+      "family_cd": "DRIVE",
+      "units_exp": 33
+    },
+    {
+      "hub_id": 15,
+      "family_cd": "DRIVE",
+      "units_exp": 46
+    },
+    {
+      "hub_id": 20,
+      "family_cd": "FRAME",
+      "units_exp": 173
+    },
+    {
+      "hub_id": 22,
+      "family_cd": "DRIVE",
+      "units_exp": 58
+    },
+    {
+      "hub_id": 22,
+      "family_cd": "FRAME",
+      "units_exp": 46
+    },
+    {
+      "hub_id": 23,
+      "family_cd": "FRAME",
+      "units_exp": 29
+    },
+    {
+      "hub_id": 24,
+      "family_cd": "DRIVE",
+      "units_exp": 57
+    },
+    {
+      "hub_id": 24,
+      "family_cd": "FRAME",
+      "units_exp": 24
+    },
+    {
+      "hub_id": 26,
+      "family_cd": "FRAME",
+      "units_exp": 83
+    },
+    {
+      "hub_id": 27,
+      "family_cd": "DRIVE",
+      "units_exp": 11
+    },
+    {
+      "hub_id": 28,
+      "family_cd": "DRIVE",
+      "units_exp": 94
+    },
+    {
+      "hub_id": 28,
+      "family_cd": "FRAME",
+      "units_exp": 70
+    },
+    {
+      "hub_id": 29,
+      "family_cd": "FRAME",
+      "units_exp": 6
+    },
+    {
+      "hub_id": 30,
+      "family_cd": "FRAME",
+      "units_exp": 34
+    }
+  ]
+}

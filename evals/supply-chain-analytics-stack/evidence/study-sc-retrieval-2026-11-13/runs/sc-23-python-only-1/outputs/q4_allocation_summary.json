@@ -1,0 +1,150 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+  "lp": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -3350743.0,
+    "n_vars": 264090,
+    "n_cons": 88030,
+    "max_capacity_violation": 2.842170943040401e-14,
+    "bounds_ok": true,
+    "max_abs_diff_lp_vs_greedy_units": 2.842170943040401e-14
+  },
+  "lp_arrays": "outputs/q4_lp_arrays_cuopt.npz",
+  "totals": {
+    "arriving_expected": 10526378,
+    "allocated": 10167078,
+    "held_at_hub": 359300
+  },
+  "units_by_tier": {
+    "need_fcst": 2962353,
+    "need_firm": 38649,
+    "need_prio": 19,
+    "prepos_wk2": 7166057
+  },
+  "metrics": {
+    "firm_due_units": 489891,
+    "firm_short_units": 78180,
+    "firm_fill_pct": 84.041,
+    "priority_firm_units": 187,
+    "priority_short_units": 63,
+    "priority_fill_pct": 66.31,
+    "sites_with_firm_short": 1311,
+    "site_items_with_firm_short": 2755,
+    "fcst_units": 22385137,
+    "fcst_net_need": 9236029,
+    "fcst_short_units": 6273676,
+    "fcst_net_need_fill_pct": 32.074,
+    "allocated_units_at_need_site_items": 10167078,
+    "excess_over_need_units": 7166057
+  },
+  "family_supply_vs_need": [
+    {
+      "family_cd": "CABLE",
+      "qty": 812095.0,
+      "need_prio": 63.0,
+      "need_firm": 14591.0,
+      "need_fcst": 1155326.0,
+      "A_need_prio": 0,
+      "A_need_firm": 2666,
+      "A_need_fcst": 228191,
+      "leftover": 581238
+    },
+    {
+      "family_cd": "CTRL",
+      "qty": 836288.0,
+      "need_prio": 19.0,
+      "need_firm": 13927.0,
+      "need_fcst": 1154041.0,
+      "A_need_prio": 19,
+      "A_need_firm": 2771,
+      "A_need_fcst": 236530,
+      "leftover": 596968
+    },
+    {
+      "family_cd": "DRIVE",
+      "qty": 826022.0,
+      "need_prio": 0.0,
+      "need_firm": 14567.0,
+      "need_fcst": 1156066.0,
+      "A_need_prio": 0,
+      "A_need_firm": 3433,
+      "A_need_fcst": 232597,
+      "leftover": 589992
+    },
+    {
+      "family_cd": "FRAME",
+      "qty": 2804161.0,
+      "need_prio": 0.0,
+      "need_firm": 14098.0,
+      "need_fcst": 1160657.0,
+      "A_need_prio": 0,
+      "A_need_firm": 9735,
+      "A_need_fcst": 777731,
+      "leftover": 2016695
+    },
+    {
+      "family_cd": "HUB",
+      "qty": 850986.0,
+      "need_prio": 0.0,
+      "need_firm": 14406.0,
+      "need_fcst": 1151832.0,
+      "A_need_prio": 0,
+      "A_need_firm": 3019,
+      "A_need_fcst": 251369,
+      "leftover": 596598
+    },
+    {
+      "family_cd": "MOUNT",
+      "qty": 789817.0,
+      "need_prio": 0.0,
+      "need_firm": 15681.0,
+      "need_fcst": 1161974.0,
+      "A_need_prio": 0,
+      "A_need_firm": 3439,
+      "A_need_fcst": 227411,
+      "leftover": 558967
+    },
+    {
+      "family_cd": "PANEL",
+      "qty": 812346.0,
+      "need_prio": 0.0,
+      "need_firm": 15164.0,
+      "need_fcst": 1151110.0,
+      "A_need_prio": 0,
+      "A_need_firm": 3477,
+      "A_need_fcst": 237380,
+      "leftover": 571489
+    },
+    {
+      "family_cd": "SENSOR",
+      "qty": 2794663.0,
+      "need_prio": 0.0,
+      "need_firm": 14332.0,
+      "need_fcst": 1145023.0,
+      "A_need_prio": 0,
+      "A_need_firm": 10109,
+      "A_need_fcst": 771144,
+      "leftover": 2013410
+    }
+  ],
+  "held_at_hub": {
+    "hub_items": 1047,
+    "units": 359300,
+    "reason": "no site at the hub carries the item (no sales/forecast/firm order)"
+  },
+  "forecast_identity": {
+    "model": "random_forest (scikit-learn, CPU control for cuML)",
+    "origin": "2026-10-19",
+    "wk1": "2026-10-26",
+    "wk2": "2026-11-02",
+    "evidence": "outputs/q4_forecast_summary.json"
+  },
+  "assumptions": [
+    "firm orders are additive to forecast store demand (they are B2B order lines; forecast is from sales history)",
+    "usable stock nets against priority firm, then other firm, then forecast week 2026-10-26",
+    "within a tier, a hub-item is shared by equal fill ratio; integer units by largest remainder",
+    "units beyond week-1 need are pre-positioned by week-2 forecast (advisory)",
+    "Kestrel ASNs not listed in KCL-2026-118 (hubs 19-30) kept at ASN quantity"
+  ]
+}

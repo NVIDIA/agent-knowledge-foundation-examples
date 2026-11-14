@@ -1,0 +1,6 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rows": 91930,
+  "scenario": "S0 base: revised arrivals (DOC-07593 + DOC-07361), eta <= 2026-11-01, no expedite",
+  "status": "PROPOSED_FOR_REVIEW"
+}

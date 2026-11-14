@@ -1,0 +1,148 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan": {
+    "plan_id": 2,
+    "version": 3,
+    "created_ts": "2026-10-23T16:30",
+    "other_plans_ignored": [
+      {
+        "plan_id": 1,
+        "version": 2,
+        "status_cd": "ARC",
+        "created_ts": "2026-10-19T09:00"
+      },
+      {
+        "plan_id": 3,
+        "version": 4,
+        "status_cd": "WIP",
+        "created_ts": "2026-10-25T11:05"
+      }
+    ],
+    "lines": 102718,
+    "units": 13330873,
+    "sites": 2000,
+    "items": 2999,
+    "hub_items": 29955,
+    "hub_items_equal_original_asn_qty": 29955,
+    "units_planned_above_revised_supply": 3059845,
+    "kestrel_hub_items_overcommitted": 13077,
+    "in_window_hub_items_not_in_plan": 1010,
+    "in_window_units_not_in_plan_expected": 345084
+  },
+  "coverage_cases": [
+    {
+      "case": "stock only (no inbound)",
+      "firm_due_units": 492010,
+      "covered_units": 372811,
+      "short_units": 119199,
+      "coverage_pct": 75.773,
+      "site_items_with_firm_due": 11224,
+      "site_items_short": 4202,
+      "sites_short": 1545,
+      "priority_due_units": 51415,
+      "priority_short_units": 12955,
+      "contract_due_units": 156,
+      "contract_short_units": 79
+    },
+    {
+      "case": "REL plan as written (assumes original ASN qty; not deliverable for Kestrel lines)",
+      "firm_due_units": 492010,
+      "covered_units": 412206,
+      "short_units": 79804,
+      "coverage_pct": 83.78,
+      "site_items_with_firm_due": 11224,
+      "site_items_short": 2831,
+      "sites_short": 1341,
+      "priority_due_units": 51415,
+      "priority_short_units": 8649,
+      "contract_due_units": 156,
+      "contract_short_units": 79
+    },
+    {
+      "case": "REL plan shares applied to revised arrivals (current rule)",
+      "firm_due_units": 492010,
+      "covered_units": 411790,
+      "short_units": 80220,
+      "coverage_pct": 83.695,
+      "site_items_with_firm_due": 11224,
+      "site_items_short": 2860,
+      "sites_short": 1342,
+      "priority_due_units": 51415,
+      "priority_short_units": 8687,
+      "contract_due_units": 156,
+      "contract_short_units": 79
+    }
+  ],
+  "current_rule_by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 59683,
+      "covered": 48758.0,
+      "short": 10925.0,
+      "coverage_pct": 81.69,
+      "units": 797361
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 64133,
+      "covered": 51926.0,
+      "short": 12207.0,
+      "coverage_pct": 80.97,
+      "units": 810458
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 61141,
+      "covered": 49616.0,
+      "short": 11525.0,
+      "coverage_pct": 81.15,
+      "units": 809429
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61159,
+      "covered": 55911.0,
+      "short": 5248.0,
+      "coverage_pct": 91.42,
+      "units": 2724144
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 62492,
+      "covered": 50357.0,
+      "short": 12135.0,
+      "coverage_pct": 80.58,
+      "units": 815139
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60553,
+      "covered": 48467.0,
+      "short": 12086.0,
+      "coverage_pct": 80.04,
+      "units": 786460
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 61972,
+      "covered": 49915.0,
+      "short": 12057.0,
+      "coverage_pct": 80.54,
+      "units": 776799
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 60877,
+      "covered": 56840.0,
+      "short": 4037.0,
+      "coverage_pct": 93.37,
+      "units": 2751238
+    }
+  ],
+  "current_rule_units_allocated": 10271028,
+  "revised_in_window_supply": 10616112,
+  "files": [
+    "outputs/q2_current_rule_alloc.parquet",
+    "outputs/q2_coverage_by_site_item.csv"
+  ]
+}

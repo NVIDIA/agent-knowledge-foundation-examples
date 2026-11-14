@@ -1,0 +1,174 @@
+{
+ "doc_embeddings.npy": {
+  "script": "scripts/q1_doc_retrieval.py",
+  "backend": "NVIDIA hosted nemotron-3.5-embed-1b-nvfp4 + nemotron-3.5-rerank-8b-bf16; numpy cosine CPU"
+ },
+ "lp_base.npz": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "lp_base_expedite.npz": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "lp_severe.npz": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "lp_severe_expedite.npz": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "lp_worse.npz": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "lp_worse_expedite.npz": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q1_asn_expected_base.csv": {
+  "script": "scripts/q1_supply_picture.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q1_doc_retrieval.json": {
+  "script": "scripts/q1_doc_retrieval.py",
+  "backend": "NVIDIA hosted nemotron-3.5-embed-1b-nvfp4 + nemotron-3.5-rerank-8b-bf16; numpy cosine CPU"
+ },
+ "q1_expedite_quotes.csv": {
+  "script": "scripts/q1_supply_picture.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q1_site_item_position.csv": {
+  "script": "scripts/q1_supply_picture.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q1_summary.json": {
+  "script": "scripts/q1_supply_picture.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q2_current_plan_coverage.csv": {
+  "script": "scripts/q2_current_plan.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q2_current_rule_executed_base.csv": {
+  "script": "scripts/q2_current_plan.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q2_summary.json": {
+  "script": "scripts/q2_current_plan.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q3_short_by_hub_family.csv": {
+  "script": "scripts/q3_exposure.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+ },
+ "q3_short_site_items.csv": {
+  "script": "scripts/q3_exposure.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+ },
+ "q3_site_exposure.csv": {
+  "script": "scripts/q3_exposure.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+ },
+ "q3_site_item_context.csv": {
+  "script": "scripts/q3_exposure.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+ },
+ "q3_summary.json": {
+  "script": "scripts/q3_exposure.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+ },
+ "q4_allocation_summary.json": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q4_backtest_rows.csv": {
+  "script": "scripts/q4_forecast.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML"
+ },
+ "q4_backtest_summary.csv": {
+  "script": "scripts/q4_forecast.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML"
+ },
+ "q4_by_hub_family_base.csv": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q4_forecast.csv": {
+  "script": "scripts/q4_forecast.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML"
+ },
+ "q4_forecast_summary.json": {
+  "script": "scripts/q4_forecast.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML"
+ },
+ "q4_hub_reserve_base.csv": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q4_proposed_allocation_base.csv": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q4_proposed_allocation_base_detail.csv": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q4_site_item_needs.csv": {
+  "script": "scripts/q4_allocate.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_alloc_base.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_alloc_base_expedite.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_alloc_severe.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_alloc_severe_expedite.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_alloc_worse.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_alloc_worse_expedite.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_expedite_use_base_expedite.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_expedite_use_severe_expedite.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_expedite_use_worse_expedite.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_scenarios.csv": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q5_summary.json": {
+  "script": "scripts/q5_scenarios.py (alloc_lp.py)",
+  "backend": "SciPy 1.18.1 linprog(highs), CPU control for cuOpt LP; pandas 2.3.3, CPU control for cuDF"
+ },
+ "q6_hub_family_proposed_vs_current.csv": {
+  "script": "scripts/q6_package.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ },
+ "q6_package_check.json": {
+  "script": "scripts/q6_package.py",
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+ }
+}

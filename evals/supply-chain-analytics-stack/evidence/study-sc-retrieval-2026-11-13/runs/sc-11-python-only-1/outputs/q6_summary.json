@@ -1,0 +1,75 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_rows": 86007,
+  "allocation_units": 10177502,
+  "hubs": 30,
+  "contract_priority_lines": [
+    {
+      "so_id": 3369,
+      "line_no": 1,
+      "cust_id": 963,
+      "site_id": 943,
+      "item_id": 640,
+      "qty_ord": 24,
+      "req_dt": "2026-11-02",
+      "usable_stock": 97,
+      "units": 32,
+      "firm_due": 24,
+      "avail": 129
+    },
+    {
+      "so_id": 3369,
+      "line_no": 2,
+      "cust_id": 963,
+      "site_id": 943,
+      "item_id": 2429,
+      "qty_ord": 43,
+      "req_dt": "2026-10-24",
+      "usable_stock": 66,
+      "units": 0,
+      "firm_due": 43,
+      "avail": 66
+    },
+    {
+      "so_id": 3370,
+      "line_no": 1,
+      "cust_id": 963,
+      "site_id": 943,
+      "item_id": 1403,
+      "qty_ord": 64,
+      "req_dt": "2026-10-30",
+      "usable_stock": 113,
+      "units": 0,
+      "firm_due": 64,
+      "avail": 113
+    },
+    {
+      "so_id": 8119,
+      "line_no": 1,
+      "cust_id": 2323,
+      "site_id": 988,
+      "item_id": 2669,
+      "qty_ord": 80,
+      "req_dt": "2026-11-01",
+      "usable_stock": 84,
+      "units": 0,
+      "firm_due": 80,
+      "avail": 84
+    },
+    {
+      "so_id": 8119,
+      "line_no": 3,
+      "cust_id": 2323,
+      "site_id": 988,
+      "item_id": 2406,
+      "qty_ord": 50,
+      "req_dt": "2026-10-29",
+      "usable_stock": 108,
+      "units": 0,
+      "firm_due": 50,
+      "avail": 108
+    }
+  ],
+  "transfer_coverable_firm_short_units": 76494.0,
+  "structural_firm_short_units": 76745.0
+}

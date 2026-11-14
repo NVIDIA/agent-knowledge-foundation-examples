@@ -1,0 +1,14 @@
+{
+  "file": "q4_remaining_firm_short.csv",
+  "rows": 2409,
+  "columns": [
+    "site_id",
+    "site_cd",
+    "hub_cd",
+    "family_cd",
+    "firm_short",
+    "p1_short"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "note": "site x family firm shortfall left after proposal; these hub-items have no arriving supply"
+}

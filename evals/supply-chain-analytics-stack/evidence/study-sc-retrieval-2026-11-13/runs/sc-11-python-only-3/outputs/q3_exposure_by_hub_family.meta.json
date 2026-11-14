@@ -1,0 +1,15 @@
+{
+  "file": "q3_exposure_by_hub_family.csv",
+  "rows": 240,
+  "columns": [
+    "hub_cd",
+    "family_cd",
+    "firm_due",
+    "covered",
+    "short",
+    "p1_due",
+    "p1_short",
+    "coverage"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

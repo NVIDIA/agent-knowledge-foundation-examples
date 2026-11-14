@@ -1,0 +1,154 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "all_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00",
+      "units": 11984663,
+      "n": 103247
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30",
+      "units": 13331140,
+      "n": 103247
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05",
+      "units": 14650823,
+      "n": 103247
+    }
+  ],
+  "rule": "equal split of each hub x item ASN quantity over sites with a BASE forecast row; remainder to lowest site_id; stock, firm orders and customer priority not considered",
+  "rule_reconstruction_check": {
+    "plan_lines": 103247,
+    "rule_lines": 103247,
+    "lines_differing": 0,
+    "plan_units": 13331140,
+    "rule_units": 13331140
+  },
+  "coverage": [
+    {
+      "label": "stock only (no allocation)",
+      "allocated_units": 0,
+      "supply_units": 10621733,
+      "firm_due_units": 493723,
+      "firm_covered_units": 376936,
+      "firm_fill_pct": 76.35,
+      "firm_short_units": 116787,
+      "firm_short_units_addressable": 39904,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 10893,
+      "p1_fill_pct": 77.63,
+      "site_items_short": 4198,
+      "sites_short": 1561,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 27495575,
+      "next_week_covered_units": 14801639,
+      "next_week_fill_pct_addressable": 53.7
+    },
+    {
+      "label": "REL v3 on paper (pre-cut ASN quantities)",
+      "allocated_units": 13331140,
+      "supply_units": 13786687,
+      "firm_due_units": 493723,
+      "firm_covered_units": 415061,
+      "firm_fill_pct": 84.07,
+      "firm_short_units": 78662,
+      "firm_short_units_addressable": 1779,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 7636,
+      "p1_fill_pct": 84.32,
+      "site_items_short": 2860,
+      "sites_short": 1335,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 27495575,
+      "next_week_covered_units": 18501622,
+      "next_week_fill_pct_addressable": 92.74
+    },
+    {
+      "label": "REL v3 rule applied to what will arrive",
+      "allocated_units": 10272688,
+      "supply_units": 10621733,
+      "firm_due_units": 493723,
+      "firm_covered_units": 414660,
+      "firm_fill_pct": 83.99,
+      "firm_short_units": 79063,
+      "firm_short_units_addressable": 2180,
+      "firm_short_units_no_supply_by_cutoff": 76883,
+      "p1_due_units": 48689,
+      "p1_short_units": 7638,
+      "p1_fill_pct": 84.31,
+      "site_items_short": 2888,
+      "sites_short": 1339,
+      "allocated_to_site_items_without_firm_or_fcst": 0,
+      "next_week_need_units": 27495575,
+      "next_week_covered_units": 18299343,
+      "next_week_fill_pct_addressable": 90.61
+    }
+  ],
+  "plan_by_family": [
+    {
+      "family_cd": "CABLE",
+      "plan_units": 790601,
+      "realizable_units": 790601
+    },
+    {
+      "family_cd": "CTRL",
+      "plan_units": 814181,
+      "realizable_units": 814181
+    },
+    {
+      "family_cd": "DRIVE",
+      "plan_units": 779402,
+      "realizable_units": 779402
+    },
+    {
+      "family_cd": "FRAME",
+      "plan_units": 4282833,
+      "realizable_units": 2746035
+    },
+    {
+      "family_cd": "HUB",
+      "plan_units": 799234,
+      "realizable_units": 799234
+    },
+    {
+      "family_cd": "MOUNT",
+      "plan_units": 821026,
+      "realizable_units": 821026
+    },
+    {
+      "family_cd": "PANEL",
+      "plan_units": 805453,
+      "realizable_units": 805453
+    },
+    {
+      "family_cd": "SENSOR",
+      "plan_units": 4238410,
+      "realizable_units": 2716756
+    }
+  ],
+  "plan_diagnostics": {
+    "plan_units_to_site_items_without_firm_due": 12835000,
+    "plan_units_beyond_firm_net_need": 13293015,
+    "firm_site_items_with_no_plan_line": 7472,
+    "arriving_hub_items_not_in_plan": 1038,
+    "arriving_units_not_in_plan": 349045
+  }
+}

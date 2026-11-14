@@ -1,0 +1,39 @@
+{
+  "file": "q5_scenarios.csv",
+  "rows": 12,
+  "columns": [
+    "scenario",
+    "scenario_desc",
+    "policy",
+    "supply_units",
+    "expedite_units",
+    "expedite_cost_usd",
+    "p1_due",
+    "p1_short",
+    "firm_due",
+    "firm_short",
+    "fcst_wk1102",
+    "fcst_short",
+    "fcst_wk1109_1123",
+    "fcst_wk1109_1123_short",
+    "units_allocated",
+    "p1_fill",
+    "firm_fill",
+    "fcst_fill_after_firm",
+    "fcst_wk1109_1123_fill",
+    "sites_firm_short",
+    "sites_p1_short"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "fixed_inputs": "usable stock, firm due orders, P1 list, forecasts identical in every case",
+  "excluded_quotes": [
+    {
+      "doc_id": "DOC-01695",
+      "supplier": "Delta Industries 3",
+      "family": "SENSOR",
+      "units": 622,
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25"
+    }
+  ]
+}

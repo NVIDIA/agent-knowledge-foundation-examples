@@ -1,0 +1,41 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_file": {
+    "path": "outputs/q4_allocation_proposed.csv",
+    "rows": 102718,
+    "rows_with_units": 97479,
+    "units": 10271028
+  },
+  "remaining_firm_gap": {
+    "units": 77663,
+    "site_items": 2728,
+    "items": 1754,
+    "coverable_by_inter_hub_transfer_upper_bound": 77373,
+    "note": "upper bound from unallocated-value surplus (tier-4 remainder + orphan hub-items) of the same item at any hub; transfer lanes, lead times and costs are not in the source data"
+  },
+  "q6_json": "answers/q6.json",
+  "headline": {
+    "proposed": {
+      "firm_due": 492010,
+      "firm_covered": 414347,
+      "firm_short": 77663,
+      "firm_short_site_items": 2728,
+      "p1_contract_due": 156,
+      "p1_contract_short": 79,
+      "fcst_week_demand": 22525176,
+      "fcst_week_covered": 16190172,
+      "fcst_fill_pct": 71.88
+    },
+    "current_rule": {
+      "firm_due": 492010,
+      "firm_covered": 411790,
+      "firm_short": 80220,
+      "firm_short_site_items": 2860,
+      "p1_contract_due": 156,
+      "p1_contract_short": 79,
+      "fcst_week_demand": 22525176,
+      "fcst_week_covered": 15834974,
+      "fcst_fill_pct": 70.3
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "library": {
+    "sklearn": "1.7.2",
+    "note": "sklearn Ridge = CPU control for cuML Ridge; no cuML run"
+  },
+  "history": {
+    "series": 298972,
+    "weeks": [
+      "2024-10-28",
+      "2026-10-19"
+    ],
+    "cycle_drops_idx": [
+      13,
+      26,
+      39,
+      52,
+      65,
+      78,
+      91
+    ],
+    "cycle_drop_weeks": [
+      "2025-01-27",
+      "2025-04-28",
+      "2025-07-28",
+      "2025-10-27",
+      "2026-01-26",
+      "2026-04-27",
+      "2026-07-27"
+    ],
+    "period_weeks": 13
+  },
+  "origin": "2026-10-19",
+  "target_week": "2026-11-02",
+  "horizon_weeks": 2,
+  "backtest": {
+    "targets": [
+      "2026-07-27",
+      "2026-10-19"
+    ],
+    "train_targets": [
+      "2025-05-19",
+      "2026-07-06"
+    ],
+    "metrics": {
+      "naive_last": {
+        "wape": 0.14600366637854117,
+        "bias_pct": -0.003826866489568833
+      },
+      "ma13": {
+        "wape": 0.11187462547322109,
+        "bias_pct": -0.015583111995056149
+      },
+      "snaive13": {
+        "wape": 0.145565215865671,
+        "bias_pct": -0.025361566579312548
+      },
+      "snaive13_drift": {
+        "wape": 0.1485424196634322,
+        "bias_pct": 7.521561843131406e-05
+      },
+      "ridge_lags": {
+        "wape": 0.10496528973147369,
+        "bias_pct": -8.264460457691741e-05
+      }
+    },
+    "selected": "ridge_lags",
+    "note": "BASE has no historical vintages, so it cannot be backtested; compared on level only"
+  },
+  "support": {
+    "supported_series": 288356,
+    "unsupported_series": 10616,
+    "rule": "backtest WAPE<=0.5 over last 13 weeks and recent 13-week mean >= 1/wk"
+  },
+  "totals_wk1": {
+    "fcst_hist_selected": 22224217.198679253,
+    "fcst_plan": 22226730.12690395,
+    "fcst_plan_p90": 26598838.7758633,
+    "fcst_base_advisory": 26904443.0,
+    "last_obs_week_actual": 25711585.0,
+    "same_cycle_position_last_cycle_actual(2026-08-03)": 21939444.0
+  },
+  "base_vs_hist_on_supported": {
+    "base_sum": 25949934.0,
+    "hist_sum": 22204977.511519335,
+    "corr": -0.0003874282522369749
+  },
+  "base_on_series_with_13_zero_weeks": 365447.0
+}

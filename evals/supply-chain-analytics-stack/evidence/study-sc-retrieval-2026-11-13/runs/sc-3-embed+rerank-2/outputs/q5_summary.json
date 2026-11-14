@@ -1,0 +1,1011 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; scipy HiGHS LP, CPU control for cuOpt",
+ "quotes_used": [
+  {
+   "doc": "DOC-02167",
+   "from": "Ember Manufacturing 4 Sales",
+   "doc_date": "2026-10-21",
+   "units": 660,
+   "family_cd": "DRIVE",
+   "usd_per_unit": 24,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  },
+  {
+   "doc": "DOC-01531",
+   "from": "Cobalt Supply 2 Sales",
+   "doc_date": "2026-10-24",
+   "units": 517,
+   "family_cd": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  }
+ ],
+ "quotes_excluded": [
+  {
+   "doc": "DOC-04007",
+   "from": "Delta Industries 3 Sales",
+   "doc_date": "2026-10-22",
+   "units": 641,
+   "family_cd": "SENSOR",
+   "usd_per_unit": 24,
+   "valid_until": "2026-10-25",
+   "valid_as_of": false
+  }
+ ],
+ "quote_scope_note": "DRIVE quote (DOC-02167) is valid but DRIVE is not supplied by Kestrel and is not part of this allocation; not modelled.",
+ "fixed_inputs": "usable stock (status 10, EA), firm due orders R/STD req<=2026-11-02, priority contracts in effect, forecast from q4_forecast, carrying-site set",
+ "results": [
+  {
+   "allocated_units": 5427288,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 9319.0,
+   "firm_fill": 0.9232,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 732025.0,
+   "wk1_fill": 0.8699,
+   "wk2_cover_short": 2847149.3,
+   "site_items_firm_short": 312,
+   "site_items_wk1_short": 16478,
+   "sites_wk1_short": 1697,
+   "sites_firm_short": 237,
+   "scenario": "S0_base_revised",
+   "rule": "proposed_lp",
+   "supply_units": 5427288,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "binding notice KCL-2026-118 + correction R1; ETA <= 2026-11-01; model forecast",
+   "firm_short_vs_S0_same_rule": 0.0,
+   "wk1_short_vs_S0_same_rule": 0.0,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 5427288,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 10079.0,
+   "firm_fill": 0.9169,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 889251.3,
+   "wk1_fill": 0.842,
+   "wk2_cover_short": 3285323.0,
+   "site_items_firm_short": 357,
+   "site_items_wk1_short": 20678,
+   "sites_wk1_short": 1978,
+   "sites_firm_short": 275,
+   "scenario": "S0_base_revised",
+   "rule": "current_equal_split",
+   "supply_units": 5427288,
+   "lp_status": null,
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "binding notice KCL-2026-118 + correction R1; ETA <= 2026-11-01; model forecast",
+   "firm_short_vs_S0_same_rule": 0.0,
+   "wk1_short_vs_S0_same_rule": 0.0,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 5340793,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 9319.0,
+   "firm_fill": 0.9232,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 733007.6,
+   "wk1_fill": 0.8697,
+   "wk2_cover_short": 2871261.5,
+   "site_items_firm_short": 312,
+   "site_items_wk1_short": 16540,
+   "sites_wk1_short": 1718,
+   "sites_firm_short": 237,
+   "scenario": "S1_CE18_recovery_fails",
+   "rule": "proposed_lp",
+   "supply_units": 5340793,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "HUB-CE-18 stays at KCL-2026-118 quantities (-40%) instead of R1 (-20%)",
+   "firm_short_vs_S0_same_rule": 0.0,
+   "wk1_short_vs_S0_same_rule": 982.5999999999767,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 5340793,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 10111.0,
+   "firm_fill": 0.9166,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 893426.0,
+   "wk1_fill": 0.8412,
+   "wk2_cover_short": 3306507.5,
+   "site_items_firm_short": 358,
+   "site_items_wk1_short": 20808,
+   "sites_wk1_short": 1984,
+   "sites_firm_short": 276,
+   "scenario": "S1_CE18_recovery_fails",
+   "rule": "current_equal_split",
+   "supply_units": 5340793,
+   "lp_status": null,
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "HUB-CE-18 stays at KCL-2026-118 quantities (-40%) instead of R1 (-20%)",
+   "firm_short_vs_S0_same_rule": 32.0,
+   "wk1_short_vs_S0_same_rule": 4174.699999999953,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 4554929,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 9319.0,
+   "firm_fill": 0.9232,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 756083.1,
+   "wk1_fill": 0.8656,
+   "wk2_cover_short": 3185184.2,
+   "site_items_firm_short": 312,
+   "site_items_wk1_short": 17836,
+   "sites_wk1_short": 1898,
+   "sites_firm_short": 237,
+   "scenario": "S2_deeper_cut_50pct",
+   "rule": "proposed_lp",
+   "supply_units": 4554929,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "assumption: all 18 notice hubs receive 50% of original ASN (worse than -40%/-20%)",
+   "firm_short_vs_S0_same_rule": 0.0,
+   "wk1_short_vs_S0_same_rule": 24058.099999999977,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 4554929,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 10481.0,
+   "firm_fill": 0.9136,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 959844.5,
+   "wk1_fill": 0.8294,
+   "wk2_cover_short": 3544409.0,
+   "site_items_firm_short": 378,
+   "site_items_wk1_short": 22693,
+   "sites_wk1_short": 1999,
+   "sites_firm_short": 295,
+   "scenario": "S2_deeper_cut_50pct",
+   "rule": "current_equal_split",
+   "supply_units": 4554929,
+   "lp_status": null,
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "assumption: all 18 notice hubs receive 50% of original ASN (worse than -40%/-20%)",
+   "firm_short_vs_S0_same_rule": 402.0,
+   "wk1_short_vs_S0_same_rule": 70593.19999999995,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 4023848,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 14788.0,
+   "firm_fill": 0.8781,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 1126367.9,
+   "wk1_fill": 0.7998,
+   "wk2_cover_short": 3430941.1,
+   "site_items_firm_short": 495,
+   "site_items_wk1_short": 24136,
+   "sites_wk1_short": 2000,
+   "sites_firm_short": 397,
+   "scenario": "S3_late_slip",
+   "rule": "proposed_lp",
+   "supply_units": 4023848,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "assumption: Kestrel ASNs due 2026-10-31/11-01 miss the window",
+   "firm_short_vs_S0_same_rule": 5469.0,
+   "wk1_short_vs_S0_same_rule": 394342.8999999999,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 4023848,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 15312.0,
+   "firm_fill": 0.8737,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 1243174.0,
+   "wk1_fill": 0.7791,
+   "wk2_cover_short": 3752398.3,
+   "site_items_firm_short": 525,
+   "site_items_wk1_short": 27303,
+   "sites_wk1_short": 2000,
+   "sites_firm_short": 420,
+   "scenario": "S3_late_slip",
+   "rule": "current_equal_split",
+   "supply_units": 4023848,
+   "lp_status": null,
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "assumption: Kestrel ASNs due 2026-10-31/11-01 miss the window",
+   "firm_short_vs_S0_same_rule": 5233.0,
+   "wk1_short_vs_S0_same_rule": 353922.69999999995,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 5427288,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 9319.0,
+   "firm_fill": 0.9232,
+   "wk1_demand": 6170266.0,
+   "wk1_short": 865313.8,
+   "wk1_fill": 0.8598,
+   "wk2_cover_short": 3063441.8,
+   "site_items_firm_short": 312,
+   "site_items_wk1_short": 18834,
+   "sites_wk1_short": 1839,
+   "sites_firm_short": 237,
+   "scenario": "S4_demand_P80",
+   "rule": "proposed_lp",
+   "supply_units": 5427288,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "base supply; week demand at forecast P80 (holdout residual quantile)",
+   "firm_short_vs_S0_same_rule": 0.0,
+   "wk1_short_vs_S0_same_rule": 133288.80000000005,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 5427288,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 13.0,
+   "firm_due": 121263.0,
+   "firm_short": 10079.0,
+   "firm_fill": 0.9169,
+   "wk1_demand": 6170266.0,
+   "wk1_short": 1054400.1,
+   "wk1_fill": 0.8291,
+   "wk2_cover_short": 3461068.2,
+   "site_items_firm_short": 357,
+   "site_items_wk1_short": 23223,
+   "sites_wk1_short": 1993,
+   "sites_firm_short": 275,
+   "scenario": "S4_demand_P80",
+   "rule": "current_equal_split",
+   "supply_units": 5427288,
+   "lp_status": null,
+   "expedite_units": 0,
+   "expedite_usd": 0.0,
+   "description": "base supply; week demand at forecast P80 (holdout residual quantile)",
+   "firm_short_vs_S0_same_rule": 0.0,
+   "wk1_short_vs_S0_same_rule": 165148.80000000005,
+   "priority_firm_short_vs_S0_same_rule": 0.0
+  },
+  {
+   "allocated_units": 5427805,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 0.0,
+   "firm_due": 121263.0,
+   "firm_short": 8802.0,
+   "firm_fill": 0.9274,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 731508.0,
+   "wk1_fill": 0.87,
+   "wk2_cover_short": 2847149.4,
+   "site_items_firm_short": 254,
+   "site_items_wk1_short": 16464,
+   "sites_wk1_short": 1697,
+   "sites_firm_short": 204,
+   "scenario": "E1_expedite_FRAME_base",
+   "rule": "proposed_lp",
+   "supply_units": 5427805,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 517,
+   "expedite_usd": 20680.0,
+   "description": "base + DOC-01531 quote: 517 FRAME at USD 40, valid to 2026-11-05; LP places units by hub-item",
+   "firm_short_vs_S0_same_rule": -517.0,
+   "wk1_short_vs_S0_same_rule": -517.0,
+   "priority_firm_short_vs_S0_same_rule": -13.0
+  },
+  {
+   "allocated_units": 5427805,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 10.0,
+   "firm_due": 121263.0,
+   "firm_short": 9921.0,
+   "firm_fill": 0.9182,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 888905.6,
+   "wk1_fill": 0.842,
+   "wk2_cover_short": 3285205.0,
+   "site_items_firm_short": 356,
+   "site_items_wk1_short": 20673,
+   "sites_wk1_short": 1978,
+   "sites_firm_short": 274,
+   "scenario": "E1_expedite_FRAME_base",
+   "rule": "current_equal_split",
+   "supply_units": 5427805,
+   "lp_status": null,
+   "expedite_units": 517,
+   "expedite_usd": 20680.0,
+   "description": "base + DOC-01531 quote: 517 FRAME at USD 40, valid to 2026-11-05; LP places units by hub-item",
+   "firm_short_vs_S0_same_rule": -158.0,
+   "wk1_short_vs_S0_same_rule": -345.70000000006985,
+   "priority_firm_short_vs_S0_same_rule": -3.0
+  },
+  {
+   "allocated_units": 4555446,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 0.0,
+   "firm_due": 121263.0,
+   "firm_short": 8802.0,
+   "firm_fill": 0.9274,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 755566.1,
+   "wk1_fill": 0.8657,
+   "wk2_cover_short": 3185187.3,
+   "site_items_firm_short": 254,
+   "site_items_wk1_short": 17822,
+   "sites_wk1_short": 1898,
+   "sites_firm_short": 203,
+   "scenario": "E2_expedite_FRAME_deeper_cut",
+   "rule": "proposed_lp",
+   "supply_units": 4555446,
+   "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "expedite_units": 517,
+   "expedite_usd": 20680.0,
+   "description": "S2 + FRAME expedite",
+   "firm_short_vs_S0_same_rule": -517.0,
+   "wk1_short_vs_S0_same_rule": 23541.099999999977,
+   "priority_firm_short_vs_S0_same_rule": -13.0
+  },
+  {
+   "allocated_units": 4555446,
+   "priority_firm_due": 182.0,
+   "priority_firm_short": 10.0,
+   "firm_due": 121263.0,
+   "firm_short": 10329.0,
+   "firm_fill": 0.9148,
+   "wk1_demand": 5626998.0,
+   "wk1_short": 959500.8,
+   "wk1_fill": 0.8295,
+   "wk2_cover_short": 3544299.3,
+   "site_items_firm_short": 377,
+   "site_items_wk1_short": 22688,
+   "sites_wk1_short": 1999,
+   "sites_firm_short": 294,
+   "scenario": "E2_expedite_FRAME_deeper_cut",
+   "rule": "current_equal_split",
+   "supply_units": 4555446,
+   "lp_status": null,
+   "expedite_units": 517,
+   "expedite_usd": 20680.0,
+   "description": "S2 + FRAME expedite",
+   "firm_short_vs_S0_same_rule": 250.0,
+   "wk1_short_vs_S0_same_rule": 70249.5,
+   "priority_firm_short_vs_S0_same_rule": -3.0
+  }
+ ],
+ "expedite_value": {
+  "E1_expedite_FRAME_base": {
+   "parent": "S0_base_revised",
+   "usd": 20680.0,
+   "units": 517,
+   "priority_short_reduction": 13.0,
+   "firm_short_reduction": 517.0,
+   "wk1_short_reduction": 517.0,
+   "usd_per_firm_unit_recovered": 40.0
+  },
+  "E2_expedite_FRAME_deeper_cut": {
+   "parent": "S2_deeper_cut_50pct",
+   "usd": 20680.0,
+   "units": 517,
+   "priority_short_reduction": 13.0,
+   "firm_short_reduction": 517.0,
+   "wk1_short_reduction": 517.0,
+   "usd_per_firm_unit_recovered": 40.0
+  }
+ },
+ "expedite_placement": {
+  "E1_expedite_FRAME_base": [
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 80,
+    "expedite_units_hub_item": 8.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 520,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 984,
+    "expedite_units_hub_item": 15.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 1568,
+    "expedite_units_hub_item": 14.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 1912,
+    "expedite_units_hub_item": 10.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 2584,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 2640,
+    "expedite_units_hub_item": 8.0
+   },
+   {
+    "hub_cd": "HUB-CE-30",
+    "item_id": 72,
+    "expedite_units_hub_item": 9.0
+   },
+   {
+    "hub_cd": "HUB-CE-30",
+    "item_id": 2000,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 648,
+    "expedite_units_hub_item": 1.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 936,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1152,
+    "expedite_units_hub_item": 14.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1224,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1520,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1848,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1856,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 1504,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 1920,
+    "expedite_units_hub_item": 3.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 2328,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 2576,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 2800,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-NE-19",
+    "item_id": 864,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-NE-19",
+    "item_id": 2040,
+    "expedite_units_hub_item": 2.0
+   },
+   {
+    "hub_cd": "HUB-NE-19",
+    "item_id": 2376,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 528,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 736,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 952,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 1232,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 2808,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-NW-23",
+    "item_id": 96,
+    "expedite_units_hub_item": 3.0
+   },
+   {
+    "hub_cd": "HUB-NW-23",
+    "item_id": 2000,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-NW-23",
+    "item_id": 2152,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-NW-29",
+    "item_id": 696,
+    "expedite_units_hub_item": 9.0
+   },
+   {
+    "hub_cd": "HUB-NW-29",
+    "item_id": 1536,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 8,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 240,
+    "expedite_units_hub_item": 9.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 424,
+    "expedite_units_hub_item": 11.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 888,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1160,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1392,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1408,
+    "expedite_units_hub_item": 3.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1624,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1880,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 2432,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 920,
+    "expedite_units_hub_item": 15.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 984,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 1648,
+    "expedite_units_hub_item": 11.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 2008,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 2200,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 2896,
+    "expedite_units_hub_item": 11.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 800,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1424,
+    "expedite_units_hub_item": 2.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1600,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1800,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1824,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 2048,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 2352,
+    "expedite_units_hub_item": 12.0
+   },
+   {
+    "hub_cd": "HUB-SW-28",
+    "item_id": 792,
+    "expedite_units_hub_item": 9.0
+   }
+  ],
+  "E2_expedite_FRAME_deeper_cut": [
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 80,
+    "expedite_units_hub_item": 8.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 520,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 984,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 1568,
+    "expedite_units_hub_item": 14.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 1912,
+    "expedite_units_hub_item": 10.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 2584,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-CE-24",
+    "item_id": 2640,
+    "expedite_units_hub_item": 8.0
+   },
+   {
+    "hub_cd": "HUB-CE-30",
+    "item_id": 72,
+    "expedite_units_hub_item": 9.0
+   },
+   {
+    "hub_cd": "HUB-CE-30",
+    "item_id": 2000,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 648,
+    "expedite_units_hub_item": 1.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 936,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1152,
+    "expedite_units_hub_item": 14.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1224,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1520,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1848,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-MW-21",
+    "item_id": 1856,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 1504,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 1920,
+    "expedite_units_hub_item": 3.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 2328,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 2576,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-MW-27",
+    "item_id": 2800,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-NE-19",
+    "item_id": 864,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-NE-19",
+    "item_id": 2040,
+    "expedite_units_hub_item": 2.0
+   },
+   {
+    "hub_cd": "HUB-NE-19",
+    "item_id": 2376,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 528,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 736,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 952,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 1232,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-NE-25",
+    "item_id": 2808,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-NW-23",
+    "item_id": 96,
+    "expedite_units_hub_item": 3.0
+   },
+   {
+    "hub_cd": "HUB-NW-23",
+    "item_id": 2000,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-NW-23",
+    "item_id": 2152,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-NW-29",
+    "item_id": 696,
+    "expedite_units_hub_item": 9.0
+   },
+   {
+    "hub_cd": "HUB-NW-29",
+    "item_id": 1536,
+    "expedite_units_hub_item": 15.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 8,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 240,
+    "expedite_units_hub_item": 9.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 424,
+    "expedite_units_hub_item": 11.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 888,
+    "expedite_units_hub_item": 16.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1160,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1392,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1408,
+    "expedite_units_hub_item": 3.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1624,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-SE-20",
+    "item_id": 1880,
+    "expedite_units_hub_item": 13.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 920,
+    "expedite_units_hub_item": 15.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 984,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 1648,
+    "expedite_units_hub_item": 11.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 2008,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 2200,
+    "expedite_units_hub_item": 4.0
+   },
+   {
+    "hub_cd": "HUB-SE-26",
+    "item_id": 2896,
+    "expedite_units_hub_item": 11.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 800,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1424,
+    "expedite_units_hub_item": 2.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1600,
+    "expedite_units_hub_item": 5.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1800,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 1824,
+    "expedite_units_hub_item": 7.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 2048,
+    "expedite_units_hub_item": 6.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 2120,
+    "expedite_units_hub_item": 17.0
+   },
+   {
+    "hub_cd": "HUB-SW-22",
+    "item_id": 2352,
+    "expedite_units_hub_item": 12.0
+   },
+   {
+    "hub_cd": "HUB-SW-28",
+    "item_id": 792,
+    "expedite_units_hub_item": 9.0
+   }
+  ]
+ }
+}

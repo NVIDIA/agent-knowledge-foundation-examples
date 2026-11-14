@@ -1,0 +1,33 @@
+{
+  "file": "q3_shortfall_site_item.parquet",
+  "rows": 11224,
+  "columns": [
+    "site_id",
+    "item_id",
+    "firm_due",
+    "usable_ea",
+    "qty_alloc",
+    "alloc_current_rules",
+    "hub_id",
+    "hub_cd",
+    "item_cd",
+    "family_cd",
+    "covered_stock_only",
+    "covered_paper_plan",
+    "covered_current_rules",
+    "asn_orig",
+    "supply",
+    "kestrel",
+    "net_need",
+    "short_current",
+    "hub_net_need",
+    "p1_due",
+    "p1_short_current",
+    "cause",
+    "cut_by_kestrel",
+    "short_would_be_covered_without_cut",
+    "late_units",
+    "first_late_eta"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

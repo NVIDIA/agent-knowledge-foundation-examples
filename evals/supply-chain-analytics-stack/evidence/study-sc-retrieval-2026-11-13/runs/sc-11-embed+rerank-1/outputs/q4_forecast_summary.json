@@ -1,0 +1,63 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "target_week": "2026-11-02",
+  "origin_last_observed_week": "2026-10-19",
+  "horizon_weeks": 2,
+  "evidence_class": "prediction (advisory); not a firm order",
+  "backtest_mean_by_method": [
+    {
+      "method": "ma4",
+      "wape": 0.11074082851409912,
+      "bias": -0.047933516651391984
+    },
+    {
+      "method": "ridge_lags",
+      "wape": 0.1123512104153633,
+      "bias": -0.06061785742640495
+    },
+    {
+      "method": "naive_last",
+      "wape": 0.13254444003105165,
+      "bias": -0.027266166359186172
+    },
+    {
+      "method": "ma4_trend",
+      "wape": 0.13347980380058289,
+      "bias": -0.0067221223376691345
+    },
+    {
+      "method": "seasonal_ly_scaled",
+      "wape": 0.15528866350650788,
+      "bias": 0.010778210125863552
+    }
+  ],
+  "chosen_method": "ma4",
+  "baseline_naive_wape": 0.13254444003105165,
+  "heldout_target_weeks": [
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19"
+  ],
+  "train_target_weeks": [
+    "2026-05-04",
+    "2026-09-07"
+  ],
+  "train_sample_series": 60000,
+  "ridge_coef": [
+    0.10180000215768814,
+    0.047200001776218414,
+    0.27379998564720154,
+    0.44519999623298645,
+    0.061400000005960464,
+    0.08820000290870667,
+    -0.16040000319480896
+  ],
+  "series": 298972,
+  "series_supported": 288824,
+  "fcst_total_used": 25174828.0,
+  "fcst_total_model_all": 25198062.0,
+  "base_advisory_total_same_keys": 26904443.0,
+  "model_vs_base_wape": 0.5385757214893734
+}

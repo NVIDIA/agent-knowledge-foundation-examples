@@ -1,0 +1,200 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_versions": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan_id": 2,
+  "current_plan_reason": "highest version with status REL (SOP-114); plan_id 3 v4 is WIP draft, plan_id 1 v2 ARC",
+  "plan_lines": 102590,
+  "plan_units": 13236376,
+  "plan_sites": 2000,
+  "rule_inferred": "equal split of each hub-item ASN qty (eta<=2026-11-01) over planning sites carrying the item; remainder to lowest site_id",
+  "rule_reproduces_plan_exactly": true,
+  "plan_units_vs_arrivals": {
+    "asn_units_by_cutoff": 13681880,
+    "revised_units_by_cutoff": 10526378,
+    "plan_units_at_kestrel_hub_items": 8465860,
+    "arriving_units_at_kestrel_hub_items": 5413877,
+    "hub_items_arriving_without_planning_sites": 998,
+    "units_arriving_without_planning_sites": 341985
+  },
+  "firm_coverage": {
+    "stock_only": {
+      "covered": 373043
+    },
+    "plan_as_written": {
+      "firm_due": 489891,
+      "covered": 409733,
+      "coverage": 0.8364,
+      "site_items_short": 2855,
+      "units_short": 80158
+    },
+    "rule_on_actual_arrivals": {
+      "firm_due": 489891,
+      "covered": 409294,
+      "coverage": 0.8355,
+      "site_items_short": 2888,
+      "units_short": 80597
+    },
+    "by_family": [
+      {
+        "family": "CABLE",
+        "plan_as_written": {
+          "firm_due": 63224,
+          "covered": 50966,
+          "coverage": 0.8061,
+          "site_items_short": 418,
+          "units_short": 12258
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 63224,
+          "covered": 50966,
+          "coverage": 0.8061,
+          "site_items_short": 418,
+          "units_short": 12258
+        }
+      },
+      {
+        "family": "CTRL",
+        "plan_as_written": {
+          "firm_due": 59383,
+          "covered": 48084,
+          "coverage": 0.8097,
+          "site_items_short": 397,
+          "units_short": 11299
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 59383,
+          "covered": 48084,
+          "coverage": 0.8097,
+          "site_items_short": 397,
+          "units_short": 11299
+        }
+      },
+      {
+        "family": "DRIVE",
+        "plan_as_written": {
+          "firm_due": 60100,
+          "covered": 48739,
+          "coverage": 0.811,
+          "site_items_short": 380,
+          "units_short": 11361
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 60100,
+          "covered": 48739,
+          "coverage": 0.811,
+          "site_items_short": 380,
+          "units_short": 11361
+        }
+      },
+      {
+        "family": "FRAME",
+        "plan_as_written": {
+          "firm_due": 60496,
+          "covered": 55908,
+          "coverage": 0.9242,
+          "site_items_short": 164,
+          "units_short": 4588
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 60496,
+          "covered": 55755,
+          "coverage": 0.9216,
+          "site_items_short": 176,
+          "units_short": 4741
+        }
+      },
+      {
+        "family": "HUB",
+        "plan_as_written": {
+          "firm_due": 61689,
+          "covered": 49961,
+          "coverage": 0.8099,
+          "site_items_short": 433,
+          "units_short": 11728
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 61689,
+          "covered": 49961,
+          "coverage": 0.8099,
+          "site_items_short": 433,
+          "units_short": 11728
+        }
+      },
+      {
+        "family": "MOUNT",
+        "plan_as_written": {
+          "firm_due": 63295,
+          "covered": 50692,
+          "coverage": 0.8009,
+          "site_items_short": 447,
+          "units_short": 12603
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 63295,
+          "covered": 50692,
+          "coverage": 0.8009,
+          "site_items_short": 447,
+          "units_short": 12603
+        }
+      },
+      {
+        "family": "PANEL",
+        "plan_as_written": {
+          "firm_due": 60739,
+          "covered": 48744,
+          "coverage": 0.8025,
+          "site_items_short": 456,
+          "units_short": 11995
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 60739,
+          "covered": 48744,
+          "coverage": 0.8025,
+          "site_items_short": 456,
+          "units_short": 11995
+        }
+      },
+      {
+        "family": "SENSOR",
+        "plan_as_written": {
+          "firm_due": 60965,
+          "covered": 56639,
+          "coverage": 0.929,
+          "site_items_short": 160,
+          "units_short": 4326
+        },
+        "rule_on_actual_arrivals": {
+          "firm_due": 60965,
+          "covered": 56353,
+          "coverage": 0.9244,
+          "site_items_short": 181,
+          "units_short": 4612
+        }
+      }
+    ]
+  },
+  "firm_need_without_arrival_by_cutoff": {
+    "site_items": 2754,
+    "units": 78158
+  },
+  "allocation_to_sites_without_firm_need_units": 10045467
+}

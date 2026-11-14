@@ -1,0 +1,326 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "graph_backend": "networkx 3.6.1, CPU control for cuGraph",
+  "firm_units": 493723,
+  "short_units": 79063,
+  "sites_short": 1339,
+  "site_items_short": 2888,
+  "priority_short_units": 7638,
+  "sites_with_priority_short": 224,
+  "short_by_cause": [
+    {
+      "cause": "Kestrel cut reduced pro-rata share",
+      "site_items": 32,
+      "sites": 31,
+      "short_units": 454.0,
+      "prio_short": 2.0
+    },
+    {
+      "cause": "arriving supply not allocated to this site under current plan",
+      "site_items": 98,
+      "sites": 95,
+      "short_units": 1726.0,
+      "prio_short": 108.0
+    },
+    {
+      "cause": "inbound arrives after 2026-11-01",
+      "site_items": 1031,
+      "sites": 753,
+      "short_units": 27773.0,
+      "prio_short": 2847.0
+    },
+    {
+      "cause": "no inbound ASN for item at hub",
+      "site_items": 1727,
+      "sites": 1043,
+      "short_units": 49110.0,
+      "prio_short": 4681.0
+    }
+  ],
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "firm": 62892,
+      "short": 10490.0,
+      "prio_short": 1264.0,
+      "short_from_cut": 0.0,
+      "fill": 0.8332061311454557
+    },
+    {
+      "family_cd": "CTRL",
+      "firm": 64738,
+      "short": 12159.0,
+      "prio_short": 791.0,
+      "short_from_cut": 0.0,
+      "fill": 0.8121814081374155
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm": 60931,
+      "short": 11525.0,
+      "prio_short": 1202.0,
+      "short_from_cut": 0.0,
+      "fill": 0.810851619044493
+    },
+    {
+      "family_cd": "FRAME",
+      "firm": 61518,
+      "short": 4486.0,
+      "prio_short": 353.0,
+      "short_from_cut": 241.0,
+      "fill": 0.9270782535192952
+    },
+    {
+      "family_cd": "HUB",
+      "firm": 59241,
+      "short": 11341.0,
+      "prio_short": 1118.0,
+      "short_from_cut": 0.0,
+      "fill": 0.8085616380547256
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm": 60619,
+      "short": 12184.0,
+      "prio_short": 1453.0,
+      "short_from_cut": 0.0,
+      "fill": 0.7990069120242829
+    },
+    {
+      "family_cd": "PANEL",
+      "firm": 62092,
+      "short": 12241.0,
+      "prio_short": 1122.0,
+      "short_from_cut": 0.0,
+      "fill": 0.8028570508278039
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm": 61692,
+      "short": 4637.0,
+      "prio_short": 335.0,
+      "short_from_cut": 160.0,
+      "fill": 0.9248362834727355
+    }
+  ],
+  "top_hubs_by_short": [
+    {
+      "hub_id": 23,
+      "firm": 17611,
+      "short": 3741.0,
+      "prio_short": 630.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-NW-23",
+      "fill": 0.7875759468513996
+    },
+    {
+      "hub_id": 28,
+      "firm": 18068,
+      "short": 3496.0,
+      "prio_short": 291.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-SW-28",
+      "fill": 0.8065087447420854
+    },
+    {
+      "hub_id": 20,
+      "firm": 16970,
+      "short": 3154.0,
+      "prio_short": 209.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-SE-20",
+      "fill": 0.8141426045963465
+    },
+    {
+      "hub_id": 21,
+      "firm": 18240,
+      "short": 3099.0,
+      "prio_short": 382.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-MW-21",
+      "fill": 0.8300986842105263
+    },
+    {
+      "hub_id": 25,
+      "firm": 15243,
+      "short": 3031.0,
+      "prio_short": 221.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-NE-25",
+      "fill": 0.8011546283539985
+    },
+    {
+      "hub_id": 9,
+      "firm": 17785,
+      "short": 2966.0,
+      "prio_short": 108.0,
+      "short_from_cut": 33.0,
+      "hub_cd": "HUB-MW-09",
+      "fill": 0.8332302502108518
+    },
+    {
+      "hub_id": 30,
+      "firm": 18313,
+      "short": 2901.0,
+      "prio_short": 382.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-CE-30",
+      "fill": 0.8415879429913177
+    },
+    {
+      "hub_id": 29,
+      "firm": 16827,
+      "short": 2832.0,
+      "prio_short": 404.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-NW-29",
+      "fill": 0.8316990550900338
+    },
+    {
+      "hub_id": 8,
+      "firm": 18425,
+      "short": 2817.0,
+      "prio_short": 166.0,
+      "short_from_cut": 28.0,
+      "hub_cd": "HUB-SE-08",
+      "fill": 0.8471099050203528
+    },
+    {
+      "hub_id": 19,
+      "firm": 16470,
+      "short": 2815.0,
+      "prio_short": 379.0,
+      "short_from_cut": 0.0,
+      "hub_cd": "HUB-NE-19",
+      "fill": 0.829083181542198
+    }
+  ],
+  "top_sites_by_short": [
+    {
+      "site_id": 1123,
+      "firm": 544,
+      "short": 267.0,
+      "prio_short": 81.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S1123",
+      "site_nm": "Reno DC 1123",
+      "hub_id": 13,
+      "fill": 0.5091911764705883
+    },
+    {
+      "site_id": 1079,
+      "firm": 1055,
+      "short": 265.0,
+      "prio_short": 0.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S1079",
+      "site_nm": "Waco DC 1079",
+      "hub_id": 29,
+      "fill": 0.7488151658767772
+    },
+    {
+      "site_id": 103,
+      "firm": 778,
+      "short": 263.0,
+      "prio_short": 0.0,
+      "short_from_cut": 5.0,
+      "site_cd": "S0103",
+      "site_nm": "Reno DC 103",
+      "hub_id": 13,
+      "fill": 0.6619537275064267
+    },
+    {
+      "site_id": 1942,
+      "firm": 410,
+      "short": 259.0,
+      "prio_short": 80.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S1942",
+      "site_nm": "Utica DC 1942",
+      "hub_id": 22,
+      "fill": 0.36829268292682926
+    },
+    {
+      "site_id": 89,
+      "firm": 601,
+      "short": 247.0,
+      "prio_short": 0.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S0089",
+      "site_nm": "Ogden DC 89",
+      "hub_id": 29,
+      "fill": 0.5890183028286189
+    },
+    {
+      "site_id": 1951,
+      "firm": 575,
+      "short": 242.0,
+      "prio_short": 0.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S1951",
+      "site_nm": "Reno DC 1951",
+      "hub_id": 1,
+      "fill": 0.5791304347826087
+    },
+    {
+      "site_id": 1599,
+      "firm": 647,
+      "short": 241.0,
+      "prio_short": 24.0,
+      "short_from_cut": 14.0,
+      "site_cd": "S1599",
+      "site_nm": "Fresno DC 1599",
+      "hub_id": 9,
+      "fill": 0.6275115919629057
+    },
+    {
+      "site_id": 509,
+      "firm": 750,
+      "short": 239.0,
+      "prio_short": 0.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S0509",
+      "site_nm": "Ogden DC 509",
+      "hub_id": 29,
+      "fill": 0.6813333333333333
+    },
+    {
+      "site_id": 113,
+      "firm": 557,
+      "short": 235.0,
+      "prio_short": 0.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S0113",
+      "site_nm": "Ogden DC 113",
+      "hub_id": 23,
+      "fill": 0.578096947935368
+    },
+    {
+      "site_id": 994,
+      "firm": 655,
+      "short": 226.0,
+      "prio_short": 0.0,
+      "short_from_cut": 0.0,
+      "site_cd": "S0994",
+      "site_nm": "Utica DC 994",
+      "hub_id": 4,
+      "fill": 0.6549618320610687
+    }
+  ],
+  "kestrel": {
+    "families": [
+      "FRAME",
+      "SENSOR"
+    ],
+    "single_source_hub_families": 60,
+    "hubs_reached": 30,
+    "sites_reached": 2000,
+    "cut_units_arriving": 3164954,
+    "cut_pct_range_by_hub": [
+      0.0,
+      0.4
+    ],
+    "median_site_kestrel_share_of_inbound": 0.5506,
+    "short_units_attributable_to_cut": 401
+  }
+}

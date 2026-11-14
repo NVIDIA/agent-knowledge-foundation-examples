@@ -1,0 +1,17 @@
+{
+  "file": "q4_alloc_by_hub_family.csv",
+  "rows": 30,
+  "columns": [
+    "hub_cd",
+    "CABLE",
+    "CTRL",
+    "DRIVE",
+    "FRAME",
+    "HUB",
+    "MOUNT",
+    "PANEL",
+    "SENSOR"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt"
+}

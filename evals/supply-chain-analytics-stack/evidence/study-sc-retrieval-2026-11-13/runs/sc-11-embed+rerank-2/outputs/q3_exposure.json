@@ -1,0 +1,858 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+  "totals": {
+    "firm_due": 489627,
+    "short": 79539,
+    "short_site_items": 2901,
+    "sites_short": 1379,
+    "short_due_to_cut": 541,
+    "short_by_cause": {
+      "no supply arriving at hub for item by 2026-11-01": {
+        "size": 2747,
+        "sum": 76664
+      },
+      "site has a line but equal split < net firm need": {
+        "size": 154,
+        "sum": 2875
+      }
+    },
+    "short_where_hub_supply_could_cover_if_reallocated": 2534
+  },
+  "by_family": {
+    "CABLE": {
+      "firm_due": 59358,
+      "short": 11821,
+      "short_due_to_cut": 0
+    },
+    "CTRL": {
+      "firm_due": 62003,
+      "short": 12013,
+      "short_due_to_cut": 0
+    },
+    "DRIVE": {
+      "firm_due": 61037,
+      "short": 11896,
+      "short_due_to_cut": 0
+    },
+    "FRAME": {
+      "firm_due": 61749,
+      "short": 4702,
+      "short_due_to_cut": 276
+    },
+    "HUB": {
+      "firm_due": 63210,
+      "short": 12576,
+      "short_due_to_cut": 0
+    },
+    "MOUNT": {
+      "firm_due": 60203,
+      "short": 10183,
+      "short_due_to_cut": 0
+    },
+    "PANEL": {
+      "firm_due": 58011,
+      "short": 11571,
+      "short_due_to_cut": 0
+    },
+    "SENSOR": {
+      "firm_due": 64056,
+      "short": 4777,
+      "short_due_to_cut": 265
+    }
+  },
+  "by_hub_top10": [
+    {
+      "hub_cd": "HUB-NE-25",
+      "firm_due": 18856,
+      "short": 3924.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-SE-20",
+      "firm_due": 18965,
+      "short": 3569.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-CE-18",
+      "firm_due": 19186,
+      "short": 3198.0,
+      "short_due_to_cut": 24.0
+    },
+    {
+      "hub_cd": "HUB-MW-21",
+      "firm_due": 14849,
+      "short": 3175.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-CE-24",
+      "firm_due": 16756,
+      "short": 3112.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-NE-19",
+      "firm_due": 15574,
+      "short": 3053.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-MW-27",
+      "firm_due": 16389,
+      "short": 2940.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-SW-28",
+      "firm_due": 16037,
+      "short": 2865.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-SW-22",
+      "firm_due": 14522,
+      "short": 2854.0,
+      "short_due_to_cut": 0.0
+    },
+    {
+      "hub_cd": "HUB-NE-01",
+      "firm_due": 15978,
+      "short": 2788.0,
+      "short_due_to_cut": 27.0
+    }
+  ],
+  "by_site_top15": [
+    {
+      "site_id": 1910,
+      "site_cd": "S1910",
+      "site_nm": "Dayton DC 1910",
+      "hub_cd": "HUB-SE-20",
+      "firm_due": 1285,
+      "short": 355.0,
+      "short_kestrel": 114.0,
+      "fill_pct": 72.4
+    },
+    {
+      "site_id": 830,
+      "site_cd": "S0830",
+      "site_nm": "Dayton DC 830",
+      "hub_cd": "HUB-SE-20",
+      "firm_due": 975,
+      "short": 331.0,
+      "short_kestrel": 182.0,
+      "fill_pct": 66.1
+    },
+    {
+      "site_id": 1725,
+      "site_cd": "S1725",
+      "site_nm": "Tulsa DC 1725",
+      "hub_cd": "HUB-MW-15",
+      "firm_due": 597,
+      "short": 278.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 53.4
+    },
+    {
+      "site_id": 1695,
+      "site_cd": "S1695",
+      "site_nm": "Fresno DC 1695",
+      "hub_cd": "HUB-MW-15",
+      "firm_due": 642,
+      "short": 273.0,
+      "short_kestrel": 16.0,
+      "fill_pct": 57.5
+    },
+    {
+      "site_id": 1939,
+      "site_cd": "S1939",
+      "site_nm": "Reno DC 1939",
+      "hub_cd": "HUB-NE-19",
+      "firm_due": 693,
+      "short": 259.0,
+      "short_kestrel": 94.0,
+      "fill_pct": 62.6
+    },
+    {
+      "site_id": 1976,
+      "site_cd": "S1976",
+      "site_nm": "Salem DC 1976",
+      "hub_cd": "HUB-SE-26",
+      "firm_due": 564,
+      "short": 253.0,
+      "short_kestrel": 181.0,
+      "fill_pct": 55.1
+    },
+    {
+      "site_id": 207,
+      "site_cd": "S0207",
+      "site_nm": "Fresno DC 207",
+      "hub_cd": "HUB-MW-27",
+      "firm_due": 567,
+      "short": 253.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 55.4
+    },
+    {
+      "site_id": 1080,
+      "site_cd": "S1080",
+      "site_nm": "Albany DC 1080",
+      "hub_cd": "HUB-CE-30",
+      "firm_due": 652,
+      "short": 248.0,
+      "short_kestrel": 63.0,
+      "fill_pct": 62.0
+    },
+    {
+      "site_id": 1104,
+      "site_cd": "S1104",
+      "site_nm": "Albany DC 1104",
+      "hub_cd": "HUB-CE-24",
+      "firm_due": 785,
+      "short": 247.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 68.5
+    },
+    {
+      "site_id": 1696,
+      "site_cd": "S1696",
+      "site_nm": "Macon DC 1696",
+      "hub_cd": "HUB-SW-16",
+      "firm_due": 833,
+      "short": 235.0,
+      "short_kestrel": 19.0,
+      "fill_pct": 71.8
+    },
+    {
+      "site_id": 1091,
+      "site_cd": "S1091",
+      "site_nm": "Waco DC 1091",
+      "hub_cd": "HUB-NW-11",
+      "firm_due": 1206,
+      "short": 234.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 80.6
+    },
+    {
+      "site_id": 1582,
+      "site_cd": "S1582",
+      "site_nm": "Utica DC 1582",
+      "hub_cd": "HUB-SW-22",
+      "firm_due": 655,
+      "short": 228.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 65.2
+    },
+    {
+      "site_id": 1878,
+      "site_cd": "S1878",
+      "site_nm": "Peoria DC 1878",
+      "hub_cd": "HUB-CE-18",
+      "firm_due": 994,
+      "short": 228.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 77.1
+    },
+    {
+      "site_id": 1200,
+      "site_cd": "S1200",
+      "site_nm": "Albany DC 1200",
+      "hub_cd": "HUB-CE-30",
+      "firm_due": 949,
+      "short": 223.0,
+      "short_kestrel": 19.0,
+      "fill_pct": 76.5
+    },
+    {
+      "site_id": 927,
+      "site_cd": "S0927",
+      "site_nm": "Fresno DC 927",
+      "hub_cd": "HUB-MW-27",
+      "firm_due": 653,
+      "short": 221.0,
+      "short_kestrel": 0.0,
+      "fill_pct": 66.2
+    }
+  ],
+  "kestrel_graph": {
+    "nodes": 6315,
+    "edges": 7304,
+    "hubs_reached": 30,
+    "sites_reached": 2000,
+    "customers_reached": 4284,
+    "kestrel_unit_share_of_firm_due": 0.2569,
+    "sites_kestrel_share_ge_50pct": 268,
+    "kestrel_supply_arriving_revised_vs_asn": [
+      5592817,
+      8734954
+    ]
+  },
+  "priority_customers": {
+    "contract_amendments_active": {
+      "963": "DOC-00701 eff 2026-10-24",
+      "809": "DOC-05165 eff 2026-10-24",
+      "2323": "DOC-06846 eff 2026-10-24"
+    },
+    "contract_amendments_not_active": {
+      "5297": "DOC-02689 eff 2026-12-02 (after need-by; not active)"
+    },
+    "master_tier_for_amended_customers": [
+      {
+        "cust_id": 809,
+        "cust_nm": "Birch Retail 809",
+        "tier_cd": "STD"
+      },
+      {
+        "cust_id": 963,
+        "cust_nm": "Keystone Foods 963",
+        "tier_cd": "STD"
+      },
+      {
+        "cust_id": 2323,
+        "cust_nm": "Harbor Foods 2323",
+        "tier_cd": "STD"
+      },
+      {
+        "cust_id": 5297,
+        "cust_nm": "Lumen Energy 5297",
+        "tier_cd": "STD"
+      }
+    ],
+    "contract_p1_firm_lines": [
+      {
+        "so_id": 3369,
+        "line_no": 1,
+        "cust_id": 963,
+        "cust_nm": "Keystone Foods 963",
+        "site_id": 943,
+        "item_id": 640,
+        "qty_ord": 24,
+        "req_dt": "2026-11-02",
+        "site_item_firm_due": 24,
+        "usable_ea": 97,
+        "alloc_current_rule": 69.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 3369,
+        "line_no": 2,
+        "cust_id": 963,
+        "cust_nm": "Keystone Foods 963",
+        "site_id": 943,
+        "item_id": 2429,
+        "qty_ord": 43,
+        "req_dt": "2026-10-24",
+        "site_item_firm_due": 43,
+        "usable_ea": 66,
+        "alloc_current_rule": 0.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 3370,
+        "line_no": 1,
+        "cust_id": 963,
+        "cust_nm": "Keystone Foods 963",
+        "site_id": 943,
+        "item_id": 1403,
+        "qty_ord": 64,
+        "req_dt": "2026-10-30",
+        "site_item_firm_due": 64,
+        "usable_ea": 113,
+        "alloc_current_rule": 0.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 8119,
+        "line_no": 1,
+        "cust_id": 2323,
+        "cust_nm": "Harbor Foods 2323",
+        "site_id": 988,
+        "item_id": 2669,
+        "qty_ord": 80,
+        "req_dt": "2026-11-01",
+        "site_item_firm_due": 80,
+        "usable_ea": 84,
+        "alloc_current_rule": 0.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 8119,
+        "line_no": 3,
+        "cust_id": 2323,
+        "cust_nm": "Harbor Foods 2323",
+        "site_id": 988,
+        "item_id": 2406,
+        "qty_ord": 50,
+        "req_dt": "2026-10-29",
+        "site_item_firm_due": 50,
+        "usable_ea": 108,
+        "alloc_current_rule": 0.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 18556,
+        "line_no": 2,
+        "cust_id": 5297,
+        "cust_nm": "Lumen Energy 5297",
+        "site_id": 1843,
+        "item_id": 2079,
+        "qty_ord": 5,
+        "req_dt": "2026-10-27",
+        "site_item_firm_due": 5,
+        "usable_ea": 50,
+        "alloc_current_rule": 60.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 18556,
+        "line_no": 3,
+        "cust_id": 5297,
+        "cust_nm": "Lumen Energy 5297",
+        "site_id": 1843,
+        "item_id": 2619,
+        "qty_ord": 63,
+        "req_dt": "2026-10-26",
+        "site_item_firm_due": 63,
+        "usable_ea": 40,
+        "alloc_current_rule": 37.0,
+        "site_item_short": 0.0
+      },
+      {
+        "so_id": 18556,
+        "line_no": 4,
+        "cust_id": 5297,
+        "cust_nm": "Lumen Energy 5297",
+        "site_id": 1843,
+        "item_id": 2577,
+        "qty_ord": 72,
+        "req_dt": "2026-10-27",
+        "site_item_firm_due": 72,
+        "usable_ea": 25,
+        "alloc_current_rule": 24.0,
+        "site_item_short": 23.0
+      }
+    ],
+    "all_orders_of_these_customers": [
+      {
+        "so_id": 2842,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 53,
+        "qty_ord": 28,
+        "req_dt": "2026-10-27",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2842,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 2071,
+        "qty_ord": 73,
+        "req_dt": "2026-11-01",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2843,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 65,
+        "qty_ord": 18,
+        "req_dt": "2026-11-06",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2844,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 1402,
+        "qty_ord": 49,
+        "req_dt": "2026-11-06",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2845,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 1733,
+        "qty_ord": 71,
+        "req_dt": "2026-11-07",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2845,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 2517,
+        "qty_ord": 29,
+        "req_dt": "2026-10-28",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2846,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 1975,
+        "qty_ord": 41,
+        "req_dt": "2026-10-24",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2846,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 1972,
+        "qty_ord": 40,
+        "req_dt": "2026-10-28",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2846,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 2116,
+        "qty_ord": 46,
+        "req_dt": "2026-10-31",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 2846,
+        "cust_id": 809,
+        "site_id": 1788,
+        "item_id": 2050,
+        "qty_ord": 65,
+        "req_dt": "2026-11-05",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 3368,
+        "cust_id": 963,
+        "site_id": 1424,
+        "item_id": 575,
+        "qty_ord": 31,
+        "req_dt": "2026-10-23",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 3368,
+        "cust_id": 963,
+        "site_id": 1424,
+        "item_id": 966,
+        "qty_ord": 40,
+        "req_dt": "2026-11-01",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 3369,
+        "cust_id": 963,
+        "site_id": 943,
+        "item_id": 640,
+        "qty_ord": 24,
+        "req_dt": "2026-11-02",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 3369,
+        "cust_id": 963,
+        "site_id": 943,
+        "item_id": 2429,
+        "qty_ord": 43,
+        "req_dt": "2026-10-24",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 3370,
+        "cust_id": 963,
+        "site_id": 943,
+        "item_id": 1403,
+        "qty_ord": 64,
+        "req_dt": "2026-10-30",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 3370,
+        "cust_id": 963,
+        "site_id": 943,
+        "item_id": 2684,
+        "qty_ord": 65,
+        "req_dt": "2026-11-03",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 8119,
+        "cust_id": 2323,
+        "site_id": 988,
+        "item_id": 2669,
+        "qty_ord": 80,
+        "req_dt": "2026-11-01",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 8119,
+        "cust_id": 2323,
+        "site_id": 988,
+        "item_id": 2973,
+        "qty_ord": 61,
+        "req_dt": "2026-11-03",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 8119,
+        "cust_id": 2323,
+        "site_id": 988,
+        "item_id": 2406,
+        "qty_ord": 50,
+        "req_dt": "2026-10-29",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 8119,
+        "cust_id": 2323,
+        "site_id": 988,
+        "item_id": 1213,
+        "qty_ord": 16,
+        "req_dt": "2026-11-14",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 8120,
+        "cust_id": 2323,
+        "site_id": 988,
+        "item_id": 516,
+        "qty_ord": 51,
+        "req_dt": "2026-11-03",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 8121,
+        "cust_id": 2323,
+        "site_id": 345,
+        "item_id": 951,
+        "qty_ord": 63,
+        "req_dt": "2026-10-24",
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 8121,
+        "cust_id": 2323,
+        "site_id": 345,
+        "item_id": 1001,
+        "qty_ord": 76,
+        "req_dt": "2026-11-06",
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 8121,
+        "cust_id": 2323,
+        "site_id": 345,
+        "item_id": 1447,
+        "qty_ord": 64,
+        "req_dt": "2026-11-15",
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 18552,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 848,
+        "qty_ord": 51,
+        "req_dt": "2026-10-27",
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 18552,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 1738,
+        "qty_ord": 63,
+        "req_dt": "2026-11-03",
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 18552,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 913,
+        "qty_ord": 33,
+        "req_dt": "2026-11-10",
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 18552,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 846,
+        "qty_ord": 16,
+        "req_dt": "2026-11-06",
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "firm_due": false
+      },
+      {
+        "so_id": 18553,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 355,
+        "qty_ord": 25,
+        "req_dt": "2026-11-05",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18553,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 387,
+        "qty_ord": 13,
+        "req_dt": "2026-10-29",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18554,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 2516,
+        "qty_ord": 18,
+        "req_dt": "2026-10-24",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18554,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 2480,
+        "qty_ord": 26,
+        "req_dt": "2026-10-26",
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18555,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 1684,
+        "qty_ord": 13,
+        "req_dt": "2026-10-27",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18555,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 1641,
+        "qty_ord": 63,
+        "req_dt": "2026-10-29",
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18556,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 632,
+        "qty_ord": 66,
+        "req_dt": "2026-11-09",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": false
+      },
+      {
+        "so_id": 18556,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 2079,
+        "qty_ord": 5,
+        "req_dt": "2026-10-27",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 18556,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 2619,
+        "qty_ord": 63,
+        "req_dt": "2026-10-26",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      },
+      {
+        "so_id": 18556,
+        "cust_id": 5297,
+        "site_id": 1843,
+        "item_id": 2577,
+        "qty_ord": 72,
+        "req_dt": "2026-10-27",
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "firm_due": true
+      }
+    ],
+    "master_p1_firm_due_units": 46119,
+    "master_p1_site_items_short": 281
+  }
+}

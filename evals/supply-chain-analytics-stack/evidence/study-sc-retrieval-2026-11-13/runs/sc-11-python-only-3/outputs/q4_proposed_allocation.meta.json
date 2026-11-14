@@ -1,0 +1,22 @@
+{
+  "file": "q4_proposed_allocation.csv",
+  "rows": 87521,
+  "units": 9319713,
+  "status": "PROPOSED_FOR_REVIEW",
+  "backend": "pandas 2.3.3 + scipy 1.18.1 linprog(method=highs), CPU control for cuOpt",
+  "solve": {
+    "tag": "q4_base",
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -44574671.93418606,
+    "n_vars": 639808,
+    "n_cons": 30803,
+    "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt",
+    "check_supply_ok": true,
+    "check_need_ok": true,
+    "units_allocated": 9319713,
+    "supply_units": 10547152.0
+  },
+  "supply_basis": "ASN qty revised by DOC-07593 / DOC-07361, ETA <= 2026-11-01",
+  "forecast": "q4_forecast_wk1102.parquet"
+}

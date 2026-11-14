@@ -1,0 +1,67 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "scenario": "S0 base",
+  "lp": {
+    "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -51500206.81199941,
+    "n_vars": 498592,
+    "n_cons": 99752,
+    "nnz": 549416,
+    "max_constraint_violation": 1.1368683772161603e-13
+  },
+  "validation": {
+    "tier1_lp": 3950.0,
+    "tier1_waterfill": 3950.0,
+    "tier2_lp": 37331.0,
+    "tier2_waterfill": 37331.0,
+    "tier3_lp": 3579309.0,
+    "tier3_waterfill": 3579309.0,
+    "tier4_lp": 6556912.0,
+    "tier4_waterfill": 6556912.0,
+    "tiers_match_within_1_unit_per_1000_hub_items": true
+  },
+  "arriving_units": 10547152.0,
+  "allocated_units": 10177502.0,
+  "held_at_hub_unallocated": 369650.0,
+  "tier_units": {
+    "1": 3950.0,
+    "2": 37331.0,
+    "3": 3579309.0,
+    "4": 6556912.0
+  },
+  "proposed": {
+    "firm_due_units": 489627.0,
+    "firm_due_covered": 412882.0,
+    "firm_due_coverage": 0.8432582353505832,
+    "priority_due_units": 46380.0,
+    "priority_due_covered": 39201.0,
+    "firm_short_units": 76745.0,
+    "firm_short_site_items": 2754,
+    "firm_short_sites": 1339,
+    "forecast_net_need_units": 11399574.0,
+    "forecast_net_need_covered": 3579309.0,
+    "allocated_units": 10177502.0
+  },
+  "current_rule_on_revised": {
+    "firm_due_units": 489627.0,
+    "firm_due_covered": 410091.0,
+    "firm_due_coverage": 0.8375579778075964,
+    "priority_due_units": 46380.0,
+    "priority_due_covered": 38975.0,
+    "firm_short_units": 79536.0,
+    "firm_short_site_items": 2901,
+    "firm_short_sites": 1379,
+    "forecast_net_need_units": 11399574.0,
+    "forecast_net_need_covered": 3115697.0,
+    "allocated_units": 10177502.0
+  },
+  "need_totals": {
+    "need1_priority_net": 11129.0,
+    "need2_firm_net": 106897.0,
+    "need3_forecast_net": 11399574.0
+  },
+  "rows": 91930,
+  "sites": 2000
+}

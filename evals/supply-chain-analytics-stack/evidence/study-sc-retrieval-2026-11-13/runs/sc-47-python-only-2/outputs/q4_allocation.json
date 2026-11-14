@@ -1,0 +1,151 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "forecast": "outputs/q4_forecast.csv (ridge_lags_v1, origin 2026-10-19)",
+  "supply": "binding: ASN in window with KCL-2026-118 / R1 revisions (outputs/q1_expected_supply_asn.csv)",
+  "orphan_supply": {
+    "hub_items": 1010,
+    "units": 345084,
+    "note": "no site under the hub carries the item; held at hub pending planner decision"
+  },
+  "lp": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 7178589.0,
+    "n_vars": 410872,
+    "n_constraints": 29955,
+    "solver": "scipy 1.18.1 HiGHS, CPU control for cuOpt LP"
+  },
+  "proposed": {
+    "eval": {
+      "units": 10271028,
+      "fill_p1": 0,
+      "fill_firm_other": 41536,
+      "fill_fcst": 3024989,
+      "objective": 7178589.0
+    },
+    "feasibility": {
+      "nonneg": true,
+      "integer": true,
+      "hub_item_balance_violations": 0,
+      "over_supply_units": 0
+    },
+    "matches_lp_optimum": true
+  },
+  "outcome_proposed": {
+    "firm_due": 492010,
+    "firm_covered": 414347,
+    "firm_short": 77663,
+    "firm_short_site_items": 2728,
+    "p1_contract_due": 156,
+    "p1_contract_short": 79,
+    "fcst_week_demand": 22525176,
+    "fcst_week_covered": 16190172,
+    "fcst_fill_pct": 71.88
+  },
+  "outcome_current_rule": {
+    "firm_due": 492010,
+    "firm_covered": 411790,
+    "firm_short": 80220,
+    "firm_short_site_items": 2860,
+    "p1_contract_due": 156,
+    "p1_contract_short": 79,
+    "fcst_week_demand": 22525176,
+    "fcst_week_covered": 15834974,
+    "fcst_fill_pct": 70.3
+  },
+  "eval_current_rule": {
+    "units": 10271028,
+    "fill_p1": 0,
+    "fill_firm_other": 38979,
+    "fill_fcst": 2666072,
+    "objective": 6563972.0
+  },
+  "units_by_family": [
+    {
+      "family_cd": "CABLE",
+      "proposed": 797361,
+      "current_rule": 797361
+    },
+    {
+      "family_cd": "CTRL",
+      "proposed": 810458,
+      "current_rule": 810458
+    },
+    {
+      "family_cd": "DRIVE",
+      "proposed": 809429,
+      "current_rule": 809429
+    },
+    {
+      "family_cd": "FRAME",
+      "proposed": 2724144,
+      "current_rule": 2724144
+    },
+    {
+      "family_cd": "HUB",
+      "proposed": 815139,
+      "current_rule": 815139
+    },
+    {
+      "family_cd": "MOUNT",
+      "proposed": 786460,
+      "current_rule": 786460
+    },
+    {
+      "family_cd": "PANEL",
+      "proposed": 776799,
+      "current_rule": 776799
+    },
+    {
+      "family_cd": "SENSOR",
+      "proposed": 2751238,
+      "current_rule": 2751238
+    }
+  ],
+  "p1_contract_site_items": [
+    {
+      "site_id": 534,
+      "item_id": 888,
+      "hub_id": 24,
+      "stock": 22,
+      "firm_due": 33,
+      "firm_due_p1": 33,
+      "n1": 11,
+      "units": 0.0,
+      "supply": NaN
+    },
+    {
+      "site_id": 1225,
+      "item_id": 651,
+      "hub_id": 25,
+      "stock": 119,
+      "firm_due": 18,
+      "firm_due_p1": 18,
+      "n1": 0,
+      "units": 0.0,
+      "supply": NaN
+    },
+    {
+      "site_id": 1225,
+      "item_id": 781,
+      "hub_id": 25,
+      "stock": 70,
+      "firm_due": 36,
+      "firm_due_p1": 36,
+      "n1": 0,
+      "units": 0.0,
+      "supply": NaN
+    },
+    {
+      "site_id": 1225,
+      "item_id": 904,
+      "hub_id": 25,
+      "stock": 1,
+      "firm_due": 69,
+      "firm_due_p1": 69,
+      "n1": 68,
+      "units": 0.0,
+      "supply": NaN
+    }
+  ]
+}

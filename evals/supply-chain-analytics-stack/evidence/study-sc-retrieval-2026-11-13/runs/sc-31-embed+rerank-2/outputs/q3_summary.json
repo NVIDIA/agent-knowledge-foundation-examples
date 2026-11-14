@@ -1,0 +1,474 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph",
+ "graph": {
+  "nodes": 2095,
+  "edges": 7723,
+  "directed": true,
+  "sites_with_firm_due_reachable_from_kestrel": 1319,
+  "sites_with_firm_due": 1848
+ },
+ "short_total_exec": 79063,
+ "short_site_items": 2888,
+ "short_sites": 1339,
+ "by_cause": [
+  {
+   "cause": "hub_supply_short_other",
+   "site_items": 4,
+   "short_units": 227.0
+  },
+  {
+   "cause": "no_inbound_by_cutoff",
+   "site_items": 2758,
+   "short_units": 76883.0
+  },
+  {
+   "cause": "plan_misallocation",
+   "site_items": 126,
+   "short_units": 1953.0
+  }
+ ],
+ "by_cause_family": {
+  "CABLE": {
+   "hub_supply_short_other": 0,
+   "no_inbound_by_cutoff": 10209,
+   "plan_misallocation": 281
+  },
+  "CTRL": {
+   "hub_supply_short_other": 44,
+   "no_inbound_by_cutoff": 11772,
+   "plan_misallocation": 343
+  },
+  "DRIVE": {
+   "hub_supply_short_other": 0,
+   "no_inbound_by_cutoff": 11264,
+   "plan_misallocation": 261
+  },
+  "FRAME": {
+   "hub_supply_short_other": 0,
+   "no_inbound_by_cutoff": 4093,
+   "plan_misallocation": 393
+  },
+  "HUB": {
+   "hub_supply_short_other": 183,
+   "no_inbound_by_cutoff": 10977,
+   "plan_misallocation": 181
+  },
+  "MOUNT": {
+   "hub_supply_short_other": 0,
+   "no_inbound_by_cutoff": 11998,
+   "plan_misallocation": 186
+  },
+  "PANEL": {
+   "hub_supply_short_other": 0,
+   "no_inbound_by_cutoff": 12099,
+   "plan_misallocation": 142
+  },
+  "SENSOR": {
+   "hub_supply_short_other": 0,
+   "no_inbound_by_cutoff": 4471,
+   "plan_misallocation": 166
+  }
+ },
+ "by_family": [
+  {
+   "family_cd": "CABLE",
+   "due": 62892,
+   "short": 10490.0,
+   "fill": 0.8332061311454557
+  },
+  {
+   "family_cd": "CTRL",
+   "due": 64738,
+   "short": 12159.0,
+   "fill": 0.8121814081374155
+  },
+  {
+   "family_cd": "DRIVE",
+   "due": 60931,
+   "short": 11525.0,
+   "fill": 0.810851619044493
+  },
+  {
+   "family_cd": "FRAME",
+   "due": 61518,
+   "short": 4486.0,
+   "fill": 0.9270782535192952
+  },
+  {
+   "family_cd": "HUB",
+   "due": 59241,
+   "short": 11341.0,
+   "fill": 0.8085616380547256
+  },
+  {
+   "family_cd": "MOUNT",
+   "due": 60619,
+   "short": 12184.0,
+   "fill": 0.7990069120242829
+  },
+  {
+   "family_cd": "PANEL",
+   "due": 62092,
+   "short": 12241.0,
+   "fill": 0.8028570508278039
+  },
+  {
+   "family_cd": "SENSOR",
+   "due": 61692,
+   "short": 4637.0,
+   "fill": 0.9248362834727355
+  }
+ ],
+ "by_hub": [
+  {
+   "hub_cd": "HUB-CE-06",
+   "due": 16840,
+   "short": 2748.0,
+   "fill": 0.8368171021377673
+  },
+  {
+   "hub_cd": "HUB-CE-12",
+   "due": 15525,
+   "short": 2354.0,
+   "fill": 0.8483735909822866
+  },
+  {
+   "hub_cd": "HUB-CE-18",
+   "due": 15378,
+   "short": 2064.0,
+   "fill": 0.8657822863831448
+  },
+  {
+   "hub_cd": "HUB-CE-24",
+   "due": 15289,
+   "short": 2400.0,
+   "fill": 0.8430243966250245
+  },
+  {
+   "hub_cd": "HUB-CE-30",
+   "due": 18313,
+   "short": 2901.0,
+   "fill": 0.8415879429913177
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "due": 17338,
+   "short": 2348.0,
+   "fill": 0.8645749221363479
+  },
+  {
+   "hub_cd": "HUB-MW-09",
+   "due": 17785,
+   "short": 2966.0,
+   "fill": 0.8332302502108518
+  },
+  {
+   "hub_cd": "HUB-MW-15",
+   "due": 15629,
+   "short": 2289.0,
+   "fill": 0.8535414933776952
+  },
+  {
+   "hub_cd": "HUB-MW-21",
+   "due": 18240,
+   "short": 3099.0,
+   "fill": 0.8300986842105263
+  },
+  {
+   "hub_cd": "HUB-MW-27",
+   "due": 16019,
+   "short": 2429.0,
+   "fill": 0.848367563518322
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "due": 15368,
+   "short": 1761.0,
+   "fill": 0.8854112441436752
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "due": 16731,
+   "short": 2180.0,
+   "fill": 0.8697029466260235
+  },
+  {
+   "hub_cd": "HUB-NE-13",
+   "due": 15494,
+   "short": 2777.0,
+   "fill": 0.8207693300632503
+  },
+  {
+   "hub_cd": "HUB-NE-19",
+   "due": 16470,
+   "short": 2815.0,
+   "fill": 0.829083181542198
+  },
+  {
+   "hub_cd": "HUB-NE-25",
+   "due": 15243,
+   "short": 3031.0,
+   "fill": 0.8011546283539985
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "due": 18728,
+   "short": 2618.0,
+   "fill": 0.8602093122597181
+  },
+  {
+   "hub_cd": "HUB-NW-11",
+   "due": 14257,
+   "short": 1881.0,
+   "fill": 0.8680648102686399
+  },
+  {
+   "hub_cd": "HUB-NW-17",
+   "due": 16488,
+   "short": 2610.0,
+   "fill": 0.8417030567685589
+  },
+  {
+   "hub_cd": "HUB-NW-23",
+   "due": 17611,
+   "short": 3741.0,
+   "fill": 0.7875759468513996
+  },
+  {
+   "hub_cd": "HUB-NW-29",
+   "due": 16827,
+   "short": 2832.0,
+   "fill": 0.8316990550900338
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "due": 15796,
+   "short": 2244.0,
+   "fill": 0.8579387186629527
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "due": 18425,
+   "short": 2817.0,
+   "fill": 0.8471099050203528
+  },
+  {
+   "hub_cd": "HUB-SE-14",
+   "due": 16063,
+   "short": 2186.0,
+   "fill": 0.8639108510240926
+  },
+  {
+   "hub_cd": "HUB-SE-20",
+   "due": 16970,
+   "short": 3154.0,
+   "fill": 0.8141426045963465
+  },
+  {
+   "hub_cd": "HUB-SE-26",
+   "due": 13787,
+   "short": 2766.0,
+   "fill": 0.7993762239791108
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "due": 16615,
+   "short": 2735.0,
+   "fill": 0.8353897080950948
+  },
+  {
+   "hub_cd": "HUB-SW-10",
+   "due": 18840,
+   "short": 2651.0,
+   "fill": 0.8592887473460722
+  },
+  {
+   "hub_cd": "HUB-SW-16",
+   "due": 16361,
+   "short": 2506.0,
+   "fill": 0.8468308783081718
+  },
+  {
+   "hub_cd": "HUB-SW-22",
+   "due": 13225,
+   "short": 2664.0,
+   "fill": 0.7985633270321362
+  },
+  {
+   "hub_cd": "HUB-SW-28",
+   "due": 18068,
+   "short": 3496.0,
+   "fill": 0.8065087447420854
+  }
+ ],
+ "kestrel_cut_units_in_window": 3164954,
+ "kestrel_hub_items_where_arrival_lt_hub_net_need": 320,
+ "top_sites": [
+  {
+   "site_id": 1123,
+   "due_firm": 544.0,
+   "due_kestrel": 31.0,
+   "short_exec": 267.0,
+   "short_kestrel": 0.0,
+   "kestrel_share_of_due": 0.05698529411764706,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 13,
+   "hub_cd": "HUB-NE-13"
+  },
+  {
+   "site_id": 1079,
+   "due_firm": 1055.0,
+   "due_kestrel": 213.0,
+   "short_exec": 265.0,
+   "short_kestrel": 54.0,
+   "kestrel_share_of_due": 0.2018957345971564,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 29,
+   "hub_cd": "HUB-NW-29"
+  },
+  {
+   "site_id": 103,
+   "due_firm": 778.0,
+   "due_kestrel": 97.0,
+   "short_exec": 263.0,
+   "short_kestrel": 5.0,
+   "kestrel_share_of_due": 0.12467866323907455,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 13,
+   "hub_cd": "HUB-NE-13"
+  },
+  {
+   "site_id": 1942,
+   "due_firm": 410.0,
+   "due_kestrel": 87.0,
+   "short_exec": 259.0,
+   "short_kestrel": 63.0,
+   "kestrel_share_of_due": 0.2121951219512195,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 22,
+   "hub_cd": "HUB-SW-22"
+  },
+  {
+   "site_id": 89,
+   "due_firm": 601.0,
+   "due_kestrel": 111.0,
+   "short_exec": 247.0,
+   "short_kestrel": 17.0,
+   "kestrel_share_of_due": 0.18469217970049917,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 29,
+   "hub_cd": "HUB-NW-29"
+  },
+  {
+   "site_id": 1951,
+   "due_firm": 575.0,
+   "due_kestrel": 132.0,
+   "short_exec": 242.0,
+   "short_kestrel": 0.0,
+   "kestrel_share_of_due": 0.22956521739130434,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 1,
+   "hub_cd": "HUB-NE-01"
+  },
+  {
+   "site_id": 1599,
+   "due_firm": 647.0,
+   "due_kestrel": 188.0,
+   "short_exec": 241.0,
+   "short_kestrel": 41.0,
+   "kestrel_share_of_due": 0.29057187017001546,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 9,
+   "hub_cd": "HUB-MW-09"
+  },
+  {
+   "site_id": 509,
+   "due_firm": 750.0,
+   "due_kestrel": 247.0,
+   "short_exec": 239.0,
+   "short_kestrel": 19.0,
+   "kestrel_share_of_due": 0.3293333333333333,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 29,
+   "hub_cd": "HUB-NW-29"
+  },
+  {
+   "site_id": 113,
+   "due_firm": 557.0,
+   "due_kestrel": 241.0,
+   "short_exec": 235.0,
+   "short_kestrel": 71.0,
+   "kestrel_share_of_due": 0.4326750448833034,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 23,
+   "hub_cd": "HUB-NW-23"
+  },
+  {
+   "site_id": 994,
+   "due_firm": 655.0,
+   "due_kestrel": 168.0,
+   "short_exec": 226.0,
+   "short_kestrel": 0.0,
+   "kestrel_share_of_due": 0.2564885496183206,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 4,
+   "hub_cd": "HUB-SW-04"
+  },
+  {
+   "site_id": 83,
+   "due_firm": 408.0,
+   "due_kestrel": 57.0,
+   "short_exec": 225.0,
+   "short_kestrel": 0.0,
+   "kestrel_share_of_due": 0.13970588235294118,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 23,
+   "hub_cd": "HUB-NW-23"
+  },
+  {
+   "site_id": 1375,
+   "due_firm": 748.0,
+   "due_kestrel": 279.0,
+   "short_exec": 213.0,
+   "short_kestrel": 124.0,
+   "kestrel_share_of_due": 0.3729946524064171,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 25,
+   "hub_cd": "HUB-NE-25"
+  },
+  {
+   "site_id": 1258,
+   "due_firm": 368.0,
+   "due_kestrel": 78.0,
+   "short_exec": 212.0,
+   "short_kestrel": 6.0,
+   "kestrel_share_of_due": 0.21195652173913043,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 28,
+   "hub_cd": "HUB-SW-28"
+  },
+  {
+   "site_id": 1176,
+   "due_firm": 714.0,
+   "due_kestrel": 69.0,
+   "short_exec": 207.0,
+   "short_kestrel": 0.0,
+   "kestrel_share_of_due": 0.09663865546218488,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 6,
+   "hub_cd": "HUB-CE-06"
+  },
+  {
+   "site_id": 863,
+   "due_firm": 648.0,
+   "due_kestrel": 248.0,
+   "short_exec": 207.0,
+   "short_kestrel": 85.0,
+   "kestrel_share_of_due": 0.38271604938271603,
+   "reachable_from_kestrel_in_graph": true,
+   "hub_id": 23,
+   "hub_cd": "HUB-NW-23"
+  }
+ ],
+ "kestrel_share_of_firm_due_units": 0.24955288694267838
+}

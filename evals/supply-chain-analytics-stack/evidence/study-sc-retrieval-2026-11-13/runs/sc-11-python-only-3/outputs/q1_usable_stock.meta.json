@@ -1,0 +1,19 @@
+{
+  "file": "q1_usable_stock.parquet",
+  "rows": 298972,
+  "columns": [
+    "site_id",
+    "item_id",
+    "usable_ea"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rule": "SOP-114: status 10 only; CS x case_qty -> EA; WH alias -> site_id",
+  "checks": {
+    "rows": 463230,
+    "unmapped_item": 0,
+    "unmapped_loc": 0,
+    "snap_dates": [
+      "2026-10-26"
+    ]
+  }
+}

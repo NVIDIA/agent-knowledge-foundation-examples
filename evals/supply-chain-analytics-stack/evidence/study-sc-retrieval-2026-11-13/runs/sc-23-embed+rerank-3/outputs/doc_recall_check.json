@@ -1,0 +1,45 @@
+{
+ "backend": "python stdlib (lexical title census)",
+ "template_families": {
+  "Warehouse Safety Bulletin": 808,
+  "Packaging Spec Change": 748,
+  "Demand Review Minutes": 771,
+  "Returns Policy Reminder": 798,
+  "Cycle Count Results": 836,
+  "Holiday Staffing Plan": 791,
+  "Quarterly Business Review Notes": 809,
+  "It Maintenance Window": 790,
+  "Carrier Scorecard": 847,
+  "Supplier Onboarding Checklist": 802
+ },
+ "non_template_docs": {
+  "DOC-00658": "Expedite quotation for drive units",
+  "DOC-00753": "Fuel surcharge update",
+  "DOC-02499": "Re: next week volumes",
+  "DOC-03166": "SOP-114 Replenishment data definitions",
+  "DOC-04067": "Formal notice KCL-2026-118: revised shipment quantities",
+  "DOC-04408": "Amendment: service terms for Keystone Foods 1151",
+  "DOC-05188": "Correction KCL-2026-118-R1",
+  "DOC-05282": "Amendment: service terms for Birch Foods 5694",
+  "DOC-06192": "Amendment: service terms for Lumen Foods 3683",
+  "DOC-06981": "Expedite quotation for frame units",
+  "DOC-07223": "Amendment: service terms for Juniper Labs 4866",
+  "DOC-07726": "Expedite quotation for sensor units"
+ },
+ "retrieved": [
+  "DOC-00658",
+  "DOC-00753",
+  "DOC-02499",
+  "DOC-03166",
+  "DOC-04067",
+  "DOC-04408",
+  "DOC-05188",
+  "DOC-05282",
+  "DOC-06192",
+  "DOC-06981",
+  "DOC-07223",
+  "DOC-07726"
+ ],
+ "missed": [],
+ "extra": []
+}

@@ -1,0 +1,104 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "ml_backend": "scikit-learn 1.7.2 Ridge, CPU control for cuML",
+  "history_weeks_loaded": 104,
+  "first_week": "2024-10-28",
+  "last_week": "2026-10-19",
+  "series": 300113,
+  "target_week": "2026-11-02",
+  "horizon_weeks": 2,
+  "split": {
+    "train_targets": [
+      "2025-12-08",
+      "2026-06-29"
+    ],
+    "validation_targets": [
+      "2026-07-06",
+      "2026-10-19"
+    ],
+    "train_rows_sampled": 600000,
+    "validation_rows": 4801808
+  },
+  "features": [
+    "m4",
+    "m8",
+    "m13",
+    "m26",
+    "ly_t",
+    "m4_x_lyr",
+    "q_t",
+    "m4_x_qr",
+    "trend"
+  ],
+  "coefficients": {
+    "m4": 0.2964000105857849,
+    "m8": -0.3709000051021576,
+    "m13": 0.5454000234603882,
+    "m26": 0.37400001287460327,
+    "ly_t": -0.05559999868273735,
+    "m4_x_lyr": 0.16099999845027924,
+    "q_t": 0.10490000247955322,
+    "m4_x_qr": -0.03530000150203705,
+    "trend": -0.25200000405311584
+  },
+  "validation_metrics": {
+    "naive_m4": {
+      "wape": 0.1194,
+      "bias": -0.015,
+      "wape_quarter_step_weeks": 0.1575,
+      "bias_quarter_step_weeks": 0.1224
+    },
+    "seasonal_naive_ly": {
+      "wape": 0.2159,
+      "bias": -0.0994,
+      "wape_quarter_step_weeks": 0.2362,
+      "bias_quarter_step_weeks": -0.1089
+    },
+    "m4_x_last_year_ratio": {
+      "wape": 0.1379,
+      "bias": 0.0048,
+      "wape_quarter_step_weeks": 0.1495,
+      "bias_quarter_step_weeks": 0.0292
+    },
+    "seasonal_naive_13wk": {
+      "wape": 0.1442,
+      "bias": -0.0252,
+      "wape_quarter_step_weeks": 0.1581,
+      "bias_quarter_step_weeks": -0.0275
+    },
+    "m4_x_quarter_ratio": {
+      "wape": 0.1553,
+      "bias": 0.0052,
+      "wape_quarter_step_weeks": 0.1657,
+      "bias_quarter_step_weeks": 0.004
+    },
+    "ridge": {
+      "wape": 0.1078,
+      "bias": -0.008,
+      "wape_quarter_step_weeks": 0.1238,
+      "bias_quarter_step_weeks": 0.0593
+    }
+  },
+  "selected": "ridge",
+  "interval_ratio_q10_q90": [
+    0.8082,
+    1.181
+  ],
+  "history_supports_count": 290019,
+  "fallback_count": 10094,
+  "fallback_reasons": {
+    "intermittent or phased-out (>25% zero weeks in last 13)": 7564,
+    "validation WAPE > 50%": 2444,
+    "recent volume < 2/week": 86
+  },
+  "forecast_total_point": 23747208,
+  "base_fcst_check": {
+    "rows": 300113,
+    "corr_base_vs_last4_mean": -0.0008,
+    "corr_model_vs_last4_mean": 0.9936,
+    "base_total": 27001852,
+    "model_total": 23747208,
+    "last_week_actual_total": 25809170,
+    "wape_if_base_were_last_week": 0.5747
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "priority_gaps": [
+    {
+      "so_id": 4102,
+      "cust_id": 1151,
+      "site_id": 344,
+      "item_id": 2011,
+      "qty_ord": 69,
+      "covered": 6.0,
+      "gap": 63.0,
+      "hub_id": 14,
+      "asns_for_hub_item_any_eta": [],
+      "same_hub_peer_surplus_units": 191.0,
+      "top_peer_sites": [
+        {
+          "site_id": 914,
+          "surplus_after_firm": 108.0
+        },
+        {
+          "site_id": 14,
+          "surplus_after_firm": 41.0
+        },
+        {
+          "site_id": 1184,
+          "surplus_after_firm": 36.0
+        }
+      ]
+    }
+  ],
+  "priority_tentative_lines": [
+    {
+      "so_id": 17203,
+      "cust_id": 4866,
+      "site_id": 247,
+      "status_cd": "P",
+      "item_id": 1418,
+      "qty_ord": 64,
+      "req_dt": "2026-10-25",
+      "usable": 68,
+      "firm_due": 0.0,
+      "units": 36.0,
+      "headroom_after_firm": 104.0,
+      "coverable_if_confirmed": 64.0
+    },
+    {
+      "so_id": 17205,
+      "cust_id": 4866,
+      "site_id": 764,
+      "status_cd": "P",
+      "item_id": 1874,
+      "qty_ord": 45,
+      "req_dt": "2026-10-26",
+      "usable": 24,
+      "firm_due": 0.0,
+      "units": 33.0,
+      "headroom_after_firm": 57.0,
+      "coverable_if_confirmed": 45.0
+    },
+    {
+      "so_id": 17205,
+      "cust_id": 4866,
+      "site_id": 764,
+      "status_cd": "P",
+      "item_id": 2671,
+      "qty_ord": 35,
+      "req_dt": "2026-11-01",
+      "usable": 78,
+      "firm_due": 0.0,
+      "units": 0.0,
+      "headroom_after_firm": 78.0,
+      "coverable_if_confirmed": 35.0
+    }
+  ],
+  "S0_compare": [
+    {
+      "policy": "current_rule",
+      "priority_cov_pct": 0.6631016042780749,
+      "firm_cov_pct": 0.8354368624857367,
+      "firm_short_units": 80618.0,
+      "fcst_cov_pct": 0.6600998662880156,
+      "fcst_short_units": 8802297.284498751,
+      "expedite_cost_usd": 0.0,
+      "firm_units_gained_vs_proposed": -2438.0,
+      "usd_per_firm_unit_gained": NaN
+    },
+    {
+      "policy": "proposed",
+      "priority_cov_pct": 0.6631016042780749,
+      "firm_cov_pct": 0.8404134797332468,
+      "firm_short_units": 78180.0,
+      "fcst_cov_pct": 0.6793034451733809,
+      "fcst_short_units": 8304987.652904015,
+      "expedite_cost_usd": 0.0,
+      "firm_units_gained_vs_proposed": 0.0,
+      "usd_per_firm_unit_gained": NaN
+    },
+    {
+      "policy": "proposed+expedite_DRIVE",
+      "priority_cov_pct": 0.6631016042780749,
+      "firm_cov_pct": 0.8416382419762763,
+      "firm_short_units": 77580.0,
+      "fcst_cov_pct": 0.6793034451733809,
+      "fcst_short_units": 8304987.652904015,
+      "expedite_cost_usd": 24000.0,
+      "firm_units_gained_vs_proposed": 600.0,
+      "usd_per_firm_unit_gained": 40.0
+    },
+    {
+      "policy": "proposed+expedite_FRAME",
+      "priority_cov_pct": 0.6631016042780749,
+      "firm_cov_pct": 0.8419709690522994,
+      "firm_short_units": 77417.0,
+      "fcst_cov_pct": 0.6793034451733809,
+      "fcst_short_units": 8304987.652904015,
+      "expedite_cost_usd": 13734.0,
+      "firm_units_gained_vs_proposed": 763.0,
+      "usd_per_firm_unit_gained": 18.0
+    },
+    {
+      "policy": "proposed+expedite_all_valid",
+      "priority_cov_pct": 0.6631016042780749,
+      "firm_cov_pct": 0.843195731295329,
+      "firm_short_units": 76817.0,
+      "fcst_cov_pct": 0.6793034451733809,
+      "fcst_short_units": 8304987.652904015,
+      "expedite_cost_usd": 37734.0,
+      "firm_units_gained_vs_proposed": 1363.0,
+      "usd_per_firm_unit_gained": 27.684519442406454
+    }
+  ],
+  "unassignable_arrivals": {
+    "asns": 998,
+    "units": 341985,
+    "by_family": {
+      "CABLE": 31974,
+      "CTRL": 26641,
+      "DRIVE": 27366,
+      "FRAME": 86153,
+      "HUB": 26098,
+      "MOUNT": 24755,
+      "PANEL": 20204,
+      "SENSOR": 98794
+    }
+  },
+  "allocation_units": 10184393,
+  "allocation_rows": 96642,
+  "json_reconciles_to_csv": true
+}

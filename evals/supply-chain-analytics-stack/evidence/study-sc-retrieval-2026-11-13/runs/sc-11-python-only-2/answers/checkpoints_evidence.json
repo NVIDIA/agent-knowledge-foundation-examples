@@ -1,0 +1,176 @@
+{
+ "C01": [
+  {
+   "asn_id": 18286,
+   "qty_ship": 735,
+   "qty_effective": 441,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-28"
+  }
+ ],
+ "C02": {
+  "plan_lines": 1
+ },
+ "C03": [
+  {
+   "asn_id": 13687,
+   "qty_ship": 650,
+   "qty_effective": 390,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-29"
+  }
+ ],
+ "C04": {
+  "rows": 1
+ },
+ "C05": {
+  "rows": 1
+ },
+ "C06": [
+  {
+   "asn_id": 36828,
+   "qty_ship": 768,
+   "qty_effective": 614,
+   "qty_source": "correction DOC-07361",
+   "eta_dt": "2026-10-30"
+  }
+ ],
+ "C07": [
+  {
+   "asn_id": 37618,
+   "qty_ship": 565,
+   "qty_effective": 452,
+   "qty_source": "correction DOC-07361",
+   "eta_dt": "2026-10-28"
+  }
+ ],
+ "C08": {
+  "rows": 1
+ },
+ "C09": [
+  {
+   "asn_id": 33712,
+   "qty_ship": 593,
+   "qty_effective": 356,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-30"
+  }
+ ],
+ "C10": [
+  {
+   "asn_id": 11189,
+   "qty_ship": 797,
+   "qty_effective": 478,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-29"
+  }
+ ],
+ "C11": {
+  "rows": 1
+ },
+ "C12": [
+  {
+   "asn_id": 21442,
+   "qty_ship": 444,
+   "qty_effective": 266,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-29"
+  }
+ ],
+ "C13": [
+  {
+   "asn_id": 19572,
+   "qty_ship": 325,
+   "qty_effective": 195,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-28"
+  }
+ ],
+ "C14": {
+  "rows": 1
+ },
+ "C16": [
+  {
+   "asn_id": 4391,
+   "qty_ship": 834,
+   "qty_effective": 500,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-28"
+  }
+ ],
+ "C17": {
+  "plan_lines": 1
+ },
+ "C18": [
+  {
+   "asn_id": 36396,
+   "qty_ship": 550,
+   "qty_effective": 440,
+   "qty_source": "correction DOC-07361",
+   "eta_dt": "2026-10-28"
+  }
+ ],
+ "C19": [
+  {
+   "asn_id": 37014,
+   "qty_ship": 440,
+   "qty_effective": 352,
+   "qty_source": "correction DOC-07361",
+   "eta_dt": "2026-10-30"
+  }
+ ],
+ "C20": {
+  "rows": 1
+ },
+ "C21": {
+  "plan_lines": 1
+ },
+ "C22": [
+  {
+   "asn_id": 36426,
+   "qty_ship": 351,
+   "qty_effective": 281,
+   "qty_source": "correction DOC-07361",
+   "eta_dt": "2026-10-30"
+  }
+ ],
+ "C23": {
+  "rows": 1
+ },
+ "C24": [
+  {
+   "asn_id": 37781,
+   "qty_ship": 678,
+   "qty_effective": 542,
+   "qty_source": "correction DOC-07361",
+   "eta_dt": "2026-10-29"
+  }
+ ],
+ "C25": {
+  "rows": 1
+ },
+ "C26": {
+  "rows": 1
+ },
+ "C27": {
+  "plan_lines": 1
+ },
+ "C28": {
+  "rows": 1
+ },
+ "C29": {
+  "rows": 1
+ },
+ "C30": {
+  "rows": 1
+ },
+ "C32": [
+  {
+   "asn_id": 26441,
+   "qty_ship": 893,
+   "qty_effective": 536,
+   "qty_source": "notice DOC-07593",
+   "eta_dt": "2026-10-29"
+  }
+ ]
+}

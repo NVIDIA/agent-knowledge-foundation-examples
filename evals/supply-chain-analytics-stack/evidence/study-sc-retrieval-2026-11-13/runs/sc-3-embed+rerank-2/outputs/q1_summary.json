@@ -1,0 +1,358 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "arrive_by": "2026-11-01",
+ "need_by": "2026-11-02",
+ "inventory_by_status_uom": [
+  {
+   "inv_stat_cd": "10",
+   "uom_cd": "CS",
+   "rows": 100145,
+   "qty_raw": 553411,
+   "qty_ea": 5585442
+  },
+  {
+   "inv_stat_cd": "10",
+   "uom_cd": "EA",
+   "rows": 199929,
+   "qty_raw": 12001486,
+   "qty_ea": 12001486
+  },
+  {
+   "inv_stat_cd": "20",
+   "uom_cd": "CS",
+   "rows": 25082,
+   "qty_raw": 72130,
+   "qty_ea": 738030
+  },
+  {
+   "inv_stat_cd": "20",
+   "uom_cd": "EA",
+   "rows": 49913,
+   "qty_raw": 1626422,
+   "qty_ea": 1626422
+  },
+  {
+   "inv_stat_cd": "30",
+   "uom_cd": "CS",
+   "rows": 10149,
+   "qty_raw": 29569,
+   "qty_ea": 298188
+  },
+  {
+   "inv_stat_cd": "30",
+   "uom_cd": "EA",
+   "rows": 19864,
+   "qty_raw": 643344,
+   "qty_ea": 643344
+  },
+  {
+   "inv_stat_cd": "40",
+   "uom_cd": "CS",
+   "rows": 20044,
+   "qty_raw": 57814,
+   "qty_ea": 588498
+  },
+  {
+   "inv_stat_cd": "40",
+   "uom_cd": "EA",
+   "rows": 39847,
+   "qty_raw": 1298111,
+   "qty_ea": 1298111
+  }
+ ],
+ "usable_stock_ea_total": 17586928,
+ "naive_status10_sum_without_case_conversion": 12554897,
+ "order_mix": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 521,
+   "units": 22648
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 458,
+   "units": 19927
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 2260,
+   "units": 96640
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 1930,
+   "units": 81361
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 1675,
+   "units": 72663
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 1484,
+   "units": 63940
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 7037,
+   "units": 300248
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 5798,
+   "units": 246018
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 3428,
+   "units": 146218
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 2947,
+   "units": 124731
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 13614,
+   "units": 573193
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 11401,
+   "units": 484401
+  }
+ ],
+ "firm_due_lines": 11401,
+ "firm_due_units": 484401,
+ "firm_due_past_due_units": 132136,
+ "firm_due_units_kestrel_families": 121263,
+ "priority_contracts": [
+  {
+   "doc": "DOC-02910",
+   "cust_id": 4430,
+   "cust_nm": "Lumen Energy 4430",
+   "effective": "2026-10-24",
+   "in_horizon": true,
+   "tier_cd": "STD"
+  },
+  {
+   "doc": "DOC-05638",
+   "cust_id": 5442,
+   "cust_nm": "Cobalt Energy 5442",
+   "effective": "2026-10-24",
+   "in_horizon": true,
+   "tier_cd": "STD"
+  },
+  {
+   "doc": "DOC-05792",
+   "cust_id": 2005,
+   "cust_nm": "Cobalt Retail 2005",
+   "effective": "2026-10-24",
+   "in_horizon": true,
+   "tier_cd": "STD"
+  },
+  {
+   "doc": "DOC-06113",
+   "cust_id": 5652,
+   "cust_nm": "Iris Health 5652",
+   "effective": "2026-12-02",
+   "in_horizon": false,
+   "tier_cd": "STD"
+  }
+ ],
+ "priority_firm_due_lines": 7,
+ "priority_firm_due_units": 307,
+ "priority_firm_due_kestrel_lines": [
+  {
+   "so_id": 7045,
+   "line_no": 3,
+   "cust_id": 2005,
+   "site_id": 1400,
+   "hub_id": 20,
+   "item_id": 8,
+   "family_cd": "FRAME",
+   "qty_ord": 37,
+   "req_dt": "2026-11-02"
+  },
+  {
+   "so_id": 7045,
+   "line_no": 4,
+   "cust_id": 2005,
+   "site_id": 1400,
+   "hub_id": 20,
+   "item_id": 2042,
+   "family_cd": "SENSOR",
+   "qty_ord": 49,
+   "req_dt": "2026-10-30"
+  },
+  {
+   "so_id": 15556,
+   "line_no": 1,
+   "cust_id": 4430,
+   "site_id": 85,
+   "hub_id": 25,
+   "item_id": 1970,
+   "family_cd": "SENSOR",
+   "qty_ord": 25,
+   "req_dt": "2026-10-29"
+  },
+  {
+   "so_id": 15556,
+   "line_no": 2,
+   "cust_id": 4430,
+   "site_id": 85,
+   "hub_id": 25,
+   "item_id": 754,
+   "family_cd": "SENSOR",
+   "qty_ord": 71,
+   "req_dt": "2026-11-02"
+  }
+ ],
+ "p1_tier_master_data_firm_due_units": 48545,
+ "revision_validation": {
+  "notice_lines": 13500,
+  "notice_asn_found": 13500,
+  "notice_hub_item_match": 13500,
+  "notice_before_equals_asn_qty": 13500,
+  "notice_all_kestrel": true,
+  "correction_lines": 750,
+  "correction_in_notice": 750,
+  "correction_hubs": [
+   "HUB-CE-18"
+  ],
+  "notice_hubs": [
+   "HUB-CE-06",
+   "HUB-CE-12",
+   "HUB-CE-18",
+   "HUB-MW-03",
+   "HUB-MW-09",
+   "HUB-MW-15",
+   "HUB-NE-01",
+   "HUB-NE-07",
+   "HUB-NE-13",
+   "HUB-NW-05",
+   "HUB-NW-11",
+   "HUB-NW-17",
+   "HUB-SE-02",
+   "HUB-SE-08",
+   "HUB-SE-14",
+   "HUB-SW-04",
+   "HUB-SW-10",
+   "HUB-SW-16"
+  ],
+  "revised_asn_arriving_in_window": 13500
+ },
+ "kestrel_in_window": {
+  "asn_units": 8763480,
+  "expected_units": 5613956,
+  "by_source": [
+   {
+    "qty_source": "ASN (unrevised)",
+    "size": 2040,
+    "sum": 666166
+   },
+   {
+    "qty_source": "DOC-02102 KCL-2026-118",
+    "size": 12750,
+    "sum": 4590186
+   },
+   {
+    "qty_source": "DOC-02619 KCL-2026-118-R1",
+    "size": 750,
+    "sum": 357604
+   }
+  ]
+ },
+ "kestrel_after_window_asn_units": 762765,
+ "all_supply_in_window_expected_units": 10639481,
+ "quotes": [
+  {
+   "doc": "DOC-02167",
+   "from": "Ember Manufacturing 4 Sales",
+   "doc_date": "2026-10-21",
+   "units": 660,
+   "family_cd": "DRIVE",
+   "usd_per_unit": 24,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  },
+  {
+   "doc": "DOC-04007",
+   "from": "Delta Industries 3 Sales",
+   "doc_date": "2026-10-22",
+   "units": 641,
+   "family_cd": "SENSOR",
+   "usd_per_unit": 24,
+   "valid_until": "2026-10-25",
+   "valid_as_of": false
+  },
+  {
+   "doc": "DOC-01531",
+   "from": "Cobalt Supply 2 Sales",
+   "doc_date": "2026-10-24",
+   "units": 517,
+   "family_cd": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  }
+ ],
+ "retrieval_crosscheck": {
+  "nonroutine_docs_by_title": [
+   "DOC-00762",
+   "DOC-01531",
+   "DOC-02102",
+   "DOC-02167",
+   "DOC-02619",
+   "DOC-02910",
+   "DOC-03750",
+   "DOC-04007",
+   "DOC-05638",
+   "DOC-05792",
+   "DOC-06113",
+   "DOC-06259"
+  ],
+  "retrieved_nonroutine_top4": [
+   "DOC-00762",
+   "DOC-01531",
+   "DOC-02102",
+   "DOC-02167",
+   "DOC-02619",
+   "DOC-02910",
+   "DOC-03750",
+   "DOC-04007",
+   "DOC-05638",
+   "DOC-05792",
+   "DOC-06113",
+   "DOC-06259"
+  ],
+  "missed_by_retrieval": []
+ }
+}

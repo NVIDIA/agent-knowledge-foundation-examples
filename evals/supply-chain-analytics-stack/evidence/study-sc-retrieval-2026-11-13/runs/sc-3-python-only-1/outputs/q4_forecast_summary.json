@@ -1,0 +1,107 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "ml_backend": "scikit-learn 1.7.2 Ridge, CPU control for cuML",
+  "load_seconds": 22.9,
+  "series": 300074,
+  "history_weeks": [
+    "2024-10-28",
+    "2026-10-19"
+  ],
+  "backtest": {
+    "origin": "2026-09-21",
+    "held_out_weeks": [
+      "2026-09-28",
+      "2026-10-05",
+      "2026-10-12",
+      "2026-10-19"
+    ],
+    "mean_wape_by_method": {
+      "ridge_global": 0.1019,
+      "ma4": 0.113,
+      "ma13": 0.1138,
+      "ma8": 0.1202,
+      "trend13": 0.1305,
+      "naive": 0.1333,
+      "seasonal_yoy": 0.1469
+    },
+    "selected": "ma4",
+    "gate_reference": "ma4",
+    "stability_gate": [
+      {
+        "method": "ridge_global",
+        "backtest_wape": 0.10193695688545469,
+        "backtest_ratio_to_ma4": 1.0198003453032645,
+        "production_ratio_to_ma4": 0.9321959913622321,
+        "passes": false
+      },
+      {
+        "method": "ma4",
+        "backtest_wape": 0.11297125555574894,
+        "backtest_ratio_to_ma4": 1.0,
+        "production_ratio_to_ma4": 1.0,
+        "passes": true
+      },
+      {
+        "method": "ma13",
+        "backtest_wape": 0.11376548185944557,
+        "backtest_ratio_to_ma4": 0.98517245054245,
+        "production_ratio_to_ma4": 0.9385860562324524,
+        "passes": false
+      },
+      {
+        "method": "ma8",
+        "backtest_wape": 0.12020203284919262,
+        "backtest_ratio_to_ma4": 0.971187174320221,
+        "production_ratio_to_ma4": 0.9726698398590088,
+        "passes": true
+      },
+      {
+        "method": "trend13",
+        "backtest_wape": 0.13054048269987106,
+        "backtest_ratio_to_ma4": 0.9719154238700867,
+        "production_ratio_to_ma4": 1.0476959943771362,
+        "passes": false
+      },
+      {
+        "method": "naive",
+        "backtest_wape": 0.13329659402370453,
+        "backtest_ratio_to_ma4": 1.0215586423873901,
+        "production_ratio_to_ma4": 1.0203943252563477,
+        "passes": true
+      },
+      {
+        "method": "seasonal_yoy",
+        "backtest_wape": 0.14693384990096092,
+        "backtest_ratio_to_ma4": 1.0632925033569336,
+        "production_ratio_to_ma4": 0.8942162394523621,
+        "passes": false
+      }
+    ],
+    "selected_backtest_bias_pct_h2": -4.818648338317871,
+    "selected_vs_naive_last_week_wape": [
+      0.113,
+      0.1333
+    ],
+    "ridge_training": {
+      "series_sampled": 60000,
+      "rows": 2880000,
+      "last_target_week": "2026-09-21"
+    }
+  },
+  "history_status_counts": {
+    "history_supported": 292824,
+    "history_inactive": 4131,
+    "history_thin": 3119
+  },
+  "missing_base_rows": 0,
+  "week_2026_11_02_totals": {
+    "model_supported_series": 25306978.0,
+    "base_supported_series": 26372117.0,
+    "base_all": 27028108.0,
+    "used_all": 25587519.5,
+    "last_actual_week_all": 25827636.0
+  },
+  "base_vs_model_on_supported_series_wape": 0.5484737845822603,
+  "base_on_inactive_series_units_wk1": 375449.0,
+  "evidence_class": "model estimate (advisory), not firm demand"
+}

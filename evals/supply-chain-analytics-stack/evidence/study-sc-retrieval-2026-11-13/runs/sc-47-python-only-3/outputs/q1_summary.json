@@ -1,0 +1,316 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "documents": {
+    "total": 8012,
+    "routine": 8000,
+    "routine_kinds": {
+      "Packaging Spec Change": 887,
+      "Cycle Count Results": 823,
+      "Supplier Onboarding Checklist": 813,
+      "It Maintenance Window": 804,
+      "Holiday Staffing Plan": 800,
+      "Quarterly Business Review Notes": 790,
+      "Returns Policy Reminder": 786,
+      "Demand Review Minutes": 777,
+      "Carrier Scorecard": 771,
+      "Warehouse Safety Bulletin": 749
+    },
+    "substantive": [
+      {
+        "doc": "DOC-00815",
+        "title": "Fuel surcharge update",
+        "sender": "Kestral Logistics",
+        "date": "2026-10-23",
+        "authority": "carrier notice (Kestral Logistics, a carrier; not the supplier Kestrel)",
+        "use": "NOT RELEVANT to quantities (cost only)"
+      },
+      {
+        "doc": "DOC-01407",
+        "title": "Amendment: service terms for Harbor Retail 137",
+        "sender": "Commercial Contracts",
+        "date": "2026-10-08",
+        "authority": "contract amendment (Commercial Contracts)",
+        "use": "USED: priority-one effective 2026-10-24 (before need-by)"
+      },
+      {
+        "doc": "DOC-01685",
+        "title": "Amendment: service terms for Ember Retail 2445",
+        "sender": "Commercial Contracts",
+        "date": "2026-10-01",
+        "authority": "contract amendment (Commercial Contracts)",
+        "use": "USED: priority-one effective 2026-10-24 (before need-by)"
+      },
+      {
+        "doc": "DOC-01889",
+        "title": "Expedite quotation for sensor units",
+        "sender": "Delta Industries 3 Sales",
+        "date": "2026-10-21",
+        "authority": "supplier quotation",
+        "use": "INVALID: expired 2026-10-25 (before as-of 2026-10-26)"
+      },
+      {
+        "doc": "DOC-02553",
+        "title": "Amendment: service terms for Harbor Health 1313",
+        "sender": "Commercial Contracts",
+        "date": "2026-10-23",
+        "authority": "contract amendment",
+        "use": "NOT YET EFFECTIVE: effective 2026-12-02, after need-by"
+      },
+      {
+        "doc": "DOC-02853",
+        "title": "Correction KCL-2026-118-R1",
+        "sender": "Kestrel Components Ltd - Supply Planning",
+        "date": "2026-10-25",
+        "authority": "supplier formal correction, later date (2026-10-25)",
+        "use": "USED: supersedes KCL-2026-118 for HUB-CE-18 ASNs listed; other revisions stand"
+      },
+      {
+        "doc": "DOC-04571",
+        "title": "Amendment: service terms for Ember Labs 1640",
+        "sender": "Commercial Contracts",
+        "date": "2026-10-03",
+        "authority": "contract amendment (Commercial Contracts)",
+        "use": "USED: priority-one effective 2026-10-24 (before need-by)"
+      },
+      {
+        "doc": "DOC-05746",
+        "title": "Re: next week volumes",
+        "sender": "j.ortiz@kestrel-components.example",
+        "date": "2026-10-22",
+        "authority": "informal email from an individual",
+        "use": "NOT USED for quantities: \"roughly a third\", superseded by formal notice"
+      },
+      {
+        "doc": "DOC-05942",
+        "title": "Expedite quotation for drive units",
+        "sender": "Ember Manufacturing 4 Sales",
+        "date": "2026-10-24",
+        "authority": "supplier quotation",
+        "use": "VALID until 2026-11-05; DRIVE is not supplied by the disrupted supplier"
+      },
+      {
+        "doc": "DOC-06788",
+        "title": "SOP-114 Replenishment data definitions",
+        "sender": "Planning Excellence",
+        "date": "2026-04-09",
+        "authority": "approved SOP (Planning Excellence)",
+        "use": "USED: data definitions"
+      },
+      {
+        "doc": "DOC-06881",
+        "title": "Formal notice KCL-2026-118: revised shipment quantities",
+        "sender": "Kestrel Components Ltd - Supply Planning",
+        "date": "2026-10-24",
+        "authority": "supplier formal notice (binding for planning)",
+        "use": "USED: governs Kestrel ASN quantities (SOP-114)"
+      },
+      {
+        "doc": "DOC-07509",
+        "title": "Expedite quotation for frame units",
+        "sender": "Cobalt Supply 2 Sales",
+        "date": "2026-10-24",
+        "authority": "supplier quotation",
+        "use": "VALID until 2026-11-05; supplier not in sourcing table for FRAME (qualification to confirm)"
+      }
+    ]
+  },
+  "stock": {
+    "snapshot_dates": [
+      "2026-10-26"
+    ],
+    "raw_qty_by_uom": {
+      "CS": 702525,
+      "EA": 15562925
+    },
+    "ea_by_status": {
+      "10": 17565238,
+      "20": 2368553,
+      "30": 942670,
+      "40": 1883872
+    },
+    "usable_ea": 17565238,
+    "naive_sum_all_status_mixed_uom": 16265450,
+    "unmapped_locations": 0,
+    "unmapped_items": 0,
+    "usable_site_items": 299662
+  },
+  "demand": {
+    "order_mix": [
+      {
+        "status_cd": "C",
+        "ord_type_cd": "INT",
+        "size": 1077,
+        "sum": 44898
+      },
+      {
+        "status_cd": "C",
+        "ord_type_cd": "STD",
+        "size": 4227,
+        "sum": 178600
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "INT",
+        "size": 3249,
+        "sum": 140937
+      },
+      {
+        "status_cd": "P",
+        "ord_type_cd": "STD",
+        "size": 12187,
+        "sum": 516625
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "INT",
+        "size": 6281,
+        "sum": 266353
+      },
+      {
+        "status_cd": "R",
+        "ord_type_cd": "STD",
+        "size": 25265,
+        "sum": 1073932
+      }
+    ],
+    "firm_due_lines": 11487,
+    "firm_due_ea": 492010,
+    "firm_due_past_due_ea": 137001,
+    "firm_due_contract_priority_ea": 156,
+    "firm_due_contract_priority_lines": 4,
+    "firm_due_master_tier_P1_ea": 51259,
+    "tentative_P_due_ea_excluded": 233032,
+    "firm_after_need_by_ea": 581922,
+    "order_site_differs_from_customer_home_site": 10436
+  },
+  "priority_customers": [
+    {
+      "doc": "DOC-01407",
+      "cust_nm": "Harbor Retail 137",
+      "cust_id": 137,
+      "effective": "2026-10-24",
+      "in_effect_by_need_by": true,
+      "master_tier": "P2"
+    },
+    {
+      "doc": "DOC-01685",
+      "cust_nm": "Ember Retail 2445",
+      "cust_id": 2445,
+      "effective": "2026-10-24",
+      "in_effect_by_need_by": true,
+      "master_tier": "P2"
+    },
+    {
+      "doc": "DOC-02553",
+      "cust_nm": "Harbor Health 1313",
+      "cust_id": 1313,
+      "effective": "2026-12-02",
+      "in_effect_by_need_by": false,
+      "master_tier": "STD"
+    },
+    {
+      "doc": "DOC-04571",
+      "cust_nm": "Ember Labs 1640",
+      "cust_id": 1640,
+      "effective": "2026-10-24",
+      "in_effect_by_need_by": true,
+      "master_tier": "STD"
+    }
+  ],
+  "supply": {
+    "asn_rows": 51786,
+    "asn_ea": 20567313,
+    "by_cutoff_asn_ea": 13776113,
+    "by_cutoff_revised_ea": 10616112,
+    "kestrel_by_cutoff_asn_ea": 8823821,
+    "kestrel_by_cutoff_revised_ea": 5663820,
+    "kestrel_asn_rows": 18045,
+    "kestrel_unrevised_rows": 4545,
+    "kestrel_unrevised_by_cutoff_rows": 2116,
+    "kestrel_unrevised_eta_range": [
+      "2026-10-28",
+      "2026-11-07"
+    ],
+    "kestrel_unrevised_hubs": 12,
+    "asn_statuses": [
+      "OPEN"
+    ],
+    "notice_checks": {
+      "notice_rows": 13500,
+      "notice_unique": 13500,
+      "r1_rows": 750,
+      "r1_unique": 750,
+      "notice_asn_found": 13500,
+      "notice_from_qty_matches_asn": 13500,
+      "notice_hub_matches": 13500,
+      "notice_item_matches": 13500,
+      "notice_supplier_is_kestrel": 13500,
+      "r1_asn_in_notice": 750,
+      "r1_hubs": [
+        "HUB-CE-18"
+      ],
+      "notice_eta_range": [
+        "2026-10-28",
+        "2026-10-31"
+      ]
+    }
+  },
+  "forecast": {
+    "rows": [
+      {
+        "wk_start": "2026-11-02",
+        "model_cd": "BASE",
+        "n": 299662,
+        "q": 26976457
+      },
+      {
+        "wk_start": "2026-11-09",
+        "model_cd": "BASE",
+        "n": 299662,
+        "q": 26999853
+      },
+      {
+        "wk_start": "2026-11-16",
+        "model_cd": "BASE",
+        "n": 299662,
+        "q": 26999702
+      },
+      {
+        "wk_start": "2026-11-23",
+        "model_cd": "BASE",
+        "n": 299662,
+        "q": 26976588
+      }
+    ],
+    "note": "advisory BASE model; no backtest history of this model in the source"
+  },
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3
+  }
+}

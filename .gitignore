@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 .env
-runs/
+/examples/*/runs/
 .pytest_cache/
 .DS_Store

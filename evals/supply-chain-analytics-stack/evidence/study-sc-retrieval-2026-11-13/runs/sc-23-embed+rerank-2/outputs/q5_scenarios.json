@@ -1,0 +1,637 @@
+{
+  "backend": "scipy HiGHS LP (CPU control for cuOpt); pandas 2.3.3, CPU control for cuDF",
+  "fixed_inputs": "usable stock, firm due orders, priority accounts, forecast (except S3), LP weights, current-rule definition",
+  "quotes_valid": [
+    {
+      "doc": "DOC-00658",
+      "vendor": "Ember Manufacturing 4",
+      "quote_date": "2026-10-18",
+      "units": 600,
+      "family": "DRIVE",
+      "usd_per_unit": 40,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    },
+    {
+      "doc": "DOC-06981",
+      "vendor": "Cobalt Manufacturing 2",
+      "quote_date": "2026-10-24",
+      "units": 763,
+      "family": "FRAME",
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true
+    }
+  ],
+  "quotes_rejected": [
+    {
+      "doc": "DOC-07726",
+      "vendor": "Delta Industries 3",
+      "quote_date": "2026-10-19",
+      "units": 265,
+      "family": "SENSOR",
+      "usd_per_unit": 40,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false,
+      "reason": "expired 2026-10-25 before as-of 2026-10-26"
+    }
+  ],
+  "quote_assumptions": [
+    "quoted units can be any item of the family and delivered to any hub before 2026-11-02 (quotes do not specify item/hub) - needs confirmation",
+    "partial acceptance of a quote allowed - needs confirmation",
+    "no shortage penalty price exists in the data, so cost is reported per firm unit covered, not netted"
+  ],
+  "kestrel_cut_ratio_from_notice": 0.6,
+  "scenarios": [
+    {
+      "scenario": "S0_base",
+      "changes": "none (formal revisions KCL-2026-118 + R1)",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 10526378,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": 0,
+      "proposed": {
+        "units_allocated": 9481328,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 411711,
+        "firm_coverage": 0.8404,
+        "firm_short_units": 78180,
+        "firm_short_site_items": 2755,
+        "firm_short_sites": 1311,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 17265354,
+        "fcst_wk1_coverage": 0.6912,
+        "fcst_wk1_short_site_items": 140552
+      },
+      "current_rule": {
+        "units_allocated": 10184393,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 409294,
+        "firm_coverage": 0.8355,
+        "firm_short_units": 80597,
+        "firm_short_site_items": 2888,
+        "firm_short_sites": 1336,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 16811292,
+        "fcst_wk1_coverage": 0.673,
+        "fcst_wk1_short_site_items": 152525
+      },
+      "firm_short_gain_units": 2417,
+      "expedite_used": {},
+      "expedite_cost_usd": 0,
+      "expedite_units_to_firm_need": 0,
+      "usd_per_firm_unit": null,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 11988,
+          "cur_firm_short": 12258
+        },
+        "CTRL": {
+          "prop_firm_short": 11156,
+          "cur_firm_short": 11299
+        },
+        "DRIVE": {
+          "prop_firm_short": 11134,
+          "cur_firm_short": 11361
+        },
+        "FRAME": {
+          "prop_firm_short": 4363,
+          "cur_firm_short": 4741
+        },
+        "HUB": {
+          "prop_firm_short": 11387,
+          "cur_firm_short": 11728
+        },
+        "MOUNT": {
+          "prop_firm_short": 12242,
+          "cur_firm_short": 12603
+        },
+        "PANEL": {
+          "prop_firm_short": 11687,
+          "cur_firm_short": 11995
+        },
+        "SENSOR": {
+          "prop_firm_short": 4223,
+          "cur_firm_short": 4612
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": 0
+    },
+    {
+      "scenario": "S1_wider_kestrel_cut",
+      "changes": "R1 recovery not realised (CE-18 at KCL-118 qty) and Kestrel ASNs at the 12 other hubs cut to 0.600 of ASN",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 10178957,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": 0,
+      "proposed": {
+        "units_allocated": 9196058,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 411699,
+        "firm_coverage": 0.8404,
+        "firm_short_units": 78192,
+        "firm_short_site_items": 2756,
+        "firm_short_sites": 1311,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 17233922,
+        "fcst_wk1_coverage": 0.6899,
+        "fcst_wk1_short_site_items": 141324
+      },
+      "current_rule": {
+        "units_allocated": 9848893,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 409103,
+        "firm_coverage": 0.8351,
+        "firm_short_units": 80788,
+        "firm_short_site_items": 2896,
+        "firm_short_sites": 1337,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 16765094,
+        "fcst_wk1_coverage": 0.6711,
+        "fcst_wk1_short_site_items": 153501
+      },
+      "firm_short_gain_units": 2596,
+      "expedite_used": {},
+      "expedite_cost_usd": 0,
+      "expedite_units_to_firm_need": 0,
+      "usd_per_firm_unit": null,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 11988,
+          "cur_firm_short": 12258
+        },
+        "CTRL": {
+          "prop_firm_short": 11156,
+          "cur_firm_short": 11299
+        },
+        "DRIVE": {
+          "prop_firm_short": 11134,
+          "cur_firm_short": 11361
+        },
+        "FRAME": {
+          "prop_firm_short": 4375,
+          "cur_firm_short": 4888
+        },
+        "HUB": {
+          "prop_firm_short": 11387,
+          "cur_firm_short": 11728
+        },
+        "MOUNT": {
+          "prop_firm_short": 12242,
+          "cur_firm_short": 12603
+        },
+        "PANEL": {
+          "prop_firm_short": 11687,
+          "cur_firm_short": 11995
+        },
+        "SENSOR": {
+          "prop_firm_short": 4223,
+          "cur_firm_short": 4656
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": 12
+    },
+    {
+      "scenario": "S2_two_day_slip",
+      "changes": "all open ASNs slip 2 days: eta 2026-10-31/11-01 miss cutoff",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 7075262,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": 0,
+      "proposed": {
+        "units_allocated": 6372245,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 399300,
+        "firm_coverage": 0.8151,
+        "firm_short_units": 90591,
+        "firm_short_site_items": 3197,
+        "firm_short_sites": 1393,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 16112479,
+        "fcst_wk1_coverage": 0.645,
+        "fcst_wk1_short_site_items": 160347
+      },
+      "current_rule": {
+        "units_allocated": 6845171,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 397632,
+        "firm_coverage": 0.8117,
+        "firm_short_units": 92259,
+        "firm_short_site_items": 3286,
+        "firm_short_sites": 1409,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 15808103,
+        "fcst_wk1_coverage": 0.6328,
+        "fcst_wk1_short_site_items": 168367
+      },
+      "firm_short_gain_units": 1668,
+      "expedite_used": {},
+      "expedite_cost_usd": 0,
+      "expedite_units_to_firm_need": 0,
+      "usd_per_firm_unit": null,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 13028,
+          "cur_firm_short": 13203
+        },
+        "CTRL": {
+          "prop_firm_short": 12389,
+          "cur_firm_short": 12427
+        },
+        "DRIVE": {
+          "prop_firm_short": 12368,
+          "cur_firm_short": 12450
+        },
+        "FRAME": {
+          "prop_firm_short": 6764,
+          "cur_firm_short": 7054
+        },
+        "HUB": {
+          "prop_firm_short": 12420,
+          "cur_firm_short": 12701
+        },
+        "MOUNT": {
+          "prop_firm_short": 13877,
+          "cur_firm_short": 14078
+        },
+        "PANEL": {
+          "prop_firm_short": 13012,
+          "cur_firm_short": 13266
+        },
+        "SENSOR": {
+          "prop_firm_short": 6733,
+          "cur_firm_short": 7080
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": 12411
+    },
+    {
+      "scenario": "S3_demand_p90",
+      "changes": "forecast x 1.2034 (backtest p90 under-forecast)",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 10526378,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": 0,
+      "proposed": {
+        "units_allocated": 9691489,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 411711,
+        "firm_coverage": 0.8404,
+        "firm_short_units": 78180,
+        "firm_short_site_items": 2755,
+        "firm_short_sites": 1311,
+        "fcst_wk1_units": 30033787,
+        "fcst_wk1_covered": 19105999,
+        "fcst_wk1_coverage": 0.6362,
+        "fcst_wk1_short_site_items": 161340
+      },
+      "current_rule": {
+        "units_allocated": 10184393,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 409294,
+        "firm_coverage": 0.8355,
+        "firm_short_units": 80597,
+        "firm_short_site_items": 2888,
+        "firm_short_sites": 1336,
+        "fcst_wk1_units": 30033787,
+        "fcst_wk1_covered": 18437028,
+        "fcst_wk1_coverage": 0.6139,
+        "fcst_wk1_short_site_items": 175281
+      },
+      "firm_short_gain_units": 2417,
+      "expedite_used": {},
+      "expedite_cost_usd": 0,
+      "expedite_units_to_firm_need": 0,
+      "usd_per_firm_unit": null,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 11988,
+          "cur_firm_short": 12258
+        },
+        "CTRL": {
+          "prop_firm_short": 11156,
+          "cur_firm_short": 11299
+        },
+        "DRIVE": {
+          "prop_firm_short": 11134,
+          "cur_firm_short": 11361
+        },
+        "FRAME": {
+          "prop_firm_short": 4363,
+          "cur_firm_short": 4741
+        },
+        "HUB": {
+          "prop_firm_short": 11387,
+          "cur_firm_short": 11728
+        },
+        "MOUNT": {
+          "prop_firm_short": 12242,
+          "cur_firm_short": 12603
+        },
+        "PANEL": {
+          "prop_firm_short": 11687,
+          "cur_firm_short": 11995
+        },
+        "SENSOR": {
+          "prop_firm_short": 4223,
+          "cur_firm_short": 4612
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": 0
+    },
+    {
+      "scenario": "S4_base_expedite",
+      "changes": "base + valid expedite quotes {'DRIVE': 600, 'FRAME': 763}",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 10526378,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": null,
+      "proposed": {
+        "units_allocated": 9482691,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 413074,
+        "firm_coverage": 0.8432,
+        "firm_short_units": 76817,
+        "firm_short_site_items": 2695,
+        "firm_short_sites": 1301,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 17265354,
+        "fcst_wk1_coverage": 0.6912,
+        "fcst_wk1_short_site_items": 140556
+      },
+      "current_rule": {
+        "units_allocated": 10185756,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 409695,
+        "firm_coverage": 0.8363,
+        "firm_short_units": 80196,
+        "firm_short_site_items": 2883,
+        "firm_short_sites": 1335,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 16811960,
+        "fcst_wk1_coverage": 0.673,
+        "fcst_wk1_short_site_items": 152520
+      },
+      "firm_short_gain_units": 3379,
+      "expedite_used": {
+        "DRIVE": 600,
+        "FRAME": 763
+      },
+      "expedite_cost_usd": 37734.0,
+      "expedite_units_to_firm_need": 1363,
+      "usd_per_firm_unit": 27.68,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 11988,
+          "cur_firm_short": 12258
+        },
+        "CTRL": {
+          "prop_firm_short": 11156,
+          "cur_firm_short": 11299
+        },
+        "DRIVE": {
+          "prop_firm_short": 10534,
+          "cur_firm_short": 11167
+        },
+        "FRAME": {
+          "prop_firm_short": 3600,
+          "cur_firm_short": 4534
+        },
+        "HUB": {
+          "prop_firm_short": 11387,
+          "cur_firm_short": 11728
+        },
+        "MOUNT": {
+          "prop_firm_short": 12242,
+          "cur_firm_short": 12603
+        },
+        "PANEL": {
+          "prop_firm_short": 11687,
+          "cur_firm_short": 11995
+        },
+        "SENSOR": {
+          "prop_firm_short": 4223,
+          "cur_firm_short": 4612
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": -1363
+    },
+    {
+      "scenario": "S5_wider_cut_expedite",
+      "changes": "S1 + valid expedite quotes {'DRIVE': 600, 'FRAME': 763}",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 10178957,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": null,
+      "proposed": {
+        "units_allocated": 9197421,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 413062,
+        "firm_coverage": 0.8432,
+        "firm_short_units": 76829,
+        "firm_short_site_items": 2696,
+        "firm_short_sites": 1301,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 17233922,
+        "fcst_wk1_coverage": 0.6899,
+        "fcst_wk1_short_site_items": 141330
+      },
+      "current_rule": {
+        "units_allocated": 9850256,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 409504,
+        "firm_coverage": 0.8359,
+        "firm_short_units": 80387,
+        "firm_short_site_items": 2891,
+        "firm_short_sites": 1336,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 16765762,
+        "fcst_wk1_coverage": 0.6712,
+        "fcst_wk1_short_site_items": 153496
+      },
+      "firm_short_gain_units": 3558,
+      "expedite_used": {
+        "DRIVE": 600,
+        "FRAME": 763
+      },
+      "expedite_cost_usd": 37734.0,
+      "expedite_units_to_firm_need": 1363,
+      "usd_per_firm_unit": 27.68,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 11988,
+          "cur_firm_short": 12258
+        },
+        "CTRL": {
+          "prop_firm_short": 11156,
+          "cur_firm_short": 11299
+        },
+        "DRIVE": {
+          "prop_firm_short": 10534,
+          "cur_firm_short": 11167
+        },
+        "FRAME": {
+          "prop_firm_short": 3612,
+          "cur_firm_short": 4681
+        },
+        "HUB": {
+          "prop_firm_short": 11387,
+          "cur_firm_short": 11728
+        },
+        "MOUNT": {
+          "prop_firm_short": 12242,
+          "cur_firm_short": 12603
+        },
+        "PANEL": {
+          "prop_firm_short": 11687,
+          "cur_firm_short": 11995
+        },
+        "SENSOR": {
+          "prop_firm_short": 4223,
+          "cur_firm_short": 4656
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": -1351
+    },
+    {
+      "scenario": "S6_slip_expedite",
+      "changes": "S2 + valid expedite quotes {'DRIVE': 600, 'FRAME': 763}",
+      "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "supply_units": 7075262,
+      "lp_checks": {
+        "hub_pool_violations": 0,
+        "exp_pool_violations": 0,
+        "negative_units": 0,
+        "max_fractional_part": 0.0
+      },
+      "tier_order_violations": null,
+      "proposed": {
+        "units_allocated": 6373608,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 400663,
+        "firm_coverage": 0.8179,
+        "firm_short_units": 89228,
+        "firm_short_site_items": 3130,
+        "firm_short_sites": 1383,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 16112479,
+        "fcst_wk1_coverage": 0.645,
+        "fcst_wk1_short_site_items": 160351
+      },
+      "current_rule": {
+        "units_allocated": 6846534,
+        "priority_firm_due": 187,
+        "priority_firm_covered": 124,
+        "firm_due": 489891,
+        "firm_covered": 398037,
+        "firm_coverage": 0.8125,
+        "firm_short_units": 91854,
+        "firm_short_site_items": 3281,
+        "firm_short_sites": 1408,
+        "fcst_wk1_units": 24979981,
+        "fcst_wk1_covered": 15808766,
+        "fcst_wk1_coverage": 0.6329,
+        "fcst_wk1_short_site_items": 168363
+      },
+      "firm_short_gain_units": 2626,
+      "expedite_used": {
+        "DRIVE": 600,
+        "FRAME": 763
+      },
+      "expedite_cost_usd": 37734.0,
+      "expedite_units_to_firm_need": 1363,
+      "usd_per_firm_unit": 27.68,
+      "by_family": {
+        "CABLE": {
+          "prop_firm_short": 13028,
+          "cur_firm_short": 13203
+        },
+        "CTRL": {
+          "prop_firm_short": 12389,
+          "cur_firm_short": 12427
+        },
+        "DRIVE": {
+          "prop_firm_short": 11768,
+          "cur_firm_short": 12263
+        },
+        "FRAME": {
+          "prop_firm_short": 6001,
+          "cur_firm_short": 6836
+        },
+        "HUB": {
+          "prop_firm_short": 12420,
+          "cur_firm_short": 12701
+        },
+        "MOUNT": {
+          "prop_firm_short": 13877,
+          "cur_firm_short": 14078
+        },
+        "PANEL": {
+          "prop_firm_short": 13012,
+          "cur_firm_short": 13266
+        },
+        "SENSOR": {
+          "prop_firm_short": 6733,
+          "cur_firm_short": 7080
+        }
+      },
+      "delta_vs_S0_proposed_firm_short": 11048
+    }
+  ]
+}

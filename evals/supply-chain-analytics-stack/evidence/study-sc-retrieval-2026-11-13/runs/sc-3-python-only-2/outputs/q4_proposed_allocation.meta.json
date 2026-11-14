@@ -1,0 +1,11 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "file": "outputs/q4_proposed_allocation.csv",
+  "columns": [
+    "site_id",
+    "item_id",
+    "units"
+  ],
+  "note": "deliverable kept to the 3 required columns; backend recorded here and in q4_allocation_summary.json",
+  "status": "PROPOSED_FOR_REVIEW"
+}

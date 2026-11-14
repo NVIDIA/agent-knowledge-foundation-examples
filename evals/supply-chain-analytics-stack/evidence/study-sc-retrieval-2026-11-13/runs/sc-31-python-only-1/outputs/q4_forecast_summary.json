@@ -1,0 +1,111 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF (no GPU runtime available; cuDF did not run)",
+  "ml_backend": "scikit-learn 1.7.2 Ridge, CPU control for cuML",
+  "history_weeks": [
+    "2024-10-28",
+    "2026-10-19"
+  ],
+  "pairs": 300113,
+  "cycle_note": "aggregate history shows a 13-week cycle: ~15% step-down at weeks starting 2024-10-28, 2025-01-27, ..., 2026-07-27; next cycle start is 2026-10-26, so 2026-11-02 is cycle week 1",
+  "class_counts": {
+    "regular": 291905,
+    "inactive_8wk_zero": 4203,
+    "intermittent": 4005
+  },
+  "backtest_mean_wape": {
+    "all": {
+      "ma13": 0.112,
+      "ma13_x_cycle_index": 0.1047,
+      "ma4": 0.1219,
+      "naive": 0.1469,
+      "ridge": 0.1095,
+      "seasonal13_ratio": 0.1569
+    },
+    "inactive_8wk_zero": {
+      "ma13": 234.8851,
+      "ma13_x_cycle_index": 244.8995,
+      "ma4": 32.9287,
+      "naive": 20.1893,
+      "ridge": 162.0052,
+      "seasonal13_ratio": 170.2382
+    },
+    "intermittent": {
+      "ma13": 1.3518,
+      "ma13_x_cycle_index": 1.3395,
+      "ma4": 1.2801,
+      "naive": 1.38,
+      "ridge": 1.3255,
+      "seasonal13_ratio": 1.3073
+    },
+    "regular": {
+      "ma13": 0.1116,
+      "ma13_x_cycle_index": 0.1044,
+      "ma4": 0.1215,
+      "naive": 0.1466,
+      "ridge": 0.1091,
+      "seasonal13_ratio": 0.1566
+    }
+  },
+  "backtest_cycle_week1_wape": {
+    "all": {
+      "ma13": 0.1201,
+      "ma13_x_cycle_index": 0.116,
+      "ma4": 0.1559,
+      "naive": 0.1915,
+      "ridge": 0.1249,
+      "seasonal13_ratio": 0.1648
+    },
+    "inactive_8wk_zero": {
+      "ma13": 8.5492,
+      "ma13_x_cycle_index": 8.1962,
+      "ma4": 9.5581,
+      "naive": 10.407,
+      "ridge": 5.8831,
+      "seasonal13_ratio": 3.8305
+    },
+    "intermittent": {
+      "ma13": 1.998,
+      "ma13_x_cycle_index": 1.9087,
+      "ma4": 2.2763,
+      "naive": 2.5343,
+      "ridge": 1.9585,
+      "seasonal13_ratio": 1.5245
+    },
+    "regular": {
+      "ma13": 0.1196,
+      "ma13_x_cycle_index": 0.1155,
+      "ma4": 0.1554,
+      "naive": 0.1909,
+      "ridge": 0.1244,
+      "seasonal13_ratio": 0.1644
+    }
+  },
+  "selected": {
+    "regular": "ma13_x_cycle_index",
+    "intermittent": "ma4",
+    "inactive_8wk_zero": "zero"
+  },
+  "p80_relative_error": {
+    "regular": 0.10322760689720856,
+    "intermittent": 0.7142857142857143
+  },
+  "totals": {
+    "forecast": 22696240.6,
+    "forecast_p80": 25044191.1,
+    "base_fcst": 27001852.0,
+    "last_obs_week_sales": 25809170.0,
+    "base_fcst_on_inactive_pairs": 376227.0
+  },
+  "base_vs_selected_by_class": {
+    "forecast": {
+      "inactive_8wk_zero": 0.0,
+      "intermittent": 8347.0,
+      "regular": 22687894.0
+    },
+    "base_fcst": {
+      "inactive_8wk_zero": 376227,
+      "intermittent": 358710,
+      "regular": 26266915
+    }
+  }
+}

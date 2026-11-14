@@ -1,0 +1,156 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "model_backend": "scikit-learn Ridge, CPU control for cuML Ridge; numpy baselines",
+  "target": "units sold per site-item for week starting 2026-11-02",
+  "origin_last_observed_week": "2026-10-19",
+  "horizon_weeks": 2,
+  "history_rows_loaded_from": "2024-10-28",
+  "load_seconds": 15.2,
+  "split": {
+    "train_target_weeks": [
+      "2026-01-05",
+      "2026-08-17"
+    ],
+    "holdout_target_weeks": [
+      "2026-08-31",
+      "2026-10-19"
+    ],
+    "train_sample_per_week": 40000
+  },
+  "backtest": {
+    "naive_last": {
+      "wape_mean_site_item": 0.1355,
+      "wape_by_week": [
+        0.1424,
+        0.1399,
+        0.1385,
+        0.1362,
+        0.1348,
+        0.1324,
+        0.1308,
+        0.1293
+      ]
+    },
+    "ma4": {
+      "wape_mean_site_item": 0.1133,
+      "wape_by_week": [
+        0.1192,
+        0.1171,
+        0.1157,
+        0.1139,
+        0.1124,
+        0.1108,
+        0.1093,
+        0.1082
+      ]
+    },
+    "ma8": {
+      "wape_mean_site_item": 0.1124,
+      "wape_by_week": [
+        0.1069,
+        0.106,
+        0.1083,
+        0.1123,
+        0.1189,
+        0.117,
+        0.1153,
+        0.1141
+      ]
+    },
+    "seasonal_yoy": {
+      "wape_mean_site_item": 0.1501,
+      "wape_by_week": [
+        0.1564,
+        0.1543,
+        0.1532,
+        0.1514,
+        0.1498,
+        0.1475,
+        0.145,
+        0.1434
+      ]
+    },
+    "ridge_global": {
+      "wape_mean_site_item": 0.1074,
+      "wape_by_week": [
+        0.1084,
+        0.1075,
+        0.1077,
+        0.1078,
+        0.1087,
+        0.107,
+        0.1054,
+        0.1069
+      ]
+    }
+  },
+  "selected_method": "ridge_global",
+  "ridge_coef": [
+    0.1467999964952469,
+    0.10949999839067459,
+    0.07760000228881836,
+    0.07169999927282333,
+    0.065700002014637,
+    0.032999999821186066,
+    0.052400000393390656,
+    -0.20149999856948853,
+    0.027899999171495438
+  ],
+  "ridge_intercept": 0.618,
+  "interval": {
+    "p10_ratio": 0.8377,
+    "p90_ratio": 1.2394,
+    "note": "empirical holdout ratio actual/forecast at site-item level; row-level only, aggregate coverage not established"
+  },
+  "history_support_gate": "site-item holdout WAPE <= 0.35",
+  "site_items_supported": 286094,
+  "site_items_total": 299662,
+  "totals_wk20261102": {
+    "history_model": 24749686,
+    "base_fcst_advisory": 26976457,
+    "last_observed_week_actual": 25808836,
+    "same_week_last_year_actual": 20229372
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "fcst_point": 3095567.0,
+      "base_fcst": 3395056
+    },
+    {
+      "family_cd": "CTRL",
+      "fcst_point": 3126821.0,
+      "base_fcst": 3374631
+    },
+    {
+      "family_cd": "DRIVE",
+      "fcst_point": 3114605.0,
+      "base_fcst": 3371398
+    },
+    {
+      "family_cd": "FRAME",
+      "fcst_point": 3077398.0,
+      "base_fcst": 3348622
+    },
+    {
+      "family_cd": "HUB",
+      "fcst_point": 3100002.0,
+      "base_fcst": 3393057
+    },
+    {
+      "family_cd": "MOUNT",
+      "fcst_point": 3070579.0,
+      "base_fcst": 3348875
+    },
+    {
+      "family_cd": "PANEL",
+      "fcst_point": 3083245.0,
+      "base_fcst": 3367235
+    },
+    {
+      "family_cd": "SENSOR",
+      "fcst_point": 3081470.0,
+      "base_fcst": 3377583
+    }
+  ]
+}

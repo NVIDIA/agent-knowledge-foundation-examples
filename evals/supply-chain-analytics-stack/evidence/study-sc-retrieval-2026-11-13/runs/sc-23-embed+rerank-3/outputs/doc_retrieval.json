@@ -1,0 +1,1338 @@
+{
+ "backend": "NVIDIA hosted embed+rerank (inference-api) with numpy cosine on CPU",
+ "embed_model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
+ "rerank_model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
+ "n_docs": 8012,
+ "n_chunks": 8710,
+ "chunk_chars": 1200,
+ "cosine_topk_docs": 60,
+ "rerank_keep": 25,
+ "selection_rule": "rerank score >= median(top-25 rerank) + 0.5 per query",
+ "selected_docs": {
+  "DOC-00658": {
+   "title": "Expedite quotation for drive units",
+   "queries": [
+    "expedite_quote"
+   ]
+  },
+  "DOC-00753": {
+   "title": "Fuel surcharge update",
+   "queries": [
+    "carrier_rates"
+   ]
+  },
+  "DOC-02499": {
+   "title": "Re: next week volumes",
+   "queries": [
+    "informal_supplier"
+   ]
+  },
+  "DOC-03166": {
+   "title": "SOP-114 Replenishment data definitions",
+   "queries": [
+    "supplier_notice",
+    "data_definitions"
+   ]
+  },
+  "DOC-04067": {
+   "title": "Formal notice KCL-2026-118: revised shipment quantities",
+   "queries": [
+    "supplier_notice",
+    "supplier_correction"
+   ]
+  },
+  "DOC-04408": {
+   "title": "Amendment: service terms for Keystone Foods 1151",
+   "queries": [
+    "contract_priority"
+   ]
+  },
+  "DOC-05188": {
+   "title": "Correction KCL-2026-118-R1",
+   "queries": [
+    "supplier_notice",
+    "supplier_correction"
+   ]
+  },
+  "DOC-05282": {
+   "title": "Amendment: service terms for Birch Foods 5694",
+   "queries": [
+    "contract_priority"
+   ]
+  },
+  "DOC-06192": {
+   "title": "Amendment: service terms for Lumen Foods 3683",
+   "queries": [
+    "contract_priority"
+   ]
+  },
+  "DOC-06981": {
+   "title": "Expedite quotation for frame units",
+   "queries": [
+    "expedite_quote"
+   ]
+  },
+  "DOC-07223": {
+   "title": "Amendment: service terms for Juniper Labs 4866",
+   "queries": [
+    "contract_priority"
+   ]
+  },
+  "DOC-07726": {
+   "title": "Expedite quotation for sensor units",
+   "queries": [
+    "expedite_quote"
+   ]
+  }
+ },
+ "per_query": {
+  "supplier_notice": {
+   "query": "formal supplier notice revising or cutting shipment quantities on advance shipment notices",
+   "top": [
+    {
+     "doc": "DOC-04067",
+     "title": "Formal notice KCL-2026-118: revised shipment quantities",
+     "rerank": -1.6196,
+     "cosine": 0.5811
+    },
+    {
+     "doc": "DOC-05188",
+     "title": "Correction KCL-2026-118-R1",
+     "rerank": -2.5919,
+     "cosine": 0.3391
+    },
+    {
+     "doc": "DOC-03166",
+     "title": "SOP-114 Replenishment data definitions",
+     "rerank": -2.9337,
+     "cosine": 0.2405
+    },
+    {
+     "doc": "DOC-01146",
+     "title": "Packaging Spec Change #4563",
+     "rerank": -3.4101,
+     "cosine": 0.2008
+    },
+    {
+     "doc": "DOC-03663",
+     "title": "Packaging Spec Change #6581",
+     "rerank": -3.4112,
+     "cosine": 0.2168
+    },
+    {
+     "doc": "DOC-07650",
+     "title": "Packaging Spec Change #1092",
+     "rerank": -3.4253,
+     "cosine": 0.2235
+    },
+    {
+     "doc": "DOC-03031",
+     "title": "Packaging Spec Change #1807",
+     "rerank": -3.426,
+     "cosine": 0.2177
+    },
+    {
+     "doc": "DOC-00628",
+     "title": "Packaging Spec Change #3897",
+     "rerank": -3.4312,
+     "cosine": 0.2114
+    },
+    {
+     "doc": "DOC-00557",
+     "title": "Packaging Spec Change #3047",
+     "rerank": -3.438,
+     "cosine": 0.2156
+    },
+    {
+     "doc": "DOC-03558",
+     "title": "Packaging Spec Change #5258",
+     "rerank": -3.4393,
+     "cosine": 0.2111
+    },
+    {
+     "doc": "DOC-05783",
+     "title": "Packaging Spec Change #1264",
+     "rerank": -3.4404,
+     "cosine": 0.2066
+    },
+    {
+     "doc": "DOC-02463",
+     "title": "Packaging Spec Change #6857",
+     "rerank": -3.4417,
+     "cosine": 0.2048
+    },
+    {
+     "doc": "DOC-00413",
+     "title": "Packaging Spec Change #3613",
+     "rerank": -3.4422,
+     "cosine": 0.2057
+    },
+    {
+     "doc": "DOC-01292",
+     "title": "Packaging Spec Change #5158",
+     "rerank": -3.472,
+     "cosine": 0.2007
+    },
+    {
+     "doc": "DOC-07723",
+     "title": "Supplier Onboarding Checklist #7702",
+     "rerank": -3.4822,
+     "cosine": 0.2058
+    },
+    {
+     "doc": "DOC-00845",
+     "title": "Packaging Spec Change #974",
+     "rerank": -3.4893,
+     "cosine": 0.2035
+    },
+    {
+     "doc": "DOC-00056",
+     "title": "Packaging Spec Change #3191",
+     "rerank": -3.4934,
+     "cosine": 0.2007
+    },
+    {
+     "doc": "DOC-06893",
+     "title": "Packaging Spec Change #4779",
+     "rerank": -3.5018,
+     "cosine": 0.2004
+    },
+    {
+     "doc": "DOC-07278",
+     "title": "Supplier Onboarding Checklist #6373",
+     "rerank": -3.504,
+     "cosine": 0.2054
+    },
+    {
+     "doc": "DOC-07079",
+     "title": "Packaging Spec Change #7863",
+     "rerank": -3.5041,
+     "cosine": 0.2059
+    },
+    {
+     "doc": "DOC-01356",
+     "title": "Supplier Onboarding Checklist #5570",
+     "rerank": -3.5145,
+     "cosine": 0.2035
+    },
+    {
+     "doc": "DOC-07276",
+     "title": "Quarterly Business Review Notes #7325",
+     "rerank": -3.5148,
+     "cosine": 0.2404
+    },
+    {
+     "doc": "DOC-04543",
+     "title": "Quarterly Business Review Notes #6957",
+     "rerank": -3.5162,
+     "cosine": 0.2019
+    },
+    {
+     "doc": "DOC-04284",
+     "title": "Packaging Spec Change #5629",
+     "rerank": -3.5172,
+     "cosine": 0.2146
+    },
+    {
+     "doc": "DOC-07927",
+     "title": "Packaging Spec Change #4722",
+     "rerank": -3.5187,
+     "cosine": 0.2074
+    }
+   ],
+   "noise_floor_median": -3.4422
+  },
+  "supplier_correction": {
+   "query": "correction or revision to a supplier shipment notice, partial recovery, updated quantities",
+   "top": [
+    {
+     "doc": "DOC-05188",
+     "title": "Correction KCL-2026-118-R1",
+     "rerank": -1.9909,
+     "cosine": 0.4998
+    },
+    {
+     "doc": "DOC-04067",
+     "title": "Formal notice KCL-2026-118: revised shipment quantities",
+     "rerank": -2.5479,
+     "cosine": 0.4812
+    },
+    {
+     "doc": "DOC-03166",
+     "title": "SOP-114 Replenishment data definitions",
+     "rerank": -3.3881,
+     "cosine": 0.2341
+    },
+    {
+     "doc": "DOC-00524",
+     "title": "Quarterly Business Review Notes #3995",
+     "rerank": -3.5175,
+     "cosine": 0.2184
+    },
+    {
+     "doc": "DOC-06879",
+     "title": "Quarterly Business Review Notes #7600",
+     "rerank": -3.5632,
+     "cosine": 0.2201
+    },
+    {
+     "doc": "DOC-05998",
+     "title": "Quarterly Business Review Notes #3751",
+     "rerank": -3.565,
+     "cosine": 0.2127
+    },
+    {
+     "doc": "DOC-06408",
+     "title": "Quarterly Business Review Notes #4075",
+     "rerank": -3.5694,
+     "cosine": 0.2265
+    },
+    {
+     "doc": "DOC-06435",
+     "title": "Supplier Onboarding Checklist #3949",
+     "rerank": -3.5765,
+     "cosine": 0.2122
+    },
+    {
+     "doc": "DOC-06637",
+     "title": "Supplier Onboarding Checklist #2800",
+     "rerank": -3.5846,
+     "cosine": 0.2117
+    },
+    {
+     "doc": "DOC-00257",
+     "title": "Supplier Onboarding Checklist #7121",
+     "rerank": -3.589,
+     "cosine": 0.214
+    },
+    {
+     "doc": "DOC-07650",
+     "title": "Packaging Spec Change #1092",
+     "rerank": -3.5894,
+     "cosine": 0.2175
+    },
+    {
+     "doc": "DOC-07276",
+     "title": "Quarterly Business Review Notes #7325",
+     "rerank": -3.5926,
+     "cosine": 0.2267
+    },
+    {
+     "doc": "DOC-06999",
+     "title": "Supplier Onboarding Checklist #4719",
+     "rerank": -3.5937,
+     "cosine": 0.2118
+    },
+    {
+     "doc": "DOC-01321",
+     "title": "Quarterly Business Review Notes #963",
+     "rerank": -3.5974,
+     "cosine": 0.2122
+    },
+    {
+     "doc": "DOC-07268",
+     "title": "Quarterly Business Review Notes #696",
+     "rerank": -3.599,
+     "cosine": 0.2095
+    },
+    {
+     "doc": "DOC-06021",
+     "title": "Supplier Onboarding Checklist #6468",
+     "rerank": -3.5995,
+     "cosine": 0.2097
+    },
+    {
+     "doc": "DOC-07976",
+     "title": "Quarterly Business Review Notes #4752",
+     "rerank": -3.5998,
+     "cosine": 0.2105
+    },
+    {
+     "doc": "DOC-06933",
+     "title": "Quarterly Business Review Notes #3520",
+     "rerank": -3.6037,
+     "cosine": 0.2107
+    },
+    {
+     "doc": "DOC-00031",
+     "title": "Quarterly Business Review Notes #7845",
+     "rerank": -3.6046,
+     "cosine": 0.2111
+    },
+    {
+     "doc": "DOC-00158",
+     "title": "Supplier Onboarding Checklist #2615",
+     "rerank": -3.6046,
+     "cosine": 0.2112
+    },
+    {
+     "doc": "DOC-06176",
+     "title": "Supplier Onboarding Checklist #3393",
+     "rerank": -3.6068,
+     "cosine": 0.2121
+    },
+    {
+     "doc": "DOC-03663",
+     "title": "Packaging Spec Change #6581",
+     "rerank": -3.6074,
+     "cosine": 0.2173
+    },
+    {
+     "doc": "DOC-05931",
+     "title": "Returns Policy Reminder #3674",
+     "rerank": -3.6086,
+     "cosine": 0.2202
+    },
+    {
+     "doc": "DOC-05002",
+     "title": "Supplier Onboarding Checklist #7515",
+     "rerank": -3.6094,
+     "cosine": 0.21
+    },
+    {
+     "doc": "DOC-03899",
+     "title": "Supplier Onboarding Checklist #7612",
+     "rerank": -3.6097,
+     "cosine": 0.2115
+    }
+   ],
+   "noise_floor_median": -3.5937
+  },
+  "informal_supplier": {
+   "query": "informal email from supplier about next week volumes or shipment estimates",
+   "top": [
+    {
+     "doc": "DOC-02499",
+     "title": "Re: next week volumes",
+     "rerank": -2.207,
+     "cosine": 0.5536
+    },
+    {
+     "doc": "DOC-01849",
+     "title": "Supplier Onboarding Checklist #470",
+     "rerank": -3.2206,
+     "cosine": 0.3256
+    },
+    {
+     "doc": "DOC-07278",
+     "title": "Supplier Onboarding Checklist #6373",
+     "rerank": -3.2265,
+     "cosine": 0.334
+    },
+    {
+     "doc": "DOC-07242",
+     "title": "Supplier Onboarding Checklist #5736",
+     "rerank": -3.2334,
+     "cosine": 0.3138
+    },
+    {
+     "doc": "DOC-01171",
+     "title": "Supplier Onboarding Checklist #2271",
+     "rerank": -3.2356,
+     "cosine": 0.3144
+    },
+    {
+     "doc": "DOC-04067",
+     "title": "Formal notice KCL-2026-118: revised shipment quantities",
+     "rerank": -3.2389,
+     "cosine": 0.3327
+    },
+    {
+     "doc": "DOC-03747",
+     "title": "Supplier Onboarding Checklist #3956",
+     "rerank": -3.2474,
+     "cosine": 0.3249
+    },
+    {
+     "doc": "DOC-00158",
+     "title": "Supplier Onboarding Checklist #2615",
+     "rerank": -3.2523,
+     "cosine": 0.3228
+    },
+    {
+     "doc": "DOC-01356",
+     "title": "Supplier Onboarding Checklist #5570",
+     "rerank": -3.2645,
+     "cosine": 0.3218
+    },
+    {
+     "doc": "DOC-05426",
+     "title": "Supplier Onboarding Checklist #7167",
+     "rerank": -3.2745,
+     "cosine": 0.3137
+    },
+    {
+     "doc": "DOC-00697",
+     "title": "Supplier Onboarding Checklist #4035",
+     "rerank": -3.2755,
+     "cosine": 0.3154
+    },
+    {
+     "doc": "DOC-06637",
+     "title": "Supplier Onboarding Checklist #2800",
+     "rerank": -3.2838,
+     "cosine": 0.3183
+    },
+    {
+     "doc": "DOC-04173",
+     "title": "Supplier Onboarding Checklist #2128",
+     "rerank": -3.3036,
+     "cosine": 0.3258
+    },
+    {
+     "doc": "DOC-02373",
+     "title": "Supplier Onboarding Checklist #168",
+     "rerank": -3.3411,
+     "cosine": 0.3166
+    },
+    {
+     "doc": "DOC-01624",
+     "title": "Supplier Onboarding Checklist #898",
+     "rerank": -3.3435,
+     "cosine": 0.3136
+    },
+    {
+     "doc": "DOC-05297",
+     "title": "Supplier Onboarding Checklist #4115",
+     "rerank": -3.3506,
+     "cosine": 0.3176
+    },
+    {
+     "doc": "DOC-06341",
+     "title": "Supplier Onboarding Checklist #3261",
+     "rerank": -3.353,
+     "cosine": 0.3143
+    },
+    {
+     "doc": "DOC-04664",
+     "title": "Supplier Onboarding Checklist #1337",
+     "rerank": -3.3536,
+     "cosine": 0.3255
+    },
+    {
+     "doc": "DOC-05233",
+     "title": "Supplier Onboarding Checklist #2421",
+     "rerank": -3.3573,
+     "cosine": 0.3169
+    },
+    {
+     "doc": "DOC-03743",
+     "title": "Supplier Onboarding Checklist #3688",
+     "rerank": -3.3579,
+     "cosine": 0.3133
+    },
+    {
+     "doc": "DOC-05713",
+     "title": "Supplier Onboarding Checklist #2028",
+     "rerank": -3.3649,
+     "cosine": 0.314
+    },
+    {
+     "doc": "DOC-07401",
+     "title": "Supplier Onboarding Checklist #1478",
+     "rerank": -3.3676,
+     "cosine": 0.315
+    },
+    {
+     "doc": "DOC-04789",
+     "title": "Supplier Onboarding Checklist #573",
+     "rerank": -3.3696,
+     "cosine": 0.3187
+    },
+    {
+     "doc": "DOC-06935",
+     "title": "Supplier Onboarding Checklist #7715",
+     "rerank": -3.3699,
+     "cosine": 0.3198
+    },
+    {
+     "doc": "DOC-04042",
+     "title": "Supplier Onboarding Checklist #7523",
+     "rerank": -3.3708,
+     "cosine": 0.3219
+    }
+   ],
+   "noise_floor_median": -3.3036
+  },
+  "data_definitions": {
+   "query": "SOP data definitions: usable stock inventory status, firm demand, which allocation plan is current, case conversion",
+   "top": [
+    {
+     "doc": "DOC-03166",
+     "title": "SOP-114 Replenishment data definitions",
+     "rerank": -1.2903,
+     "cosine": 0.6342
+    },
+    {
+     "doc": "DOC-05188",
+     "title": "Correction KCL-2026-118-R1",
+     "rerank": -3.8983,
+     "cosine": 0.1562
+    },
+    {
+     "doc": "DOC-04917",
+     "title": "Demand Review Minutes #4544",
+     "rerank": -3.9951,
+     "cosine": 0.1485
+    },
+    {
+     "doc": "DOC-04217",
+     "title": "Demand Review Minutes #4268",
+     "rerank": -3.9954,
+     "cosine": 0.142
+    },
+    {
+     "doc": "DOC-05422",
+     "title": "Demand Review Minutes #6346",
+     "rerank": -4.0019,
+     "cosine": 0.1429
+    },
+    {
+     "doc": "DOC-06526",
+     "title": "Demand Review Minutes #6680",
+     "rerank": -4.0034,
+     "cosine": 0.1465
+    },
+    {
+     "doc": "DOC-04654",
+     "title": "Demand Review Minutes #6550",
+     "rerank": -4.0039,
+     "cosine": 0.146
+    },
+    {
+     "doc": "DOC-07862",
+     "title": "Demand Review Minutes #7639",
+     "rerank": -4.0092,
+     "cosine": 0.1426
+    },
+    {
+     "doc": "DOC-05929",
+     "title": "Demand Review Minutes #1145",
+     "rerank": -4.0112,
+     "cosine": 0.1501
+    },
+    {
+     "doc": "DOC-06556",
+     "title": "Demand Review Minutes #787",
+     "rerank": -4.0119,
+     "cosine": 0.1429
+    },
+    {
+     "doc": "DOC-02299",
+     "title": "Demand Review Minutes #2826",
+     "rerank": -4.0129,
+     "cosine": 0.1475
+    },
+    {
+     "doc": "DOC-02345",
+     "title": "Demand Review Minutes #66",
+     "rerank": -4.0129,
+     "cosine": 0.1428
+    },
+    {
+     "doc": "DOC-06095",
+     "title": "Demand Review Minutes #116",
+     "rerank": -4.0181,
+     "cosine": 0.1442
+    },
+    {
+     "doc": "DOC-04374",
+     "title": "Demand Review Minutes #7972",
+     "rerank": -4.0212,
+     "cosine": 0.1468
+    },
+    {
+     "doc": "DOC-05746",
+     "title": "Demand Review Minutes #7893",
+     "rerank": -4.0216,
+     "cosine": 0.1566
+    },
+    {
+     "doc": "DOC-01145",
+     "title": "Demand Review Minutes #3152",
+     "rerank": -4.0216,
+     "cosine": 0.1492
+    },
+    {
+     "doc": "DOC-07775",
+     "title": "Demand Review Minutes #4561",
+     "rerank": -4.0218,
+     "cosine": 0.1496
+    },
+    {
+     "doc": "DOC-05331",
+     "title": "Demand Review Minutes #431",
+     "rerank": -4.022,
+     "cosine": 0.1477
+    },
+    {
+     "doc": "DOC-02737",
+     "title": "Demand Review Minutes #7394",
+     "rerank": -4.0292,
+     "cosine": 0.1465
+    },
+    {
+     "doc": "DOC-01805",
+     "title": "Demand Review Minutes #2252",
+     "rerank": -4.0313,
+     "cosine": 0.1467
+    },
+    {
+     "doc": "DOC-06938",
+     "title": "Demand Review Minutes #7056",
+     "rerank": -4.0314,
+     "cosine": 0.1453
+    },
+    {
+     "doc": "DOC-06571",
+     "title": "Demand Review Minutes #7910",
+     "rerank": -4.0315,
+     "cosine": 0.1544
+    },
+    {
+     "doc": "DOC-01663",
+     "title": "Demand Review Minutes #7247",
+     "rerank": -4.032,
+     "cosine": 0.1427
+    },
+    {
+     "doc": "DOC-07447",
+     "title": "Demand Review Minutes #2879",
+     "rerank": -4.032,
+     "cosine": 0.1521
+    },
+    {
+     "doc": "DOC-03436",
+     "title": "Demand Review Minutes #2648",
+     "rerank": -4.0327,
+     "cosine": 0.1507
+    }
+   ],
+   "noise_floor_median": -4.0181
+  },
+  "contract_priority": {
+   "query": "customer contract amendment giving priority allocation or service level during shortage",
+   "top": [
+    {
+     "doc": "DOC-04408",
+     "title": "Amendment: service terms for Keystone Foods 1151",
+     "rerank": -2.298,
+     "cosine": 0.4082
+    },
+    {
+     "doc": "DOC-06192",
+     "title": "Amendment: service terms for Lumen Foods 3683",
+     "rerank": -2.3066,
+     "cosine": 0.4241
+    },
+    {
+     "doc": "DOC-07223",
+     "title": "Amendment: service terms for Juniper Labs 4866",
+     "rerank": -2.3081,
+     "cosine": 0.417
+    },
+    {
+     "doc": "DOC-05282",
+     "title": "Amendment: service terms for Birch Foods 5694",
+     "rerank": -2.6792,
+     "cosine": 0.3893
+    },
+    {
+     "doc": "DOC-02499",
+     "title": "Re: next week volumes",
+     "rerank": -3.4687,
+     "cosine": 0.1661
+    },
+    {
+     "doc": "DOC-05188",
+     "title": "Correction KCL-2026-118-R1",
+     "rerank": -3.5918,
+     "cosine": 0.1872
+    },
+    {
+     "doc": "DOC-04067",
+     "title": "Formal notice KCL-2026-118: revised shipment quantities",
+     "rerank": -3.6037,
+     "cosine": 0.1853
+    },
+    {
+     "doc": "DOC-03166",
+     "title": "SOP-114 Replenishment data definitions",
+     "rerank": -3.8267,
+     "cosine": 0.1268
+    },
+    {
+     "doc": "DOC-01792",
+     "title": "Packaging Spec Change #3370",
+     "rerank": -3.8716,
+     "cosine": 0.1194
+    },
+    {
+     "doc": "DOC-01782",
+     "title": "Packaging Spec Change #2345",
+     "rerank": -3.9135,
+     "cosine": 0.1201
+    },
+    {
+     "doc": "DOC-04684",
+     "title": "Packaging Spec Change #7679",
+     "rerank": -3.9216,
+     "cosine": 0.1238
+    },
+    {
+     "doc": "DOC-06008",
+     "title": "Packaging Spec Change #6198",
+     "rerank": -3.9223,
+     "cosine": 0.1137
+    },
+    {
+     "doc": "DOC-00435",
+     "title": "Packaging Spec Change #4677",
+     "rerank": -3.9232,
+     "cosine": 0.1128
+    },
+    {
+     "doc": "DOC-05181",
+     "title": "Packaging Spec Change #3136",
+     "rerank": -3.9285,
+     "cosine": 0.1149
+    },
+    {
+     "doc": "DOC-04284",
+     "title": "Packaging Spec Change #5629",
+     "rerank": -3.9285,
+     "cosine": 0.1162
+    },
+    {
+     "doc": "DOC-03856",
+     "title": "Packaging Spec Change #336",
+     "rerank": -3.9413,
+     "cosine": 0.1231
+    },
+    {
+     "doc": "DOC-00673",
+     "title": "Packaging Spec Change #959",
+     "rerank": -3.949,
+     "cosine": 0.1227
+    },
+    {
+     "doc": "DOC-07650",
+     "title": "Packaging Spec Change #1092",
+     "rerank": -3.9526,
+     "cosine": 0.1135
+    },
+    {
+     "doc": "DOC-07000",
+     "title": "Packaging Spec Change #1120",
+     "rerank": -3.9571,
+     "cosine": 0.1184
+    },
+    {
+     "doc": "DOC-06432",
+     "title": "Packaging Spec Change #2275",
+     "rerank": -3.9628,
+     "cosine": 0.117
+    },
+    {
+     "doc": "DOC-06886",
+     "title": "Packaging Spec Change #4323",
+     "rerank": -3.9659,
+     "cosine": 0.1215
+    },
+    {
+     "doc": "DOC-06301",
+     "title": "Packaging Spec Change #3265",
+     "rerank": -3.9785,
+     "cosine": 0.1246
+    },
+    {
+     "doc": "DOC-05356",
+     "title": "Packaging Spec Change #1097",
+     "rerank": -3.9843,
+     "cosine": 0.1132
+    },
+    {
+     "doc": "DOC-06729",
+     "title": "Packaging Spec Change #4257",
+     "rerank": -4.0069,
+     "cosine": 0.1356
+    },
+    {
+     "doc": "DOC-06913",
+     "title": "Packaging Spec Change #4944",
+     "rerank": -4.0087,
+     "cosine": 0.1199
+    }
+   ],
+   "noise_floor_median": -3.9232
+  },
+  "expedite_quote": {
+   "query": "expedite quotation for air freight units, price per unit, validity date, capacity",
+   "top": [
+    {
+     "doc": "DOC-00658",
+     "title": "Expedite quotation for drive units",
+     "rerank": -2.545,
+     "cosine": 0.5305
+    },
+    {
+     "doc": "DOC-06981",
+     "title": "Expedite quotation for frame units",
+     "rerank": -2.6689,
+     "cosine": 0.5052
+    },
+    {
+     "doc": "DOC-07726",
+     "title": "Expedite quotation for sensor units",
+     "rerank": -2.6893,
+     "cosine": 0.5071
+    },
+    {
+     "doc": "DOC-05188",
+     "title": "Correction KCL-2026-118-R1",
+     "rerank": -3.6651,
+     "cosine": 0.2985
+    },
+    {
+     "doc": "DOC-04067",
+     "title": "Formal notice KCL-2026-118: revised shipment quantities",
+     "rerank": -3.7135,
+     "cosine": 0.2531
+    },
+    {
+     "doc": "DOC-06124",
+     "title": "Carrier Scorecard #7221",
+     "rerank": -3.845,
+     "cosine": 0.172
+    },
+    {
+     "doc": "DOC-01469",
+     "title": "Carrier Scorecard #893",
+     "rerank": -3.8508,
+     "cosine": 0.1718
+    },
+    {
+     "doc": "DOC-01649",
+     "title": "Carrier Scorecard #152",
+     "rerank": -3.8715,
+     "cosine": 0.1678
+    },
+    {
+     "doc": "DOC-02301",
+     "title": "Carrier Scorecard #1662",
+     "rerank": -3.8755,
+     "cosine": 0.1714
+    },
+    {
+     "doc": "DOC-07765",
+     "title": "Carrier Scorecard #7393",
+     "rerank": -3.876,
+     "cosine": 0.1691
+    },
+    {
+     "doc": "DOC-04191",
+     "title": "Carrier Scorecard #2265",
+     "rerank": -3.8776,
+     "cosine": 0.1659
+    },
+    {
+     "doc": "DOC-00753",
+     "title": "Fuel surcharge update",
+     "rerank": -3.8781,
+     "cosine": 0.2186
+    },
+    {
+     "doc": "DOC-02536",
+     "title": "Carrier Scorecard #7939",
+     "rerank": -3.8783,
+     "cosine": 0.1777
+    },
+    {
+     "doc": "DOC-02093",
+     "title": "Carrier Scorecard #1462",
+     "rerank": -3.8804,
+     "cosine": 0.1781
+    },
+    {
+     "doc": "DOC-00366",
+     "title": "Carrier Scorecard #7401",
+     "rerank": -3.8814,
+     "cosine": 0.1702
+    },
+    {
+     "doc": "DOC-00096",
+     "title": "Carrier Scorecard #4987",
+     "rerank": -3.8871,
+     "cosine": 0.1715
+    },
+    {
+     "doc": "DOC-00291",
+     "title": "Carrier Scorecard #1755",
+     "rerank": -3.8874,
+     "cosine": 0.1647
+    },
+    {
+     "doc": "DOC-02382",
+     "title": "Carrier Scorecard #1579",
+     "rerank": -3.8876,
+     "cosine": 0.1671
+    },
+    {
+     "doc": "DOC-00322",
+     "title": "Carrier Scorecard #4477",
+     "rerank": -3.8921,
+     "cosine": 0.1707
+    },
+    {
+     "doc": "DOC-07733",
+     "title": "Carrier Scorecard #5193",
+     "rerank": -3.8948,
+     "cosine": 0.1647
+    },
+    {
+     "doc": "DOC-00858",
+     "title": "Carrier Scorecard #1588",
+     "rerank": -3.8966,
+     "cosine": 0.1811
+    },
+    {
+     "doc": "DOC-00097",
+     "title": "Carrier Scorecard #5818",
+     "rerank": -3.8982,
+     "cosine": 0.1729
+    },
+    {
+     "doc": "DOC-06491",
+     "title": "Carrier Scorecard #4845",
+     "rerank": -3.8983,
+     "cosine": 0.1727
+    },
+    {
+     "doc": "DOC-01967",
+     "title": "Carrier Scorecard #50",
+     "rerank": -3.9003,
+     "cosine": 0.1675
+    },
+    {
+     "doc": "DOC-01302",
+     "title": "Carrier Scorecard #6544",
+     "rerank": -3.9037,
+     "cosine": 0.1778
+    }
+   ],
+   "noise_floor_median": -3.8783
+  },
+  "carrier_rates": {
+   "query": "carrier fuel surcharge or freight rate update affecting expedite cost",
+   "top": [
+    {
+     "doc": "DOC-00753",
+     "title": "Fuel surcharge update",
+     "rerank": -2.6834,
+     "cosine": 0.5513
+    },
+    {
+     "doc": "DOC-06981",
+     "title": "Expedite quotation for frame units",
+     "rerank": -3.2182,
+     "cosine": 0.2605
+    },
+    {
+     "doc": "DOC-00658",
+     "title": "Expedite quotation for drive units",
+     "rerank": -3.2222,
+     "cosine": 0.2781
+    },
+    {
+     "doc": "DOC-07726",
+     "title": "Expedite quotation for sensor units",
+     "rerank": -3.2908,
+     "cosine": 0.2606
+    },
+    {
+     "doc": "DOC-00173",
+     "title": "Carrier Scorecard #662",
+     "rerank": -3.3511,
+     "cosine": 0.2391
+    },
+    {
+     "doc": "DOC-00858",
+     "title": "Carrier Scorecard #1588",
+     "rerank": -3.3613,
+     "cosine": 0.2488
+    },
+    {
+     "doc": "DOC-02093",
+     "title": "Carrier Scorecard #1462",
+     "rerank": -3.3617,
+     "cosine": 0.2443
+    },
+    {
+     "doc": "DOC-03844",
+     "title": "Carrier Scorecard #2573",
+     "rerank": -3.3681,
+     "cosine": 0.2307
+    },
+    {
+     "doc": "DOC-03631",
+     "title": "Carrier Scorecard #4147",
+     "rerank": -3.3688,
+     "cosine": 0.2341
+    },
+    {
+     "doc": "DOC-06122",
+     "title": "Carrier Scorecard #1517",
+     "rerank": -3.3705,
+     "cosine": 0.2418
+    },
+    {
+     "doc": "DOC-00096",
+     "title": "Carrier Scorecard #4987",
+     "rerank": -3.3713,
+     "cosine": 0.2651
+    },
+    {
+     "doc": "DOC-02556",
+     "title": "Carrier Scorecard #2853",
+     "rerank": -3.373,
+     "cosine": 0.2339
+    },
+    {
+     "doc": "DOC-03869",
+     "title": "Carrier Scorecard #1592",
+     "rerank": -3.3752,
+     "cosine": 0.2289
+    },
+    {
+     "doc": "DOC-04741",
+     "title": "Carrier Scorecard #3850",
+     "rerank": -3.3815,
+     "cosine": 0.2335
+    },
+    {
+     "doc": "DOC-04128",
+     "title": "Carrier Scorecard #689",
+     "rerank": -3.3872,
+     "cosine": 0.2383
+    },
+    {
+     "doc": "DOC-01962",
+     "title": "Carrier Scorecard #345",
+     "rerank": -3.3885,
+     "cosine": 0.2323
+    },
+    {
+     "doc": "DOC-00097",
+     "title": "Carrier Scorecard #5818",
+     "rerank": -3.3902,
+     "cosine": 0.2466
+    },
+    {
+     "doc": "DOC-01469",
+     "title": "Carrier Scorecard #893",
+     "rerank": -3.3925,
+     "cosine": 0.2309
+    },
+    {
+     "doc": "DOC-01013",
+     "title": "Carrier Scorecard #5545",
+     "rerank": -3.3976,
+     "cosine": 0.2285
+    },
+    {
+     "doc": "DOC-02382",
+     "title": "Carrier Scorecard #1579",
+     "rerank": -3.4054,
+     "cosine": 0.2304
+    },
+    {
+     "doc": "DOC-05409",
+     "title": "Carrier Scorecard #23",
+     "rerank": -3.4069,
+     "cosine": 0.246
+    },
+    {
+     "doc": "DOC-01649",
+     "title": "Carrier Scorecard #152",
+     "rerank": -3.4093,
+     "cosine": 0.2376
+    },
+    {
+     "doc": "DOC-00657",
+     "title": "Carrier Scorecard #7833",
+     "rerank": -3.4138,
+     "cosine": 0.2418
+    },
+    {
+     "doc": "DOC-03196",
+     "title": "Carrier Scorecard #927",
+     "rerank": -3.415,
+     "cosine": 0.2481
+    },
+    {
+     "doc": "DOC-03538",
+     "title": "Carrier Scorecard #3481",
+     "rerank": -3.4158,
+     "cosine": 0.2407
+    }
+   ],
+   "noise_floor_median": -3.3752
+  },
+  "allocation_policy": {
+   "query": "allocation rules policy for sharing constrained supply across sites during a shortage",
+   "top": [
+    {
+     "doc": "DOC-02499",
+     "title": "Re: next week volumes",
+     "rerank": -3.2269,
+     "cosine": 0.1384
+    },
+    {
+     "doc": "DOC-03166",
+     "title": "SOP-114 Replenishment data definitions",
+     "rerank": -3.2725,
+     "cosine": 0.2117
+    },
+    {
+     "doc": "DOC-05188",
+     "title": "Correction KCL-2026-118-R1",
+     "rerank": -3.364,
+     "cosine": 0.1807
+    },
+    {
+     "doc": "DOC-04067",
+     "title": "Formal notice KCL-2026-118: revised shipment quantities",
+     "rerank": -3.4318,
+     "cosine": 0.1785
+    },
+    {
+     "doc": "DOC-07474",
+     "title": "Demand Review Minutes #1879",
+     "rerank": -3.5349,
+     "cosine": 0.1175
+    },
+    {
+     "doc": "DOC-02875",
+     "title": "Demand Review Minutes #4376",
+     "rerank": -3.5425,
+     "cosine": 0.0998
+    },
+    {
+     "doc": "DOC-00469",
+     "title": "Demand Review Minutes #5574",
+     "rerank": -3.5832,
+     "cosine": 0.1079
+    },
+    {
+     "doc": "DOC-04183",
+     "title": "Demand Review Minutes #5286",
+     "rerank": -3.5866,
+     "cosine": 0.0982
+    },
+    {
+     "doc": "DOC-02140",
+     "title": "Demand Review Minutes #2821",
+     "rerank": -3.6152,
+     "cosine": 0.113
+    },
+    {
+     "doc": "DOC-07447",
+     "title": "Demand Review Minutes #2879",
+     "rerank": -3.623,
+     "cosine": 0.1121
+    },
+    {
+     "doc": "DOC-02670",
+     "title": "Returns Policy Reminder #7223",
+     "rerank": -3.632,
+     "cosine": 0.1112
+    },
+    {
+     "doc": "DOC-02345",
+     "title": "Demand Review Minutes #66",
+     "rerank": -3.6339,
+     "cosine": 0.1225
+    },
+    {
+     "doc": "DOC-01278",
+     "title": "Demand Review Minutes #2512",
+     "rerank": -3.6346,
+     "cosine": 0.1
+    },
+    {
+     "doc": "DOC-00033",
+     "title": "Returns Policy Reminder #4899",
+     "rerank": -3.6415,
+     "cosine": 0.1036
+    },
+    {
+     "doc": "DOC-04766",
+     "title": "Demand Review Minutes #483",
+     "rerank": -3.6426,
+     "cosine": 0.0975
+    },
+    {
+     "doc": "DOC-06010",
+     "title": "Demand Review Minutes #4649",
+     "rerank": -3.6593,
+     "cosine": 0.1157
+    },
+    {
+     "doc": "DOC-00969",
+     "title": "Demand Review Minutes #986",
+     "rerank": -3.6663,
+     "cosine": 0.1036
+    },
+    {
+     "doc": "DOC-07977",
+     "title": "Holiday Staffing Plan #1880",
+     "rerank": -3.6665,
+     "cosine": 0.0973
+    },
+    {
+     "doc": "DOC-03490",
+     "title": "Returns Policy Reminder #3883",
+     "rerank": -3.6704,
+     "cosine": 0.1061
+    },
+    {
+     "doc": "DOC-06933",
+     "title": "Quarterly Business Review Notes #3520",
+     "rerank": -3.672,
+     "cosine": 0.0977
+    },
+    {
+     "doc": "DOC-03645",
+     "title": "Returns Policy Reminder #3213",
+     "rerank": -3.6767,
+     "cosine": 0.1003
+    },
+    {
+     "doc": "DOC-03095",
+     "title": "Returns Policy Reminder #1978",
+     "rerank": -3.6789,
+     "cosine": 0.1073
+    },
+    {
+     "doc": "DOC-01437",
+     "title": "Returns Policy Reminder #7521",
+     "rerank": -3.6815,
+     "cosine": 0.1178
+    },
+    {
+     "doc": "DOC-07276",
+     "title": "Quarterly Business Review Notes #7325",
+     "rerank": -3.689,
+     "cosine": 0.1015
+    },
+    {
+     "doc": "DOC-06288",
+     "title": "Returns Policy Reminder #722",
+     "rerank": -3.6895,
+     "cosine": 0.1179
+    }
+   ],
+   "noise_floor_median": -3.6346
+  }
+ }
+}

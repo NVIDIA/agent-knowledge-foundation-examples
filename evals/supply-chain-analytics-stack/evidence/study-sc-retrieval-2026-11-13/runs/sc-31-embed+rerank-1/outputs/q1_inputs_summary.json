@@ -1,0 +1,242 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "arrive_by": "2026-11-01",
+  "documents_relied_on": {
+    "DOC-07120": {
+      "title": "SOP-114 Replenishment data definitions",
+      "from": "Planning Excellence",
+      "date": "2026-04-09",
+      "role": "definitions (SOP-114): usable stock, firm demand, current plan, ASN vs notice authority"
+    },
+    "DOC-05691": {
+      "title": "Formal notice KCL-2026-118: revised shipment quantities",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-24",
+      "role": "binding formal supplier notice, 13,500 ASN revisions"
+    },
+    "DOC-01483": {
+      "title": "Correction KCL-2026-118-R1",
+      "from": "Kestrel Components Ltd - Supply Planning",
+      "date": "2026-10-25",
+      "role": "later correction (supersedes notice for 750 HUB-CE-18 ASNs)"
+    },
+    "DOC-04076": {
+      "title": "Re: next week volumes",
+      "from": "j.ortiz@kestrel-components.example",
+      "date": "2026-10-22",
+      "role": "informal heads-up email; superseded by formal notice, not used for quantities"
+    },
+    "DOC-03093": {
+      "title": "Fuel surcharge update",
+      "from": "Kestral Logistics",
+      "date": "2026-10-23",
+      "role": "carrier (Kestral Logistics) surcharge, not supplier Kestrel; no quantity impact"
+    }
+  },
+  "checks": {
+    "notice_rows": 13500,
+    "correction_rows": 750,
+    "notice_key_mismatch": 0,
+    "notice_old_qty_mismatch": 0,
+    "notice_asn_not_in_table": 0,
+    "correction_asn_not_in_notice": 0,
+    "notice_supplier_ids": [
+      1
+    ],
+    "inv_rows": 465002,
+    "inv_snap_dates": [
+      "2026-10-26"
+    ],
+    "inv_status_counts": {
+      "10": 300113,
+      "20": 74798,
+      "40": 60003,
+      "30": 30088
+    },
+    "inv_uom_counts": {
+      "EA": 309356,
+      "CS": 155646
+    },
+    "inv_unmapped_loc": 0,
+    "inv_unmapped_item": 0,
+    "inv_negative_qty": 0,
+    "non_usable_units_by_status_ea": {
+      "20": 2351052,
+      "30": 945514,
+      "40": 1886377
+    },
+    "usable_units_ea": 17579901,
+    "usable_units_if_cases_misread_as_each": 12552258,
+    "so_line_orphans": 0,
+    "so_units_by_status_type": {
+      "C/INT": 43956,
+      "C/STD": 177289,
+      "P/INT": 137575,
+      "P/STD": 520696,
+      "R/INT": 274389,
+      "R/STD": 1081339
+    },
+    "firm_lines": 11550,
+    "firm_units": 493723,
+    "firm_past_due_lines(req_dt<as_of)": 3163,
+    "excluded_units": {
+      "tentative_P": 303648,
+      "cancelled_C": 99000,
+      "internal_INT_R": 123622,
+      "R_STD_after_need_by": 587616
+    },
+    "amended_accounts_firm_due_units": {
+      "3254": 0,
+      "2672": 0,
+      "3910": 69
+    },
+    "not_yet_effective_accounts_firm_due_units": {
+      "3322": 170
+    }
+  },
+  "stock_usable_units": 17579901,
+  "firm_due_units": 493723,
+  "firm_due_priority_units": 48689,
+  "net_need_units(firm minus stock, per site-item, floor 0)": 116787,
+  "supply_in_time": {
+    "asn_record_units": 13786687,
+    "expected_units_after_notices": 10621733,
+    "asn_count": 30902,
+    "asn_after_arrive_by_excluded": 21034,
+    "excluded_late_units": 6812511
+  },
+  "kestrel_in_time": {
+    "asn_count": 15531,
+    "asn_units": 8815989,
+    "expected_units": 5651035,
+    "revised_asns": 13500,
+    "unrevised_asns(hubs 19-30, no notice line)": 2031,
+    "by_source": {
+      "ASN record": {
+        "n": 2031,
+        "asn": 673316,
+        "expected": 673316
+      },
+      "KCL-2026-118 (DOC-05691)": {
+        "n": 12750,
+        "asn": 7682095,
+        "expected": 4609254
+      },
+      "KCL-2026-118-R1 (DOC-01483)": {
+        "n": 750,
+        "asn": 460578,
+        "expected": 368465
+      }
+    }
+  },
+  "supply_by_family": {
+    "CABLE": {
+      "asn": 814507,
+      "expected": 814507
+    },
+    "CTRL": {
+      "asn": 841316,
+      "expected": 841316
+    },
+    "DRIVE": {
+      "asn": 808342,
+      "expected": 808342
+    },
+    "FRAME": {
+      "asn": 4424573,
+      "expected": 2836719
+    },
+    "HUB": {
+      "asn": 821986,
+      "expected": 821986
+    },
+    "MOUNT": {
+      "asn": 849265,
+      "expected": 849265
+    },
+    "PANEL": {
+      "asn": 835282,
+      "expected": 835282
+    },
+    "SENSOR": {
+      "asn": 4391416,
+      "expected": 2814316
+    }
+  },
+  "expedite_quotes": [
+    {
+      "doc": "DOC-00109",
+      "supplier": "Delta Industries 3",
+      "quote_date": "2026-10-22",
+      "family_cd": "SENSOR",
+      "units": 548,
+      "usd_per_unit": 18,
+      "valid_until": "2026-10-25",
+      "valid_as_of": false,
+      "supplier_in_master": true
+    },
+    {
+      "doc": "DOC-02556",
+      "supplier": "Cobalt Supply 2",
+      "quote_date": "2026-10-19",
+      "family_cd": "FRAME",
+      "units": 344,
+      "usd_per_unit": 18,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "supplier_in_master": true
+    },
+    {
+      "doc": "DOC-05578",
+      "supplier": "Ember Supply 4",
+      "quote_date": "2026-10-23",
+      "family_cd": "DRIVE",
+      "units": 749,
+      "usd_per_unit": 31,
+      "valid_until": "2026-11-05",
+      "valid_as_of": true,
+      "supplier_in_master": true
+    }
+  ],
+  "priority_amendments": [
+    {
+      "doc": "DOC-03383",
+      "cust_nm": "Apex Retail 3254",
+      "signed": "2026-09-18",
+      "effective": "2026-10-24",
+      "applies_by_need_by": true,
+      "cust_id": 3254,
+      "master_tier_cd": "STD"
+    },
+    {
+      "doc": "DOC-03824",
+      "cust_nm": "Cobalt Retail 2672",
+      "signed": "2026-10-02",
+      "effective": "2026-10-24",
+      "applies_by_need_by": true,
+      "cust_id": 2672,
+      "master_tier_cd": "P2"
+    },
+    {
+      "doc": "DOC-07345",
+      "cust_nm": "Keystone Labs 3910",
+      "signed": "2026-09-22",
+      "effective": "2026-10-24",
+      "applies_by_need_by": true,
+      "cust_id": 3910,
+      "master_tier_cd": "STD"
+    },
+    {
+      "doc": "DOC-06057",
+      "cust_nm": "Harbor Retail 3322",
+      "signed": "2026-10-23",
+      "effective": "2026-12-02",
+      "applies_by_need_by": false,
+      "cust_id": 3322,
+      "master_tier_cd": "STD"
+    }
+  ],
+  "priority_customers_total": 597
+}

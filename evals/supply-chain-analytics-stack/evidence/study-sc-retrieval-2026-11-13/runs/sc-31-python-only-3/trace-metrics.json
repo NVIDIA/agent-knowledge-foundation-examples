@@ -1,0 +1,62 @@
+{
+ "analysis": {
+  "turns": 1,
+  "wall_clock_s": 924.467,
+  "assistant_messages": 54,
+  "tool_calls": 60,
+  "tool_errors": 1,
+  "tool_s": 201.016,
+  "cost_usd": 2.106,
+  "retries": 8,
+  "rate_limited": 8,
+  "retry_wait_s": 28.0,
+  "tokens": {
+   "input": 94,
+   "output": 74523,
+   "cacheRead": 4445008,
+   "cacheWrite": 168140,
+   "total": 4687765
+  },
+  "per_turn": [
+   {
+    "file": "sc-31-python-only-3-turn1.jsonl",
+    "wall_clock_s": 924.467,
+    "tool_calls": 60,
+    "tokens": 4687765
+   }
+  ]
+ },
+ "total": {
+  "turns": 2,
+  "wall_clock_s": 950.275,
+  "assistant_messages": 58,
+  "tool_calls": 64,
+  "tool_errors": 1,
+  "tool_s": 201.665,
+  "cost_usd": 2.253,
+  "retries": 8,
+  "rate_limited": 8,
+  "retry_wait_s": 28.0,
+  "tokens": {
+   "input": 104,
+   "output": 77120,
+   "cacheRead": 5129579,
+   "cacheWrite": 174288,
+   "total": 5381091
+  },
+  "per_turn": [
+   {
+    "file": "sc-31-python-only-3-turn1.jsonl",
+    "wall_clock_s": 924.467,
+    "tool_calls": 60,
+    "tokens": 4687765
+   },
+   {
+    "file": "sc-31-python-only-3-turn2.jsonl",
+    "wall_clock_s": 25.808,
+    "tool_calls": 4,
+    "tokens": 693326
+   }
+  ]
+ }
+}

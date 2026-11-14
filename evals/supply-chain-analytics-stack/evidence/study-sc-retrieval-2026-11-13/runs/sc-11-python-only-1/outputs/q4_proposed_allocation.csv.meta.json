@@ -1,0 +1,7 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "rows": 86007,
+  "units": 10177502,
+  "supply_basis": "ASN arriving <=2026-11-01, Kestrel qty per KCL-2026-118 (DOC-07593) and HUB-CE-18 per KCL-2026-118-R1 (DOC-07361)",
+  "status": "PROPOSED_FOR_REVIEW"
+}

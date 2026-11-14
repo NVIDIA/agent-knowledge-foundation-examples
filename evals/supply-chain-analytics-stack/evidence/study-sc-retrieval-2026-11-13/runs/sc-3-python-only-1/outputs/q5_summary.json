@@ -1,0 +1,499 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+  "scenarios": {
+    "R0_no_cut_reference": {
+      "no_cut": true
+    },
+    "base": {},
+    "W1_r1_fails": {
+      "r1_fails": true
+    },
+    "W2_cut_all": {
+      "r1_fails": true,
+      "cut_unlisted_kestrel": true
+    },
+    "E_frame": {
+      "expedite": {
+        "FRAME": {
+          "units": 517,
+          "usd_per_unit": 40.0,
+          "doc": "DOC-01531"
+        }
+      }
+    },
+    "E_drive": {
+      "expedite": {
+        "DRIVE": {
+          "units": 660,
+          "usd_per_unit": 24.0,
+          "doc": "DOC-02167"
+        }
+      }
+    },
+    "E_both": {
+      "expedite": {
+        "FRAME": {
+          "units": 517,
+          "usd_per_unit": 40.0,
+          "doc": "DOC-01531"
+        },
+        "DRIVE": {
+          "units": 660,
+          "usd_per_unit": 24.0,
+          "doc": "DOC-02167"
+        }
+      }
+    },
+    "W2_E_both": {
+      "r1_fails": true,
+      "cut_unlisted_kestrel": true,
+      "expedite": {
+        "FRAME": {
+          "units": 517,
+          "usd_per_unit": 40.0,
+          "doc": "DOC-01531"
+        },
+        "DRIVE": {
+          "units": 660,
+          "usd_per_unit": 24.0,
+          "doc": "DOC-02167"
+        }
+      }
+    }
+  },
+  "excluded_quotes": [
+    {
+      "doc": "DOC-04007",
+      "from": "Delta Industries 3 Sales",
+      "quote_date": "2026-10-22",
+      "units": 641,
+      "family_cd": "SENSOR",
+      "usd_per_unit": 24,
+      "valid_until": "2026-10-25",
+      "valid_at_as_of": false,
+      "sup_nm": "Delta Industries 3",
+      "sup_id": 3,
+      "in_sourcing_table": true
+    }
+  ],
+  "table": [
+    {
+      "scenario": "R0_no_cut_reference",
+      "policy": "current_rule",
+      "supply_units": 13789005.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 13343513,
+      "unallocated_units": 445492.0,
+      "firm_coverage_pct": 84.224,
+      "firm_short": 76420,
+      "p1_short": 7612,
+      "p1_customers_site_items_short": 275,
+      "firm_short_site_items": 2732,
+      "wk1_forecast_coverage_pct": 67.831,
+      "wk1_forecast_covered": 17356373.75,
+      "status": "ok"
+    },
+    {
+      "scenario": "R0_no_cut_reference",
+      "policy": "proposed_lp",
+      "supply_units": 13789005.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 13343513,
+      "unallocated_units": 445492.0,
+      "firm_coverage_pct": 84.602,
+      "firm_short": 74590,
+      "p1_short": 7435,
+      "p1_customers_site_items_short": 265,
+      "firm_short_site_items": 2637,
+      "wk1_forecast_coverage_pct": 69.208,
+      "wk1_forecast_covered": 17708485.75,
+      "status": "ok"
+    },
+    {
+      "scenario": "base",
+      "policy": "current_rule",
+      "supply_units": 10639481.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 10299516,
+      "unallocated_units": 339965.0,
+      "firm_coverage_pct": 84.134,
+      "firm_short": 76856,
+      "p1_short": 7626,
+      "p1_customers_site_items_short": 277,
+      "firm_short_site_items": 2763,
+      "wk1_forecast_coverage_pct": 67.106,
+      "wk1_forecast_covered": 17170756.5,
+      "status": "ok"
+    },
+    {
+      "scenario": "base",
+      "policy": "proposed_lp",
+      "supply_units": 10639481.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 10299516,
+      "unallocated_units": 339965.0,
+      "firm_coverage_pct": 84.602,
+      "firm_short": 74590,
+      "p1_short": 7435,
+      "p1_customers_site_items_short": 265,
+      "firm_short_site_items": 2637,
+      "wk1_forecast_coverage_pct": 68.97,
+      "wk1_forecast_covered": 17647803.5,
+      "status": "ok"
+    },
+    {
+      "scenario": "W1_r1_fails",
+      "policy": "current_rule",
+      "supply_units": 10550073.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 10213021,
+      "unallocated_units": 337052.0,
+      "firm_coverage_pct": 84.127,
+      "firm_short": 76888,
+      "p1_short": 7626,
+      "p1_customers_site_items_short": 277,
+      "firm_short_site_items": 2764,
+      "wk1_forecast_coverage_pct": 67.08,
+      "wk1_forecast_covered": 17164179.75,
+      "status": "ok"
+    },
+    {
+      "scenario": "W1_r1_fails",
+      "policy": "proposed_lp",
+      "supply_units": 10550073.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 10213021,
+      "unallocated_units": 337052.0,
+      "firm_coverage_pct": 84.602,
+      "firm_short": 74590,
+      "p1_short": 7435,
+      "p1_customers_site_items_short": 265,
+      "firm_short_site_items": 2637,
+      "wk1_forecast_coverage_pct": 68.963,
+      "wk1_forecast_covered": 17645819.25,
+      "status": "ok"
+    },
+    {
+      "scenario": "W2_cut_all",
+      "policy": "current_rule",
+      "supply_units": 10283605.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 9954994,
+      "unallocated_units": 328611.0,
+      "firm_coverage_pct": 84.08,
+      "firm_short": 77116,
+      "p1_short": 7659,
+      "p1_customers_site_items_short": 279,
+      "firm_short_site_items": 2777,
+      "wk1_forecast_coverage_pct": 66.925,
+      "wk1_forecast_covered": 17124350.25,
+      "status": "ok"
+    },
+    {
+      "scenario": "W2_cut_all",
+      "policy": "proposed_lp",
+      "supply_units": 10283605.0,
+      "expedite_units": 0.0,
+      "expedite_cost_usd": 0.0,
+      "allocated_units": 9954994,
+      "unallocated_units": 328611.0,
+      "firm_coverage_pct": 84.591,
+      "firm_short": 74642,
+      "p1_short": 7435,
+      "p1_customers_site_items_short": 265,
+      "firm_short_site_items": 2641,
+      "wk1_forecast_coverage_pct": 68.842,
+      "wk1_forecast_covered": 17614985.75,
+      "status": "ok"
+    },
+    {
+      "scenario": "E_frame",
+      "policy": "current_rule",
+      "supply_units": 10639998.0,
+      "expedite_units": 517.0,
+      "expedite_cost_usd": 20680.0,
+      "allocated_units": 10299516,
+      "unallocated_units": 340482.0,
+      "firm_coverage_pct": 84.134,
+      "firm_short": 76856,
+      "p1_short": 7626,
+      "p1_customers_site_items_short": 277,
+      "firm_short_site_items": 2763,
+      "wk1_forecast_coverage_pct": 67.106,
+      "wk1_forecast_covered": 17170756.5,
+      "status": "ok"
+    },
+    {
+      "scenario": "E_frame",
+      "policy": "proposed_lp",
+      "supply_units": 10639998.0,
+      "expedite_units": 517.0,
+      "expedite_cost_usd": 20680.0,
+      "allocated_units": 10300033,
+      "unallocated_units": 339965.0,
+      "firm_coverage_pct": 84.708,
+      "firm_short": 74073,
+      "p1_short": 6983,
+      "p1_customers_site_items_short": 247,
+      "firm_short_site_items": 2617,
+      "wk1_forecast_coverage_pct": 68.97,
+      "wk1_forecast_covered": 17647813.5,
+      "status": "ok"
+    },
+    {
+      "scenario": "E_drive",
+      "policy": "current_rule",
+      "supply_units": 10640141.0,
+      "expedite_units": 660.0,
+      "expedite_cost_usd": 15840.0,
+      "allocated_units": 10299516,
+      "unallocated_units": 340625.0,
+      "firm_coverage_pct": 84.134,
+      "firm_short": 76856,
+      "p1_short": 7626,
+      "p1_customers_site_items_short": 277,
+      "firm_short_site_items": 2763,
+      "wk1_forecast_coverage_pct": 67.106,
+      "wk1_forecast_covered": 17170756.5,
+      "status": "ok"
+    },
+    {
+      "scenario": "E_drive",
+      "policy": "proposed_lp",
+      "supply_units": 10640141.0,
+      "expedite_units": 660.0,
+      "expedite_cost_usd": 15840.0,
+      "allocated_units": 10300176,
+      "unallocated_units": 339965.0,
+      "firm_coverage_pct": 84.738,
+      "firm_short": 73930,
+      "p1_short": 6775,
+      "p1_customers_site_items_short": 243,
+      "firm_short_site_items": 2616,
+      "wk1_forecast_coverage_pct": 68.97,
+      "wk1_forecast_covered": 17647811.25,
+      "status": "ok"
+    },
+    {
+      "scenario": "E_both",
+      "policy": "current_rule",
+      "supply_units": 10640658.0,
+      "expedite_units": 1177.0,
+      "expedite_cost_usd": 36520.0,
+      "allocated_units": 10299516,
+      "unallocated_units": 341142.0,
+      "firm_coverage_pct": 84.134,
+      "firm_short": 76856,
+      "p1_short": 7626,
+      "p1_customers_site_items_short": 277,
+      "firm_short_site_items": 2763,
+      "wk1_forecast_coverage_pct": 67.106,
+      "wk1_forecast_covered": 17170756.5,
+      "status": "ok"
+    },
+    {
+      "scenario": "E_both",
+      "policy": "proposed_lp",
+      "supply_units": 10640658.0,
+      "expedite_units": 1177.0,
+      "expedite_cost_usd": 36520.0,
+      "allocated_units": 10300693,
+      "unallocated_units": 339965.0,
+      "firm_coverage_pct": 84.845,
+      "firm_short": 73413,
+      "p1_short": 6323,
+      "p1_customers_site_items_short": 222,
+      "firm_short_site_items": 2595,
+      "wk1_forecast_coverage_pct": 68.97,
+      "wk1_forecast_covered": 17647821.25,
+      "status": "ok"
+    },
+    {
+      "scenario": "W2_E_both",
+      "policy": "current_rule",
+      "supply_units": 10284782.0,
+      "expedite_units": 1177.0,
+      "expedite_cost_usd": 36520.0,
+      "allocated_units": 9954994,
+      "unallocated_units": 329788.0,
+      "firm_coverage_pct": 84.08,
+      "firm_short": 77116,
+      "p1_short": 7659,
+      "p1_customers_site_items_short": 279,
+      "firm_short_site_items": 2777,
+      "wk1_forecast_coverage_pct": 66.925,
+      "wk1_forecast_covered": 17124350.25,
+      "status": "ok"
+    },
+    {
+      "scenario": "W2_E_both",
+      "policy": "proposed_lp",
+      "supply_units": 10284782.0,
+      "expedite_units": 1177.0,
+      "expedite_cost_usd": 36520.0,
+      "allocated_units": 9956171,
+      "unallocated_units": 328611.0,
+      "firm_coverage_pct": 84.834,
+      "firm_short": 73465,
+      "p1_short": 6323,
+      "p1_customers_site_items_short": 226,
+      "firm_short_site_items": 2603,
+      "wk1_forecast_coverage_pct": 68.842,
+      "wk1_forecast_covered": 17615004.5,
+      "status": "ok"
+    }
+  ],
+  "lp_receipts": {
+    "R0_no_cut_reference": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 122889107.1550032,
+      "variables": 483861,
+      "constraints": 31065,
+      "nonzeros": 483861,
+      "greedy_objective": 122889107.155,
+      "lp_equals_greedy": true,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 13343513,
+      "units_unallocated": 445492.0,
+      "surplus_units_pro_rata": 1838961.0
+    },
+    "base": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 120032212.81625383,
+      "variables": 483861,
+      "constraints": 31065,
+      "nonzeros": 483861,
+      "greedy_objective": 120032212.81625,
+      "lp_equals_greedy": true,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 10299516,
+      "units_unallocated": 339965.0,
+      "surplus_units_pro_rata": 1028427.0
+    },
+    "W1_r1_fails": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 119947077.83125389,
+      "variables": 483861,
+      "constraints": 31065,
+      "nonzeros": 483861,
+      "greedy_objective": 119947077.83125001,
+      "lp_equals_greedy": true,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 10213021,
+      "units_unallocated": 337052.0,
+      "surplus_units_pro_rata": 1007101.0
+    },
+    "W2_cut_all": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 119396247.06125374,
+      "variables": 483861,
+      "constraints": 31065,
+      "nonzeros": 483861,
+      "greedy_objective": 119396247.06125,
+      "lp_equals_greedy": true,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 9954994,
+      "units_unallocated": 328611.0,
+      "surplus_units_pro_rata": 969072.0
+    },
+    "E_frame": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 124617212.81625383,
+      "variables": 548455,
+      "constraints": 34574,
+      "nonzeros": 559705,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 10300033,
+      "units_unallocated": 339965.0,
+      "surplus_units_pro_rata": 1028427.0
+    },
+    "E_drive": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 126632212.81625383,
+      "variables": 628322,
+      "constraints": 39699,
+      "nonzeros": 639572,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 10300176,
+      "units_unallocated": 339965.0,
+      "surplus_units_pro_rata": 1028427.0
+    },
+    "E_both": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 131217212.81625383,
+      "variables": 692916,
+      "constraints": 43208,
+      "nonzeros": 715416,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 10300693,
+      "units_unallocated": 339965.0,
+      "surplus_units_pro_rata": 1028427.0
+    },
+    "W2_E_both": {
+      "solver": "scipy 1.18.1 linprog(method=\"highs\"), CPU control for cuOpt LP",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective_max": 130581247.06125374,
+      "variables": 692916,
+      "constraints": 43208,
+      "nonzeros": 715416,
+      "integer_plan_within_supply": true,
+      "integer_plan_nonnegative": true,
+      "units_allocated": 9956171,
+      "units_unallocated": 328611.0,
+      "surplus_units_pro_rata": 969072.0
+    }
+  },
+  "expedite_marginal": [
+    {
+      "scenario": "E_frame",
+      "cost_usd": 20680.0,
+      "firm_short_reduction": 517,
+      "p1_short_reduction": 452,
+      "usd_per_firm_unit_recovered": 40.0
+    },
+    {
+      "scenario": "E_drive",
+      "cost_usd": 15840.0,
+      "firm_short_reduction": 660,
+      "p1_short_reduction": 660,
+      "usd_per_firm_unit_recovered": 24.0
+    },
+    {
+      "scenario": "E_both",
+      "cost_usd": 36520.0,
+      "firm_short_reduction": 1177,
+      "p1_short_reduction": 1112,
+      "usd_per_firm_unit_recovered": 31.03
+    }
+  ]
+}

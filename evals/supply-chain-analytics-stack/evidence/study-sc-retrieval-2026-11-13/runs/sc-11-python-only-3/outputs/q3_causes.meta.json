@@ -1,0 +1,11 @@
+{
+  "file": "q3_causes.csv",
+  "rows": 3,
+  "columns": [
+    "cause",
+    "site_items",
+    "short_units",
+    "p1_short_units"
+  ],
+  "backend": "pandas 2.3.3, CPU control for cuDF"
+}

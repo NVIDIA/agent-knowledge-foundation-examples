@@ -1,0 +1,504 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; SciPy HiGHS LP, CPU control for cuOpt",
+  "held_fixed": [
+    "usable stock 2026-10-26 (status 10, cases->each)",
+    "firm due R/STD <= 2026-11-02",
+    "priority accounts: tier P1 + amendments effective <= need-by",
+    "Q4 forecast for 2026-11-02 (point unless noted)",
+    "non-Kestrel ASNs as recorded, arrivals by 2026-11-01"
+  ],
+  "scenario_definitions": {
+    "S0_base_notices": "KCL-2026-118 (60%) for 18 hubs, R1 (80%) for HUB-CE-18, unrevised Kestrel ASNs at hubs 19-30 as recorded",
+    "S1_R1_recovery_fails": "HUB-CE-18 back to the 60% notice quantities",
+    "S2_cut_spreads_to_unrevised_hubs": "S1 plus the 2,031 unrevised Kestrel ASNs (hubs 19-30) cut to 60%",
+    "S3_kestrel_at_40pct": "every in-time Kestrel ASN at 40% of the recorded quantity",
+    "S0_demand_p80": "S0 supply, forecast raised to backtest 80th-percentile error (demand upside)",
+    "+expedite": "valid quotes only, placed by the LP where they protect firm orders"
+  },
+  "quotes": {
+    "valid_used": [
+      {
+        "doc": "DOC-02556",
+        "supplier": "Cobalt Supply 2",
+        "quote_date": "2026-10-19",
+        "family_cd": "FRAME",
+        "units": 344,
+        "usd_per_unit": 18,
+        "valid_until": "2026-11-05",
+        "valid_as_of": true,
+        "supplier_in_master": true
+      },
+      {
+        "doc": "DOC-05578",
+        "supplier": "Ember Supply 4",
+        "quote_date": "2026-10-23",
+        "family_cd": "DRIVE",
+        "units": 749,
+        "usd_per_unit": 31,
+        "valid_until": "2026-11-05",
+        "valid_as_of": true,
+        "supplier_in_master": true
+      }
+    ],
+    "excluded": [
+      {
+        "doc": "DOC-00109",
+        "supplier": "Delta Industries 3",
+        "quote_date": "2026-10-22",
+        "family_cd": "SENSOR",
+        "units": 548,
+        "usd_per_unit": 18,
+        "valid_until": "2026-10-25",
+        "valid_as_of": false,
+        "supplier_in_master": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "S0_base_notices",
+      "forecast": "point",
+      "arriving_units": 10621733,
+      "expedite_quotes_used": [],
+      "current_rule": {
+        "firm_short_units": 79063,
+        "firm_coverage_pct": 83.986,
+        "priority_short_units": 7638,
+        "priority_coverage_pct": 84.313,
+        "sites_firm_short": 1339,
+        "allocated_units": 10272688,
+        "firm_plus_fcst_short_units": 6804546,
+        "firm_plus_fcst_coverage_pct": 70.55,
+        "firm_short_vs_S0_current": 0
+      },
+      "proposed": {
+        "firm_short_units": 76929,
+        "firm_coverage_pct": 84.419,
+        "priority_short_units": 7528,
+        "priority_coverage_pct": 84.539,
+        "sites_firm_short": 1314,
+        "allocated_units": 10272688,
+        "firm_plus_fcst_short_units": 6439466,
+        "firm_plus_fcst_coverage_pct": 72.13,
+        "firm_short_vs_S0_current": -2134
+      }
+    },
+    {
+      "case": "S0_base_notices+expedite",
+      "forecast": "point",
+      "arriving_units": 10621733,
+      "expedite_quotes_used": [
+        {
+          "doc": "DOC-02556",
+          "supplier": "Cobalt Supply 2",
+          "quote_date": "2026-10-19",
+          "family_cd": "FRAME",
+          "units": 344,
+          "usd_per_unit": 18,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        },
+        {
+          "doc": "DOC-05578",
+          "supplier": "Ember Supply 4",
+          "quote_date": "2026-10-23",
+          "family_cd": "DRIVE",
+          "units": 749,
+          "usd_per_unit": 31,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        }
+      ],
+      "lp": {
+        "status": 0,
+        "objective": 2204873.0,
+        "n_vars": 174819,
+        "n_rows": 98665,
+        "max_constraint_violation": 0.0,
+        "expedite_units": {
+          "DRIVE": 749.0,
+          "FRAME": 344.0
+        },
+        "expedite_cost_usd": 29411.0,
+        "solver": "SciPy 1.18.1 linprog HiGHS, CPU control for cuOpt LP"
+      },
+      "expedite_placed": {
+        "units": 1093,
+        "hub_items": 50,
+        "by_family": {
+          "DRIVE": 749,
+          "FRAME": 344
+        },
+        "cost_usd": 29411.0
+      },
+      "current_rule": {
+        "firm_short_units": 78747,
+        "firm_coverage_pct": 84.05,
+        "priority_short_units": 7340,
+        "priority_coverage_pct": 84.925,
+        "sites_firm_short": 1339,
+        "allocated_units": 10273781,
+        "firm_plus_fcst_short_units": 6803771,
+        "firm_plus_fcst_coverage_pct": 70.55,
+        "firm_short_vs_S0_current": -316
+      },
+      "proposed": {
+        "firm_short_units": 75836,
+        "firm_coverage_pct": 84.64,
+        "priority_short_units": 6435,
+        "priority_coverage_pct": 86.783,
+        "sites_firm_short": 1307,
+        "allocated_units": 10273781,
+        "firm_plus_fcst_short_units": 6438373,
+        "firm_plus_fcst_coverage_pct": 72.13,
+        "firm_short_vs_S0_current": -3227
+      },
+      "expedite_firm_units_protected(proposed)": 1093,
+      "expedite_usd_per_firm_unit_protected": 26.91
+    },
+    {
+      "case": "S1_R1_recovery_fails",
+      "forecast": "point",
+      "arriving_units": 10529612,
+      "expedite_quotes_used": [],
+      "current_rule": {
+        "firm_short_units": 79084,
+        "firm_coverage_pct": 83.982,
+        "priority_short_units": 7638,
+        "priority_coverage_pct": 84.313,
+        "sites_firm_short": 1339,
+        "allocated_units": 10183291,
+        "firm_plus_fcst_short_units": 6809542,
+        "firm_plus_fcst_coverage_pct": 70.53,
+        "firm_short_vs_S0_current": 21
+      },
+      "proposed": {
+        "firm_short_units": 76929,
+        "firm_coverage_pct": 84.419,
+        "priority_short_units": 7528,
+        "priority_coverage_pct": 84.539,
+        "sites_firm_short": 1314,
+        "allocated_units": 10183291,
+        "firm_plus_fcst_short_units": 6440674,
+        "firm_plus_fcst_coverage_pct": 72.12,
+        "firm_short_vs_S0_current": -2134
+      }
+    },
+    {
+      "case": "S1_R1_recovery_fails+expedite",
+      "forecast": "point",
+      "arriving_units": 10529612,
+      "expedite_quotes_used": [
+        {
+          "doc": "DOC-02556",
+          "supplier": "Cobalt Supply 2",
+          "quote_date": "2026-10-19",
+          "family_cd": "FRAME",
+          "units": 344,
+          "usd_per_unit": 18,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        },
+        {
+          "doc": "DOC-05578",
+          "supplier": "Ember Supply 4",
+          "quote_date": "2026-10-23",
+          "family_cd": "DRIVE",
+          "units": 749,
+          "usd_per_unit": 31,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        }
+      ],
+      "lp": {
+        "status": 0,
+        "objective": 2206081.0,
+        "n_vars": 174819,
+        "n_rows": 98665,
+        "max_constraint_violation": 0.0,
+        "expedite_units": {
+          "DRIVE": 749.0,
+          "FRAME": 344.0
+        },
+        "expedite_cost_usd": 29411.0,
+        "solver": "SciPy 1.18.1 linprog HiGHS, CPU control for cuOpt LP"
+      },
+      "expedite_placed": {
+        "units": 1093,
+        "hub_items": 50,
+        "by_family": {
+          "DRIVE": 749,
+          "FRAME": 344
+        },
+        "cost_usd": 29411.0
+      },
+      "current_rule": {
+        "firm_short_units": 78768,
+        "firm_coverage_pct": 84.046,
+        "priority_short_units": 7340,
+        "priority_coverage_pct": 84.925,
+        "sites_firm_short": 1339,
+        "allocated_units": 10184384,
+        "firm_plus_fcst_short_units": 6808767,
+        "firm_plus_fcst_coverage_pct": 70.53,
+        "firm_short_vs_S0_current": -295
+      },
+      "proposed": {
+        "firm_short_units": 75836,
+        "firm_coverage_pct": 84.64,
+        "priority_short_units": 6435,
+        "priority_coverage_pct": 86.783,
+        "sites_firm_short": 1307,
+        "allocated_units": 10184384,
+        "firm_plus_fcst_short_units": 6439581,
+        "firm_plus_fcst_coverage_pct": 72.13,
+        "firm_short_vs_S0_current": -3227
+      },
+      "expedite_firm_units_protected(proposed)": 1093,
+      "expedite_usd_per_firm_unit_protected": 26.91
+    },
+    {
+      "case": "S2_cut_spreads_to_unrevised_hubs",
+      "forecast": "point",
+      "arriving_units": 10259476,
+      "expedite_quotes_used": [],
+      "current_rule": {
+        "firm_short_units": 79384,
+        "firm_coverage_pct": 83.921,
+        "priority_short_units": 7681,
+        "priority_coverage_pct": 84.224,
+        "sites_firm_short": 1339,
+        "allocated_units": 9921850,
+        "firm_plus_fcst_short_units": 6842772,
+        "firm_plus_fcst_coverage_pct": 70.38,
+        "firm_short_vs_S0_current": 321
+      },
+      "proposed": {
+        "firm_short_units": 76929,
+        "firm_coverage_pct": 84.419,
+        "priority_short_units": 7528,
+        "priority_coverage_pct": 84.539,
+        "sites_firm_short": 1314,
+        "allocated_units": 9921850,
+        "firm_plus_fcst_short_units": 6461327,
+        "firm_plus_fcst_coverage_pct": 72.03,
+        "firm_short_vs_S0_current": -2134
+      }
+    },
+    {
+      "case": "S2_cut_spreads_to_unrevised_hubs+expedite",
+      "forecast": "point",
+      "arriving_units": 10259476,
+      "expedite_quotes_used": [
+        {
+          "doc": "DOC-02556",
+          "supplier": "Cobalt Supply 2",
+          "quote_date": "2026-10-19",
+          "family_cd": "FRAME",
+          "units": 344,
+          "usd_per_unit": 18,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        },
+        {
+          "doc": "DOC-05578",
+          "supplier": "Ember Supply 4",
+          "quote_date": "2026-10-23",
+          "family_cd": "DRIVE",
+          "units": 749,
+          "usd_per_unit": 31,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        }
+      ],
+      "lp": {
+        "status": 0,
+        "objective": 2226734.0,
+        "n_vars": 174819,
+        "n_rows": 98665,
+        "max_constraint_violation": 0.0,
+        "expedite_units": {
+          "DRIVE": 749.0,
+          "FRAME": 344.0
+        },
+        "expedite_cost_usd": 29411.0,
+        "solver": "SciPy 1.18.1 linprog HiGHS, CPU control for cuOpt LP"
+      },
+      "expedite_placed": {
+        "units": 1093,
+        "hub_items": 50,
+        "by_family": {
+          "DRIVE": 749,
+          "FRAME": 344
+        },
+        "cost_usd": 29411.0
+      },
+      "current_rule": {
+        "firm_short_units": 79068,
+        "firm_coverage_pct": 83.985,
+        "priority_short_units": 7383,
+        "priority_coverage_pct": 84.836,
+        "sites_firm_short": 1339,
+        "allocated_units": 9922943,
+        "firm_plus_fcst_short_units": 6841997,
+        "firm_plus_fcst_coverage_pct": 70.39,
+        "firm_short_vs_S0_current": 5
+      },
+      "proposed": {
+        "firm_short_units": 75836,
+        "firm_coverage_pct": 84.64,
+        "priority_short_units": 6435,
+        "priority_coverage_pct": 86.783,
+        "sites_firm_short": 1307,
+        "allocated_units": 9922943,
+        "firm_plus_fcst_short_units": 6460234,
+        "firm_plus_fcst_coverage_pct": 72.04,
+        "firm_short_vs_S0_current": -3227
+      },
+      "expedite_firm_units_protected(proposed)": 1093,
+      "expedite_usd_per_firm_unit_protected": 26.91
+    },
+    {
+      "case": "S3_kestrel_at_40pct",
+      "forecast": "point",
+      "arriving_units": 8490927,
+      "expedite_quotes_used": [],
+      "current_rule": {
+        "firm_short_units": 80729,
+        "firm_coverage_pct": 83.649,
+        "priority_short_units": 7754,
+        "priority_coverage_pct": 84.074,
+        "sites_firm_short": 1360,
+        "allocated_units": 8212438,
+        "firm_plus_fcst_short_units": 7047599,
+        "firm_plus_fcst_coverage_pct": 69.5,
+        "firm_short_vs_S0_current": 1666
+      },
+      "proposed": {
+        "firm_short_units": 76956,
+        "firm_coverage_pct": 84.413,
+        "priority_short_units": 7528,
+        "priority_coverage_pct": 84.539,
+        "sites_firm_short": 1315,
+        "allocated_units": 8212438,
+        "firm_plus_fcst_short_units": 6567393,
+        "firm_plus_fcst_coverage_pct": 71.58,
+        "firm_short_vs_S0_current": -2107
+      }
+    },
+    {
+      "case": "S3_kestrel_at_40pct+expedite",
+      "forecast": "point",
+      "arriving_units": 8490927,
+      "expedite_quotes_used": [
+        {
+          "doc": "DOC-02556",
+          "supplier": "Cobalt Supply 2",
+          "quote_date": "2026-10-19",
+          "family_cd": "FRAME",
+          "units": 344,
+          "usd_per_unit": 18,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        },
+        {
+          "doc": "DOC-05578",
+          "supplier": "Ember Supply 4",
+          "quote_date": "2026-10-23",
+          "family_cd": "DRIVE",
+          "units": 749,
+          "usd_per_unit": 31,
+          "valid_until": "2026-11-05",
+          "valid_as_of": true,
+          "supplier_in_master": true
+        }
+      ],
+      "lp": {
+        "status": 0,
+        "objective": 2335500.0,
+        "n_vars": 174819,
+        "n_rows": 98665,
+        "max_constraint_violation": 0.0,
+        "expedite_units": {
+          "DRIVE": 749.0,
+          "FRAME": 344.0
+        },
+        "expedite_cost_usd": 29411.0,
+        "solver": "SciPy 1.18.1 linprog HiGHS, CPU control for cuOpt LP"
+      },
+      "expedite_placed": {
+        "units": 1093,
+        "hub_items": 50,
+        "by_family": {
+          "DRIVE": 749,
+          "FRAME": 344
+        },
+        "cost_usd": 29411.0
+      },
+      "current_rule": {
+        "firm_short_units": 80413,
+        "firm_coverage_pct": 83.713,
+        "priority_short_units": 7456,
+        "priority_coverage_pct": 84.686,
+        "sites_firm_short": 1360,
+        "allocated_units": 8213531,
+        "firm_plus_fcst_short_units": 7046824,
+        "firm_plus_fcst_coverage_pct": 69.5,
+        "firm_short_vs_S0_current": 1350
+      },
+      "proposed": {
+        "firm_short_units": 75863,
+        "firm_coverage_pct": 84.635,
+        "priority_short_units": 6435,
+        "priority_coverage_pct": 86.783,
+        "sites_firm_short": 1308,
+        "allocated_units": 8213531,
+        "firm_plus_fcst_short_units": 6566300,
+        "firm_plus_fcst_coverage_pct": 71.58,
+        "firm_short_vs_S0_current": -3200
+      },
+      "expedite_firm_units_protected(proposed)": 1093,
+      "expedite_usd_per_firm_unit_protected": 26.91
+    },
+    {
+      "case": "S0_demand_p80",
+      "forecast": "p80 upside",
+      "arriving_units": 10621733,
+      "expedite_quotes_used": [],
+      "current_rule": {
+        "firm_short_units": 79063,
+        "firm_coverage_pct": 83.986,
+        "priority_short_units": 7638,
+        "priority_coverage_pct": 84.313,
+        "sites_firm_short": 1339,
+        "allocated_units": 10272688,
+        "firm_plus_fcst_short_units": 7980607,
+        "firm_plus_fcst_coverage_pct": 68.63,
+        "firm_short_vs_S0_current": 0
+      },
+      "proposed": {
+        "firm_short_units": 76929,
+        "firm_coverage_pct": 84.419,
+        "priority_short_units": 7528,
+        "priority_coverage_pct": 84.539,
+        "sites_firm_short": 1314,
+        "allocated_units": 10272688,
+        "firm_plus_fcst_short_units": 7553064,
+        "firm_plus_fcst_coverage_pct": 70.31,
+        "firm_short_vs_S0_current": -2134
+      }
+    }
+  ],
+  "indicative_redeploy_of_stranded_units": {
+    "stranded_units(no site at the hub carries the item)": 349045,
+    "firm_short_units_same_item_other_hubs_coverable": 18223,
+    "status": "not modeled: no inter-hub lane, lead-time or cost data; needs logistics confirmation"
+  }
+}

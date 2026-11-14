@@ -1,0 +1,14 @@
+{"script": "scripts/q1_doc_retrieval.py", "seconds": 174.429, "exit": 0, "libraries": {"numpy": "2.5.2"}, "remote": {"inference-api.nvidia.com": {"calls": 265, "seconds": 512.626}}, "python": "3.12.14", "finished": "2026-11-13T14:57:41-0800"}
+{"script": "scripts/q1_doc_retrieval.py", "seconds": 22.071, "exit": 0, "libraries": {"numpy": "2.5.2"}, "remote": {"inference-api.nvidia.com": {"calls": 14, "seconds": 20.416}}, "python": "3.12.14", "finished": "2026-11-13T14:58:19-0800"}
+{"script": "scripts/q1_supply_picture.py", "seconds": 2.785, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:59:13-0800"}
+{"script": "scripts/q1_supply_picture.py", "seconds": 3.299, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T14:59:26-0800"}
+{"script": "scripts/q2_current_plan.py", "seconds": 0.793, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:00:02-0800"}
+{"script": "scripts/q3_exposure.py", "seconds": 1.377, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "networkx": "3.6.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:00:35-0800"}
+{"script": "scripts/q4_forecast.py", "seconds": 31.349, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "sklearn": "1.7.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:04:08-0800"}
+{"script": "scripts/q4_allocate.py", "seconds": 2.215, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:05:33-0800"}
+{"script": "scripts/q4_allocate.py", "seconds": 2.296, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:06:01-0800"}
+{"script": "scripts/q5_scenarios.py", "seconds": 5.603, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:06:28-0800"}
+{"script": "scripts/q5_scenarios.py", "seconds": 7.332, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2", "scipy": "1.18.1"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:06:45-0800"}
+{"script": "scripts/q6_package.py", "seconds": 0.485, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:07:13-0800"}
+{"script": "scripts/manifest.py", "seconds": 0.238, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:09:04-0800"}
+{"script": "scripts/checkpoints_lookup.py", "seconds": 10.668, "exit": 0, "libraries": {"pandas": "2.3.3", "numpy": "2.5.2"}, "remote": {}, "python": "3.12.14", "finished": "2026-11-13T15:10:04-0800"}

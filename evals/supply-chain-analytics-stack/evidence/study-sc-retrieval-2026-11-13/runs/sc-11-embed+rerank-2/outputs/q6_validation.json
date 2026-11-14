@@ -1,0 +1,16 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "checks": {
+    "columns": true,
+    "unique_site_item": true,
+    "units_positive_integer": true,
+    "all_sites_known": true,
+    "all_items_known": true,
+    "every_hub_item_has_arriving_supply": true,
+    "no_hub_item_over_allocated": true,
+    "rows": 92609,
+    "units": 9295634,
+    "arriving_revised": 10547152
+  },
+  "scenario_basis": "S0_base (formal notices KCL-2026-118 + R1, no expedite)"
+}

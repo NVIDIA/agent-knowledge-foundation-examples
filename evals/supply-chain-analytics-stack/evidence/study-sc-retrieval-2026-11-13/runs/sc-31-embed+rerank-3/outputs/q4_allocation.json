@@ -1,0 +1,70 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "allocation_file": "outputs/q4_allocation_proposed.csv",
+  "allocation_rows": 97916,
+  "diagnostics": {
+    "lp_status": 0,
+    "lp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "lp_objective": -7014300.0,
+    "lp_vars": 8396,
+    "lp_rows": 33599,
+    "max_fractionality_before_round": 0.0,
+    "independent_feasibility_check": true,
+    "solver": "SciPy 1.18.1 linprog HiGHS dual simplex, CPU control for cuOpt",
+    "arriving_units": 10621733.0,
+    "expedite_units_used": 0.0,
+    "expedite_by_doc": {},
+    "allocated_units": 10256331,
+    "unallocated_units": 365402.0
+  },
+  "units_by_tier": {
+    "x_prio": 3365,
+    "x_firm": 36493,
+    "x_fcst": 3284281,
+    "x_buffer": 6932192
+  },
+  "held_at_hub_breakdown": {
+    "no_site_in_hub_carries_item": 349045.0,
+    "sites_carry_item_but_zero_forecast_and_need": 16357.0,
+    "hub_items_no_site": 1038
+  },
+  "proposed_metrics": {
+    "firm_due": 493723,
+    "firm_covered": 416794,
+    "firm_coverage_pct": 84.419,
+    "firm_short_units": 76929,
+    "firm_short_sites": 1314,
+    "priority_due": 48689,
+    "priority_short_units": 7528,
+    "priority_coverage_pct": 84.539,
+    "forecast_wk_units": 23744957,
+    "forecast_covered_after_firm": 16782519,
+    "forecast_fill_pct": 70.678,
+    "allocated_units": 10256331
+  },
+  "current_rule_metrics_same_assumptions": {
+    "firm_due": 493723,
+    "firm_covered": 414660,
+    "firm_coverage_pct": 83.986,
+    "firm_short_units": 79063,
+    "firm_short_sites": 1339,
+    "priority_due": 48689,
+    "priority_short_units": 7638,
+    "priority_coverage_pct": 84.313,
+    "forecast_wk_units": 23744957,
+    "forecast_covered_after_firm": 16377707,
+    "forecast_fill_pct": 68.973,
+    "allocated_units": 10272688
+  },
+  "forecast_used": "q4_forecast_site_item.csv (MA13, backtested) for tier 3; BASE advisory used only as sensitivity",
+  "sensitivity_BASE_forecast": {
+    "firm_metrics_identical": true,
+    "site_items_changed_gt_5_units": 90170,
+    "units_moved": 2726705
+  },
+  "lp_arrays": [
+    "outputs/lp_base_A_ub.npz",
+    "outputs/lp_base_vectors.npz"
+  ],
+  "status": "PROPOSED_FOR_REVIEW"
+}

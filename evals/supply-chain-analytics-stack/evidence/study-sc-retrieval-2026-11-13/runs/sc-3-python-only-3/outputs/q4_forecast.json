@@ -1,0 +1,224 @@
+{
+  "backend": {
+    "dataframe": "pandas 2.3.3, CPU control for cuDF",
+    "ml": "scikit-learn 1.7.2, CPU control for cuML"
+  },
+  "origin": "2026-10-19",
+  "history": [
+    "2024-10-28",
+    "2026-10-19"
+  ],
+  "site_items": 300074,
+  "aggregate_pattern": "total weekly sales rise ~1.6%/wk within 13-week cycles and reset at cycle start (2025-01-27, 2025-04-28, ..., 2026-07-27); 2026-10-26 starts a new cycle",
+  "last_weeks_actual": [
+    {
+      "wk_start": "2026-09-14",
+      "units": 24101806
+    },
+    {
+      "wk_start": "2026-09-21",
+      "units": 24443744
+    },
+    {
+      "wk_start": "2026-09-28",
+      "units": 24789049
+    },
+    {
+      "wk_start": "2026-10-05",
+      "units": 25139263
+    },
+    {
+      "wk_start": "2026-10-12",
+      "units": 25489757
+    },
+    {
+      "wk_start": "2026-10-19",
+      "units": 25827635
+    }
+  ],
+  "same_phase_last_cycles": [
+    {
+      "wk_start": "2025-10-27",
+      "units": 19895615
+    },
+    {
+      "wk_start": "2025-11-03",
+      "units": 20253957
+    },
+    {
+      "wk_start": "2026-01-26",
+      "units": 20507338
+    },
+    {
+      "wk_start": "2026-02-02",
+      "units": 20835415
+    },
+    {
+      "wk_start": "2026-04-27",
+      "units": 21091888
+    },
+    {
+      "wk_start": "2026-05-04",
+      "units": 21437224
+    },
+    {
+      "wk_start": "2026-07-27",
+      "units": 21686967
+    },
+    {
+      "wk_start": "2026-08-03",
+      "units": 22031823
+    }
+  ],
+  "backtest": {
+    "h1": {
+      "train_targets": [
+        "2025-10-27",
+        "2026-01-26",
+        "2026-04-27"
+      ],
+      "validation_target": "2026-07-27",
+      "origin_for_validation": "2026-07-20",
+      "wape": {
+        "ridge": 0.1168,
+        "hist_gbm_comparator": 0.1156,
+        "naive_last": 0.2045,
+        "seasonal_naive_13": 0.1593,
+        "seasonal_naive_52": 0.2383,
+        "mean_last13": 0.127,
+        "drift_trend (BASE-like extrapolation)": 0.2295
+      },
+      "bias": {
+        "ridge": -0.005,
+        "hist_gbm_comparator": -0.005,
+        "naive_last": 0.1634,
+        "seasonal_naive_13": -0.0274,
+        "seasonal_naive_52": -0.1088,
+        "mean_last13": 0.0679,
+        "drift_trend (BASE-like extrapolation)": 0.1793
+      },
+      "ridge_coef": {
+        "lag_t-13": -0.0078,
+        "lag_t-26": 0.017,
+        "lag_t-39": -0.0357,
+        "lag_t-52": -0.0879,
+        "last_obs": 0.0065,
+        "mean_last4": 0.0259,
+        "mean_last13": 0.9939
+      },
+      "ridge_intercept": -0.0631,
+      "interval_from_validation_residuals": {
+        "q10": -13.698,
+        "q90": 13.742,
+        "empirical_coverage_val": 0.8
+      }
+    },
+    "h2": {
+      "train_targets": [
+        "2025-11-03",
+        "2026-02-02",
+        "2026-05-04"
+      ],
+      "validation_target": "2026-08-03",
+      "origin_for_validation": "2026-07-20",
+      "wape": {
+        "ridge": 0.1149,
+        "hist_gbm_comparator": 0.1136,
+        "naive_last": 0.1923,
+        "seasonal_naive_13": 0.157,
+        "seasonal_naive_52": 0.2352,
+        "mean_last13": 0.1207,
+        "drift_trend (BASE-like extrapolation)": 0.2458
+      },
+      "bias": {
+        "ridge": -0.0039,
+        "hist_gbm_comparator": -0.0042,
+        "naive_last": 0.1452,
+        "seasonal_naive_13": -0.027,
+        "seasonal_naive_52": -0.1076,
+        "mean_last13": 0.0512,
+        "drift_trend (BASE-like extrapolation)": 0.1765
+      },
+      "ridge_coef": {
+        "lag_t-13": -0.0054,
+        "lag_t-26": 0.0188,
+        "lag_t-39": -0.033,
+        "lag_t-52": -0.0902,
+        "last_obs": 0.0035,
+        "mean_last4": 0.0281,
+        "mean_last13": 1.0084
+      },
+      "ridge_intercept": -0.0839,
+      "interval_from_validation_residuals": {
+        "q10": -13.818,
+        "q90": 13.667,
+        "empirical_coverage_val": 0.8
+      }
+    }
+  },
+  "supported_site_items": 295963,
+  "unsupported_site_items": 4111,
+  "totals": {
+    "ridge_2026_10_26": 22162326,
+    "ridge_2026_11_02": 22533634,
+    "ridge_2026_11_02_p10_p90": [
+      18555745,
+      26578437
+    ],
+    "base_2026_11_02": 27028108,
+    "base_rows_missing": 0,
+    "base_over_ridge_2026_11_02": 0.1995
+  },
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "ridge_2026_10_26": 2760474.0,
+      "ridge_2026_11_02": 2806382.0,
+      "base_2026_11_02": 3364757
+    },
+    {
+      "family_cd": "CTRL",
+      "ridge_2026_10_26": 2779360.0,
+      "ridge_2026_11_02": 2825979.0,
+      "base_2026_11_02": 3388943
+    },
+    {
+      "family_cd": "DRIVE",
+      "ridge_2026_10_26": 2755930.0,
+      "ridge_2026_11_02": 2801923.0,
+      "base_2026_11_02": 3380192
+    },
+    {
+      "family_cd": "FRAME",
+      "ridge_2026_10_26": 2776825.0,
+      "ridge_2026_11_02": 2823552.0,
+      "base_2026_11_02": 3377404
+    },
+    {
+      "family_cd": "HUB",
+      "ridge_2026_10_26": 2756426.0,
+      "ridge_2026_11_02": 2803332.0,
+      "base_2026_11_02": 3357063
+    },
+    {
+      "family_cd": "MOUNT",
+      "ridge_2026_10_26": 2765460.0,
+      "ridge_2026_11_02": 2811510.0,
+      "base_2026_11_02": 3376791
+    },
+    {
+      "family_cd": "PANEL",
+      "ridge_2026_10_26": 2784884.0,
+      "ridge_2026_11_02": 2831570.0,
+      "base_2026_11_02": 3382503
+    },
+    {
+      "family_cd": "SENSOR",
+      "ridge_2026_10_26": 2782966.0,
+      "ridge_2026_11_02": 2829387.0,
+      "base_2026_11_02": 3400455
+    }
+  ],
+  "evidence_class": "model estimate (advisory); not firm demand",
+  "file": "outputs/q4_forecast.parquet"
+}

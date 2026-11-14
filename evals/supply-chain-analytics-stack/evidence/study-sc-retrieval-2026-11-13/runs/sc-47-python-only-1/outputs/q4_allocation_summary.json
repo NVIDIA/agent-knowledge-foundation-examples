@@ -1,0 +1,160 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+  "weights": {
+    "u1": 1000.0,
+    "u2": 100.0,
+    "e": 10.0,
+    "u3": 1.0,
+    "z": 0.01
+  },
+  "lp": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 189574.68211163094,
+    "n_vars": 543545,
+    "n_rows": 235391,
+    "n_nonzeros": 821744,
+    "max_supply_violation": 5.684341886080802e-14,
+    "max_cover_violation": 1.4210854715202004e-14
+  },
+  "priority_contracts": [
+    {
+      "doc": "DOC-01407.md",
+      "effective": "2026-10-24",
+      "cust_nm": "Harbor Retail 137",
+      "date": "2026-10-08",
+      "cust_id": 137,
+      "db_tier": "P2",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-01685.md",
+      "effective": "2026-10-24",
+      "cust_nm": "Ember Retail 2445",
+      "date": "2026-10-01",
+      "cust_id": 2445,
+      "db_tier": "P2",
+      "in_force_by_need_by": true
+    },
+    {
+      "doc": "DOC-02553.md",
+      "effective": "2026-12-02",
+      "cust_nm": "Harbor Health 1313",
+      "date": "2026-10-23",
+      "cust_id": 1313,
+      "db_tier": "STD",
+      "in_force_by_need_by": false
+    },
+    {
+      "doc": "DOC-04571.md",
+      "effective": "2026-10-24",
+      "cust_nm": "Ember Labs 1640",
+      "date": "2026-10-03",
+      "cust_id": 1640,
+      "db_tier": "STD",
+      "in_force_by_need_by": true
+    }
+  ],
+  "p1_customers_applied": [
+    137,
+    2445,
+    1640
+  ],
+  "p1_firm_lines": [
+    {
+      "so_id": 478,
+      "line_no": 1,
+      "cust_id": 137,
+      "site_id": 534,
+      "item_id": 888,
+      "qty_ord": 33,
+      "req_dt": "2026-10-26",
+      "ord_dt": "2026-09-30",
+      "past_due": false,
+      "is_p1": true
+    },
+    {
+      "so_id": 8534,
+      "line_no": 2,
+      "cust_id": 2445,
+      "site_id": 1225,
+      "item_id": 904,
+      "qty_ord": 69,
+      "req_dt": "2026-10-29",
+      "ord_dt": "2026-10-11",
+      "past_due": false,
+      "is_p1": true
+    },
+    {
+      "so_id": 8536,
+      "line_no": 1,
+      "cust_id": 2445,
+      "site_id": 1225,
+      "item_id": 651,
+      "qty_ord": 18,
+      "req_dt": "2026-11-01",
+      "ord_dt": "2026-09-26",
+      "past_due": false,
+      "is_p1": true
+    },
+    {
+      "so_id": 8536,
+      "line_no": 4,
+      "cust_id": 2445,
+      "site_id": 1225,
+      "item_id": 781,
+      "qty_ord": 36,
+      "req_dt": "2026-10-31",
+      "ord_dt": "2026-09-26",
+      "past_due": false,
+      "is_p1": true
+    }
+  ],
+  "requirement_totals": {
+    "stock": 17565238,
+    "p1": 156,
+    "firm": 491854,
+    "need": 22526741,
+    "base4": 107952600
+  },
+  "arriving_units": 10616112,
+  "allocated_units": 10271028,
+  "allocated_tier1_3_units": 3003084,
+  "arrivals_unallocated_units": 345084,
+  "arrivals_unallocated_hub_items": 1010,
+  "unallocated_reason": "hub-item has arrivals but no site carries the item (no forecast/firm row)",
+  "comparison_base": [
+    {
+      "case": "current rule (plan v3 shares on actual arrivals)",
+      "p1_firm_due": 156,
+      "p1_covered": 77,
+      "firm_due_total": 492010,
+      "firm_covered_total": 411790,
+      "firm_coverage_pct": 83.7,
+      "firm_short_units": 80220,
+      "sites_with_firm_short": 1342,
+      "fcst_need_wk1": 22526741,
+      "fcst_need_covered": 15852417,
+      "fcst_need_coverage_pct": 70.37,
+      "units_allocated": 10271028,
+      "expedite_units": 0
+    },
+    {
+      "case": "proposed LP",
+      "p1_firm_due": 156,
+      "p1_covered": 77,
+      "firm_due_total": 492010,
+      "firm_covered_total": 414347,
+      "firm_coverage_pct": 84.22,
+      "firm_short_units": 77663,
+      "sites_with_firm_short": 1318,
+      "fcst_need_wk1": 22526741,
+      "fcst_need_covered": 16205379,
+      "fcst_need_coverage_pct": 71.94,
+      "units_allocated": 10271028,
+      "expedite_units": 0
+    }
+  ],
+  "allocation_file": "outputs/q4_allocation_proposed.csv"
+}

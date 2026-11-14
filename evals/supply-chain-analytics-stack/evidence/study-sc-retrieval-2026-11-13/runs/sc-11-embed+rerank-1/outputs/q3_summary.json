@@ -1,0 +1,455 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "graph": {
+    "nodes": 2037,
+    "edges": 2210,
+    "directed": true,
+    "kestrel_hubs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "kestrel_families": [
+      "FRAME",
+      "SENSOR"
+    ],
+    "sites_reachable_from_kestrel": 2000,
+    "kestrel_family_share_pct": [
+      100
+    ]
+  },
+  "causes": [
+    {
+      "cause": "hub supply arrives after 2026-11-01 (ASN eta 11-02..11-07)",
+      "site_items": 982,
+      "short_units": 27103.0
+    },
+    {
+      "cause": "hub supply below hub net need",
+      "site_items": 7,
+      "short_units": 341.0
+    },
+    {
+      "cause": "no ASN for item at hub (stock only)",
+      "site_items": 1765,
+      "short_units": 49561.0
+    },
+    {
+      "cause": "plan directs hub supply elsewhere",
+      "site_items": 98,
+      "short_units": 1887.0
+    },
+    {
+      "cause": "supplier cut reduced planned share",
+      "site_items": 49,
+      "short_units": 644.0
+    }
+  ],
+  "sites_short": 1379,
+  "sites_with_due": 1851,
+  "short_units_total": 79536.0,
+  "cut_loss_units_total": 538.0,
+  "by_family": [
+    {
+      "family_cd": "CABLE",
+      "due": 59358,
+      "short": 11821.0,
+      "cut_loss": 0.0
+    },
+    {
+      "family_cd": "CTRL",
+      "due": 62003,
+      "short": 12013.0,
+      "cut_loss": 0.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "due": 61037,
+      "short": 11896.0,
+      "cut_loss": 0.0
+    },
+    {
+      "family_cd": "FRAME",
+      "due": 61749,
+      "short": 4702.0,
+      "cut_loss": 276.0
+    },
+    {
+      "family_cd": "HUB",
+      "due": 63210,
+      "short": 12576.0,
+      "cut_loss": 0.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "due": 60203,
+      "short": 10183.0,
+      "cut_loss": 0.0
+    },
+    {
+      "family_cd": "PANEL",
+      "due": 58011,
+      "short": 11571.0,
+      "cut_loss": 0.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "due": 64056,
+      "short": 4774.0,
+      "cut_loss": 262.0
+    }
+  ],
+  "top_hubs": [
+    {
+      "hub_id": 25,
+      "hub_cd": "HUB-NE-25",
+      "due": 18856,
+      "short": 3924.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 5087,
+      "coverage": 0.7918964785744591,
+      "kestrel_due_share": 0.26978150190920663,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 20,
+      "hub_cd": "HUB-SE-20",
+      "due": 18965,
+      "short": 3569.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 5866,
+      "coverage": 0.8118112312153968,
+      "kestrel_due_share": 0.30930661745320326,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 18,
+      "hub_cd": "HUB-CE-18",
+      "due": 19186,
+      "short": 3197.0,
+      "cut_loss": 23.0,
+      "kestrel_due": 5029,
+      "coverage": 0.8333680808923173,
+      "kestrel_due_share": 0.26211821119566353,
+      "kestrel_cut": 0.2
+    },
+    {
+      "hub_id": 21,
+      "hub_cd": "HUB-MW-21",
+      "due": 14849,
+      "short": 3175.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 3714,
+      "coverage": 0.7861808876018588,
+      "kestrel_due_share": 0.25011785305407774,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 24,
+      "hub_cd": "HUB-CE-24",
+      "due": 16756,
+      "short": 3112.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 3965,
+      "coverage": 0.8142754834089281,
+      "kestrel_due_share": 0.23663165433277633,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 19,
+      "hub_cd": "HUB-NE-19",
+      "due": 15574,
+      "short": 3053.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 3427,
+      "coverage": 0.8039681520482856,
+      "kestrel_due_share": 0.22004623089764994,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 27,
+      "hub_cd": "HUB-MW-27",
+      "due": 16389,
+      "short": 2940.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 3205,
+      "coverage": 0.8206113856855208,
+      "kestrel_due_share": 0.1955579962169748,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 28,
+      "hub_cd": "HUB-SW-28",
+      "due": 16037,
+      "short": 2865.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 3944,
+      "coverage": 0.8213506266758122,
+      "kestrel_due_share": 0.24593128390596744,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 22,
+      "hub_cd": "HUB-SW-22",
+      "due": 14522,
+      "short": 2854.0,
+      "cut_loss": 0.0,
+      "kestrel_due": 3714,
+      "coverage": 0.8034705963365928,
+      "kestrel_due_share": 0.25574989670844234,
+      "kestrel_cut": 0.0
+    },
+    {
+      "hub_id": 1,
+      "hub_cd": "HUB-NE-01",
+      "due": 15978,
+      "short": 2788.0,
+      "cut_loss": 27.0,
+      "kestrel_due": 3831,
+      "coverage": 0.8255100763549881,
+      "kestrel_due_share": 0.23976717987232446,
+      "kestrel_cut": 0.4
+    }
+  ],
+  "top_sites": [
+    {
+      "site_id": 1910,
+      "hub_cd": "HUB-SE-20",
+      "due": 1285,
+      "short": 355.0,
+      "cut_loss": 0.0,
+      "net_need": 395,
+      "kestrel_net_need": 114,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.28860759493670884,
+      "coverage": 0.7237354085603113,
+      "site_nm": "Dayton DC 1910"
+    },
+    {
+      "site_id": 830,
+      "hub_cd": "HUB-SE-20",
+      "due": 975,
+      "short": 331.0,
+      "cut_loss": 0.0,
+      "net_need": 374,
+      "kestrel_net_need": 182,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.48663101604278075,
+      "coverage": 0.6605128205128206,
+      "site_nm": "Dayton DC 830"
+    },
+    {
+      "site_id": 1725,
+      "hub_cd": "HUB-MW-15",
+      "due": 597,
+      "short": 278.0,
+      "cut_loss": 0.0,
+      "net_need": 278,
+      "kestrel_net_need": 0,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.0,
+      "coverage": 0.5343383584589615,
+      "site_nm": "Tulsa DC 1725"
+    },
+    {
+      "site_id": 1695,
+      "hub_cd": "HUB-MW-15",
+      "due": 642,
+      "short": 273.0,
+      "cut_loss": 16.0,
+      "net_need": 303,
+      "kestrel_net_need": 46,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.15181518151815182,
+      "coverage": 0.5747663551401869,
+      "site_nm": "Fresno DC 1695"
+    },
+    {
+      "site_id": 1939,
+      "hub_cd": "HUB-NE-19",
+      "due": 693,
+      "short": 259.0,
+      "cut_loss": 0.0,
+      "net_need": 305,
+      "kestrel_net_need": 94,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.3081967213114754,
+      "coverage": 0.6262626262626263,
+      "site_nm": "Reno DC 1939"
+    },
+    {
+      "site_id": 1976,
+      "hub_cd": "HUB-SE-26",
+      "due": 564,
+      "short": 253.0,
+      "cut_loss": 0.0,
+      "net_need": 265,
+      "kestrel_net_need": 181,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.6830188679245283,
+      "coverage": 0.551418439716312,
+      "site_nm": "Salem DC 1976"
+    },
+    {
+      "site_id": 207,
+      "hub_cd": "HUB-MW-27",
+      "due": 567,
+      "short": 253.0,
+      "cut_loss": 0.0,
+      "net_need": 261,
+      "kestrel_net_need": 0,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.0,
+      "coverage": 0.5537918871252205,
+      "site_nm": "Fresno DC 207"
+    },
+    {
+      "site_id": 1080,
+      "hub_cd": "HUB-CE-30",
+      "due": 652,
+      "short": 248.0,
+      "cut_loss": 0.0,
+      "net_need": 264,
+      "kestrel_net_need": 63,
+      "priority_due": 97,
+      "priority_short": 20.0,
+      "kestrel_dependence": 0.23863636363636365,
+      "coverage": 0.6196319018404908,
+      "site_nm": "Albany DC 1080"
+    },
+    {
+      "site_id": 1104,
+      "hub_cd": "HUB-CE-24",
+      "due": 785,
+      "short": 247.0,
+      "cut_loss": 0.0,
+      "net_need": 307,
+      "kestrel_net_need": 0,
+      "priority_due": 645,
+      "priority_short": 164.0,
+      "kestrel_dependence": 0.0,
+      "coverage": 0.6853503184713376,
+      "site_nm": "Albany DC 1104"
+    },
+    {
+      "site_id": 1696,
+      "hub_cd": "HUB-SW-16",
+      "due": 833,
+      "short": 235.0,
+      "cut_loss": 19.0,
+      "net_need": 299,
+      "kestrel_net_need": 55,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.18394648829431437,
+      "coverage": 0.7178871548619448,
+      "site_nm": "Macon DC 1696"
+    },
+    {
+      "site_id": 1091,
+      "hub_cd": "HUB-NW-11",
+      "due": 1206,
+      "short": 234.0,
+      "cut_loss": 0.0,
+      "net_need": 389,
+      "kestrel_net_need": 119,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.3059125964010283,
+      "coverage": 0.8059701492537313,
+      "site_nm": "Waco DC 1091"
+    },
+    {
+      "site_id": 1582,
+      "hub_cd": "HUB-SW-22",
+      "due": 655,
+      "short": 228.0,
+      "cut_loss": 0.0,
+      "net_need": 244,
+      "kestrel_net_need": 0,
+      "priority_due": 155,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.0,
+      "coverage": 0.6519083969465649,
+      "site_nm": "Utica DC 1582"
+    },
+    {
+      "site_id": 1878,
+      "hub_cd": "HUB-CE-18",
+      "due": 994,
+      "short": 228.0,
+      "cut_loss": 0.0,
+      "net_need": 310,
+      "kestrel_net_need": 58,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.1870967741935484,
+      "coverage": 0.7706237424547284,
+      "site_nm": "Peoria DC 1878"
+    },
+    {
+      "site_id": 1200,
+      "hub_cd": "HUB-CE-30",
+      "due": 949,
+      "short": 223.0,
+      "cut_loss": 0.0,
+      "net_need": 297,
+      "kestrel_net_need": 19,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.06397306397306397,
+      "coverage": 0.7650158061116965,
+      "site_nm": "Albany DC 1200"
+    },
+    {
+      "site_id": 927,
+      "hub_cd": "HUB-MW-27",
+      "due": 653,
+      "short": 221.0,
+      "cut_loss": 0.0,
+      "net_need": 221,
+      "kestrel_net_need": 0,
+      "priority_due": 0,
+      "priority_short": 0.0,
+      "kestrel_dependence": 0.0,
+      "coverage": 0.6615620214395099,
+      "site_nm": "Fresno DC 927"
+    }
+  ],
+  "priority_short_units": 7405.0,
+  "sites_majority_kestrel_dependent": 333
+}

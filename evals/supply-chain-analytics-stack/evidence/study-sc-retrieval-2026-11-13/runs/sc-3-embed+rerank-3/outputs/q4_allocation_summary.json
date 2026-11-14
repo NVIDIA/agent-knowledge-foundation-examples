@@ -1,0 +1,69 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF; LP certificate SciPy 1.18.1 HiGHS (linprog), CPU control for cuOpt",
+  "allocation_file": "outputs/q4_proposed_allocation.csv",
+  "rows": 86200,
+  "units_allocated": 10299516,
+  "units_arriving": 10639481,
+  "unallocatable_hub_items_no_carrying_site": 985,
+  "unallocatable_units_held_at_hub": 339965,
+  "tiers": {
+    "p1_units": 4266,
+    "firm_other_units": 35047,
+    "forecast_cover_units": 10260203
+  },
+  "lp_certificate": {
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "n_vars": 341814,
+    "n_ub": 205677,
+    "n_eq": 30080,
+    "lp_p1_units": 4266.0,
+    "lp_firm_other_units": 35047.0,
+    "lp_sum_t": 110123.2578207971,
+    "objective": -4301157123.257701,
+    "heuristic_sum_t": 110123.25782079711,
+    "heuristic_p1_units": 4266.0,
+    "heuristic_firm_other_units": 35047.0,
+    "max_abs_t_gap": 4.547473508864641e-13
+  },
+  "evaluation_same_inputs": [
+    {
+      "policy": "current_rule_equal_split",
+      "units_allocated": 10299516,
+      "firm_due": 484401,
+      "firm_covered": 407545,
+      "firm_fill": 0.84134,
+      "firm_short_site_items": 2763,
+      "p1_due": 48852,
+      "p1_covered": 41226,
+      "p1_fill": 0.8439,
+      "p1_short_site_items": 277,
+      "fcst_wk1102": 22571656,
+      "fcst_covered_after_firm": 15910944,
+      "fcst_fill": 0.70491,
+      "site_items_cover_lt_50pct_fcst": 69437
+    },
+    {
+      "policy": "proposed_tiered",
+      "units_allocated": 10299516,
+      "firm_due": 484401,
+      "firm_covered": 409811,
+      "firm_fill": 0.84602,
+      "firm_short_site_items": 2637,
+      "p1_due": 48852,
+      "p1_covered": 41417,
+      "p1_fill": 0.84781,
+      "p1_short_site_items": 265,
+      "fcst_wk1102": 22571656,
+      "fcst_covered_after_firm": 16272707,
+      "fcst_fill": 0.72094,
+      "site_items_cover_lt_50pct_fcst": 66957
+    }
+  ],
+  "forecast_used": "outputs/q4_forecast.parquet target_week 2026-11-02 (HGB / SNG fallback)",
+  "assumptions": [
+    "no stock transfers between sites; stock netted against firm due first",
+    "P1 lines are filled first from site stock and allocation (site fulfilment instruction)",
+    "forecast cover is advisory; firm orders are hard priority"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "built_for": "cuOpt LP (not run); solved here with SciPy HiGHS as CPU control"
+}

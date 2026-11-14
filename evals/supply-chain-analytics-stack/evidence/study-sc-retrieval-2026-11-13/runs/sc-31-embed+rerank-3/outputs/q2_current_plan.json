@@ -1,0 +1,142 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "rule_observed": {
+    "plan_eq_asn_qty_hub_items": 29864,
+    "plan_hub_items": 29864,
+    "arriving_hub_items_without_plan_lines": 1038,
+    "arriving_units_without_plan_lines": 349045,
+    "plan_lines_without_arrival": 0,
+    "hub_items_equal_split_within_1_unit": 1.0
+  },
+  "plan_units_paper": 13331140,
+  "plan_units_realized": 10272688,
+  "plan_lines": 103247,
+  "plan_sites": 2000,
+  "plan_items": 2999,
+  "coverage_stock_only": {
+    "firm_due": 493723,
+    "covered": 376936,
+    "coverage_pct": 76.346,
+    "short_units": 116787,
+    "short_site_items": 4198,
+    "short_sites": 1561,
+    "priority_due": 48689,
+    "priority_short": 10893,
+    "priority_coverage_pct": 77.627
+  },
+  "coverage_paper_plan": {
+    "firm_due": 493723,
+    "covered": 415061,
+    "coverage_pct": 84.068,
+    "short_units": 78662,
+    "short_site_items": 2860,
+    "short_sites": 1335,
+    "priority_due": 48689,
+    "priority_short": 7636,
+    "priority_coverage_pct": 84.317
+  },
+  "coverage_realized_plan": {
+    "firm_due": 493723,
+    "covered": 414660,
+    "coverage_pct": 83.986,
+    "short_units": 79063,
+    "short_site_items": 2888,
+    "short_sites": 1339,
+    "priority_due": 48689,
+    "priority_short": 7638,
+    "priority_coverage_pct": 84.313
+  },
+  "coverage_by_family_realized": [
+    {
+      "family_cd": "CABLE",
+      "firm_due": 62892,
+      "covered": 52402.0,
+      "short": 10490.0,
+      "coverage_pct": 83.32,
+      "short_on_paper": 10490.0
+    },
+    {
+      "family_cd": "CTRL",
+      "firm_due": 64738,
+      "covered": 52579.0,
+      "short": 12159.0,
+      "coverage_pct": 81.22,
+      "short_on_paper": 12159.0
+    },
+    {
+      "family_cd": "DRIVE",
+      "firm_due": 60931,
+      "covered": 49406.0,
+      "short": 11525.0,
+      "coverage_pct": 81.09,
+      "short_on_paper": 11525.0
+    },
+    {
+      "family_cd": "FRAME",
+      "firm_due": 61518,
+      "covered": 57032.0,
+      "short": 4486.0,
+      "coverage_pct": 92.71,
+      "short_on_paper": 4245.0
+    },
+    {
+      "family_cd": "HUB",
+      "firm_due": 59241,
+      "covered": 47900.0,
+      "short": 11341.0,
+      "coverage_pct": 80.86,
+      "short_on_paper": 11341.0
+    },
+    {
+      "family_cd": "MOUNT",
+      "firm_due": 60619,
+      "covered": 48435.0,
+      "short": 12184.0,
+      "coverage_pct": 79.9,
+      "short_on_paper": 12184.0
+    },
+    {
+      "family_cd": "PANEL",
+      "firm_due": 62092,
+      "covered": 49851.0,
+      "short": 12241.0,
+      "coverage_pct": 80.29,
+      "short_on_paper": 12241.0
+    },
+    {
+      "family_cd": "SENSOR",
+      "firm_due": 61692,
+      "covered": 57055.0,
+      "short": 4637.0,
+      "coverage_pct": 92.48,
+      "short_on_paper": 4477.0
+    }
+  ],
+  "firm_due_site_items_with_plan_line": 0.3371185237757275
+}

@@ -1,0 +1,190 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "as_of": "2026-10-26",
+  "need_by": "2026-11-02",
+  "receipt_cutoff": "2026-11-01",
+  "docs_nonroutine": {
+    "DOC-00701": "# Amendment: service terms for Keystone Foods 963",
+    "DOC-01695": "# Expedite quotation for sensor units",
+    "DOC-02689": "# Amendment: service terms for Lumen Energy 5297",
+    "DOC-03113": "# Expedite quotation for frame units",
+    "DOC-04612": "# Expedite quotation for drive units",
+    "DOC-05165": "# Amendment: service terms for Birch Retail 809",
+    "DOC-05444": "# SOP-114 Replenishment data definitions",
+    "DOC-06360": "# Re: next week volumes",
+    "DOC-06846": "# Amendment: service terms for Harbor Foods 2323",
+    "DOC-07361": "# Correction KCL-2026-118-R1",
+    "DOC-07557": "# Fuel surcharge update",
+    "DOC-07593": "# Formal notice KCL-2026-118: revised shipment quantities"
+  },
+  "notice_checks": {
+    "notice_lines": 13500,
+    "notice_asn_found": 13500,
+    "notice_hub_item_match": 13500,
+    "notice_before_qty_equals_asn_qty": 13500,
+    "notice_all_supplier_kestrel": true,
+    "notice_cut_ratio_overall": 0.6,
+    "kestrel_asns_total": 17955,
+    "kestrel_asns_not_in_notice": 4455,
+    "r1_lines": 750,
+    "r1_asns_in_notice": 750,
+    "r1_hubs": [
+      "HUB-CE-18"
+    ],
+    "notice_lines_for_HUB-CE-18": 750
+  },
+  "stock_by_status_ea": [
+    {
+      "inv_stat_cd": "10",
+      "rows": 298972,
+      "qty_ea": 17497867
+    },
+    {
+      "inv_stat_cd": "20",
+      "rows": 74609,
+      "qty_ea": 2343784
+    },
+    {
+      "inv_stat_cd": "30",
+      "rows": 29813,
+      "qty_ea": 935098
+    },
+    {
+      "inv_stat_cd": "40",
+      "rows": 59836,
+      "qty_ea": 1884449
+    }
+  ],
+  "cs_rows_converted": 154688,
+  "usable_ea_total": 17497867,
+  "raw_qty_status10_unconverted": 12509102,
+  "so_mix": [
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "req_on_or_before_need_by": false,
+      "lines": 550,
+      "units": 23630
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "INT",
+      "req_on_or_before_need_by": true,
+      "lines": 462,
+      "units": 19516
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "req_on_or_before_need_by": false,
+      "lines": 2351,
+      "units": 99061
+    },
+    {
+      "status_cd": "C",
+      "ord_type_cd": "STD",
+      "req_on_or_before_need_by": true,
+      "lines": 1838,
+      "units": 80078
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "req_on_or_before_need_by": false,
+      "lines": 1700,
+      "units": 72301
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "INT",
+      "req_on_or_before_need_by": true,
+      "lines": 1422,
+      "units": 61827
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "req_on_or_before_need_by": false,
+      "lines": 6766,
+      "units": 288794
+    },
+    {
+      "status_cd": "P",
+      "ord_type_cd": "STD",
+      "req_on_or_before_need_by": true,
+      "lines": 5904,
+      "units": 253230
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "req_on_or_before_need_by": false,
+      "lines": 3454,
+      "units": 146852
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "INT",
+      "req_on_or_before_need_by": true,
+      "lines": 2871,
+      "units": 122666
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "req_on_or_before_need_by": false,
+      "lines": 13815,
+      "units": 585956
+    },
+    {
+      "status_cd": "R",
+      "ord_type_cd": "STD",
+      "req_on_or_before_need_by": true,
+      "lines": 11503,
+      "units": 489627
+    }
+  ],
+  "firm_due_units": 489627,
+  "firm_due_lines": 11503,
+  "supply": {
+    "asn_rows_all": 51851,
+    "asn_qty_all": 20537462,
+    "asn_rows_arriving": 30803,
+    "asn_qty_arriving_asn_basis": 13689289,
+    "qty_arriving_revised": 10547152,
+    "kestrel_arriving_asn_basis": 8734954,
+    "kestrel_arriving_revised": 5592817,
+    "kestrel_arriving_by_family": {
+      "FRAME": {
+        "qty_ship": 4370721,
+        "qty_118": 2422569,
+        "qty_expected": 2800215
+      },
+      "SENSOR": {
+        "qty_ship": 4364233,
+        "qty_118": 2426177,
+        "qty_expected": 2792602
+      }
+    },
+    "r1_effect_ce18_arriving": {
+      "after_118": 270956,
+      "after_r1": 361280,
+      "asn": 451589
+    },
+    "arriving_after_cutoff_excluded_qty_revised": 6848173,
+    "by_source": {
+      "ASN": {
+        "size": 17303,
+        "sum": 5608082
+      },
+      "KCL-2026-118 (DOC-07593)": {
+        "size": 12750,
+        "sum": 4577790
+      },
+      "KCL-2026-118-R1 (DOC-07361)": {
+        "size": 750,
+        "sum": 361280
+      }
+    }
+  }
+}

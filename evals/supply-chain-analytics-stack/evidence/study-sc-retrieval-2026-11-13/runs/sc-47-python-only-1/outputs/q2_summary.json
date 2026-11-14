@@ -1,0 +1,157 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "plan_register": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 2,
+      "version": 3,
+      "status_cd": "REL",
+      "created_ts": "2026-10-23T16:30"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30",
+    "rule": "SOP-114: highest version with status REL (WIP v4 is a draft, ARC v2 archived)"
+  },
+  "plan_lines": 102718,
+  "plan_units_as_written": 13330873,
+  "plan_units_on_actual_arrivals": 10271028,
+  "arriving_units_total": 10616112,
+  "arriving_units_on_plan_hub_items": 10271028,
+  "hub_items_over_allocated_vs_arrivals": 13077,
+  "over_allocation_units": 3059845,
+  "arrivals_with_no_plan_line_units": 345084,
+  "plan_rule_inferred": "within each hub-item the plan splits units in proportion to the 4-week BASE forecast (corr of shares 0.96); firm orders not considered",
+  "firm_due_site_items_without_plan_line": 7329,
+  "coverage_total": {
+    "firm_due": 492010,
+    "covered_stock_only": 372811,
+    "covered_plan_as_written": 412206,
+    "covered_plan_on_actual_arrivals": 411786,
+    "coverage_pct_as_written": 83.78,
+    "coverage_pct_actual": 83.69,
+    "site_items_short_actual": 2860
+  },
+  "coverage_by_family": {
+    "CABLE": {
+      "firm_due": 59683,
+      "covered_stock_only": 45471,
+      "covered_plan_as_written": 48758,
+      "covered_plan_on_actual_arrivals": 48758,
+      "coverage_pct_as_written": 81.69,
+      "coverage_pct_actual": 81.69,
+      "site_items_short_actual": 400
+    },
+    "CTRL": {
+      "firm_due": 64133,
+      "covered_stock_only": 47963,
+      "covered_plan_as_written": 51926,
+      "covered_plan_on_actual_arrivals": 51926,
+      "coverage_pct_as_written": 80.97,
+      "coverage_pct_actual": 80.97,
+      "site_items_short_actual": 445
+    },
+    "DRIVE": {
+      "firm_due": 61141,
+      "covered_stock_only": 46569,
+      "covered_plan_as_written": 49616,
+      "covered_plan_on_actual_arrivals": 49616,
+      "coverage_pct_as_written": 81.15,
+      "coverage_pct_actual": 81.15,
+      "site_items_short_actual": 409
+    },
+    "FRAME": {
+      "firm_due": 61159,
+      "covered_stock_only": 45997,
+      "covered_plan_as_written": 56151,
+      "covered_plan_on_actual_arrivals": 55909,
+      "coverage_pct_as_written": 91.81,
+      "coverage_pct_actual": 91.42,
+      "site_items_short_actual": 184
+    },
+    "HUB": {
+      "firm_due": 62492,
+      "covered_stock_only": 47197,
+      "covered_plan_as_written": 50357,
+      "covered_plan_on_actual_arrivals": 50357,
+      "coverage_pct_as_written": 80.58,
+      "coverage_pct_actual": 80.58,
+      "site_items_short_actual": 435
+    },
+    "MOUNT": {
+      "firm_due": 60553,
+      "covered_stock_only": 45912,
+      "covered_plan_as_written": 48467,
+      "covered_plan_on_actual_arrivals": 48467,
+      "coverage_pct_as_written": 80.04,
+      "coverage_pct_actual": 80.04,
+      "site_items_short_actual": 418
+    },
+    "PANEL": {
+      "firm_due": 61972,
+      "covered_stock_only": 46922,
+      "covered_plan_as_written": 49915,
+      "covered_plan_on_actual_arrivals": 49915,
+      "coverage_pct_as_written": 80.54,
+      "coverage_pct_actual": 80.54,
+      "site_items_short_actual": 421
+    },
+    "SENSOR": {
+      "firm_due": 60877,
+      "covered_stock_only": 46780,
+      "covered_plan_as_written": 57016,
+      "covered_plan_on_actual_arrivals": 56838,
+      "coverage_pct_as_written": 93.66,
+      "coverage_pct_actual": 93.37,
+      "site_items_short_actual": 148
+    }
+  },
+  "alloc_by_family": {
+    "CABLE": {
+      "qty_alloc": 797361,
+      "alloc_feasible": 797361
+    },
+    "CTRL": {
+      "qty_alloc": 810458,
+      "alloc_feasible": 810458
+    },
+    "DRIVE": {
+      "qty_alloc": 809429,
+      "alloc_feasible": 809429
+    },
+    "FRAME": {
+      "qty_alloc": 4251072,
+      "alloc_feasible": 2724144
+    },
+    "HUB": {
+      "qty_alloc": 815139,
+      "alloc_feasible": 815139
+    },
+    "MOUNT": {
+      "qty_alloc": 786460,
+      "alloc_feasible": 786460
+    },
+    "PANEL": {
+      "qty_alloc": 776799,
+      "alloc_feasible": 776799
+    },
+    "SENSOR": {
+      "qty_alloc": 4284155,
+      "alloc_feasible": 2751238
+    }
+  }
+}

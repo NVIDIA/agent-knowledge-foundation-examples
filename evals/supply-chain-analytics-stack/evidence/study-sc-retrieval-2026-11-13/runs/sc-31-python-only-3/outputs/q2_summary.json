@@ -1,0 +1,79 @@
+{
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "current_plan": {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+  },
+  "other_plans": [
+    {
+      "plan_id": 1,
+      "version": 2,
+      "status_cd": "ARC",
+      "created_ts": "2026-10-19T09:00"
+    },
+    {
+      "plan_id": 3,
+      "version": 4,
+      "status_cd": "WIP",
+      "created_ts": "2026-10-25T11:05"
+    }
+  ],
+  "plan_lines": 103247,
+  "plan_units": 13331140,
+  "plan_units_by_family": {
+    "CABLE": 790601,
+    "CTRL": 814181,
+    "DRIVE": 779402,
+    "FRAME": 4282833,
+    "HUB": 799234,
+    "MOUNT": 821026,
+    "PANEL": 805453,
+    "SENSOR": 4238410
+  },
+  "reconciliation_vs_asn": {
+    "hub_items_in_plan": 29864,
+    "hub_items_with_arrivals": 30902,
+    "plan_equals_original_asn": 29864,
+    "plan_exceeds_revised_supply": 13047,
+    "over_commit_units": 3058452
+  },
+  "coverage": {
+    "stock_only": {
+      "firm_units": 493723,
+      "covered": 376936,
+      "short": 116787,
+      "fill_rate": 0.7635,
+      "priority_units": 48689,
+      "priority_short": 10893,
+      "site_items_short": 4198,
+      "sites_short": 1561
+    },
+    "plan_as_written_original_asn": {
+      "firm_units": 493723,
+      "covered": 415061,
+      "short": 78662,
+      "fill_rate": 0.8407,
+      "priority_units": 48689,
+      "priority_short": 7636,
+      "site_items_short": 2860,
+      "sites_short": 1335
+    },
+    "current_rule_on_revised_supply": {
+      "firm_units": 493723,
+      "covered": 414660,
+      "short": 79063,
+      "fill_rate": 0.8399,
+      "priority_units": 48689,
+      "priority_short": 7638,
+      "site_items_short": 2888,
+      "sites_short": 1339
+    }
+  },
+  "assumptions": [
+    "usable stock (status 10) at the site serves firm due orders first",
+    "allocated arrivals reach the site by the need-by date (no hub-to-site lead times in data)",
+    "current rule under a cut = pro-rata scaling of the released plan per hub-item"
+  ]
+}
