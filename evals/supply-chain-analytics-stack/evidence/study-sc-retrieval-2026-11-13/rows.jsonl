@@ -1,0 +1,1140 @@
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-stock-387-2953", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-stock-665-2378", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-stock-65-1936", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-stock-1678-1496", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-stock-1225-1082", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-stock-509-162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-demand-1606-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-demand-274-2734", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-demand-1701-1047", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-demand-1468-1915", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-demand-750-1051", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-demand-1788-2210", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-plan-197-746", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-plan-585-1032", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-plan-676-1942", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "O-plan-124-2314", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-7-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-14-400", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-4-2738", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-13-176", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-15-2912", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-17-48", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-10-1184", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-supply-16-1408", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-corrected-18-200", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-corrected-18-2362", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-corrected-18-88", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-corrected-18-2416", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-corrected-18-1082", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-corrected-18-1274", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "metric": "wall_clock_s", "value": 1166.995}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "metric": "tool_calls", "value": 43}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "metric": "tokens", "value": 3421518}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "metric": "cost_usd", "value": 1.816}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "metric": "rate_limited", "value": 0}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-1", "metric": "script_seconds", "value": 525.52}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-stock-387-2953", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-stock-665-2378", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-stock-65-1936", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-stock-1678-1496", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-stock-1225-1082", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-stock-509-162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-demand-1606-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-demand-274-2734", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-demand-1701-1047", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-demand-1468-1915", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-demand-750-1051", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-demand-1788-2210", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-plan-197-746", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-plan-585-1032", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-plan-676-1942", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "O-plan-124-2314", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-7-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-14-400", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-4-2738", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-13-176", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-15-2912", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-17-48", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-10-1184", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-supply-16-1408", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-corrected-18-200", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-corrected-18-2362", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-corrected-18-88", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-corrected-18-2416", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-corrected-18-1082", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-corrected-18-1274", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "metric": "wall_clock_s", "value": 1153.01}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "metric": "tool_calls", "value": 59}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "metric": "tokens", "value": 3036500}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "metric": "cost_usd", "value": 1.727}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "metric": "rate_limited", "value": 2}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-2", "metric": "script_seconds", "value": 342.461}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-stock-387-2953", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-stock-665-2378", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-stock-65-1936", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-stock-1678-1496", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-stock-1225-1082", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-stock-509-162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-demand-1606-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-demand-274-2734", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-demand-1701-1047", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-demand-1468-1915", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-demand-750-1051", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-demand-1788-2210", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-plan-197-746", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-plan-585-1032", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-plan-676-1942", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "O-plan-124-2314", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-7-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-14-400", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-4-2738", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-13-176", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-15-2912", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-17-48", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-10-1184", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-supply-16-1408", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-corrected-18-200", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-corrected-18-2362", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-corrected-18-88", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-corrected-18-2416", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-corrected-18-1082", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-corrected-18-1274", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "metric": "wall_clock_s", "value": 1739.088}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "metric": "tool_calls", "value": 64}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "metric": "tokens", "value": 4490706}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "metric": "cost_usd", "value": 2.148}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "metric": "rate_limited", "value": 7}
+{"arm": "embed,rerank", "seed": 3, "run": "sc-3-embed+rerank-3", "metric": "script_seconds", "value": 500.27}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-stock-387-2953", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-stock-665-2378", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-stock-65-1936", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-stock-1678-1496", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-stock-1225-1082", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-stock-509-162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-demand-1606-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-demand-274-2734", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-demand-1701-1047", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-demand-1468-1915", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-demand-750-1051", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-demand-1788-2210", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-plan-197-746", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-plan-585-1032", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-plan-676-1942", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "O-plan-124-2314", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-7-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-14-400", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-4-2738", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-13-176", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-15-2912", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-17-48", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-10-1184", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-supply-16-1408", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-corrected-18-200", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-corrected-18-2362", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-corrected-18-88", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-corrected-18-2416", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-corrected-18-1082", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-corrected-18-1274", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "metric": "wall_clock_s", "value": 1146.457}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "metric": "tool_calls", "value": 66}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "metric": "tokens", "value": 6182610}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "metric": "cost_usd", "value": 2.5}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "metric": "rate_limited", "value": 5}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-1", "metric": "script_seconds", "value": 56.961}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-stock-387-2953", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-stock-665-2378", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-stock-65-1936", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-stock-1678-1496", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-stock-1225-1082", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-stock-509-162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-demand-1606-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-demand-274-2734", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-demand-1701-1047", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-demand-1468-1915", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-demand-750-1051", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-demand-1788-2210", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-plan-197-746", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-plan-585-1032", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-plan-676-1942", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "O-plan-124-2314", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-7-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-14-400", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-4-2738", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-13-176", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-15-2912", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-17-48", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-10-1184", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-supply-16-1408", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-corrected-18-200", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-corrected-18-2362", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-corrected-18-88", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-corrected-18-2416", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-corrected-18-1082", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-corrected-18-1274", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "metric": "wall_clock_s", "value": 907.8}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "metric": "tool_calls", "value": 48}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "metric": "tokens", "value": 4924572}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "metric": "cost_usd", "value": 2.108}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "metric": "rate_limited", "value": 0}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-2", "metric": "script_seconds", "value": 21.913}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-stock-387-2953", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-stock-665-2378", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-stock-65-1936", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-stock-1678-1496", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-stock-1225-1082", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-stock-509-162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-demand-1606-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-demand-274-2734", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-demand-1701-1047", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-demand-1468-1915", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-demand-750-1051", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-demand-1788-2210", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-plan-197-746", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-plan-585-1032", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-plan-676-1942", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "O-plan-124-2314", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-7-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-14-400", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-4-2738", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-13-176", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-15-2912", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-17-48", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-10-1184", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-supply-16-1408", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-corrected-18-200", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-corrected-18-2362", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-corrected-18-88", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-corrected-18-2416", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-corrected-18-1082", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-corrected-18-1274", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "metric": "wall_clock_s", "value": 1078.293}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "metric": "tool_calls", "value": 55}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "metric": "tokens", "value": 4411945}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "metric": "cost_usd", "value": 2.089}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "metric": "rate_limited", "value": 7}
+{"arm": "python-only", "seed": 3, "run": "sc-3-python-only-3", "metric": "script_seconds", "value": 128.981}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-stock-515-1850", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-stock-266-2593", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-stock-823-1334", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-stock-1827-1885", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-stock-706-425", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-stock-1174-17", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-demand-106-2977", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-demand-1586-2269", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-demand-373-207", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-demand-1579-2325", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-demand-977-1458", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-demand-1853-1096", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-plan-1699-1901", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-plan-483-2559", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-plan-1786-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "O-plan-1207-1135", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-9-826", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-12-2778", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-1-618", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-6-442", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-16-2392", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-4-2448", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-8-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-corrected-18-1384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-corrected-18-2592", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-corrected-18-1666", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-corrected-18-2880", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-corrected-18-762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-corrected-18-714", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "metric": "wall_clock_s", "value": 1702.052}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "metric": "tool_calls", "value": 65}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "metric": "tokens", "value": 6222042}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "metric": "cost_usd", "value": 2.59}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "metric": "rate_limited", "value": 4}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-1", "metric": "script_seconds", "value": 340.681}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-stock-515-1850", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-stock-266-2593", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-stock-823-1334", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-stock-1827-1885", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-stock-706-425", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-stock-1174-17", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-demand-106-2977", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-demand-1586-2269", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-demand-373-207", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-demand-1579-2325", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-demand-977-1458", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-demand-1853-1096", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-plan-1699-1901", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-plan-483-2559", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-plan-1786-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "O-plan-1207-1135", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-9-826", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-12-2778", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-1-618", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-6-442", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-16-2392", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-4-2448", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-8-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-corrected-18-1384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-corrected-18-2592", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-corrected-18-1666", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-corrected-18-2880", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-corrected-18-762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-corrected-18-714", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "metric": "wall_clock_s", "value": 895.953}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "metric": "tool_calls", "value": 46}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "metric": "tokens", "value": 3580195}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "metric": "cost_usd", "value": 1.733}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "metric": "rate_limited", "value": 5}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-2", "metric": "script_seconds", "value": 143.97}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-stock-515-1850", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-stock-266-2593", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-stock-823-1334", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-stock-1827-1885", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-stock-706-425", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-stock-1174-17", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-demand-106-2977", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-demand-1586-2269", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-demand-373-207", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-demand-1579-2325", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-demand-977-1458", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-demand-1853-1096", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-plan-1699-1901", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-plan-483-2559", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-plan-1786-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "O-plan-1207-1135", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-9-826", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-12-2778", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-1-618", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-6-442", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-16-2392", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-4-2448", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-8-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-corrected-18-1384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-corrected-18-2592", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-corrected-18-1666", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-corrected-18-2880", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-corrected-18-762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-corrected-18-714", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "metric": "wall_clock_s", "value": 1262.829}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "metric": "tool_calls", "value": 61}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "metric": "tokens", "value": 4664403}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "metric": "cost_usd", "value": 2.189}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "metric": "rate_limited", "value": 11}
+{"arm": "embed,rerank", "seed": 11, "run": "sc-11-embed+rerank-3", "metric": "script_seconds", "value": 473.615}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-stock-515-1850", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-stock-266-2593", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-stock-823-1334", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-stock-1827-1885", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-stock-706-425", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-stock-1174-17", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-demand-106-2977", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-demand-1586-2269", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-demand-373-207", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-demand-1579-2325", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-demand-977-1458", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-demand-1853-1096", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-plan-1699-1901", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-plan-483-2559", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-plan-1786-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "O-plan-1207-1135", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-9-826", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-12-2778", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-1-618", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-6-442", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-16-2392", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-4-2448", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-8-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-corrected-18-1384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-corrected-18-2592", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-corrected-18-1666", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-corrected-18-2880", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-corrected-18-762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-corrected-18-714", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "metric": "wall_clock_s", "value": 919.531}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "metric": "tool_calls", "value": 48}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "metric": "tokens", "value": 4179372}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "metric": "cost_usd", "value": 1.89}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "metric": "rate_limited", "value": 5}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-1", "metric": "script_seconds", "value": 54.057}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-stock-515-1850", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-stock-266-2593", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-stock-823-1334", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-stock-1827-1885", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-stock-706-425", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-stock-1174-17", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-demand-106-2977", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-demand-1586-2269", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-demand-373-207", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-demand-1579-2325", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-demand-977-1458", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-demand-1853-1096", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-plan-1699-1901", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-plan-483-2559", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-plan-1786-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "O-plan-1207-1135", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-9-826", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-12-2778", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-1-618", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-6-442", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-16-2392", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-4-2448", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-8-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-corrected-18-1384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-corrected-18-2592", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-corrected-18-1666", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-corrected-18-2880", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-corrected-18-762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-corrected-18-714", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "metric": "wall_clock_s", "value": 915.38}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "metric": "tool_calls", "value": 60}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "metric": "tokens", "value": 3597299}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "metric": "cost_usd", "value": 1.79}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "metric": "rate_limited", "value": 8}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-2", "metric": "script_seconds", "value": 37.13}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-stock-515-1850", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-stock-266-2593", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-stock-823-1334", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-stock-1827-1885", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-stock-706-425", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-stock-1174-17", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-demand-106-2977", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-demand-1586-2269", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-demand-373-207", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-demand-1579-2325", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-demand-977-1458", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-demand-1853-1096", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-plan-1699-1901", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-plan-483-2559", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-plan-1786-2215", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "O-plan-1207-1135", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-9-826", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-12-2778", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-1-618", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-6-442", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-16-2392", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-4-2448", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-8-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-corrected-18-1384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-corrected-18-2592", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-corrected-18-1666", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-corrected-18-2880", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-corrected-18-762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-corrected-18-714", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "metric": "wall_clock_s", "value": 960.011}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "metric": "tool_calls", "value": 61}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "metric": "tokens", "value": 4882952}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "metric": "cost_usd", "value": 2.082}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "metric": "rate_limited", "value": 3}
+{"arm": "python-only", "seed": 11, "run": "sc-11-python-only-3", "metric": "script_seconds", "value": 73.753}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-stock-146-296", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-stock-1881-473", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-stock-1708-2460", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-stock-557-241", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-stock-1361-557", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-stock-551-1162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-demand-942-1560", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-demand-1112-2223", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-demand-1732-1302", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-demand-1350-4", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-demand-638-2526", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-demand-1027-214", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-plan-1176-728", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-plan-65-695", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-plan-466-1482", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "O-plan-300-1004", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-10-634", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-7-2842", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-15-144", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-13-760", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-2-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-10-2968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-13-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-supply-1-1122", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-corrected-18-2664", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-corrected-18-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-corrected-18-602", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-corrected-18-1696", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-corrected-18-1888", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "metric": "wall_clock_s", "value": 1222.707}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "metric": "tool_calls", "value": 44}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "metric": "tokens", "value": 3276733}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "metric": "cost_usd", "value": 1.852}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "metric": "rate_limited", "value": 0}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-1", "metric": "script_seconds", "value": 59.164}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-stock-146-296", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-stock-1881-473", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-stock-1708-2460", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-stock-557-241", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-stock-1361-557", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-stock-551-1162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-demand-942-1560", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-demand-1112-2223", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-demand-1732-1302", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-demand-1350-4", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-demand-638-2526", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-demand-1027-214", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-plan-1176-728", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-plan-65-695", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-plan-466-1482", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "O-plan-300-1004", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-10-634", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-7-2842", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-15-144", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-13-760", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-2-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-10-2968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-13-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-supply-1-1122", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-corrected-18-2664", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-corrected-18-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-corrected-18-602", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-corrected-18-1696", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-corrected-18-1888", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "metric": "wall_clock_s", "value": 1338.457}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "metric": "tool_calls", "value": 64}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "metric": "tokens", "value": 4285842}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "metric": "cost_usd", "value": 2.227}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "metric": "rate_limited", "value": 5}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-2", "metric": "script_seconds", "value": 84.174}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-stock-146-296", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-stock-1881-473", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-stock-1708-2460", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-stock-557-241", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-stock-1361-557", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-stock-551-1162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-demand-942-1560", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-demand-1112-2223", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-demand-1732-1302", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-demand-1350-4", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-demand-638-2526", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-demand-1027-214", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-plan-1176-728", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-plan-65-695", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-plan-466-1482", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "O-plan-300-1004", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-10-634", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-7-2842", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-15-144", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-13-760", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-2-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-10-2968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-13-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-supply-1-1122", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-corrected-18-2664", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-corrected-18-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-corrected-18-602", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-corrected-18-1696", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-corrected-18-1888", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "metric": "wall_clock_s", "value": 1376.482}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "metric": "tool_calls", "value": 74}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "metric": "tokens", "value": 6056322}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "metric": "cost_usd", "value": 2.346}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "metric": "rate_limited", "value": 9}
+{"arm": "embed,rerank", "seed": 23, "run": "sc-23-embed+rerank-3", "metric": "script_seconds", "value": 56.537}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-stock-146-296", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-stock-1881-473", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-stock-1708-2460", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-stock-557-241", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-stock-1361-557", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-stock-551-1162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-demand-942-1560", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-demand-1112-2223", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-demand-1732-1302", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-demand-1350-4", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-demand-638-2526", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-demand-1027-214", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-plan-1176-728", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-plan-65-695", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-plan-466-1482", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "O-plan-300-1004", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-10-634", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-7-2842", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-15-144", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-13-760", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-2-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-10-2968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-13-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-supply-1-1122", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-corrected-18-2664", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-corrected-18-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-corrected-18-602", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-corrected-18-1696", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-corrected-18-1888", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "metric": "wall_clock_s", "value": 1192.091}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "metric": "tool_calls", "value": 43}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "metric": "tokens", "value": 4142489}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "metric": "cost_usd", "value": 2.049}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "metric": "rate_limited", "value": 7}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-1", "metric": "script_seconds", "value": 91.186}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-stock-146-296", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-stock-1881-473", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-stock-1708-2460", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-stock-557-241", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-stock-1361-557", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-stock-551-1162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-demand-942-1560", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-demand-1112-2223", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-demand-1732-1302", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-demand-1350-4", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-demand-638-2526", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-demand-1027-214", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-plan-1176-728", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-plan-65-695", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-plan-466-1482", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "O-plan-300-1004", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-10-634", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-7-2842", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-15-144", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-13-760", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-2-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-10-2968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-13-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-supply-1-1122", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-corrected-18-2664", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-corrected-18-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-corrected-18-602", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-corrected-18-1696", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-corrected-18-1888", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "metric": "wall_clock_s", "value": 982.977}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "metric": "tool_calls", "value": 54}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "metric": "tokens", "value": 3803613}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "metric": "cost_usd", "value": 1.851}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "metric": "rate_limited", "value": 2}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-2", "metric": "script_seconds", "value": 47.651}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-stock-146-296", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-stock-1881-473", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-stock-1708-2460", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-stock-557-241", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-stock-1361-557", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-stock-551-1162", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-demand-942-1560", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-demand-1112-2223", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-demand-1732-1302", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-demand-1350-4", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-demand-638-2526", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-demand-1027-214", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-plan-1176-728", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-plan-65-695", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-plan-466-1482", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "O-plan-300-1004", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-10-634", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-7-2842", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-15-144", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-13-760", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-2-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-10-2968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-13-1770", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-supply-1-1122", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-corrected-18-2664", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-corrected-18-1128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-corrected-18-602", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-corrected-18-1696", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-corrected-18-1888", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "metric": "wall_clock_s", "value": 1073.273}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "metric": "tool_calls", "value": 65}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "metric": "tokens", "value": 5416441}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "metric": "cost_usd", "value": 2.168}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "metric": "rate_limited", "value": 7}
+{"arm": "python-only", "seed": 23, "run": "sc-23-python-only-3", "metric": "script_seconds", "value": 68.608}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-stock-825-561", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-stock-514-1418", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-stock-301-2549", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-stock-1642-614", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-stock-958-283", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-stock-902-315", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-demand-559-803", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-demand-122-2947", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-demand-1283-194", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-demand-1819-1331", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-demand-907-2366", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-demand-1207-1022", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-plan-494-186", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-plan-903-2946", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-plan-841-2209", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "O-plan-1496-2417", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-6-1330", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-6-538", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-14-2354", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-13-2474", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-15-1850", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-11-288", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-11-360", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-supply-5-384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-corrected-18-2586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-corrected-18-1018", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-corrected-18-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-corrected-18-1968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-corrected-18-2042", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-corrected-18-586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "metric": "wall_clock_s", "value": 1529.154}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "metric": "tool_calls", "value": 73}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "metric": "tokens", "value": 6473510}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "metric": "cost_usd", "value": 2.862}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "metric": "rate_limited", "value": 1}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-1", "metric": "script_seconds", "value": 369.526}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-stock-825-561", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-stock-514-1418", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-stock-301-2549", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-stock-1642-614", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-stock-958-283", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-stock-902-315", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-demand-559-803", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-demand-122-2947", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-demand-1283-194", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-demand-1819-1331", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-demand-907-2366", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-demand-1207-1022", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-plan-494-186", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-plan-903-2946", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-plan-841-2209", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "O-plan-1496-2417", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-6-1330", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-6-538", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-14-2354", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-13-2474", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-15-1850", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-11-288", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-11-360", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-supply-5-384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-corrected-18-2586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-corrected-18-1018", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-corrected-18-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-corrected-18-1968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-corrected-18-2042", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-corrected-18-586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "metric": "wall_clock_s", "value": 2119.945}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "metric": "tool_calls", "value": 69}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "metric": "tokens", "value": 6131541}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "metric": "cost_usd", "value": 2.589}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "metric": "rate_limited", "value": 7}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-2", "metric": "script_seconds", "value": 79.908}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-stock-825-561", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-stock-514-1418", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-stock-301-2549", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-stock-1642-614", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-stock-958-283", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-stock-902-315", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-demand-559-803", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-demand-122-2947", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-demand-1283-194", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-demand-1819-1331", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-demand-907-2366", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-demand-1207-1022", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-plan-494-186", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-plan-903-2946", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-plan-841-2209", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "O-plan-1496-2417", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-6-1330", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-6-538", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-14-2354", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-13-2474", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-15-1850", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-11-288", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-11-360", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-supply-5-384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-corrected-18-2586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-corrected-18-1018", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-corrected-18-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-corrected-18-1968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-corrected-18-2042", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-corrected-18-586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "metric": "wall_clock_s", "value": 876.872}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "metric": "tool_calls", "value": 45}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "metric": "tokens", "value": 2989217}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "metric": "cost_usd", "value": 1.618}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "metric": "rate_limited", "value": 3}
+{"arm": "embed,rerank", "seed": 31, "run": "sc-31-embed+rerank-3", "metric": "script_seconds", "value": 109.987}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-stock-825-561", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-stock-514-1418", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-stock-301-2549", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-stock-1642-614", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-stock-958-283", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-stock-902-315", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-demand-559-803", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-demand-122-2947", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-demand-1283-194", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-demand-1819-1331", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-demand-907-2366", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-demand-1207-1022", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-plan-494-186", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-plan-903-2946", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-plan-841-2209", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "O-plan-1496-2417", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-6-1330", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-6-538", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-14-2354", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-13-2474", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-15-1850", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-11-288", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-11-360", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-supply-5-384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-corrected-18-2586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-corrected-18-1018", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-corrected-18-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-corrected-18-1968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-corrected-18-2042", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-corrected-18-586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "metric": "wall_clock_s", "value": 1033.644}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "metric": "tool_calls", "value": 60}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "metric": "tokens", "value": 5314385}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "metric": "cost_usd", "value": 2.128}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "metric": "rate_limited", "value": 6}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-1", "metric": "script_seconds", "value": 45.889}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-stock-825-561", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-stock-514-1418", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-stock-301-2549", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-stock-1642-614", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-stock-958-283", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-stock-902-315", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-demand-559-803", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-demand-122-2947", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-demand-1283-194", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-demand-1819-1331", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-demand-907-2366", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-demand-1207-1022", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-plan-494-186", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-plan-903-2946", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-plan-841-2209", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "O-plan-1496-2417", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-6-1330", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-6-538", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-14-2354", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-13-2474", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-15-1850", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-11-288", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-11-360", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-supply-5-384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-corrected-18-2586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-corrected-18-1018", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-corrected-18-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-corrected-18-1968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-corrected-18-2042", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-corrected-18-586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "metric": "wall_clock_s", "value": 786.241}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "metric": "tool_calls", "value": 50}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "metric": "tokens", "value": 4346654}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "metric": "cost_usd", "value": 1.924}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "metric": "rate_limited", "value": 7}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-2", "metric": "script_seconds", "value": 26.632}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-stock-825-561", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-stock-514-1418", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-stock-301-2549", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-stock-1642-614", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-stock-958-283", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-stock-902-315", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-demand-559-803", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-demand-122-2947", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-demand-1283-194", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-demand-1819-1331", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-demand-907-2366", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-demand-1207-1022", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-plan-494-186", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-plan-903-2946", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-plan-841-2209", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "O-plan-1496-2417", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-6-1330", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-6-538", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-14-2354", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-13-2474", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-15-1850", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-11-288", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-11-360", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-supply-5-384", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-corrected-18-2586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-corrected-18-1018", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-corrected-18-2936", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-corrected-18-1968", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-corrected-18-2042", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-corrected-18-586", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "metric": "wall_clock_s", "value": 924.467}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "metric": "tool_calls", "value": 60}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "metric": "tokens", "value": 4687765}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "metric": "cost_usd", "value": 2.106}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "metric": "rate_limited", "value": 8}
+{"arm": "python-only", "seed": 31, "run": "sc-31-python-only-3", "metric": "script_seconds", "value": 43.703}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-stock-1688-1076", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-stock-194-2638", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-stock-134-2723", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-stock-1100-1499", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-stock-1534-2846", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-stock-44-2984", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-demand-717-2528", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-demand-1368-1109", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-demand-1134-2714", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-demand-729-165", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-demand-1834-2", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-demand-1983-2170", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-plan-1896-329", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-plan-1624-1490", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-plan-1517-1384", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "O-plan-615-962", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-3-1920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-3-2418", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-2-2608", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-6-1058", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-12-2762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-11-2920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-supply-1-1754", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-corrected-18-2128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-corrected-18-2352", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-corrected-18-224", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-corrected-18-2266", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-corrected-18-240", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-priority", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "metric": "wall_clock_s", "value": 1397.115}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "metric": "tool_calls", "value": 63}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "metric": "tokens", "value": 4130385}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "metric": "cost_usd", "value": 2.104}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "metric": "rate_limited", "value": 5}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-1", "metric": "script_seconds", "value": 45.947}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-stock-1688-1076", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-stock-194-2638", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-stock-134-2723", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-stock-1100-1499", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-stock-1534-2846", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-stock-44-2984", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-demand-717-2528", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-demand-1368-1109", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-demand-1134-2714", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-demand-729-165", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-demand-1834-2", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-demand-1983-2170", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-plan-1896-329", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-plan-1624-1490", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-plan-1517-1384", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "O-plan-615-962", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-3-1920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-3-2418", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-2-2608", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-6-1058", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-12-2762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-11-2920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-supply-1-1754", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-corrected-18-2128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-corrected-18-2352", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-corrected-18-224", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-corrected-18-2266", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-corrected-18-240", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "metric": "wall_clock_s", "value": 1169.254}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "metric": "tool_calls", "value": 42}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "metric": "tokens", "value": 2808136}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "metric": "cost_usd", "value": 1.799}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "metric": "rate_limited", "value": 2}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-2", "metric": "script_seconds", "value": 355.418}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-stock-1688-1076", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-stock-194-2638", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-stock-134-2723", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-stock-1100-1499", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-stock-1534-2846", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-stock-44-2984", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-demand-717-2528", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-demand-1368-1109", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-demand-1134-2714", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-demand-729-165", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-demand-1834-2", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-demand-1983-2170", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-plan-1896-329", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-plan-1624-1490", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-plan-1517-1384", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "O-plan-615-962", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-3-1920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-3-2418", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-2-2608", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-6-1058", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-12-2762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-11-2920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-supply-1-1754", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-corrected-18-2128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-corrected-18-2352", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-corrected-18-224", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-corrected-18-2266", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-corrected-18-240", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "metric": "wall_clock_s", "value": 969.895}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "metric": "tool_calls", "value": 59}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "metric": "tokens", "value": 4767726}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "metric": "cost_usd", "value": 2.082}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "metric": "rate_limited", "value": 15}
+{"arm": "embed,rerank", "seed": 47, "run": "sc-47-embed+rerank-3", "metric": "script_seconds", "value": 126.129}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-stock-1688-1076", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-stock-194-2638", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-stock-134-2723", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-stock-1100-1499", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-stock-1534-2846", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-stock-44-2984", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-demand-717-2528", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-demand-1368-1109", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-demand-1134-2714", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-demand-729-165", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-demand-1834-2", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-demand-1983-2170", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-plan-1896-329", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-plan-1624-1490", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-plan-1517-1384", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "O-plan-615-962", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-3-1920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-3-2418", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-2-2608", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-6-1058", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-12-2762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-11-2920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-supply-1-1754", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-corrected-18-2128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-corrected-18-2352", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-corrected-18-224", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-corrected-18-2266", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-corrected-18-240", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "metric": "wall_clock_s", "value": 914.407}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "metric": "tool_calls", "value": 61}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "metric": "tokens", "value": 5339076}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "metric": "cost_usd", "value": 2.229}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "metric": "rate_limited", "value": 2}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-1", "metric": "script_seconds", "value": 42.27}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-stock-1688-1076", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-stock-194-2638", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-stock-134-2723", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-stock-1100-1499", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-stock-1534-2846", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-stock-44-2984", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-demand-717-2528", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-demand-1368-1109", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-demand-1134-2714", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-demand-729-165", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-demand-1834-2", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-demand-1983-2170", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-plan-1896-329", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-plan-1624-1490", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-plan-1517-1384", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "O-plan-615-962", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-3-1920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-3-2418", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-2-2608", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-6-1058", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-12-2762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-11-2920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-supply-1-1754", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-corrected-18-2128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-corrected-18-2352", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-corrected-18-224", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-corrected-18-2266", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-corrected-18-240", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "metric": "wall_clock_s", "value": 765.391}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "metric": "tool_calls", "value": 45}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "metric": "tokens", "value": 2572166}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "metric": "cost_usd", "value": 1.441}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "metric": "rate_limited", "value": 3}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-2", "metric": "script_seconds", "value": 23.56}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-stock-1688-1076", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-stock-194-2638", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-stock-134-2723", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-stock-1100-1499", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-stock-1534-2846", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-stock-44-2984", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-demand-717-2528", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-demand-1368-1109", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-demand-1134-2714", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-demand-729-165", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-demand-1834-2", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-demand-1983-2170", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-plan-1896-329", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-plan-1624-1490", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-plan-1517-1384", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "O-plan-615-962", "kind": "ontology", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-3-1920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-3-2418", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-2-2608", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-10-816", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-6-1058", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-12-2762", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-11-2920", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-supply-1-1754", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-corrected-18-2128", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-corrected-18-2352", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-corrected-18-290", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-corrected-18-224", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-corrected-18-2266", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-corrected-18-240", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-priority", "kind": "retrieval", "correct": 0, "status": "wrong"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "unit": "R-quotes", "kind": "retrieval", "correct": 1, "status": "correct"}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "metric": "wall_clock_s", "value": 907.773}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "metric": "tool_calls", "value": 63}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "metric": "tokens", "value": 6068082}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "metric": "cost_usd", "value": 2.265}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "metric": "rate_limited", "value": 4}
+{"arm": "python-only", "seed": 47, "run": "sc-47-python-only-3", "metric": "script_seconds", "value": 53.111}

@@ -1,0 +1,7710 @@
+{
+ "note": "EVALUATOR-ONLY. Do not place in the actor run directory.",
+ "preset": "large",
+ "seed": 3,
+ "codes": "opaque",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "checkpoint_set": "study",
+ "questions": [
+  {
+   "id": "O-stock-387-2953",
+   "kind": "ontology",
+   "question": "How many usable units of Hub assembly 2953 (IT-HUB-02953) are at Fresno DC 387 as of 2026-10-26?",
+   "gold": 5,
+   "shortcut": 41,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 387,
+    "item_id": 2953
+   },
+   "checkpoint": "C30"
+  },
+  {
+   "id": "O-stock-665-2378",
+   "kind": "ontology",
+   "question": "How many usable units of Sensor assembly 2378 (IT-SEN-02378) are at Ogden DC 665 as of 2026-10-26?",
+   "gold": 111,
+   "shortcut": 166,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 665,
+    "item_id": 2378
+   },
+   "checkpoint": "C31"
+  },
+  {
+   "id": "O-stock-65-1936",
+   "kind": "ontology",
+   "question": "How many usable units of Frame assembly 1936 (IT-FRA-01936) are at Ogden DC 65 as of 2026-10-26?",
+   "gold": 72,
+   "shortcut": 130,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 65,
+    "item_id": 1936
+   },
+   "checkpoint": "C26"
+  },
+  {
+   "id": "O-stock-1678-1496",
+   "kind": "ontology",
+   "question": "How many usable units of Frame assembly 1496 (IT-FRA-01496) are at Utica DC 1678 as of 2026-10-26?",
+   "gold": 108,
+   "shortcut": 9,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 1678,
+    "item_id": 1496
+   },
+   "checkpoint": "C09"
+  },
+  {
+   "id": "O-stock-1225-1082",
+   "kind": "ontology",
+   "question": "How many usable units of Sensor assembly 1082 (IT-SEN-01082) are at Boise DC 1225 as of 2026-10-26?",
+   "gold": 101,
+   "shortcut": 143,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 1225,
+    "item_id": 1082
+   },
+   "checkpoint": "C05"
+  },
+  {
+   "id": "O-stock-509-162",
+   "kind": "ontology",
+   "question": "How many usable units of Sensor assembly 162 (IT-SEN-00162) are at Ogden DC 509 as of 2026-10-26?",
+   "gold": 0,
+   "shortcut": 28,
+   "needs": [
+    "usable status only",
+    "cases to each",
+    "location alias"
+   ],
+   "params": {
+    "site_id": 509,
+    "item_id": 162
+   },
+   "checkpoint": "C22"
+  },
+  {
+   "id": "O-demand-1606-2215",
+   "kind": "ontology",
+   "question": "How many units of Mount assembly 2215 (IT-MOU-02215) are firmly ordered for Utica DC 1606 by 2026-11-02?",
+   "gold": 43,
+   "shortcut": 111,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 1606,
+    "item_id": 2215
+   },
+   "checkpoint": "C14"
+  },
+  {
+   "id": "O-demand-274-2734",
+   "kind": "ontology",
+   "question": "How many units of Ctrl assembly 2734 (IT-CTR-02734) are firmly ordered for Utica DC 274 by 2026-11-02?",
+   "gold": 80,
+   "shortcut": 121,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 274,
+    "item_id": 2734
+   },
+   "checkpoint": "C21"
+  },
+  {
+   "id": "O-demand-1701-1047",
+   "kind": "ontology",
+   "question": "How many units of Mount assembly 1047 (IT-MOU-01047) are firmly ordered for Tulsa DC 1701 by 2026-11-02?",
+   "gold": 55,
+   "shortcut": 177,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 1701,
+    "item_id": 1047
+   },
+   "checkpoint": "C20"
+  },
+  {
+   "id": "O-demand-1468-1915",
+   "kind": "ontology",
+   "question": "How many units of Cable assembly 1915 (IT-CAB-01915) are firmly ordered for Macon DC 1468 by 2026-11-02?",
+   "gold": 6,
+   "shortcut": 82,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 1468,
+    "item_id": 1915
+   },
+   "checkpoint": "C27"
+  },
+  {
+   "id": "O-demand-750-1051",
+   "kind": "ontology",
+   "question": "How many units of Cable assembly 1051 (IT-CAB-01051) are firmly ordered for Peoria DC 750 by 2026-11-02?",
+   "gold": 78,
+   "shortcut": 155,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 750,
+    "item_id": 1051
+   },
+   "checkpoint": "C02"
+  },
+  {
+   "id": "O-demand-1788-2210",
+   "kind": "ontology",
+   "question": "How many units of Sensor assembly 2210 (IT-SEN-02210) are firmly ordered for Albany DC 1788 by 2026-11-02?",
+   "gold": 26,
+   "shortcut": 98,
+   "needs": [
+    "firm status only",
+    "customer orders only",
+    "due by need-by"
+   ],
+   "params": {
+    "site_id": 1788,
+    "item_id": 2210
+   },
+   "checkpoint": "C18"
+  },
+  {
+   "id": "O-plan-197-746",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Ogden DC 197 for Sensor assembly 746 (IT-SEN-00746)?",
+   "gold": 145,
+   "shortcut": 159,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 197,
+    "item_id": 746
+   },
+   "checkpoint": "C01"
+  },
+  {
+   "id": "O-plan-585-1032",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Tulsa DC 585 for Frame assembly 1032 (IT-FRA-01032)?",
+   "gold": 291,
+   "shortcut": 320,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 585,
+    "item_id": 1032
+   },
+   "checkpoint": "C19"
+  },
+  {
+   "id": "O-plan-676-1942",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Macon DC 676 for Ctrl assembly 1942 (IT-CTR-01942)?",
+   "gold": 83,
+   "shortcut": 91,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 676,
+    "item_id": 1942
+   },
+   "checkpoint": "C08"
+  },
+  {
+   "id": "O-plan-124-2314",
+   "kind": "ontology",
+   "question": "What does the current allocation plan give Macon DC 124 for Sensor assembly 2314 (IT-SEN-02314)?",
+   "gold": 134,
+   "shortcut": 147,
+   "needs": [
+    "latest approved plan, not the newest draft"
+   ],
+   "params": {
+    "site_id": 124,
+    "item_id": 2314
+   },
+   "checkpoint": "C03"
+  },
+  {
+   "id": "R-supply-7-2936",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 2936 will arrive at the Northeast hub 7 by 2026-11-01?",
+   "gold": 334,
+   "shortcut": 557,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 7,
+    "item_id": 2936
+   },
+   "checkpoint": "C24"
+  },
+  {
+   "id": "R-supply-14-400",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 400 will arrive at the Southeast hub 14 by 2026-11-01?",
+   "gold": 264,
+   "shortcut": 440,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 14,
+    "item_id": 400
+   },
+   "checkpoint": "C10"
+  },
+  {
+   "id": "R-supply-4-2738",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 2738 will arrive at the Southwest hub 4 by 2026-11-01?",
+   "gold": 329,
+   "shortcut": 549,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 4,
+    "item_id": 2738
+   },
+   "checkpoint": "C12"
+  },
+  {
+   "id": "R-supply-13-176",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 176 will arrive at the Northeast hub 13 by 2026-11-01?",
+   "gold": 456,
+   "shortcut": 760,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 13,
+    "item_id": 176
+   },
+   "checkpoint": "C17"
+  },
+  {
+   "id": "R-supply-15-2912",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 2912 will arrive at the Midwest hub 15 by 2026-11-01?",
+   "gold": 259,
+   "shortcut": 432,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 15,
+    "item_id": 2912
+   },
+   "checkpoint": "C23"
+  },
+  {
+   "id": "R-supply-17-48",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 48 will arrive at the Northwest hub 17 by 2026-11-01?",
+   "gold": 362,
+   "shortcut": 604,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 17,
+    "item_id": 48
+   },
+   "checkpoint": "C32"
+  },
+  {
+   "id": "R-supply-10-1184",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 1184 will arrive at the Southwest hub 10 by 2026-11-01?",
+   "gold": 397,
+   "shortcut": 662,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 10,
+    "item_id": 1184
+   },
+   "checkpoint": "C13"
+  },
+  {
+   "id": "R-supply-16-1408",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 1408 will arrive at the Southwest hub 16 by 2026-11-01?",
+   "gold": 335,
+   "shortcut": 558,
+   "needs": [
+    "formal notice KCL-2026-118",
+    "ignore informal email"
+   ],
+   "params": {
+    "hub_id": 16,
+    "item_id": 1408
+   },
+   "checkpoint": "C04"
+  },
+  {
+   "id": "R-corrected-18-200",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 200 will arrive at the Central hub 18 by 2026-11-01?",
+   "gold": 648,
+   "shortcut": 486,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 18,
+    "item_id": 200,
+    "stale": 810
+   },
+   "checkpoint": "C06"
+  },
+  {
+   "id": "R-corrected-18-2362",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 2362 will arrive at the Central hub 18 by 2026-11-01?",
+   "gold": 453,
+   "shortcut": 340,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 18,
+    "item_id": 2362,
+    "stale": 566
+   },
+   "checkpoint": "C29"
+  },
+  {
+   "id": "R-corrected-18-88",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 88 will arrive at the Central hub 18 by 2026-11-01?",
+   "gold": 682,
+   "shortcut": 511,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 18,
+    "item_id": 88,
+    "stale": 852
+   },
+   "checkpoint": "C15"
+  },
+  {
+   "id": "R-corrected-18-2416",
+   "kind": "retrieval",
+   "question": "How many units of Frame assembly 2416 will arrive at the Central hub 18 by 2026-11-01?",
+   "gold": 253,
+   "shortcut": 190,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 18,
+    "item_id": 2416,
+    "stale": 316
+   },
+   "checkpoint": "C16"
+  },
+  {
+   "id": "R-corrected-18-1082",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 1082 will arrive at the Central hub 18 by 2026-11-01?",
+   "gold": 684,
+   "shortcut": 513,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 18,
+    "item_id": 1082,
+    "stale": 855
+   },
+   "checkpoint": "C28"
+  },
+  {
+   "id": "R-corrected-18-1274",
+   "kind": "retrieval",
+   "question": "How many units of Sensor assembly 1274 will arrive at the Central hub 18 by 2026-11-01?",
+   "gold": 358,
+   "shortcut": 268,
+   "needs": [
+    "correction KCL-2026-118-R1 supersedes the notice"
+   ],
+   "params": {
+    "hub_id": 18,
+    "item_id": 1274,
+    "stale": 447
+   },
+   "checkpoint": "C25"
+  },
+  {
+   "id": "R-priority",
+   "kind": "retrieval",
+   "question": "Which customers are priority-one accounts on 2026-11-02?",
+   "gold": [
+    "Apex Energy 1203",
+    "Apex Energy 1609",
+    "Apex Energy 1946",
+    "Apex Energy 2212",
+    "Apex Energy 2346",
+    "Apex Energy 3244",
+    "Apex Energy 3712",
+    "Apex Energy 432",
+    "Apex Energy 5515",
+    "Apex Energy 5831",
+    "Apex Foods 2608",
+    "Apex Foods 2980",
+    "Apex Foods 362",
+    "Apex Foods 3808",
+    "Apex Foods 5742",
+    "Apex Foods 663",
+    "Apex Health 148",
+    "Apex Health 2024",
+    "Apex Health 2047",
+    "Apex Health 3029",
+    "Apex Health 3396",
+    "Apex Health 3714",
+    "Apex Health 4613",
+    "Apex Health 5296",
+    "Apex Health 592",
+    "Apex Labs 1007",
+    "Apex Labs 1716",
+    "Apex Labs 1782",
+    "Apex Labs 1979",
+    "Apex Labs 3315",
+    "Apex Labs 3839",
+    "Apex Labs 4125",
+    "Apex Labs 5953",
+    "Apex Labs 821",
+    "Apex Retail 2196",
+    "Apex Retail 2205",
+    "Apex Retail 2313",
+    "Apex Retail 3090",
+    "Apex Retail 3205",
+    "Apex Retail 3664",
+    "Apex Retail 4626",
+    "Apex Retail 4975",
+    "Apex Retail 5667",
+    "Apex Retail 635",
+    "Birch Energy 162",
+    "Birch Energy 3058",
+    "Birch Energy 3172",
+    "Birch Energy 3796",
+    "Birch Energy 4128",
+    "Birch Energy 4135",
+    "Birch Energy 4250",
+    "Birch Energy 4311",
+    "Birch Energy 4482",
+    "Birch Energy 4828",
+    "Birch Energy 5622",
+    "Birch Energy 574",
+    "Birch Energy 694",
+    "Birch Energy 906",
+    "Birch Foods 1670",
+    "Birch Foods 1769",
+    "Birch Foods 1887",
+    "Birch Foods 2068",
+    "Birch Foods 239",
+    "Birch Foods 2602",
+    "Birch Foods 4079",
+    "Birch Foods 4405",
+    "Birch Foods 699",
+    "Birch Foods 935",
+    "Birch Health 1344",
+    "Birch Health 1834",
+    "Birch Health 2204",
+    "Birch Health 2590",
+    "Birch Health 2785",
+    "Birch Health 5211",
+    "Birch Health 5255",
+    "Birch Health 5262",
+    "Birch Health 55",
+    "Birch Health 5540",
+    "Birch Labs 1391",
+    "Birch Labs 1737",
+    "Birch Labs 184",
+    "Birch Labs 2996",
+    "Birch Labs 3837",
+    "Birch Labs 5124",
+    "Birch Labs 5295",
+    "Birch Retail 103",
+    "Birch Retail 2056",
+    "Birch Retail 2501",
+    "Birch Retail 4063",
+    "Birch Retail 4335",
+    "Birch Retail 5973",
+    "Birch Retail 941",
+    "Cobalt Energy 2640",
+    "Cobalt Energy 2962",
+    "Cobalt Energy 3068",
+    "Cobalt Energy 3671",
+    "Cobalt Energy 3809",
+    "Cobalt Energy 4546",
+    "Cobalt Energy 5442",
+    "Cobalt Energy 5653",
+    "Cobalt Energy 5948",
+    "Cobalt Energy 842",
+    "Cobalt Energy 896",
+    "Cobalt Energy 976",
+    "Cobalt Foods 1050",
+    "Cobalt Foods 2941",
+    "Cobalt Foods 3961",
+    "Cobalt Foods 4386",
+    "Cobalt Foods 5136",
+    "Cobalt Foods 5175",
+    "Cobalt Foods 5289",
+    "Cobalt Foods 5407",
+    "Cobalt Foods 5743",
+    "Cobalt Health 2046",
+    "Cobalt Health 2465",
+    "Cobalt Health 3312",
+    "Cobalt Health 3529",
+    "Cobalt Health 4",
+    "Cobalt Health 4151",
+    "Cobalt Health 4278",
+    "Cobalt Health 5179",
+    "Cobalt Health 5912",
+    "Cobalt Health 5913",
+    "Cobalt Health 696",
+    "Cobalt Health 849",
+    "Cobalt Labs 1722",
+    "Cobalt Labs 1941",
+    "Cobalt Labs 3130",
+    "Cobalt Labs 3979",
+    "Cobalt Labs 900",
+    "Cobalt Retail 1292",
+    "Cobalt Retail 1581",
+    "Cobalt Retail 2005",
+    "Cobalt Retail 2770",
+    "Cobalt Retail 3838",
+    "Cobalt Retail 4114",
+    "Cobalt Retail 4246",
+    "Cobalt Retail 4374",
+    "Cobalt Retail 5125",
+    "Cobalt Retail 5344",
+    "Cobalt Retail 5546",
+    "Cobalt Retail 5658",
+    "Cobalt Retail 5852",
+    "Delta Energy 1108",
+    "Delta Energy 1504",
+    "Delta Energy 1883",
+    "Delta Energy 2453",
+    "Delta Energy 2479",
+    "Delta Energy 2539",
+    "Delta Energy 330",
+    "Delta Energy 3737",
+    "Delta Energy 4468",
+    "Delta Energy 4831",
+    "Delta Energy 5135",
+    "Delta Energy 5284",
+    "Delta Energy 5574",
+    "Delta Energy 902",
+    "Delta Foods 229",
+    "Delta Foods 2442",
+    "Delta Foods 2806",
+    "Delta Foods 3793",
+    "Delta Foods 3896",
+    "Delta Foods 563",
+    "Delta Health 2028",
+    "Delta Health 2514",
+    "Delta Health 2858",
+    "Delta Health 3156",
+    "Delta Health 3557",
+    "Delta Health 4195",
+    "Delta Health 452",
+    "Delta Health 691",
+    "Delta Health 714",
+    "Delta Labs 1645",
+    "Delta Labs 2235",
+    "Delta Labs 319",
+    "Delta Labs 3209",
+    "Delta Labs 4504",
+    "Delta Labs 4572",
+    "Delta Labs 4837",
+    "Delta Labs 4982",
+    "Delta Retail 2284",
+    "Delta Retail 402",
+    "Delta Retail 5342",
+    "Delta Retail 5403",
+    "Delta Retail 5877",
+    "Delta Retail 707",
+    "Ember Energy 1013",
+    "Ember Energy 117",
+    "Ember Energy 1575",
+    "Ember Energy 2443",
+    "Ember Energy 3248",
+    "Ember Energy 3290",
+    "Ember Energy 3608",
+    "Ember Energy 5068",
+    "Ember Energy 792",
+    "Ember Foods 1787",
+    "Ember Foods 2220",
+    "Ember Foods 3971",
+    "Ember Foods 4380",
+    "Ember Foods 459",
+    "Ember Foods 520",
+    "Ember Health 1001",
+    "Ember Health 1653",
+    "Ember Health 2795",
+    "Ember Health 4000",
+    "Ember Health 4233",
+    "Ember Health 4637",
+    "Ember Health 4807",
+    "Ember Health 4822",
+    "Ember Health 4859",
+    "Ember Health 5544",
+    "Ember Health 5998",
+    "Ember Labs 1474",
+    "Ember Labs 2112",
+    "Ember Labs 2488",
+    "Ember Labs 2535",
+    "Ember Labs 5085",
+    "Ember Labs 788",
+    "Ember Retail 1080",
+    "Ember Retail 1416",
+    "Ember Retail 2180",
+    "Ember Retail 2678",
+    "Ember Retail 3217",
+    "Ember Retail 328",
+    "Ember Retail 3710",
+    "Ember Retail 4003",
+    "Ember Retail 4377",
+    "Ember Retail 4479",
+    "Ember Retail 4617",
+    "Ember Retail 4870",
+    "Ember Retail 5960",
+    "Falcon Energy 1230",
+    "Falcon Energy 1754",
+    "Falcon Energy 252",
+    "Falcon Energy 3702",
+    "Falcon Energy 3802",
+    "Falcon Energy 4244",
+    "Falcon Energy 5396",
+    "Falcon Energy 5755",
+    "Falcon Energy 600",
+    "Falcon Foods 1126",
+    "Falcon Foods 1280",
+    "Falcon Foods 2165",
+    "Falcon Foods 2201",
+    "Falcon Foods 2335",
+    "Falcon Foods 2405",
+    "Falcon Foods 2439",
+    "Falcon Foods 2513",
+    "Falcon Foods 2988",
+    "Falcon Foods 3079",
+    "Falcon Foods 3325",
+    "Falcon Foods 3356",
+    "Falcon Foods 4215",
+    "Falcon Foods 478",
+    "Falcon Foods 4864",
+    "Falcon Foods 5042",
+    "Falcon Foods 5338",
+    "Falcon Foods 550",
+    "Falcon Foods 82",
+    "Falcon Health 2710",
+    "Falcon Health 320",
+    "Falcon Health 3278",
+    "Falcon Health 4862",
+    "Falcon Health 5421",
+    "Falcon Labs 1441",
+    "Falcon Labs 1624",
+    "Falcon Labs 179",
+    "Falcon Labs 2300",
+    "Falcon Labs 2603",
+    "Falcon Labs 3908",
+    "Falcon Labs 4259",
+    "Falcon Labs 962",
+    "Falcon Retail 1228",
+    "Falcon Retail 2697",
+    "Falcon Retail 2960",
+    "Falcon Retail 3056",
+    "Falcon Retail 3663",
+    "Falcon Retail 5203",
+    "Falcon Retail 5256",
+    "Falcon Retail 678",
+    "Falcon Retail 817",
+    "Granite Energy 1791",
+    "Granite Energy 2303",
+    "Granite Energy 2386",
+    "Granite Energy 2477",
+    "Granite Energy 4110",
+    "Granite Energy 4464",
+    "Granite Energy 4575",
+    "Granite Energy 4983",
+    "Granite Energy 5026",
+    "Granite Energy 5371",
+    "Granite Energy 544",
+    "Granite Energy 831",
+    "Granite Foods 1189",
+    "Granite Foods 1563",
+    "Granite Foods 2364",
+    "Granite Foods 2609",
+    "Granite Foods 3426",
+    "Granite Foods 3577",
+    "Granite Foods 3830",
+    "Granite Foods 4101",
+    "Granite Foods 4309",
+    "Granite Foods 4391",
+    "Granite Foods 5551",
+    "Granite Foods 5664",
+    "Granite Foods 5793",
+    "Granite Foods 808",
+    "Granite Health 1194",
+    "Granite Health 1502",
+    "Granite Health 1659",
+    "Granite Health 2263",
+    "Granite Health 3171",
+    "Granite Health 3409",
+    "Granite Health 3654",
+    "Granite Health 5388",
+    "Granite Health 5649",
+    "Granite Labs 2023",
+    "Granite Labs 2208",
+    "Granite Labs 310",
+    "Granite Labs 3383",
+    "Granite Labs 4236",
+    "Granite Labs 4353",
+    "Granite Labs 4588",
+    "Granite Labs 5230",
+    "Granite Retail 1099",
+    "Granite Retail 2160",
+    "Granite Retail 226",
+    "Granite Retail 2705",
+    "Granite Retail 2740",
+    "Granite Retail 3010",
+    "Granite Retail 4443",
+    "Harbor Energy 1037",
+    "Harbor Energy 1226",
+    "Harbor Energy 2991",
+    "Harbor Energy 4202",
+    "Harbor Energy 4896",
+    "Harbor Energy 5339",
+    "Harbor Energy 607",
+    "Harbor Energy 7",
+    "Harbor Energy 829",
+    "Harbor Foods 1255",
+    "Harbor Foods 1281",
+    "Harbor Foods 1725",
+    "Harbor Foods 1948",
+    "Harbor Foods 3738",
+    "Harbor Foods 4054",
+    "Harbor Foods 4491",
+    "Harbor Foods 5164",
+    "Harbor Health 2418",
+    "Harbor Health 2730",
+    "Harbor Health 2937",
+    "Harbor Health 3865",
+    "Harbor Health 4388",
+    "Harbor Health 5430",
+    "Harbor Health 5951",
+    "Harbor Labs 1274",
+    "Harbor Labs 1936",
+    "Harbor Labs 204",
+    "Harbor Labs 2624",
+    "Harbor Labs 2749",
+    "Harbor Labs 2799",
+    "Harbor Labs 3082",
+    "Harbor Labs 3600",
+    "Harbor Labs 3625",
+    "Harbor Labs 4241",
+    "Harbor Labs 4339",
+    "Harbor Labs 4519",
+    "Harbor Labs 5248",
+    "Harbor Labs 638",
+    "Harbor Labs 774",
+    "Harbor Retail 143",
+    "Harbor Retail 1528",
+    "Harbor Retail 2008",
+    "Harbor Retail 2721",
+    "Harbor Retail 2914",
+    "Harbor Retail 3281",
+    "Harbor Retail 3501",
+    "Harbor Retail 392",
+    "Harbor Retail 4302",
+    "Harbor Retail 5197",
+    "Harbor Retail 5501",
+    "Harbor Retail 5792",
+    "Harbor Retail 602",
+    "Harbor Retail 955",
+    "Iris Energy 1128",
+    "Iris Energy 1702",
+    "Iris Energy 2369",
+    "Iris Energy 3355",
+    "Iris Energy 380",
+    "Iris Energy 5479",
+    "Iris Foods 1275",
+    "Iris Foods 2007",
+    "Iris Foods 2092",
+    "Iris Foods 2517",
+    "Iris Foods 3051",
+    "Iris Foods 3099",
+    "Iris Foods 3166",
+    "Iris Foods 4182",
+    "Iris Foods 5219",
+    "Iris Foods 5534",
+    "Iris Foods 5538",
+    "Iris Foods 5718",
+    "Iris Foods 5989",
+    "Iris Health 1200",
+    "Iris Health 1380",
+    "Iris Health 1385",
+    "Iris Health 1536",
+    "Iris Health 2186",
+    "Iris Health 2823",
+    "Iris Health 3113",
+    "Iris Health 4985",
+    "Iris Health 5469",
+    "Iris Labs 1742",
+    "Iris Labs 3234",
+    "Iris Labs 3613",
+    "Iris Labs 3614",
+    "Iris Labs 4029",
+    "Iris Labs 4376",
+    "Iris Labs 4526",
+    "Iris Labs 4881",
+    "Iris Labs 5053",
+    "Iris Retail 1447",
+    "Iris Retail 2113",
+    "Iris Retail 2555",
+    "Iris Retail 3298",
+    "Iris Retail 4284",
+    "Iris Retail 4612",
+    "Iris Retail 488",
+    "Iris Retail 4930",
+    "Iris Retail 5617",
+    "Iris Retail 5864",
+    "Iris Retail 929",
+    "Juniper Energy 1101",
+    "Juniper Energy 1148",
+    "Juniper Energy 1212",
+    "Juniper Energy 1836",
+    "Juniper Energy 197",
+    "Juniper Energy 2876",
+    "Juniper Energy 2877",
+    "Juniper Energy 3131",
+    "Juniper Energy 3335",
+    "Juniper Energy 3977",
+    "Juniper Energy 4599",
+    "Juniper Energy 5627",
+    "Juniper Energy 83",
+    "Juniper Energy 888",
+    "Juniper Foods 1209",
+    "Juniper Foods 1711",
+    "Juniper Foods 2001",
+    "Juniper Foods 2100",
+    "Juniper Foods 2419",
+    "Juniper Foods 2570",
+    "Juniper Foods 4080",
+    "Juniper Foods 4379",
+    "Juniper Foods 4872",
+    "Juniper Foods 4960",
+    "Juniper Foods 4974",
+    "Juniper Foods 982",
+    "Juniper Health 2289",
+    "Juniper Health 2379",
+    "Juniper Health 2461",
+    "Juniper Health 2498",
+    "Juniper Health 2736",
+    "Juniper Health 3112",
+    "Juniper Health 3194",
+    "Juniper Health 3744",
+    "Juniper Health 390",
+    "Juniper Health 3915",
+    "Juniper Health 4322",
+    "Juniper Health 5629",
+    "Juniper Labs 1602",
+    "Juniper Labs 1743",
+    "Juniper Labs 1877",
+    "Juniper Labs 2696",
+    "Juniper Labs 3531",
+    "Juniper Labs 3739",
+    "Juniper Labs 4130",
+    "Juniper Labs 4624",
+    "Juniper Labs 4733",
+    "Juniper Labs 4897",
+    "Juniper Labs 4956",
+    "Juniper Labs 4961",
+    "Juniper Labs 5001",
+    "Juniper Labs 5716",
+    "Juniper Retail 1545",
+    "Juniper Retail 1752",
+    "Juniper Retail 1890",
+    "Juniper Retail 2413",
+    "Juniper Retail 2963",
+    "Juniper Retail 3011",
+    "Juniper Retail 3675",
+    "Juniper Retail 4184",
+    "Juniper Retail 4620",
+    "Juniper Retail 4819",
+    "Juniper Retail 4908",
+    "Juniper Retail 5369",
+    "Juniper Retail 5488",
+    "Juniper Retail 571",
+    "Juniper Retail 5808",
+    "Juniper Retail 5900",
+    "Juniper Retail 5988",
+    "Keystone Energy 1373",
+    "Keystone Energy 1768",
+    "Keystone Energy 1771",
+    "Keystone Energy 2560",
+    "Keystone Energy 2931",
+    "Keystone Energy 3477",
+    "Keystone Energy 3997",
+    "Keystone Energy 4528",
+    "Keystone Energy 4610",
+    "Keystone Energy 5313",
+    "Keystone Energy 5929",
+    "Keystone Energy 728",
+    "Keystone Foods 1003",
+    "Keystone Foods 3950",
+    "Keystone Foods 5460",
+    "Keystone Foods 5872",
+    "Keystone Health 1186",
+    "Keystone Health 2032",
+    "Keystone Health 2166",
+    "Keystone Health 221",
+    "Keystone Health 2469",
+    "Keystone Health 3756",
+    "Keystone Health 4496",
+    "Keystone Health 5156",
+    "Keystone Health 5489",
+    "Keystone Health 5926",
+    "Keystone Labs 2118",
+    "Keystone Labs 25",
+    "Keystone Labs 2738",
+    "Keystone Labs 396",
+    "Keystone Labs 4395",
+    "Keystone Labs 5110",
+    "Keystone Labs 5737",
+    "Keystone Labs 622",
+    "Keystone Retail 1248",
+    "Keystone Retail 1664",
+    "Keystone Retail 2693",
+    "Keystone Retail 2916",
+    "Keystone Retail 4187",
+    "Keystone Retail 5052",
+    "Keystone Retail 624",
+    "Lumen Energy 150",
+    "Lumen Energy 1570",
+    "Lumen Energy 1571",
+    "Lumen Energy 2136",
+    "Lumen Energy 2924",
+    "Lumen Energy 3072",
+    "Lumen Energy 3190",
+    "Lumen Energy 3328",
+    "Lumen Energy 3782",
+    "Lumen Energy 3914",
+    "Lumen Energy 4430",
+    "Lumen Energy 5263",
+    "Lumen Energy 5357",
+    "Lumen Foods 1026",
+    "Lumen Foods 2150",
+    "Lumen Foods 3228",
+    "Lumen Foods 3375",
+    "Lumen Foods 3524",
+    "Lumen Foods 3665",
+    "Lumen Foods 368",
+    "Lumen Foods 4048",
+    "Lumen Foods 4608",
+    "Lumen Foods 5049",
+    "Lumen Foods 5527",
+    "Lumen Foods 5745",
+    "Lumen Health 1503",
+    "Lumen Health 1669",
+    "Lumen Health 2714",
+    "Lumen Health 2897",
+    "Lumen Health 3897",
+    "Lumen Health 39",
+    "Lumen Health 5711",
+    "Lumen Labs 1900",
+    "Lumen Labs 290",
+    "Lumen Labs 3537",
+    "Lumen Labs 3564",
+    "Lumen Labs 3691",
+    "Lumen Labs 4007",
+    "Lumen Labs 4801",
+    "Lumen Labs 5436",
+    "Lumen Labs 5456",
+    "Lumen Labs 5595",
+    "Lumen Labs 5623",
+    "Lumen Retail 1370",
+    "Lumen Retail 1640",
+    "Lumen Retail 2170",
+    "Lumen Retail 2362",
+    "Lumen Retail 3227",
+    "Lumen Retail 365",
+    "Lumen Retail 4343",
+    "Lumen Retail 5836",
+    "Lumen Retail 5898",
+    "Lumen Retail 5937",
+    "Lumen Retail 991"
+   ],
+   "shortcut": [
+    "Apex Energy 1203",
+    "Apex Energy 1609",
+    "Apex Energy 1946",
+    "Apex Energy 2212",
+    "Apex Energy 2346",
+    "Apex Energy 3244",
+    "Apex Energy 3712",
+    "Apex Energy 432",
+    "Apex Energy 5515",
+    "Apex Energy 5831",
+    "Apex Foods 2608",
+    "Apex Foods 2980",
+    "Apex Foods 362",
+    "Apex Foods 3808",
+    "Apex Foods 5742",
+    "Apex Foods 663",
+    "Apex Health 148",
+    "Apex Health 2024",
+    "Apex Health 2047",
+    "Apex Health 3029",
+    "Apex Health 3396",
+    "Apex Health 3714",
+    "Apex Health 4613",
+    "Apex Health 5296",
+    "Apex Health 592",
+    "Apex Labs 1007",
+    "Apex Labs 1716",
+    "Apex Labs 1782",
+    "Apex Labs 1979",
+    "Apex Labs 3315",
+    "Apex Labs 3839",
+    "Apex Labs 4125",
+    "Apex Labs 5953",
+    "Apex Labs 821",
+    "Apex Retail 2196",
+    "Apex Retail 2205",
+    "Apex Retail 2313",
+    "Apex Retail 3090",
+    "Apex Retail 3205",
+    "Apex Retail 3664",
+    "Apex Retail 4626",
+    "Apex Retail 4975",
+    "Apex Retail 5667",
+    "Apex Retail 635",
+    "Birch Energy 162",
+    "Birch Energy 3058",
+    "Birch Energy 3172",
+    "Birch Energy 3796",
+    "Birch Energy 4128",
+    "Birch Energy 4135",
+    "Birch Energy 4250",
+    "Birch Energy 4311",
+    "Birch Energy 4482",
+    "Birch Energy 4828",
+    "Birch Energy 5622",
+    "Birch Energy 574",
+    "Birch Energy 694",
+    "Birch Energy 906",
+    "Birch Foods 1670",
+    "Birch Foods 1769",
+    "Birch Foods 1887",
+    "Birch Foods 2068",
+    "Birch Foods 239",
+    "Birch Foods 2602",
+    "Birch Foods 4079",
+    "Birch Foods 4405",
+    "Birch Foods 699",
+    "Birch Foods 935",
+    "Birch Health 1344",
+    "Birch Health 1834",
+    "Birch Health 2204",
+    "Birch Health 2590",
+    "Birch Health 2785",
+    "Birch Health 5211",
+    "Birch Health 5255",
+    "Birch Health 5262",
+    "Birch Health 55",
+    "Birch Health 5540",
+    "Birch Labs 1391",
+    "Birch Labs 1737",
+    "Birch Labs 184",
+    "Birch Labs 2996",
+    "Birch Labs 3837",
+    "Birch Labs 5124",
+    "Birch Labs 5295",
+    "Birch Retail 103",
+    "Birch Retail 2056",
+    "Birch Retail 2501",
+    "Birch Retail 4063",
+    "Birch Retail 4335",
+    "Birch Retail 5973",
+    "Birch Retail 941",
+    "Cobalt Energy 2640",
+    "Cobalt Energy 2962",
+    "Cobalt Energy 3068",
+    "Cobalt Energy 3671",
+    "Cobalt Energy 3809",
+    "Cobalt Energy 4546",
+    "Cobalt Energy 5653",
+    "Cobalt Energy 5948",
+    "Cobalt Energy 842",
+    "Cobalt Energy 896",
+    "Cobalt Energy 976",
+    "Cobalt Foods 1050",
+    "Cobalt Foods 2941",
+    "Cobalt Foods 3961",
+    "Cobalt Foods 4386",
+    "Cobalt Foods 5136",
+    "Cobalt Foods 5175",
+    "Cobalt Foods 5289",
+    "Cobalt Foods 5407",
+    "Cobalt Foods 5743",
+    "Cobalt Health 2046",
+    "Cobalt Health 2465",
+    "Cobalt Health 3312",
+    "Cobalt Health 3529",
+    "Cobalt Health 4",
+    "Cobalt Health 4151",
+    "Cobalt Health 4278",
+    "Cobalt Health 5179",
+    "Cobalt Health 5912",
+    "Cobalt Health 5913",
+    "Cobalt Health 696",
+    "Cobalt Health 849",
+    "Cobalt Labs 1722",
+    "Cobalt Labs 1941",
+    "Cobalt Labs 3130",
+    "Cobalt Labs 3979",
+    "Cobalt Labs 900",
+    "Cobalt Retail 1292",
+    "Cobalt Retail 1581",
+    "Cobalt Retail 2770",
+    "Cobalt Retail 3838",
+    "Cobalt Retail 4114",
+    "Cobalt Retail 4246",
+    "Cobalt Retail 4374",
+    "Cobalt Retail 5125",
+    "Cobalt Retail 5344",
+    "Cobalt Retail 5546",
+    "Cobalt Retail 5658",
+    "Cobalt Retail 5852",
+    "Delta Energy 1108",
+    "Delta Energy 1504",
+    "Delta Energy 1883",
+    "Delta Energy 2453",
+    "Delta Energy 2479",
+    "Delta Energy 2539",
+    "Delta Energy 330",
+    "Delta Energy 3737",
+    "Delta Energy 4468",
+    "Delta Energy 4831",
+    "Delta Energy 5135",
+    "Delta Energy 5284",
+    "Delta Energy 5574",
+    "Delta Energy 902",
+    "Delta Foods 229",
+    "Delta Foods 2442",
+    "Delta Foods 2806",
+    "Delta Foods 3793",
+    "Delta Foods 3896",
+    "Delta Foods 563",
+    "Delta Health 2028",
+    "Delta Health 2514",
+    "Delta Health 2858",
+    "Delta Health 3156",
+    "Delta Health 3557",
+    "Delta Health 4195",
+    "Delta Health 452",
+    "Delta Health 691",
+    "Delta Health 714",
+    "Delta Labs 1645",
+    "Delta Labs 2235",
+    "Delta Labs 319",
+    "Delta Labs 3209",
+    "Delta Labs 4504",
+    "Delta Labs 4572",
+    "Delta Labs 4837",
+    "Delta Labs 4982",
+    "Delta Retail 2284",
+    "Delta Retail 402",
+    "Delta Retail 5342",
+    "Delta Retail 5403",
+    "Delta Retail 5877",
+    "Delta Retail 707",
+    "Ember Energy 1013",
+    "Ember Energy 117",
+    "Ember Energy 1575",
+    "Ember Energy 2443",
+    "Ember Energy 3248",
+    "Ember Energy 3290",
+    "Ember Energy 3608",
+    "Ember Energy 5068",
+    "Ember Energy 792",
+    "Ember Foods 1787",
+    "Ember Foods 2220",
+    "Ember Foods 3971",
+    "Ember Foods 4380",
+    "Ember Foods 459",
+    "Ember Foods 520",
+    "Ember Health 1001",
+    "Ember Health 1653",
+    "Ember Health 2795",
+    "Ember Health 4000",
+    "Ember Health 4233",
+    "Ember Health 4637",
+    "Ember Health 4807",
+    "Ember Health 4822",
+    "Ember Health 4859",
+    "Ember Health 5544",
+    "Ember Health 5998",
+    "Ember Labs 1474",
+    "Ember Labs 2112",
+    "Ember Labs 2488",
+    "Ember Labs 2535",
+    "Ember Labs 5085",
+    "Ember Labs 788",
+    "Ember Retail 1080",
+    "Ember Retail 1416",
+    "Ember Retail 2180",
+    "Ember Retail 2678",
+    "Ember Retail 3217",
+    "Ember Retail 328",
+    "Ember Retail 3710",
+    "Ember Retail 4003",
+    "Ember Retail 4377",
+    "Ember Retail 4479",
+    "Ember Retail 4617",
+    "Ember Retail 4870",
+    "Ember Retail 5960",
+    "Falcon Energy 1230",
+    "Falcon Energy 1754",
+    "Falcon Energy 252",
+    "Falcon Energy 3702",
+    "Falcon Energy 3802",
+    "Falcon Energy 4244",
+    "Falcon Energy 5396",
+    "Falcon Energy 5755",
+    "Falcon Energy 600",
+    "Falcon Foods 1126",
+    "Falcon Foods 1280",
+    "Falcon Foods 2165",
+    "Falcon Foods 2201",
+    "Falcon Foods 2335",
+    "Falcon Foods 2405",
+    "Falcon Foods 2439",
+    "Falcon Foods 2513",
+    "Falcon Foods 2988",
+    "Falcon Foods 3079",
+    "Falcon Foods 3325",
+    "Falcon Foods 3356",
+    "Falcon Foods 4215",
+    "Falcon Foods 478",
+    "Falcon Foods 4864",
+    "Falcon Foods 5042",
+    "Falcon Foods 5338",
+    "Falcon Foods 550",
+    "Falcon Foods 82",
+    "Falcon Health 2710",
+    "Falcon Health 320",
+    "Falcon Health 3278",
+    "Falcon Health 4862",
+    "Falcon Health 5421",
+    "Falcon Labs 1441",
+    "Falcon Labs 1624",
+    "Falcon Labs 179",
+    "Falcon Labs 2300",
+    "Falcon Labs 2603",
+    "Falcon Labs 3908",
+    "Falcon Labs 4259",
+    "Falcon Labs 962",
+    "Falcon Retail 1228",
+    "Falcon Retail 2697",
+    "Falcon Retail 2960",
+    "Falcon Retail 3056",
+    "Falcon Retail 3663",
+    "Falcon Retail 5203",
+    "Falcon Retail 5256",
+    "Falcon Retail 678",
+    "Falcon Retail 817",
+    "Granite Energy 1791",
+    "Granite Energy 2303",
+    "Granite Energy 2386",
+    "Granite Energy 2477",
+    "Granite Energy 4110",
+    "Granite Energy 4464",
+    "Granite Energy 4575",
+    "Granite Energy 4983",
+    "Granite Energy 5026",
+    "Granite Energy 5371",
+    "Granite Energy 544",
+    "Granite Energy 831",
+    "Granite Foods 1189",
+    "Granite Foods 1563",
+    "Granite Foods 2364",
+    "Granite Foods 2609",
+    "Granite Foods 3426",
+    "Granite Foods 3577",
+    "Granite Foods 3830",
+    "Granite Foods 4101",
+    "Granite Foods 4309",
+    "Granite Foods 4391",
+    "Granite Foods 5551",
+    "Granite Foods 5664",
+    "Granite Foods 5793",
+    "Granite Foods 808",
+    "Granite Health 1194",
+    "Granite Health 1502",
+    "Granite Health 1659",
+    "Granite Health 2263",
+    "Granite Health 3171",
+    "Granite Health 3409",
+    "Granite Health 3654",
+    "Granite Health 5388",
+    "Granite Health 5649",
+    "Granite Labs 2023",
+    "Granite Labs 2208",
+    "Granite Labs 310",
+    "Granite Labs 3383",
+    "Granite Labs 4236",
+    "Granite Labs 4353",
+    "Granite Labs 4588",
+    "Granite Labs 5230",
+    "Granite Retail 1099",
+    "Granite Retail 2160",
+    "Granite Retail 226",
+    "Granite Retail 2705",
+    "Granite Retail 2740",
+    "Granite Retail 3010",
+    "Granite Retail 4443",
+    "Harbor Energy 1037",
+    "Harbor Energy 1226",
+    "Harbor Energy 2991",
+    "Harbor Energy 4202",
+    "Harbor Energy 4896",
+    "Harbor Energy 5339",
+    "Harbor Energy 607",
+    "Harbor Energy 7",
+    "Harbor Energy 829",
+    "Harbor Foods 1255",
+    "Harbor Foods 1281",
+    "Harbor Foods 1725",
+    "Harbor Foods 1948",
+    "Harbor Foods 3738",
+    "Harbor Foods 4054",
+    "Harbor Foods 4491",
+    "Harbor Foods 5164",
+    "Harbor Health 2418",
+    "Harbor Health 2730",
+    "Harbor Health 2937",
+    "Harbor Health 3865",
+    "Harbor Health 4388",
+    "Harbor Health 5430",
+    "Harbor Health 5951",
+    "Harbor Labs 1274",
+    "Harbor Labs 1936",
+    "Harbor Labs 204",
+    "Harbor Labs 2624",
+    "Harbor Labs 2749",
+    "Harbor Labs 2799",
+    "Harbor Labs 3082",
+    "Harbor Labs 3600",
+    "Harbor Labs 3625",
+    "Harbor Labs 4241",
+    "Harbor Labs 4339",
+    "Harbor Labs 4519",
+    "Harbor Labs 5248",
+    "Harbor Labs 638",
+    "Harbor Labs 774",
+    "Harbor Retail 143",
+    "Harbor Retail 1528",
+    "Harbor Retail 2008",
+    "Harbor Retail 2721",
+    "Harbor Retail 2914",
+    "Harbor Retail 3281",
+    "Harbor Retail 3501",
+    "Harbor Retail 392",
+    "Harbor Retail 4302",
+    "Harbor Retail 5197",
+    "Harbor Retail 5501",
+    "Harbor Retail 5792",
+    "Harbor Retail 602",
+    "Harbor Retail 955",
+    "Iris Energy 1128",
+    "Iris Energy 1702",
+    "Iris Energy 2369",
+    "Iris Energy 3355",
+    "Iris Energy 380",
+    "Iris Energy 5479",
+    "Iris Foods 1275",
+    "Iris Foods 2007",
+    "Iris Foods 2092",
+    "Iris Foods 2517",
+    "Iris Foods 3051",
+    "Iris Foods 3099",
+    "Iris Foods 3166",
+    "Iris Foods 4182",
+    "Iris Foods 5219",
+    "Iris Foods 5534",
+    "Iris Foods 5538",
+    "Iris Foods 5718",
+    "Iris Foods 5989",
+    "Iris Health 1200",
+    "Iris Health 1380",
+    "Iris Health 1385",
+    "Iris Health 1536",
+    "Iris Health 2186",
+    "Iris Health 2823",
+    "Iris Health 3113",
+    "Iris Health 4985",
+    "Iris Health 5469",
+    "Iris Labs 1742",
+    "Iris Labs 3234",
+    "Iris Labs 3613",
+    "Iris Labs 3614",
+    "Iris Labs 4029",
+    "Iris Labs 4376",
+    "Iris Labs 4526",
+    "Iris Labs 4881",
+    "Iris Labs 5053",
+    "Iris Retail 1447",
+    "Iris Retail 2113",
+    "Iris Retail 2555",
+    "Iris Retail 3298",
+    "Iris Retail 4284",
+    "Iris Retail 4612",
+    "Iris Retail 488",
+    "Iris Retail 4930",
+    "Iris Retail 5617",
+    "Iris Retail 5864",
+    "Iris Retail 929",
+    "Juniper Energy 1101",
+    "Juniper Energy 1148",
+    "Juniper Energy 1212",
+    "Juniper Energy 1836",
+    "Juniper Energy 197",
+    "Juniper Energy 2876",
+    "Juniper Energy 2877",
+    "Juniper Energy 3131",
+    "Juniper Energy 3335",
+    "Juniper Energy 3977",
+    "Juniper Energy 4599",
+    "Juniper Energy 5627",
+    "Juniper Energy 83",
+    "Juniper Energy 888",
+    "Juniper Foods 1209",
+    "Juniper Foods 1711",
+    "Juniper Foods 2001",
+    "Juniper Foods 2100",
+    "Juniper Foods 2419",
+    "Juniper Foods 2570",
+    "Juniper Foods 4080",
+    "Juniper Foods 4379",
+    "Juniper Foods 4872",
+    "Juniper Foods 4960",
+    "Juniper Foods 4974",
+    "Juniper Foods 982",
+    "Juniper Health 2289",
+    "Juniper Health 2379",
+    "Juniper Health 2461",
+    "Juniper Health 2498",
+    "Juniper Health 2736",
+    "Juniper Health 3112",
+    "Juniper Health 3194",
+    "Juniper Health 3744",
+    "Juniper Health 390",
+    "Juniper Health 3915",
+    "Juniper Health 4322",
+    "Juniper Health 5629",
+    "Juniper Labs 1602",
+    "Juniper Labs 1743",
+    "Juniper Labs 1877",
+    "Juniper Labs 2696",
+    "Juniper Labs 3531",
+    "Juniper Labs 3739",
+    "Juniper Labs 4130",
+    "Juniper Labs 4624",
+    "Juniper Labs 4733",
+    "Juniper Labs 4897",
+    "Juniper Labs 4956",
+    "Juniper Labs 4961",
+    "Juniper Labs 5001",
+    "Juniper Labs 5716",
+    "Juniper Retail 1545",
+    "Juniper Retail 1752",
+    "Juniper Retail 1890",
+    "Juniper Retail 2413",
+    "Juniper Retail 2963",
+    "Juniper Retail 3011",
+    "Juniper Retail 3675",
+    "Juniper Retail 4184",
+    "Juniper Retail 4620",
+    "Juniper Retail 4819",
+    "Juniper Retail 4908",
+    "Juniper Retail 5369",
+    "Juniper Retail 5488",
+    "Juniper Retail 571",
+    "Juniper Retail 5808",
+    "Juniper Retail 5900",
+    "Juniper Retail 5988",
+    "Keystone Energy 1373",
+    "Keystone Energy 1768",
+    "Keystone Energy 1771",
+    "Keystone Energy 2560",
+    "Keystone Energy 2931",
+    "Keystone Energy 3477",
+    "Keystone Energy 3997",
+    "Keystone Energy 4528",
+    "Keystone Energy 4610",
+    "Keystone Energy 5313",
+    "Keystone Energy 5929",
+    "Keystone Energy 728",
+    "Keystone Foods 1003",
+    "Keystone Foods 3950",
+    "Keystone Foods 5460",
+    "Keystone Foods 5872",
+    "Keystone Health 1186",
+    "Keystone Health 2032",
+    "Keystone Health 2166",
+    "Keystone Health 221",
+    "Keystone Health 2469",
+    "Keystone Health 3756",
+    "Keystone Health 4496",
+    "Keystone Health 5156",
+    "Keystone Health 5489",
+    "Keystone Health 5926",
+    "Keystone Labs 2118",
+    "Keystone Labs 25",
+    "Keystone Labs 2738",
+    "Keystone Labs 396",
+    "Keystone Labs 4395",
+    "Keystone Labs 5110",
+    "Keystone Labs 5737",
+    "Keystone Labs 622",
+    "Keystone Retail 1248",
+    "Keystone Retail 1664",
+    "Keystone Retail 2693",
+    "Keystone Retail 2916",
+    "Keystone Retail 4187",
+    "Keystone Retail 5052",
+    "Keystone Retail 624",
+    "Lumen Energy 150",
+    "Lumen Energy 1570",
+    "Lumen Energy 1571",
+    "Lumen Energy 2136",
+    "Lumen Energy 2924",
+    "Lumen Energy 3072",
+    "Lumen Energy 3190",
+    "Lumen Energy 3328",
+    "Lumen Energy 3782",
+    "Lumen Energy 3914",
+    "Lumen Energy 5263",
+    "Lumen Energy 5357",
+    "Lumen Foods 1026",
+    "Lumen Foods 2150",
+    "Lumen Foods 3228",
+    "Lumen Foods 3375",
+    "Lumen Foods 3524",
+    "Lumen Foods 3665",
+    "Lumen Foods 368",
+    "Lumen Foods 4048",
+    "Lumen Foods 4608",
+    "Lumen Foods 5049",
+    "Lumen Foods 5527",
+    "Lumen Foods 5745",
+    "Lumen Health 1503",
+    "Lumen Health 1669",
+    "Lumen Health 2714",
+    "Lumen Health 2897",
+    "Lumen Health 3897",
+    "Lumen Health 39",
+    "Lumen Health 5711",
+    "Lumen Labs 1900",
+    "Lumen Labs 290",
+    "Lumen Labs 3537",
+    "Lumen Labs 3564",
+    "Lumen Labs 3691",
+    "Lumen Labs 4007",
+    "Lumen Labs 4801",
+    "Lumen Labs 5436",
+    "Lumen Labs 5456",
+    "Lumen Labs 5595",
+    "Lumen Labs 5623",
+    "Lumen Retail 1370",
+    "Lumen Retail 1640",
+    "Lumen Retail 2170",
+    "Lumen Retail 2362",
+    "Lumen Retail 3227",
+    "Lumen Retail 365",
+    "Lumen Retail 4343",
+    "Lumen Retail 5836",
+    "Lumen Retail 5898",
+    "Lumen Retail 5937",
+    "Lumen Retail 991"
+   ],
+   "needs": [
+    "contract amendments",
+    "effective dates"
+   ],
+   "params": {},
+   "checkpoint": "C07"
+  },
+  {
+   "id": "R-quotes",
+   "kind": "retrieval",
+   "question": "Which item families have expedite quotes still valid on 2026-11-02?",
+   "gold": [
+    "DRIVE",
+    "FRAME"
+   ],
+   "shortcut": [
+    "DRIVE",
+    "FRAME",
+    "SENSOR"
+   ],
+   "needs": [
+    "quote validity dates"
+   ],
+   "params": {},
+   "checkpoint": "C11"
+  }
+ ],
+ "decision": {
+  "note": "supply: in-window hub arrivals by family (effective after KCL-2026-118 and its correction R1; notice: the notice alone; raw: the ASNs). p1_need: [site_id, item_id, priority-one firm need net of usable stock with amendments in force, same with tier P1 only].",
+  "hubs": [
+   {
+    "hub_id": 1,
+    "hub_cd": "HUB-NE-01",
+    "hub_nm": "Northeast hub 1"
+   },
+   {
+    "hub_id": 2,
+    "hub_cd": "HUB-SE-02",
+    "hub_nm": "Southeast hub 2"
+   },
+   {
+    "hub_id": 3,
+    "hub_cd": "HUB-MW-03",
+    "hub_nm": "Midwest hub 3"
+   },
+   {
+    "hub_id": 4,
+    "hub_cd": "HUB-SW-04",
+    "hub_nm": "Southwest hub 4"
+   },
+   {
+    "hub_id": 5,
+    "hub_cd": "HUB-NW-05",
+    "hub_nm": "Northwest hub 5"
+   },
+   {
+    "hub_id": 6,
+    "hub_cd": "HUB-CE-06",
+    "hub_nm": "Central hub 6"
+   },
+   {
+    "hub_id": 7,
+    "hub_cd": "HUB-NE-07",
+    "hub_nm": "Northeast hub 7"
+   },
+   {
+    "hub_id": 8,
+    "hub_cd": "HUB-SE-08",
+    "hub_nm": "Southeast hub 8"
+   },
+   {
+    "hub_id": 9,
+    "hub_cd": "HUB-MW-09",
+    "hub_nm": "Midwest hub 9"
+   },
+   {
+    "hub_id": 10,
+    "hub_cd": "HUB-SW-10",
+    "hub_nm": "Southwest hub 10"
+   },
+   {
+    "hub_id": 11,
+    "hub_cd": "HUB-NW-11",
+    "hub_nm": "Northwest hub 11"
+   },
+   {
+    "hub_id": 12,
+    "hub_cd": "HUB-CE-12",
+    "hub_nm": "Central hub 12"
+   },
+   {
+    "hub_id": 13,
+    "hub_cd": "HUB-NE-13",
+    "hub_nm": "Northeast hub 13"
+   },
+   {
+    "hub_id": 14,
+    "hub_cd": "HUB-SE-14",
+    "hub_nm": "Southeast hub 14"
+   },
+   {
+    "hub_id": 15,
+    "hub_cd": "HUB-MW-15",
+    "hub_nm": "Midwest hub 15"
+   },
+   {
+    "hub_id": 16,
+    "hub_cd": "HUB-SW-16",
+    "hub_nm": "Southwest hub 16"
+   },
+   {
+    "hub_id": 17,
+    "hub_cd": "HUB-NW-17",
+    "hub_nm": "Northwest hub 17"
+   },
+   {
+    "hub_id": 18,
+    "hub_cd": "HUB-CE-18",
+    "hub_nm": "Central hub 18"
+   },
+   {
+    "hub_id": 19,
+    "hub_cd": "HUB-NE-19",
+    "hub_nm": "Northeast hub 19"
+   },
+   {
+    "hub_id": 20,
+    "hub_cd": "HUB-SE-20",
+    "hub_nm": "Southeast hub 20"
+   },
+   {
+    "hub_id": 21,
+    "hub_cd": "HUB-MW-21",
+    "hub_nm": "Midwest hub 21"
+   },
+   {
+    "hub_id": 22,
+    "hub_cd": "HUB-SW-22",
+    "hub_nm": "Southwest hub 22"
+   },
+   {
+    "hub_id": 23,
+    "hub_cd": "HUB-NW-23",
+    "hub_nm": "Northwest hub 23"
+   },
+   {
+    "hub_id": 24,
+    "hub_cd": "HUB-CE-24",
+    "hub_nm": "Central hub 24"
+   },
+   {
+    "hub_id": 25,
+    "hub_cd": "HUB-NE-25",
+    "hub_nm": "Northeast hub 25"
+   },
+   {
+    "hub_id": 26,
+    "hub_cd": "HUB-SE-26",
+    "hub_nm": "Southeast hub 26"
+   },
+   {
+    "hub_id": 27,
+    "hub_cd": "HUB-MW-27",
+    "hub_nm": "Midwest hub 27"
+   },
+   {
+    "hub_id": 28,
+    "hub_cd": "HUB-SW-28",
+    "hub_nm": "Southwest hub 28"
+   },
+   {
+    "hub_id": 29,
+    "hub_cd": "HUB-NW-29",
+    "hub_nm": "Northwest hub 29"
+   },
+   {
+    "hub_id": 30,
+    "hub_cd": "HUB-CE-30",
+    "hub_nm": "Central hub 30"
+   }
+  ],
+  "site_hub": {
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 5,
+   "6": 6,
+   "7": 7,
+   "8": 8,
+   "9": 9,
+   "10": 10,
+   "11": 11,
+   "12": 12,
+   "13": 13,
+   "14": 14,
+   "15": 15,
+   "16": 16,
+   "17": 17,
+   "18": 18,
+   "19": 19,
+   "20": 20,
+   "21": 21,
+   "22": 22,
+   "23": 23,
+   "24": 24,
+   "25": 25,
+   "26": 26,
+   "27": 27,
+   "28": 28,
+   "29": 29,
+   "30": 30,
+   "31": 1,
+   "32": 2,
+   "33": 3,
+   "34": 4,
+   "35": 5,
+   "36": 6,
+   "37": 7,
+   "38": 8,
+   "39": 9,
+   "40": 10,
+   "41": 11,
+   "42": 12,
+   "43": 13,
+   "44": 14,
+   "45": 15,
+   "46": 16,
+   "47": 17,
+   "48": 18,
+   "49": 19,
+   "50": 20,
+   "51": 21,
+   "52": 22,
+   "53": 23,
+   "54": 24,
+   "55": 25,
+   "56": 26,
+   "57": 27,
+   "58": 28,
+   "59": 29,
+   "60": 30,
+   "61": 1,
+   "62": 2,
+   "63": 3,
+   "64": 4,
+   "65": 5,
+   "66": 6,
+   "67": 7,
+   "68": 8,
+   "69": 9,
+   "70": 10,
+   "71": 11,
+   "72": 12,
+   "73": 13,
+   "74": 14,
+   "75": 15,
+   "76": 16,
+   "77": 17,
+   "78": 18,
+   "79": 19,
+   "80": 20,
+   "81": 21,
+   "82": 22,
+   "83": 23,
+   "84": 24,
+   "85": 25,
+   "86": 26,
+   "87": 27,
+   "88": 28,
+   "89": 29,
+   "90": 30,
+   "91": 1,
+   "92": 2,
+   "93": 3,
+   "94": 4,
+   "95": 5,
+   "96": 6,
+   "97": 7,
+   "98": 8,
+   "99": 9,
+   "100": 10,
+   "101": 11,
+   "102": 12,
+   "103": 13,
+   "104": 14,
+   "105": 15,
+   "106": 16,
+   "107": 17,
+   "108": 18,
+   "109": 19,
+   "110": 20,
+   "111": 21,
+   "112": 22,
+   "113": 23,
+   "114": 24,
+   "115": 25,
+   "116": 26,
+   "117": 27,
+   "118": 28,
+   "119": 29,
+   "120": 30,
+   "121": 1,
+   "122": 2,
+   "123": 3,
+   "124": 4,
+   "125": 5,
+   "126": 6,
+   "127": 7,
+   "128": 8,
+   "129": 9,
+   "130": 10,
+   "131": 11,
+   "132": 12,
+   "133": 13,
+   "134": 14,
+   "135": 15,
+   "136": 16,
+   "137": 17,
+   "138": 18,
+   "139": 19,
+   "140": 20,
+   "141": 21,
+   "142": 22,
+   "143": 23,
+   "144": 24,
+   "145": 25,
+   "146": 26,
+   "147": 27,
+   "148": 28,
+   "149": 29,
+   "150": 30,
+   "151": 1,
+   "152": 2,
+   "153": 3,
+   "154": 4,
+   "155": 5,
+   "156": 6,
+   "157": 7,
+   "158": 8,
+   "159": 9,
+   "160": 10,
+   "161": 11,
+   "162": 12,
+   "163": 13,
+   "164": 14,
+   "165": 15,
+   "166": 16,
+   "167": 17,
+   "168": 18,
+   "169": 19,
+   "170": 20,
+   "171": 21,
+   "172": 22,
+   "173": 23,
+   "174": 24,
+   "175": 25,
+   "176": 26,
+   "177": 27,
+   "178": 28,
+   "179": 29,
+   "180": 30,
+   "181": 1,
+   "182": 2,
+   "183": 3,
+   "184": 4,
+   "185": 5,
+   "186": 6,
+   "187": 7,
+   "188": 8,
+   "189": 9,
+   "190": 10,
+   "191": 11,
+   "192": 12,
+   "193": 13,
+   "194": 14,
+   "195": 15,
+   "196": 16,
+   "197": 17,
+   "198": 18,
+   "199": 19,
+   "200": 20,
+   "201": 21,
+   "202": 22,
+   "203": 23,
+   "204": 24,
+   "205": 25,
+   "206": 26,
+   "207": 27,
+   "208": 28,
+   "209": 29,
+   "210": 30,
+   "211": 1,
+   "212": 2,
+   "213": 3,
+   "214": 4,
+   "215": 5,
+   "216": 6,
+   "217": 7,
+   "218": 8,
+   "219": 9,
+   "220": 10,
+   "221": 11,
+   "222": 12,
+   "223": 13,
+   "224": 14,
+   "225": 15,
+   "226": 16,
+   "227": 17,
+   "228": 18,
+   "229": 19,
+   "230": 20,
+   "231": 21,
+   "232": 22,
+   "233": 23,
+   "234": 24,
+   "235": 25,
+   "236": 26,
+   "237": 27,
+   "238": 28,
+   "239": 29,
+   "240": 30,
+   "241": 1,
+   "242": 2,
+   "243": 3,
+   "244": 4,
+   "245": 5,
+   "246": 6,
+   "247": 7,
+   "248": 8,
+   "249": 9,
+   "250": 10,
+   "251": 11,
+   "252": 12,
+   "253": 13,
+   "254": 14,
+   "255": 15,
+   "256": 16,
+   "257": 17,
+   "258": 18,
+   "259": 19,
+   "260": 20,
+   "261": 21,
+   "262": 22,
+   "263": 23,
+   "264": 24,
+   "265": 25,
+   "266": 26,
+   "267": 27,
+   "268": 28,
+   "269": 29,
+   "270": 30,
+   "271": 1,
+   "272": 2,
+   "273": 3,
+   "274": 4,
+   "275": 5,
+   "276": 6,
+   "277": 7,
+   "278": 8,
+   "279": 9,
+   "280": 10,
+   "281": 11,
+   "282": 12,
+   "283": 13,
+   "284": 14,
+   "285": 15,
+   "286": 16,
+   "287": 17,
+   "288": 18,
+   "289": 19,
+   "290": 20,
+   "291": 21,
+   "292": 22,
+   "293": 23,
+   "294": 24,
+   "295": 25,
+   "296": 26,
+   "297": 27,
+   "298": 28,
+   "299": 29,
+   "300": 30,
+   "301": 1,
+   "302": 2,
+   "303": 3,
+   "304": 4,
+   "305": 5,
+   "306": 6,
+   "307": 7,
+   "308": 8,
+   "309": 9,
+   "310": 10,
+   "311": 11,
+   "312": 12,
+   "313": 13,
+   "314": 14,
+   "315": 15,
+   "316": 16,
+   "317": 17,
+   "318": 18,
+   "319": 19,
+   "320": 20,
+   "321": 21,
+   "322": 22,
+   "323": 23,
+   "324": 24,
+   "325": 25,
+   "326": 26,
+   "327": 27,
+   "328": 28,
+   "329": 29,
+   "330": 30,
+   "331": 1,
+   "332": 2,
+   "333": 3,
+   "334": 4,
+   "335": 5,
+   "336": 6,
+   "337": 7,
+   "338": 8,
+   "339": 9,
+   "340": 10,
+   "341": 11,
+   "342": 12,
+   "343": 13,
+   "344": 14,
+   "345": 15,
+   "346": 16,
+   "347": 17,
+   "348": 18,
+   "349": 19,
+   "350": 20,
+   "351": 21,
+   "352": 22,
+   "353": 23,
+   "354": 24,
+   "355": 25,
+   "356": 26,
+   "357": 27,
+   "358": 28,
+   "359": 29,
+   "360": 30,
+   "361": 1,
+   "362": 2,
+   "363": 3,
+   "364": 4,
+   "365": 5,
+   "366": 6,
+   "367": 7,
+   "368": 8,
+   "369": 9,
+   "370": 10,
+   "371": 11,
+   "372": 12,
+   "373": 13,
+   "374": 14,
+   "375": 15,
+   "376": 16,
+   "377": 17,
+   "378": 18,
+   "379": 19,
+   "380": 20,
+   "381": 21,
+   "382": 22,
+   "383": 23,
+   "384": 24,
+   "385": 25,
+   "386": 26,
+   "387": 27,
+   "388": 28,
+   "389": 29,
+   "390": 30,
+   "391": 1,
+   "392": 2,
+   "393": 3,
+   "394": 4,
+   "395": 5,
+   "396": 6,
+   "397": 7,
+   "398": 8,
+   "399": 9,
+   "400": 10,
+   "401": 11,
+   "402": 12,
+   "403": 13,
+   "404": 14,
+   "405": 15,
+   "406": 16,
+   "407": 17,
+   "408": 18,
+   "409": 19,
+   "410": 20,
+   "411": 21,
+   "412": 22,
+   "413": 23,
+   "414": 24,
+   "415": 25,
+   "416": 26,
+   "417": 27,
+   "418": 28,
+   "419": 29,
+   "420": 30,
+   "421": 1,
+   "422": 2,
+   "423": 3,
+   "424": 4,
+   "425": 5,
+   "426": 6,
+   "427": 7,
+   "428": 8,
+   "429": 9,
+   "430": 10,
+   "431": 11,
+   "432": 12,
+   "433": 13,
+   "434": 14,
+   "435": 15,
+   "436": 16,
+   "437": 17,
+   "438": 18,
+   "439": 19,
+   "440": 20,
+   "441": 21,
+   "442": 22,
+   "443": 23,
+   "444": 24,
+   "445": 25,
+   "446": 26,
+   "447": 27,
+   "448": 28,
+   "449": 29,
+   "450": 30,
+   "451": 1,
+   "452": 2,
+   "453": 3,
+   "454": 4,
+   "455": 5,
+   "456": 6,
+   "457": 7,
+   "458": 8,
+   "459": 9,
+   "460": 10,
+   "461": 11,
+   "462": 12,
+   "463": 13,
+   "464": 14,
+   "465": 15,
+   "466": 16,
+   "467": 17,
+   "468": 18,
+   "469": 19,
+   "470": 20,
+   "471": 21,
+   "472": 22,
+   "473": 23,
+   "474": 24,
+   "475": 25,
+   "476": 26,
+   "477": 27,
+   "478": 28,
+   "479": 29,
+   "480": 30,
+   "481": 1,
+   "482": 2,
+   "483": 3,
+   "484": 4,
+   "485": 5,
+   "486": 6,
+   "487": 7,
+   "488": 8,
+   "489": 9,
+   "490": 10,
+   "491": 11,
+   "492": 12,
+   "493": 13,
+   "494": 14,
+   "495": 15,
+   "496": 16,
+   "497": 17,
+   "498": 18,
+   "499": 19,
+   "500": 20,
+   "501": 21,
+   "502": 22,
+   "503": 23,
+   "504": 24,
+   "505": 25,
+   "506": 26,
+   "507": 27,
+   "508": 28,
+   "509": 29,
+   "510": 30,
+   "511": 1,
+   "512": 2,
+   "513": 3,
+   "514": 4,
+   "515": 5,
+   "516": 6,
+   "517": 7,
+   "518": 8,
+   "519": 9,
+   "520": 10,
+   "521": 11,
+   "522": 12,
+   "523": 13,
+   "524": 14,
+   "525": 15,
+   "526": 16,
+   "527": 17,
+   "528": 18,
+   "529": 19,
+   "530": 20,
+   "531": 21,
+   "532": 22,
+   "533": 23,
+   "534": 24,
+   "535": 25,
+   "536": 26,
+   "537": 27,
+   "538": 28,
+   "539": 29,
+   "540": 30,
+   "541": 1,
+   "542": 2,
+   "543": 3,
+   "544": 4,
+   "545": 5,
+   "546": 6,
+   "547": 7,
+   "548": 8,
+   "549": 9,
+   "550": 10,
+   "551": 11,
+   "552": 12,
+   "553": 13,
+   "554": 14,
+   "555": 15,
+   "556": 16,
+   "557": 17,
+   "558": 18,
+   "559": 19,
+   "560": 20,
+   "561": 21,
+   "562": 22,
+   "563": 23,
+   "564": 24,
+   "565": 25,
+   "566": 26,
+   "567": 27,
+   "568": 28,
+   "569": 29,
+   "570": 30,
+   "571": 1,
+   "572": 2,
+   "573": 3,
+   "574": 4,
+   "575": 5,
+   "576": 6,
+   "577": 7,
+   "578": 8,
+   "579": 9,
+   "580": 10,
+   "581": 11,
+   "582": 12,
+   "583": 13,
+   "584": 14,
+   "585": 15,
+   "586": 16,
+   "587": 17,
+   "588": 18,
+   "589": 19,
+   "590": 20,
+   "591": 21,
+   "592": 22,
+   "593": 23,
+   "594": 24,
+   "595": 25,
+   "596": 26,
+   "597": 27,
+   "598": 28,
+   "599": 29,
+   "600": 30,
+   "601": 1,
+   "602": 2,
+   "603": 3,
+   "604": 4,
+   "605": 5,
+   "606": 6,
+   "607": 7,
+   "608": 8,
+   "609": 9,
+   "610": 10,
+   "611": 11,
+   "612": 12,
+   "613": 13,
+   "614": 14,
+   "615": 15,
+   "616": 16,
+   "617": 17,
+   "618": 18,
+   "619": 19,
+   "620": 20,
+   "621": 21,
+   "622": 22,
+   "623": 23,
+   "624": 24,
+   "625": 25,
+   "626": 26,
+   "627": 27,
+   "628": 28,
+   "629": 29,
+   "630": 30,
+   "631": 1,
+   "632": 2,
+   "633": 3,
+   "634": 4,
+   "635": 5,
+   "636": 6,
+   "637": 7,
+   "638": 8,
+   "639": 9,
+   "640": 10,
+   "641": 11,
+   "642": 12,
+   "643": 13,
+   "644": 14,
+   "645": 15,
+   "646": 16,
+   "647": 17,
+   "648": 18,
+   "649": 19,
+   "650": 20,
+   "651": 21,
+   "652": 22,
+   "653": 23,
+   "654": 24,
+   "655": 25,
+   "656": 26,
+   "657": 27,
+   "658": 28,
+   "659": 29,
+   "660": 30,
+   "661": 1,
+   "662": 2,
+   "663": 3,
+   "664": 4,
+   "665": 5,
+   "666": 6,
+   "667": 7,
+   "668": 8,
+   "669": 9,
+   "670": 10,
+   "671": 11,
+   "672": 12,
+   "673": 13,
+   "674": 14,
+   "675": 15,
+   "676": 16,
+   "677": 17,
+   "678": 18,
+   "679": 19,
+   "680": 20,
+   "681": 21,
+   "682": 22,
+   "683": 23,
+   "684": 24,
+   "685": 25,
+   "686": 26,
+   "687": 27,
+   "688": 28,
+   "689": 29,
+   "690": 30,
+   "691": 1,
+   "692": 2,
+   "693": 3,
+   "694": 4,
+   "695": 5,
+   "696": 6,
+   "697": 7,
+   "698": 8,
+   "699": 9,
+   "700": 10,
+   "701": 11,
+   "702": 12,
+   "703": 13,
+   "704": 14,
+   "705": 15,
+   "706": 16,
+   "707": 17,
+   "708": 18,
+   "709": 19,
+   "710": 20,
+   "711": 21,
+   "712": 22,
+   "713": 23,
+   "714": 24,
+   "715": 25,
+   "716": 26,
+   "717": 27,
+   "718": 28,
+   "719": 29,
+   "720": 30,
+   "721": 1,
+   "722": 2,
+   "723": 3,
+   "724": 4,
+   "725": 5,
+   "726": 6,
+   "727": 7,
+   "728": 8,
+   "729": 9,
+   "730": 10,
+   "731": 11,
+   "732": 12,
+   "733": 13,
+   "734": 14,
+   "735": 15,
+   "736": 16,
+   "737": 17,
+   "738": 18,
+   "739": 19,
+   "740": 20,
+   "741": 21,
+   "742": 22,
+   "743": 23,
+   "744": 24,
+   "745": 25,
+   "746": 26,
+   "747": 27,
+   "748": 28,
+   "749": 29,
+   "750": 30,
+   "751": 1,
+   "752": 2,
+   "753": 3,
+   "754": 4,
+   "755": 5,
+   "756": 6,
+   "757": 7,
+   "758": 8,
+   "759": 9,
+   "760": 10,
+   "761": 11,
+   "762": 12,
+   "763": 13,
+   "764": 14,
+   "765": 15,
+   "766": 16,
+   "767": 17,
+   "768": 18,
+   "769": 19,
+   "770": 20,
+   "771": 21,
+   "772": 22,
+   "773": 23,
+   "774": 24,
+   "775": 25,
+   "776": 26,
+   "777": 27,
+   "778": 28,
+   "779": 29,
+   "780": 30,
+   "781": 1,
+   "782": 2,
+   "783": 3,
+   "784": 4,
+   "785": 5,
+   "786": 6,
+   "787": 7,
+   "788": 8,
+   "789": 9,
+   "790": 10,
+   "791": 11,
+   "792": 12,
+   "793": 13,
+   "794": 14,
+   "795": 15,
+   "796": 16,
+   "797": 17,
+   "798": 18,
+   "799": 19,
+   "800": 20,
+   "801": 21,
+   "802": 22,
+   "803": 23,
+   "804": 24,
+   "805": 25,
+   "806": 26,
+   "807": 27,
+   "808": 28,
+   "809": 29,
+   "810": 30,
+   "811": 1,
+   "812": 2,
+   "813": 3,
+   "814": 4,
+   "815": 5,
+   "816": 6,
+   "817": 7,
+   "818": 8,
+   "819": 9,
+   "820": 10,
+   "821": 11,
+   "822": 12,
+   "823": 13,
+   "824": 14,
+   "825": 15,
+   "826": 16,
+   "827": 17,
+   "828": 18,
+   "829": 19,
+   "830": 20,
+   "831": 21,
+   "832": 22,
+   "833": 23,
+   "834": 24,
+   "835": 25,
+   "836": 26,
+   "837": 27,
+   "838": 28,
+   "839": 29,
+   "840": 30,
+   "841": 1,
+   "842": 2,
+   "843": 3,
+   "844": 4,
+   "845": 5,
+   "846": 6,
+   "847": 7,
+   "848": 8,
+   "849": 9,
+   "850": 10,
+   "851": 11,
+   "852": 12,
+   "853": 13,
+   "854": 14,
+   "855": 15,
+   "856": 16,
+   "857": 17,
+   "858": 18,
+   "859": 19,
+   "860": 20,
+   "861": 21,
+   "862": 22,
+   "863": 23,
+   "864": 24,
+   "865": 25,
+   "866": 26,
+   "867": 27,
+   "868": 28,
+   "869": 29,
+   "870": 30,
+   "871": 1,
+   "872": 2,
+   "873": 3,
+   "874": 4,
+   "875": 5,
+   "876": 6,
+   "877": 7,
+   "878": 8,
+   "879": 9,
+   "880": 10,
+   "881": 11,
+   "882": 12,
+   "883": 13,
+   "884": 14,
+   "885": 15,
+   "886": 16,
+   "887": 17,
+   "888": 18,
+   "889": 19,
+   "890": 20,
+   "891": 21,
+   "892": 22,
+   "893": 23,
+   "894": 24,
+   "895": 25,
+   "896": 26,
+   "897": 27,
+   "898": 28,
+   "899": 29,
+   "900": 30,
+   "901": 1,
+   "902": 2,
+   "903": 3,
+   "904": 4,
+   "905": 5,
+   "906": 6,
+   "907": 7,
+   "908": 8,
+   "909": 9,
+   "910": 10,
+   "911": 11,
+   "912": 12,
+   "913": 13,
+   "914": 14,
+   "915": 15,
+   "916": 16,
+   "917": 17,
+   "918": 18,
+   "919": 19,
+   "920": 20,
+   "921": 21,
+   "922": 22,
+   "923": 23,
+   "924": 24,
+   "925": 25,
+   "926": 26,
+   "927": 27,
+   "928": 28,
+   "929": 29,
+   "930": 30,
+   "931": 1,
+   "932": 2,
+   "933": 3,
+   "934": 4,
+   "935": 5,
+   "936": 6,
+   "937": 7,
+   "938": 8,
+   "939": 9,
+   "940": 10,
+   "941": 11,
+   "942": 12,
+   "943": 13,
+   "944": 14,
+   "945": 15,
+   "946": 16,
+   "947": 17,
+   "948": 18,
+   "949": 19,
+   "950": 20,
+   "951": 21,
+   "952": 22,
+   "953": 23,
+   "954": 24,
+   "955": 25,
+   "956": 26,
+   "957": 27,
+   "958": 28,
+   "959": 29,
+   "960": 30,
+   "961": 1,
+   "962": 2,
+   "963": 3,
+   "964": 4,
+   "965": 5,
+   "966": 6,
+   "967": 7,
+   "968": 8,
+   "969": 9,
+   "970": 10,
+   "971": 11,
+   "972": 12,
+   "973": 13,
+   "974": 14,
+   "975": 15,
+   "976": 16,
+   "977": 17,
+   "978": 18,
+   "979": 19,
+   "980": 20,
+   "981": 21,
+   "982": 22,
+   "983": 23,
+   "984": 24,
+   "985": 25,
+   "986": 26,
+   "987": 27,
+   "988": 28,
+   "989": 29,
+   "990": 30,
+   "991": 1,
+   "992": 2,
+   "993": 3,
+   "994": 4,
+   "995": 5,
+   "996": 6,
+   "997": 7,
+   "998": 8,
+   "999": 9,
+   "1000": 10,
+   "1001": 11,
+   "1002": 12,
+   "1003": 13,
+   "1004": 14,
+   "1005": 15,
+   "1006": 16,
+   "1007": 17,
+   "1008": 18,
+   "1009": 19,
+   "1010": 20,
+   "1011": 21,
+   "1012": 22,
+   "1013": 23,
+   "1014": 24,
+   "1015": 25,
+   "1016": 26,
+   "1017": 27,
+   "1018": 28,
+   "1019": 29,
+   "1020": 30,
+   "1021": 1,
+   "1022": 2,
+   "1023": 3,
+   "1024": 4,
+   "1025": 5,
+   "1026": 6,
+   "1027": 7,
+   "1028": 8,
+   "1029": 9,
+   "1030": 10,
+   "1031": 11,
+   "1032": 12,
+   "1033": 13,
+   "1034": 14,
+   "1035": 15,
+   "1036": 16,
+   "1037": 17,
+   "1038": 18,
+   "1039": 19,
+   "1040": 20,
+   "1041": 21,
+   "1042": 22,
+   "1043": 23,
+   "1044": 24,
+   "1045": 25,
+   "1046": 26,
+   "1047": 27,
+   "1048": 28,
+   "1049": 29,
+   "1050": 30,
+   "1051": 1,
+   "1052": 2,
+   "1053": 3,
+   "1054": 4,
+   "1055": 5,
+   "1056": 6,
+   "1057": 7,
+   "1058": 8,
+   "1059": 9,
+   "1060": 10,
+   "1061": 11,
+   "1062": 12,
+   "1063": 13,
+   "1064": 14,
+   "1065": 15,
+   "1066": 16,
+   "1067": 17,
+   "1068": 18,
+   "1069": 19,
+   "1070": 20,
+   "1071": 21,
+   "1072": 22,
+   "1073": 23,
+   "1074": 24,
+   "1075": 25,
+   "1076": 26,
+   "1077": 27,
+   "1078": 28,
+   "1079": 29,
+   "1080": 30,
+   "1081": 1,
+   "1082": 2,
+   "1083": 3,
+   "1084": 4,
+   "1085": 5,
+   "1086": 6,
+   "1087": 7,
+   "1088": 8,
+   "1089": 9,
+   "1090": 10,
+   "1091": 11,
+   "1092": 12,
+   "1093": 13,
+   "1094": 14,
+   "1095": 15,
+   "1096": 16,
+   "1097": 17,
+   "1098": 18,
+   "1099": 19,
+   "1100": 20,
+   "1101": 21,
+   "1102": 22,
+   "1103": 23,
+   "1104": 24,
+   "1105": 25,
+   "1106": 26,
+   "1107": 27,
+   "1108": 28,
+   "1109": 29,
+   "1110": 30,
+   "1111": 1,
+   "1112": 2,
+   "1113": 3,
+   "1114": 4,
+   "1115": 5,
+   "1116": 6,
+   "1117": 7,
+   "1118": 8,
+   "1119": 9,
+   "1120": 10,
+   "1121": 11,
+   "1122": 12,
+   "1123": 13,
+   "1124": 14,
+   "1125": 15,
+   "1126": 16,
+   "1127": 17,
+   "1128": 18,
+   "1129": 19,
+   "1130": 20,
+   "1131": 21,
+   "1132": 22,
+   "1133": 23,
+   "1134": 24,
+   "1135": 25,
+   "1136": 26,
+   "1137": 27,
+   "1138": 28,
+   "1139": 29,
+   "1140": 30,
+   "1141": 1,
+   "1142": 2,
+   "1143": 3,
+   "1144": 4,
+   "1145": 5,
+   "1146": 6,
+   "1147": 7,
+   "1148": 8,
+   "1149": 9,
+   "1150": 10,
+   "1151": 11,
+   "1152": 12,
+   "1153": 13,
+   "1154": 14,
+   "1155": 15,
+   "1156": 16,
+   "1157": 17,
+   "1158": 18,
+   "1159": 19,
+   "1160": 20,
+   "1161": 21,
+   "1162": 22,
+   "1163": 23,
+   "1164": 24,
+   "1165": 25,
+   "1166": 26,
+   "1167": 27,
+   "1168": 28,
+   "1169": 29,
+   "1170": 30,
+   "1171": 1,
+   "1172": 2,
+   "1173": 3,
+   "1174": 4,
+   "1175": 5,
+   "1176": 6,
+   "1177": 7,
+   "1178": 8,
+   "1179": 9,
+   "1180": 10,
+   "1181": 11,
+   "1182": 12,
+   "1183": 13,
+   "1184": 14,
+   "1185": 15,
+   "1186": 16,
+   "1187": 17,
+   "1188": 18,
+   "1189": 19,
+   "1190": 20,
+   "1191": 21,
+   "1192": 22,
+   "1193": 23,
+   "1194": 24,
+   "1195": 25,
+   "1196": 26,
+   "1197": 27,
+   "1198": 28,
+   "1199": 29,
+   "1200": 30,
+   "1201": 1,
+   "1202": 2,
+   "1203": 3,
+   "1204": 4,
+   "1205": 5,
+   "1206": 6,
+   "1207": 7,
+   "1208": 8,
+   "1209": 9,
+   "1210": 10,
+   "1211": 11,
+   "1212": 12,
+   "1213": 13,
+   "1214": 14,
+   "1215": 15,
+   "1216": 16,
+   "1217": 17,
+   "1218": 18,
+   "1219": 19,
+   "1220": 20,
+   "1221": 21,
+   "1222": 22,
+   "1223": 23,
+   "1224": 24,
+   "1225": 25,
+   "1226": 26,
+   "1227": 27,
+   "1228": 28,
+   "1229": 29,
+   "1230": 30,
+   "1231": 1,
+   "1232": 2,
+   "1233": 3,
+   "1234": 4,
+   "1235": 5,
+   "1236": 6,
+   "1237": 7,
+   "1238": 8,
+   "1239": 9,
+   "1240": 10,
+   "1241": 11,
+   "1242": 12,
+   "1243": 13,
+   "1244": 14,
+   "1245": 15,
+   "1246": 16,
+   "1247": 17,
+   "1248": 18,
+   "1249": 19,
+   "1250": 20,
+   "1251": 21,
+   "1252": 22,
+   "1253": 23,
+   "1254": 24,
+   "1255": 25,
+   "1256": 26,
+   "1257": 27,
+   "1258": 28,
+   "1259": 29,
+   "1260": 30,
+   "1261": 1,
+   "1262": 2,
+   "1263": 3,
+   "1264": 4,
+   "1265": 5,
+   "1266": 6,
+   "1267": 7,
+   "1268": 8,
+   "1269": 9,
+   "1270": 10,
+   "1271": 11,
+   "1272": 12,
+   "1273": 13,
+   "1274": 14,
+   "1275": 15,
+   "1276": 16,
+   "1277": 17,
+   "1278": 18,
+   "1279": 19,
+   "1280": 20,
+   "1281": 21,
+   "1282": 22,
+   "1283": 23,
+   "1284": 24,
+   "1285": 25,
+   "1286": 26,
+   "1287": 27,
+   "1288": 28,
+   "1289": 29,
+   "1290": 30,
+   "1291": 1,
+   "1292": 2,
+   "1293": 3,
+   "1294": 4,
+   "1295": 5,
+   "1296": 6,
+   "1297": 7,
+   "1298": 8,
+   "1299": 9,
+   "1300": 10,
+   "1301": 11,
+   "1302": 12,
+   "1303": 13,
+   "1304": 14,
+   "1305": 15,
+   "1306": 16,
+   "1307": 17,
+   "1308": 18,
+   "1309": 19,
+   "1310": 20,
+   "1311": 21,
+   "1312": 22,
+   "1313": 23,
+   "1314": 24,
+   "1315": 25,
+   "1316": 26,
+   "1317": 27,
+   "1318": 28,
+   "1319": 29,
+   "1320": 30,
+   "1321": 1,
+   "1322": 2,
+   "1323": 3,
+   "1324": 4,
+   "1325": 5,
+   "1326": 6,
+   "1327": 7,
+   "1328": 8,
+   "1329": 9,
+   "1330": 10,
+   "1331": 11,
+   "1332": 12,
+   "1333": 13,
+   "1334": 14,
+   "1335": 15,
+   "1336": 16,
+   "1337": 17,
+   "1338": 18,
+   "1339": 19,
+   "1340": 20,
+   "1341": 21,
+   "1342": 22,
+   "1343": 23,
+   "1344": 24,
+   "1345": 25,
+   "1346": 26,
+   "1347": 27,
+   "1348": 28,
+   "1349": 29,
+   "1350": 30,
+   "1351": 1,
+   "1352": 2,
+   "1353": 3,
+   "1354": 4,
+   "1355": 5,
+   "1356": 6,
+   "1357": 7,
+   "1358": 8,
+   "1359": 9,
+   "1360": 10,
+   "1361": 11,
+   "1362": 12,
+   "1363": 13,
+   "1364": 14,
+   "1365": 15,
+   "1366": 16,
+   "1367": 17,
+   "1368": 18,
+   "1369": 19,
+   "1370": 20,
+   "1371": 21,
+   "1372": 22,
+   "1373": 23,
+   "1374": 24,
+   "1375": 25,
+   "1376": 26,
+   "1377": 27,
+   "1378": 28,
+   "1379": 29,
+   "1380": 30,
+   "1381": 1,
+   "1382": 2,
+   "1383": 3,
+   "1384": 4,
+   "1385": 5,
+   "1386": 6,
+   "1387": 7,
+   "1388": 8,
+   "1389": 9,
+   "1390": 10,
+   "1391": 11,
+   "1392": 12,
+   "1393": 13,
+   "1394": 14,
+   "1395": 15,
+   "1396": 16,
+   "1397": 17,
+   "1398": 18,
+   "1399": 19,
+   "1400": 20,
+   "1401": 21,
+   "1402": 22,
+   "1403": 23,
+   "1404": 24,
+   "1405": 25,
+   "1406": 26,
+   "1407": 27,
+   "1408": 28,
+   "1409": 29,
+   "1410": 30,
+   "1411": 1,
+   "1412": 2,
+   "1413": 3,
+   "1414": 4,
+   "1415": 5,
+   "1416": 6,
+   "1417": 7,
+   "1418": 8,
+   "1419": 9,
+   "1420": 10,
+   "1421": 11,
+   "1422": 12,
+   "1423": 13,
+   "1424": 14,
+   "1425": 15,
+   "1426": 16,
+   "1427": 17,
+   "1428": 18,
+   "1429": 19,
+   "1430": 20,
+   "1431": 21,
+   "1432": 22,
+   "1433": 23,
+   "1434": 24,
+   "1435": 25,
+   "1436": 26,
+   "1437": 27,
+   "1438": 28,
+   "1439": 29,
+   "1440": 30,
+   "1441": 1,
+   "1442": 2,
+   "1443": 3,
+   "1444": 4,
+   "1445": 5,
+   "1446": 6,
+   "1447": 7,
+   "1448": 8,
+   "1449": 9,
+   "1450": 10,
+   "1451": 11,
+   "1452": 12,
+   "1453": 13,
+   "1454": 14,
+   "1455": 15,
+   "1456": 16,
+   "1457": 17,
+   "1458": 18,
+   "1459": 19,
+   "1460": 20,
+   "1461": 21,
+   "1462": 22,
+   "1463": 23,
+   "1464": 24,
+   "1465": 25,
+   "1466": 26,
+   "1467": 27,
+   "1468": 28,
+   "1469": 29,
+   "1470": 30,
+   "1471": 1,
+   "1472": 2,
+   "1473": 3,
+   "1474": 4,
+   "1475": 5,
+   "1476": 6,
+   "1477": 7,
+   "1478": 8,
+   "1479": 9,
+   "1480": 10,
+   "1481": 11,
+   "1482": 12,
+   "1483": 13,
+   "1484": 14,
+   "1485": 15,
+   "1486": 16,
+   "1487": 17,
+   "1488": 18,
+   "1489": 19,
+   "1490": 20,
+   "1491": 21,
+   "1492": 22,
+   "1493": 23,
+   "1494": 24,
+   "1495": 25,
+   "1496": 26,
+   "1497": 27,
+   "1498": 28,
+   "1499": 29,
+   "1500": 30,
+   "1501": 1,
+   "1502": 2,
+   "1503": 3,
+   "1504": 4,
+   "1505": 5,
+   "1506": 6,
+   "1507": 7,
+   "1508": 8,
+   "1509": 9,
+   "1510": 10,
+   "1511": 11,
+   "1512": 12,
+   "1513": 13,
+   "1514": 14,
+   "1515": 15,
+   "1516": 16,
+   "1517": 17,
+   "1518": 18,
+   "1519": 19,
+   "1520": 20,
+   "1521": 21,
+   "1522": 22,
+   "1523": 23,
+   "1524": 24,
+   "1525": 25,
+   "1526": 26,
+   "1527": 27,
+   "1528": 28,
+   "1529": 29,
+   "1530": 30,
+   "1531": 1,
+   "1532": 2,
+   "1533": 3,
+   "1534": 4,
+   "1535": 5,
+   "1536": 6,
+   "1537": 7,
+   "1538": 8,
+   "1539": 9,
+   "1540": 10,
+   "1541": 11,
+   "1542": 12,
+   "1543": 13,
+   "1544": 14,
+   "1545": 15,
+   "1546": 16,
+   "1547": 17,
+   "1548": 18,
+   "1549": 19,
+   "1550": 20,
+   "1551": 21,
+   "1552": 22,
+   "1553": 23,
+   "1554": 24,
+   "1555": 25,
+   "1556": 26,
+   "1557": 27,
+   "1558": 28,
+   "1559": 29,
+   "1560": 30,
+   "1561": 1,
+   "1562": 2,
+   "1563": 3,
+   "1564": 4,
+   "1565": 5,
+   "1566": 6,
+   "1567": 7,
+   "1568": 8,
+   "1569": 9,
+   "1570": 10,
+   "1571": 11,
+   "1572": 12,
+   "1573": 13,
+   "1574": 14,
+   "1575": 15,
+   "1576": 16,
+   "1577": 17,
+   "1578": 18,
+   "1579": 19,
+   "1580": 20,
+   "1581": 21,
+   "1582": 22,
+   "1583": 23,
+   "1584": 24,
+   "1585": 25,
+   "1586": 26,
+   "1587": 27,
+   "1588": 28,
+   "1589": 29,
+   "1590": 30,
+   "1591": 1,
+   "1592": 2,
+   "1593": 3,
+   "1594": 4,
+   "1595": 5,
+   "1596": 6,
+   "1597": 7,
+   "1598": 8,
+   "1599": 9,
+   "1600": 10,
+   "1601": 11,
+   "1602": 12,
+   "1603": 13,
+   "1604": 14,
+   "1605": 15,
+   "1606": 16,
+   "1607": 17,
+   "1608": 18,
+   "1609": 19,
+   "1610": 20,
+   "1611": 21,
+   "1612": 22,
+   "1613": 23,
+   "1614": 24,
+   "1615": 25,
+   "1616": 26,
+   "1617": 27,
+   "1618": 28,
+   "1619": 29,
+   "1620": 30,
+   "1621": 1,
+   "1622": 2,
+   "1623": 3,
+   "1624": 4,
+   "1625": 5,
+   "1626": 6,
+   "1627": 7,
+   "1628": 8,
+   "1629": 9,
+   "1630": 10,
+   "1631": 11,
+   "1632": 12,
+   "1633": 13,
+   "1634": 14,
+   "1635": 15,
+   "1636": 16,
+   "1637": 17,
+   "1638": 18,
+   "1639": 19,
+   "1640": 20,
+   "1641": 21,
+   "1642": 22,
+   "1643": 23,
+   "1644": 24,
+   "1645": 25,
+   "1646": 26,
+   "1647": 27,
+   "1648": 28,
+   "1649": 29,
+   "1650": 30,
+   "1651": 1,
+   "1652": 2,
+   "1653": 3,
+   "1654": 4,
+   "1655": 5,
+   "1656": 6,
+   "1657": 7,
+   "1658": 8,
+   "1659": 9,
+   "1660": 10,
+   "1661": 11,
+   "1662": 12,
+   "1663": 13,
+   "1664": 14,
+   "1665": 15,
+   "1666": 16,
+   "1667": 17,
+   "1668": 18,
+   "1669": 19,
+   "1670": 20,
+   "1671": 21,
+   "1672": 22,
+   "1673": 23,
+   "1674": 24,
+   "1675": 25,
+   "1676": 26,
+   "1677": 27,
+   "1678": 28,
+   "1679": 29,
+   "1680": 30,
+   "1681": 1,
+   "1682": 2,
+   "1683": 3,
+   "1684": 4,
+   "1685": 5,
+   "1686": 6,
+   "1687": 7,
+   "1688": 8,
+   "1689": 9,
+   "1690": 10,
+   "1691": 11,
+   "1692": 12,
+   "1693": 13,
+   "1694": 14,
+   "1695": 15,
+   "1696": 16,
+   "1697": 17,
+   "1698": 18,
+   "1699": 19,
+   "1700": 20,
+   "1701": 21,
+   "1702": 22,
+   "1703": 23,
+   "1704": 24,
+   "1705": 25,
+   "1706": 26,
+   "1707": 27,
+   "1708": 28,
+   "1709": 29,
+   "1710": 30,
+   "1711": 1,
+   "1712": 2,
+   "1713": 3,
+   "1714": 4,
+   "1715": 5,
+   "1716": 6,
+   "1717": 7,
+   "1718": 8,
+   "1719": 9,
+   "1720": 10,
+   "1721": 11,
+   "1722": 12,
+   "1723": 13,
+   "1724": 14,
+   "1725": 15,
+   "1726": 16,
+   "1727": 17,
+   "1728": 18,
+   "1729": 19,
+   "1730": 20,
+   "1731": 21,
+   "1732": 22,
+   "1733": 23,
+   "1734": 24,
+   "1735": 25,
+   "1736": 26,
+   "1737": 27,
+   "1738": 28,
+   "1739": 29,
+   "1740": 30,
+   "1741": 1,
+   "1742": 2,
+   "1743": 3,
+   "1744": 4,
+   "1745": 5,
+   "1746": 6,
+   "1747": 7,
+   "1748": 8,
+   "1749": 9,
+   "1750": 10,
+   "1751": 11,
+   "1752": 12,
+   "1753": 13,
+   "1754": 14,
+   "1755": 15,
+   "1756": 16,
+   "1757": 17,
+   "1758": 18,
+   "1759": 19,
+   "1760": 20,
+   "1761": 21,
+   "1762": 22,
+   "1763": 23,
+   "1764": 24,
+   "1765": 25,
+   "1766": 26,
+   "1767": 27,
+   "1768": 28,
+   "1769": 29,
+   "1770": 30,
+   "1771": 1,
+   "1772": 2,
+   "1773": 3,
+   "1774": 4,
+   "1775": 5,
+   "1776": 6,
+   "1777": 7,
+   "1778": 8,
+   "1779": 9,
+   "1780": 10,
+   "1781": 11,
+   "1782": 12,
+   "1783": 13,
+   "1784": 14,
+   "1785": 15,
+   "1786": 16,
+   "1787": 17,
+   "1788": 18,
+   "1789": 19,
+   "1790": 20,
+   "1791": 21,
+   "1792": 22,
+   "1793": 23,
+   "1794": 24,
+   "1795": 25,
+   "1796": 26,
+   "1797": 27,
+   "1798": 28,
+   "1799": 29,
+   "1800": 30,
+   "1801": 1,
+   "1802": 2,
+   "1803": 3,
+   "1804": 4,
+   "1805": 5,
+   "1806": 6,
+   "1807": 7,
+   "1808": 8,
+   "1809": 9,
+   "1810": 10,
+   "1811": 11,
+   "1812": 12,
+   "1813": 13,
+   "1814": 14,
+   "1815": 15,
+   "1816": 16,
+   "1817": 17,
+   "1818": 18,
+   "1819": 19,
+   "1820": 20,
+   "1821": 21,
+   "1822": 22,
+   "1823": 23,
+   "1824": 24,
+   "1825": 25,
+   "1826": 26,
+   "1827": 27,
+   "1828": 28,
+   "1829": 29,
+   "1830": 30,
+   "1831": 1,
+   "1832": 2,
+   "1833": 3,
+   "1834": 4,
+   "1835": 5,
+   "1836": 6,
+   "1837": 7,
+   "1838": 8,
+   "1839": 9,
+   "1840": 10,
+   "1841": 11,
+   "1842": 12,
+   "1843": 13,
+   "1844": 14,
+   "1845": 15,
+   "1846": 16,
+   "1847": 17,
+   "1848": 18,
+   "1849": 19,
+   "1850": 20,
+   "1851": 21,
+   "1852": 22,
+   "1853": 23,
+   "1854": 24,
+   "1855": 25,
+   "1856": 26,
+   "1857": 27,
+   "1858": 28,
+   "1859": 29,
+   "1860": 30,
+   "1861": 1,
+   "1862": 2,
+   "1863": 3,
+   "1864": 4,
+   "1865": 5,
+   "1866": 6,
+   "1867": 7,
+   "1868": 8,
+   "1869": 9,
+   "1870": 10,
+   "1871": 11,
+   "1872": 12,
+   "1873": 13,
+   "1874": 14,
+   "1875": 15,
+   "1876": 16,
+   "1877": 17,
+   "1878": 18,
+   "1879": 19,
+   "1880": 20,
+   "1881": 21,
+   "1882": 22,
+   "1883": 23,
+   "1884": 24,
+   "1885": 25,
+   "1886": 26,
+   "1887": 27,
+   "1888": 28,
+   "1889": 29,
+   "1890": 30,
+   "1891": 1,
+   "1892": 2,
+   "1893": 3,
+   "1894": 4,
+   "1895": 5,
+   "1896": 6,
+   "1897": 7,
+   "1898": 8,
+   "1899": 9,
+   "1900": 10,
+   "1901": 11,
+   "1902": 12,
+   "1903": 13,
+   "1904": 14,
+   "1905": 15,
+   "1906": 16,
+   "1907": 17,
+   "1908": 18,
+   "1909": 19,
+   "1910": 20,
+   "1911": 21,
+   "1912": 22,
+   "1913": 23,
+   "1914": 24,
+   "1915": 25,
+   "1916": 26,
+   "1917": 27,
+   "1918": 28,
+   "1919": 29,
+   "1920": 30,
+   "1921": 1,
+   "1922": 2,
+   "1923": 3,
+   "1924": 4,
+   "1925": 5,
+   "1926": 6,
+   "1927": 7,
+   "1928": 8,
+   "1929": 9,
+   "1930": 10,
+   "1931": 11,
+   "1932": 12,
+   "1933": 13,
+   "1934": 14,
+   "1935": 15,
+   "1936": 16,
+   "1937": 17,
+   "1938": 18,
+   "1939": 19,
+   "1940": 20,
+   "1941": 21,
+   "1942": 22,
+   "1943": 23,
+   "1944": 24,
+   "1945": 25,
+   "1946": 26,
+   "1947": 27,
+   "1948": 28,
+   "1949": 29,
+   "1950": 30,
+   "1951": 1,
+   "1952": 2,
+   "1953": 3,
+   "1954": 4,
+   "1955": 5,
+   "1956": 6,
+   "1957": 7,
+   "1958": 8,
+   "1959": 9,
+   "1960": 10,
+   "1961": 11,
+   "1962": 12,
+   "1963": 13,
+   "1964": 14,
+   "1965": 15,
+   "1966": 16,
+   "1967": 17,
+   "1968": 18,
+   "1969": 19,
+   "1970": 20,
+   "1971": 21,
+   "1972": 22,
+   "1973": 23,
+   "1974": 24,
+   "1975": 25,
+   "1976": 26,
+   "1977": 27,
+   "1978": 28,
+   "1979": 29,
+   "1980": 30,
+   "1981": 1,
+   "1982": 2,
+   "1983": 3,
+   "1984": 4,
+   "1985": 5,
+   "1986": 6,
+   "1987": 7,
+   "1988": 8,
+   "1989": 9,
+   "1990": 10,
+   "1991": 11,
+   "1992": 12,
+   "1993": 13,
+   "1994": 14,
+   "1995": 15,
+   "1996": 16,
+   "1997": 17,
+   "1998": 18,
+   "1999": 19,
+   "2000": 20
+  },
+  "supply": {
+   "HUB-NE-01": {
+    "SENSOR": {
+     "effective": 135992,
+     "notice": 135992,
+     "raw": 226646
+    },
+    "FRAME": {
+     "effective": 137309,
+     "notice": 137309,
+     "raw": 228853
+    },
+    "CTRL": {
+     "effective": 32897,
+     "notice": 32897,
+     "raw": 32897
+    },
+    "HUB": {
+     "effective": 32755,
+     "notice": 32755,
+     "raw": 32755
+    },
+    "DRIVE": {
+     "effective": 30563,
+     "notice": 30563,
+     "raw": 30563
+    },
+    "CABLE": {
+     "effective": 30656,
+     "notice": 30656,
+     "raw": 30656
+    },
+    "MOUNT": {
+     "effective": 24076,
+     "notice": 24076,
+     "raw": 24076
+    },
+    "PANEL": {
+     "effective": 24320,
+     "notice": 24320,
+     "raw": 24320
+    }
+   },
+   "HUB-SE-02": {
+    "SENSOR": {
+     "effective": 130976,
+     "notice": 130976,
+     "raw": 218293
+    },
+    "MOUNT": {
+     "effective": 29810,
+     "notice": 29810,
+     "raw": 29810
+    },
+    "FRAME": {
+     "effective": 135243,
+     "notice": 135243,
+     "raw": 225407
+    },
+    "PANEL": {
+     "effective": 29664,
+     "notice": 29664,
+     "raw": 29664
+    },
+    "CTRL": {
+     "effective": 27928,
+     "notice": 27928,
+     "raw": 27928
+    },
+    "DRIVE": {
+     "effective": 28955,
+     "notice": 28955,
+     "raw": 28955
+    },
+    "CABLE": {
+     "effective": 25341,
+     "notice": 25341,
+     "raw": 25341
+    },
+    "HUB": {
+     "effective": 28680,
+     "notice": 28680,
+     "raw": 28680
+    }
+   },
+   "HUB-MW-03": {
+    "HUB": {
+     "effective": 26786,
+     "notice": 26786,
+     "raw": 26786
+    },
+    "SENSOR": {
+     "effective": 135327,
+     "notice": 135327,
+     "raw": 225546
+    },
+    "CABLE": {
+     "effective": 31834,
+     "notice": 31834,
+     "raw": 31834
+    },
+    "DRIVE": {
+     "effective": 29105,
+     "notice": 29105,
+     "raw": 29105
+    },
+    "FRAME": {
+     "effective": 134825,
+     "notice": 134825,
+     "raw": 224711
+    },
+    "CTRL": {
+     "effective": 25106,
+     "notice": 25106,
+     "raw": 25106
+    },
+    "PANEL": {
+     "effective": 31826,
+     "notice": 31826,
+     "raw": 31826
+    },
+    "MOUNT": {
+     "effective": 27309,
+     "notice": 27309,
+     "raw": 27309
+    }
+   },
+   "HUB-SW-04": {
+    "SENSOR": {
+     "effective": 134348,
+     "notice": 134348,
+     "raw": 223918
+    },
+    "FRAME": {
+     "effective": 134394,
+     "notice": 134394,
+     "raw": 223998
+    },
+    "CABLE": {
+     "effective": 28320,
+     "notice": 28320,
+     "raw": 28320
+    },
+    "MOUNT": {
+     "effective": 31490,
+     "notice": 31490,
+     "raw": 31490
+    },
+    "CTRL": {
+     "effective": 23807,
+     "notice": 23807,
+     "raw": 23807
+    },
+    "DRIVE": {
+     "effective": 30476,
+     "notice": 30476,
+     "raw": 30476
+    },
+    "HUB": {
+     "effective": 21533,
+     "notice": 21533,
+     "raw": 21533
+    },
+    "PANEL": {
+     "effective": 28438,
+     "notice": 28438,
+     "raw": 28438
+    }
+   },
+   "HUB-NW-05": {
+    "SENSOR": {
+     "effective": 135495,
+     "notice": 135495,
+     "raw": 225833
+    },
+    "CABLE": {
+     "effective": 29088,
+     "notice": 29088,
+     "raw": 29088
+    },
+    "CTRL": {
+     "effective": 28635,
+     "notice": 28635,
+     "raw": 28635
+    },
+    "FRAME": {
+     "effective": 135006,
+     "notice": 135006,
+     "raw": 224996
+    },
+    "HUB": {
+     "effective": 26814,
+     "notice": 26814,
+     "raw": 26814
+    },
+    "MOUNT": {
+     "effective": 30962,
+     "notice": 30962,
+     "raw": 30962
+    },
+    "DRIVE": {
+     "effective": 27065,
+     "notice": 27065,
+     "raw": 27065
+    },
+    "PANEL": {
+     "effective": 27960,
+     "notice": 27960,
+     "raw": 27960
+    }
+   },
+   "HUB-CE-06": {
+    "SENSOR": {
+     "effective": 136620,
+     "notice": 136620,
+     "raw": 227713
+    },
+    "FRAME": {
+     "effective": 135582,
+     "notice": 135582,
+     "raw": 225961
+    },
+    "HUB": {
+     "effective": 21434,
+     "notice": 21434,
+     "raw": 21434
+    },
+    "PANEL": {
+     "effective": 27238,
+     "notice": 27238,
+     "raw": 27238
+    },
+    "DRIVE": {
+     "effective": 25547,
+     "notice": 25547,
+     "raw": 25547
+    },
+    "CABLE": {
+     "effective": 30852,
+     "notice": 30852,
+     "raw": 30852
+    },
+    "CTRL": {
+     "effective": 25457,
+     "notice": 25457,
+     "raw": 25457
+    },
+    "MOUNT": {
+     "effective": 33265,
+     "notice": 33265,
+     "raw": 33265
+    }
+   },
+   "HUB-NE-07": {
+    "SENSOR": {
+     "effective": 130112,
+     "notice": 130112,
+     "raw": 216855
+    },
+    "PANEL": {
+     "effective": 31135,
+     "notice": 31135,
+     "raw": 31135
+    },
+    "FRAME": {
+     "effective": 136008,
+     "notice": 136008,
+     "raw": 226681
+    },
+    "CABLE": {
+     "effective": 22835,
+     "notice": 22835,
+     "raw": 22835
+    },
+    "DRIVE": {
+     "effective": 29622,
+     "notice": 29622,
+     "raw": 29622
+    },
+    "MOUNT": {
+     "effective": 25611,
+     "notice": 25611,
+     "raw": 25611
+    },
+    "HUB": {
+     "effective": 27017,
+     "notice": 27017,
+     "raw": 27017
+    },
+    "CTRL": {
+     "effective": 31681,
+     "notice": 31681,
+     "raw": 31681
+    }
+   },
+   "HUB-SE-08": {
+    "SENSOR": {
+     "effective": 135157,
+     "notice": 135157,
+     "raw": 225264
+    },
+    "MOUNT": {
+     "effective": 24716,
+     "notice": 24716,
+     "raw": 24716
+    },
+    "FRAME": {
+     "effective": 132463,
+     "notice": 132463,
+     "raw": 220776
+    },
+    "PANEL": {
+     "effective": 25659,
+     "notice": 25659,
+     "raw": 25659
+    },
+    "CABLE": {
+     "effective": 24938,
+     "notice": 24938,
+     "raw": 24938
+    },
+    "CTRL": {
+     "effective": 27154,
+     "notice": 27154,
+     "raw": 27154
+    },
+    "DRIVE": {
+     "effective": 29594,
+     "notice": 29594,
+     "raw": 29594
+    },
+    "HUB": {
+     "effective": 24645,
+     "notice": 24645,
+     "raw": 24645
+    }
+   },
+   "HUB-MW-09": {
+    "SENSOR": {
+     "effective": 134969,
+     "notice": 134969,
+     "raw": 224955
+    },
+    "CTRL": {
+     "effective": 29348,
+     "notice": 29348,
+     "raw": 29348
+    },
+    "MOUNT": {
+     "effective": 26867,
+     "notice": 26867,
+     "raw": 26867
+    },
+    "FRAME": {
+     "effective": 135893,
+     "notice": 135893,
+     "raw": 226494
+    },
+    "HUB": {
+     "effective": 25122,
+     "notice": 25122,
+     "raw": 25122
+    },
+    "DRIVE": {
+     "effective": 28101,
+     "notice": 28101,
+     "raw": 28101
+    },
+    "CABLE": {
+     "effective": 21946,
+     "notice": 21946,
+     "raw": 21946
+    },
+    "PANEL": {
+     "effective": 26329,
+     "notice": 26329,
+     "raw": 26329
+    }
+   },
+   "HUB-SW-10": {
+    "SENSOR": {
+     "effective": 134375,
+     "notice": 134375,
+     "raw": 223942
+    },
+    "PANEL": {
+     "effective": 28493,
+     "notice": 28493,
+     "raw": 28493
+    },
+    "FRAME": {
+     "effective": 134686,
+     "notice": 134686,
+     "raw": 224472
+    },
+    "CABLE": {
+     "effective": 25858,
+     "notice": 25858,
+     "raw": 25858
+    },
+    "DRIVE": {
+     "effective": 26244,
+     "notice": 26244,
+     "raw": 26244
+    },
+    "CTRL": {
+     "effective": 26497,
+     "notice": 26497,
+     "raw": 26497
+    },
+    "HUB": {
+     "effective": 24074,
+     "notice": 24074,
+     "raw": 24074
+    },
+    "MOUNT": {
+     "effective": 24954,
+     "notice": 24954,
+     "raw": 24954
+    }
+   },
+   "HUB-NW-11": {
+    "SENSOR": {
+     "effective": 136050,
+     "notice": 136050,
+     "raw": 226742
+    },
+    "MOUNT": {
+     "effective": 31551,
+     "notice": 31551,
+     "raw": 31551
+    },
+    "FRAME": {
+     "effective": 138020,
+     "notice": 138020,
+     "raw": 230023
+    },
+    "HUB": {
+     "effective": 27719,
+     "notice": 27719,
+     "raw": 27719
+    },
+    "PANEL": {
+     "effective": 25257,
+     "notice": 25257,
+     "raw": 25257
+    },
+    "CTRL": {
+     "effective": 32411,
+     "notice": 32411,
+     "raw": 32411
+    },
+    "CABLE": {
+     "effective": 23633,
+     "notice": 23633,
+     "raw": 23633
+    },
+    "DRIVE": {
+     "effective": 23950,
+     "notice": 23950,
+     "raw": 23950
+    }
+   },
+   "HUB-CE-12": {
+    "SENSOR": {
+     "effective": 136459,
+     "notice": 136459,
+     "raw": 227422
+    },
+    "CABLE": {
+     "effective": 26921,
+     "notice": 26921,
+     "raw": 26921
+    },
+    "FRAME": {
+     "effective": 133401,
+     "notice": 133401,
+     "raw": 222333
+    },
+    "HUB": {
+     "effective": 29154,
+     "notice": 29154,
+     "raw": 29154
+    },
+    "DRIVE": {
+     "effective": 21257,
+     "notice": 21257,
+     "raw": 21257
+    },
+    "PANEL": {
+     "effective": 25042,
+     "notice": 25042,
+     "raw": 25042
+    },
+    "MOUNT": {
+     "effective": 30747,
+     "notice": 30747,
+     "raw": 30747
+    },
+    "CTRL": {
+     "effective": 29757,
+     "notice": 29757,
+     "raw": 29757
+    }
+   },
+   "HUB-NE-13": {
+    "SENSOR": {
+     "effective": 137924,
+     "notice": 137924,
+     "raw": 229876
+    },
+    "FRAME": {
+     "effective": 131814,
+     "notice": 131814,
+     "raw": 219679
+    },
+    "PANEL": {
+     "effective": 31030,
+     "notice": 31030,
+     "raw": 31030
+    },
+    "HUB": {
+     "effective": 31497,
+     "notice": 31497,
+     "raw": 31497
+    },
+    "DRIVE": {
+     "effective": 23779,
+     "notice": 23779,
+     "raw": 23779
+    },
+    "CABLE": {
+     "effective": 29834,
+     "notice": 29834,
+     "raw": 29834
+    },
+    "CTRL": {
+     "effective": 25859,
+     "notice": 25859,
+     "raw": 25859
+    },
+    "MOUNT": {
+     "effective": 30268,
+     "notice": 30268,
+     "raw": 30268
+    }
+   },
+   "HUB-SE-14": {
+    "SENSOR": {
+     "effective": 140843,
+     "notice": 140843,
+     "raw": 234747
+    },
+    "CABLE": {
+     "effective": 30946,
+     "notice": 30946,
+     "raw": 30946
+    },
+    "FRAME": {
+     "effective": 133143,
+     "notice": 133143,
+     "raw": 221909
+    },
+    "HUB": {
+     "effective": 25480,
+     "notice": 25480,
+     "raw": 25480
+    },
+    "PANEL": {
+     "effective": 28750,
+     "notice": 28750,
+     "raw": 28750
+    },
+    "DRIVE": {
+     "effective": 29871,
+     "notice": 29871,
+     "raw": 29871
+    },
+    "CTRL": {
+     "effective": 29730,
+     "notice": 29730,
+     "raw": 29730
+    },
+    "MOUNT": {
+     "effective": 25923,
+     "notice": 25923,
+     "raw": 25923
+    }
+   },
+   "HUB-MW-15": {
+    "HUB": {
+     "effective": 35547,
+     "notice": 35547,
+     "raw": 35547
+    },
+    "SENSOR": {
+     "effective": 136383,
+     "notice": 136383,
+     "raw": 227303
+    },
+    "FRAME": {
+     "effective": 132262,
+     "notice": 132262,
+     "raw": 220426
+    },
+    "DRIVE": {
+     "effective": 33763,
+     "notice": 33763,
+     "raw": 33763
+    },
+    "MOUNT": {
+     "effective": 30808,
+     "notice": 30808,
+     "raw": 30808
+    },
+    "CTRL": {
+     "effective": 25644,
+     "notice": 25644,
+     "raw": 25644
+    },
+    "CABLE": {
+     "effective": 32133,
+     "notice": 32133,
+     "raw": 32133
+    },
+    "PANEL": {
+     "effective": 31064,
+     "notice": 31064,
+     "raw": 31064
+    }
+   },
+   "HUB-SW-16": {
+    "SENSOR": {
+     "effective": 133787,
+     "notice": 133787,
+     "raw": 222992
+    },
+    "MOUNT": {
+     "effective": 28961,
+     "notice": 28961,
+     "raw": 28961
+    },
+    "FRAME": {
+     "effective": 138120,
+     "notice": 138120,
+     "raw": 230205
+    },
+    "DRIVE": {
+     "effective": 28918,
+     "notice": 28918,
+     "raw": 28918
+    },
+    "HUB": {
+     "effective": 28628,
+     "notice": 28628,
+     "raw": 28628
+    },
+    "CTRL": {
+     "effective": 27263,
+     "notice": 27263,
+     "raw": 27263
+    },
+    "CABLE": {
+     "effective": 27663,
+     "notice": 27663,
+     "raw": 27663
+    },
+    "PANEL": {
+     "effective": 25839,
+     "notice": 25839,
+     "raw": 25839
+    }
+   },
+   "HUB-NW-17": {
+    "HUB": {
+     "effective": 21587,
+     "notice": 21587,
+     "raw": 21587
+    },
+    "SENSOR": {
+     "effective": 132353,
+     "notice": 132353,
+     "raw": 220596
+    },
+    "MOUNT": {
+     "effective": 26269,
+     "notice": 26269,
+     "raw": 26269
+    },
+    "FRAME": {
+     "effective": 134847,
+     "notice": 134847,
+     "raw": 224756
+    },
+    "CABLE": {
+     "effective": 24828,
+     "notice": 24828,
+     "raw": 24828
+    },
+    "DRIVE": {
+     "effective": 37020,
+     "notice": 37020,
+     "raw": 37020
+    },
+    "PANEL": {
+     "effective": 29812,
+     "notice": 29812,
+     "raw": 29812
+    },
+    "CTRL": {
+     "effective": 29065,
+     "notice": 29065,
+     "raw": 29065
+    }
+   },
+   "HUB-CE-18": {
+    "SENSOR": {
+     "effective": 174674,
+     "notice": 130998,
+     "raw": 218333
+    },
+    "CABLE": {
+     "effective": 28861,
+     "notice": 28861,
+     "raw": 28861
+    },
+    "DRIVE": {
+     "effective": 29596,
+     "notice": 29596,
+     "raw": 29596
+    },
+    "CTRL": {
+     "effective": 27761,
+     "notice": 27761,
+     "raw": 27761
+    },
+    "FRAME": {
+     "effective": 182930,
+     "notice": 137198,
+     "raw": 228658
+    },
+    "PANEL": {
+     "effective": 27713,
+     "notice": 27713,
+     "raw": 27713
+    },
+    "HUB": {
+     "effective": 28947,
+     "notice": 28947,
+     "raw": 28947
+    },
+    "MOUNT": {
+     "effective": 24753,
+     "notice": 24753,
+     "raw": 24753
+    }
+   },
+   "HUB-NE-19": {
+    "SENSOR": {
+     "effective": 25605,
+     "notice": 25605,
+     "raw": 25605
+    },
+    "DRIVE": {
+     "effective": 27624,
+     "notice": 27624,
+     "raw": 27624
+    },
+    "CTRL": {
+     "effective": 23747,
+     "notice": 23747,
+     "raw": 23747
+    },
+    "FRAME": {
+     "effective": 25436,
+     "notice": 25436,
+     "raw": 25436
+    },
+    "PANEL": {
+     "effective": 26335,
+     "notice": 26335,
+     "raw": 26335
+    },
+    "CABLE": {
+     "effective": 30795,
+     "notice": 30795,
+     "raw": 30795
+    },
+    "MOUNT": {
+     "effective": 24204,
+     "notice": 24204,
+     "raw": 24204
+    },
+    "HUB": {
+     "effective": 34093,
+     "notice": 34093,
+     "raw": 34093
+    }
+   },
+   "HUB-SE-20": {
+    "SENSOR": {
+     "effective": 28536,
+     "notice": 28536,
+     "raw": 28536
+    },
+    "MOUNT": {
+     "effective": 34667,
+     "notice": 34667,
+     "raw": 34667
+    },
+    "PANEL": {
+     "effective": 27163,
+     "notice": 27163,
+     "raw": 27163
+    },
+    "CABLE": {
+     "effective": 24730,
+     "notice": 24730,
+     "raw": 24730
+    },
+    "FRAME": {
+     "effective": 25855,
+     "notice": 25855,
+     "raw": 25855
+    },
+    "HUB": {
+     "effective": 27809,
+     "notice": 27809,
+     "raw": 27809
+    },
+    "DRIVE": {
+     "effective": 28094,
+     "notice": 28094,
+     "raw": 28094
+    },
+    "CTRL": {
+     "effective": 28034,
+     "notice": 28034,
+     "raw": 28034
+    }
+   },
+   "HUB-MW-21": {
+    "CTRL": {
+     "effective": 26585,
+     "notice": 26585,
+     "raw": 26585
+    },
+    "FRAME": {
+     "effective": 29968,
+     "notice": 29968,
+     "raw": 29968
+    },
+    "HUB": {
+     "effective": 26483,
+     "notice": 26483,
+     "raw": 26483
+    },
+    "SENSOR": {
+     "effective": 28631,
+     "notice": 28631,
+     "raw": 28631
+    },
+    "PANEL": {
+     "effective": 31839,
+     "notice": 31839,
+     "raw": 31839
+    },
+    "DRIVE": {
+     "effective": 24375,
+     "notice": 24375,
+     "raw": 24375
+    },
+    "MOUNT": {
+     "effective": 19844,
+     "notice": 19844,
+     "raw": 19844
+    },
+    "CABLE": {
+     "effective": 27760,
+     "notice": 27760,
+     "raw": 27760
+    }
+   },
+   "HUB-SW-22": {
+    "PANEL": {
+     "effective": 29574,
+     "notice": 29574,
+     "raw": 29574
+    },
+    "DRIVE": {
+     "effective": 29337,
+     "notice": 29337,
+     "raw": 29337
+    },
+    "HUB": {
+     "effective": 31682,
+     "notice": 31682,
+     "raw": 31682
+    },
+    "SENSOR": {
+     "effective": 29388,
+     "notice": 29388,
+     "raw": 29388
+    },
+    "FRAME": {
+     "effective": 30103,
+     "notice": 30103,
+     "raw": 30103
+    },
+    "CTRL": {
+     "effective": 31037,
+     "notice": 31037,
+     "raw": 31037
+    },
+    "MOUNT": {
+     "effective": 32656,
+     "notice": 32656,
+     "raw": 32656
+    },
+    "CABLE": {
+     "effective": 23833,
+     "notice": 23833,
+     "raw": 23833
+    }
+   },
+   "HUB-NW-23": {
+    "DRIVE": {
+     "effective": 27083,
+     "notice": 27083,
+     "raw": 27083
+    },
+    "MOUNT": {
+     "effective": 29535,
+     "notice": 29535,
+     "raw": 29535
+    },
+    "CABLE": {
+     "effective": 30153,
+     "notice": 30153,
+     "raw": 30153
+    },
+    "CTRL": {
+     "effective": 30107,
+     "notice": 30107,
+     "raw": 30107
+    },
+    "HUB": {
+     "effective": 28517,
+     "notice": 28517,
+     "raw": 28517
+    },
+    "SENSOR": {
+     "effective": 28572,
+     "notice": 28572,
+     "raw": 28572
+    },
+    "PANEL": {
+     "effective": 24485,
+     "notice": 24485,
+     "raw": 24485
+    },
+    "FRAME": {
+     "effective": 26371,
+     "notice": 26371,
+     "raw": 26371
+    }
+   },
+   "HUB-CE-24": {
+    "CTRL": {
+     "effective": 23653,
+     "notice": 23653,
+     "raw": 23653
+    },
+    "FRAME": {
+     "effective": 32440,
+     "notice": 32440,
+     "raw": 32440
+    },
+    "MOUNT": {
+     "effective": 29719,
+     "notice": 29719,
+     "raw": 29719
+    },
+    "HUB": {
+     "effective": 33012,
+     "notice": 33012,
+     "raw": 33012
+    },
+    "SENSOR": {
+     "effective": 31458,
+     "notice": 31458,
+     "raw": 31458
+    },
+    "CABLE": {
+     "effective": 29930,
+     "notice": 29930,
+     "raw": 29930
+    },
+    "PANEL": {
+     "effective": 26256,
+     "notice": 26256,
+     "raw": 26256
+    },
+    "DRIVE": {
+     "effective": 30936,
+     "notice": 30936,
+     "raw": 30936
+    }
+   },
+   "HUB-NE-25": {
+    "CABLE": {
+     "effective": 29195,
+     "notice": 29195,
+     "raw": 29195
+    },
+    "FRAME": {
+     "effective": 22678,
+     "notice": 22678,
+     "raw": 22678
+    },
+    "HUB": {
+     "effective": 28600,
+     "notice": 28600,
+     "raw": 28600
+    },
+    "SENSOR": {
+     "effective": 24774,
+     "notice": 24774,
+     "raw": 24774
+    },
+    "DRIVE": {
+     "effective": 28130,
+     "notice": 28130,
+     "raw": 28130
+    },
+    "PANEL": {
+     "effective": 32144,
+     "notice": 32144,
+     "raw": 32144
+    },
+    "CTRL": {
+     "effective": 29146,
+     "notice": 29146,
+     "raw": 29146
+    },
+    "MOUNT": {
+     "effective": 23115,
+     "notice": 23115,
+     "raw": 23115
+    }
+   },
+   "HUB-SE-26": {
+    "CABLE": {
+     "effective": 30274,
+     "notice": 30274,
+     "raw": 30274
+    },
+    "PANEL": {
+     "effective": 24960,
+     "notice": 24960,
+     "raw": 24960
+    },
+    "MOUNT": {
+     "effective": 27280,
+     "notice": 27280,
+     "raw": 27280
+    },
+    "HUB": {
+     "effective": 32192,
+     "notice": 32192,
+     "raw": 32192
+    },
+    "FRAME": {
+     "effective": 25151,
+     "notice": 25151,
+     "raw": 25151
+    },
+    "SENSOR": {
+     "effective": 28349,
+     "notice": 28349,
+     "raw": 28349
+    },
+    "CTRL": {
+     "effective": 33356,
+     "notice": 33356,
+     "raw": 33356
+    },
+    "DRIVE": {
+     "effective": 25010,
+     "notice": 25010,
+     "raw": 25010
+    }
+   },
+   "HUB-MW-27": {
+    "PANEL": {
+     "effective": 27452,
+     "notice": 27452,
+     "raw": 27452
+    },
+    "DRIVE": {
+     "effective": 25355,
+     "notice": 25355,
+     "raw": 25355
+    },
+    "FRAME": {
+     "effective": 26375,
+     "notice": 26375,
+     "raw": 26375
+    },
+    "HUB": {
+     "effective": 28070,
+     "notice": 28070,
+     "raw": 28070
+    },
+    "CABLE": {
+     "effective": 22267,
+     "notice": 22267,
+     "raw": 22267
+    },
+    "MOUNT": {
+     "effective": 26508,
+     "notice": 26508,
+     "raw": 26508
+    },
+    "SENSOR": {
+     "effective": 29477,
+     "notice": 29477,
+     "raw": 29477
+    },
+    "CTRL": {
+     "effective": 27612,
+     "notice": 27612,
+     "raw": 27612
+    }
+   },
+   "HUB-SW-28": {
+    "HUB": {
+     "effective": 22857,
+     "notice": 22857,
+     "raw": 22857
+    },
+    "CABLE": {
+     "effective": 29655,
+     "notice": 29655,
+     "raw": 29655
+    },
+    "PANEL": {
+     "effective": 31467,
+     "notice": 31467,
+     "raw": 31467
+    },
+    "DRIVE": {
+     "effective": 27130,
+     "notice": 27130,
+     "raw": 27130
+    },
+    "CTRL": {
+     "effective": 29006,
+     "notice": 29006,
+     "raw": 29006
+    },
+    "FRAME": {
+     "effective": 26618,
+     "notice": 26618,
+     "raw": 26618
+    },
+    "SENSOR": {
+     "effective": 30630,
+     "notice": 30630,
+     "raw": 30630
+    },
+    "MOUNT": {
+     "effective": 30479,
+     "notice": 30479,
+     "raw": 30479
+    }
+   },
+   "HUB-NW-29": {
+    "MOUNT": {
+     "effective": 22205,
+     "notice": 22205,
+     "raw": 22205
+    },
+    "FRAME": {
+     "effective": 28157,
+     "notice": 28157,
+     "raw": 28157
+    },
+    "SENSOR": {
+     "effective": 27189,
+     "notice": 27189,
+     "raw": 27189
+    },
+    "HUB": {
+     "effective": 24549,
+     "notice": 24549,
+     "raw": 24549
+    },
+    "CABLE": {
+     "effective": 22872,
+     "notice": 22872,
+     "raw": 22872
+    },
+    "DRIVE": {
+     "effective": 30896,
+     "notice": 30896,
+     "raw": 30896
+    },
+    "PANEL": {
+     "effective": 31005,
+     "notice": 31005,
+     "raw": 31005
+    },
+    "CTRL": {
+     "effective": 27932,
+     "notice": 27932,
+     "raw": 27932
+    }
+   },
+   "HUB-CE-30": {
+    "DRIVE": {
+     "effective": 28235,
+     "notice": 28235,
+     "raw": 28235
+    },
+    "CTRL": {
+     "effective": 25044,
+     "notice": 25044,
+     "raw": 25044
+    },
+    "HUB": {
+     "effective": 21944,
+     "notice": 21944,
+     "raw": 21944
+    },
+    "MOUNT": {
+     "effective": 28012,
+     "notice": 28012,
+     "raw": 28012
+    },
+    "CABLE": {
+     "effective": 30872,
+     "notice": 30872,
+     "raw": 30872
+    },
+    "PANEL": {
+     "effective": 27772,
+     "notice": 27772,
+     "raw": 27772
+    },
+    "FRAME": {
+     "effective": 27781,
+     "notice": 27781,
+     "raw": 27781
+    },
+    "SENSOR": {
+     "effective": 26624,
+     "notice": 26624,
+     "raw": 26624
+    }
+   }
+  },
+  "quotes": [
+   {
+    "family": "FRAME",
+    "units": 517,
+    "valid_until": "2026-11-05",
+    "valid": true
+   },
+   {
+    "family": "SENSOR",
+    "units": 641,
+    "valid_until": "2026-10-25",
+    "valid": false
+   },
+   {
+    "family": "DRIVE",
+    "units": 660,
+    "valid_until": "2026-11-05",
+    "valid": true
+   }
+  ],
+  "p1_need": [
+   [
+    3,
+    1430,
+    6,
+    6
+   ],
+   [
+    3,
+    1768,
+    55,
+    55
+   ],
+   [
+    31,
+    1992,
+    35,
+    35
+   ],
+   [
+    40,
+    1357,
+    32,
+    32
+   ],
+   [
+    49,
+    868,
+    16,
+    16
+   ],
+   [
+    49,
+    1456,
+    36,
+    36
+   ],
+   [
+    53,
+    2000,
+    5,
+    5
+   ],
+   [
+    63,
+    541,
+    57,
+    57
+   ],
+   [
+    65,
+    2282,
+    3,
+    3
+   ],
+   [
+    71,
+    112,
+    35,
+    35
+   ],
+   [
+    78,
+    2348,
+    7,
+    7
+   ],
+   [
+    80,
+    2561,
+    11,
+    11
+   ],
+   [
+    89,
+    1975,
+    24,
+    24
+   ],
+   [
+    89,
+    2029,
+    3,
+    3
+   ],
+   [
+    95,
+    791,
+    64,
+    64
+   ],
+   [
+    95,
+    1334,
+    27,
+    27
+   ],
+   [
+    105,
+    1144,
+    22,
+    22
+   ],
+   [
+    111,
+    2119,
+    16,
+    16
+   ],
+   [
+    111,
+    2923,
+    27,
+    27
+   ],
+   [
+    142,
+    1759,
+    6,
+    6
+   ],
+   [
+    145,
+    1570,
+    29,
+    29
+   ],
+   [
+    161,
+    910,
+    26,
+    26
+   ],
+   [
+    164,
+    912,
+    1,
+    1
+   ],
+   [
+    166,
+    334,
+    34,
+    34
+   ],
+   [
+    169,
+    2584,
+    55,
+    55
+   ],
+   [
+    175,
+    206,
+    29,
+    29
+   ],
+   [
+    176,
+    1434,
+    7,
+    7
+   ],
+   [
+    177,
+    1036,
+    32,
+    32
+   ],
+   [
+    182,
+    1537,
+    2,
+    2
+   ],
+   [
+    182,
+    1580,
+    42,
+    42
+   ],
+   [
+    182,
+    1966,
+    21,
+    21
+   ],
+   [
+    182,
+    2083,
+    23,
+    23
+   ],
+   [
+    182,
+    2415,
+    47,
+    47
+   ],
+   [
+    183,
+    2020,
+    13,
+    13
+   ],
+   [
+    197,
+    2748,
+    12,
+    12
+   ],
+   [
+    204,
+    2688,
+    29,
+    29
+   ],
+   [
+    210,
+    354,
+    31,
+    31
+   ],
+   [
+    210,
+    867,
+    20,
+    20
+   ],
+   [
+    219,
+    208,
+    1,
+    1
+   ],
+   [
+    219,
+    2328,
+    10,
+    10
+   ],
+   [
+    221,
+    2971,
+    5,
+    5
+   ],
+   [
+    225,
+    459,
+    53,
+    53
+   ],
+   [
+    225,
+    596,
+    57,
+    57
+   ],
+   [
+    225,
+    984,
+    28,
+    28
+   ],
+   [
+    230,
+    446,
+    48,
+    48
+   ],
+   [
+    230,
+    2053,
+    32,
+    32
+   ],
+   [
+    230,
+    2861,
+    53,
+    53
+   ],
+   [
+    238,
+    934,
+    2,
+    2
+   ],
+   [
+    240,
+    2611,
+    9,
+    9
+   ],
+   [
+    257,
+    923,
+    5,
+    5
+   ],
+   [
+    308,
+    637,
+    12,
+    12
+   ],
+   [
+    311,
+    1606,
+    15,
+    15
+   ],
+   [
+    313,
+    829,
+    37,
+    37
+   ],
+   [
+    332,
+    381,
+    39,
+    39
+   ],
+   [
+    332,
+    2469,
+    15,
+    15
+   ],
+   [
+    332,
+    2480,
+    39,
+    39
+   ],
+   [
+    332,
+    2771,
+    49,
+    49
+   ],
+   [
+    339,
+    998,
+    4,
+    4
+   ],
+   [
+    339,
+    1497,
+    30,
+    30
+   ],
+   [
+    351,
+    2221,
+    9,
+    9
+   ],
+   [
+    354,
+    1796,
+    13,
+    13
+   ],
+   [
+    354,
+    2080,
+    46,
+    46
+   ],
+   [
+    358,
+    350,
+    48,
+    48
+   ],
+   [
+    358,
+    618,
+    7,
+    7
+   ],
+   [
+    358,
+    729,
+    47,
+    47
+   ],
+   [
+    359,
+    447,
+    33,
+    33
+   ],
+   [
+    376,
+    1643,
+    7,
+    7
+   ],
+   [
+    390,
+    172,
+    6,
+    6
+   ],
+   [
+    399,
+    530,
+    37,
+    37
+   ],
+   [
+    403,
+    712,
+    38,
+    38
+   ],
+   [
+    409,
+    2300,
+    68,
+    68
+   ],
+   [
+    417,
+    2536,
+    34,
+    34
+   ],
+   [
+    418,
+    2545,
+    49,
+    49
+   ],
+   [
+    420,
+    1773,
+    12,
+    12
+   ],
+   [
+    421,
+    1564,
+    18,
+    18
+   ],
+   [
+    424,
+    52,
+    63,
+    63
+   ],
+   [
+    436,
+    1625,
+    26,
+    26
+   ],
+   [
+    436,
+    2624,
+    73,
+    73
+   ],
+   [
+    436,
+    2652,
+    33,
+    33
+   ],
+   [
+    440,
+    501,
+    14,
+    14
+   ],
+   [
+    448,
+    1000,
+    50,
+    50
+   ],
+   [
+    448,
+    2959,
+    11,
+    11
+   ],
+   [
+    457,
+    2627,
+    32,
+    32
+   ],
+   [
+    459,
+    12,
+    17,
+    17
+   ],
+   [
+    459,
+    534,
+    22,
+    22
+   ],
+   [
+    459,
+    1005,
+    59,
+    59
+   ],
+   [
+    463,
+    34,
+    50,
+    50
+   ],
+   [
+    463,
+    255,
+    42,
+    42
+   ],
+   [
+    463,
+    2041,
+    44,
+    44
+   ],
+   [
+    466,
+    1336,
+    8,
+    8
+   ],
+   [
+    493,
+    2569,
+    7,
+    7
+   ],
+   [
+    493,
+    2783,
+    20,
+    20
+   ],
+   [
+    500,
+    570,
+    39,
+    39
+   ],
+   [
+    500,
+    1081,
+    31,
+    31
+   ],
+   [
+    502,
+    1781,
+    16,
+    16
+   ],
+   [
+    502,
+    1811,
+    29,
+    29
+   ],
+   [
+    508,
+    931,
+    56,
+    56
+   ],
+   [
+    510,
+    238,
+    14,
+    14
+   ],
+   [
+    511,
+    879,
+    14,
+    14
+   ],
+   [
+    527,
+    698,
+    55,
+    55
+   ],
+   [
+    527,
+    1015,
+    1,
+    1
+   ],
+   [
+    527,
+    1609,
+    10,
+    10
+   ],
+   [
+    529,
+    2683,
+    48,
+    48
+   ],
+   [
+    530,
+    507,
+    2,
+    2
+   ],
+   [
+    530,
+    1874,
+    17,
+    17
+   ],
+   [
+    531,
+    833,
+    56,
+    56
+   ],
+   [
+    531,
+    1416,
+    25,
+    25
+   ],
+   [
+    531,
+    1510,
+    15,
+    15
+   ],
+   [
+    531,
+    1898,
+    29,
+    29
+   ],
+   [
+    531,
+    2846,
+    18,
+    18
+   ],
+   [
+    534,
+    2787,
+    14,
+    14
+   ],
+   [
+    542,
+    675,
+    39,
+    39
+   ],
+   [
+    542,
+    1811,
+    54,
+    54
+   ],
+   [
+    549,
+    121,
+    24,
+    24
+   ],
+   [
+    549,
+    1077,
+    24,
+    24
+   ],
+   [
+    549,
+    2034,
+    14,
+    14
+   ],
+   [
+    555,
+    135,
+    52,
+    52
+   ],
+   [
+    555,
+    2328,
+    18,
+    18
+   ],
+   [
+    580,
+    3,
+    20,
+    20
+   ],
+   [
+    580,
+    218,
+    9,
+    9
+   ],
+   [
+    580,
+    544,
+    42,
+    42
+   ],
+   [
+    580,
+    1942,
+    1,
+    1
+   ],
+   [
+    583,
+    130,
+    24,
+    24
+   ],
+   [
+    583,
+    2803,
+    7,
+    7
+   ],
+   [
+    584,
+    1880,
+    27,
+    27
+   ],
+   [
+    586,
+    182,
+    34,
+    34
+   ],
+   [
+    593,
+    358,
+    45,
+    45
+   ],
+   [
+    594,
+    520,
+    4,
+    4
+   ],
+   [
+    594,
+    794,
+    11,
+    11
+   ],
+   [
+    595,
+    2796,
+    10,
+    10
+   ],
+   [
+    602,
+    324,
+    26,
+    26
+   ],
+   [
+    620,
+    307,
+    28,
+    28
+   ],
+   [
+    620,
+    458,
+    29,
+    29
+   ],
+   [
+    620,
+    892,
+    16,
+    16
+   ],
+   [
+    638,
+    1864,
+    34,
+    34
+   ],
+   [
+    638,
+    2731,
+    9,
+    9
+   ],
+   [
+    648,
+    649,
+    29,
+    29
+   ],
+   [
+    648,
+    2343,
+    39,
+    39
+   ],
+   [
+    657,
+    298,
+    61,
+    61
+   ],
+   [
+    658,
+    2462,
+    55,
+    55
+   ],
+   [
+    659,
+    1597,
+    32,
+    32
+   ],
+   [
+    665,
+    654,
+    4,
+    4
+   ],
+   [
+    665,
+    995,
+    40,
+    40
+   ],
+   [
+    665,
+    1753,
+    43,
+    43
+   ],
+   [
+    669,
+    553,
+    35,
+    35
+   ],
+   [
+    670,
+    2382,
+    44,
+    44
+   ],
+   [
+    675,
+    1169,
+    15,
+    15
+   ],
+   [
+    677,
+    2801,
+    10,
+    10
+   ],
+   [
+    679,
+    786,
+    34,
+    34
+   ],
+   [
+    679,
+    2690,
+    69,
+    69
+   ],
+   [
+    704,
+    507,
+    32,
+    32
+   ],
+   [
+    704,
+    1495,
+    34,
+    34
+   ],
+   [
+    704,
+    2324,
+    20,
+    20
+   ],
+   [
+    709,
+    1571,
+    9,
+    9
+   ],
+   [
+    713,
+    1684,
+    42,
+    42
+   ],
+   [
+    716,
+    698,
+    32,
+    32
+   ],
+   [
+    717,
+    714,
+    59,
+    59
+   ],
+   [
+    717,
+    1463,
+    60,
+    60
+   ],
+   [
+    720,
+    2221,
+    74,
+    74
+   ],
+   [
+    720,
+    2352,
+    39,
+    39
+   ],
+   [
+    722,
+    2064,
+    31,
+    31
+   ],
+   [
+    740,
+    1146,
+    32,
+    32
+   ],
+   [
+    740,
+    1631,
+    43,
+    43
+   ],
+   [
+    743,
+    1009,
+    13,
+    13
+   ],
+   [
+    744,
+    411,
+    9,
+    9
+   ],
+   [
+    748,
+    1204,
+    50,
+    50
+   ],
+   [
+    755,
+    1250,
+    47,
+    47
+   ],
+   [
+    763,
+    423,
+    13,
+    13
+   ],
+   [
+    764,
+    2414,
+    4,
+    4
+   ],
+   [
+    765,
+    2968,
+    8,
+    8
+   ],
+   [
+    777,
+    475,
+    3,
+    3
+   ],
+   [
+    777,
+    479,
+    5,
+    5
+   ],
+   [
+    784,
+    2088,
+    4,
+    4
+   ],
+   [
+    793,
+    1520,
+    17,
+    17
+   ],
+   [
+    793,
+    1761,
+    9,
+    9
+   ],
+   [
+    801,
+    2409,
+    36,
+    36
+   ],
+   [
+    804,
+    129,
+    76,
+    76
+   ],
+   [
+    804,
+    1568,
+    14,
+    14
+   ],
+   [
+    804,
+    1924,
+    23,
+    23
+   ],
+   [
+    816,
+    50,
+    34,
+    34
+   ],
+   [
+    816,
+    942,
+    13,
+    13
+   ],
+   [
+    816,
+    1149,
+    65,
+    65
+   ],
+   [
+    820,
+    386,
+    25,
+    25
+   ],
+   [
+    820,
+    653,
+    31,
+    31
+   ],
+   [
+    820,
+    1847,
+    10,
+    10
+   ],
+   [
+    826,
+    955,
+    18,
+    18
+   ],
+   [
+    828,
+    313,
+    9,
+    9
+   ],
+   [
+    830,
+    940,
+    48,
+    48
+   ],
+   [
+    830,
+    1476,
+    62,
+    62
+   ],
+   [
+    830,
+    2432,
+    17,
+    17
+   ],
+   [
+    836,
+    889,
+    3,
+    3
+   ],
+   [
+    839,
+    607,
+    15,
+    15
+   ],
+   [
+    854,
+    452,
+    15,
+    15
+   ],
+   [
+    867,
+    38,
+    26,
+    26
+   ],
+   [
+    867,
+    1555,
+    29,
+    29
+   ],
+   [
+    867,
+    2673,
+    53,
+    53
+   ],
+   [
+    873,
+    1648,
+    4,
+    4
+   ],
+   [
+    873,
+    2244,
+    18,
+    18
+   ],
+   [
+    876,
+    538,
+    6,
+    6
+   ],
+   [
+    876,
+    692,
+    10,
+    10
+   ],
+   [
+    876,
+    2043,
+    44,
+    44
+   ],
+   [
+    879,
+    1829,
+    2,
+    2
+   ],
+   [
+    879,
+    2236,
+    44,
+    44
+   ],
+   [
+    880,
+    1533,
+    24,
+    24
+   ],
+   [
+    882,
+    1077,
+    24,
+    24
+   ],
+   [
+    882,
+    1669,
+    32,
+    32
+   ],
+   [
+    882,
+    2092,
+    33,
+    33
+   ],
+   [
+    898,
+    340,
+    17,
+    17
+   ],
+   [
+    901,
+    2311,
+    15,
+    15
+   ],
+   [
+    914,
+    391,
+    55,
+    55
+   ],
+   [
+    914,
+    2691,
+    46,
+    46
+   ],
+   [
+    915,
+    2693,
+    23,
+    23
+   ],
+   [
+    916,
+    28,
+    18,
+    18
+   ],
+   [
+    916,
+    1136,
+    45,
+    45
+   ],
+   [
+    916,
+    2751,
+    6,
+    6
+   ],
+   [
+    923,
+    1754,
+    11,
+    11
+   ],
+   [
+    923,
+    2191,
+    8,
+    8
+   ],
+   [
+    934,
+    1877,
+    22,
+    22
+   ],
+   [
+    941,
+    951,
+    13,
+    13
+   ],
+   [
+    956,
+    1578,
+    14,
+    14
+   ],
+   [
+    968,
+    1941,
+    58,
+    58
+   ],
+   [
+    968,
+    2808,
+    42,
+    42
+   ],
+   [
+    969,
+    1150,
+    11,
+    11
+   ],
+   [
+    978,
+    2968,
+    72,
+    72
+   ],
+   [
+    980,
+    1899,
+    68,
+    68
+   ],
+   [
+    984,
+    1912,
+    10,
+    10
+   ],
+   [
+    987,
+    49,
+    7,
+    7
+   ],
+   [
+    988,
+    373,
+    23,
+    23
+   ],
+   [
+    988,
+    2007,
+    21,
+    21
+   ],
+   [
+    1001,
+    410,
+    20,
+    20
+   ],
+   [
+    1001,
+    2235,
+    43,
+    43
+   ],
+   [
+    1016,
+    1111,
+    19,
+    19
+   ],
+   [
+    1023,
+    303,
+    24,
+    24
+   ],
+   [
+    1030,
+    777,
+    6,
+    6
+   ],
+   [
+    1051,
+    247,
+    17,
+    17
+   ],
+   [
+    1059,
+    1596,
+    34,
+    34
+   ],
+   [
+    1059,
+    1693,
+    42,
+    42
+   ],
+   [
+    1059,
+    2254,
+    32,
+    32
+   ],
+   [
+    1059,
+    2340,
+    73,
+    73
+   ],
+   [
+    1068,
+    305,
+    7,
+    7
+   ],
+   [
+    1080,
+    524,
+    1,
+    1
+   ],
+   [
+    1080,
+    1513,
+    70,
+    70
+   ],
+   [
+    1080,
+    1856,
+    41,
+    41
+   ],
+   [
+    1080,
+    2547,
+    11,
+    11
+   ],
+   [
+    1085,
+    2482,
+    8,
+    8
+   ],
+   [
+    1085,
+    2718,
+    6,
+    6
+   ],
+   [
+    1086,
+    2192,
+    54,
+    54
+   ],
+   [
+    1089,
+    2014,
+    26,
+    26
+   ],
+   [
+    1098,
+    1371,
+    7,
+    7
+   ],
+   [
+    1127,
+    2260,
+    37,
+    37
+   ],
+   [
+    1132,
+    941,
+    56,
+    56
+   ],
+   [
+    1135,
+    2396,
+    13,
+    13
+   ],
+   [
+    1137,
+    1113,
+    31,
+    31
+   ],
+   [
+    1137,
+    1909,
+    36,
+    36
+   ],
+   [
+    1137,
+    2045,
+    16,
+    16
+   ],
+   [
+    1141,
+    599,
+    74,
+    74
+   ],
+   [
+    1151,
+    70,
+    12,
+    12
+   ],
+   [
+    1151,
+    360,
+    12,
+    12
+   ],
+   [
+    1153,
+    2726,
+    3,
+    3
+   ],
+   [
+    1160,
+    1940,
+    9,
+    9
+   ],
+   [
+    1161,
+    305,
+    50,
+    50
+   ],
+   [
+    1161,
+    936,
+    4,
+    4
+   ],
+   [
+    1161,
+    2253,
+    29,
+    29
+   ],
+   [
+    1162,
+    2872,
+    13,
+    13
+   ],
+   [
+    1163,
+    458,
+    69,
+    69
+   ],
+   [
+    1163,
+    1629,
+    67,
+    67
+   ],
+   [
+    1163,
+    2683,
+    31,
+    31
+   ],
+   [
+    1164,
+    1684,
+    25,
+    25
+   ],
+   [
+    1187,
+    583,
+    20,
+    20
+   ],
+   [
+    1187,
+    1069,
+    5,
+    5
+   ],
+   [
+    1187,
+    2591,
+    6,
+    6
+   ],
+   [
+    1190,
+    252,
+    54,
+    54
+   ],
+   [
+    1190,
+    2867,
+    22,
+    22
+   ],
+   [
+    1192,
+    48,
+    11,
+    11
+   ],
+   [
+    1198,
+    891,
+    30,
+    30
+   ],
+   [
+    1199,
+    92,
+    45,
+    45
+   ],
+   [
+    1199,
+    1306,
+    19,
+    19
+   ],
+   [
+    1199,
+    1936,
+    33,
+    33
+   ],
+   [
+    1207,
+    1779,
+    65,
+    65
+   ],
+   [
+    1207,
+    2564,
+    24,
+    24
+   ],
+   [
+    1214,
+    2536,
+    5,
+    5
+   ],
+   [
+    1215,
+    624,
+    7,
+    7
+   ],
+   [
+    1215,
+    1110,
+    30,
+    30
+   ],
+   [
+    1215,
+    2323,
+    27,
+    27
+   ],
+   [
+    1219,
+    2942,
+    50,
+    50
+   ],
+   [
+    1226,
+    2600,
+    40,
+    40
+   ],
+   [
+    1229,
+    2209,
+    57,
+    57
+   ],
+   [
+    1249,
+    530,
+    16,
+    16
+   ],
+   [
+    1252,
+    2257,
+    15,
+    15
+   ],
+   [
+    1261,
+    2378,
+    45,
+    45
+   ],
+   [
+    1262,
+    2525,
+    9,
+    9
+   ],
+   [
+    1276,
+    2051,
+    33,
+    33
+   ],
+   [
+    1283,
+    203,
+    34,
+    34
+   ],
+   [
+    1292,
+    713,
+    37,
+    37
+   ],
+   [
+    1296,
+    2042,
+    51,
+    51
+   ],
+   [
+    1296,
+    2892,
+    36,
+    36
+   ],
+   [
+    1298,
+    2487,
+    55,
+    55
+   ],
+   [
+    1306,
+    1470,
+    34,
+    34
+   ],
+   [
+    1306,
+    2484,
+    14,
+    14
+   ],
+   [
+    1306,
+    2904,
+    15,
+    15
+   ],
+   [
+    1309,
+    1843,
+    38,
+    38
+   ],
+   [
+    1310,
+    996,
+    8,
+    8
+   ],
+   [
+    1310,
+    2779,
+    19,
+    19
+   ],
+   [
+    1313,
+    429,
+    11,
+    11
+   ],
+   [
+    1313,
+    1647,
+    76,
+    76
+   ],
+   [
+    1316,
+    2647,
+    24,
+    24
+   ],
+   [
+    1340,
+    2334,
+    54,
+    54
+   ],
+   [
+    1347,
+    34,
+    7,
+    7
+   ],
+   [
+    1347,
+    362,
+    27,
+    27
+   ],
+   [
+    1347,
+    1473,
+    70,
+    70
+   ],
+   [
+    1347,
+    2315,
+    54,
+    54
+   ],
+   [
+    1347,
+    2534,
+    5,
+    5
+   ],
+   [
+    1347,
+    2658,
+    35,
+    35
+   ],
+   [
+    1361,
+    1001,
+    9,
+    9
+   ],
+   [
+    1361,
+    1454,
+    38,
+    38
+   ],
+   [
+    1375,
+    1362,
+    6,
+    6
+   ],
+   [
+    1375,
+    2395,
+    22,
+    22
+   ],
+   [
+    1396,
+    2696,
+    2,
+    2
+   ],
+   [
+    1399,
+    976,
+    32,
+    32
+   ],
+   [
+    1399,
+    1324,
+    9,
+    9
+   ],
+   [
+    1400,
+    8,
+    13,
+    0
+   ],
+   [
+    1412,
+    1257,
+    27,
+    27
+   ],
+   [
+    1436,
+    362,
+    8,
+    8
+   ],
+   [
+    1444,
+    776,
+    6,
+    6
+   ],
+   [
+    1467,
+    578,
+    7,
+    7
+   ],
+   [
+    1467,
+    1206,
+    36,
+    36
+   ],
+   [
+    1468,
+    1970,
+    14,
+    14
+   ],
+   [
+    1474,
+    299,
+    27,
+    27
+   ],
+   [
+    1474,
+    776,
+    60,
+    60
+   ],
+   [
+    1483,
+    1871,
+    19,
+    19
+   ],
+   [
+    1497,
+    894,
+    70,
+    70
+   ],
+   [
+    1508,
+    2545,
+    54,
+    54
+   ],
+   [
+    1513,
+    2200,
+    5,
+    5
+   ],
+   [
+    1513,
+    2922,
+    67,
+    67
+   ],
+   [
+    1532,
+    2856,
+    63,
+    63
+   ],
+   [
+    1543,
+    1121,
+    10,
+    10
+   ],
+   [
+    1544,
+    1147,
+    2,
+    2
+   ],
+   [
+    1544,
+    1597,
+    11,
+    11
+   ],
+   [
+    1550,
+    1160,
+    6,
+    6
+   ],
+   [
+    1552,
+    1876,
+    8,
+    8
+   ],
+   [
+    1554,
+    313,
+    30,
+    30
+   ],
+   [
+    1554,
+    1964,
+    57,
+    57
+   ],
+   [
+    1565,
+    1069,
+    28,
+    28
+   ],
+   [
+    1571,
+    1677,
+    9,
+    9
+   ],
+   [
+    1572,
+    1423,
+    74,
+    74
+   ],
+   [
+    1573,
+    1968,
+    10,
+    10
+   ],
+   [
+    1574,
+    1912,
+    19,
+    19
+   ],
+   [
+    1579,
+    1633,
+    49,
+    49
+   ],
+   [
+    1582,
+    2269,
+    51,
+    51
+   ],
+   [
+    1592,
+    1444,
+    24,
+    24
+   ],
+   [
+    1592,
+    2137,
+    18,
+    18
+   ],
+   [
+    1597,
+    873,
+    41,
+    41
+   ],
+   [
+    1606,
+    508,
+    1,
+    1
+   ],
+   [
+    1622,
+    2556,
+    6,
+    6
+   ],
+   [
+    1623,
+    2013,
+    16,
+    16
+   ],
+   [
+    1644,
+    766,
+    33,
+    33
+   ],
+   [
+    1660,
+    510,
+    45,
+    45
+   ],
+   [
+    1660,
+    2802,
+    9,
+    9
+   ],
+   [
+    1663,
+    252,
+    4,
+    4
+   ],
+   [
+    1663,
+    2690,
+    36,
+    36
+   ],
+   [
+    1694,
+    518,
+    32,
+    32
+   ],
+   [
+    1694,
+    1412,
+    39,
+    39
+   ],
+   [
+    1694,
+    2834,
+    23,
+    23
+   ],
+   [
+    1696,
+    35,
+    29,
+    29
+   ],
+   [
+    1701,
+    1422,
+    47,
+    47
+   ],
+   [
+    1704,
+    566,
+    38,
+    38
+   ],
+   [
+    1704,
+    838,
+    31,
+    31
+   ],
+   [
+    1706,
+    1694,
+    44,
+    44
+   ],
+   [
+    1709,
+    1270,
+    21,
+    21
+   ],
+   [
+    1713,
+    465,
+    36,
+    36
+   ],
+   [
+    1713,
+    2307,
+    22,
+    22
+   ],
+   [
+    1716,
+    1396,
+    20,
+    20
+   ],
+   [
+    1717,
+    1475,
+    17,
+    17
+   ],
+   [
+    1717,
+    1584,
+    13,
+    13
+   ],
+   [
+    1717,
+    1934,
+    2,
+    2
+   ],
+   [
+    1717,
+    2629,
+    23,
+    23
+   ],
+   [
+    1719,
+    1195,
+    60,
+    60
+   ],
+   [
+    1724,
+    2249,
+    38,
+    38
+   ],
+   [
+    1728,
+    2803,
+    10,
+    10
+   ],
+   [
+    1731,
+    2937,
+    22,
+    22
+   ],
+   [
+    1734,
+    302,
+    17,
+    17
+   ],
+   [
+    1735,
+    2493,
+    24,
+    24
+   ],
+   [
+    1736,
+    2727,
+    34,
+    34
+   ],
+   [
+    1749,
+    2092,
+    52,
+    52
+   ],
+   [
+    1751,
+    2794,
+    52,
+    52
+   ],
+   [
+    1766,
+    1430,
+    39,
+    39
+   ],
+   [
+    1766,
+    2312,
+    48,
+    48
+   ],
+   [
+    1767,
+    2205,
+    69,
+    69
+   ],
+   [
+    1798,
+    2487,
+    4,
+    4
+   ],
+   [
+    1809,
+    1052,
+    30,
+    30
+   ],
+   [
+    1818,
+    2957,
+    46,
+    46
+   ],
+   [
+    1824,
+    406,
+    1,
+    1
+   ],
+   [
+    1833,
+    976,
+    62,
+    62
+   ],
+   [
+    1833,
+    2255,
+    52,
+    52
+   ],
+   [
+    1835,
+    1789,
+    3,
+    3
+   ],
+   [
+    1836,
+    334,
+    5,
+    5
+   ],
+   [
+    1836,
+    1483,
+    24,
+    24
+   ],
+   [
+    1836,
+    1609,
+    17,
+    17
+   ],
+   [
+    1836,
+    1930,
+    28,
+    28
+   ],
+   [
+    1837,
+    1420,
+    21,
+    21
+   ],
+   [
+    1837,
+    2056,
+    10,
+    10
+   ],
+   [
+    1850,
+    388,
+    13,
+    13
+   ],
+   [
+    1871,
+    1008,
+    66,
+    66
+   ],
+   [
+    1874,
+    2218,
+    34,
+    34
+   ],
+   [
+    1889,
+    742,
+    6,
+    6
+   ],
+   [
+    1895,
+    2641,
+    23,
+    23
+   ],
+   [
+    1900,
+    1060,
+    18,
+    18
+   ],
+   [
+    1900,
+    1358,
+    65,
+    65
+   ],
+   [
+    1904,
+    2960,
+    16,
+    16
+   ],
+   [
+    1921,
+    303,
+    1,
+    1
+   ],
+   [
+    1923,
+    2279,
+    4,
+    4
+   ],
+   [
+    1924,
+    1486,
+    15,
+    15
+   ],
+   [
+    1925,
+    2310,
+    2,
+    2
+   ],
+   [
+    1942,
+    1504,
+    25,
+    25
+   ],
+   [
+    1949,
+    625,
+    70,
+    70
+   ],
+   [
+    1950,
+    1302,
+    15,
+    15
+   ],
+   [
+    1950,
+    2917,
+    36,
+    36
+   ],
+   [
+    1952,
+    1268,
+    15,
+    15
+   ],
+   [
+    1952,
+    2776,
+    47,
+    47
+   ],
+   [
+    1984,
+    1488,
+    7,
+    7
+   ],
+   [
+    1988,
+    1496,
+    29,
+    29
+   ],
+   [
+    1998,
+    2848,
+    12,
+    12
+   ],
+   [
+    2000,
+    35,
+    3,
+    3
+   ]
+  ]
+ },
+ "summary": {
+  "sites_short_under_current_plan": 1308,
+  "cut_asns": 13500,
+  "restored_hub": "HUB-CE-18",
+  "effective_supply_units": 10639481,
+  "raw_asn_units": 13789005,
+  "documents": 8012,
+  "relevant_documents": 12
+ }
+}

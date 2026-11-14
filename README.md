@@ -18,16 +18,16 @@ review: no approvals, bookings, releases or findings of fraud.
 
 Each row is one comparison: the component off against on, same model and data. *n* counts scored units (question ×
 seed, or task runs). *Shown* means the difference is clear at that *n*; *suggestive* means right direction, too few
-units; *not shown* means no difference or the wrong one. The plan for running what's missing, at a scale where each
+units; *not shown* means no clear difference; *worse* means a clear difference the wrong way. The plan for running what's missing, at a scale where each
 component should matter, is in [evals/PLAN.md](evals/PLAN.md).
 
 | Component | Example: what ran | Result | n | Status | Still to run |
 | --- | --- | --- | --- | --- | --- |
-| Retrieval: accuracy | Supply chain: controlled QA, 1,212 documents, 3 seeds | No documents 0/21 · BM25 18/21 · Nemotron 21/21 (only Nemotron finds the priority-customer amendments) | 21 | Shown vs none; vs BM25 on one question type | Agent pairs at the large preset: [supply-chain-retrieval](evals/studies/supply-chain-retrieval.json) (ready) |
-| | Supply chain: agent, eval mode, one run per arm | 17/17 both; both q6 decisions sound; retrieval added ~112 s | 1 | Not shown | [supply-chain-retrieval](evals/studies/supply-chain-retrieval.json): 30 runs, 80 paired units |
+| Retrieval: accuracy | Supply chain: controlled QA, 1,212 documents, 3 seeds | No documents 0/21 · BM25 18/21 · Nemotron 21/21 (only Nemotron finds the priority-customer amendments) | 21 | Shown vs none; vs BM25 on one question type | – |
+| | Supply chain: [agent study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/), large preset (8,012 documents), 5 seeds × 3 repeats | Python only 0.96 · + Nemotron 0.94 (−0.025, CI −0.05 to 0); every q6 decision sound in both arms; the only misses are one question both arms read narrowly | 80 | Not shown: the interval rules out a gain here | Notices only as images (`--render-scans`); questions phrased away from the documents |
 | | Market: controlled QA, 1,608 SEC rule documents | No documents 9/11 · BM25 11/11 · Nemotron 11/11 | 11 | Suggestive vs none; BM25 = Nemotron | Paraphrased questions; agent pairs |
 | | Provider billing: agents, 4 policy sections | No documents 0.62 · BM25 1.00 · Nemotron 1.00 | 8 | Suggestive vs none; BM25 = Nemotron | A full 42 CFR corpus; more repeats |
-| Retrieval: efficiency | Supply chain: two-turn smoke run, Python only (no paired arm) | Analysis turn 15.3 min, 61 tool calls, 5.8M tokens, $2.46; retrieval added ~112 s in the earlier eval-mode pair | 1 | Not run as a comparison | Wall clock and tokens per arm, in [supply-chain-retrieval](evals/studies/supply-chain-retrieval.json) |
+| Retrieval: efficiency | Supply chain: [agent study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/) | Wall clock 15.4 vs 21.1 min per run (ratio 1.32, CI 1.10 to 1.67); tokens 4.7M vs 4.3M (not shown); cost $2.25 vs $2.24 | 15 runs per arm | Worse: retrieval is slower | As above |
 | Ontology: accuracy | Supply chain: controlled QA, opaque codes, 3 seeds | Value profile 28/30 · definitions as text 29/29 · Auto Ontology 30/30 (+0.07, CI 0 to 0.17) | 30 | Not shown | [supply-chain-ontology](evals/studies/supply-chain-ontology.json): 80 rule-dependent units (needs Auto Ontology) |
 | | Supply chain: Auto Ontology vs schema-only SQL, 9 questions × 3 | 25/27 vs 21/27 (schema-only misses the spare-parts rule); 17/27 vs 19/27 without retries (provider stops) | 27 | Suggestive | Rule-dependent questions at scale |
 | | Market: 7 definition-dependent questions | Schema + value profile 1/7 · definitions as text 7/7 (+0.86, CI 0.57 to 1.00; written for these questions) · Auto Ontology compiled 1/7, with definitions 3/7 (no SQL in 7/21 runs) | 7 | Definitions shown; Auto Ontology not | Auto Ontology with definitions loaded, repeated |

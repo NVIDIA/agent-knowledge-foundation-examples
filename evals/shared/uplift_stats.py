@@ -14,6 +14,7 @@ one seed are not independent). Continuous metrics: each seed's median per arm, p
 summarized by the geometric mean, with a bootstrap over seeds and over runs within each seed (at least 3 runs per arm
 to call it shown). Verdicts:
   shown        the interval excludes no effect (and p < alpha for accuracy)
+  worse        the interval excludes no effect in the other direction: the component made it worse
   not shown    it does not, with at least the planned number of units
   underpowered it does not, with fewer units than planned
 Standard library only.
@@ -98,11 +99,12 @@ def accuracy(spec, rows, rng):
     p = mcnemar_exact(b, c)
     planned = sample_size(spec['planned']['baseline'], spec['planned']['treatment'], spec.get('alpha', 0.05), spec.get('power', 0.8))
     shown = low is not None and low > 0 and p < spec.get('alpha', 0.05)
+    worse = high is not None and high < 0 and p < spec.get('alpha', 0.05)
     return {'units': n, 'seeds': len(by_seed), 'planned_units': planned,
             'baseline': round(sum(x for x, _ in pairs) / n, 4), 'treatment': round(sum(y for _, y in pairs) / n, 4),
             'difference': round(diff, 4), 'interval': [round(low, 4), round(high, 4)] if low is not None else None,
             'mcnemar_p': round(p, 6), 'discordant': {'treatment_only': b, 'baseline_only': c},
-            'verdict': 'shown' if shown else 'not shown' if n >= planned else 'underpowered'}
+            'verdict': 'shown' if shown else 'worse' if worse else 'not shown' if n >= planned else 'underpowered'}
 
 
 def continuous(spec, rows, rng):
@@ -134,13 +136,15 @@ def continuous(spec, rows, rng):
     boots.sort()
     low, high = boots[int(0.025 * len(boots))], boots[min(len(boots) - 1, int(0.975 * len(boots)))]
     better = (low > 1) if higher else (high < 1)
+    worse = (high < 1) if higher else (low > 1)
     planned = spec.get('planned', {}).get('seeds', 3)
     runs = min(min(len(values[(base, s)]), len(values[(treat, s)])) for s in seeds)
     return {'seeds': len(seeds), 'planned_seeds': planned, 'min_runs_per_arm': runs,
             'ratio': round(point, 4), 'speedup': round(1 / point, 3) if not higher else None,
             'interval': [round(low, 4), round(high, 4)],
             'per_seed': {s: round(ratio(s, values[(base, s)], values[(treat, s)]), 4) for s in seeds},
-            'verdict': 'shown' if better and runs >= 3 else 'underpowered' if runs < 3 or len(seeds) < planned else 'not shown'}
+            'verdict': 'shown' if better and runs >= 3 else 'worse' if worse and runs >= 3 else
+                       'underpowered' if runs < 3 or len(seeds) < planned else 'not shown'}
 
 
 def analyze(spec, rows, seed=0):

@@ -1,0 +1,133 @@
+{
+ "note": "Answer each from your analysis in answers/checkpoints.json as {\"C01\": answer, ...}: a number, or a list of names as written in the data. Leave out any you cannot establish.",
+ "questions": [
+  {
+   "id": "C01",
+   "question": "How many units of Sensor assembly 1770 will arrive at the Southeast hub 8 by 2026-11-01?"
+  },
+  {
+   "id": "C02",
+   "question": "What does the current allocation plan give Utica DC 1786 for Mount assembly 2215 (IT-MOU-02215)?"
+  },
+  {
+   "id": "C03",
+   "question": "How many units of Sensor assembly 442 will arrive at the Central hub 6 by 2026-11-01?"
+  },
+  {
+   "id": "C04",
+   "question": "How many usable units of Hub assembly 425 (IT-HUB-00425) are at Utica DC 706 as of 2026-10-26?"
+  },
+  {
+   "id": "C05",
+   "question": "How many units of Drive assembly 2269 (IT-DRI-02269) are firmly ordered for Dayton DC 1586 by 2026-11-02?"
+  },
+  {
+   "id": "C06",
+   "question": "How many units of Frame assembly 1384 will arrive at the Central hub 18 by 2026-11-01?"
+  },
+  {
+   "id": "C07",
+   "question": "How many units of Frame assembly 2592 will arrive at the Central hub 18 by 2026-11-01?"
+  },
+  {
+   "id": "C08",
+   "question": "How many usable units of Ctrl assembly 1334 (IT-CTR-01334) are at Reno DC 823 as of 2026-10-26?"
+  },
+  {
+   "id": "C09",
+   "question": "How many units of Frame assembly 2392 will arrive at the Southwest hub 16 by 2026-11-01?"
+  },
+  {
+   "id": "C10",
+   "question": "How many units of Frame assembly 2448 will arrive at the Southwest hub 4 by 2026-11-01?"
+  },
+  {
+   "id": "C11",
+   "question": "How many units of Hub assembly 2977 (IT-HUB-02977) are firmly ordered for Utica DC 106 by 2026-11-02?"
+  },
+  {
+   "id": "C12",
+   "question": "How many units of Frame assembly 816 will arrive at the Southwest hub 10 by 2026-11-01?"
+  },
+  {
+   "id": "C13",
+   "question": "How many units of Sensor assembly 826 will arrive at the Midwest hub 9 by 2026-11-01?"
+  },
+  {
+   "id": "C14",
+   "question": "How many usable units of Drive assembly 1885 (IT-DRI-01885) are at Fresno DC 1827 as of 2026-10-26?"
+  },
+  {
+   "id": "C15",
+   "question": "Which customers are priority-one accounts on 2026-11-02?"
+  },
+  {
+   "id": "C16",
+   "question": "How many units of Sensor assembly 618 will arrive at the Northeast hub 1 by 2026-11-01?"
+  },
+  {
+   "id": "C17",
+   "question": "What does the current allocation plan give Reno DC 1207 for Mount assembly 1135 (IT-MOU-01135)?"
+  },
+  {
+   "id": "C18",
+   "question": "How many units of Sensor assembly 714 will arrive at the Central hub 18 by 2026-11-01?"
+  },
+  {
+   "id": "C19",
+   "question": "How many units of Sensor assembly 1666 will arrive at the Central hub 18 by 2026-11-01?"
+  },
+  {
+   "id": "C20",
+   "question": "How many units of Drive assembly 2325 (IT-DRI-02325) are firmly ordered for Reno DC 1579 by 2026-11-02?"
+  },
+  {
+   "id": "C21",
+   "question": "What does the current allocation plan give Reno DC 1699 for Drive assembly 1901 (IT-DRI-01901)?"
+  },
+  {
+   "id": "C22",
+   "question": "How many units of Sensor assembly 762 will arrive at the Central hub 18 by 2026-11-01?"
+  },
+  {
+   "id": "C23",
+   "question": "How many units of Sensor assembly 1458 (IT-SEN-01458) are firmly ordered for Ogden DC 977 by 2026-11-02?"
+  },
+  {
+   "id": "C24",
+   "question": "How many units of Frame assembly 2880 will arrive at the Central hub 18 by 2026-11-01?"
+  },
+  {
+   "id": "C25",
+   "question": "How many units of Frame assembly 1096 (IT-FRA-01096) are firmly ordered for Ogden DC 1853 by 2026-11-02?"
+  },
+  {
+   "id": "C26",
+   "question": "How many units of Mount assembly 207 (IT-MOU-00207) are firmly ordered for Boise DC 373 by 2026-11-02?"
+  },
+  {
+   "id": "C27",
+   "question": "What does the current allocation plan give Fresno DC 483 for Mount assembly 2559 (IT-MOU-02559)?"
+  },
+  {
+   "id": "C28",
+   "question": "How many usable units of Hub assembly 2593 (IT-HUB-02593) are at Dayton DC 266 as of 2026-10-26?"
+  },
+  {
+   "id": "C29",
+   "question": "How many usable units of Hub assembly 17 (IT-HUB-00017) are at Utica DC 1174 as of 2026-10-26?"
+  },
+  {
+   "id": "C30",
+   "question": "How many usable units of Sensor assembly 1850 (IT-SEN-01850) are at Waco DC 515 as of 2026-10-26?"
+  },
+  {
+   "id": "C31",
+   "question": "Which item families have expedite quotes still valid on 2026-11-02?"
+  },
+  {
+   "id": "C32",
+   "question": "How many units of Sensor assembly 2778 will arrive at the Central hub 12 by 2026-11-01?"
+  }
+ ]
+}

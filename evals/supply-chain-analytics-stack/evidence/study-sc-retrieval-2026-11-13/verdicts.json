@@ -1,0 +1,70 @@
+[
+ {
+  "study": "supply-chain-retrieval:retrieval-checkpoints",
+  "measure": "accuracy",
+  "baseline_arm": "python-only",
+  "treatment_arm": "embed,rerank",
+  "units": 80,
+  "seeds": 5,
+  "planned_units": 65,
+  "baseline": 0.9625,
+  "treatment": 0.9375,
+  "difference": -0.025,
+  "interval": [
+   -0.05,
+   0.0
+  ],
+  "mcnemar_p": 0.5,
+  "discordant": {
+   "treatment_only": 0,
+   "baseline_only": 2
+  },
+  "verdict": "not shown"
+ },
+ {
+  "study": "supply-chain-retrieval:wall-clock",
+  "measure": "continuous",
+  "baseline_arm": "python-only",
+  "treatment_arm": "embed,rerank",
+  "seeds": 5,
+  "planned_seeds": 5,
+  "min_runs_per_arm": 3,
+  "ratio": 1.3161,
+  "speedup": 0.76,
+  "interval": [
+   1.1025,
+   1.6702
+  ],
+  "per_seed": {
+   "11": 1.3733,
+   "23": 1.2471,
+   "3": 1.0823,
+   "31": 1.6541,
+   "47": 1.288
+  },
+  "verdict": "worse"
+ },
+ {
+  "study": "supply-chain-retrieval:tokens",
+  "measure": "continuous",
+  "baseline_arm": "python-only",
+  "treatment_arm": "embed,rerank",
+  "seeds": 5,
+  "planned_seeds": 5,
+  "min_runs_per_arm": 3,
+  "ratio": 0.9592,
+  "speedup": 1.043,
+  "interval": [
+   0.6974,
+   1.2594
+  ],
+  "per_seed": {
+   "11": 1.1161,
+   "23": 1.0346,
+   "3": 0.6948,
+   "31": 1.308,
+   "47": 0.7736
+  },
+  "verdict": "not shown"
+ }
+]

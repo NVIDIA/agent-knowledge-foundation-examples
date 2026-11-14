@@ -22,7 +22,7 @@ planned effect. Change a spec only in a new, dated version, and report every ana
 
 | Study | Arms | Scale | Runs | Status |
 | --- | --- | --- | --- | --- |
-| [supply-chain-retrieval](studies/supply-chain-retrieval.json) | Python only · + Nemotron embed and rerank | Large preset, 16 retrieval checkpoints per seed, 5 seeds | 30 agent runs (two turns each) | Ready: needs `NVIDIA_INFERENCE_*` only |
+| [supply-chain-retrieval](studies/supply-chain-retrieval.json) | Python only · + Nemotron embed and rerank | Large preset, 16 retrieval checkpoints per seed, 5 seeds | 30 agent runs (two turns each) | **Run 2026-11-13** ([evidence](supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/)): accuracy not shown (0.96 vs 0.94, interval −0.05 to 0); retrieval 32% slower |
 | [supply-chain-ontology](studies/supply-chain-ontology.json) | Python only · + Auto Ontology with the governed definitions | Large preset, 16 ontology checkpoints per seed, 5 seeds | 30 agent runs | Needs an Auto Ontology deployment |
 | [supply-chain-gpu-runtime](studies/supply-chain-gpu-runtime.json) | CPU · GPU (same host) | Large preset, 3 seeds | 5 timed repeats per arm and seed | Needs a GPU host; CPU side validated ([sizing](supply-chain-analytics-stack/evidence/gpu-benchmark-cpu-sizing-large.json)) |
 | [market-gpu-runtime](studies/market-gpu-runtime.json) | CPU · GPU (same host) | 10k and 50k issuers, 3 seeds | 5 timed repeats | Needs a GPU host |
@@ -54,7 +54,8 @@ variants) within a fixed time, not time one pass.
 
 ## Run order
 
-1. **supply-chain-retrieval** (ready now).
+1. ~~**supply-chain-retrieval**~~: run 2026-11-13. At 8,012 documents the agent's own search found every fact; the next
+   retrieval study needs a setting that search cannot handle (below).
 2. **supply-chain-ontology**, once Auto Ontology is deployed.
 3. **The three GPU runtime studies**, on one GPU host.
 4. Market and provider-billing retrieval and ontology studies, once their scale-ups below are built.
@@ -64,6 +65,10 @@ variants) within a fixed time, not time one pass.
 
 These need more design before a spec can be written; each is a medium- or low-confidence step.
 
+- **supply-chain-retrieval-scans**: the same arms plus parse, with `--render-scans` (supplier notices only as images), so
+  the agent's own text search cannot read the cut or its correction. Needs a `RETRIEVER_PYTHON` with the NeMo Retriever SDK.
+- The priority-one checkpoint as a count ("How many customers are priority-one accounts on ...?"): at the large preset
+  the list has about 600 names and agents answered only the three amendment customers (20 of 30 runs).
 - Paraphrased retrieval questions (supply chain, market) and superseded near-duplicate documents (supply chain): the
   setting where Nemotron might beat BM25.
 - A full 42 CFR corpus for provider billing (like market's `build_corpus.py`).

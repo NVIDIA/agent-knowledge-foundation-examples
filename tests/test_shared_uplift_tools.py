@@ -40,6 +40,7 @@ def test_accuracy_verdicts():
     assert shown['verdict'] == 'shown' and shown['units'] == 80 and shown['interval'][0] > 0
     null = us.analyze(SPEC, accuracy_rows(0.8, 0.8))
     assert null['verdict'] == 'not shown' and null['units'] >= null['planned_units']
+    assert us.analyze(SPEC, accuracy_rows(0.95, 0.5))['verdict'] == 'worse'
     few = us.analyze(SPEC, accuracy_rows(0.8, 0.8, seeds=1, units=10))
     assert few['verdict'] == 'underpowered'
     other_kind = us.analyze(SPEC, accuracy_rows(0.5, 0.95, kind='ontology'))
@@ -63,7 +64,7 @@ def test_continuous_ratio_needs_repeats_and_respects_direction():
     assert r['verdict'] == 'shown' and 3.5 < r['speedup'] < 4.5 and r['interval'][1] < 1
     one_run = [x for x in rows if x['run'] == 0]
     assert us.analyze(spec, one_run)['verdict'] == 'underpowered'
-    assert us.analyze({**spec, 'direction': 'higher'}, rows)['verdict'] != 'shown'
+    assert us.analyze({**spec, 'direction': 'higher'}, rows)['verdict'] == 'worse'  # the same data read the other way
 
 
 def test_trace_metrics_reads_pi_events(tmp_path):

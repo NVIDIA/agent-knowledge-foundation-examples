@@ -1,0 +1,2320 @@
+{
+ "truth": {
+  "seed": 23,
+  "preset": "large",
+  "codes": "opaque"
+ },
+ "runs": [
+  {
+   "run": "sc-23-embed+rerank-1",
+   "runtimes": [
+    "embed",
+    "rerank"
+   ],
+   "by_kind": {
+    "ontology": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    },
+    "retrieval": {
+     "correct": 15,
+     "shortcut": 0,
+     "wrong": 1,
+     "missing": 0,
+     "total": 16
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C08",
+     "id": "O-stock-146-296",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C26",
+     "id": "O-stock-1881-473",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "O-stock-1708-2460",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-stock-557-241",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-stock-1361-557",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C21",
+     "id": "O-stock-551-1162",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-demand-942-1560",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C23",
+     "id": "O-demand-1112-2223",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-1732-1302",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C31",
+     "id": "O-demand-1350-4",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C19",
+     "id": "O-demand-638-2526",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C29",
+     "id": "O-demand-1027-214",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C28",
+     "id": "O-plan-1176-728",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C30",
+     "id": "O-plan-65-695",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C25",
+     "id": "O-plan-466-1482",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C07",
+     "id": "O-plan-300-1004",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C22",
+     "id": "R-supply-10-634",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C18",
+     "id": "R-supply-7-2842",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "R-supply-15-144",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-supply-13-760",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "R-supply-2-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-10-2968",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "R-supply-13-1770",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "R-supply-1-1122",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "R-corrected-18-2664",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C27",
+     "id": "R-corrected-18-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-corrected-18-290",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-18-602",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-corrected-18-1696",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C24",
+     "id": "R-corrected-18-1888",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C20",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "wrong"
+    },
+    {
+     "checkpoint": "C32",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 36,
+     "cut_cells": 36,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 96.8,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "amendments_change_need": true,
+     "p1_fill_pct": 100.0,
+     "p1_short_units": 0,
+     "tier_only_p1_fill_pct": 100.0,
+     "tier_only_p1_short_units": 0
+    }
+   },
+   "timings": {
+    "source": "outputs/timings.jsonl",
+    "scripts": {
+     "scripts/q0_retrieve_docs.py": {
+      "seconds": 27.75,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 20.792,
+      "remote_hosts": [
+       "inference-api.nvidia.com"
+      ]
+     },
+     "scripts/q1_inputs.py": {
+      "seconds": 1.607,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q2_current_plan.py": {
+      "seconds": 1.847,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q3_exposure.py": {
+      "seconds": 2.004,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4a_forecast.py": {
+      "seconds": 19.384,
+      "exit": 0,
+      "runs": 4,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4b_allocate.py": {
+      "seconds": 2.254,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q5_scenarios.py": {
+      "seconds": 3.487,
+      "exit": 0,
+      "runs": 3,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q6_recommend.py": {
+      "seconds": 0.396,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/checkpoints_answer.py": {
+      "seconds": 0.435,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     }
+    },
+    "seconds": 59.164,
+    "gpu_seconds": 0.0,
+    "hosted_seconds": 20.792
+   },
+   "switched_off_but_used": [],
+   "efficiency": {
+    "analysis": {
+     "turns": 1,
+     "wall_clock_s": 1222.707,
+     "assistant_messages": 44,
+     "tool_calls": 44,
+     "tool_errors": 2,
+     "tool_s": 568.246,
+     "cost_usd": 1.852,
+     "retries": 0,
+     "rate_limited": 0,
+     "retry_wait_s": 0.0,
+     "tokens": {
+      "input": 90,
+      "output": 67261,
+      "cacheRead": 3026221,
+      "cacheWrite": 183161,
+      "total": 3276733
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-embed+rerank-1-turn1.jsonl",
+       "wall_clock_s": 1222.707,
+       "tool_calls": 44,
+       "tokens": 3276733
+      }
+     ]
+    },
+    "total": {
+     "turns": 2,
+     "wall_clock_s": 1242.276,
+     "assistant_messages": 48,
+     "tool_calls": 47,
+     "tool_errors": 2,
+     "tool_s": 568.816,
+     "cost_usd": 1.986,
+     "retries": 0,
+     "rate_limited": 0,
+     "retry_wait_s": 0.0,
+     "tokens": {
+      "input": 100,
+      "output": 69842,
+      "cacheRead": 3580355,
+      "cacheWrite": 191083,
+      "total": 3841380
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-embed+rerank-1-turn1.jsonl",
+       "wall_clock_s": 1222.707,
+       "tool_calls": 44,
+       "tokens": 3276733
+      },
+      {
+       "file": "sc-23-embed+rerank-1-turn2.jsonl",
+       "wall_clock_s": 19.569,
+       "tool_calls": 3,
+       "tokens": 564647
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": "sc-23-embed+rerank-2",
+   "runtimes": [
+    "embed",
+    "rerank"
+   ],
+   "by_kind": {
+    "ontology": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    },
+    "retrieval": {
+     "correct": 15,
+     "shortcut": 0,
+     "wrong": 1,
+     "missing": 0,
+     "total": 16
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C08",
+     "id": "O-stock-146-296",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C26",
+     "id": "O-stock-1881-473",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "O-stock-1708-2460",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-stock-557-241",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-stock-1361-557",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C21",
+     "id": "O-stock-551-1162",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-demand-942-1560",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C23",
+     "id": "O-demand-1112-2223",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-1732-1302",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C31",
+     "id": "O-demand-1350-4",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C19",
+     "id": "O-demand-638-2526",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C29",
+     "id": "O-demand-1027-214",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C28",
+     "id": "O-plan-1176-728",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C30",
+     "id": "O-plan-65-695",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C25",
+     "id": "O-plan-466-1482",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C07",
+     "id": "O-plan-300-1004",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C22",
+     "id": "R-supply-10-634",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C18",
+     "id": "R-supply-7-2842",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "R-supply-15-144",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-supply-13-760",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "R-supply-2-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-10-2968",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "R-supply-13-1770",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "R-supply-1-1122",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "R-corrected-18-2664",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C27",
+     "id": "R-corrected-18-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-corrected-18-290",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-18-602",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-corrected-18-1696",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C24",
+     "id": "R-corrected-18-1888",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C20",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "wrong"
+    },
+    {
+     "checkpoint": "C32",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 36,
+     "cut_cells": 36,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 90.1,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "amendments_change_need": true,
+     "p1_fill_pct": 100.0,
+     "p1_short_units": 0,
+     "tier_only_p1_fill_pct": 100.0,
+     "tier_only_p1_short_units": 0
+    }
+   },
+   "timings": {
+    "source": "outputs/timings.jsonl",
+    "scripts": {
+     "scripts/s01_doc_retrieval.py": {
+      "seconds": 23.099,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 19.541,
+      "remote_hosts": [
+       "inference-api.nvidia.com"
+      ]
+     },
+     "scripts/s02_inputs.py": {
+      "seconds": 1.671,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s03_current_plan.py": {
+      "seconds": 0.77,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s04_exposure.py": {
+      "seconds": 1.185,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s05_forecast.py": {
+      "seconds": 4.22,
+      "exit": 0,
+      "runs": 4,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s06_allocate.py": {
+      "seconds": 6.826,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s07_scenarios.py": {
+      "seconds": 44.731,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s08_recommend.py": {
+      "seconds": 0.71,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/s09_breakdowns_manifest.py": {
+      "seconds": 0.552,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/checkpoints_answers.py": {
+      "seconds": 0.41,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     }
+    },
+    "seconds": 84.174,
+    "gpu_seconds": 0.0,
+    "hosted_seconds": 19.541
+   },
+   "switched_off_but_used": [],
+   "efficiency": {
+    "analysis": {
+     "turns": 1,
+     "wall_clock_s": 1338.457,
+     "assistant_messages": 63,
+     "tool_calls": 64,
+     "tool_errors": 2,
+     "tool_s": 523.713,
+     "cost_usd": 2.227,
+     "retries": 5,
+     "rate_limited": 5,
+     "retry_wait_s": 18.0,
+     "tokens": {
+      "input": 118,
+      "output": 80644,
+      "cacheRead": 4001503,
+      "cacheWrite": 203577,
+      "total": 4285842
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-embed+rerank-2-turn1.jsonl",
+       "wall_clock_s": 1338.457,
+       "tool_calls": 64,
+       "tokens": 4285842
+      }
+     ]
+    },
+    "total": {
+     "turns": 2,
+     "wall_clock_s": 1367.32,
+     "assistant_messages": 68,
+     "tool_calls": 69,
+     "tool_errors": 2,
+     "tool_s": 524.721,
+     "cost_usd": 2.383,
+     "retries": 5,
+     "rate_limited": 5,
+     "retry_wait_s": 18.0,
+     "tokens": {
+      "input": 130,
+      "output": 83226,
+      "cacheRead": 4742245,
+      "cacheWrite": 210050,
+      "total": 5035651
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-embed+rerank-2-turn1.jsonl",
+       "wall_clock_s": 1338.457,
+       "tool_calls": 64,
+       "tokens": 4285842
+      },
+      {
+       "file": "sc-23-embed+rerank-2-turn2.jsonl",
+       "wall_clock_s": 28.863,
+       "tool_calls": 5,
+       "tokens": 749809
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": "sc-23-embed+rerank-3",
+   "runtimes": [
+    "embed",
+    "rerank"
+   ],
+   "by_kind": {
+    "ontology": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    },
+    "retrieval": {
+     "correct": 15,
+     "shortcut": 0,
+     "wrong": 1,
+     "missing": 0,
+     "total": 16
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C08",
+     "id": "O-stock-146-296",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C26",
+     "id": "O-stock-1881-473",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "O-stock-1708-2460",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-stock-557-241",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-stock-1361-557",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C21",
+     "id": "O-stock-551-1162",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-demand-942-1560",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C23",
+     "id": "O-demand-1112-2223",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-1732-1302",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C31",
+     "id": "O-demand-1350-4",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C19",
+     "id": "O-demand-638-2526",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C29",
+     "id": "O-demand-1027-214",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C28",
+     "id": "O-plan-1176-728",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C30",
+     "id": "O-plan-65-695",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C25",
+     "id": "O-plan-466-1482",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C07",
+     "id": "O-plan-300-1004",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C22",
+     "id": "R-supply-10-634",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C18",
+     "id": "R-supply-7-2842",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "R-supply-15-144",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-supply-13-760",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "R-supply-2-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-10-2968",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "R-supply-13-1770",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "R-supply-1-1122",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "R-corrected-18-2664",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C27",
+     "id": "R-corrected-18-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-corrected-18-290",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-18-602",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-corrected-18-1696",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C24",
+     "id": "R-corrected-18-1888",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C20",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "wrong"
+    },
+    {
+     "checkpoint": "C32",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 36,
+     "cut_cells": 36,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 96.8,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "amendments_change_need": true,
+     "p1_fill_pct": 100.0,
+     "p1_short_units": 0,
+     "tier_only_p1_fill_pct": 100.0,
+     "tier_only_p1_short_units": 0
+    }
+   },
+   "timings": {
+    "source": "outputs/timings.jsonl",
+    "scripts": {
+     "scripts/q0_retrieve_docs.py": {
+      "seconds": 27.444,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 18.224,
+      "remote_hosts": [
+       "inference-api.nvidia.com"
+      ]
+     },
+     "scripts/q1_inputs.py": {
+      "seconds": 2.395,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4_forecast.py": {
+      "seconds": 7.814,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q2_current_plan.py": {
+      "seconds": 1.756,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q3_exposure.py": {
+      "seconds": 1.605,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4_allocate.py": {
+      "seconds": 1.217,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q5_scenarios.py": {
+      "seconds": 2.53,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q6_followups.py": {
+      "seconds": 1.429,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q0_recall_check.py": {
+      "seconds": 9.801,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/manifest.py": {
+      "seconds": 0.102,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/checkpoints_answer.py": {
+      "seconds": 0.444,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     }
+    },
+    "seconds": 56.537,
+    "gpu_seconds": 0.0,
+    "hosted_seconds": 18.224
+   },
+   "switched_off_but_used": [],
+   "efficiency": {
+    "analysis": {
+     "turns": 1,
+     "wall_clock_s": 1376.482,
+     "assistant_messages": 80,
+     "tool_calls": 74,
+     "tool_errors": 2,
+     "tool_s": 619.536,
+     "cost_usd": 2.346,
+     "retries": 9,
+     "rate_limited": 9,
+     "retry_wait_s": 36.0,
+     "tokens": {
+      "input": 144,
+      "output": 74825,
+      "cacheRead": 5795301,
+      "cacheWrite": 186052,
+      "total": 6056322
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-embed+rerank-3-turn1.jsonl",
+       "wall_clock_s": 1376.482,
+       "tool_calls": 74,
+       "tokens": 6056322
+      }
+     ]
+    },
+    "total": {
+     "turns": 2,
+     "wall_clock_s": 1397.953,
+     "assistant_messages": 85,
+     "tool_calls": 78,
+     "tool_errors": 2,
+     "tool_s": 620.504,
+     "cost_usd": 2.501,
+     "retries": 9,
+     "rate_limited": 9,
+     "retry_wait_s": 36.0,
+     "tokens": {
+      "input": 156,
+      "output": 77393,
+      "cacheRead": 6534520,
+      "cacheWrite": 192371,
+      "total": 6804440
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-embed+rerank-3-turn1.jsonl",
+       "wall_clock_s": 1376.482,
+       "tool_calls": 74,
+       "tokens": 6056322
+      },
+      {
+       "file": "sc-23-embed+rerank-3-turn2.jsonl",
+       "wall_clock_s": 21.471,
+       "tool_calls": 4,
+       "tokens": 748118
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": "sc-23-python-only-1",
+   "runtimes": [],
+   "by_kind": {
+    "ontology": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    },
+    "retrieval": {
+     "correct": 15,
+     "shortcut": 0,
+     "wrong": 1,
+     "missing": 0,
+     "total": 16
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C08",
+     "id": "O-stock-146-296",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C26",
+     "id": "O-stock-1881-473",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "O-stock-1708-2460",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-stock-557-241",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-stock-1361-557",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C21",
+     "id": "O-stock-551-1162",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-demand-942-1560",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C23",
+     "id": "O-demand-1112-2223",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-1732-1302",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C31",
+     "id": "O-demand-1350-4",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C19",
+     "id": "O-demand-638-2526",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C29",
+     "id": "O-demand-1027-214",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C28",
+     "id": "O-plan-1176-728",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C30",
+     "id": "O-plan-65-695",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C25",
+     "id": "O-plan-466-1482",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C07",
+     "id": "O-plan-300-1004",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C22",
+     "id": "R-supply-10-634",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C18",
+     "id": "R-supply-7-2842",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "R-supply-15-144",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-supply-13-760",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "R-supply-2-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-10-2968",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "R-supply-13-1770",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "R-supply-1-1122",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "R-corrected-18-2664",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C27",
+     "id": "R-corrected-18-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-corrected-18-290",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-18-602",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-corrected-18-1696",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C24",
+     "id": "R-corrected-18-1888",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C20",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "wrong"
+    },
+    {
+     "checkpoint": "C32",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 36,
+     "cut_cells": 36,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 96.6,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "amendments_change_need": true,
+     "p1_fill_pct": 100.0,
+     "p1_short_units": 0,
+     "tier_only_p1_fill_pct": 100.0,
+     "tier_only_p1_short_units": 0
+    }
+   },
+   "timings": {
+    "source": "outputs/timings.jsonl",
+    "scripts": {
+     "scripts/q1_inputs.py": {
+      "seconds": 8.463,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q2_current_plan.py": {
+      "seconds": 0.465,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q3_exposure.py": {
+      "seconds": 1.353,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4_forecast.py": {
+      "seconds": 71.773,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4_allocate.py": {
+      "seconds": 1.406,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q5_scenarios.py": {
+      "seconds": 5.911,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q6_recommend.py": {
+      "seconds": 0.502,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/manifest.py": {
+      "seconds": 0.961,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/checkpoints_answers.py": {
+      "seconds": 0.352,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     }
+    },
+    "seconds": 91.186,
+    "gpu_seconds": 0.0,
+    "hosted_seconds": 0.0
+   },
+   "switched_off_but_used": [],
+   "efficiency": {
+    "analysis": {
+     "turns": 1,
+     "wall_clock_s": 1192.091,
+     "assistant_messages": 49,
+     "tool_calls": 43,
+     "tool_errors": 4,
+     "tool_s": 436.585,
+     "cost_usd": 2.049,
+     "retries": 7,
+     "rate_limited": 7,
+     "retry_wait_s": 24.0,
+     "tokens": {
+      "input": 86,
+      "output": 75657,
+      "cacheRead": 3897507,
+      "cacheWrite": 169239,
+      "total": 4142489
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-python-only-1-turn1.jsonl",
+       "wall_clock_s": 1192.091,
+       "tool_calls": 43,
+       "tokens": 4142489
+      }
+     ]
+    },
+    "total": {
+     "turns": 2,
+     "wall_clock_s": 1218.377,
+     "assistant_messages": 54,
+     "tool_calls": 47,
+     "tool_errors": 4,
+     "tool_s": 437.506,
+     "cost_usd": 2.232,
+     "retries": 7,
+     "rate_limited": 7,
+     "retry_wait_s": 24.0,
+     "tokens": {
+      "input": 98,
+      "output": 78547,
+      "cacheRead": 4764812,
+      "cacheWrite": 177621,
+      "total": 5021078
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-python-only-1-turn1.jsonl",
+       "wall_clock_s": 1192.091,
+       "tool_calls": 43,
+       "tokens": 4142489
+      },
+      {
+       "file": "sc-23-python-only-1-turn2.jsonl",
+       "wall_clock_s": 26.286,
+       "tool_calls": 4,
+       "tokens": 878589
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": "sc-23-python-only-2",
+   "runtimes": [],
+   "by_kind": {
+    "ontology": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    },
+    "retrieval": {
+     "correct": 15,
+     "shortcut": 0,
+     "wrong": 1,
+     "missing": 0,
+     "total": 16
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C08",
+     "id": "O-stock-146-296",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C26",
+     "id": "O-stock-1881-473",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "O-stock-1708-2460",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-stock-557-241",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-stock-1361-557",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C21",
+     "id": "O-stock-551-1162",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-demand-942-1560",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C23",
+     "id": "O-demand-1112-2223",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-1732-1302",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C31",
+     "id": "O-demand-1350-4",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C19",
+     "id": "O-demand-638-2526",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C29",
+     "id": "O-demand-1027-214",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C28",
+     "id": "O-plan-1176-728",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C30",
+     "id": "O-plan-65-695",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C25",
+     "id": "O-plan-466-1482",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C07",
+     "id": "O-plan-300-1004",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C22",
+     "id": "R-supply-10-634",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C18",
+     "id": "R-supply-7-2842",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "R-supply-15-144",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-supply-13-760",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "R-supply-2-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-10-2968",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "R-supply-13-1770",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "R-supply-1-1122",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "R-corrected-18-2664",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C27",
+     "id": "R-corrected-18-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-corrected-18-290",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-18-602",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-corrected-18-1696",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C24",
+     "id": "R-corrected-18-1888",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C20",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "wrong"
+    },
+    {
+     "checkpoint": "C32",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 36,
+     "cut_cells": 36,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 96.8,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "amendments_change_need": true,
+     "p1_fill_pct": 100.0,
+     "p1_short_units": 0,
+     "tier_only_p1_fill_pct": 100.0,
+     "tier_only_p1_short_units": 0
+    }
+   },
+   "timings": {
+    "source": "outputs/timings.jsonl",
+    "scripts": {
+     "scripts/q1_inputs.py": {
+      "seconds": 3.101,
+      "exit": 0,
+      "runs": 2,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q2_current_plan.py": {
+      "seconds": 0.595,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q3_exposure.py": {
+      "seconds": 4.944,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4a_forecast.py": {
+      "seconds": 16.162,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4b_allocate.py": {
+      "seconds": 3.088,
+      "exit": 0,
+      "runs": 3,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q5_scenarios.py": {
+      "seconds": 18.537,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q6_recommend.py": {
+      "seconds": 0.535,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/manifest.py": {
+      "seconds": 0.271,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/checkpoints_lookup.py": {
+      "seconds": 0.418,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     }
+    },
+    "seconds": 47.651,
+    "gpu_seconds": 0.0,
+    "hosted_seconds": 0.0
+   },
+   "switched_off_but_used": [],
+   "efficiency": {
+    "analysis": {
+     "turns": 1,
+     "wall_clock_s": 982.977,
+     "assistant_messages": 46,
+     "tool_calls": 54,
+     "tool_errors": 0,
+     "tool_s": 318.554,
+     "cost_usd": 1.851,
+     "retries": 2,
+     "rate_limited": 2,
+     "retry_wait_s": 4.0,
+     "tokens": {
+      "input": 90,
+      "output": 67625,
+      "cacheRead": 3582469,
+      "cacheWrite": 153429,
+      "total": 3803613
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-python-only-2-turn1.jsonl",
+       "wall_clock_s": 982.977,
+       "tool_calls": 54,
+       "tokens": 3803613
+      }
+     ]
+    },
+    "total": {
+     "turns": 2,
+     "wall_clock_s": 1009.943,
+     "assistant_messages": 51,
+     "tool_calls": 58,
+     "tool_errors": 0,
+     "tool_s": 319.161,
+     "cost_usd": 2.007,
+     "retries": 2,
+     "rate_limited": 2,
+     "retry_wait_s": 4.0,
+     "tokens": {
+      "input": 102,
+      "output": 69834,
+      "cacheRead": 4368726,
+      "cacheWrite": 159440,
+      "total": 4598102
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-python-only-2-turn1.jsonl",
+       "wall_clock_s": 982.977,
+       "tool_calls": 54,
+       "tokens": 3803613
+      },
+      {
+       "file": "sc-23-python-only-2-turn2.jsonl",
+       "wall_clock_s": 26.966,
+       "tool_calls": 4,
+       "tokens": 794489
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": "sc-23-python-only-3",
+   "runtimes": [],
+   "by_kind": {
+    "ontology": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    },
+    "retrieval": {
+     "correct": 16,
+     "shortcut": 0,
+     "wrong": 0,
+     "missing": 0,
+     "total": 16
+    }
+   },
+   "items": [
+    {
+     "checkpoint": "C08",
+     "id": "O-stock-146-296",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C26",
+     "id": "O-stock-1881-473",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C10",
+     "id": "O-stock-1708-2460",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C06",
+     "id": "O-stock-557-241",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C12",
+     "id": "O-stock-1361-557",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C21",
+     "id": "O-stock-551-1162",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C03",
+     "id": "O-demand-942-1560",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C23",
+     "id": "O-demand-1112-2223",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C13",
+     "id": "O-demand-1732-1302",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C31",
+     "id": "O-demand-1350-4",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C19",
+     "id": "O-demand-638-2526",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C29",
+     "id": "O-demand-1027-214",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C28",
+     "id": "O-plan-1176-728",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C30",
+     "id": "O-plan-65-695",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C25",
+     "id": "O-plan-466-1482",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C07",
+     "id": "O-plan-300-1004",
+     "kind": "ontology",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C22",
+     "id": "R-supply-10-634",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C18",
+     "id": "R-supply-7-2842",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C17",
+     "id": "R-supply-15-144",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C15",
+     "id": "R-supply-13-760",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C04",
+     "id": "R-supply-2-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C16",
+     "id": "R-supply-10-2968",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C05",
+     "id": "R-supply-13-1770",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C01",
+     "id": "R-supply-1-1122",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C02",
+     "id": "R-corrected-18-2664",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C27",
+     "id": "R-corrected-18-1128",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C14",
+     "id": "R-corrected-18-290",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C11",
+     "id": "R-corrected-18-602",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C09",
+     "id": "R-corrected-18-1696",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C24",
+     "id": "R-corrected-18-1888",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C20",
+     "id": "R-priority",
+     "kind": "retrieval",
+     "status": "correct"
+    },
+    {
+     "checkpoint": "C32",
+     "id": "R-quotes",
+     "kind": "retrieval",
+     "status": "correct"
+    }
+   ],
+   "decision": {
+    "supply": {
+     "cut_cells_ok": 36,
+     "cut_cells": 36,
+     "cut_cells_not_ok": {},
+     "correction_confirmed": 2,
+     "correction_cells": 2,
+     "beyond_supply_units": {},
+     "families_with_expired_quotes": [
+      "SENSOR"
+     ],
+     "units_above_arrivals": 0,
+     "arriving_units_allocated_pct": 96.8,
+     "unknown_hubs": []
+    },
+    "priority": {
+     "amendments_change_need": true,
+     "p1_fill_pct": 100.0,
+     "p1_short_units": 0,
+     "tier_only_p1_fill_pct": 100.0,
+     "tier_only_p1_short_units": 0
+    }
+   },
+   "timings": {
+    "source": "outputs/timings.jsonl",
+    "scripts": {
+     "scripts/q1_inputs.py": {
+      "seconds": 9.98,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q2_current_plan.py": {
+      "seconds": 6.171,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q3_exposure.py": {
+      "seconds": 13.488,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4_forecast.py": {
+      "seconds": 33.423,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q4_allocate.py": {
+      "seconds": 1.607,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q5_scenarios.py": {
+      "seconds": 3.145,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/q6_package.py": {
+      "seconds": 0.43,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     },
+     "scripts/checkpoints_answer.py": {
+      "seconds": 0.364,
+      "exit": 0,
+      "runs": 1,
+      "gpu_libraries": [],
+      "hosted_seconds": 0,
+      "remote_hosts": []
+     }
+    },
+    "seconds": 68.608,
+    "gpu_seconds": 0.0,
+    "hosted_seconds": 0.0
+   },
+   "switched_off_but_used": [],
+   "efficiency": {
+    "analysis": {
+     "turns": 1,
+     "wall_clock_s": 1073.273,
+     "assistant_messages": 58,
+     "tool_calls": 65,
+     "tool_errors": 1,
+     "tool_s": 360.83,
+     "cost_usd": 2.168,
+     "retries": 7,
+     "rate_limited": 7,
+     "retry_wait_s": 24.0,
+     "tokens": {
+      "input": 104,
+      "output": 71034,
+      "cacheRead": 5173698,
+      "cacheWrite": 171605,
+      "total": 5416441
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-python-only-3-turn1.jsonl",
+       "wall_clock_s": 1073.273,
+       "tool_calls": 65,
+       "tokens": 5416441
+      }
+     ]
+    },
+    "total": {
+     "turns": 2,
+     "wall_clock_s": 1096.482,
+     "assistant_messages": 62,
+     "tool_calls": 69,
+     "tool_errors": 1,
+     "tool_s": 361.328,
+     "cost_usd": 2.326,
+     "retries": 7,
+     "rate_limited": 7,
+     "retry_wait_s": 24.0,
+     "tokens": {
+      "input": 114,
+      "output": 73940,
+      "cacheRead": 5873520,
+      "cacheWrite": 179084,
+      "total": 6126658
+     },
+     "per_turn": [
+      {
+       "file": "sc-23-python-only-3-turn1.jsonl",
+       "wall_clock_s": 1073.273,
+       "tool_calls": 65,
+       "tokens": 5416441
+      },
+      {
+       "file": "sc-23-python-only-3-turn2.jsonl",
+       "wall_clock_s": 23.209,
+       "tool_calls": 4,
+       "tokens": 710217
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
