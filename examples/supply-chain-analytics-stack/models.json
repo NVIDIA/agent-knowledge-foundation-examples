@@ -1,41 +1,51 @@
 {
-  "note": "Models this example was run with, reached at the endpoint below. Change them freely; record what ran.",
-  "endpoint": "https://inference-api.nvidia.com/v1",
-  "chat": {
-    "model": "azure/anthropic/claude-opus-5-5",
-    "route": "/chat/completions",
-    "uses": "the agent; Auto-Ontology reasoning (optional layer)"
+ "note": "NVIDIA models this example calls, on build.nvidia.com with one NVIDIA_API_KEY. The agent is your harness's own model. Record what ran.",
+ "embed": {
+  "model": "nvidia/nemotron-3.5-embed-1b",
+  "endpoint": "https://integrate.api.nvidia.com/v1/embeddings",
+  "request": {
+   "model": "...",
+   "input": [
+    "..."
+   ],
+   "input_type": "query | passage"
   },
-  "embed": {
-    "model": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4",
-    "route": "/embeddings",
-    "dimensions": 2048,
-    "usage": "On inference-api, prefix texts with \"query: \" / \"passage: \": it ignores input_type for this model. build.nvidia.com honors (and requires) input_type instead."
-  },
-  "rerank": {
-    "model": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
-    "route": "/rerank",
-    "request": {
-      "model": "...",
-      "query": "...",
-      "documents": [
-        "..."
-      ]
+  "dimensions": 2048
+ },
+ "rerank": {
+  "model": "nvidia/nemotron-3.5-rerank-8b",
+  "endpoint": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+  "request": {
+   "model": "...",
+   "query": {
+    "text": "..."
+   },
+   "passages": [
+    {
+     "text": "..."
     }
+   ]
   },
-  "parse": {
-    "model": "nvidia/nvidia/nemotron-3.5-parse",
-    "route": "/chat/completions",
-    "usage": "Call through the NeMo Retriever SDK (nemotron_parse_pages); it sends the task prompt the model needs."
-  },
-  "auto_ontology_env": {
-    "DEFAULT_MODELS_MODEL": "aws/anthropic/bedrock-claude-opus-5-5",
-    "REASONING_MODEL": "aws/anthropic/bedrock-claude-opus-5-5",
-    "NON_REASONING_MODEL": "aws/anthropic/bedrock-claude-opus-5-5",
-    "EMBED_ENDPOINT": "https://inference-api.nvidia.com/v1",
-    "EMBED_MODEL": "nvidia/nvidia/llama-nemotron-embed-vl-1b-v2",
-    "RERANK_ENDPOINT": "https://inference-api.nvidia.com/v1/rerank",
-    "RERANK_MODEL": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16",
-    "_note": "Optional layer; Auto-Ontology uses chat + embed only. Old embed recommended for catalogs; see evals/supply-chain-analytics-stack/docs/model-notes.md."
-  }
+  "response": "rankings: [{index, logit}], best first"
+ },
+ "parse": {
+  "model": "nvidia/nemotron-parse",
+  "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "request": "one user message with the page as an image_url data URL, and tools [{type: function, function: {name: markdown_bbox}}]",
+  "response": "choices[0].message.tool_calls[0].function.arguments: JSON list of pages, each a list of {bbox, type, text}",
+  "note": "Nemotron 3.5 parse is not hosted on build.nvidia.com yet (HTTP 404, 2026-11-14); this is the hosted parse model."
+ },
+ "kumo": {
+  "model": "nvidia/kumo-relational",
+  "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational",
+  "client": "kumo-relational-client[relational] 1.0.2 through the kumo-prediction skill's route adapter"
+ },
+ "alternative_endpoint": {
+  "note": "NVIDIA's internal inference endpoint serves all three Nemotron 3.5 models; the retrieval study used it.",
+  "endpoint": "https://inference-api.nvidia.com/v1",
+  "key": "NVIDIA_INFERENCE_API_KEY",
+  "embed": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 (POST /embeddings; prefix texts with 'query: ' or 'passage: ', input_type is ignored)",
+  "rerank": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 (POST /rerank with {model, query, documents: [str]})",
+  "parse": "nvidia/nvidia/nemotron-3.5-parse (POST /chat/completions: a text part '</s><s><predict_bbox><predict_classes><output_markdown><predict_no_text_in_pic>' then the image, repetition_penalty 1.1, max_tokens 8192; tagged markdown in content)"
+ }
 }

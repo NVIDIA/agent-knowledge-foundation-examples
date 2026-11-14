@@ -7,7 +7,7 @@ Answer the six questions below in order; each answer carries its evidence into t
 methods and write short scripts in `scripts/` (outputs in `outputs/`). Run each one with
 `python3.12 timed.py scripts/<name>.py`, which appends its wall-clock time to `outputs/timings.jsonl` (on a GPU:
 `$GPU_PYTHON -m cudf.pandas timed.py scripts/<name>.py`; copy the lines from a remote `outputs/timings.jsonl` into yours).
-Read `RUNTIMES.md` for what is available and `skills/` for guidance. Write `answers/q1.md` … `answers/q6.md`, and
+Read `RUNTIMES.md` for what is available and the skills in `.agents/skills/` for guidance. Write `answers/q1.md` … `answers/q6.md`, and
 `answers/q6.json` as
 `{"status": "PROPOSED_FOR_REVIEW", "allocation_file": "outputs/...", "by_hub_family": {hub: {family: units}}, "pending_confirmations": [..]}`,
 where the allocation file is a CSV of the units that arrive, one row per site and item, with columns `site_id`, `item_id`, `units`.

@@ -44,9 +44,11 @@ def test_runtimes_template_survives_deleting_optional_lines():
     cpu = next(b for b in bullets if b.startswith('**Python (always):**'))
     assert 'CPU control' in cpu and 'LP/MILP arrays' in cpu  # CPU guidance must not live in the optional GPU bullet
     assert any(b.startswith('**GPU (optional):**') for b in bullets)
-    onto = next(b for b in bullets if b.startswith('**Auto-Ontology (optional):**'))
-    for name in ('get_connectors', 'stream_agent_response', 'TextToSQLPayload', 'get_data_objects_retriever'):
-        assert f'import {name}' in onto or f', {name}' in onto  # complete snippet: no need to search the install
+    onto = next(b for b in bullets if b.startswith('**Auto Ontology (optional):**'))
+    assert 'AUTO_ONTOLOGY_API_URL' in onto and 'nvidia-ontology-query' in onto  # a deployment, asked as its skill says
+    models = next(b for b in bullets if b.startswith('**NVIDIA models**'))
+    assert all(f'- {m}' in models for m in ('Parse', 'Embed', 'Rerank')) and 'NVIDIA_API_KEY' in models
+    assert 'RETRIEVER_PYTHON' not in text and 'skills/loaded-skills' not in text
 
 
 def test_recorded_runs_rescore_offline(tmp_path):
@@ -485,7 +487,9 @@ def test_study_runner_arms_switch_runtimes_keys_and_network(tmp_path):
     on = (rs.tool_shell(tmp_path, 'embed,rerank') / 'tool-shell').read_text()
     assert '-u NV_INFERENCE_HUB_API_KEY' in off and '-u NV_INFERENCE_HUB_API_KEY' in on  # the harness key never reaches tools
     assert '-u NVIDIA_INFERENCE_API_KEY' in off and '-u NVIDIA_INFERENCE_API_KEY' not in on
-    assert ('sandbox-exec' in off or 'unshare' in off) and 'sandbox-exec' not in on and 'unshare' not in on
+    assert ('deny network-outbound' in off or 'unshare' in off) and 'deny network-outbound' not in on and 'unshare' not in on
+    if 'sandbox-exec' in on:  # macOS: no arm may read the study's data and truth or the repository's evals/
+        assert all(f'(deny file-read* (subpath "{(ROOT / "evals").resolve()}"))' in shell for shell in (off, on))
     assert set(json.loads(tmp_path.joinpath('.pi-python-only/settings.json').read_text())) >= {'shellPath'}
     for name in json.loads((ROOT / 'evals/studies/supply-chain-retrieval.json').read_text())['arms']:
         assert name in rs.ARMS

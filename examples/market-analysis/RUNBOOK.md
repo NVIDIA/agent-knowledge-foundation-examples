@@ -122,7 +122,7 @@ libraries, and whether this machine could use the GPU.
 
 ## Supporting skills
 
-Skills are snapshots in `skills/` (`prepare_run.py` copies them; `skills/loaded-skills.json` maps each guidance file to
-its skill): `analytics-problem-discovery` for framing, `cudf-data-preparation`, `cuml-machine-learning` and
-`cugraph-graph-analysis` for Questions 1 to 4, and `kumo-prediction` for Question 5. No package installs or provisioning
+Skills are in `.agents/skills/` (`prepare_run.py` installs them): `nvidia-ontology-query` for Question 1,
+`accelerated-computing-cudf`, `cuml` and `cugraph-graph-analysis` for Questions 2 to 4, and `kumo-prediction` for
+Question 5. No package installs or provisioning
 without permission. Record the library, model or service that actually produced each number in the run outputs.

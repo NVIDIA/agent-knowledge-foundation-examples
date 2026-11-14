@@ -14,36 +14,36 @@ Each example switches a component (retrieval, Auto Ontology, GPU) off and on bet
 demo and the eval. Data is synthetic; the rule and policy texts are public domain. Results are proposals for human
 review: no approvals, bookings, releases or findings of fraud.
 
-## Results so far, and what still needs to run
+## Value shown so far
 
-Each row is one comparison: the component off against on, same model and data. *n* counts scored units (question ×
-seed, or task runs). *Shown* means the difference is clear at that *n*; *suggestive* means right direction, too few
-units; *not shown* means no clear difference; *worse* means a clear difference the wrong way. The plan for running what's missing, at a scale where each
-component should matter, is in [evals/PLAN.md](evals/PLAN.md).
+What each component adds, measured as the component off against on with the same model and data. **Accuracy**: right
+answers and sound decisions. **Efficiency**: the agent's time, tokens and cost to get there. **Performance**: how fast
+the analysis runs. Status: **shown**, **suggestive** (right direction, too few runs), **not shown** (no clear
+difference), **worse**, or **not run yet**. Details, sample sizes and evidence: [evals/RESULTS.md](evals/RESULTS.md);
+the plan for what's missing: [evals/PLAN.md](evals/PLAN.md).
 
-| Component | Example: what ran | Result | n | Status | Still to run |
-| --- | --- | --- | --- | --- | --- |
-| Retrieval: accuracy | Supply chain: controlled QA, 1,212 documents, 3 seeds | No documents 0/21 · BM25 18/21 · Nemotron 21/21 (only Nemotron finds the priority-customer amendments) | 21 | Shown vs none; vs BM25 on one question type | – |
-| | Supply chain: [agent study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/), large preset (8,012 documents), 5 seeds × 3 repeats | Python only 0.96 · + Nemotron 0.94 (−0.025, CI −0.05 to 0); every q6 decision sound in both arms; the only misses are one question both arms read narrowly | 80 | Not shown: the interval rules out a gain here | Notices only as images (`--render-scans`); questions phrased away from the documents |
-| | Market: controlled QA, 1,608 SEC rule documents | No documents 9/11 · BM25 11/11 · Nemotron 11/11 | 11 | Suggestive vs none; BM25 = Nemotron | Paraphrased questions; agent pairs |
-| | Provider billing: agents, 4 policy sections | No documents 0.62 · BM25 1.00 · Nemotron 1.00 | 8 | Suggestive vs none; BM25 = Nemotron | A full 42 CFR corpus; more repeats |
-| Retrieval: efficiency | Supply chain: [agent study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/) | Wall clock 15.4 vs 21.1 min per run (ratio 1.32, CI 1.10 to 1.67); tokens 4.7M vs 4.3M (not shown); cost $2.25 vs $2.24 | 15 runs per arm | Worse: retrieval is slower | As above |
-| Ontology: accuracy | Supply chain: controlled QA, opaque codes, 3 seeds | Value profile 28/30 · definitions as text 29/29 · Auto Ontology 30/30 (+0.07, CI 0 to 0.17) | 30 | Not shown | [supply-chain-ontology](evals/studies/supply-chain-ontology.json): 80 rule-dependent units (needs Auto Ontology) |
-| | Supply chain: Auto Ontology vs schema-only SQL, 9 questions × 3 | 25/27 vs 21/27 (schema-only misses the spare-parts rule); 17/27 vs 19/27 without retries (provider stops) | 27 | Suggestive | Rule-dependent questions at scale |
-| | Market: 7 definition-dependent questions | Schema + value profile 1/7 · definitions as text 7/7 (+0.86, CI 0.57 to 1.00; written for these questions) · Auto Ontology compiled 1/7, with definitions 3/7 (no SQL in 7/21 runs) | 7 | Definitions shown; Auto Ontology not | Auto Ontology with definitions loaded, repeated |
-| | Provider billing: agents, 3 questions | Schema-only 6/6 · Auto Ontology 4/6 plus one blocked run | 6 | Not shown (worse) | Definitions loaded; more questions |
-| Ontology: efficiency | Market, provider billing | Auto Ontology 32–553 s per question; one run hung for an hour | – | Negative today | Latency, SQL attempts, turns, tokens |
-| GPU: runtime | Market: fixed workload, H100 | 36 issuers 0.1–0.4× · 10k issuers 1.4–9.6× · 50k issuers 5.9–13.5×; results agree | 5 repeats | Shown at scale | [market-gpu-runtime](evals/studies/market-gpu-runtime.json): 3 datasets × 5 repeats (needs a GPU host) |
-| | Provider billing: fixed workload, H100 | 1k providers 0.5–0.8× · 10k 1.5–1.7× · 100k 1.8–4.1×; results agree | 1 per size | Shown at scale | [provider-billing-gpu-runtime](evals/studies/provider-billing-gpu-runtime.json): 1M providers, 5 runs (needs a GPU host) |
-| | Supply chain | Never on a GPU; cuOpt never called. [CPU sizing at the large preset](evals/supply-chain-analytics-stack/evidence/gpu-benchmark-cpu-sizing-large.json) (laptop): a warm pass takes ~10.6 s (forecast over 300k series 8.6 s; allocation LP with 134k variables 1.8 s) | – | Not run | [supply-chain-gpu-runtime](evals/studies/supply-chain-gpu-runtime.json): benchmark built, CPU side validated (needs a GPU host); cuOpt not built |
-| GPU: decisions | All | Not measured | – | Not run | Decision quality within a fixed planning window |
-| Kumo | Market, provider billing | Runs live; provider billing ranks the ring first, as does the rule baseline (11 findings) | 11–12 labels | Not shown | Backtests with hundreds of labels |
+| Component | Value | Supply-chain allocation | Market analysis | Provider billing integrity |
+| --- | --- | --- | --- | --- |
+| **Nemotron retrieval** (embed, parse, rerank) | Accuracy | **Shown** without documents: 0/21 → 21/21. **Not shown** for a coding agent that searches 8,012 documents itself: 0.96 vs 0.94 ([study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/)) | **Suggestive**: 9/11 → 11/11 | **Suggestive**: 0.62 → 1.00 |
+| | Efficiency | **Worse**: 32% slower, same tokens and cost ([study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/)) | Not run yet | Not run yet |
+| | Performance | Not run yet | Not run yet | Not run yet |
+| **Auto Ontology** | Accuracy | **Not shown** in controlled questions (+0.07); **suggestive** against schema-only SQL (25/27 vs 21/27) | Definitions **shown** (1/7 → 7/7 as text); Auto Ontology **not shown** (1/7; 3/7 with definitions) | **Worse**: 4/6 vs 6/6 for schema-only SQL |
+| | Efficiency | Not run yet | Not proven: 32–553 s per question | Not proven: one run hung for an hour |
+| | Performance | Not run yet | Not run yet | Not run yet |
+| **Kumo** | Accuracy | Not run yet | Not proven: runs live, 12 issuers | Not proven: ranks the ring first, as does the rule baseline (11 labels) |
+| | Efficiency | Not run yet | Not run yet | Not run yet |
+| | Performance | Not run yet | Not proven: about 4 s per call | Not proven: about 2 s per call |
+| **CUDA-X** (cuDF, cuML, cuGraph, cuOpt) | Accuracy (same results on GPU) | Not run yet | **Shown**: results agree at every scale | **Shown**: scores and clusters match |
+| | Efficiency (decisions within a time budget) | Not run yet | Not run yet | Not run yet |
+| | Performance | Not run yet (CPU pass at the large preset: ~10.6 s) | **Shown**: 5.9–13.5× at 50k issuers; slower at 36 | **Shown**: 1.8–4.1× at 100k providers; slower at 1k |
 
 ## Run an example
 
 Start with the example's README: it has the quickstart, the prompt and the runtimes it can use. Python 3.12 runs
 every example on CPU; an NVIDIA API key adds Kumo and Nemotron, an Auto Ontology deployment adds the ontology, and a
-GPU with RAPIDS and cuOpt adds the accelerated paths. Never give the agent `evals/`: it holds the reference answers.
+GPU with RAPIDS and cuOpt adds the accelerated paths. Install the agent skills where your harness finds them:
+`python3 scripts/install_skills.py --global`, or into a run with `python3 scripts/install_skills.py RUN/.agents/skills`
+(each example's quickstart does this). Never give the agent `evals/`: it holds the reference answers.
 
 ## Layout
 
@@ -51,8 +51,7 @@ GPU with RAPIDS and cuOpt adds the accelerated paths. Never give the agent `eval
 | --- | --- |
 | `examples/<name>/` | What the agent sees: prompt, data or data generator, runtimes, utilities |
 | `evals/<name>/` | Scoring, reference answers, studies and recorded runs; kept away from the agent |
-| `skills/`, `scripts/analytics_skill_*.py` | NVIDIA library skills and the snapshot tool that copies the selected ones into a run |
-| `scripts/run_kumo_relbench.py` | The hosted-Kumo route adapter the supply-chain example uses |
+| `.agents/skills/`, `skills.lock.json`, `scripts/install_skills.py` | Agent skills from the libraries' own repositories (cuDF, cuML, cuOpt, Auto Ontology; Kumo and cuGraph maintained here), where harnesses find them; `install_skills.py RUN/.agents/skills` or `--global` installs them, `--refresh` updates them from each library's main |
 | `evals/studies/`, `evals/shared/` | Study specs written before the runs, and the shared tools: `uplift_stats.py` (verdicts), `trace_metrics.py` (efficiency), `benchmark_rows.py` |
 | `tests/` | Offline tests for all three examples: `pip install -r requirements-dev.txt && python3.12 -m pytest tests` |
 

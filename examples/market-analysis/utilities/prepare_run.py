@@ -4,9 +4,9 @@
   python3.12 examples/market-analysis/utilities/prepare_run.py RUN_DIR [--scale N] [--documents rules|corpus]
       [--retrieval nemotron|bm25|none] [--ontology on|definitions|off] [--gpu auto|off] [--kumo on|off] [--corpus-from DIR]
 
-Copies what the agent may see (RUNBOOK.md, RUNTIMES.md, scenario.json, models.json, data/, utilities/), snapshots the
-skills into RUN_DIR/skills with the repository's verified loader (so the agent needs no access to the repository, which
-holds the eval kit's answers), and writes RUN_DIR/settings.json, which the agent, the utilities and the eval kit read.
+Copies what the agent may see (RUNBOOK.md, RUNTIMES.md, scenario.json, models.json, data/, utilities/), installs the
+skills into RUN_DIR/.agents/skills, where the agent's harness finds them (so the agent needs no access to the repository,
+which holds the eval kit's answers), and writes RUN_DIR/settings.json, which the agent, the utilities and the eval kit read.
 Defaults are the demo: the example's 36 issuers, three rule texts, Nemotron retrieval, Auto Ontology on, GPU when usable.
 Two runs that differ in one switch measure what that component adds: `evaluate_run.py RUN_ON OUT --baseline RUN_OFF`.
 
@@ -27,10 +27,6 @@ from pathlib import Path
 
 EXAMPLE = Path(__file__).resolve().parents[1]
 REPO = EXAMPLE.parents[1]
-# nvidia-ontology-query is left out: its active copy in this repository differs from its source pin, so the verified loader
-# refuses it. RUNTIMES.md gives the Auto Ontology call Question 1 needs.
-SKILLS = ('/analytics-problem-discovery /cudf-data-preparation /cuml-machine-learning /cugraph-graph-analysis '
-          '/kumo-prediction')
 
 
 def main():
@@ -43,7 +39,7 @@ def main():
     ap.add_argument('--gpu', choices=['auto', 'off'], default='auto')
     ap.add_argument('--kumo', choices=['on', 'off'], default='on')
     ap.add_argument('--corpus-from', type=Path, help='an existing build_corpus.py output to copy instead of fetching')
-    ap.add_argument('--no-skills', action='store_true', help='skip the skills snapshot (outside this repository)')
+    ap.add_argument('--no-skills', action='store_true', help='do not install the skills (e.g. already installed globally)')
     a = ap.parse_args()
     if a.scale and a.ontology != 'off':
         ap.error('--scale needs --ontology off, unless Auto Ontology has ingested the scaled database (then pass --ontology on knowingly)')
@@ -65,10 +61,9 @@ def main():
             subprocess.run([sys.executable, str(EXAMPLE / 'utilities' / 'build_corpus.py'), str(run / 'data' / 'corpus')], check=True)
     skills = None
     if not a.no_skills:
-        sys.path.insert(0, str(REPO / 'scripts'))
-        import analytics_skill_calls
-        analytics_skill_calls.snapshot(f'Market analysis questions. {SKILLS}', run / 'skills')
-        skills = 'skills/'
+        subprocess.run([sys.executable, str(REPO / 'scripts' / 'install_skills.py'), str(run / '.agents' / 'skills')],
+                       check=True, capture_output=True)
+        skills = '.agents/skills/'
     settings = {'scale': a.scale or 36, 'documents': a.documents, 'retrieval': a.retrieval, 'ontology': a.ontology,
                 'gpu': a.gpu, 'kumo': a.kumo, 'skills': skills}
     (run / 'settings.json').write_text(json.dumps(settings, indent=2) + '\n')

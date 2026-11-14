@@ -11,7 +11,7 @@ flowchart LR
     S["scenario.json<br/>stock · orders · supply cases · supplier notes"] --> A
     A --> Q1["1 What do we have?"] --> Q2["2 What does today's plan do?"] --> Q3["3 Who falls short, why?"]
     Q3 --> Q4["4 Demand → allocation"] --> Q5["5 Worse / expedite?"] --> Q6["6 Proposal for review"]
-    A -. uses .-> T["cuDF · cuGraph · cuML · cuOpt<br/>(CPU analogs without a GPU)<br/>Kumo · Nemotron parse/embed/rerank<br/>Auto-Ontology"]
+    A -. uses .-> T["cuDF · cuGraph · cuML · cuOpt<br/>(CPU analogs without a GPU)<br/>Kumo · Nemotron parse/embed/rerank<br/>Auto Ontology"]
 ```
 
 ## Reference approach (for feedback)
@@ -34,13 +34,10 @@ flowchart LR
 cd examples/supply-chain-analytics-stack
 python3.12 -m venv .venv && . .venv/bin/activate   # or use any Python 3.12 env with these packages
 pip install pandas networkx scikit-learn scipy     # CPU analogs
-cp .env.example .env            # fill in the key and any optional runtimes
+cp .env.example .env            # fill in NVIDIA_API_KEY and any optional runtimes
 set -a; . ./.env; set +a
 mkdir -p runs/demo && cp scenario.json PROMPT.md RUNTIMES.md models.json runs/demo/
-python3.12 -c "import sys; sys.path.insert(0, '../../scripts'); import analytics_skill_calls as s, pathlib; \
-s.snapshot('Supply-chain decision analysis. /analytics-problem-discovery /cudf-data-preparation /cugraph-graph-analysis \
-/kumo-prediction /cuml-machine-learning /cuopt-numerical-optimization-formulation /cuopt-numerical-optimization-api', \
-pathlib.Path('runs/demo/skills'))"
+python3.12 ../../scripts/install_skills.py runs/demo/.agents/skills   # the library skills, where your harness finds them
 ```
 
 Edit `runs/demo/RUNTIMES.md` to keep only the runtimes you have. Then start your agent in
@@ -81,7 +78,7 @@ tie-break as a policy needing approval. Forecasts (3 points per site) stay advis
 **Q6, proposal:** `PROPOSED_FOR_REVIEW`, carrying forward the shortfall contingency (3/5/0) and the
 expedite option (gap 5 → 1 for a hypothetical USD 40). Pending confirmations include supplier
 quantity and receipt date, the tie-break policy, west accepting 7 of 8, and order-book completeness.
-A backend table states what ran where: Auto-Ontology cross-check, Nemotron rerank, CPU controls.
+A backend table states what ran where: Auto Ontology cross-check, Nemotron rerank, CPU controls.
 
 ## What lights up
 
@@ -91,17 +88,17 @@ Only the first row is required. Each extra runtime you list in `RUNTIMES.md` add
 | --- | --- |
 | Agent (any chat model) + Python 3.12 | All six answers with CPU analogs (pandas, NetworkX, scikit-learn, SciPy HiGHS), written to run unchanged on GPU |
 | `GPU_PYTHON` | The same scripts on GPU: `cudf.pandas`, nx-cugraph, `cuml.accel`, cuOpt on the saved LP/MILP arrays |
-| `KUMO_PYTHON` + `NV_DEV_KEY` | Hosted Kumo relational forecasts next to simple baselines |
-| `NVIDIA_INFERENCE_API_KEY` | Nemotron embed and rerank for supplier notes (plain HTTP) |
-| `RETRIEVER_PYTHON` + document images | Nemotron parse of supplier documents (put images, e.g. renders of the notes, in `runs/demo/documents/`) |
-| `AUTO_ONTOLOGY_DIR` | Governed definitions and native text-to-SQL over the scenario ([build the catalog](../../evals/supply-chain-analytics-stack/ontology/README.md)) |
+| `NVIDIA_API_KEY` + `kumo-relational-client` | Hosted Kumo relational forecasts next to simple baselines |
+| `NVIDIA_API_KEY` | Nemotron 3.5 embed and rerank for supplier notes, called directly over HTTP |
+| `NVIDIA_API_KEY` + document images | Nemotron parse of supplier documents, called directly (put images, e.g. renders of the notes, in `runs/demo/documents/`) |
+| `AUTO_ONTOLOGY_API_URL` + `AUTO_ONTOLOGY_API_TOKEN` | Governed definitions and text-to-SQL from an Auto Ontology deployment |
 
 ## Demo and eval mode
 
 The same prompts serve both. A **demo** is one run with every runtime you have. **Eval mode** runs the same
 prompt more than once, switching one runtime off and on between runs, and scores every run the same way.
 **Off means absent:** delete the runtime's line in `RUNTIMES.md` *and* remove its key, path or host from the agent's
-environment (e.g. `env -u NVIDIA_INFERENCE_API_KEY -u NVIDIA_INFERENCE_ENDPOINT pi ...`). A deleted line alone is an
+environment (e.g. `env -u NVIDIA_API_KEY pi ...`). A deleted line alone is an
 instruction; the agent could still find the key and call the service. If the harness's own model key also serves
 NVIDIA models (the same inference endpoint) and sits in a file the agent can read, run the harness in a sandbox or
 with another provider; `score_run.py` flags any NVIDIA endpoint a timed script called while retrieval was off.
@@ -119,7 +116,8 @@ priority customers, valid quotes) are only in documents.
 
 ```bash
 python3.12 generate_data.py --preset medium --codes opaque --out runs/ent
-mkdir -p runs/ent-a && cp -R runs/ent/data PROMPT-enterprise.md RUNTIMES.md models.json timed.py runs/ent-a/   # plus skills/ as above
+mkdir -p runs/ent-a && cp -R runs/ent/data PROMPT-enterprise.md RUNTIMES.md models.json timed.py runs/ent-a/
+python3.12 ../../scripts/install_skills.py runs/ent-a/.agents/skills
 # turn 1, in runs/ent-a: "Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
 chmod a-w runs/ent-a/answers/q* && cp runs/ent/checkpoints.json PROMPT-checkpoints.md runs/ent-a/
 # turn 2, same session (Pi: --continue): "Read PROMPT-checkpoints.md and complete the task."
@@ -129,14 +127,14 @@ Each run is two turns. **Turn 1** is the analysis: `runs/ent/data/` and the six 
 **Turn 2** comes after `q6` is written and frozen: `checkpoints.json` asks short factual questions the analysis had to
 settle (usable stock, firm demand, the current plan, supply after the supplier notices, priority customers, valid
 quotes). Asked earlier, they would tell the agent exactly what to look up. `timed.py` runs each script and writes its time
-to `outputs/timings.jsonl`. `runs/ent/ontology/` holds inputs for an Auto-Ontology catalog, and `runs/ent/truth/`
+to `outputs/timings.jsonl`. `runs/ent/ontology/` holds inputs for an Auto Ontology catalog, and `runs/ent/truth/`
 holds the evaluator's answers: never copy it into a run. `--render-scans` keeps supplier notices only as images, for
 parse.
 
 | Benefit | Switch: `RUNTIMES.md` line, and what to remove when off | Without it | What to compare |
 | --- | --- | --- | --- |
-| Retrieval | the Embed and Rerank lines; `NVIDIA_INFERENCE_API_KEY` | the agent searches the documents itself | retrieval checkpoints, q6 decision checks |
-| Ontology | the Auto-Ontology line, with a catalog built from `runs/ent/ontology/` (database `warehouse`); `AUTO_ONTOLOGY_DIR` | definitions only in the SOP among the documents | ontology checkpoints, q6 decision checks |
+| Retrieval | the Embed and Rerank lines; `NVIDIA_API_KEY` | the agent searches the documents itself | retrieval checkpoints, q6 decision checks |
+| Ontology | the Auto Ontology line, with a deployment that ingested the run's `data/warehouse.sqlite` (database `warehouse`); `AUTO_ONTOLOGY_API_URL`, `AUTO_ONTOLOGY_API_TOKEN` | definitions only in the SOP among the documents | ontology checkpoints, q6 decision checks |
 | GPU | the GPU line (use `--preset large`); `GPU_PYTHON`, `GPU_HOST` | CPU controls | seconds per script |
 
 Score the runs with
@@ -159,7 +157,7 @@ larger `scenario.json` for `PROMPT.md`. For production-scale GPU receipts, see
 Full runs with independent checks and a separate model judge (synthetic data; proposals only):
 [run 1](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-1/) (hosted Kumo and Retriever),
 [run 2](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-2-cpu-analogs/) (CPU analogs ready for GPU rerun),
-[run 3](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-3-full-stack/) (Nemotron parse, Auto-Ontology, Kumo),
+[run 3](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-3-full-stack/) (Nemotron parse, Auto Ontology, Kumo),
 [runs 4–5](../../evals/supply-chain-analytics-stack/evidence/prompt-first-run-5-quickstart/) (this quickstart, as written).
 
 ## Files

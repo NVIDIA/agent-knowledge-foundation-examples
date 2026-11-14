@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'shared'))
 from trace_metrics import metrics as trace_metrics  # noqa: E402
 
 RUNTIMES = {'gpu': r'\*\*GPU', 'parse': r'^\s*- Parse', 'embed': r'^\s*- Embed', 'rerank': r'^\s*- Rerank',
-            'kumo': r'\*\*Kumo', 'auto_ontology': r'\*\*Auto-Ontology'}
+            'kumo': r'\*\*Kumo', 'auto_ontology': r'\*\*Auto[- ]Ontology'}
 GPU_LIBRARIES = {'cudf', 'cudf.pandas', 'cuml', 'cuml.accel', 'cugraph', 'nx_cugraph', 'cuopt'}
 NVIDIA_HOSTS = re.compile(r'(^|\.)nvidia\.com$')
 

@@ -41,7 +41,7 @@ engine ran it. A component that is unavailable is reported as **blocked** with a
 flowchart LR
     subgraph AGENT["Agent side (what the agent sees)"]
         IN["RUNBOOK · RUNTIMES · settings.json<br/>scenario · data · utilities"] --> AG["Your agent harness + its own model"]
-        SK["skills/ (snapshot)"] --> AG
+        SK[".agents/skills/ (library skills)"] --> AG
         AG --> OUT["answers/q1..q6.json<br/>environment.json · receipts"]
     end
     AG -->|"Q1-Q4, accelerate.py"| TOOLS["Agent's pandas · scikit-learn · NetworkX<br/>RAPIDS on a GPU"]
@@ -71,7 +71,7 @@ the same build.nvidia.com key, reads the narrative and evidence that a script ca
    `AUTO_ONTOLOGY_API_TOKEN` or a file named by `AUTO_ONTOLOGY_TOKEN_FILE`.
 2. **Prepare a run directory**, from the repository root:
    `python3.12 examples/market-analysis/utilities/prepare_run.py /tmp/run`. It copies what the agent may see (no README, no
-   eval kit), snapshots the skills into `/tmp/run/skills`, and writes `settings.json`. The defaults are the demo: the 36
+   eval kit), installs the skills into `/tmp/run/.agents/skills`, and writes `settings.json`. The defaults are the demo: the 36
    issuers, the three rule texts, Nemotron retrieval, Auto Ontology on, the GPU when usable, Kumo on.
 3. **Run the agent** in `/tmp/run` with [RUNBOOK.md](RUNBOOK.md) as its prompt; [RUNTIMES.md](RUNTIMES.md) tells it which
    commands it has. It needs no access to the repository. It writes scripts in `scripts/` and saves `answers/q1.json` to

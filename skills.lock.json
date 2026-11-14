@@ -1,0 +1,87 @@
+{
+ "note": "Written by scripts/install_skills.py --refresh. Library skills are byte-for-byte copies of each repository's skills/<name> at the commit shown.",
+ "skills": [
+  {
+   "name": "accelerated-computing-cudf",
+   "source": "https://github.com/NVIDIA/cudf",
+   "path": "skills/accelerated-computing-cudf",
+   "commit": "26d20b66654c3594c553d99a9efddbfb94c1c7ee"
+  },
+  {
+   "name": "cuml",
+   "source": "https://github.com/NVIDIA/cuml",
+   "path": "skills/cuml",
+   "commit": "8c48fcb8929bb564bd7286c06ec9ba130e821d3c"
+  },
+  {
+   "name": "cuopt-numerical-optimization-formulation",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-numerical-optimization-formulation",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "cuopt-numerical-optimization-api",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-numerical-optimization-api",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "cuopt-user-rules",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-user-rules",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "cuopt-routing-api-python",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-routing-api-python",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "cuopt-server-api-python",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-server-api-python",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "cuopt-multi-objective-exploration",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-multi-objective-exploration",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "cuopt-install",
+   "source": "https://github.com/NVIDIA/cuopt",
+   "path": "skills/cuopt-install",
+   "commit": "d9c73c82fcd58276b8a5842bf227f4548c63aa53"
+  },
+  {
+   "name": "nvidia-ontology-query",
+   "source": "https://github.com/NVIDIA/auto-ontology",
+   "path": "skills/nvidia-ontology-query",
+   "commit": "8ff3060a29bb8cb7c301ecf3945fc0a5fab009eb"
+  },
+  {
+   "name": "nvidia-ontology-setup",
+   "source": "https://github.com/NVIDIA/auto-ontology",
+   "path": "skills/nvidia-ontology-setup",
+   "commit": "8ff3060a29bb8cb7c301ecf3945fc0a5fab009eb"
+  },
+  {
+   "name": "nvidia-ontology-management",
+   "source": "https://github.com/NVIDIA/auto-ontology",
+   "path": "skills/nvidia-ontology-management",
+   "commit": "8ff3060a29bb8cb7c301ecf3945fc0a5fab009eb"
+  },
+  {
+   "name": "kumo-prediction",
+   "source": "this repository",
+   "note": "Kumo (kumo-relational-client) publishes no agent skill yet."
+  },
+  {
+   "name": "cugraph-graph-analysis",
+   "source": "this repository",
+   "note": "rapidsai/cugraph has no skill on main; first proposed in rapidsai/cugraph#5674 (closed)."
+  }
+ ]
+}

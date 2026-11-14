@@ -31,15 +31,13 @@ KIT = ROOT / 'evals/supply-chain-analytics-stack'
 PROVIDER, MODEL = 'nv-inference-hub', 'azure/anthropic/claude-opus-5-5'
 TURN1 = 'Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'
 TURN2 = 'Read PROMPT-checkpoints.md and complete the task.'
-SKILLS = ('Supply-chain decision analysis. /analytics-problem-discovery /cudf-data-preparation /cugraph-graph-analysis '
-          '/kumo-prediction /cuml-machine-learning /cuopt-numerical-optimization-formulation /cuopt-numerical-optimization-api')
-NVIDIA_KEYS = ('NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT', 'NV_DEV_KEY', 'NVIDIA_API_KEY', 'KUMO_RFM_API_KEY',
-               'KUMO_RELATIONAL_NIM_API_KEY', 'GSF_API_TOKEN', 'AUTO_ONTOLOGY_API_TOKEN')
+NVIDIA_KEYS = ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT', 'NV_DEV_KEY', 'KUMO_RFM_API_KEY',
+               'KUMO_RELATIONAL_NIM_API_KEY', 'GSF_API_TOKEN', 'AUTO_ONTOLOGY_API_TOKEN', 'AUTO_ONTOLOGY_API_URL')
 HARNESS_KEY = 'NV_INFERENCE_HUB_API_KEY'  # the model key Pi reads (models.json names it); tools never get it
 # arm -> (RUNTIMES.md bullets kept, NVIDIA sub-bullets kept, tool network, tool variables passed)
 ARMS = {'python-only': (('Python', 'Skills'), (), False, ()),
         'embed,rerank': (('Python', 'NVIDIA models', 'Skills'), ('Embed', 'Rerank'), True,
-                         ('NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT'))}
+                         ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT'))}
 
 
 def runtimes_for(arm):
@@ -53,23 +51,29 @@ def runtimes_for(arm):
             continue
         if name.startswith('NVIDIA models'):
             first, *subs = b.split('\n  - ')
-            b = '\n  - '.join([first] + [s for s in subs if s.split(' ')[0] in sub])
+            b = '\n  - '.join([first] + [s for s in subs if s.split(' ')[0].rstrip(':,') in sub])
         out.append(b)
     return '\n- '.join(out).rstrip() + '\n'
 
 
 def tool_shell(work, arm):
-    """The arm's tool shell: drops the harness key (and NVIDIA keys when they are off), and the network when it is off."""
+    """The arm's tool shell: drops the harness key (and NVIDIA keys when they are off), the network when it is off, and
+    (macOS) reading the study's data and truth or the repository's evals/, so no run can see an answer."""
     _, _, network, passed = ARMS[arm]
     drop = [HARNESS_KEY] + [k for k in NVIDIA_KEYS if k not in passed]
     unset = ' '.join(f'-u {k}' for k in drop)
-    if network:
-        body = f'exec /usr/bin/env {unset} /bin/bash "$@"'
-    elif shutil.which('sandbox-exec'):
-        body = ("exec /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound)"
-                f"(allow network-outbound (remote unix-socket))' /usr/bin/env {unset} /bin/bash \"$@\"")
-    elif shutil.which('unshare'):
+    hidden = [str((work / 'data').resolve()), str((ROOT / 'evals').resolve())]
+    if shutil.which('sandbox-exec'):
+        profile = '(version 1)(allow default)' + ''.join(f'(deny file-read* (subpath "{h}"))' for h in hidden)
+        if not network:
+            profile += '(deny network-outbound)(allow network-outbound (remote unix-socket))'
+        body = f"exec /usr/bin/sandbox-exec -p '{profile}' /usr/bin/env {unset} /bin/bash \"$@\""
+    elif not network and shutil.which('unshare'):
+        print(f'{arm}: unshare blocks the network but not reads of {hidden}; keep WORK outside the repository', file=sys.stderr)
         body = f'exec unshare -rn /usr/bin/env {unset} /bin/bash "$@"'
+    elif network:
+        print(f'{arm}: no sandbox-exec, so reads of {hidden} are not blocked', file=sys.stderr)
+        body = f'exec /usr/bin/env {unset} /bin/bash "$@"'
     else:
         sys.exit(f'{arm}: no way to block the network for its tools (sandbox-exec or unshare); refusing to run')
     path = work / f'.pi-{arm}' / 'tool-shell'
@@ -118,9 +122,8 @@ def prepare(work, out, arm, rep):
     for name in ('PROMPT-enterprise.md', 'models.json', 'timed.py'):
         shutil.copy(EXAMPLE / name, run / name)
     (run / 'RUNTIMES.md').write_text(runtimes_for(arm))
-    sys.path.insert(0, str(ROOT / 'scripts'))
-    import analytics_skill_calls
-    analytics_skill_calls.snapshot(SKILLS, run / 'skills')
+    subprocess.run([sys.executable, str(ROOT / 'scripts/install_skills.py'), str(run / '.agents' / 'skills')],
+                   check=True, capture_output=True)  # the library skills, where the harness finds them
     return run
 
 
@@ -214,9 +217,8 @@ def main():
     for arm in spec['arms']:
         agent_dir = tool_shell(work, arm)
         env = {**base_env, **{k: extra[k] for k in ARMS[arm][3] if k in extra}}
-        missing = [k for k in ARMS[arm][3] if k not in env]
-        if missing:
-            sys.exit(f'{arm}: missing {missing} (use --env-file)')
+        if ARMS[arm][3] and not any(k in env for k in ARMS[arm][3]):
+            sys.exit(f'{arm}: needs one of {list(ARMS[arm][3])} (use --env-file)')
         for seed in seeds:
             for rep in range(1, repeats + 1):
                 jobs.append((prepare(work, outs[seed], arm, rep), outs[seed], arm, agent_dir, env))

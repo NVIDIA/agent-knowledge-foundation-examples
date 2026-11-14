@@ -22,4 +22,5 @@ run directory.
   from `settings.json`). When it is `none`, answer from what you know and say so.
 - **Kumo (Question 5),** when `"kumo"` is `on`: `python3.12 utilities/kumo_predict.py --output receipts/q5-kumo.json`
   (`kumo-relational-client`, `NVIDIA_API_KEY`).
-- **Skills:** verified snapshots in `skills/`; `skills/loaded-skills.json` maps each guidance file to its skill.
+- **Skills:** in `.agents/skills/`, where your harness finds them: the cuDF, cuML and Auto Ontology skills from those
+  libraries' repositories, and `kumo-prediction` and `cugraph-graph-analysis` from this repository.

@@ -150,7 +150,7 @@ def test_prepare_run_copies_only_what_the_agent_may_see(tmp_path):
         'scale': 36, 'retrieval': 'bm25', 'ontology': 'off', 'gpu': 'off', 'kumo': 'off'}
     r = tmp_path / 'run'
     assert json.loads((r / 'settings.json').read_text())['retrieval'] == 'bm25'
-    assert (r / 'RUNBOOK.md').exists() and (r / 'data/daily_prices.csv').exists() and (r / 'skills/loaded-skills.json').exists()
+    assert (r / 'RUNBOOK.md').exists() and (r / 'data/daily_prices.csv').exists() and (r / '.agents/skills/cuml/SKILL.md').exists()
     assert not (r / 'utilities/prepare_run.py').exists() and not list(r.rglob('answer-key.json')) and not list(r.rglob('check_run.py'))
     for sub in ('answers', 'scripts', 'outputs', 'receipts'):
         assert (r / sub).is_dir()

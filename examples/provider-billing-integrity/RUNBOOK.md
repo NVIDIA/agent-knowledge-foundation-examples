@@ -4,6 +4,7 @@ All commands run from this folder; the agent prompt is `PROMPT.md`. Python 3.12 
 
 | Step | Command | Needs |
 |---|---|---|
+| Skills | `python3 ../../scripts/install_skills.py RUN_DIR/.agents/skills` (or `--global`): Kumo, cuDF, cuGraph and Auto Ontology skills for the agent's harness | stdlib, git |
 | Data | `python3 utilities/generate_data.py` (committed output; rerun to audit) | stdlib |
 | Policy text | `python3 utilities/fetch_documents.py` (committed output; rerun to audit) | network |
 | Rule baseline | `python3 utilities/integrity_tool.py scan --top 10` | pandas |
