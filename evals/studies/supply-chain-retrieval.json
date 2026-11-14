@@ -54,5 +54,6 @@
  "units": "16 retrieval checkpoints per seed x 5 seeds = 80 paired units; 65 are needed to show 0.7 -> 0.9",
  "also_report": "q6 decision checks per run; rate-limit retries per arm (trace_metrics.py); switched_off_but_used must be empty",
  "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy.",
- "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/supply-chain-retrieval.json ROWS.jsonl"
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/supply-chain-retrieval.json ROWS.jsonl",
+ "note_2026_11_14": "Run 2026-11-13 used NVIDIA_INFERENCE_* (the internal endpoint). The example now calls build.nvidia.com with NVIDIA_API_KEY; a rerun passes that key to the retrieval arm (run_study.py accepts either)."
 }
