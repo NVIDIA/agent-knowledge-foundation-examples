@@ -39,6 +39,10 @@ the plan for what's missing: [evals/PLAN.md](evals/PLAN.md).
 
 ## Run an example
 
+> **Internal note (remove before this repository is made public):** an Auto Ontology refactor is landing soon that
+> moves its answer flow to ReAct tools. Run the examples' Auto Ontology steps (and the ontology studies) against that
+> version once it lands, and update the `nvidia-ontology-*` skills with `python3 scripts/install_skills.py --refresh`.
+
 Start with the example's README: it has the quickstart, the prompt and the runtimes it can use. Python 3.12 runs
 every example on CPU; an NVIDIA API key adds Kumo and Nemotron, an Auto Ontology deployment adds the ontology, and a
 GPU with RAPIDS and cuOpt adds the accelerated paths. Install the agent skills where your harness finds them:
