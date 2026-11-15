@@ -129,7 +129,8 @@ settle (usable stock, firm demand, the current plan, supply after the supplier n
 quotes). Asked earlier, they would tell the agent exactly what to look up. `timed.py` runs each script and writes its time
 to `outputs/timings.jsonl`. `runs/ent/ontology/` holds inputs for an Auto Ontology catalog, and `runs/ent/truth/`
 holds the evaluator's answers: never copy it into a run. `--render-scans` keeps supplier notices only as images, for
-parse.
+parse. `--codes erp` adds two realistic rules only the definitions explain (vendor consignment stock, internal transfers),
+and `--no-sop` leaves the definitions out of the documents so they live only in the ontology.
 
 | Benefit | Switch: `RUNTIMES.md` line, and what to remove when off | Without it | What to compare |
 | --- | --- | --- | --- |

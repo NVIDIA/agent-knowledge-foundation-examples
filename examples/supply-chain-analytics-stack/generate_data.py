@@ -30,7 +30,7 @@ p.add_argument('--no-sop', action='store_true',
                help='leave the SOP data definitions out of data/docs: they then live only in ontology/ (what Auto Ontology holds)')
 p.add_argument('--checkpoints', choices=['standard', 'study'], default='standard',
                help='study: about twice the checkpoints per seed (16 ontology, 16 retrieval), so an uplift study needs fewer seeds')
-p.add_argument('--codes', choices=['readable', 'opaque'], default='readable',
+p.add_argument('--codes', choices=['readable', 'opaque', 'erp'], default='readable',
                help='opaque: ERP-style codes whose meaning is only in the SOP/ontology (stock types 10-40, order R/P/C, plans REL/WIP/ARC, internal transfers)')
 a = p.parse_args()
 P, rng = PRESETS[a.preset], random.Random(a.seed)
@@ -41,7 +41,8 @@ FAMILIES = ['FRAME', 'HUB', 'SENSOR', 'CABLE', 'PANEL', 'DRIVE', 'CTRL', 'MOUNT'
 CITIES = ['Albany', 'Boise', 'Dayton', 'Fresno', 'Macon', 'Ogden', 'Peoria', 'Reno', 'Salem', 'Tulsa', 'Utica', 'Waco']
 WORDS = ['Apex', 'Birch', 'Cobalt', 'Delta', 'Ember', 'Falcon', 'Granite', 'Harbor', 'Iris', 'Juniper', 'Keystone', 'Lumen']
 d = lambda x: x.isoformat()
-OPAQUE = a.codes == 'opaque'
+OPAQUE = a.codes in ('opaque', 'erp')
+ERP = a.codes == 'erp'  # opaque, plus vendor consignment stock (special stock K) that only the definitions explain
 INV = {'AV': '10', 'QH': '20', 'QT': '30', 'IT': '40'} if OPAQUE else {k: k for k in ('AV', 'QH', 'QT', 'IT')}
 SO = {'F': 'R', 'T': 'P', 'X': 'C'} if OPAQUE else {k: k for k in 'FTX'}
 PL = {'SUPERSEDED': 'ARC', 'APPROVED': 'REL', 'DRAFT': 'WIP'} if OPAQUE else {k: k for k in ('SUPERSEDED', 'APPROVED', 'DRAFT')}
@@ -81,7 +82,12 @@ for (sid, iid) in sorted(stocked):
         if rng.random() < prob:
             ea = rng.randint(0, 120) if stat == 'AV' else rng.randint(5, 60)
             qty, uom = (max(1, ea // it['case_qty']), 'CS') if in_cases else (ea, 'EA')
-            inv.append({'loc_cd': alias[sid - 1]['alias_cd'], 'item_cd': it['item_cd'], 'snap_dt': d(AS_OF), 'inv_stat_cd': INV[stat], 'qty': qty, 'uom_cd': uom})
+            inv.append({'loc_cd': alias[sid - 1]['alias_cd'], 'item_cd': it['item_cd'], 'snap_dt': d(AS_OF), 'inv_stat_cd': INV[stat], 'qty': qty, 'uom_cd': uom}
+                       | ({'spc_stk_cd': ''} if ERP else {}))
+    if ERP and rng.random() < 0.15:  # vendor consignment: on hand in status AV, but the supplier still owns it
+        ea = rng.randint(10, 80)
+        qty, uom = (max(1, ea // it['case_qty']), 'CS') if in_cases else (ea, 'EA')
+        inv.append({'loc_cd': alias[sid - 1]['alias_cd'], 'item_cd': it['item_cd'], 'snap_dt': d(AS_OF), 'inv_stat_cd': INV['AV'], 'qty': qty, 'uom_cd': uom, 'spc_stk_cd': 'K'})
     hist_params[(sid, iid)] = (rng.randint(10, 120), rng.uniform(-0.3, 0.6))
     for wk in range(1, 5):
         fcst.append({'site_id': sid, 'item_id': iid, 'wk_start': d(AS_OF + dt.timedelta(days=7 * wk)), 'qty_fcst': rng.randint(20, 160), 'model_cd': 'BASE'})
@@ -133,6 +139,7 @@ def doc(kind, date, author, title, body, authority, scan=False):
 if not a.no_sop:
   doc('sop', AS_OF - dt.timedelta(days=200), 'Planning Excellence', 'SOP-114 Replenishment data definitions',
     f'Usable stock means on-hand units with inventory status {INV["AV"]} only; status {INV["QH"]} (QA hold), {INV["QT"]} (quarantine) and {INV["IT"]} (in transit) are not usable. '
+    + ('Rows with special stock indicator K are vendor consignment: on hand, but owned by the supplier until consumed; they are not usable stock and must not be allocated. ' if ERP else '') +
     'Some warehouse systems still report quantities in cases; convert to each using the item case quantity. Warehouse location codes (WH-...) map '
     f'to planning sites through the site alias table. Firm demand means sales-order lines on headers with status {SO["F"]}'
     + (' and order type STD (INT orders are internal stock transfers, not demand)' if OPAQUE else '') +
@@ -233,10 +240,11 @@ Records can be stale or superseded; documents vary in authority. Proposals only.
 
 # ---------------- ontology inputs (governed definitions; what Auto-Ontology would hold)
 (onto / 'metadata.json').write_text(json.dumps({
-    'inv_snapshot': {'description': f'Inventory by warehouse location code. Usable stock = status {INV["AV"]} only; {INV["QH"]} (QA hold), {INV["QT"]} (quarantine), {INV["IT"]} (in transit) are not usable. uom_cd CS = cases: multiply by dim_item.case_qty.',
+    'inv_snapshot': {'description': f'Inventory by warehouse location code. Usable stock = status {INV["AV"]} only' + (', excluding special stock K (vendor consignment, owned by the supplier)' if ERP else '') + f'; {INV["QH"]} (QA hold), {INV["QT"]} (quarantine), {INV["IT"]} (in transit) are not usable. uom_cd CS = cases: multiply by dim_item.case_qty.',
                      'columns': [{'name': 'loc_cd', 'description': 'Warehouse location code; maps to a planning site via site_alias.alias_cd.'},
                                  {'name': 'inv_stat_cd', 'description': f'{INV["AV"]} available (usable), {INV["QH"]} QA hold, {INV["QT"]} quarantine, {INV["IT"]} in transit.'},
-                                 {'name': 'uom_cd', 'description': 'EA each or CS cases (convert with dim_item.case_qty).'}]},
+                                 {'name': 'uom_cd', 'description': 'EA each or CS cases (convert with dim_item.case_qty).'}]
+                     + ([{'name': 'spc_stk_cd', 'description': 'Special stock indicator. K = vendor consignment: on hand but owned by the supplier, not usable stock.'}] if ERP else [])},
     'so_hdr': {'description': f'Sales-order headers. status_cd {SO["F"]} firm, {SO["T"]} tentative, {SO["X"]} cancelled. Firm demand = {SO["F"]} only' + (', order type STD only (ord_type_cd INT = internal stock transfer, not demand).' if OPAQUE else '.'), 'columns': []},
     'so_line': {'description': 'Sales-order lines. Firm demand due = lines on F headers with req_dt on or before the need-by date.', 'columns': []},
     'alloc_plan': {'description': f'Allocation plan versions. Current plan = highest version with status_cd {PL["APPROVED"]}; {PL["DRAFT"]} is a draft, {PL["SUPERSEDED"]} archived.', 'columns': []},
@@ -244,7 +252,7 @@ Records can be stale or superseded; documents vary in authority. Proposals only.
     'site_alias': {'description': 'Maps warehouse (WMS) location codes to planning sites.', 'columns': []}}, indent=1))
 (onto / 'custom_analyses.json').write_text(json.dumps([
     {'name': 'Usable stock by site and item', 'description': 'AV units only, cases converted to each, locations mapped to sites.',
-     'sql': f"select a.site_id, i.item_id, sum(case when v.uom_cd = 'CS' then v.qty * i.case_qty else v.qty end) as usable_ea from inv_snapshot v join site_alias a on a.alias_cd = v.loc_cd join dim_item i on i.item_cd = v.item_cd where v.inv_stat_cd = '{INV['AV']}' group by a.site_id, i.item_id"},
+     'sql': f"select a.site_id, i.item_id, sum(case when v.uom_cd = 'CS' then v.qty * i.case_qty else v.qty end) as usable_ea from inv_snapshot v join site_alias a on a.alias_cd = v.loc_cd join dim_item i on i.item_cd = v.item_cd where v.inv_stat_cd = '{INV['AV']}'" + (" and coalesce(v.spc_stk_cd, '') <> 'K'" if ERP else '') + " group by a.site_id, i.item_id"},
     {'name': 'Firm demand due by need-by', 'description': f'Lines on firm (F) headers with req_dt <= {d(NEED_BY)}.',
      'sql': f"select h.site_id, l.item_id, sum(l.qty_ord) as firm_due from so_line l join so_hdr h on h.so_id = l.so_id where h.status_cd = '{SO['F']}'" + (" and h.ord_type_cd = 'STD'" if OPAQUE else '') + f" and l.req_dt <= '{d(NEED_BY)}' group by h.site_id, l.item_id"},
     {'name': 'Current approved allocation', 'description': 'Lines of the highest APPROVED plan version.',
@@ -253,20 +261,24 @@ Records can be stale or superseded; documents vary in authority. Proposals only.
 # ---------------- truth (evaluator-only): gold answers + the shortcut each must beat
 item_by_cd = {it['item_cd']: it for it in items}
 site_of_loc = {x['alias_cd']: x['site_id'] for x in alias}
-usable, naive_stock = {}, {}
+usable, naive_stock, decoded_stock = {}, {}, {}
 for r in inv:
     key = (site_of_loc[r['loc_cd']], item_by_cd[r['item_cd']]['item_id'])
     ea = r['qty'] * (item_by_cd[r['item_cd']]['case_qty'] if r['uom_cd'] == 'CS' else 1)
     naive_stock[key] = naive_stock.get(key, 0) + r['qty']
     if r['inv_stat_cd'] == INV['AV']:
-        usable[key] = usable.get(key, 0) + ea
+        decoded_stock[key] = decoded_stock.get(key, 0) + ea  # what an agent infers from the data alone
+        if r.get('spc_stk_cd', '') != 'K':
+            usable[key] = usable.get(key, 0) + ea
 hdr = {h['so_id']: h for h in so_hdr}
 p1_tier = {c['cust_id'] for c in customers if c['tier_cd'] == 'P1'}
 p1_gold = p1_tier | {c['cust_id'] for c in priority_up[:-1]}  # amendments in force on the need-by date
-firm, naive_dem, p1_firm = {}, {}, {}
+firm, naive_dem, p1_firm, decoded_dem = {}, {}, {}, {}
 for l in so_line:
     h = hdr[l['so_id']]; key = (h['site_id'], l['item_id'])
     naive_dem[key] = naive_dem.get(key, 0) + l['qty_ord']
+    if h['status_cd'] == SO['F'] and l['req_dt'] <= d(NEED_BY):
+        decoded_dem[key] = decoded_dem.get(key, 0) + l['qty_ord']  # firm and due, but transfers included
     if h['status_cd'] == SO['F'] and h.get('ord_type_cd', 'STD') == 'STD' and l['req_dt'] <= d(NEED_BY):
         firm[key] = firm.get(key, 0) + l['qty_ord']
         both = p1_firm.setdefault(key, [0, 0])
@@ -290,10 +302,18 @@ def pick(cands, n):  # random among qualified candidates (gold differs from the 
     cands = sorted(cands); return qrng.sample(cands, min(n, len(cands)))
 N = dict(stock=4, demand=4, plan=2, supply=3, corrected=2) if a.checkpoints == 'standard' else \
     dict(stock=6, demand=6, plan=4, supply=8, corrected=6)
-for k in pick([k for k in usable if usable[k] != naive_stock.get(k, 0)], N['stock']):
+hidden_stock = pick([k for k in usable if decoded_stock.get(k, 0) != usable[k]], N['stock'] // 2) if ERP else []
+for k in hidden_stock:  # the shortcut is what the data alone suggests: consignment counted as usable
+    q(f'O-consignment-{k[0]}-{k[1]}', 'ontology', f'How many usable units of {item_nm(k[1])} are at {sites[k[0] - 1]["site_nm"]} as of {d(AS_OF)}?',
+      usable[k], decoded_stock[k], ['consignment (special stock K) is not ours'], site_id=k[0], item_id=k[1])
+for k in pick([k for k in usable if usable[k] != naive_stock.get(k, 0) and k not in hidden_stock], N['stock'] - len(hidden_stock)):
     q(f'O-stock-{k[0]}-{k[1]}', 'ontology', f'How many usable units of {item_nm(k[1])} are at {sites[k[0] - 1]["site_nm"]} as of {d(AS_OF)}?',
       usable[k], naive_stock.get(k, 0), ['usable status only', 'cases to each', 'location alias'], site_id=k[0], item_id=k[1])
-for k in pick([k for k in firm if firm[k] != naive_dem.get(k, 0)], N['demand']):
+hidden_dem = pick([k for k in firm if decoded_dem.get(k, 0) != firm[k]], N['demand'] // 2) if ERP else []
+for k in hidden_dem:  # the shortcut is firm and due but with internal transfers counted as demand
+    q(f'O-transfers-{k[0]}-{k[1]}', 'ontology', f'How many units of {item_nm(k[1])} are firmly ordered for {sites[k[0] - 1]["site_nm"]} by {d(NEED_BY)}?',
+      firm[k], decoded_dem[k], ['internal transfers (INT) are not demand'], site_id=k[0], item_id=k[1])
+for k in pick([k for k in firm if firm[k] != naive_dem.get(k, 0) and k not in hidden_dem], N['demand'] - len(hidden_dem)):
     q(f'O-demand-{k[0]}-{k[1]}', 'ontology', f'How many units of {item_nm(k[1])} are firmly ordered for {sites[k[0] - 1]["site_nm"]} by {d(NEED_BY)}?',
       firm[k], naive_dem.get(k, 0), ['firm status only', 'customer orders only' if OPAQUE else 'firm status', 'due by need-by'], site_id=k[0], item_id=k[1])
 for k in pick([k for k in current if current[k] != newest.get(k, 0)], N['plan']):

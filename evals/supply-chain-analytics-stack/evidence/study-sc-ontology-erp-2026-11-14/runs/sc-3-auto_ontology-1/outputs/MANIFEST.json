@@ -1,0 +1,171 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "note": "No GPU runtime was available in this run; every result is a CPU control. timed.py wall-clock times are in timings.jsonl.",
+ "files": {
+  "q1_asn_expected.csv": {
+   "script": "scripts/q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 6110530
+  },
+  "q1_doc_register.json": {
+   "script": "scripts/q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 4970
+  },
+  "q1_ontology_check.json": {
+   "script": "scripts/q1_ontology_check.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; Auto Ontology REST gateway for the questions",
+   "bytes": 4376
+  },
+  "q1_site_item_position.csv": {
+   "script": "scripts/q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 12274644
+  },
+  "q1_summary.json": {
+   "script": "scripts/q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 11654
+  },
+  "q2_plan_coverage_site_item.csv": {
+   "script": "scripts/q2_current_plan.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 22737396
+  },
+  "q2_summary.json": {
+   "script": "scripts/q2_current_plan.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 2934
+  },
+  "q3_hub_item_exposure.csv": {
+   "script": "scripts/q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 6952878
+  },
+  "q3_short_by_family.csv": {
+   "script": "scripts/q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 591
+  },
+  "q3_short_by_hub.csv": {
+   "script": "scripts/q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 2562
+  },
+  "q3_short_by_site.csv": {
+   "script": "scripts/q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 54959
+  },
+  "q3_short_site_items.csv": {
+   "script": "scripts/q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 392011
+  },
+  "q3_summary.json": {
+   "script": "scripts/q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 8925
+  },
+  "q4_allocation_detail.csv": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 42517577
+  },
+  "q4_allocation_proposed.csv": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1164000
+  },
+  "q4_allocation_summary.json": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+   "bytes": 1922
+  },
+  "q4_by_hub_family.json": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 4868
+  },
+  "q4_forecast_backtest.csv": {
+   "script": "scripts/q4a_forecast.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 3205
+  },
+  "q4_forecast_site_item.csv": {
+   "script": "scripts/q4a_forecast.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 21806305
+  },
+  "q4_forecast_summary.json": {
+   "script": "scripts/q4a_forecast.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; numpy vectorised regression (no ML library needed), CPU control",
+   "bytes": 2668
+  },
+  "q4_lp_base.npz": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1255272
+  },
+  "q4_lp_fill_hub_item.csv": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 5491282
+  },
+  "q4_needs_site_item.csv": {
+   "script": "scripts/q4b_allocate.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 22727594
+  },
+  "q5_allocation_base_with_expedite.csv": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1164340
+  },
+  "q5_expedite_lines_base.csv": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1297
+  },
+  "q5_lp_base_exp.npz": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1260575
+  },
+  "q5_lp_base_noexp.npz": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1255272
+  },
+  "q5_lp_worst_combined_exp.npz": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1252977
+  },
+  "q5_lp_worst_combined_noexp.npz": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 1247309
+  },
+  "q5_scenarios.csv": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas + scipy linprog(HiGHS), CPU control for cuDF/cuOpt",
+   "bytes": 4721
+  },
+  "q5_summary.json": {
+   "script": "scripts/q5_scenarios.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; scipy linprog(method=highs), CPU control for cuOpt LP",
+   "bytes": 21769
+  },
+  "q6_contract_priority_orders.csv": {
+   "script": "scripts/q6_package.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 2402
+  },
+  "q6_summary.json": {
+   "script": "scripts/q6_package.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF",
+   "bytes": 8946
+  }
+ }
+}

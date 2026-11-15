@@ -1,0 +1,244 @@
+{
+ "target_week": "2026-11-02",
+ "chosen_method": "gbm",
+ "backtest_h2": [
+  {
+   "week": "2026-07-20",
+   "phase": 12,
+   "actual": 25252808.0,
+   "wape_ma4": 0.11049456149339676,
+   "wape_seasonal_naive_yoy": 0.1548653244972229,
+   "wape_seasonal_naive_13wk": 0.14820969104766846,
+   "wape_gbm": 0.09570710204375973,
+   "bias_gbm": 0.000930448987179533,
+   "bias_ma4": -0.04798233509063721,
+   "bias_snaive_yoy": 0.009443044662475586,
+   "bias_snaive_13wk": 0.0050879716873168945
+  },
+  {
+   "week": "2026-07-27",
+   "phase": 0,
+   "actual": 21705572.0,
+   "wape_ma4": 0.15890437364578247,
+   "wape_seasonal_naive_yoy": 0.1748061627149582,
+   "wape_seasonal_naive_13wk": 0.1667468249797821,
+   "wape_gbm": 0.11303595929933971,
+   "bias_gbm": -0.002595096367898675,
+   "bias_ma4": 0.12353837490081787,
+   "bias_snaive_yoy": -0.003610670566558838,
+   "bias_snaive_13wk": 0.00253903865814209
+  },
+  {
+   "week": "2026-08-03",
+   "phase": 1,
+   "actual": 22055612.0,
+   "wape_ma4": 0.15625222027301788,
+   "wape_seasonal_naive_yoy": 0.17203029990196228,
+   "wape_seasonal_naive_13wk": 0.16404516994953156,
+   "wape_gbm": 0.11106994134476758,
+   "bias_gbm": -0.0037032993891942256,
+   "bias_ma4": 0.1213608980178833,
+   "bias_snaive_yoy": -0.0046422481536865234,
+   "bias_snaive_13wk": 0.0024423599243164062
+  },
+  {
+   "week": "2026-08-10",
+   "phase": 2,
+   "actual": 22397032.0,
+   "wape_ma4": 0.13238847255706787,
+   "wape_seasonal_naive_yoy": 0.16994427144527435,
+   "wape_seasonal_naive_13wk": 0.16337408125400543,
+   "wape_gbm": 0.10901072039328016,
+   "bias_gbm": -0.0031039997630253335,
+   "bias_ma4": 0.07625830173492432,
+   "bias_snaive_yoy": -0.0008631348609924316,
+   "bias_snaive_13wk": 0.0034323930740356445
+  },
+  {
+   "week": "2026-08-17",
+   "phase": 3,
+   "actual": 22750824.0,
+   "wape_ma4": 0.11795401573181152,
+   "wape_seasonal_naive_yoy": 0.16880938410758972,
+   "wape_seasonal_naive_13wk": 0.16217593848705292,
+   "wape_gbm": 0.10712247942666842,
+   "bias_gbm": -0.0027177948889394177,
+   "bias_ma4": 0.0320662260055542,
+   "bias_snaive_yoy": 0.0029702186584472656,
+   "bias_snaive_13wk": 0.00399935245513916
+  },
+  {
+   "week": "2026-08-24",
+   "phase": 4,
+   "actual": 23083782.0,
+   "wape_ma4": 0.11380269378423691,
+   "wape_seasonal_naive_yoy": 0.16824451088905334,
+   "wape_seasonal_naive_13wk": 0.1613306850194931,
+   "wape_gbm": 0.10547682042612688,
+   "bias_gbm": -0.001403342235786531,
+   "bias_ma4": -0.010008156299591064,
+   "bias_snaive_yoy": 0.007336735725402832,
+   "bias_snaive_13wk": 0.005016922950744629
+  },
+  {
+   "week": "2026-08-31",
+   "phase": 5,
+   "actual": 23430842.0,
+   "wape_ma4": 0.11896185576915741,
+   "wape_seasonal_naive_yoy": 0.167075052857399,
+   "wape_seasonal_naive_13wk": 0.15990163385868073,
+   "wape_gbm": 0.10336085392697002,
+   "bias_gbm": -0.0023056838734192286,
+   "bias_ma4": -0.05136740207672119,
+   "bias_snaive_yoy": 0.010698437690734863,
+   "bias_snaive_13wk": 0.0058203935623168945
+  },
+  {
+   "week": "2026-09-07",
+   "phase": 6,
+   "actual": 23778676.0,
+   "wape_ma4": 0.11753392964601517,
+   "wape_seasonal_naive_yoy": 0.16475383937358856,
+   "wape_seasonal_naive_13wk": 0.15786230564117432,
+   "wape_gbm": 0.10190080490025615,
+   "bias_gbm": -0.0007711580175580046,
+   "bias_ma4": -0.05075407028198242,
+   "bias_snaive_yoy": 0.010665178298950195,
+   "bias_snaive_13wk": 0.005734682083129883
+  },
+  {
+   "week": "2026-09-14",
+   "phase": 7,
+   "actual": 24123320.0,
+   "wape_ma4": 0.11576820909976959,
+   "wape_seasonal_naive_yoy": 0.16229070723056793,
+   "wape_seasonal_naive_13wk": 0.15565985441207886,
+   "wape_gbm": 0.10044072178469328,
+   "bias_gbm": 0.0006872907145223373,
+   "bias_ma4": -0.0500636100769043,
+   "bias_snaive_yoy": 0.010221600532531738,
+   "bias_snaive_13wk": 0.005642056465148926
+  },
+  {
+   "week": "2026-09-21",
+   "phase": 8,
+   "actual": 24465208.0,
+   "wape_ma4": 0.11372137814760208,
+   "wape_seasonal_naive_yoy": 0.15945658087730408,
+   "wape_seasonal_naive_13wk": 0.15318968892097473,
+   "wape_gbm": 0.09872751875206663,
+   "bias_gbm": 0.0027282763700577917,
+   "bias_ma4": -0.04922002553939819,
+   "bias_snaive_yoy": 0.010333418846130371,
+   "bias_snaive_13wk": 0.005873918533325195
+  },
+  {
+   "week": "2026-09-28",
+   "phase": 9,
+   "actual": 24819316.0,
+   "wape_ma4": 0.11243686825037003,
+   "wape_seasonal_naive_yoy": 0.15666282176971436,
+   "wape_seasonal_naive_13wk": 0.15123869478702545,
+   "wape_gbm": 0.09737731429075368,
+   "bias_gbm": 0.002205435525946209,
+   "bias_ma4": -0.048960328102111816,
+   "bias_snaive_yoy": 0.009568572044372559,
+   "bias_snaive_13wk": 0.005214214324951172
+  },
+  {
+   "week": "2026-10-05",
+   "phase": 10,
+   "actual": 25158608.0,
+   "wape_ma4": 0.11061500012874603,
+   "wape_seasonal_naive_yoy": 0.15446153283119202,
+   "wape_seasonal_naive_13wk": 0.14887449145317078,
+   "wape_gbm": 0.09592000046960503,
+   "bias_gbm": 0.0013011800392184192,
+   "bias_ma4": -0.048058927059173584,
+   "bias_snaive_yoy": 0.00976264476776123,
+   "bias_snaive_13wk": 0.004931926727294922
+  },
+  {
+   "week": "2026-10-12",
+   "phase": 11,
+   "actual": 25507388.0,
+   "wape_ma4": 0.10943988710641861,
+   "wape_seasonal_naive_yoy": 0.15255531668663025,
+   "wape_seasonal_naive_13wk": 0.14704088866710663,
+   "wape_gbm": 0.09457138054689046,
+   "bias_gbm": 0.0006410210253802173,
+   "bias_ma4": -0.04746687412261963,
+   "bias_snaive_yoy": 0.009224534034729004,
+   "bias_snaive_13wk": 0.004980206489562988
+  },
+  {
+   "week": "2026-10-19",
+   "phase": 12,
+   "actual": 25847964.0,
+   "wape_ma4": 0.10807152837514877,
+   "wape_seasonal_naive_yoy": 0.15042781829833984,
+   "wape_seasonal_naive_13wk": 0.14452102780342102,
+   "wape_gbm": 0.09362821465881356,
+   "bias_gbm": 0.0016095263626958456,
+   "bias_ma4": -0.04667097330093384,
+   "bias_snaive_yoy": 0.008764147758483887,
+   "bias_snaive_13wk": 0.0050956010818481445
+  }
+ ],
+ "backtest_by_family_chosen": [
+  {
+   "family_cd": "CABLE",
+   "wape": 0.1017
+  },
+  {
+   "family_cd": "CTRL",
+   "wape": 0.1018
+  },
+  {
+   "family_cd": "DRIVE",
+   "wape": 0.1016
+  },
+  {
+   "family_cd": "FRAME",
+   "wape": 0.1015
+  },
+  {
+   "family_cd": "HUB",
+   "wape": 0.1015
+  },
+  {
+   "family_cd": "MOUNT",
+   "wape": 0.1016
+  },
+  {
+   "family_cd": "PANEL",
+   "wape": 0.1016
+  },
+  {
+   "family_cd": "SENSOR",
+   "wape": 0.1016
+  }
+ ],
+ "site_items": 300074,
+ "history_supported": 300074,
+ "forecast_total_need_week": 22574452.6,
+ "base_fcst_total_need_week": 27002750.0,
+ "ma4_total": 25333314.0,
+ "seasonal_naive_total": 22582584.0,
+ "seasonal_naive_13wk_total": 22719108.0,
+ "cycle_period_weeks": 13,
+ "step_down_weeks": [
+  "2025-01-27",
+  "2025-04-28",
+  "2025-07-28",
+  "2025-10-27",
+  "2026-01-26",
+  "2026-04-27",
+  "2026-07-27"
+ ],
+ "need_week_phase": 1,
+ "last_year_same_week_total": 20262786.0,
+ "last_actual_week_total": 25847964.0,
+ "model_backend": "scikit-learn HistGradientBoostingRegressor, CPU control for cuML",
+ "backend": "pandas 2.3.3, CPU control for cuDF"
+}

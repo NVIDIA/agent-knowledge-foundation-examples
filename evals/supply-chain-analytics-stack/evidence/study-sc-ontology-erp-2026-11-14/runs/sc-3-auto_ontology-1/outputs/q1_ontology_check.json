@@ -1,0 +1,61 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; Auto Ontology REST gateway for the questions",
+ "checks": [
+  {
+   "key": "usable_stock_ea",
+   "question": "What is the total usable inventory quantity in eaches in inv_snapshot as of 2026-10-26? Usable means inv_stat_cd 10 excluding special stock K; convert uom_cd CS to eaches with dim_item.case_qty.",
+   "http_status": 200,
+   "seconds": 65.4,
+   "sql": "WITH filtered AS (\n    SELECT \n        CAST(i.qty AS INTEGER) AS qty,\n        i.uom_cd,\n        CAST(d.case_qty AS INTEGER) AS case_qty\n    FROM main.inv_snapshot i\n    JOIN main.dim_item d ON i.item_cd = d.item_cd\n    WHERE i.snap_dt = '2026-10-26'\n      AND i.inv_stat_cd = '10'\n      AND i.spc_stk_cd != 'K'\n)\nSELECT \n    SUM(\n        CASE \n            WHEN uom_cd = 'CS' THEN qty * case_qty\n            ELSE qty\n        END\n    ) AS total_usable_eaches\nFROM filtered",
+   "rows": [
+    {
+     "total_usable_eaches": 17574143
+    }
+   ],
+   "row_count": null,
+   "truncated": null,
+   "answer": {
+    "response": "The query calculates total usable inventory in eaches from inv_snapshot as of 2026-10-26. It filters for inventory status code 10 (available) and excludes special stock K (vendor consignment). It joins to dim_item to get case_qty for UOM conversion, then sums quantities: CS (cases) are multiplied by case_qty to convert to eaches, while EA (eaches) are used directly. The result is 17,574,143 total usable eaches.",
+    "thoughts": "- Searching the data and writing SQL: Searching for: inv_snapshot inventory snapshot table\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Submitting the final query.\n- Searching the data and writing SQL: Searching for: inventory snapshot usable quantity eaches\n- Searching the data and writing SQL: Searching for: OLD_inv_snapshot NEW_inv_snapshot table family\n- Searching the data and writing SQL: Submitting the final query."
+   },
+   "ontology_value": 17574143.0,
+   "pandas_value": 17574143,
+   "agrees": true,
+   "raw_event_types": [
+    "None"
+   ],
+   "error": null
+  },
+  {
+   "key": "firm_due_units",
+   "question": "What is the total ordered quantity on firm sales order lines (so_hdr status_cd R, ord_type_cd STD) with req_dt on or before 2026-11-02?",
+   "http_status": 200,
+   "seconds": 38.1,
+   "sql": "SELECT \n    SUM(CAST(sl.qty_ord AS INTEGER)) AS total_ordered_qty\nFROM main.so_line sl\nJOIN main.so_hdr sh ON sl.so_id = sh.so_id\nWHERE sh.status_cd = 'R'\n  AND sh.ord_type_cd = 'STD'\n  AND sl.req_dt <= '2026-11-02'",
+   "rows": [
+    {
+     "total_ordered_qty": 495382
+    }
+   ],
+   "row_count": null,
+   "truncated": null,
+   "answer": {
+    "response": "The total ordered quantity on firm sales order lines (so_hdr status_cd = 'R', ord_type_cd = 'STD') with req_dt on or before 2026-11-02 is 495,382 units. This sums the qty_ord from so_line joined to so_hdr, filtering for firm (R) standard (STD) orders where the line's requested delivery date is 2026-11-02 or earlier.",
+    "thoughts": "- Searching the data and writing SQL: Searching for: sales order header so_hdr status_cd ord_type_cd req_dt\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Running a query to check the data.\n- Searching the data and writing SQL: Submitting the final query.\n- Searching the data and writing SQL: Searching for: ordered quantity sales order line qty_ord\n- Searching the data and writing SQL: Searching for: firm demand sales order line\n- Searching the data and writing SQL: Submitting the final query."
+   },
+   "ontology_value": 495382.0,
+   "pandas_value": 495382,
+   "agrees": true,
+   "raw_event_types": [
+    "None"
+   ],
+   "error": null
+  }
+ ],
+ "readiness": {
+  "calculated": true,
+  "running": false,
+  "last_success_at": "2026-11-15T01:43:39.736937+00:00",
+  "last_failure_at": null
+ }
+}

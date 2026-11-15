@@ -1,0 +1,5 @@
+{
+ "file": "outputs/q4_contract_priority_customers.csv",
+ "rows": 8,
+ "backend": "pandas 2.3.3, CPU control for cuDF"
+}

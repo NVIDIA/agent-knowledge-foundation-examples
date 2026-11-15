@@ -1,0 +1,111 @@
+{
+ "plan": {
+  "plan_id": 2,
+  "plan_version": 3,
+  "plan_created": "2026-10-23T16:30",
+  "plans_table": [
+   {
+    "plan_id": 1,
+    "version": 2,
+    "status_cd": "ARC",
+    "created_ts": "2026-10-19T09:00"
+   },
+   {
+    "plan_id": 2,
+    "version": 3,
+    "status_cd": "REL",
+    "created_ts": "2026-10-23T16:30"
+   },
+   {
+    "plan_id": 3,
+    "version": 4,
+    "status_cd": "WIP",
+    "created_ts": "2026-10-25T11:05"
+   }
+  ],
+  "plan_units": 13328888,
+  "plan_site_items": 103764,
+  "plan_hub_items": 29992,
+  "plan_equals_asn_table_qty_hub_items": 29992,
+  "plan_units_not_arriving_after_cut": 3042008,
+  "arriving_hub_items_without_plan_lines": 1031,
+  "arriving_units_without_plan_lines": 354379
+ },
+ "firm_due_site_items": 14014,
+ "firm_due_units": 619023,
+ "coverage_stock_only_pct": 75.61,
+ "coverage_as_planned_pct": 83.65,
+ "coverage_realised_after_cut_pct": 83.53,
+ "p1_coverage_as_planned_pct": 84.75,
+ "p1_coverage_realised_pct": 84.72,
+ "short_units_realised": 101925,
+ "short_site_items_realised": 3571,
+ "plan_units_to_site_items_without_firm_due": 12696894,
+ "by_family": [
+  {
+   "family_cd": "CABLE",
+   "firm_due": 76811,
+   "covered_stock_only": 57401,
+   "covered_asplanned": 61127.0,
+   "covered_realised": 61127.0,
+   "cov_realised_pct": 79.58
+  },
+  {
+   "family_cd": "CTRL",
+   "firm_due": 75612,
+   "covered_stock_only": 56545,
+   "covered_asplanned": 60400.0,
+   "covered_realised": 60400.0,
+   "cov_realised_pct": 79.88
+  },
+  {
+   "family_cd": "DRIVE",
+   "firm_due": 78126,
+   "covered_stock_only": 58266,
+   "covered_asplanned": 63161.0,
+   "covered_realised": 63161.0,
+   "cov_realised_pct": 80.85
+  },
+  {
+   "family_cd": "FRAME",
+   "firm_due": 75597,
+   "covered_stock_only": 56616,
+   "covered_asplanned": 69728.0,
+   "covered_realised": 69380.0,
+   "cov_realised_pct": 91.78
+  },
+  {
+   "family_cd": "HUB",
+   "firm_due": 76762,
+   "covered_stock_only": 58532,
+   "covered_asplanned": 61967.0,
+   "covered_realised": 61967.0,
+   "cov_realised_pct": 80.73
+  },
+  {
+   "family_cd": "MOUNT",
+   "firm_due": 76614,
+   "covered_stock_only": 58532,
+   "covered_asplanned": 62166.0,
+   "covered_realised": 62166.0,
+   "cov_realised_pct": 81.14
+  },
+  {
+   "family_cd": "PANEL",
+   "firm_due": 78413,
+   "covered_stock_only": 59934,
+   "covered_asplanned": 63623.0,
+   "covered_realised": 63623.0,
+   "cov_realised_pct": 81.14
+  },
+  {
+   "family_cd": "SENSOR",
+   "firm_due": 81088,
+   "covered_stock_only": 62205,
+   "covered_asplanned": 75636.0,
+   "covered_realised": 75274.0,
+   "cov_realised_pct": 92.83
+  }
+ ],
+ "backend": "pandas 2.3.3, CPU control for cuDF"
+}

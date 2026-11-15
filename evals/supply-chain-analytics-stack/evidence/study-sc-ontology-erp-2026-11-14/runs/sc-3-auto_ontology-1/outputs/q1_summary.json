@@ -1,0 +1,628 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "receipt_cutoff": "2026-11-01",
+ "definitions_source": "Auto Ontology semantic layer table descriptions (inv_snapshot, so_hdr, asn, alloc_plan); see outputs/q1_ontology_check.json",
+ "stock_units_by_bucket_ea": {
+  "consignment_K": 1945645,
+  "in_transit_40": 1888288,
+  "qa_hold_20": 2360435,
+  "quarantine_30": 949016,
+  "usable": 17574143
+ },
+ "stock_naive_sum_all_rows_mixed_uom": 17677873,
+ "usable_site_items": 300074,
+ "firm_due": {
+  "lines": 11571,
+  "units": 495382,
+  "site_items": 11271,
+  "overdue_units_req_before_as_of": 132011,
+  "priority_units_master_P1_or_contract": 51032,
+  "contract_priority_units": 313
+ },
+ "so_status_mix_all": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "count": 981,
+   "sum": 40795
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "count": 4168,
+   "sum": 175733
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "count": 3164,
+   "sum": 132234
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "count": 12800,
+   "sum": 545818
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "count": 6237,
+   "sum": 267214
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "count": 25160,
+   "sum": 1074189
+  }
+ ],
+ "so_status_mix_due_by_need_by": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "count": 451,
+   "sum": 18169
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "count": 1939,
+   "sum": 83992
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "count": 1419,
+   "sum": 59044
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "count": 5829,
+   "sum": 248341
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "count": 2895,
+   "sum": 123641
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "count": 11571,
+   "sum": 495382
+  }
+ ],
+ "contract_priority_check": [
+  {
+   "doc": "DOC-00866",
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "effective": "2026-10-24",
+   "effective_as_of": true,
+   "master_tier_cd": "STD",
+   "firm_due_lines": 7,
+   "firm_due_units": 313,
+   "other_lines": [
+    {
+     "so_id": 5518,
+     "line_no": 1,
+     "status_cd": "R",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-11-11",
+     "qty_ord": 65
+    },
+    {
+     "so_id": 5520,
+     "line_no": 1,
+     "status_cd": "R",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-11-03",
+     "qty_ord": 56
+    },
+    {
+     "so_id": 5521,
+     "line_no": 1,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-10-27",
+     "qty_ord": 75
+    },
+    {
+     "so_id": 5521,
+     "line_no": 2,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-11-13",
+     "qty_ord": 80
+    },
+    {
+     "so_id": 5521,
+     "line_no": 3,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-11-10",
+     "qty_ord": 43
+    },
+    {
+     "so_id": 5521,
+     "line_no": 4,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-10-28",
+     "qty_ord": 54
+    },
+    {
+     "so_id": 5522,
+     "line_no": 1,
+     "status_cd": "P",
+     "ord_type_cd": "INT",
+     "req_dt": "2026-10-29",
+     "qty_ord": 29
+    }
+   ]
+  },
+  {
+   "doc": "DOC-05266",
+   "cust_id": 4680,
+   "cust_nm": "Ember Retail 4680",
+   "effective": "2026-10-24",
+   "effective_as_of": true,
+   "master_tier_cd": "STD",
+   "firm_due_lines": 0,
+   "firm_due_units": 0,
+   "other_lines": [
+    {
+     "so_id": 16372,
+     "line_no": 1,
+     "status_cd": "P",
+     "ord_type_cd": "INT",
+     "req_dt": "2026-10-24",
+     "qty_ord": 46
+    },
+    {
+     "so_id": 16373,
+     "line_no": 1,
+     "status_cd": "R",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-11-04",
+     "qty_ord": 55
+    },
+    {
+     "so_id": 16374,
+     "line_no": 1,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-10-24",
+     "qty_ord": 14
+    },
+    {
+     "so_id": 16374,
+     "line_no": 2,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-10-24",
+     "qty_ord": 27
+    },
+    {
+     "so_id": 16374,
+     "line_no": 3,
+     "status_cd": "C",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-11-12",
+     "qty_ord": 12
+    }
+   ]
+  },
+  {
+   "doc": "DOC-07445",
+   "cust_id": 4076,
+   "cust_nm": "Apex Labs 4076",
+   "effective": "2026-10-24",
+   "effective_as_of": true,
+   "master_tier_cd": "STD",
+   "firm_due_lines": 0,
+   "firm_due_units": 0,
+   "other_lines": [
+    {
+     "so_id": 14260,
+     "line_no": 1,
+     "status_cd": "R",
+     "ord_type_cd": "INT",
+     "req_dt": "2026-11-02",
+     "qty_ord": 56
+    }
+   ]
+  },
+  {
+   "doc": "DOC-01305",
+   "cust_id": 5275,
+   "cust_nm": "Falcon Labs 5275",
+   "effective": "2026-12-02",
+   "effective_as_of": false,
+   "master_tier_cd": "STD",
+   "firm_due_lines": 0,
+   "firm_due_units": 0,
+   "other_lines": [
+    {
+     "so_id": 18486,
+     "line_no": 1,
+     "status_cd": "R",
+     "ord_type_cd": "INT",
+     "req_dt": "2026-11-14",
+     "qty_ord": 78
+    },
+    {
+     "so_id": 18487,
+     "line_no": 1,
+     "status_cd": "P",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-10-27",
+     "qty_ord": 16
+    },
+    {
+     "so_id": 18487,
+     "line_no": 2,
+     "status_cd": "P",
+     "ord_type_cd": "STD",
+     "req_dt": "2026-10-31",
+     "qty_ord": 26
+    },
+    {
+     "so_id": 18488,
+     "line_no": 1,
+     "status_cd": "R",
+     "ord_type_cd": "INT",
+     "req_dt": "2026-11-12",
+     "qty_ord": 17
+    }
+   ]
+  }
+ ],
+ "asn": {
+  "asn_lines": 51864,
+  "arriving_lines": 31023,
+  "arriving_units_asn_table": 13788356,
+  "arriving_units_after_notices": 10641259,
+  "after_cutoff_units_excluded": 6789757,
+  "kestrel_arriving_asn_table": 8758004,
+  "kestrel_arriving_after_notices": 5610907
+ },
+ "notice_checks": {
+  "notice_lines": 13500,
+  "r1_lines": 750,
+  "notice_asn_not_in_table": 0,
+  "notice_hub_mismatch": 0,
+  "notice_item_mismatch": 0,
+  "notice_from_qty_differs_from_asn_table": 0,
+  "notice_asn_not_kestrel": 0,
+  "r1_hubs": [
+   "HUB-CE-18"
+  ]
+ },
+ "supply_by_family": [
+  {
+   "family_cd": "CABLE",
+   "arrives_by_cutoff": false,
+   "qty_ship": 987161,
+   "qty_expected": 987161
+  },
+  {
+   "family_cd": "CABLE",
+   "arrives_by_cutoff": true,
+   "qty_ship": 871261,
+   "qty_expected": 871261
+  },
+  {
+   "family_cd": "CTRL",
+   "arrives_by_cutoff": false,
+   "qty_ship": 975270,
+   "qty_expected": 975270
+  },
+  {
+   "family_cd": "CTRL",
+   "arrives_by_cutoff": true,
+   "qty_ship": 857246,
+   "qty_expected": 857246
+  },
+  {
+   "family_cd": "DRIVE",
+   "arrives_by_cutoff": false,
+   "qty_ship": 1037556,
+   "qty_expected": 1037556
+  },
+  {
+   "family_cd": "DRIVE",
+   "arrives_by_cutoff": true,
+   "qty_ship": 841530,
+   "qty_expected": 841530
+  },
+  {
+   "family_cd": "FRAME",
+   "arrives_by_cutoff": false,
+   "qty_ship": 391380,
+   "qty_expected": 391380
+  },
+  {
+   "family_cd": "FRAME",
+   "arrives_by_cutoff": true,
+   "qty_ship": 4385276,
+   "qty_expected": 2810817
+  },
+  {
+   "family_cd": "HUB",
+   "arrives_by_cutoff": false,
+   "qty_ship": 1007615,
+   "qty_expected": 1007615
+  },
+  {
+   "family_cd": "HUB",
+   "arrives_by_cutoff": true,
+   "qty_ship": 824862,
+   "qty_expected": 824862
+  },
+  {
+   "family_cd": "MOUNT",
+   "arrives_by_cutoff": false,
+   "qty_ship": 1001565,
+   "qty_expected": 1001565
+  },
+  {
+   "family_cd": "MOUNT",
+   "arrives_by_cutoff": true,
+   "qty_ship": 814970,
+   "qty_expected": 814970
+  },
+  {
+   "family_cd": "PANEL",
+   "arrives_by_cutoff": false,
+   "qty_ship": 987851,
+   "qty_expected": 987851
+  },
+  {
+   "family_cd": "PANEL",
+   "arrives_by_cutoff": true,
+   "qty_ship": 820483,
+   "qty_expected": 820483
+  },
+  {
+   "family_cd": "SENSOR",
+   "arrives_by_cutoff": false,
+   "qty_ship": 401359,
+   "qty_expected": 401359
+  },
+  {
+   "family_cd": "SENSOR",
+   "arrives_by_cutoff": true,
+   "qty_ship": 4372728,
+   "qty_expected": 2800090
+  }
+ ],
+ "kestrel_cut_by_hub_arriving": [
+  {
+   "hub_cd": "HUB-CE-06",
+   "qty_ship": 446396,
+   "qty_expected": 267834,
+   "cut": 178562,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-CE-12",
+   "qty_ship": 451349,
+   "qty_expected": 270801,
+   "cut": 180548,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-CE-18",
+   "qty_ship": 445061,
+   "qty_expected": 356045,
+   "cut": 89016,
+   "cut_pct": 0.2
+  },
+  {
+   "hub_cd": "HUB-CE-24",
+   "qty_ship": 58144,
+   "qty_expected": 58144,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-CE-30",
+   "qty_ship": 56354,
+   "qty_expected": 56354,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-MW-03",
+   "qty_ship": 454738,
+   "qty_expected": 272830,
+   "cut": 181908,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-MW-09",
+   "qty_ship": 451016,
+   "qty_expected": 270616,
+   "cut": 180400,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-MW-15",
+   "qty_ship": 445335,
+   "qty_expected": 267197,
+   "cut": 178138,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-MW-21",
+   "qty_ship": 63001,
+   "qty_expected": 63001,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-MW-27",
+   "qty_ship": 51904,
+   "qty_expected": 51904,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-NE-01",
+   "qty_ship": 450206,
+   "qty_expected": 270119,
+   "cut": 180087,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-NE-07",
+   "qty_ship": 455664,
+   "qty_expected": 273384,
+   "cut": 182280,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-NE-13",
+   "qty_ship": 452326,
+   "qty_expected": 271393,
+   "cut": 180933,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-NE-19",
+   "qty_ship": 54369,
+   "qty_expected": 54369,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-NE-25",
+   "qty_ship": 51841,
+   "qty_expected": 51841,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-NW-05",
+   "qty_ship": 456345,
+   "qty_expected": 273809,
+   "cut": 182536,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-NW-11",
+   "qty_ship": 443234,
+   "qty_expected": 265940,
+   "cut": 177294,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-NW-17",
+   "qty_ship": 451619,
+   "qty_expected": 270976,
+   "cut": 180643,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-NW-23",
+   "qty_ship": 54132,
+   "qty_expected": 54132,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-NW-29",
+   "qty_ship": 61765,
+   "qty_expected": 61765,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-SE-02",
+   "qty_ship": 442413,
+   "qty_expected": 265443,
+   "cut": 176970,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-SE-08",
+   "qty_ship": 448762,
+   "qty_expected": 269250,
+   "cut": 179512,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-SE-14",
+   "qty_ship": 446483,
+   "qty_expected": 267891,
+   "cut": 178592,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-SE-20",
+   "qty_ship": 54047,
+   "qty_expected": 54047,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-SE-26",
+   "qty_ship": 56692,
+   "qty_expected": 56692,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-SW-04",
+   "qty_ship": 451073,
+   "qty_expected": 270646,
+   "cut": 180427,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-SW-10",
+   "qty_ship": 443613,
+   "qty_expected": 266163,
+   "cut": 177450,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-SW-16",
+   "qty_ship": 454518,
+   "qty_expected": 272717,
+   "cut": 181801,
+   "cut_pct": 0.4
+  },
+  {
+   "hub_cd": "HUB-SW-22",
+   "qty_ship": 54559,
+   "qty_expected": 54559,
+   "cut": 0,
+   "cut_pct": 0.0
+  },
+  {
+   "hub_cd": "HUB-SW-28",
+   "qty_ship": 51045,
+   "qty_expected": 51045,
+   "cut": 0,
+   "cut_pct": 0.0
+  }
+ ],
+ "advisory_forecast_total_by_week": {
+  "2026-11-02": 27002750,
+  "2026-11-09": 26992047,
+  "2026-11-16": 26997865,
+  "2026-11-23": 26975908
+ },
+ "documents": {
+  "scanned": 8011,
+  "routine_no_signal": 8000,
+  "signal_docs": 11
+ }
+}

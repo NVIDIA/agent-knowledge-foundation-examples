@@ -1,0 +1,99 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; numpy vectorised regression (no ML library needed), CPU control",
+ "method": "History shows a common 13-week (quarterly) sawtooth: every 13th week (2025-01-27, ..., 2026-07-27; next 2026-10-26) sales step down ~14% across all sites, then grow ~1.4%/week. Model: global multiplicative 13-week phase index (from a centred 13-week moving average) x per-series linear level+trend fitted on the last 39 deseasonalised weeks. Vectorised numpy/pandas (CPU control; the same array code runs under cudf.pandas / CuPy). The system BASE forecast (fcst_weekly) is advisory and compared, not trusted blindly.",
+ "series": 300074,
+ "history_weeks": 104,
+ "history_range": [
+  "2024-10-28",
+  "2026-10-19"
+ ],
+ "phase_index_S": [
+  0.917,
+  0.9309,
+  0.9447,
+  0.9587,
+  0.9723,
+  0.9859,
+  0.9997,
+  1.0136,
+  1.0277,
+  1.0418,
+  1.0555,
+  1.0693,
+  1.0829
+ ],
+ "target_phases": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "history_class_counts": {
+  "supported": 294559,
+  "discontinued_no_sales_13w": 4017,
+  "sparse_history": 1498
+ },
+ "support_rule": "supported = >=13 non-zero weeks in last 26 and sales in last 13; discontinued = no sales in last 13 weeks (forecast 0); sparse = otherwise (no forecast-driven allocation)",
+ "backtest_mean_by_horizon": [
+  {
+   "horizon_wks": 2,
+   "wape_phase_trend": 0.1053,
+   "wape_mean4": 0.1219,
+   "wape_same_week_last_year": 0.2171,
+   "wape_same_phase_last_cycle": 0.1458,
+   "bias_phase_trend": 0.0002
+  },
+  {
+   "horizon_wks": 3,
+   "wape_phase_trend": 0.1059,
+   "wape_mean4": 0.1245,
+   "wape_same_week_last_year": 0.2171,
+   "wape_same_phase_last_cycle": 0.1458,
+   "bias_phase_trend": 0.0003
+  },
+  {
+   "horizon_wks": 4,
+   "wape_phase_trend": 0.1063,
+   "wape_mean4": 0.1261,
+   "wape_same_week_last_year": 0.2171,
+   "wape_same_phase_last_cycle": 0.1458,
+   "bias_phase_trend": 0.0003
+  },
+  {
+   "horizon_wks": 5,
+   "wape_phase_trend": 0.1067,
+   "wape_mean4": 0.1269,
+   "wape_same_week_last_year": 0.2171,
+   "wape_same_phase_last_cycle": 0.1458,
+   "bias_phase_trend": 0.0003
+  }
+ ],
+ "backtest_bias_range": [
+  -0.0093,
+  0.0093
+ ],
+ "forecast_totals_supported": {
+  "2026-11-02": 22431016,
+  "2026-11-09": 22803636,
+  "2026-11-16": 23184925,
+  "2026-11-23": 23555963
+ },
+ "base_totals_supported": {
+  "2026-11-02": 26506305,
+  "2026-11-09": 26495105,
+  "2026-11-16": 26502391,
+  "2026-11-23": 26482366
+ },
+ "base_totals_all": {
+  "2026-11-02": 27002750,
+  "2026-11-09": 26992047,
+  "2026-11-16": 26997865,
+  "2026-11-23": 26975908
+ },
+ "last_history_week_total": 25847965,
+ "base_on_discontinued_series_wk1": 360539,
+ "base_vs_ours_wk1": {
+  "wape": 0.611,
+  "correlation": 0.002
+ }
+}

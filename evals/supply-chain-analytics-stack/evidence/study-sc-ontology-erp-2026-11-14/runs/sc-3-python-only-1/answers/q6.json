@@ -1,0 +1,317 @@
+{
+ "status": "PROPOSED_FOR_REVIEW",
+ "allocation_file": "outputs/q4_allocation_proposed.csv",
+ "by_hub_family": {
+  "HUB-CE-06": {
+   "CABLE": 20661,
+   "CTRL": 25908,
+   "DRIVE": 30392,
+   "FRAME": 128250,
+   "HUB": 27473,
+   "MOUNT": 27586,
+   "PANEL": 32339,
+   "SENSOR": 131277
+  },
+  "HUB-CE-12": {
+   "CABLE": 29025,
+   "CTRL": 24068,
+   "DRIVE": 19188,
+   "FRAME": 131543,
+   "HUB": 29811,
+   "MOUNT": 28648,
+   "PANEL": 21799,
+   "SENSOR": 129783
+  },
+  "HUB-CE-18": {
+   "CABLE": 36846,
+   "CTRL": 28372,
+   "DRIVE": 28084,
+   "FRAME": 171520,
+   "HUB": 26747,
+   "MOUNT": 28495,
+   "PANEL": 25690,
+   "SENSOR": 172827
+  },
+  "HUB-CE-24": {
+   "CABLE": 28592,
+   "CTRL": 24853,
+   "DRIVE": 23034,
+   "FRAME": 30023,
+   "HUB": 29755,
+   "MOUNT": 22759,
+   "PANEL": 24535,
+   "SENSOR": 27007
+  },
+  "HUB-CE-30": {
+   "CABLE": 29046,
+   "CTRL": 22319,
+   "DRIVE": 27251,
+   "FRAME": 27318,
+   "HUB": 28278,
+   "MOUNT": 25336,
+   "PANEL": 24016,
+   "SENSOR": 26161
+  },
+  "HUB-MW-03": {
+   "CABLE": 29429,
+   "CTRL": 25458,
+   "DRIVE": 22805,
+   "FRAME": 129718,
+   "HUB": 26853,
+   "MOUNT": 28497,
+   "PANEL": 28454,
+   "SENSOR": 130720
+  },
+  "HUB-MW-09": {
+   "CABLE": 25581,
+   "CTRL": 32490,
+   "DRIVE": 26271,
+   "FRAME": 130050,
+   "HUB": 25710,
+   "MOUNT": 19490,
+   "PANEL": 31579,
+   "SENSOR": 131153
+  },
+  "HUB-MW-15": {
+   "CABLE": 30990,
+   "CTRL": 26518,
+   "DRIVE": 31497,
+   "FRAME": 130254,
+   "HUB": 23684,
+   "MOUNT": 26019,
+   "PANEL": 30357,
+   "SENSOR": 129026
+  },
+  "HUB-MW-21": {
+   "CABLE": 28148,
+   "CTRL": 30417,
+   "DRIVE": 23220,
+   "FRAME": 34227,
+   "HUB": 21548,
+   "MOUNT": 22326,
+   "PANEL": 24398,
+   "SENSOR": 26865
+  },
+  "HUB-MW-27": {
+   "CABLE": 26622,
+   "CTRL": 29269,
+   "DRIVE": 30252,
+   "FRAME": 23599,
+   "HUB": 20624,
+   "MOUNT": 29620,
+   "PANEL": 23779,
+   "SENSOR": 26705
+  },
+  "HUB-NE-01": {
+   "CABLE": 29701,
+   "CTRL": 32691,
+   "DRIVE": 26765,
+   "FRAME": 133987,
+   "HUB": 27368,
+   "MOUNT": 30726,
+   "PANEL": 23833,
+   "SENSOR": 128600
+  },
+  "HUB-NE-07": {
+   "CABLE": 31340,
+   "CTRL": 25735,
+   "DRIVE": 27483,
+   "FRAME": 132115,
+   "HUB": 21871,
+   "MOUNT": 27202,
+   "PANEL": 23385,
+   "SENSOR": 132914
+  },
+  "HUB-NE-13": {
+   "CABLE": 26623,
+   "CTRL": 22768,
+   "DRIVE": 28342,
+   "FRAME": 129530,
+   "HUB": 24958,
+   "MOUNT": 27361,
+   "PANEL": 25959,
+   "SENSOR": 130766
+  },
+  "HUB-NE-19": {
+   "CABLE": 27621,
+   "CTRL": 26898,
+   "DRIVE": 23476,
+   "FRAME": 23980,
+   "HUB": 29726,
+   "MOUNT": 30007,
+   "PANEL": 29124,
+   "SENSOR": 28841
+  },
+  "HUB-NE-25": {
+   "CABLE": 23776,
+   "CTRL": 26609,
+   "DRIVE": 27592,
+   "FRAME": 23486,
+   "HUB": 28065,
+   "MOUNT": 25983,
+   "PANEL": 28200,
+   "SENSOR": 25875
+  },
+  "HUB-NW-05": {
+   "CABLE": 32965,
+   "CTRL": 30211,
+   "DRIVE": 24421,
+   "FRAME": 132468,
+   "HUB": 23117,
+   "MOUNT": 24765,
+   "PANEL": 25648,
+   "SENSOR": 134202
+  },
+  "HUB-NW-11": {
+   "CABLE": 29324,
+   "CTRL": 23745,
+   "DRIVE": 24329,
+   "FRAME": 129670,
+   "HUB": 26782,
+   "MOUNT": 33208,
+   "PANEL": 27267,
+   "SENSOR": 127998
+  },
+  "HUB-NW-17": {
+   "CABLE": 33054,
+   "CTRL": 25044,
+   "DRIVE": 29835,
+   "FRAME": 132526,
+   "HUB": 29907,
+   "MOUNT": 26313,
+   "PANEL": 29720,
+   "SENSOR": 133002
+  },
+  "HUB-NW-23": {
+   "CABLE": 27535,
+   "CTRL": 29519,
+   "DRIVE": 21052,
+   "FRAME": 26085,
+   "HUB": 24662,
+   "MOUNT": 22080,
+   "PANEL": 20638,
+   "SENSOR": 27245
+  },
+  "HUB-NW-29": {
+   "CABLE": 25125,
+   "CTRL": 31359,
+   "DRIVE": 28342,
+   "FRAME": 32116,
+   "HUB": 27900,
+   "MOUNT": 27036,
+   "PANEL": 30608,
+   "SENSOR": 28776
+  },
+  "HUB-SE-02": {
+   "CABLE": 23604,
+   "CTRL": 27879,
+   "DRIVE": 30820,
+   "FRAME": 125785,
+   "HUB": 29918,
+   "MOUNT": 21531,
+   "PANEL": 26176,
+   "SENSOR": 132703
+  },
+  "HUB-SE-08": {
+   "CABLE": 28842,
+   "CTRL": 29420,
+   "DRIVE": 30007,
+   "FRAME": 124055,
+   "HUB": 26866,
+   "MOUNT": 27957,
+   "PANEL": 27223,
+   "SENSOR": 130854
+  },
+  "HUB-SE-14": {
+   "CABLE": 25410,
+   "CTRL": 28079,
+   "DRIVE": 29088,
+   "FRAME": 131123,
+   "HUB": 25226,
+   "MOUNT": 22559,
+   "PANEL": 29622,
+   "SENSOR": 126946
+  },
+  "HUB-SE-20": {
+   "CABLE": 27204,
+   "CTRL": 22474,
+   "DRIVE": 25794,
+   "FRAME": 26662,
+   "HUB": 26658,
+   "MOUNT": 18920,
+   "PANEL": 25341,
+   "SENSOR": 25292
+  },
+  "HUB-SE-26": {
+   "CABLE": 25351,
+   "CTRL": 36837,
+   "DRIVE": 31558,
+   "FRAME": 28265,
+   "HUB": 24747,
+   "MOUNT": 27980,
+   "PANEL": 24457,
+   "SENSOR": 26727
+  },
+  "HUB-SW-04": {
+   "CABLE": 27073,
+   "CTRL": 31024,
+   "DRIVE": 27102,
+   "FRAME": 132768,
+   "HUB": 24855,
+   "MOUNT": 25458,
+   "PANEL": 24373,
+   "SENSOR": 129454
+  },
+  "HUB-SW-10": {
+   "CABLE": 25979,
+   "CTRL": 24522,
+   "DRIVE": 29502,
+   "FRAME": 128653,
+   "HUB": 26844,
+   "MOUNT": 30994,
+   "PANEL": 23941,
+   "SENSOR": 127794
+  },
+  "HUB-SW-16": {
+   "CABLE": 28643,
+   "CTRL": 23827,
+   "DRIVE": 26360,
+   "FRAME": 132360,
+   "HUB": 23727,
+   "MOUNT": 28039,
+   "PANEL": 26732,
+   "SENSOR": 131734
+  },
+  "HUB-SW-22": {
+   "CABLE": 27464,
+   "CTRL": 26427,
+   "DRIVE": 26220,
+   "FRAME": 29034,
+   "HUB": 30497,
+   "MOUNT": 25428,
+   "PANEL": 26732,
+   "SENSOR": 23555
+  },
+  "HUB-SW-28": {
+   "CABLE": 31642,
+   "CTRL": 31085,
+   "DRIVE": 32193,
+   "FRAME": 22237,
+   "HUB": 30999,
+   "MOUNT": 26581,
+   "PANEL": 28813,
+   "SENSOR": 28537
+  }
+ },
+ "pending_confirmations": [
+  "Approve the proposed allocation (outputs/q4_allocation_proposed.csv); it replaces released plan 2 (v3, 2026-10-23), which predates KCL-2026-118 and allocates 3,042,008 units that will not arrive.",
+  "Kestrel Components (supply planning) to confirm the 2,055 Kestrel ASNs due 2026-10-28..11-01 at the 12 hubs not listed in KCL-2026-118 (HUB-xx-19..30; 667,853 units): the 2026-10-22 e-mail warned of a ~1/3 cut on frames and sensors but the formal notice does not revise them.",
+  "Kestrel to confirm that the partial recovery for HUB-CE-18 in KCL-2026-118-R1 (DOC-07566) is firm (89,001 units above the notice).",
+  "Commercial Contracts / master data: update dim_customer tier for Lumen Energy 1587, Apex Labs 4076 and Ember Retail 4680 (P1 from 2026-10-24 per DOC-00866, DOC-07445, DOC-05266; table still shows STD). Falcon Labs 5275 becomes P1 only on 2026-12-02 (DOC-01305) and is treated as STD now.",
+  "Confirm order status semantics: status R treated as firm (released), P as pending/not firm, C excluded; no data dictionary in the source.",
+  "Decide on the valid expedite quotes (proposal only, no booking): Cobalt Supply 2, 232 FRAME units at USD 24 (DOC-01001, valid to 2026-11-05) and Ember Manufacturing 4, 698 DRIVE units at USD 40 (DOC-04811, valid to 2026-11-05), USD 33,488 in total; confirm item mix, destination hubs and supplier qualification (neither supplier is in the sourcing table for that family). The Delta Industries 3 sensor quote (DOC-02483) expired on 2026-10-25 and is excluded.",
+  "Decide what to do with 354,379 arriving units on 1,031 hub-items with no site history, firm order or forecast at that hub (held at hub; the released plan did not allocate them either).",
+  "Firm shortfall that allocation cannot fix (no ASN for the hub-item, or ASN after 2026-11-01): consider inter-site transfers or customer date changes; not modelled here.",
+  "BASE forecast in fcst_weekly (27.0M units for wk 2026-11-02) is ~20% above the back-tested history model (22.6M), which reproduces the recurring 13-week step-down; demand planning to confirm which to use."
+ ]
+}

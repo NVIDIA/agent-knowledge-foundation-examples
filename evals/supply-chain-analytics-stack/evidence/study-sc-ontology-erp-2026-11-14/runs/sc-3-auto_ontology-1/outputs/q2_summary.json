@@ -1,0 +1,120 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status_cd": "REL",
+  "created_ts": "2026-10-23T16:30"
+ },
+ "other_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "rule_inferred": {
+  "plan_hub_items": 29992,
+  "plan_total_equals_original_asn_qty": 29992,
+  "equal_split_within_1_unit": 29992,
+  "arriving_hub_items_not_in_plan": 1031,
+  "arriving_units_not_in_plan_after_notices": 354379,
+  "plan_hub_items_without_arriving_asn": 0,
+  "avg_sites_per_hub_item": 3.46
+ },
+ "rule_text": "v3 splits each hub-item ASN quantity (original, pre-revision) equally across a fixed site list; it does not look at firm orders or stock.",
+ "plan_units_written": 13328888,
+ "plan_units_executable_after_notices": 10286880,
+ "firm_due_units": 495382,
+ "firm_due_site_items": 11271,
+ "firm_due_site_items_with_plan_line": 4013,
+ "plan_units_landing_on_firm_due_site_items": 515344,
+ "coverage_stock_only": 0.7567,
+ "coverage_plan_as_written": 0.8357,
+ "coverage_plan_as_executed_after_cut": 0.8348,
+ "short_units_as_written": 81373,
+ "short_units_as_executed": 81860,
+ "short_site_items_as_executed": 2851,
+ "priority_firm_due_units": 51032,
+ "by_family": [
+  {
+   "family_cd": "CABLE",
+   "firm_due": 62787,
+   "usable_stock": 2184969,
+   "qty_alloc": 843216,
+   "alloc_executed": 843216,
+   "covered_written": 50067,
+   "covered_executed": 50067
+  },
+  {
+   "family_cd": "CTRL",
+   "firm_due": 59167,
+   "usable_stock": 2208138,
+   "qty_alloc": 825825,
+   "alloc_executed": 825825,
+   "covered_written": 47061,
+   "covered_executed": 47061
+  },
+  {
+   "family_cd": "DRIVE",
+   "firm_due": 63521,
+   "usable_stock": 2201404,
+   "qty_alloc": 812275,
+   "alloc_executed": 812275,
+   "covered_written": 51078,
+   "covered_executed": 51078
+  },
+  {
+   "family_cd": "FRAME",
+   "firm_due": 61742,
+   "usable_stock": 2186461,
+   "qty_alloc": 4232882,
+   "alloc_executed": 2713407,
+   "covered_written": 57037,
+   "covered_executed": 56827
+  },
+  {
+   "family_cd": "HUB",
+   "firm_due": 61646,
+   "usable_stock": 2185565,
+   "qty_alloc": 795176,
+   "alloc_executed": 795176,
+   "covered_written": 49417,
+   "covered_executed": 49417
+  },
+  {
+   "family_cd": "MOUNT",
+   "firm_due": 60879,
+   "usable_stock": 2200673,
+   "qty_alloc": 788904,
+   "alloc_executed": 788904,
+   "covered_written": 49349,
+   "covered_executed": 49349
+  },
+  {
+   "family_cd": "PANEL",
+   "firm_due": 61638,
+   "usable_stock": 2210427,
+   "qty_alloc": 794738,
+   "alloc_executed": 794738,
+   "covered_written": 50153,
+   "covered_executed": 50153
+  },
+  {
+   "family_cd": "SENSOR",
+   "firm_due": 64002,
+   "usable_stock": 2196506,
+   "qty_alloc": 4235872,
+   "alloc_executed": 2713339,
+   "covered_written": 59847,
+   "covered_executed": 59570
+  }
+ ]
+}

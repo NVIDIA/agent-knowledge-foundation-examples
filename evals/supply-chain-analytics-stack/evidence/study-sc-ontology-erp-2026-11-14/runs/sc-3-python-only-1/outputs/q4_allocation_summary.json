@@ -1,0 +1,187 @@
+{
+ "evaluation": {
+  "plan": "proposed (priority waterfall)",
+  "allocated_units": 10286880,
+  "p1_firm_due": 62806,
+  "p1_cov_pct": 85.36,
+  "firm_due": 619023,
+  "firm_cov_pct": 84.22,
+  "firm_short_units": 97690,
+  "p1_short_units": 9196,
+  "fcst_need_week": 22574452,
+  "fcst_cov_pct": 71.65,
+  "sites_with_firm_due": 1904,
+  "sites_below_90pct_firm": 1061,
+  "worst_site_firm_cov_pct": 0.0,
+  "by_family": [
+   {
+    "family_cd": "CABLE",
+    "firm_cov_pct": 80.25,
+    "fcst_cov_pct": 67.12
+   },
+   {
+    "family_cd": "CTRL",
+    "firm_cov_pct": 80.42,
+    "fcst_cov_pct": 67.09
+   },
+   {
+    "family_cd": "DRIVE",
+    "firm_cov_pct": 81.64,
+    "fcst_cov_pct": 66.83
+   },
+   {
+    "family_cd": "FRAME",
+    "firm_cov_pct": 92.68,
+    "fcst_cov_pct": 86.28
+   },
+   {
+    "family_cd": "HUB",
+    "firm_cov_pct": 81.61,
+    "fcst_cov_pct": 66.65
+   },
+   {
+    "family_cd": "MOUNT",
+    "firm_cov_pct": 81.64,
+    "fcst_cov_pct": 66.57
+   },
+   {
+    "family_cd": "PANEL",
+    "firm_cov_pct": 81.6,
+    "fcst_cov_pct": 66.65
+   },
+   {
+    "family_cd": "SENSOR",
+    "firm_cov_pct": 93.56,
+    "fcst_cov_pct": 85.88
+   }
+  ]
+ },
+ "supply_units": 10641259,
+ "allocated_units": 10286880,
+ "allocation_rows": 99286,
+ "hub_items_supplied": 31023,
+ "hub_items_without_any_site_demand": 1031,
+ "units_held_at_hub_no_site_demand": 354379,
+ "waterfall_tier_totals": {
+  "n1_p1_firm": 5184.0,
+  "n2_firm": 48118.0,
+  "n3_fcst": 3068580.2,
+  "n4_cover": 7164997.8
+ },
+ "lp_check": {
+  "tag": "q4_base",
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "vars": 415056,
+  "constraints": 29992,
+  "objective": -13136030.177999884,
+  "tier_totals_lp": {
+   "n1_p1_firm": 5184.0,
+   "n2_firm": 48118.0,
+   "n3_fcst": 3068580.2,
+   "n4_cover": 7164997.8
+  },
+  "solver": "scipy 1.18.1 HiGHS, CPU control for cuOpt",
+  "arrays": "outputs/lp_q4_base.npz (cuOpt DataModel layout: CSR values/indices/offsets, bounds, objective)"
+ },
+ "lp_matches_waterfall_tiers": true,
+ "contract_priority_customers": [
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 96,
+   "item_id": 298,
+   "qty_ord": 74,
+   "usable_ea": 74,
+   "units": 18.0,
+   "p1": 74.0,
+   "c1": 74.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 96,
+   "item_id": 2125,
+   "qty_ord": 38,
+   "usable_ea": 116,
+   "units": 47.0,
+   "p1": 38.0,
+   "c1": 38.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 96,
+   "item_id": 2527,
+   "qty_ord": 63,
+   "usable_ea": 99,
+   "units": 0.0,
+   "p1": 63.0,
+   "c1": 63.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 96,
+   "item_id": 2744,
+   "qty_ord": 49,
+   "usable_ea": 70,
+   "units": 57.0,
+   "p1": 49.0,
+   "c1": 49.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 774,
+   "item_id": 1667,
+   "qty_ord": 39,
+   "usable_ea": 43,
+   "units": 389.0,
+   "p1": 39.0,
+   "c1": 39.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 774,
+   "item_id": 2029,
+   "qty_ord": 16,
+   "usable_ea": 33,
+   "units": 141.0,
+   "p1": 16.0,
+   "c1": 16.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 1587,
+   "cust_nm": "Lumen Energy 1587",
+   "site_id": 774,
+   "item_id": 2393,
+   "qty_ord": 34,
+   "usable_ea": 49,
+   "units": 0.0,
+   "p1": 34.0,
+   "c1": 34.0,
+   "site_item_p1_fill_pct": 100.0
+  },
+  {
+   "cust_id": 4076,
+   "cust_nm": "Apex Labs 4076",
+   "site_id": 1285,
+   "item_id": 297,
+   "qty_ord": 56,
+   "usable_ea": 64,
+   "units": 0.0,
+   "p1": 56.0,
+   "c1": 56.0,
+   "site_item_p1_fill_pct": 100.0
+  }
+ ],
+ "allocation_file": "outputs/q4_allocation_proposed.csv",
+ "backend": "pandas 2.3.3, CPU control for cuDF"
+}

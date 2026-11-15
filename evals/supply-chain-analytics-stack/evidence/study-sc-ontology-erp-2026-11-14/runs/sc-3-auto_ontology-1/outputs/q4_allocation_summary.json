@@ -1,0 +1,73 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+ "lp": {
+  "solver": "scipy 1.18.1 linprog(method=highs), CPU control for cuOpt LP",
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": -44197805.0,
+  "vars": 352660,
+  "constraints": 88165,
+  "nnz": 169355
+ },
+ "lp_arrays_for_cuopt": "outputs/q4_lp_base.npz",
+ "allocation_file": "outputs/q4_allocation_proposed.csv",
+ "rows": 93705,
+ "hub_items_over_supply": 0,
+ "need_totals": {
+  "T1": 11824,
+  "T2": 108717,
+  "T3": 9259652,
+  "T4": 66410404
+ },
+ "tier_units_allocated": {
+  "T1": 3938,
+  "T2": 37786,
+  "T3": 3010122,
+  "T4": 6379985
+ },
+ "tier_fill_rate": {
+  "T1": 0.3331,
+  "T2": 0.3476,
+  "T3": 0.3251,
+  "T4": 0.0961
+ },
+ "proposed": {
+  "units_allocated": 9431831,
+  "units_arriving": 10641259,
+  "units_held_at_hub": 1209428,
+  "firm_due_units": 495382,
+  "firm_coverage": 0.8409,
+  "firm_short_units": 78817,
+  "firm_short_site_items": 2707,
+  "priority_coverage": 0.8455,
+  "priority_short_units": 7886,
+  "contract_priority_coverage": 1.0,
+  "advisory_wk1_coverage_supported": 0.7214,
+  "advisory_wk1_coverage_frame_sensor": 0.8636,
+  "advisory_wk1_coverage_other_families": 0.6738
+ },
+ "current_rule_same_supply": {
+  "units_allocated": 10286880,
+  "units_arriving": 10641259,
+  "units_held_at_hub": 354379,
+  "firm_due_units": 495382,
+  "firm_coverage": 0.8348,
+  "firm_short_units": 81860,
+  "firm_short_site_items": 2851,
+  "priority_coverage": 0.8401,
+  "priority_short_units": 8158,
+  "contract_priority_coverage": 1.0,
+  "advisory_wk1_coverage_supported": 0.7052,
+  "advisory_wk1_coverage_frame_sensor": 0.8324,
+  "advisory_wk1_coverage_other_families": 0.6626
+ },
+ "by_family_units": {
+  "CABLE": 770948,
+  "CTRL": 761670,
+  "DRIVE": 738668,
+  "FRAME": 2499074,
+  "HUB": 726650,
+  "MOUNT": 720413,
+  "PANEL": 728852,
+  "SENSOR": 2485556
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "tag": "q4_base",
+ "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "vars": 415056,
+ "constraints": 29992,
+ "objective": -13136030.177999884,
+ "tier_totals_lp": {
+  "n1_p1_firm": 5184.0,
+  "n2_firm": 48118.0,
+  "n3_fcst": 3068580.2,
+  "n4_cover": 7164997.8
+ },
+ "solver": "scipy 1.18.1 HiGHS, CPU control for cuOpt",
+ "arrays": "outputs/lp_q4_base.npz (cuOpt DataModel layout: CSR values/indices/offsets, bounds, objective)"
+}

@@ -1,0 +1,6 @@
+{
+ "file": "outputs/q1_open_orders_due.csv",
+ "rows": 21714,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "rule": "req_dt <= 2026-11-02; status R = firm (released), P = pending (not firm, sensitivity only), C excluded"
+}

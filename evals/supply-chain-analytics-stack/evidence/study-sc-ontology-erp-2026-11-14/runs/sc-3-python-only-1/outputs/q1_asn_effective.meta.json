@@ -1,0 +1,6 @@
+{
+ "file": "outputs/q1_asn_effective.csv",
+ "rows": 51864,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "rule": "eta_dt <= 2026-11-01 counts; R1 correction > formal notice > ASN table; informal e-mail ignored"
+}

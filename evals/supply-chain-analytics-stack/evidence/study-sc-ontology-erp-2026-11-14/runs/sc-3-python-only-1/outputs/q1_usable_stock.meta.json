@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q1_usable_stock.csv",
+ "rows": 300074,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "rule": "inv_stat_cd 10 (unrestricted) only, own stock (spc_stk_cd blank; K=consignment excluded), CS converted with dim_item.case_qty",
+ "snap_dt": "2026-10-26"
+}

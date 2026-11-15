@@ -1,0 +1,62 @@
+[
+ {
+  "study": "supply-chain-ontology-erp:ontology-checkpoints",
+  "measure": "accuracy",
+  "baseline_arm": "python-only",
+  "treatment_arm": "auto_ontology",
+  "units": 16,
+  "seeds": 1,
+  "planned_units": 16,
+  "baseline": 0.8125,
+  "treatment": 1.0,
+  "difference": 0.1875,
+  "interval": [
+   0.1875,
+   0.1875
+  ],
+  "mcnemar_p": 0.25,
+  "discordant": {
+   "treatment_only": 3,
+   "baseline_only": 0
+  },
+  "verdict": "not shown"
+ },
+ {
+  "study": "supply-chain-ontology-erp:wall-clock",
+  "measure": "continuous",
+  "baseline_arm": "python-only",
+  "treatment_arm": "auto_ontology",
+  "seeds": 1,
+  "planned_seeds": 1,
+  "min_runs_per_arm": 1,
+  "ratio": 1.617,
+  "speedup": 0.618,
+  "interval": [
+   1.617,
+   1.617
+  ],
+  "per_seed": {
+   "3": 1.617
+  },
+  "verdict": "underpowered"
+ },
+ {
+  "study": "supply-chain-ontology-erp:tokens",
+  "measure": "continuous",
+  "baseline_arm": "python-only",
+  "treatment_arm": "auto_ontology",
+  "seeds": 1,
+  "planned_seeds": 1,
+  "min_runs_per_arm": 1,
+  "ratio": 1.5053,
+  "speedup": 0.664,
+  "interval": [
+   1.5053,
+   1.5053
+  ],
+  "per_seed": {
+   "3": 1.5053
+  },
+  "verdict": "underpowered"
+ }
+]

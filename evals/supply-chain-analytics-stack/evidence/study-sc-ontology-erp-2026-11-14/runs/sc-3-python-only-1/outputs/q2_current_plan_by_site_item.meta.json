@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q2_current_plan_by_site_item.csv",
+ "rows": 103764,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "plan_id": 2,
+ "qty_realised": "plan line x (effective ASN / ASN table) for its hub-item, i.e. pro rata to what arrives"
+}

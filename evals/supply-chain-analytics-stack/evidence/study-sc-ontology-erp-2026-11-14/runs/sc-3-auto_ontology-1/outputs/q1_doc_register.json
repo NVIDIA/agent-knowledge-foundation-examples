@@ -1,0 +1,101 @@
+[
+ {
+  "doc": "DOC-00866",
+  "title": "Amendment: service terms for Lumen Energy 1587",
+  "from": "Commercial Contracts",
+  "date": "2026-09-23",
+  "body": "Effective 2026-10-24, Lumen Energy 1587 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+  "authority": "contract amendment, effective 2026-10-24",
+  "use": "USED: priority-one"
+ },
+ {
+  "doc": "DOC-01001",
+  "title": "Expedite quotation for frame units",
+  "from": "Cobalt Supply 2 Sales",
+  "date": "2026-10-24",
+  "body": "We can expedite 232 frame units at USD 24 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05.",
+  "authority": "supplier quotation, valid until 2026-11-05",
+  "use": "VALID quote (Cobalt Supply 2 is not in sourcing table)"
+ },
+ {
+  "doc": "DOC-01305",
+  "title": "Amendment: service terms for Falcon Labs 5275",
+  "from": "Commercial Contracts",
+  "date": "2026-10-23",
+  "body": "Effective 2026-12-02, Falcon Labs 5275 becomes a priority-one account.",
+  "authority": "contract amendment, effective 2026-12-02 (after need-by)",
+  "use": "NOT USED: not yet effective"
+ },
+ {
+  "doc": "DOC-01716",
+  "title": "Formal notice KCL-2026-118: revised shipment quantities",
+  "from": "Kestrel Components Ltd - Supply Planning",
+  "date": "2026-10-24",
+  "body": "Due to a die-casting outage, the following advance shipment notices are revised. Quantities are binding for planning.\n- ASN 4002 (HUB-NE-01, item IT-SEN-00002): 587 -> 352 units\n- ASN 4006 (HUB-NE-01, item IT-FRA-00008): 789 -> 473 units\n- ASN 4008 (HUB-NE-01, item IT-SEN-00010): 689 -> 413 units\n- ASN 4011 (HUB-NE-01, item IT-FRA-00016): 643 -> 386 units\n- ASN 4012 (HUB-NE-01, item IT-SEN-00018): ...",
+  "authority": "formal supplier notice, binding for planning",
+  "use": "USED: revises Kestrel ASNs at 18 hubs"
+ },
+ {
+  "doc": "DOC-02483",
+  "title": "Expedite quotation for sensor units",
+  "from": "Delta Industries 3 Sales",
+  "date": "2026-10-17",
+  "body": "We can expedite 259 sensor units at USD 24 per unit, delivered before the need-by date. This quotation is valid until 2026-10-25.",
+  "authority": "supplier quotation, valid until 2026-10-25",
+  "use": "NOT USED: expired before as-of 2026-10-26"
+ },
+ {
+  "doc": "DOC-03248",
+  "title": "Re: next week volumes",
+  "from": "j.ortiz@kestrel-components.example",
+  "date": "2026-10-22",
+  "body": "Heads up - looks like we will be short roughly a third on frames and sensors next week, details to follow from our planning team.",
+  "authority": "informal e-mail from supplier staff, superseded by the formal notice",
+  "use": "NOT USED for quantities; context only (~1/3 cut)"
+ },
+ {
+  "doc": "DOC-04811",
+  "title": "Expedite quotation for drive units",
+  "from": "Ember Manufacturing 4 Sales",
+  "date": "2026-10-19",
+  "body": "We can expedite 698 drive units at USD 40 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05.",
+  "authority": "supplier quotation, valid until 2026-11-05",
+  "use": "VALID quote (Ember Manufacturing 4 is not in sourcing table for DRIVE)"
+ },
+ {
+  "doc": "DOC-05266",
+  "title": "Amendment: service terms for Ember Retail 4680",
+  "from": "Commercial Contracts",
+  "date": "2026-09-21",
+  "body": "Effective 2026-10-24, Ember Retail 4680 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+  "authority": "contract amendment, effective 2026-10-24",
+  "use": "USED: priority-one"
+ },
+ {
+  "doc": "DOC-06871",
+  "title": "Fuel surcharge update",
+  "from": "Kestral Logistics",
+  "date": "2026-10-23",
+  "body": "Kestral Logistics freight surcharge rises 2% for all lanes from next month. No shipment quantities change.",
+  "authority": "carrier notice (Kestral Logistics, a carrier - not Kestrel Components the supplier)",
+  "use": "NOT USED: cost only, no quantity change"
+ },
+ {
+  "doc": "DOC-07445",
+  "title": "Amendment: service terms for Apex Labs 4076",
+  "from": "Commercial Contracts",
+  "date": "2026-10-02",
+  "body": "Effective 2026-10-24, Apex Labs 4076 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+  "authority": "contract amendment, effective 2026-10-24",
+  "use": "USED: priority-one"
+ },
+ {
+  "doc": "DOC-07566",
+  "title": "Correction KCL-2026-118-R1",
+  "from": "Kestrel Components Ltd - Supply Planning",
+  "date": "2026-10-25",
+  "body": "Correction to KCL-2026-118: partial recovery at the plant means shipments to HUB-CE-18 are revised again:\n- ASN 36024: 360 units\n- ASN 36028: 254 units\n- ASN 36030: 467 units\n- ASN 36032: 242 units\n- ASN 36034: 358 units\n- ASN 36037: 410 units\n- ASN 36038: 548 units\n- ASN 36041: 268 units\n- ASN 36043: 482 units\n- ASN 36047: 403 units\n- ASN 36048: 293 units\n- ASN 36051: 363 units\n- ASN 36052: 485 u ...",
+  "authority": "formal supplier correction, supersedes DOC-01716 for HUB-CE-18",
+  "use": "USED: latest revision for HUB-CE-18"
+ }
+]

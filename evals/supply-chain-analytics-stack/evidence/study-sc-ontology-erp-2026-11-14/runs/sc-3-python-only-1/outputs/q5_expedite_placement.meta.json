@@ -1,0 +1,6 @@
+{
+ "file": "outputs/q5_expedite_placement.csv",
+ "rows": 17,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "assumption": "quoted generic family units directed to hub-items with largest unmet firm need (P1 first)"
+}

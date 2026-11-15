@@ -1,0 +1,33 @@
+{
+ "turns": 2,
+ "wall_clock_s": 943.988,
+ "assistant_messages": 60,
+ "tool_calls": 69,
+ "tool_errors": 0,
+ "tool_s": 244.851,
+ "cost_usd": 2.184,
+ "retries": 0,
+ "rate_limited": 0,
+ "retry_wait_s": 0.0,
+ "tokens": {
+  "input": 124,
+  "output": 75239,
+  "cacheRead": 5243064,
+  "cacheWrite": 152982,
+  "total": 5471409
+ },
+ "per_turn": [
+  {
+   "file": "sc-3-python-only-1-turn1.jsonl",
+   "wall_clock_s": 921.856,
+   "tool_calls": 65,
+   "tokens": 4870159
+  },
+  {
+   "file": "sc-3-python-only-1-turn2.jsonl",
+   "wall_clock_s": 22.132,
+   "tool_calls": 4,
+   "tokens": 601250
+  }
+ ]
+}

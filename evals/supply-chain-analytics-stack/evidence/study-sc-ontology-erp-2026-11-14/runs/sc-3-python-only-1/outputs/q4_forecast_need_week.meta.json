@@ -1,0 +1,8 @@
+{
+ "file": "outputs/q4_forecast_need_week.csv",
+ "rows": 300074,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "target_week": "2026-11-02",
+ "method": "gbm",
+ "horizon_weeks": 2
+}

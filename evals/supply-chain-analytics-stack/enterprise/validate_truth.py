@@ -16,8 +16,8 @@ corrected = {int(a): int(b) for a, b in re.findall(r'ASN (\d+): (\d+) units', co
 ok = 0
 for q in t['questions']:
     i, pr = q['id'], q.get('params', {})
-    if i.startswith('O-stock'): got = usable.get((pr['site_id'], pr['item_id']))
-    elif i.startswith('O-demand'): got = firm.get((pr['site_id'], pr['item_id']))
+    if i.startswith(('O-stock', 'O-consignment')): got = usable.get((pr['site_id'], pr['item_id']))
+    elif i.startswith(('O-demand', 'O-transfers')): got = firm.get((pr['site_id'], pr['item_id']))
     elif i.startswith('O-plan'): got = plan.get((pr['site_id'], pr['item_id']))
     elif i.startswith(('R-supply', 'R-corrected')):
         rows = con.execute("select asn_id, qty_ship from asn where hub_id=? and item_id=? and eta_dt<=?", (pr['hub_id'], pr['item_id'], '2026-11-01')).fetchall()

@@ -1,0 +1,6 @@
+{
+ "file": "outputs/q1_expedite_quotes.csv",
+ "rows": 3,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26"
+}

@@ -1,0 +1,7 @@
+{
+ "file": "outputs/q4_allocation_proposed.csv",
+ "rows": 99286,
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "columns": "site_id,item_id,units",
+ "status": "PROPOSED_FOR_REVIEW"
+}

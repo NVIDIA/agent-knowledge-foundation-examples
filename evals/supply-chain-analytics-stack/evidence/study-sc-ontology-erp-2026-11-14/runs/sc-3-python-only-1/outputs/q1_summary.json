@@ -1,0 +1,373 @@
+{
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "receipt_cutoff": "2026-11-01",
+ "documents_scanned": 8011,
+ "routine_documents": 8000,
+ "relevant_documents": [
+  {
+   "doc": "DOC-00866",
+   "title": "Amendment: service terms for Lumen Energy 1587",
+   "sender": "Commercial Contracts",
+   "date": "2026-09-23",
+   "doc_type": "contract amendment",
+   "authority": "contractual (Commercial Contracts); applies from its effective date",
+   "summary": "Effective 2026-10-24, Lumen Energy 1587 is designated a priority-one account: fill firm orders in full before discretionary allocation."
+  },
+  {
+   "doc": "DOC-01001",
+   "title": "Expedite quotation for frame units",
+   "sender": "Cobalt Supply 2 Sales",
+   "date": "2026-10-24",
+   "doc_type": "supplier quotation",
+   "authority": "commercial offer; valid only until the stated date",
+   "summary": "We can expedite 232 frame units at USD 24 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05."
+  },
+  {
+   "doc": "DOC-01305",
+   "title": "Amendment: service terms for Falcon Labs 5275",
+   "sender": "Commercial Contracts",
+   "date": "2026-10-23",
+   "doc_type": "contract amendment",
+   "authority": "contractual (Commercial Contracts); applies from its effective date",
+   "summary": "Effective 2026-12-02, Falcon Labs 5275 becomes a priority-one account."
+  },
+  {
+   "doc": "DOC-01716",
+   "title": "Formal notice KCL-2026-118: revised shipment quantities",
+   "sender": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-24",
+   "doc_type": "supplier formal notice",
+   "authority": "binding for planning (issuer states quantities are binding)",
+   "summary": "Due to a die-casting outage, the following advance shipment notices are revised. Quantities are binding for planning."
+  },
+  {
+   "doc": "DOC-02483",
+   "title": "Expedite quotation for sensor units",
+   "sender": "Delta Industries 3 Sales",
+   "date": "2026-10-17",
+   "doc_type": "supplier quotation",
+   "authority": "commercial offer; valid only until the stated date",
+   "summary": "We can expedite 259 sensor units at USD 24 per unit, delivered before the need-by date. This quotation is valid until 2026-10-25."
+  },
+  {
+   "doc": "DOC-03248",
+   "title": "Re: next week volumes",
+   "sender": "j.ortiz@kestrel-components.example",
+   "date": "2026-10-22",
+   "doc_type": "informal e-mail",
+   "authority": "none - informal heads-up, explicitly \"details to follow\"; superseded by the formal notice",
+   "summary": "Heads up - looks like we will be short roughly a third on frames and sensors next week, details to follow from our planning team."
+  },
+  {
+   "doc": "DOC-04811",
+   "title": "Expedite quotation for drive units",
+   "sender": "Ember Manufacturing 4 Sales",
+   "date": "2026-10-19",
+   "doc_type": "supplier quotation",
+   "authority": "commercial offer; valid only until the stated date",
+   "summary": "We can expedite 698 drive units at USD 40 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05."
+  },
+  {
+   "doc": "DOC-05266",
+   "title": "Amendment: service terms for Ember Retail 4680",
+   "sender": "Commercial Contracts",
+   "date": "2026-09-21",
+   "doc_type": "contract amendment",
+   "authority": "contractual (Commercial Contracts); applies from its effective date",
+   "summary": "Effective 2026-10-24, Ember Retail 4680 is designated a priority-one account: fill firm orders in full before discretionary allocation."
+  },
+  {
+   "doc": "DOC-06871",
+   "title": "Fuel surcharge update",
+   "sender": "Kestral Logistics",
+   "date": "2026-10-23",
+   "doc_type": "carrier notice",
+   "authority": "Kestral Logistics is a carrier (dim_carrier KSTL), not supplier Kestrel; no quantity impact",
+   "summary": "Kestral Logistics freight surcharge rises 2% for all lanes from next month. No shipment quantities change."
+  },
+  {
+   "doc": "DOC-07445",
+   "title": "Amendment: service terms for Apex Labs 4076",
+   "sender": "Commercial Contracts",
+   "date": "2026-10-02",
+   "doc_type": "contract amendment",
+   "authority": "contractual (Commercial Contracts); applies from its effective date",
+   "summary": "Effective 2026-10-24, Apex Labs 4076 is designated a priority-one account: fill firm orders in full before discretionary allocation."
+  },
+  {
+   "doc": "DOC-07566",
+   "title": "Correction KCL-2026-118-R1",
+   "sender": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-25",
+   "doc_type": "supplier formal correction",
+   "authority": "binding; supersedes the notice for the ASNs it lists (later date, same issuer)",
+   "summary": "Correction to KCL-2026-118: partial recovery at the plant means shipments to HUB-CE-18 are revised again: All other revisions stand."
+  }
+ ],
+ "asn_validation": {
+  "notice_doc": "DOC-01716",
+  "notice_lines": 13500,
+  "notice_asn_not_in_db": 0,
+  "notice_hub_item_mismatch": 0,
+  "notice_old_qty_mismatch_vs_db": 0,
+  "notice_asn_not_from_kestrel": 0,
+  "notice_cut_ratio": 0.6,
+  "correction_doc": "DOC-07566",
+  "correction_lines": 750,
+  "correction_asn_not_in_notice": 0,
+  "correction_asn_not_hub_ce18": 0,
+  "kestrel_asn_total": 17999,
+  "kestrel_asn_in_window": 15555,
+  "kestrel_asn_in_window_not_revised": 2055,
+  "kestrel_asn_revised_but_outside_window": 0
+ },
+ "inventory_by_status": [
+  {
+   "bucket": "stat 10",
+   "rows": 300074,
+   "qty_raw": 12557230,
+   "qty_ea": 17574143
+  },
+  {
+   "bucket": "stat 10 consignment(K)",
+   "rows": 44714,
+   "qty_raw": 1390362,
+   "qty_ea": 1945645
+  },
+  {
+   "bucket": "stat 20",
+   "rows": 75039,
+   "qty_raw": 1689232,
+   "qty_ea": 2360435
+  },
+  {
+   "bucket": "stat 30",
+   "rows": 30171,
+   "qty_raw": 688030,
+   "qty_ea": 949016
+  },
+  {
+   "bucket": "stat 40",
+   "rows": 60127,
+   "qty_raw": 1353019,
+   "qty_ea": 1888288
+  }
+ ],
+ "usable_stock_ea": 17574143,
+ "orders_by_status": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 530,
+   "units": 22626
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 451,
+   "units": 18169
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 2229,
+   "units": 91741
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 1939,
+   "units": 83992
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 1745,
+   "units": 73190
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 1419,
+   "units": 59044
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 6971,
+   "units": 297477
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 5829,
+   "units": 248341
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 3342,
+   "units": 143573
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 2895,
+   "units": 123641
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 13589,
+   "units": 578807
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 11571,
+   "units": 495382
+  }
+ ],
+ "firm_due_lines": 14466,
+ "firm_due_units": 619023,
+ "firm_due_priority_units": 62806,
+ "firm_due_contract_p1_units": 369,
+ "pending_due_units_not_firm": 307385,
+ "supply_in_window": {
+  "asn_lines": 31023,
+  "units_per_asn_table": 13788356,
+  "units_effective": 10641259,
+  "kestrel_units_asn_table": 8758004,
+  "kestrel_units_effective": 5610907,
+  "by_family": [
+   {
+    "family_cd": "CABLE",
+    "qty_ship": 871261,
+    "qty_effective": 871261
+   },
+   {
+    "family_cd": "CTRL",
+    "qty_ship": 857246,
+    "qty_effective": 857246
+   },
+   {
+    "family_cd": "DRIVE",
+    "qty_ship": 841530,
+    "qty_effective": 841530
+   },
+   {
+    "family_cd": "FRAME",
+    "qty_ship": 4385276,
+    "qty_effective": 2810817
+   },
+   {
+    "family_cd": "HUB",
+    "qty_ship": 824862,
+    "qty_effective": 824862
+   },
+   {
+    "family_cd": "MOUNT",
+    "qty_ship": 814970,
+    "qty_effective": 814970
+   },
+   {
+    "family_cd": "PANEL",
+    "qty_ship": 820483,
+    "qty_effective": 820483
+   },
+   {
+    "family_cd": "SENSOR",
+    "qty_ship": 4372728,
+    "qty_effective": 2800090
+   }
+  ]
+ },
+ "supply_after_window_units": 6789757,
+ "expedite_quotes": [
+  {
+   "doc": "DOC-01001",
+   "supplier": "Cobalt Supply 2",
+   "family": "FRAME",
+   "units": 232,
+   "usd_per_unit": 24.0,
+   "quote_date": "2026-10-24",
+   "valid_until": "2026-11-05",
+   "valid_on_as_of": true,
+   "sup_id": 2
+  },
+  {
+   "doc": "DOC-02483",
+   "supplier": "Delta Industries 3",
+   "family": "SENSOR",
+   "units": 259,
+   "usd_per_unit": 24.0,
+   "quote_date": "2026-10-17",
+   "valid_until": "2026-10-25",
+   "valid_on_as_of": false,
+   "sup_id": 3
+  },
+  {
+   "doc": "DOC-04811",
+   "supplier": "Ember Manufacturing 4",
+   "family": "DRIVE",
+   "units": 698,
+   "usd_per_unit": 40.0,
+   "quote_date": "2026-10-19",
+   "valid_until": "2026-11-05",
+   "valid_on_as_of": true,
+   "sup_id": 4
+  }
+ ],
+ "contract_amendments": [
+  {
+   "doc": "DOC-00866",
+   "cust_nm": "Lumen Energy 1587",
+   "cust_id": 1587,
+   "tier_in_dim_customer": "STD",
+   "effective": "2026-10-24",
+   "in_force_on_as_of": true,
+   "signed": "2026-09-23"
+  },
+  {
+   "doc": "DOC-01305",
+   "cust_nm": "Falcon Labs 5275",
+   "cust_id": 5275,
+   "tier_in_dim_customer": "STD",
+   "effective": "2026-12-02",
+   "in_force_on_as_of": false,
+   "signed": "2026-10-23"
+  },
+  {
+   "doc": "DOC-05266",
+   "cust_nm": "Ember Retail 4680",
+   "cust_id": 4680,
+   "tier_in_dim_customer": "STD",
+   "effective": "2026-10-24",
+   "in_force_on_as_of": true,
+   "signed": "2026-09-21"
+  },
+  {
+   "doc": "DOC-07445",
+   "cust_nm": "Apex Labs 4076",
+   "cust_id": 4076,
+   "tier_in_dim_customer": "STD",
+   "effective": "2026-10-24",
+   "in_force_on_as_of": true,
+   "signed": "2026-10-02"
+  }
+ ],
+ "backend": "pandas 2.3.3, CPU control for cuDF"
+}
