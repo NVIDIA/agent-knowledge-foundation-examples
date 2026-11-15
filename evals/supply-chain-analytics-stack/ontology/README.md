@@ -20,3 +20,18 @@ The same catalog serves the example's optional `AUTO_ONTOLOGY_DIR` runtime.
 Results: [`../evidence/native-ontology-sql/results.json`](../evidence/native-ontology-sql/results.json).
 Next step: contribute `supply_mvp` as a dataset to `ontology-sql-eval`, which also gives this
 comparison its Gym arms.
+
+## Agent runs with Auto Ontology
+
+The `supply-chain-ontology-*` studies in [`../../studies/`](../../studies/) run the example as a user would, once
+without and once with a deployed Auto Ontology:
+
+1. Generate the data with the study's `data` command, or let `run_study.py ... --prepare-only` do it.
+2. Deploy Auto Ontology (the `nvidia-ontology-setup` skill) and connect it to the run's `data/warehouse.sqlite`
+   (`CONNECTION_STRINGS=sqlite:////<mounted path>/warehouse.sqlite`); wait for ingestion and the semantic compile.
+3. Load the generator's definitions as certified descriptions, then check them on re-export:
+   `AUTO_ONTOLOGY_API_URL=... AUTO_ONTOLOGY_API_TOKEN=... python3.12 ontology/load_definitions.py <run>/data/sc-SEED`.
+4. `run_study.py SPEC WORK --seeds SEED --repeats 1 --env-file FILE`, with the two Auto Ontology variables in FILE.
+
+Each seed is its own warehouse, so repeat steps 2–3 per seed. Results: the `study-sc-ontology-*` folders under
+[`../evidence/`](../evidence/).

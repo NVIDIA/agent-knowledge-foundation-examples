@@ -27,11 +27,13 @@ def call(method, path, body=None):
 
 def nodes(database):
     """{table: (id, {column: id})} from the YAML export (ids sit on their own lines next to the names)."""
-    out, table, last_id = {}, None, None
+    out, table, last_id, db = {}, None, None, None
     for line in call('POST', '/api/model/export', {'databases': [], 'format': 'auto_ontology'}).splitlines():
         if m := re.match(r'\s*- id: (\S+)', line):
             last_id = m.group(1)
-        elif m := re.match(r'(\s*)name: (\S+)', line):
+        elif m := re.match(r'\s*database_name: (\S+)', line):
+            db, table = m.group(1), None
+        elif db == database and (m := re.match(r'(\s*)name: (\S+)', line)):
             depth = len(m.group(1))
             if depth == 8:
                 table = m.group(2)
@@ -50,7 +52,7 @@ def main():
     found, written = nodes(a.database), []
     for table, spec in meta.items():
         if table not in found:
-            sys.exit(f'{table}: not in the Auto Ontology catalog')
+            sys.exit(f'{table}: not in the Auto Ontology catalog for database {a.database}')
         table_id, columns = found[table]
         call('PATCH', f'/api/nodes/{table_id}', {'description': spec['description'], 'description_certified': True})
         written.append(table)
