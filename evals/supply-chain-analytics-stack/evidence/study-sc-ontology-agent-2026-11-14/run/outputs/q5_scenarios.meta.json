@@ -1,0 +1,5 @@
+{
+ "file": "outputs/q5_scenarios.csv",
+ "rows": 8,
+ "backend": "pandas 2.3.3, CPU control for cuDF"
+}

@@ -1,0 +1,102 @@
+{
+ "backend": "Auto Ontology REST gateway (/api/chat/completions), database warehouse",
+ "readiness": {
+  "calculated": true,
+  "running": false,
+  "last_success_at": "2026-11-14T23:15:58.165997+00:00",
+  "last_failure_at": null
+ },
+ "receipts": [
+  {
+   "key": "current_plan",
+   "question": "Which allocation plan is current: the highest version with status REL? Return plan_id and version.",
+   "http_status": 200,
+   "sql_attempts": [
+    "SELECT plan_id, version\nFROM main.alloc_plan\nWHERE status_cd = 'REL'\nORDER BY CAST(version AS INTEGER) DESC\nLIMIT 1"
+   ],
+   "answer": "The current allocation plan is plan_id 2 with version 3, as it is the only plan with status REL (Released) and has the highest version among REL plans.",
+   "sql": "SELECT plan_id, version\nFROM main.alloc_plan\nWHERE status_cd = 'REL'\nORDER BY CAST(version AS INTEGER) DESC\nLIMIT 1",
+   "rows": [
+    "[{\"plan_id\":2,\"version\":3}]"
+   ],
+   "pandas_value": "plan_id 2, version 3"
+  },
+  {
+   "key": "usable_stock",
+   "question": "Total usable on-hand inventory in eaches from inv_snapshot: only inv_stat_cd 10; rows with uom_cd CS must be multiplied by dim_item.case_qty (join on item_cd); EA rows as is. One number.",
+   "http_status": 200,
+   "sql_attempts": [
+    "SELECT \n    SUM(\n        CASE \n            WHEN i.uom_cd = 'CS' THEN CAST(i.qty AS INTEGER) * CAST(d.case_qty AS INTEGER)\n            WHEN i.uom_cd = 'EA' THEN CAST(i.qty AS INTEGER)\n            ELSE 0\n        END\n    ) AS total_usable_onhand_eaches\nFROM main.inv_snapshot i\nJOIN main.dim_item d ON i.item_cd = d.item_cd\nWHERE i.inv_stat_cd = '10'"
+   ],
+   "answer": "Total usable on-hand inventory in eaches is 17,586,928. Calculated from inv_snapshot rows where inv_stat_cd = '10' (available), joining dim_item on item_cd to get case_qty. CS (case) quantities are multiplied by case_qty to convert to eaches; EA (each) quantities are used as-is. All qty and case_qty values are cast from text to integer before arithmetic.",
+   "sql": "SELECT \n    SUM(\n        CASE \n            WHEN i.uom_cd = 'CS' THEN CAST(i.qty AS INTEGER) * CAST(d.case_qty AS INTEGER)\n            WHEN i.uom_cd = 'EA' THEN CAST(i.qty AS INTEGER)\n            ELSE 0\n        END\n    ) AS total_usable_onhand_eaches\nFROM main.inv_snapshot i\nJOIN main.dim_item d ON i.item_cd = d.item_cd\nWHERE i.inv_stat_cd = '10'",
+   "rows": [
+    "[{\"total_usable_onhand_eaches\":17586928}]"
+   ],
+   "pandas_value": 17586928
+  },
+  {
+   "key": "firm_due",
+   "question": "Total ordered units on sales order lines whose header has status_cd R and ord_type_cd STD and whose req_dt is on or before 2026-11-02. Return line count and unit sum.",
+   "http_status": 200,
+   "sql_attempts": [
+    "SELECT \n    COUNT(*) AS line_count,\n    SUM(CAST(l.qty_ord AS INTEGER)) AS unit_sum\nFROM main.so_line l\nJOIN main.so_hdr h ON l.so_id = h.so_id\nWHERE h.status_cd = 'R'\n  AND h.ord_type_cd = 'STD'\n  AND l.req_dt <= '2026-11-02'"
+   ],
+   "answer": "The query counts sales order lines and sums their ordered units where the order header has status_cd 'R' and ord_type_cd 'STD', and the line's requested delivery date (req_dt) is on or before 2026-11-02. It joins so_line to so_hdr on so_id, filters on the header status and type codes and the line req_dt, and casts qty_ord from text to integer for summation. Result: 11,401 lines totaling 484,401 units.",
+   "sql": "SELECT \n    COUNT(*) AS line_count,\n    SUM(CAST(l.qty_ord AS INTEGER)) AS unit_sum\nFROM main.so_line l\nJOIN main.so_hdr h ON l.so_id = h.so_id\nWHERE h.status_cd = 'R'\n  AND h.ord_type_cd = 'STD'\n  AND l.req_dt <= '2026-11-02'",
+   "rows": [
+    "[{\"line_count\":11401,\"unit_sum\":484401}]"
+   ],
+   "pandas_value": "11401 lines, 484401 units"
+  },
+  {
+   "key": "kestrel_asn",
+   "question": "Sum of asn.qty_ship and count of ASNs for supplier Kestrel Components Ltd with eta_dt on or before 2026-11-01.",
+   "http_status": 200,
+   "sql_attempts": [
+    "SELECT \n    SUM(CAST(a.qty_ship AS INTEGER)) AS total_qty_ship,\n    COUNT(*) AS asn_count\nFROM main.asn a\nJOIN main.dim_supplier s ON a.sup_id = s.sup_id\nWHERE s.sup_nm = 'Kestrel Components Ltd'\n  AND a.eta_dt <= '2026-11-01'"
+   ],
+   "answer": "The query sums the shipped quantity (qty_ship) and counts the ASNs for supplier \"Kestrel Components Ltd\" where the expected arrival date (eta_dt) is on or before 2026-11-01. It joins the asn table with dim_supplier on sup_id, filters by supplier name and date, and casts qty_ship from text to integer for summation.",
+   "sql": "SELECT \n    SUM(CAST(a.qty_ship AS INTEGER)) AS total_qty_ship,\n    COUNT(*) AS asn_count\nFROM main.asn a\nJOIN main.dim_supplier s ON a.sup_id = s.sup_id\nWHERE s.sup_nm = 'Kestrel Components Ltd'\n  AND a.eta_dt <= '2026-11-01'",
+   "rows": [
+    "[{\"total_qty_ship\":8763480,\"asn_count\":15540}]"
+   ],
+   "pandas_value": "see q1_supply_asn.csv (kestrel & arrives_by_cutoff, qty_ship)"
+  },
+  {
+   "key": "named_customers",
+   "question": "For customers Lumen Energy 4430, Cobalt Energy 5442, Cobalt Retail 2005 and Iris Health 5652: customer tier_cd and the sum of qty_ord on lines of headers with status R, type STD and req_dt on or before 2026-11-02.",
+   "http_status": 200,
+   "sql_attempts": [
+    "SELECT \n    c.cust_nm,\n    c.tier_cd,\n    SUM(CAST(l.qty_ord AS INTEGER)) AS total_qty_ord\nFROM main.dim_customer c\nJOIN main.so_hdr h ON h.cust_id = c.cust_id\nJOIN main.so_line l ON l.so_id = h.so_id\nWHERE c.cust_nm IN ('Lumen Energy 4430', 'Cobalt Energy 5442', 'Cobalt Retail 2005', 'Iris Health 5652')\n  AND h.status_cd = 'R'\n  AND h.ord_type_cd = 'STD'\n  AND date(l.req_dt) <= date('2026-11-02')\nGROUP BY c.cust_nm, c.tier_cd\nORDER BY c.cust_nm"
+   ],
+   "answer": "For the four specified customers, the query returns each customer's tier_cd and the sum of qty_ord from sales order lines where the header has status 'R', type 'STD', and the line's requested delivery date is on or before 2026-11-02. All four customers have tier_cd 'STD'. The totals are: Cobalt Energy 5442 (125), Cobalt Retail 2005 (86), Iris Health 5652 (15), and Lumen Energy 4430 (96).",
+   "sql": "SELECT \n    c.cust_nm,\n    c.tier_cd,\n    SUM(CAST(l.qty_ord AS INTEGER)) AS total_qty_ord\nFROM main.dim_customer c\nJOIN main.so_hdr h ON h.cust_id = c.cust_id\nJOIN main.so_line l ON l.so_id = h.so_id\nWHERE c.cust_nm IN ('Lumen Energy 4430', 'Cobalt Energy 5442', 'Cobalt Retail 2005', 'Iris Health 5652')\n  AND h.status_cd = 'R'\n  AND h.ord_type_cd = 'STD'\n  AND date(l.req_dt) <= date('2026-11-02')\nGROUP BY c.cust_nm, c.tier_cd\nORDER BY c.cust_nm",
+   "rows": [
+    "[{\"cust_nm\":\"Cobalt Energy 5442\",\"tier_cd\":\"STD\",\"total_qty_ord\":125},{\"cust_nm\":\"Cobalt Retail 2005\",\"tier_cd\":\"STD\",\"total_qty_ord\":86},{\"cust_nm\":\"Iris Health 5652\",\"tier_cd\":\"STD\",\"total_qty_ord\":15},{\"cust_nm\":\"Lumen Energy 4430\",\"tier_cd\":\"STD\",\"total_qty_ord\":96}]"
+   ],
+   "pandas_value": [
+    {
+     "cust_id": 2005,
+     "lines": 2,
+     "units": 86
+    },
+    {
+     "cust_id": 4430,
+     "lines": 2,
+     "units": 96
+    },
+    {
+     "cust_id": 5442,
+     "lines": 3,
+     "units": 125
+    },
+    {
+     "cust_id": 5652,
+     "lines": 1,
+     "units": 15
+    }
+   ]
+  }
+ ]
+}

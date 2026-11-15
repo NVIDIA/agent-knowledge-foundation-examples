@@ -1,0 +1,52 @@
+{
+ "id": "supply-chain-ontology-agent",
+ "written": "2026-11-14",
+ "status": "ready: an Auto Ontology deployment (PR #516) with the seed-3 warehouse ingested as database warehouse",
+ "question": "Run as a user would: does Auto Ontology change the agent's answers, decision, time or tokens on the supply-chain example?",
+ "example": "supply-chain-analytics-stack",
+ "data": "python3.12 examples/supply-chain-analytics-stack/generate_data.py --preset large --codes opaque --checkpoints study --seed SEED --out runs/sc-SEED",
+ "seeds": [
+  3
+ ],
+ "repeats": 1,
+ "arms": {
+  "python-only": "reused: the three seed-3 Python-only runs of the 2026-11-13 retrieval study (same data, prompt, model and harness)",
+  "auto_ontology": "RUNTIMES.md keeps the Python, Auto Ontology and Skills lines; AUTO_ONTOLOGY_API_URL and AUTO_ONTOLOGY_API_TOKEN set"
+ },
+ "baseline_arm": "python-only",
+ "treatment_arm": "auto_ontology",
+ "score": "python3.12 evals/supply-chain-analytics-stack/enterprise/score_run.py runs/sc-3 RUN --rows rows.jsonl",
+ "analyses": [
+  {
+   "name": "ontology-checkpoints",
+   "primary": true,
+   "measure": "accuracy",
+   "kind": "ontology",
+   "planned": {
+    "baseline": 0.4,
+    "treatment": 0.9
+   }
+  },
+  {
+   "name": "wall-clock",
+   "measure": "continuous",
+   "metric": "wall_clock_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 1
+   }
+  },
+  {
+   "name": "tokens",
+   "measure": "continuous",
+   "metric": "tokens",
+   "direction": "lower",
+   "planned": {
+    "seeds": 1
+   }
+  }
+ ],
+ "expectation": "The Python-only runs already scored 16/16 on ontology checkpoints (the SOP is among the documents), so an accuracy gain cannot show here; time, tokens and the q6 decision can.",
+ "rules": "Arms, analyses and thresholds are fixed here before the run. Report every analysis, whatever its verdict.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/supply-chain-ontology-agent.json ROWS.jsonl"
+}

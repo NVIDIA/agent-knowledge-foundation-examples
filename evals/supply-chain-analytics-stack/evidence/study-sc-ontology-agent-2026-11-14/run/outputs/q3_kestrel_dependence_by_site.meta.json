@@ -1,0 +1,5 @@
+{
+ "file": "outputs/q3_kestrel_dependence_by_site.csv",
+ "rows": 1875,
+ "backend": "networkx 3.6.1, CPU control for cuGraph"
+}

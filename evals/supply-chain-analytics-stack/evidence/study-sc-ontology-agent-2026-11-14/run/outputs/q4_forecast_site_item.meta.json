@@ -1,0 +1,5 @@
+{
+ "file": "outputs/q4_forecast_site_item.csv",
+ "rows": 300074,
+ "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2 Ridge, CPU control for cuML"
+}

@@ -27,8 +27,8 @@ the plan for what's missing: [evals/PLAN.md](evals/PLAN.md).
 | **Nemotron retrieval** (embed, parse, rerank) | Accuracy | **Shown** without documents: 0/21 → 21/21. **Not shown** for a coding agent that searches 8,012 documents itself: 0.96 vs 0.94 ([study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/)) | **Suggestive**: 9/11 → 11/11 | **Suggestive**: 0.62 → 1.00 |
 | | Efficiency | **Worse**: 32% slower, same tokens and cost ([study](evals/supply-chain-analytics-stack/evidence/study-sc-retrieval-2026-11-13/)) | Not run yet | Not run yet |
 | | Performance | Not run yet | Not run yet | Not run yet |
-| **Auto Ontology** | Accuracy | **Not shown** in controlled questions (+0.07); **suggestive** against schema-only SQL (25/27 vs 21/27) | Definitions **shown** (1/7 → 7/7 as text); Auto Ontology **not shown** (1/7; 3/7 with definitions) | **Worse**: 4/6 vs 6/6 for schema-only SQL |
-| | Efficiency | Not run yet | Not proven: 32–553 s per question | Not proven: one run hung for an hour |
+| **Auto Ontology** | Accuracy | **Not shown**: 16/16 with and without it when run as a user would (the definitions are also in a document); +0.07 in controlled questions; **suggestive** against schema-only SQL (25/27 vs 21/27) | Definitions **shown** (1/7 → 7/7 as text); Auto Ontology **not shown** (1/7; 3/7 with definitions) | **Worse**: 4/6 vs 6/6 for schema-only SQL |
+| | Efficiency | **Suggestive**, run as a user would: 3.5M tokens and $1.84 against 4.4–6.2M and $2.09–2.50, same answers ([one run](evals/supply-chain-analytics-stack/evidence/study-sc-ontology-agent-2026-11-14/)) | Not proven: 32–553 s per question | Not proven: one run hung for an hour |
 | | Performance | Not run yet | Not run yet | Not run yet |
 | **Kumo** | Accuracy | Not run yet | Not proven: runs live, 12 issuers | Not proven: ranks the ring first, as does the rule baseline (11 labels) |
 | | Efficiency | Not run yet | Not run yet | Not run yet |

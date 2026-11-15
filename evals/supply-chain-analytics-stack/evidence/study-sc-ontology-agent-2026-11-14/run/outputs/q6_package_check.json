@@ -1,0 +1,7 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "allocation_rows": 100578,
+ "allocated": 10282273,
+ "held_at_hub": 357208,
+ "hubs": 30
+}

@@ -1,0 +1,140 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "ml_backend": "scikit-learn 1.7.2 Ridge, CPU control for cuML",
+ "history_weeks": 104,
+ "series": 300074,
+ "level_resets_detected": [
+  "2025-01-27",
+  "2025-04-28",
+  "2025-07-28",
+  "2025-10-27",
+  "2026-01-26",
+  "2026-04-27",
+  "2026-07-27"
+ ],
+ "next_reset_expected": "2026-10-26 (13 weeks after 2026-07-27) - assumption",
+ "backtest_targets": [
+  "2026-08-03",
+  "2026-05-04",
+  "2026-02-02",
+  "2025-11-03"
+ ],
+ "horizon_weeks": 2,
+ "backtest_mean_by_model": [
+  {
+   "model": "RIDGE (cuML analog)",
+   "wape": 0.1262,
+   "bias_pct": -0.4887
+  },
+  {
+   "model": "MA4",
+   "wape": 0.1635,
+   "bias_pct": 12.7208
+  },
+  {
+   "model": "SNAIVE13",
+   "wape": 0.1642,
+   "bias_pct": -2.8063
+  },
+  {
+   "model": "SN13_RATIO",
+   "wape": 0.1726,
+   "bias_pct": 0.2768
+  },
+  {
+   "model": "TREND8 (BASE-like)",
+   "wape": 0.217,
+   "bias_pct": 18.4507
+  },
+  {
+   "model": "SN13_LEVEL_SHIFT",
+   "wape": 0.2202,
+   "bias_pct": 0.029
+  }
+ ],
+ "chosen_model": "RIDGE (cuML analog)",
+ "chosen_wape_by_family": {
+  "CABLE": 0.1267,
+  "CTRL": 0.1265,
+  "DRIVE": 0.1263,
+  "FRAME": 0.1257,
+  "HUB": 0.1263,
+  "MOUNT": 0.1255,
+  "PANEL": 0.1261,
+  "SENSOR": 0.1261
+ },
+ "forecast_2026_11_02": {
+  "model_total": 22537320,
+  "model_total_supported": 22488247,
+  "base_total": 27028108,
+  "base_total_on_dead_series": 418388,
+  "all_models_total": {
+   "MA4": 25311426,
+   "TREND8 (BASE-like)": 26522257,
+   "SNAIVE13": 22031823,
+   "SN13_LEVEL_SHIFT": 22650576,
+   "SN13_RATIO": 22699455,
+   "RIDGE (cuML analog)": 22537320
+  },
+  "last_actual_week_2026_10_19": 25827635
+ },
+ "support": {
+  "supported": 288532,
+  "unsupported": 11542,
+  "reasons": {
+   "no sales in last 4 weeks": 4609,
+   "backtest WAPE > 50%": 3990,
+   "intermittent (<10 of 13 weeks nonzero)": 2943
+  }
+ },
+ "by_family": [
+  {
+   "family_cd": "CABLE",
+   "fc_model": 2807825.0,
+   "fc_base": 3364757,
+   "last_wk_sold": 3214677
+  },
+  {
+   "family_cd": "CTRL",
+   "fc_model": 2826214.0,
+   "fc_base": 3388943,
+   "last_wk_sold": 3236152
+  },
+  {
+   "family_cd": "DRIVE",
+   "fc_model": 2801327.0,
+   "fc_base": 3380192,
+   "last_wk_sold": 3208748
+  },
+  {
+   "family_cd": "FRAME",
+   "fc_model": 2823866.0,
+   "fc_base": 3377404,
+   "last_wk_sold": 3236115
+  },
+  {
+   "family_cd": "HUB",
+   "fc_model": 2803940.0,
+   "fc_base": 3357063,
+   "last_wk_sold": 3215862
+  },
+  {
+   "family_cd": "MOUNT",
+   "fc_model": 2811656.0,
+   "fc_base": 3376791,
+   "last_wk_sold": 3226139
+  },
+  {
+   "family_cd": "PANEL",
+   "fc_model": 2833449.0,
+   "fc_base": 3382503,
+   "last_wk_sold": 3245959
+  },
+  {
+   "family_cd": "SENSOR",
+   "fc_model": 2829017.0,
+   "fc_base": 3400455,
+   "last_wk_sold": 3243983
+  }
+ ]
+}

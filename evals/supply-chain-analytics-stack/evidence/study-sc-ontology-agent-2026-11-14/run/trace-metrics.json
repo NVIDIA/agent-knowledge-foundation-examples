@@ -1,0 +1,33 @@
+{
+ "turns": 2,
+ "wall_clock_s": 975.326,
+ "assistant_messages": 61,
+ "tool_calls": 66,
+ "tool_errors": 1,
+ "tool_s": 235.35,
+ "cost_usd": 2.004,
+ "retries": 0,
+ "rate_limited": 0,
+ "retry_wait_s": 0.0,
+ "tokens": {
+  "input": 126,
+  "output": 77670,
+  "cacheRead": 4090226,
+  "cacheWrite": 133265,
+  "total": 4301287
+ },
+ "per_turn": [
+  {
+   "file": "sc-3-auto_ontology-1-turn1.jsonl",
+   "wall_clock_s": 948.445,
+   "tool_calls": 61,
+   "tokens": 3512682
+  },
+  {
+   "file": "sc-3-auto_ontology-1-turn2.jsonl",
+   "wall_clock_s": 26.881,
+   "tool_calls": 5,
+   "tokens": 788605
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "receipt_cutoff": "2026-11-01",
+ "documents": {
+  "total": 8012,
+  "routine": 8000,
+  "decision_relevant": [
+   {
+    "doc": "DOC-00762",
+    "title": "SOP-114 Replenishment data definitions",
+    "from": "Planning Excellence",
+    "date": "2026-04-09",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-01531",
+    "title": "Expedite quotation for frame units",
+    "from": "Cobalt Supply 2 Sales",
+    "date": "2026-10-24",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-02102",
+    "title": "Formal notice KCL-2026-118: revised shipment quantities",
+    "from": "Kestrel Components Ltd - Supply Planning",
+    "date": "2026-10-24",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-02167",
+    "title": "Expedite quotation for drive units",
+    "from": "Ember Manufacturing 4 Sales",
+    "date": "2026-10-21",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-02619",
+    "title": "Correction KCL-2026-118-R1",
+    "from": "Kestrel Components Ltd - Supply Planning",
+    "date": "2026-10-25",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-02910",
+    "title": "Amendment: service terms for Lumen Energy 4430",
+    "from": "Commercial Contracts",
+    "date": "2026-10-16",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-03750",
+    "title": "Re: next week volumes",
+    "from": "j.ortiz@kestrel-components.example",
+    "date": "2026-10-22",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-04007",
+    "title": "Expedite quotation for sensor units",
+    "from": "Delta Industries 3 Sales",
+    "date": "2026-10-22",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-05638",
+    "title": "Amendment: service terms for Cobalt Energy 5442",
+    "from": "Commercial Contracts",
+    "date": "2026-09-27",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-05792",
+    "title": "Amendment: service terms for Cobalt Retail 2005",
+    "from": "Commercial Contracts",
+    "date": "2026-10-10",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-06113",
+    "title": "Amendment: service terms for Iris Health 5652",
+    "from": "Commercial Contracts",
+    "date": "2026-10-23",
+    "kind": "decision-relevant"
+   },
+   {
+    "doc": "DOC-06259",
+    "title": "Fuel surcharge update",
+    "from": "Kestral Logistics",
+    "date": "2026-10-23",
+    "kind": "decision-relevant"
+   }
+  ]
+ },
+ "inventory_by_status_uom": [
+  {
+   "inv_stat_cd": 10,
+   "uom_cd": "CS",
+   "rows": 100145,
+   "qty_raw": 553411,
+   "qty_ea": 5585442
+  },
+  {
+   "inv_stat_cd": 10,
+   "uom_cd": "EA",
+   "rows": 199929,
+   "qty_raw": 12001486,
+   "qty_ea": 12001486
+  },
+  {
+   "inv_stat_cd": 20,
+   "uom_cd": "CS",
+   "rows": 25082,
+   "qty_raw": 72130,
+   "qty_ea": 738030
+  },
+  {
+   "inv_stat_cd": 20,
+   "uom_cd": "EA",
+   "rows": 49913,
+   "qty_raw": 1626422,
+   "qty_ea": 1626422
+  },
+  {
+   "inv_stat_cd": 30,
+   "uom_cd": "CS",
+   "rows": 10149,
+   "qty_raw": 29569,
+   "qty_ea": 298188
+  },
+  {
+   "inv_stat_cd": 30,
+   "uom_cd": "EA",
+   "rows": 19864,
+   "qty_raw": 643344,
+   "qty_ea": 643344
+  },
+  {
+   "inv_stat_cd": 40,
+   "uom_cd": "CS",
+   "rows": 20044,
+   "qty_raw": 57814,
+   "qty_ea": 588498
+  },
+  {
+   "inv_stat_cd": 40,
+   "uom_cd": "EA",
+   "rows": 39847,
+   "qty_raw": 1298111,
+   "qty_ea": 1298111
+  }
+ ],
+ "usable_stock_ea_total": 17586928,
+ "usable_stock_if_cases_not_converted": 12554897,
+ "zero_qty_rows_status10": 1661,
+ "so_mix": {
+  "C/INT/due=False": {
+   "lines": 521,
+   "units": 22648
+  },
+  "C/INT/due=True": {
+   "lines": 458,
+   "units": 19927
+  },
+  "C/STD/due=False": {
+   "lines": 2260,
+   "units": 96640
+  },
+  "C/STD/due=True": {
+   "lines": 1930,
+   "units": 81361
+  },
+  "P/INT/due=False": {
+   "lines": 1675,
+   "units": 72663
+  },
+  "P/INT/due=True": {
+   "lines": 1484,
+   "units": 63940
+  },
+  "P/STD/due=False": {
+   "lines": 7037,
+   "units": 300248
+  },
+  "P/STD/due=True": {
+   "lines": 5798,
+   "units": 246018
+  },
+  "R/INT/due=False": {
+   "lines": 3428,
+   "units": 146218
+  },
+  "R/INT/due=True": {
+   "lines": 2947,
+   "units": 124731
+  },
+  "R/STD/due=False": {
+   "lines": 13614,
+   "units": 573193
+  },
+  "R/STD/due=True": {
+   "lines": 11401,
+   "units": 484401
+  }
+ },
+ "firm_due": {
+  "lines": 11401,
+  "units": 484401,
+  "past_due_units": 132136,
+  "priority_units": 48852,
+  "priority_units_by_source": {
+   "contract amendment": 307,
+   "master tier P1": 48545
+  },
+  "site_items": 11130
+ },
+ "amendments": [
+  {
+   "doc": "DOC-02910",
+   "issued": "2026-10-16",
+   "customer": "Lumen Energy 4430",
+   "effective": "2026-10-24",
+   "in_effect_by_need_by": true,
+   "cust_id": 4430,
+   "cust_nm": "Lumen Energy 4430",
+   "tier_cd": "STD",
+   "home_site_id": 85
+  },
+  {
+   "doc": "DOC-05638",
+   "issued": "2026-09-27",
+   "customer": "Cobalt Energy 5442",
+   "effective": "2026-10-24",
+   "in_effect_by_need_by": true,
+   "cust_id": 5442,
+   "cust_nm": "Cobalt Energy 5442",
+   "tier_cd": "STD",
+   "home_site_id": 971
+  },
+  {
+   "doc": "DOC-05792",
+   "issued": "2026-10-10",
+   "customer": "Cobalt Retail 2005",
+   "effective": "2026-10-24",
+   "in_effect_by_need_by": true,
+   "cust_id": 2005,
+   "cust_nm": "Cobalt Retail 2005",
+   "tier_cd": "STD",
+   "home_site_id": 1400
+  },
+  {
+   "doc": "DOC-06113",
+   "issued": "2026-10-23",
+   "customer": "Iris Health 5652",
+   "effective": "2026-12-02",
+   "in_effect_by_need_by": false,
+   "cust_id": 5652,
+   "cust_nm": "Iris Health 5652",
+   "tier_cd": "STD",
+   "home_site_id": 1552
+  }
+ ],
+ "amended_customers_firm_due": [
+  {
+   "cust_id": 2005,
+   "lines": 2,
+   "units": 86
+  },
+  {
+   "cust_id": 4430,
+   "lines": 2,
+   "units": 96
+  },
+  {
+   "cust_id": 5442,
+   "lines": 3,
+   "units": 125
+  },
+  {
+   "cust_id": 5652,
+   "lines": 1,
+   "units": 15
+  }
+ ],
+ "supply_checks": {
+  "notice_lines": 13500,
+  "notice_asn_found": 13500,
+  "notice_hub_item_match_asn": 13500,
+  "notice_from_equals_asn_qty": 13500,
+  "notice_asn_all_kestrel": true,
+  "r1_lines": 750,
+  "r1_asn_in_notice": 750,
+  "r1_all_hub_ce_18": true,
+  "notice_to_gt_from": 0,
+  "r1_gt_original": 0
+ },
+ "supply_summary": [
+  {
+   "kestrel": false,
+   "arrives_by_cutoff": false,
+   "qty_source": "ASN (no revision)",
+   "asns": 18230,
+   "asn_qty": 5907460,
+   "expected_qty": 5907460
+  },
+  {
+   "kestrel": false,
+   "arrives_by_cutoff": true,
+   "qty_source": "ASN (no revision)",
+   "asns": 15525,
+   "asn_qty": 5025525,
+   "expected_qty": 5025525
+  },
+  {
+   "kestrel": true,
+   "arrives_by_cutoff": false,
+   "qty_source": "ASN (no revision)",
+   "asns": 2368,
+   "asn_qty": 762765,
+   "expected_qty": 762765
+  },
+  {
+   "kestrel": true,
+   "arrives_by_cutoff": true,
+   "qty_source": "ASN (no revision)",
+   "asns": 2040,
+   "asn_qty": 666166,
+   "expected_qty": 666166
+  },
+  {
+   "kestrel": true,
+   "arrives_by_cutoff": true,
+   "qty_source": "KCL-2026-118 (DOC-02102)",
+   "asns": 12750,
+   "asn_qty": 7650323,
+   "expected_qty": 4590186
+  },
+  {
+   "kestrel": true,
+   "arrives_by_cutoff": true,
+   "qty_source": "KCL-2026-118-R1 (DOC-02619)",
+   "asns": 750,
+   "asn_qty": 446991,
+   "expected_qty": 357604
+  }
+ ],
+ "kestrel_by_family_arriving": [
+  {
+   "family_cd": "FRAME",
+   "qty_ship": 4377271,
+   "qty_expected": 2802879,
+   "cut_pct": 35.96743267666087
+  },
+  {
+   "family_cd": "SENSOR",
+   "qty_ship": 4386209,
+   "qty_expected": 2811077,
+   "cut_pct": 35.91101108041135
+  }
+ ],
+ "hub_ce_18_totals": {
+  "asn_original": 446991,
+  "notice": 268196,
+  "r1": 357604
+ },
+ "expected_arrivals_by_cutoff": 10639481,
+ "asn_arrivals_by_cutoff_unrevised": 13789005,
+ "kestrel_sourcing_rows": {
+  "FRAME": 30,
+  "SENSOR": 30
+ },
+ "quotes": [
+  {
+   "doc": "DOC-01531",
+   "from": "Cobalt Supply 2 Sales",
+   "date": "2026-10-24",
+   "units": 517,
+   "family_cd": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true,
+   "supplier_in_master": true
+  },
+  {
+   "doc": "DOC-02167",
+   "from": "Ember Manufacturing 4 Sales",
+   "date": "2026-10-21",
+   "units": 660,
+   "family_cd": "DRIVE",
+   "usd_per_unit": 24,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true,
+   "supplier_in_master": true
+  },
+  {
+   "doc": "DOC-04007",
+   "from": "Delta Industries 3 Sales",
+   "date": "2026-10-22",
+   "units": 641,
+   "family_cd": "SENSOR",
+   "usd_per_unit": 24,
+   "valid_until": "2026-10-25",
+   "valid_as_of": false,
+   "supplier_in_master": true
+  }
+ ]
+}

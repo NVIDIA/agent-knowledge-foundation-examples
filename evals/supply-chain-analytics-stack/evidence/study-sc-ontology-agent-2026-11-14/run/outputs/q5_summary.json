@@ -1,0 +1,470 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "milp_backend": "SciPy 1.18.1 milp(HiGHS), CPU control for cuOpt MILP",
+ "quotes": [
+  {
+   "doc": "DOC-01531",
+   "from": "Cobalt Supply 2 Sales",
+   "family_cd": "FRAME",
+   "units": 517,
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  },
+  {
+   "doc": "DOC-02167",
+   "from": "Ember Manufacturing 4 Sales",
+   "family_cd": "DRIVE",
+   "units": 660,
+   "usd_per_unit": 24,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  },
+  {
+   "doc": "DOC-04007",
+   "from": "Delta Industries 3 Sales",
+   "family_cd": "SENSOR",
+   "units": 641,
+   "usd_per_unit": 24,
+   "valid_until": "2026-10-25",
+   "valid_as_of": false
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "S0 base",
+   "rule": "proposed",
+   "arrivals": 10639481,
+   "held_at_hub": 357208,
+   "firm_due": 484401,
+   "firm_covered": 409811,
+   "firm_fill_pct": 84.6,
+   "p1_due": 48852,
+   "p1_covered": 41417,
+   "p1_fill_pct": 84.78,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2637,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 16216662,
+   "forecast_fill_pct": 72.11,
+   "units_allocated": 10282273,
+   "kestrel_firm_fill_pct": 92.32,
+   "kestrel_p1_fill_pct": 92.51,
+   "kestrel_forecast_fill_pct": 86.45
+  },
+  {
+   "scenario": "S0 base",
+   "rule": "current",
+   "arrivals": 10639481,
+   "held_at_hub": 339965,
+   "firm_due": 484401,
+   "firm_covered": 407545,
+   "firm_fill_pct": 84.13,
+   "p1_due": 48852,
+   "p1_covered": 41226,
+   "p1_fill_pct": 84.39,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2763,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 15855887,
+   "forecast_fill_pct": 70.51,
+   "units_allocated": 10299516,
+   "kestrel_firm_fill_pct": 91.69,
+   "kestrel_p1_fill_pct": 92.33,
+   "kestrel_forecast_fill_pct": 83.41
+  },
+  {
+   "scenario": "S1 R1 fails",
+   "rule": "proposed",
+   "arrivals": 10550073,
+   "held_at_hub": 354141,
+   "firm_due": 484401,
+   "firm_covered": 409811,
+   "firm_fill_pct": 84.6,
+   "p1_due": 48852,
+   "p1_covered": 41417,
+   "p1_fill_pct": 84.78,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2637,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 16215579,
+   "forecast_fill_pct": 72.11,
+   "units_allocated": 10195932,
+   "kestrel_firm_fill_pct": 92.32,
+   "kestrel_p1_fill_pct": 92.51,
+   "kestrel_forecast_fill_pct": 86.43
+  },
+  {
+   "scenario": "S1 R1 fails",
+   "rule": "current",
+   "arrivals": 10550073,
+   "held_at_hub": 337052,
+   "firm_due": 484401,
+   "firm_covered": 407513,
+   "firm_fill_pct": 84.13,
+   "p1_due": 48852,
+   "p1_covered": 41226,
+   "p1_fill_pct": 84.39,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2764,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 15851368,
+   "forecast_fill_pct": 70.49,
+   "units_allocated": 10213021,
+   "kestrel_firm_fill_pct": 91.66,
+   "kestrel_p1_fill_pct": 92.33,
+   "kestrel_forecast_fill_pct": 83.33
+  },
+  {
+   "scenario": "S2 deeper cut (Kestrel 50%)",
+   "rule": "proposed",
+   "arrivals": 9407239,
+   "held_at_hub": 314885,
+   "firm_due": 484401,
+   "firm_covered": 409722,
+   "firm_fill_pct": 84.58,
+   "p1_due": 48852,
+   "p1_covered": 41417,
+   "p1_fill_pct": 84.78,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2642,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 16157783,
+   "forecast_fill_pct": 71.85,
+   "units_allocated": 9092354,
+   "kestrel_firm_fill_pct": 92.24,
+   "kestrel_p1_fill_pct": 92.51,
+   "kestrel_forecast_fill_pct": 85.41
+  },
+  {
+   "scenario": "S2 deeper cut (Kestrel 50%)",
+   "rule": "current",
+   "arrivals": 9407239,
+   "held_at_hub": 299395,
+   "firm_due": 484401,
+   "firm_covered": 406802,
+   "firm_fill_pct": 83.98,
+   "p1_due": 48852,
+   "p1_covered": 41136,
+   "p1_fill_pct": 84.21,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2802,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 15737725,
+   "forecast_fill_pct": 69.98,
+   "units_allocated": 9107844,
+   "kestrel_firm_fill_pct": 91.08,
+   "kestrel_p1_fill_pct": 91.66,
+   "kestrel_forecast_fill_pct": 81.32
+  },
+  {
+   "scenario": "S3 S2 + 11-01 ETAs slip",
+   "rule": "proposed",
+   "arrivals": 8366751,
+   "held_at_hub": 280445,
+   "firm_due": 484401,
+   "firm_covered": 405846,
+   "firm_fill_pct": 83.78,
+   "p1_due": 48852,
+   "p1_covered": 40979,
+   "p1_fill_pct": 83.88,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2788,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 15839438,
+   "forecast_fill_pct": 70.43,
+   "units_allocated": 8086306,
+   "kestrel_firm_fill_pct": 91.92,
+   "kestrel_p1_fill_pct": 92.42,
+   "kestrel_forecast_fill_pct": 84.93
+  },
+  {
+   "scenario": "S3 S2 + 11-01 ETAs slip",
+   "rule": "current",
+   "arrivals": 8366751,
+   "held_at_hub": 269067,
+   "firm_due": 484401,
+   "firm_covered": 403062,
+   "firm_fill_pct": 83.21,
+   "p1_due": 48852,
+   "p1_covered": 40712,
+   "p1_fill_pct": 83.34,
+   "contract_amendment_due": 307,
+   "contract_amendment_covered": 294,
+   "site_items_firm_short": 2938,
+   "forecast_wk1_need_supported": 22488189,
+   "forecast_wk1_covered": 15465022,
+   "forecast_fill_pct": 68.77,
+   "units_allocated": 8097684,
+   "kestrel_firm_fill_pct": 90.81,
+   "kestrel_p1_fill_pct": 91.57,
+   "kestrel_forecast_fill_pct": 80.96
+  }
+ ],
+ "expedite": {
+  "S0 base": {
+   "residual_firm_short_by_family": [
+    {
+     "family_cd": "CABLE",
+     "am": 0,
+     "p1": 1142,
+     "oth": 10324
+    },
+    {
+     "family_cd": "CTRL",
+     "am": 0,
+     "p1": 930,
+     "oth": 9411
+    },
+    {
+     "family_cd": "DRIVE",
+     "am": 0,
+     "p1": 1052,
+     "oth": 9537
+    },
+    {
+     "family_cd": "FRAME",
+     "am": 13,
+     "p1": 439,
+     "oth": 4162
+    },
+    {
+     "family_cd": "HUB",
+     "am": 0,
+     "p1": 1126,
+     "oth": 9278
+    },
+    {
+     "family_cd": "MOUNT",
+     "am": 0,
+     "p1": 978,
+     "oth": 9863
+    },
+    {
+     "family_cd": "PANEL",
+     "am": 0,
+     "p1": 1201,
+     "oth": 10429
+    },
+    {
+     "family_cd": "SENSOR",
+     "am": 0,
+     "p1": 554,
+     "oth": 4151
+    }
+   ],
+   "any_hub": {
+    "variant": "any_hub",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 12355.0,
+    "units_by_family_class": [
+     {
+      "family_cd": "DRIVE",
+      "am": 0,
+      "oth": 0,
+      "p1": 660
+     },
+     {
+      "family_cd": "FRAME",
+      "am": 13,
+      "oth": 65,
+      "p1": 439
+     }
+    ],
+    "units_by_family": {
+     "DRIVE": 660,
+     "FRAME": 517
+    },
+    "cost_usd": {
+     "FRAME": 20680,
+     "DRIVE": 15840
+    },
+    "total_cost_usd": 36520,
+    "hub_chosen": null,
+    "variables": 541,
+    "constraints": 2
+   },
+   "with_expedite_any_hub": {
+    "firm_due": 484401,
+    "firm_covered": 410988,
+    "firm_fill_pct": 84.84,
+    "p1_due": 48852,
+    "p1_covered": 42529,
+    "p1_fill_pct": 87.06,
+    "contract_amendment_due": 307,
+    "contract_amendment_covered": 307,
+    "site_items_firm_short": 2597,
+    "forecast_wk1_need_supported": 22488189,
+    "forecast_wk1_covered": 16216662,
+    "forecast_fill_pct": 72.11,
+    "units_allocated": 10283450
+   },
+   "single_hub": {
+    "variant": "single_hub",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 3563.0,
+    "units_by_family_class": [
+     {
+      "family_cd": "DRIVE",
+      "am": 0,
+      "oth": 351,
+      "p1": 122
+     },
+     {
+      "family_cd": "FRAME",
+      "am": 13,
+      "oth": 462,
+      "p1": 23
+     }
+    ],
+    "units_by_family": {
+     "DRIVE": 473,
+     "FRAME": 498
+    },
+    "cost_usd": {
+     "FRAME": 19920,
+     "DRIVE": 11352
+    },
+    "total_cost_usd": 31272,
+    "hub_chosen": {
+     "FRAME": [
+      "HUB-SE-20"
+     ],
+     "DRIVE": [
+      "HUB-CE-30"
+     ]
+    },
+    "variables": 601,
+    "constraints": 545
+   }
+  },
+  "S2 deeper cut (Kestrel 50%)": {
+   "residual_firm_short_by_family": [
+    {
+     "family_cd": "CABLE",
+     "am": 0,
+     "p1": 1142,
+     "oth": 10324
+    },
+    {
+     "family_cd": "CTRL",
+     "am": 0,
+     "p1": 930,
+     "oth": 9411
+    },
+    {
+     "family_cd": "DRIVE",
+     "am": 0,
+     "p1": 1052,
+     "oth": 9537
+    },
+    {
+     "family_cd": "FRAME",
+     "am": 13,
+     "p1": 439,
+     "oth": 4180
+    },
+    {
+     "family_cd": "HUB",
+     "am": 0,
+     "p1": 1126,
+     "oth": 9278
+    },
+    {
+     "family_cd": "MOUNT",
+     "am": 0,
+     "p1": 978,
+     "oth": 9863
+    },
+    {
+     "family_cd": "PANEL",
+     "am": 0,
+     "p1": 1201,
+     "oth": 10429
+    },
+    {
+     "family_cd": "SENSOR",
+     "am": 0,
+     "p1": 554,
+     "oth": 4222
+    }
+   ],
+   "any_hub": {
+    "variant": "any_hub",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 12355.0,
+    "units_by_family_class": [
+     {
+      "family_cd": "DRIVE",
+      "am": 0,
+      "oth": 0,
+      "p1": 660
+     },
+     {
+      "family_cd": "FRAME",
+      "am": 13,
+      "oth": 65,
+      "p1": 439
+     }
+    ],
+    "units_by_family": {
+     "DRIVE": 660,
+     "FRAME": 517
+    },
+    "cost_usd": {
+     "FRAME": 20680,
+     "DRIVE": 15840
+    },
+    "total_cost_usd": 36520,
+    "hub_chosen": null,
+    "variables": 543,
+    "constraints": 2
+   },
+   "single_hub": {
+    "variant": "single_hub",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 3563.0,
+    "units_by_family_class": [
+     {
+      "family_cd": "DRIVE",
+      "am": 0,
+      "oth": 351,
+      "p1": 122
+     },
+     {
+      "family_cd": "FRAME",
+      "am": 13,
+      "oth": 462,
+      "p1": 23
+     }
+    ],
+    "units_by_family": {
+     "DRIVE": 473,
+     "FRAME": 498
+    },
+    "cost_usd": {
+     "FRAME": 19920,
+     "DRIVE": 11352
+    },
+    "total_cost_usd": 31272,
+    "hub_chosen": {
+     "FRAME": [
+      "HUB-SE-20"
+     ],
+     "DRIVE": [
+      "HUB-CE-30"
+     ]
+    },
+    "variables": 603,
+    "constraints": 547
+   }
+  }
+ }
+}

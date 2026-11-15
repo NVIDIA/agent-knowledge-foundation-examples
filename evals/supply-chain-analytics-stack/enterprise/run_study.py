@@ -37,7 +37,8 @@ HARNESS_KEY = 'NV_INFERENCE_HUB_API_KEY'  # the model key Pi reads (models.json 
 # arm -> (RUNTIMES.md bullets kept, NVIDIA sub-bullets kept, tool network, tool variables passed)
 ARMS = {'python-only': (('Python', 'Skills'), (), False, ()),
         'embed,rerank': (('Python', 'NVIDIA models', 'Skills'), ('Embed', 'Rerank'), True,
-                         ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT'))}
+                         ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT')),
+        'auto_ontology': (('Python', 'Auto Ontology', 'Skills'), (), True, ('AUTO_ONTOLOGY_API_URL', 'AUTO_ONTOLOGY_API_TOKEN'))}
 
 
 def runtimes_for(arm):
@@ -190,13 +191,15 @@ def main():
     ap.add_argument('--concurrency', type=int, default=3)
     ap.add_argument('--seeds', type=int, nargs='+')
     ap.add_argument('--repeats', type=int)
+    ap.add_argument('--arms', nargs='+', help="run only these of the spec's arms")
     ap.add_argument('--timeout', type=int, default=5400, help='seconds per turn')
     ap.add_argument('--env-file', type=Path, help='KEY=VALUE lines for the arms that pass NVIDIA variables')
     ap.add_argument('--prepare-only', action='store_true')
     ap.add_argument('--score-only', action='store_true')
     a = ap.parse_args()
     spec = {**json.loads(a.spec.read_text()), '_path': str(a.spec.resolve())}
-    unknown = set(spec['arms']) - set(ARMS)
+    arms = a.arms or list(spec['arms'])
+    unknown = set(arms) - set(ARMS)
     if unknown:
         sys.exit(f'arms not supported by this runner: {sorted(unknown)}')
     seeds, repeats = a.seeds or spec['seeds'], a.repeats or spec['repeats']
@@ -214,7 +217,7 @@ def main():
     with ThreadPoolExecutor(max_workers=min(len(seeds), 3)) as pool:
         outs = dict(zip(seeds, pool.map(lambda s: generate(spec, work, s), seeds)))
     jobs = []
-    for arm in spec['arms']:
+    for arm in arms:
         agent_dir = tool_shell(work, arm)
         env = {**base_env, **{k: extra[k] for k in ARMS[arm][3] if k in extra}}
         if ARMS[arm][3] and not any(k in env for k in ARMS[arm][3]):

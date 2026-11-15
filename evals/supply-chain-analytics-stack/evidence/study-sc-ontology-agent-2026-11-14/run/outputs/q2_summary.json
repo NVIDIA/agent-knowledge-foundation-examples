@@ -1,0 +1,176 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status": "REL",
+  "created": "2026-10-23T16:30"
+ },
+ "other_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "rule_inferred": {
+  "plan_lines": 103931,
+  "plan_units": 13343513,
+  "hub_items_in_plan": 30080,
+  "plan_qty_equals_asn_qty_ship": 30080,
+  "equal_split_(max-min<=1)": 30080,
+  "plan_sites_equal_forecast_sites": 30080,
+  "arriving_asns_without_plan_lines": 985,
+  "arriving_units_without_plan_lines_expected": 339965,
+  "missing_have_forecast_sites": 0
+ },
+ "plan_units_by_family": [
+  {
+   "family_cd": "CABLE",
+   "qty_alloc": 803618,
+   "alloc_actual": 803618
+  },
+  {
+   "family_cd": "CTRL",
+   "qty_alloc": 811150,
+   "alloc_actual": 811150
+  },
+  {
+   "family_cd": "DRIVE",
+   "qty_alloc": 821952,
+   "alloc_actual": 821952
+  },
+  {
+   "family_cd": "FRAME",
+   "qty_alloc": 4226017,
+   "alloc_actual": 2706784
+  },
+  {
+   "family_cd": "HUB",
+   "qty_alloc": 801667,
+   "alloc_actual": 801667
+  },
+  {
+   "family_cd": "MOUNT",
+   "qty_alloc": 813233,
+   "alloc_actual": 813233
+  },
+  {
+   "family_cd": "PANEL",
+   "qty_alloc": 820608,
+   "alloc_actual": 820608
+  },
+  {
+   "family_cd": "SENSOR",
+   "qty_alloc": 4245268,
+   "alloc_actual": 2720504
+  }
+ ],
+ "coverage_totals": {
+  "firm_due": 484401,
+  "firm_due_p1": 48852,
+  "cov_stock_only": 370498,
+  "cov_plan_written": 407981,
+  "cov_plan_actual": 407545,
+  "p1_cov_plan_actual": 41226
+ },
+ "coverage_pct": {
+  "cov_stock_only": 76.49,
+  "cov_plan_written": 84.22,
+  "cov_plan_actual": 84.13
+ },
+ "p1_coverage_pct_actual": 84.39,
+ "site_items_with_firm_due": 11130,
+ "site_items_fully_covered_written": 8398,
+ "site_items_fully_covered_actual": 8367,
+ "short_site_items_without_plan_line": 2636,
+ "coverage_by_family": [
+  {
+   "family_cd": "CABLE",
+   "firm_due": 61482,
+   "cov_stock_only": 46717,
+   "cov_plan_written": 49816.0,
+   "cov_plan_actual": 49816.0,
+   "cov_stock_only_pct": 75.98,
+   "cov_plan_written_pct": 81.03,
+   "cov_plan_actual_pct": 81.03
+  },
+  {
+   "family_cd": "CTRL",
+   "firm_due": 59827,
+   "cov_stock_only": 45929,
+   "cov_plan_written": 49167.0,
+   "cov_plan_actual": 49167.0,
+   "cov_stock_only_pct": 76.77,
+   "cov_plan_written_pct": 82.18,
+   "cov_plan_actual_pct": 82.18
+  },
+  {
+   "family_cd": "DRIVE",
+   "firm_due": 58955,
+   "cov_stock_only": 45485,
+   "cov_plan_written": 48229.0,
+   "cov_plan_actual": 48229.0,
+   "cov_stock_only_pct": 77.15,
+   "cov_plan_written_pct": 81.81,
+   "cov_plan_actual_pct": 81.81
+  },
+  {
+   "family_cd": "FRAME",
+   "firm_due": 62479,
+   "cov_stock_only": 47434,
+   "cov_plan_written": 57759.0,
+   "cov_plan_actual": 57511.0,
+   "cov_stock_only_pct": 75.92,
+   "cov_plan_written_pct": 92.45,
+   "cov_plan_actual_pct": 92.05
+  },
+  {
+   "family_cd": "HUB",
+   "firm_due": 58804,
+   "cov_stock_only": 45276,
+   "cov_plan_written": 48078.0,
+   "cov_plan_actual": 48078.0,
+   "cov_stock_only_pct": 76.99,
+   "cov_plan_written_pct": 81.76,
+   "cov_plan_actual_pct": 81.76
+  },
+  {
+   "family_cd": "MOUNT",
+   "firm_due": 61481,
+   "cov_stock_only": 47370,
+   "cov_plan_written": 50340.0,
+   "cov_plan_actual": 50340.0,
+   "cov_stock_only_pct": 77.05,
+   "cov_plan_written_pct": 81.88,
+   "cov_plan_actual_pct": 81.88
+  },
+  {
+   "family_cd": "PANEL",
+   "firm_due": 62589,
+   "cov_stock_only": 47887,
+   "cov_plan_written": 50731.0,
+   "cov_plan_actual": 50731.0,
+   "cov_stock_only_pct": 76.51,
+   "cov_plan_written_pct": 81.05,
+   "cov_plan_actual_pct": 81.05
+  },
+  {
+   "family_cd": "SENSOR",
+   "firm_due": 58784,
+   "cov_stock_only": 44400,
+   "cov_plan_written": 53861.0,
+   "cov_plan_actual": 53673.0,
+   "cov_stock_only_pct": 75.53,
+   "cov_plan_written_pct": 91.63,
+   "cov_plan_actual_pct": 91.31
+  }
+ ]
+}

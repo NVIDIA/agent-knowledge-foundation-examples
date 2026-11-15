@@ -1,0 +1,585 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "graph_backend": "networkx 3.6.1, CPU control for cuGraph",
+ "totals": {
+  "firm_due": 484401,
+  "cov_plan_actual": 407545,
+  "short_plan_actual": 76856,
+  "short_written": 76420,
+  "short_due_to_cut": 436
+ },
+ "short_site_items": 2763,
+ "short_sites": 1317,
+ "sites_with_firm_due": 1875,
+ "cause": [
+  {
+   "cause": "hub_supply_short",
+   "site_items": 1,
+   "short_units": 41.0
+  },
+  {
+   "cause": "no_supply_by_cutoff",
+   "site_items": 2636,
+   "short_units": 74589.0
+  },
+  {
+   "cause": "split_too_small",
+   "site_items": 126,
+   "short_units": 2226.0
+  }
+ ],
+ "cause_by_family": [
+  {
+   "family_cd": "CABLE",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 11466.0,
+   "split_too_small": 200.0
+  },
+  {
+   "family_cd": "CTRL",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 10341.0,
+   "split_too_small": 319.0
+  },
+  {
+   "family_cd": "DRIVE",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 10589.0,
+   "split_too_small": 137.0
+  },
+  {
+   "family_cd": "FRAME",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 4614.0,
+   "split_too_small": 354.0
+  },
+  {
+   "family_cd": "HUB",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 10404.0,
+   "split_too_small": 322.0
+  },
+  {
+   "family_cd": "MOUNT",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 10841.0,
+   "split_too_small": 300.0
+  },
+  {
+   "family_cd": "PANEL",
+   "hub_supply_short": 0.0,
+   "no_supply_by_cutoff": 11630.0,
+   "split_too_small": 228.0
+  },
+  {
+   "family_cd": "SENSOR",
+   "hub_supply_short": 41.0,
+   "no_supply_by_cutoff": 4704.0,
+   "split_too_small": 366.0
+  }
+ ],
+ "kestrel_share_of_short_units": 0.1311,
+ "kestrel_share_of_firm_due_units": 0.2503,
+ "kestrel_arrivals": {
+  "asn": 8763480,
+  "expected": 5613956
+ },
+ "kestrel_hubitem_supply_vs_need": {
+  "hub_items_with_firm_need": 687,
+  "of_which_supply_below_need_after_cut": 307,
+  "of_which_supply_below_need_before_cut": 307
+ },
+ "graph": {
+  "nodes": 6392,
+  "edges": 12937,
+  "sites_reached_from_kestrel": 1355,
+  "customers_reached_from_kestrel": 3638,
+  "sites_with_firm_due": 1875,
+  "customers_with_firm_due": 4270,
+  "site_kestrel_share_quartiles": [
+   0.0,
+   0.209,
+   0.38
+  ]
+ },
+ "priority_customer_kestrel_dependence": {
+  "priority_customers_with_firm_due": 435,
+  "with_any_kestrel_units": 231,
+  "priority_firm_units": 48852,
+  "priority_kestrel_units": 13435,
+  "contract_amendment_customers": [
+   {
+    "cust_id": 2005,
+    "priority_src": "contract amendment",
+    "firm": 86,
+    "kestrel_units": 86
+   },
+   {
+    "cust_id": 4430,
+    "priority_src": "contract amendment",
+    "firm": 96,
+    "kestrel_units": 96
+   },
+   {
+    "cust_id": 5442,
+    "priority_src": "contract amendment",
+    "firm": 125,
+    "kestrel_units": 0
+   }
+  ]
+ },
+ "top_short_sites": [
+  {
+   "site_id": 1730,
+   "hub_id": 20,
+   "firm_due": 1450,
+   "firm_due_p1": 0,
+   "covered": 1019.0,
+   "short": 431.0,
+   "short_kestrel": 135.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Dayton DC 1730",
+   "fill_pct": 70.3
+  },
+  {
+   "site_id": 531,
+   "hub_id": 21,
+   "firm_due": 1245,
+   "firm_due_p1": 422,
+   "covered": 816.0,
+   "short": 429.0,
+   "short_kestrel": 215.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Fresno DC 531",
+   "fill_pct": 65.5
+  },
+  {
+   "site_id": 960,
+   "hub_id": 30,
+   "firm_due": 605,
+   "firm_due_p1": 0,
+   "covered": 296.0,
+   "short": 309.0,
+   "short_kestrel": 42.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Albany DC 960",
+   "fill_pct": 48.9
+  },
+  {
+   "site_id": 1347,
+   "hub_id": 27,
+   "firm_due": 656,
+   "firm_due_p1": 395,
+   "covered": 360.0,
+   "short": 296.0,
+   "short_kestrel": 186.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Fresno DC 1347",
+   "fill_pct": 54.9
+  },
+  {
+   "site_id": 1493,
+   "hub_id": 23,
+   "firm_due": 680,
+   "firm_due_p1": 0,
+   "covered": 417.0,
+   "short": 263.0,
+   "short_kestrel": 47.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Ogden DC 1493",
+   "fill_pct": 61.3
+  },
+  {
+   "site_id": 352,
+   "hub_id": 22,
+   "firm_due": 941,
+   "firm_due_p1": 0,
+   "covered": 682.0,
+   "short": 259.0,
+   "short_kestrel": 0.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Macon DC 352",
+   "fill_pct": 72.5
+  },
+  {
+   "site_id": 1828,
+   "hub_id": 28,
+   "firm_due": 498,
+   "firm_due_p1": 16,
+   "covered": 267.0,
+   "short": 231.0,
+   "short_kestrel": 58.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Macon DC 1828",
+   "fill_pct": 53.6
+  },
+  {
+   "site_id": 894,
+   "hub_id": 24,
+   "firm_due": 640,
+   "firm_due_p1": 0,
+   "covered": 412.0,
+   "short": 228.0,
+   "short_kestrel": 67.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Peoria DC 894",
+   "fill_pct": 64.4
+  },
+  {
+   "site_id": 839,
+   "hub_id": 29,
+   "firm_due": 642,
+   "firm_due_p1": 133,
+   "covered": 414.0,
+   "short": 228.0,
+   "short_kestrel": 95.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Waco DC 839",
+   "fill_pct": 64.5
+  },
+  {
+   "site_id": 446,
+   "hub_id": 26,
+   "firm_due": 493,
+   "firm_due_p1": 0,
+   "covered": 265.0,
+   "short": 228.0,
+   "short_kestrel": 19.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Dayton DC 446",
+   "fill_pct": 53.8
+  },
+  {
+   "site_id": 297,
+   "hub_id": 27,
+   "firm_due": 829,
+   "firm_due_p1": 0,
+   "covered": 603.0,
+   "short": 226.0,
+   "short_kestrel": 151.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Tulsa DC 297",
+   "fill_pct": 72.7
+  },
+  {
+   "site_id": 535,
+   "hub_id": 25,
+   "firm_due": 630,
+   "firm_due_p1": 0,
+   "covered": 406.0,
+   "short": 224.0,
+   "short_kestrel": 0.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Reno DC 535",
+   "fill_pct": 64.4
+  },
+  {
+   "site_id": 783,
+   "hub_id": 3,
+   "firm_due": 651,
+   "firm_due_p1": 0,
+   "covered": 434.0,
+   "short": 217.0,
+   "short_kestrel": 18.0,
+   "short_due_to_cut": 18.0,
+   "site_nm": "Fresno DC 783",
+   "fill_pct": 66.7
+  },
+  {
+   "site_id": 1587,
+   "hub_id": 27,
+   "firm_due": 659,
+   "firm_due_p1": 0,
+   "covered": 442.0,
+   "short": 217.0,
+   "short_kestrel": 53.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Fresno DC 1587",
+   "fill_pct": 67.1
+  },
+  {
+   "site_id": 780,
+   "hub_id": 30,
+   "firm_due": 545,
+   "firm_due_p1": 0,
+   "covered": 332.0,
+   "short": 213.0,
+   "short_kestrel": 89.0,
+   "short_due_to_cut": 0.0,
+   "site_nm": "Albany DC 780",
+   "fill_pct": 60.9
+  }
+ ],
+ "by_hub": [
+  {
+   "hub_id": 20,
+   "firm_due": 17988,
+   "covered": 14239.0,
+   "short": 3749.0,
+   "short_kestrel": 1070.0,
+   "hub_cd": "HUB-SE-20",
+   "fill_pct": 79.2
+  },
+  {
+   "hub_id": 30,
+   "firm_due": 16363,
+   "covered": 12907.0,
+   "short": 3456.0,
+   "short_kestrel": 933.0,
+   "hub_cd": "HUB-CE-30",
+   "fill_pct": 78.9
+  },
+  {
+   "hub_id": 19,
+   "firm_due": 18464,
+   "covered": 15082.0,
+   "short": 3382.0,
+   "short_kestrel": 844.0,
+   "hub_cd": "HUB-NE-19",
+   "fill_pct": 81.7
+  },
+  {
+   "hub_id": 27,
+   "firm_due": 15138,
+   "covered": 11801.0,
+   "short": 3337.0,
+   "short_kestrel": 877.0,
+   "hub_cd": "HUB-MW-27",
+   "fill_pct": 78.0
+  },
+  {
+   "hub_id": 26,
+   "firm_due": 16264,
+   "covered": 12991.0,
+   "short": 3273.0,
+   "short_kestrel": 1035.0,
+   "hub_cd": "HUB-SE-26",
+   "fill_pct": 79.9
+  },
+  {
+   "hub_id": 23,
+   "firm_due": 17439,
+   "covered": 14357.0,
+   "short": 3082.0,
+   "short_kestrel": 681.0,
+   "hub_cd": "HUB-NW-23",
+   "fill_pct": 82.3
+  },
+  {
+   "hub_id": 25,
+   "firm_due": 13781,
+   "covered": 10809.0,
+   "short": 2972.0,
+   "short_kestrel": 765.0,
+   "hub_cd": "HUB-NE-25",
+   "fill_pct": 78.4
+  },
+  {
+   "hub_id": 29,
+   "firm_due": 16120,
+   "covered": 13157.0,
+   "short": 2963.0,
+   "short_kestrel": 635.0,
+   "hub_cd": "HUB-NW-29",
+   "fill_pct": 81.6
+  },
+  {
+   "hub_id": 21,
+   "firm_due": 15222,
+   "covered": 12332.0,
+   "short": 2890.0,
+   "short_kestrel": 654.0,
+   "hub_cd": "HUB-MW-21",
+   "fill_pct": 81.0
+  },
+  {
+   "hub_id": 16,
+   "firm_due": 18733,
+   "covered": 15910.0,
+   "short": 2823.0,
+   "short_kestrel": 35.0,
+   "hub_cd": "HUB-SW-16",
+   "fill_pct": 84.9
+  },
+  {
+   "hub_id": 22,
+   "firm_due": 15011,
+   "covered": 12200.0,
+   "short": 2811.0,
+   "short_kestrel": 591.0,
+   "hub_cd": "HUB-SW-22",
+   "fill_pct": 81.3
+  },
+  {
+   "hub_id": 28,
+   "firm_due": 14555,
+   "covered": 11759.0,
+   "short": 2796.0,
+   "short_kestrel": 771.0,
+   "hub_cd": "HUB-SW-28",
+   "fill_pct": 80.8
+  },
+  {
+   "hub_id": 24,
+   "firm_due": 16983,
+   "covered": 14207.0,
+   "short": 2776.0,
+   "short_kestrel": 767.0,
+   "hub_cd": "HUB-CE-24",
+   "fill_pct": 83.7
+  },
+  {
+   "hub_id": 3,
+   "firm_due": 17723,
+   "covered": 14963.0,
+   "short": 2760.0,
+   "short_kestrel": 35.0,
+   "hub_cd": "HUB-MW-03",
+   "fill_pct": 84.4
+  },
+  {
+   "hub_id": 11,
+   "firm_due": 18449,
+   "covered": 15789.0,
+   "short": 2660.0,
+   "short_kestrel": 91.0,
+   "hub_cd": "HUB-NW-11",
+   "fill_pct": 85.6
+  },
+  {
+   "hub_id": 5,
+   "firm_due": 17781,
+   "covered": 15164.0,
+   "short": 2617.0,
+   "short_kestrel": 22.0,
+   "hub_cd": "HUB-NW-05",
+   "fill_pct": 85.3
+  },
+  {
+   "hub_id": 17,
+   "firm_due": 18294,
+   "covered": 15798.0,
+   "short": 2496.0,
+   "short_kestrel": 24.0,
+   "hub_cd": "HUB-NW-17",
+   "fill_pct": 86.4
+  },
+  {
+   "hub_id": 7,
+   "firm_due": 17233,
+   "covered": 14749.0,
+   "short": 2484.0,
+   "short_kestrel": 25.0,
+   "hub_cd": "HUB-NE-07",
+   "fill_pct": 85.6
+  },
+  {
+   "hub_id": 14,
+   "firm_due": 15224,
+   "covered": 12869.0,
+   "short": 2355.0,
+   "short_kestrel": 0.0,
+   "hub_cd": "HUB-SE-14",
+   "fill_pct": 84.5
+  },
+  {
+   "hub_id": 10,
+   "firm_due": 14967,
+   "covered": 12642.0,
+   "short": 2325.0,
+   "short_kestrel": 0.0,
+   "hub_cd": "HUB-SW-10",
+   "fill_pct": 84.5
+  },
+  {
+   "hub_id": 18,
+   "firm_due": 15356,
+   "covered": 13206.0,
+   "short": 2150.0,
+   "short_kestrel": 23.0,
+   "hub_cd": "HUB-CE-18",
+   "fill_pct": 86.0
+  },
+  {
+   "hub_id": 4,
+   "firm_due": 13894,
+   "covered": 11834.0,
+   "short": 2060.0,
+   "short_kestrel": 20.0,
+   "hub_cd": "HUB-SW-04",
+   "fill_pct": 85.2
+  },
+  {
+   "hub_id": 9,
+   "firm_due": 15747,
+   "covered": 13791.0,
+   "short": 1956.0,
+   "short_kestrel": 6.0,
+   "hub_cd": "HUB-MW-09",
+   "fill_pct": 87.6
+  },
+  {
+   "hub_id": 2,
+   "firm_due": 16333,
+   "covered": 14378.0,
+   "short": 1955.0,
+   "short_kestrel": 26.0,
+   "hub_cd": "HUB-SE-02",
+   "fill_pct": 88.0
+  },
+  {
+   "hub_id": 15,
+   "firm_due": 15035,
+   "covered": 13126.0,
+   "short": 1909.0,
+   "short_kestrel": 44.0,
+   "hub_cd": "HUB-MW-15",
+   "fill_pct": 87.3
+  },
+  {
+   "hub_id": 6,
+   "firm_due": 16270,
+   "covered": 14391.0,
+   "short": 1879.0,
+   "short_kestrel": 35.0,
+   "hub_cd": "HUB-CE-06",
+   "fill_pct": 88.5
+  },
+  {
+   "hub_id": 1,
+   "firm_due": 15589,
+   "covered": 13747.0,
+   "short": 1842.0,
+   "short_kestrel": 23.0,
+   "hub_cd": "HUB-NE-01",
+   "fill_pct": 88.2
+  },
+  {
+   "hub_id": 12,
+   "firm_due": 13504,
+   "covered": 11751.0,
+   "short": 1753.0,
+   "short_kestrel": 27.0,
+   "hub_cd": "HUB-CE-12",
+   "fill_pct": 87.0
+  },
+  {
+   "hub_id": 13,
+   "firm_due": 15698,
+   "covered": 14021.0,
+   "short": 1677.0,
+   "short_kestrel": 11.0,
+   "hub_cd": "HUB-NE-13",
+   "fill_pct": 89.3
+  },
+  {
+   "hub_id": 8,
+   "firm_due": 15243,
+   "covered": 13575.0,
+   "short": 1668.0,
+   "short_kestrel": 9.0,
+   "hub_cd": "HUB-SE-08",
+   "fill_pct": 89.1
+  }
+ ]
+}
