@@ -1,0 +1,573 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "need_by": "2026-11-02",
+ "receipt_cutoff": "2026-11-01",
+ "inventory": {
+  "snapshot_dates": [
+   "2026-10-26"
+  ],
+  "rows": 464973,
+  "ea_by_status": {
+   "10": 17586928,
+   "20": 2364452,
+   "30": 941532,
+   "40": 1886609
+  },
+  "raw_qty_by_status_uom": {
+   "10|CS": 553411,
+   "10|EA": 12001486,
+   "20|CS": 72130,
+   "20|EA": 1626422,
+   "30|CS": 29569,
+   "30|EA": 643344,
+   "40|CS": 57814,
+   "40|EA": 1298111
+  },
+  "usable_ea_total": 17586928,
+  "usable_ea_if_cases_not_converted": 12554897
+ },
+ "orders_by_status_type_due": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": 0,
+   "n": 521,
+   "units": 22648
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": 1,
+   "n": 458,
+   "units": 19927
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": 0,
+   "n": 2260,
+   "units": 96640
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": 1,
+   "n": 1930,
+   "units": 81361
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": 0,
+   "n": 1675,
+   "units": 72663
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": 1,
+   "n": 1484,
+   "units": 63940
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": 0,
+   "n": 7037,
+   "units": 300248
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": 1,
+   "n": 5798,
+   "units": 246018
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": 0,
+   "n": 3428,
+   "units": 146218
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": 1,
+   "n": 2947,
+   "units": 124731
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": 0,
+   "n": 13614,
+   "units": 573193
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": 1,
+   "n": 11401,
+   "units": 484401
+  }
+ ],
+ "firm_due": {
+  "definition": "so_hdr.status_cd='R' and ord_type_cd='STD' and so_line.req_dt <= need-by (Auto Ontology table descriptions)",
+  "lines": 11401,
+  "units": 484401,
+  "site_items": 11130,
+  "past_due_lines_req_before_as_of": 3123,
+  "past_due_units": 132136,
+  "priority_lines": 1152,
+  "priority_units": 48852,
+  "priority_customers_with_due_lines": 435
+ },
+ "contract_amendments": [
+  {
+   "doc": "DOC-05637.md",
+   "cust_id": 2005,
+   "effective": "2026-10-24",
+   "in_force": true,
+   "tier_cd_in_warehouse": "STD",
+   "firm_due_lines": 2,
+   "firm_due_units": 86
+  },
+  {
+   "doc": "DOC-05791.md",
+   "cust_id": 4430,
+   "effective": "2026-10-24",
+   "in_force": true,
+   "tier_cd_in_warehouse": "STD",
+   "firm_due_lines": 2,
+   "firm_due_units": 96
+  },
+  {
+   "doc": "DOC-06258.md",
+   "cust_id": 5442,
+   "effective": "2026-10-24",
+   "in_force": true,
+   "tier_cd_in_warehouse": "STD",
+   "firm_due_lines": 3,
+   "firm_due_units": 125
+  },
+  {
+   "doc": "DOC-02910.md",
+   "cust_id": 5652,
+   "effective": "2026-12-02",
+   "in_force": false,
+   "tier_cd_in_warehouse": "STD",
+   "firm_due_lines": 1,
+   "firm_due_units": 15
+  }
+ ],
+ "priority_customer_count": 596,
+ "notice_integrity": {
+  "notice_lines": 13500,
+  "not_in_asn_table": 0,
+  "non_kestrel": 0,
+  "hub_mismatch": 0,
+  "item_mismatch": 0,
+  "before_qty_mismatch": 0,
+  "cut_ratio_mean": 0.6,
+  "eta_range": [
+   "2026-10-28",
+   "2026-10-31"
+  ],
+  "correction_lines": 750,
+  "correction_not_in_notice": 0,
+  "correction_hubs": [
+   "HUB-CE-18"
+  ],
+  "correction_ratio_to_original_mean": 0.8
+ },
+ "supply_summary": [
+  {
+   "kestrel": false,
+   "arrives": false,
+   "source_of_qty": "asn_record",
+   "asns": 18230,
+   "qty_recorded": 5907460,
+   "qty_planning": 5907460.0
+  },
+  {
+   "kestrel": false,
+   "arrives": true,
+   "source_of_qty": "asn_record",
+   "asns": 15525,
+   "qty_recorded": 5025525,
+   "qty_planning": 5025525.0
+  },
+  {
+   "kestrel": true,
+   "arrives": false,
+   "source_of_qty": "asn_record",
+   "asns": 2368,
+   "qty_recorded": 762765,
+   "qty_planning": 762765.0
+  },
+  {
+   "kestrel": true,
+   "arrives": true,
+   "source_of_qty": "asn_record",
+   "asns": 2040,
+   "qty_recorded": 666166,
+   "qty_planning": 666166.0
+  },
+  {
+   "kestrel": true,
+   "arrives": true,
+   "source_of_qty": "correction_KCL-2026-118-R1",
+   "asns": 750,
+   "qty_recorded": 446991,
+   "qty_planning": 357604.0
+  },
+  {
+   "kestrel": true,
+   "arrives": true,
+   "source_of_qty": "notice_KCL-2026-118",
+   "asns": 12750,
+   "qty_recorded": 7650323,
+   "qty_planning": 4590186.0
+  }
+ ],
+ "arriving_by_family": [
+  {
+   "family_cd": "CABLE",
+   "qty_recorded": 828823,
+   "qty_planning": 828823.0
+  },
+  {
+   "family_cd": "CTRL",
+   "qty_recorded": 841259,
+   "qty_planning": 841259.0
+  },
+  {
+   "family_cd": "DRIVE",
+   "qty_recorded": 845631,
+   "qty_planning": 845631.0
+  },
+  {
+   "family_cd": "FRAME",
+   "qty_recorded": 4377271,
+   "qty_planning": 2802879.0
+  },
+  {
+   "family_cd": "HUB",
+   "qty_recorded": 827227,
+   "qty_planning": 827227.0
+  },
+  {
+   "family_cd": "MOUNT",
+   "qty_recorded": 836564,
+   "qty_planning": 836564.0
+  },
+  {
+   "family_cd": "PANEL",
+   "qty_recorded": 846021,
+   "qty_planning": 846021.0
+  },
+  {
+   "family_cd": "SENSOR",
+   "qty_recorded": 4386209,
+   "qty_planning": 2811077.0
+  }
+ ],
+ "kestrel_unrevised_asns": {
+  "count": 4408,
+  "by_eta": [
+   {
+    "eta_dt": "2026-10-28",
+    "size": 426,
+    "sum": 142540
+   },
+   {
+    "eta_dt": "2026-10-29",
+    "size": 427,
+    "sum": 140278
+   },
+   {
+    "eta_dt": "2026-10-30",
+    "size": 398,
+    "sum": 134111
+   },
+   {
+    "eta_dt": "2026-10-31",
+    "size": 431,
+    "sum": 139875
+   },
+   {
+    "eta_dt": "2026-11-01",
+    "size": 358,
+    "sum": 109362
+   },
+   {
+    "eta_dt": "2026-11-02",
+    "size": 417,
+    "sum": 131408
+   },
+   {
+    "eta_dt": "2026-11-03",
+    "size": 382,
+    "sum": 126804
+   },
+   {
+    "eta_dt": "2026-11-04",
+    "size": 385,
+    "sum": 128082
+   },
+   {
+    "eta_dt": "2026-11-05",
+    "size": 415,
+    "sum": 135583
+   },
+   {
+    "eta_dt": "2026-11-06",
+    "size": 403,
+    "sum": 125104
+   },
+   {
+    "eta_dt": "2026-11-07",
+    "size": 366,
+    "sum": 115784
+   }
+  ],
+  "arriving_by_cutoff_units": 666166
+ },
+ "sourcing": [
+  {
+   "sup_id": 1,
+   "sup_nm": "Kestrel Components Ltd",
+   "family_cd": "FRAME",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 1,
+   "sup_nm": "Kestrel Components Ltd",
+   "family_cd": "SENSOR",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 3,
+   "sup_nm": "Delta Industries 3",
+   "family_cd": "HUB",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 5,
+   "sup_nm": "Falcon Manufacturing 5",
+   "family_cd": "CABLE",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 6,
+   "sup_nm": "Granite Supply 6",
+   "family_cd": "PANEL",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 7,
+   "sup_nm": "Harbor Manufacturing 7",
+   "family_cd": "DRIVE",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 8,
+   "sup_nm": "Iris Industries 8",
+   "family_cd": "CTRL",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  },
+  {
+   "sup_id": 9,
+   "sup_nm": "Juniper Supply 9",
+   "family_cd": "MOUNT",
+   "hubs": 30,
+   "min_share": 100,
+   "max_share": 100
+  }
+ ],
+ "documents": [
+  {
+   "doc": "DOC-00762.md",
+   "title": "Re: next week volumes",
+   "from": "j.ortiz@kestrel-components.example",
+   "date": "2026-10-22",
+   "body": "Heads up - looks like we will be short roughly a third on frames and sensors next week, details to follow from our planning team.",
+   "authority": "LOW - informal email, approximate (\"roughly a third\"), superseded by formal notice"
+  },
+  {
+   "doc": "DOC-03750.md",
+   "title": "Formal notice KCL-2026-118: revised shipment quantities",
+   "from": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-24",
+   "body": "Due to a die-casting outage, the following advance shipment notices are revised. Quantities are binding for planning.",
+   "authority": "HIGH - formal supplier notice, states quantities are binding for planning"
+  },
+  {
+   "doc": "DOC-02102.md",
+   "title": "Correction KCL-2026-118-R1",
+   "from": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-25",
+   "body": "Correction to KCL-2026-118: partial recovery at the plant means shipments to HUB-CE-18 are revised again:\nAll other revisions stand.",
+   "authority": "HIGHEST for HUB-CE-18 - later formal correction (R1) that supersedes the notice for those ASNs"
+  },
+  {
+   "doc": "DOC-02619.md",
+   "title": "Fuel surcharge update",
+   "from": "Kestral Logistics",
+   "date": "2026-10-23",
+   "body": "Kestral Logistics freight surcharge rises 2% for all lanes from next month. No shipment quantities change.",
+   "authority": "IRRELEVANT - carrier \"Kestral Logistics\" (not supplier Kestrel); freight cost only, no quantity change"
+  },
+  {
+   "doc": "DOC-01531.md",
+   "title": "Expedite quotation for sensor units",
+   "from": "Delta Industries 3 Sales",
+   "date": "2026-10-22",
+   "body": "We can expedite 641 sensor units at USD 24 per unit, delivered before the need-by date. This quotation is valid until 2026-10-25.",
+   "authority": ""
+  },
+  {
+   "doc": "DOC-04007.md",
+   "title": "Expedite quotation for drive units",
+   "from": "Ember Manufacturing 4 Sales",
+   "date": "2026-10-21",
+   "body": "We can expedite 660 drive units at USD 24 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05.",
+   "authority": ""
+  },
+  {
+   "doc": "DOC-06112.md",
+   "title": "Expedite quotation for frame units",
+   "from": "Cobalt Supply 2 Sales",
+   "date": "2026-10-24",
+   "body": "We can expedite 517 frame units at USD 40 per unit, delivered before the need-by date. This quotation is valid until 2026-11-05.",
+   "authority": ""
+  },
+  {
+   "doc": "DOC-05637.md",
+   "title": "Amendment: service terms for Cobalt Retail 2005",
+   "from": "Commercial Contracts",
+   "date": "2026-10-10",
+   "body": "Effective 2026-10-24, Cobalt Retail 2005 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+   "authority": ""
+  },
+  {
+   "doc": "DOC-05791.md",
+   "title": "Amendment: service terms for Lumen Energy 4430",
+   "from": "Commercial Contracts",
+   "date": "2026-10-16",
+   "body": "Effective 2026-10-24, Lumen Energy 4430 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+   "authority": ""
+  },
+  {
+   "doc": "DOC-06258.md",
+   "title": "Amendment: service terms for Cobalt Energy 5442",
+   "from": "Commercial Contracts",
+   "date": "2026-09-27",
+   "body": "Effective 2026-10-24, Cobalt Energy 5442 is designated a priority-one account: fill firm orders in full before discretionary allocation.",
+   "authority": ""
+  },
+  {
+   "doc": "DOC-02910.md",
+   "title": "Amendment: service terms for Iris Health 5652",
+   "from": "Commercial Contracts",
+   "date": "2026-10-23",
+   "body": "Effective 2026-12-02, Iris Health 5652 becomes a priority-one account.",
+   "authority": ""
+  }
+ ],
+ "quotes": [
+  {
+   "doc": "DOC-01531.md",
+   "supplier": "Delta Industries 3",
+   "units": 641,
+   "family": "SENSOR",
+   "usd_per_unit": 24,
+   "valid_until": "2026-10-25",
+   "valid_as_of": false,
+   "supplier_in_sourcing_table_for_family": false,
+   "supplier_in_dim_supplier": true
+  },
+  {
+   "doc": "DOC-04007.md",
+   "supplier": "Ember Manufacturing 4",
+   "units": 660,
+   "family": "DRIVE",
+   "usd_per_unit": 24,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true,
+   "supplier_in_sourcing_table_for_family": false,
+   "supplier_in_dim_supplier": true
+  },
+  {
+   "doc": "DOC-06112.md",
+   "supplier": "Cobalt Supply 2",
+   "units": 517,
+   "family": "FRAME",
+   "usd_per_unit": 40,
+   "valid_until": "2026-11-05",
+   "valid_as_of": true,
+   "supplier_in_sourcing_table_for_family": false,
+   "supplier_in_dim_supplier": true
+  }
+ ],
+ "forecast": [
+  {
+   "model_cd": "BASE",
+   "first_wk": "2026-11-02",
+   "last_wk": "2026-11-23",
+   "rows": 1200296,
+   "units": 108096212
+  }
+ ],
+ "forecast_note": "Advisory only (BASE model, no provenance or accuracy record); first week starts on the need-by date.",
+ "sales_history": [
+  {
+   "first_wk": "2024-10-28",
+   "last_wk": "2026-10-19",
+   "weeks": 104,
+   "rows": 31207696
+  }
+ ],
+ "alloc_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 2,
+   "version": 3,
+   "status_cd": "REL",
+   "created_ts": "2026-10-23T16:30"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "lines": 103931,
+  "units": 13343513
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "q1_asn_expected.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q1_inputs.py"
+ },
+ "q1_contract_amendments.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q1_inputs.py"
+ },
+ "q1_inputs.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q1_inputs.py"
+ },
+ "q1_quotes.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q1_inputs.py"
+ },
+ "q2_coverage_by_family.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q2_current_plan.py"
+ },
+ "q2_coverage_site_item.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q2_current_plan.py"
+ },
+ "q2_current_plan.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q2_current_plan.py"
+ },
+ "q2_current_plan_lines.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q2_current_plan.py"
+ },
+ "q2_plan_by_site.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q2_current_plan.py"
+ },
+ "q3_exposure.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q3_exposure.py"
+ },
+ "q3_exposure_by_hub_family.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q3_exposure.py"
+ },
+ "q3_exposure_by_site.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q3_exposure.py"
+ },
+ "q3_exposure_site_item.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q3_exposure.py"
+ },
+ "q3_kestrel_dependence_by_site.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q3_exposure.py"
+ },
+ "q4_allocation.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_allocate.py"
+ },
+ "q4_allocation_proposed.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_allocate.py"
+ },
+ "q4_backtest.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_forecast.py"
+ },
+ "q4_evaluation_site_item.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_allocate.py"
+ },
+ "q4_forecast.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_forecast.py"
+ },
+ "q4_forecast_site_item.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_forecast.py"
+ },
+ "q4_held_at_hub.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_allocate.py"
+ },
+ "q4_lp_arrays.npz": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_allocate.py"
+ },
+ "q4_site_item_needs.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q4_allocate.py"
+ },
+ "q5_scenarios.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q5_scenarios.py"
+ },
+ "q5_scenarios.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q5_scenarios.py"
+ },
+ "q6_amended_customers_lines.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q6_recommend.py"
+ },
+ "q6_p1_residual_lateral_candidates.csv": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q6_recommend.py"
+ },
+ "q6_recommendation.json": {
+  "backend": "pandas 2.3.3, CPU control for cuDF",
+  "script": "q6_recommend.py"
+ }
+}

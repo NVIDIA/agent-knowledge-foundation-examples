@@ -1,0 +1,51 @@
+{
+ "id": "supply-chain-ontology-nosop",
+ "written": "2026-11-14",
+ "status": "ready: Auto Ontology (PR #516) with the seed-3 warehouse ingested and the governed definitions loaded (ontology/load_definitions.py)",
+ "question": "Run as a user would, with the data definitions only in Auto Ontology (no SOP among the documents): does Auto Ontology make the analysis more accurate?",
+ "example": "supply-chain-analytics-stack",
+ "data": "python3.12 examples/supply-chain-analytics-stack/generate_data.py --preset large --codes opaque --checkpoints study --no-sop --seed SEED --out runs/sc-SEED",
+ "seeds": [
+  3
+ ],
+ "repeats": 1,
+ "arms": {
+  "python-only": "RUNTIMES.md keeps the Python and Skills lines; no Auto Ontology",
+  "auto_ontology": "RUNTIMES.md keeps the Python, Auto Ontology and Skills lines; AUTO_ONTOLOGY_API_URL and AUTO_ONTOLOGY_API_TOKEN set"
+ },
+ "baseline_arm": "python-only",
+ "treatment_arm": "auto_ontology",
+ "analyses": [
+  {
+   "name": "ontology-checkpoints",
+   "primary": true,
+   "measure": "accuracy",
+   "kind": "ontology",
+   "planned": {
+    "baseline": 0.4,
+    "treatment": 0.9
+   }
+  },
+  {
+   "name": "wall-clock",
+   "measure": "continuous",
+   "metric": "wall_clock_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 1
+   }
+  },
+  {
+   "name": "tokens",
+   "measure": "continuous",
+   "metric": "tokens",
+   "direction": "lower",
+   "planned": {
+    "seeds": 1
+   }
+  }
+ ],
+ "expectation": "Without the SOP the opaque codes (stock status 10-40, order status R/P/C, INT transfers, plan REL/WIP/ARC) are only defined in Auto Ontology.",
+ "rules": "Arms, analyses and thresholds are fixed here before the run. Report every analysis, whatever its verdict.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/supply-chain-ontology-nosop.json ROWS.jsonl"
+}

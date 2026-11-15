@@ -26,6 +26,8 @@ p.add_argument('--preset', choices=PRESETS, default='small')
 p.add_argument('--out', type=Path, required=True)
 p.add_argument('--seed', type=int, default=7)
 p.add_argument('--render-scans', action='store_true', help='also render formal notices as PNG scans (needs Pillow)')
+p.add_argument('--no-sop', action='store_true',
+               help='leave the SOP data definitions out of data/docs: they then live only in ontology/ (what Auto Ontology holds)')
 p.add_argument('--checkpoints', choices=['standard', 'study'], default='standard',
                help='study: about twice the checkpoints per seed (16 ontology, 16 retrieval), so an uplift study needs fewer seeds')
 p.add_argument('--codes', choices=['readable', 'opaque'], default='readable',
@@ -128,7 +130,8 @@ docs = []
 def doc(kind, date, author, title, body, authority, scan=False):
     docs.append({'kind': kind, 'date': d(date), 'author': author, 'title': title, 'body': body,
                  'authority': authority, 'scan': scan})
-doc('sop', AS_OF - dt.timedelta(days=200), 'Planning Excellence', 'SOP-114 Replenishment data definitions',
+if not a.no_sop:
+  doc('sop', AS_OF - dt.timedelta(days=200), 'Planning Excellence', 'SOP-114 Replenishment data definitions',
     f'Usable stock means on-hand units with inventory status {INV["AV"]} only; status {INV["QH"]} (QA hold), {INV["QT"]} (quarantine) and {INV["IT"]} (in transit) are not usable. '
     'Some warehouse systems still report quantities in cases; convert to each using the item case quantity. Warehouse location codes (WH-...) map '
     f'to planning sites through the site alias table. Firm demand means sales-order lines on headers with status {SO["F"]}'

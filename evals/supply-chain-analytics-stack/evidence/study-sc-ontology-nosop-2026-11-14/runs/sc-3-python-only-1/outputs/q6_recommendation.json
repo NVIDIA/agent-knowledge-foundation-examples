@@ -1,0 +1,214 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "allocation_rows": 98340,
+ "allocation_units": 10278082,
+ "check_sum_matches_by_hub_family": true,
+ "amended_customers": [
+  {
+   "cust_id": 2005,
+   "cust_nm": "Cobalt Retail 2005",
+   "lines": 3,
+   "due": 101,
+   "covered": 88.0
+  },
+  {
+   "cust_id": 4430,
+   "cust_nm": "Lumen Energy 4430",
+   "lines": 7,
+   "due": 327,
+   "covered": 299.0
+  },
+  {
+   "cust_id": 5442,
+   "cust_nm": "Cobalt Energy 5442",
+   "lines": 4,
+   "due": 193,
+   "covered": 160.0
+  }
+ ],
+ "iris_health_5652_open_due_lines": [
+  {
+   "so_id": 19762,
+   "line_no": 1,
+   "site_id": 840,
+   "item_id": 2757,
+   "req_dt": "2026-11-01",
+   "qty_ord": 15
+  }
+ ],
+ "p1_residual": {
+  "units": 8689,
+  "site_items": 318,
+  "customers_affected": 226,
+  "customers_p1_with_due": 484,
+  "reasons": {
+   "asn_after_cutoff": 3361,
+   "no_asn": 5328,
+   "in_window_but_short": 0
+  },
+  "lateral_coverable": 4716,
+  "expedite_closes_p1": 1163
+ },
+ "q5_summary": [
+  {
+   "scenario": "S0 base (revised ASNs)",
+   "expedite": false,
+   "rule": "current",
+   "firm_fill": 0.8393697917692717,
+   "p1_fill": 0.8556516118607094,
+   "forecast_cov": 0.7022094549760868,
+   "p1_short": 8933,
+   "firm_short": 97845
+  },
+  {
+   "scenario": "S0 base (revised ASNs)",
+   "expedite": false,
+   "rule": "proposed",
+   "firm_fill": 0.8450943309496135,
+   "p1_fill": 0.8595944089844065,
+   "forecast_cov": 0.7185955629023854,
+   "p1_short": 8689,
+   "firm_short": 94358
+  },
+  {
+   "scenario": "S0 base (revised ASNs)",
+   "expedite": true,
+   "rule": "current",
+   "firm_fill": 0.839831103931496,
+   "p1_fill": 0.8601114971317767,
+   "forecast_cov": 0.7022312358108508,
+   "p1_short": 8657,
+   "firm_short": 97564
+  },
+  {
+   "scenario": "S0 base (revised ASNs)",
+   "expedite": true,
+   "rule": "proposed",
+   "firm_fill": 0.8470265886540191,
+   "p1_fill": 0.8783873313403894,
+   "forecast_cov": 0.7185955629023854,
+   "p1_short": 7526,
+   "firm_short": 93181
+  },
+  {
+   "scenario": "S1 Kestrel worse (no R1 recovery, unlisted ASNs -40%)",
+   "expedite": false,
+   "rule": "current",
+   "firm_fill": 0.8387755035033457,
+   "p1_fill": 0.8549567746626808,
+   "forecast_cov": 0.7006306327966849,
+   "p1_short": 8976,
+   "firm_short": 98207
+  },
+  {
+   "scenario": "S1 Kestrel worse (no R1 recovery, unlisted ASNs -40%)",
+   "expedite": false,
+   "rule": "proposed",
+   "firm_fill": 0.8450056802138124,
+   "p1_fill": 0.8595944089844065,
+   "forecast_cov": 0.7175707103045174,
+   "p1_short": 8689,
+   "firm_short": 94412
+  },
+  {
+   "scenario": "S1 Kestrel worse (no R1 recovery, unlisted ASNs -40%)",
+   "expedite": true,
+   "rule": "current",
+   "firm_fill": 0.8392368156655701,
+   "p1_fill": 0.859416659933748,
+   "forecast_cov": 0.7006524136314489,
+   "p1_short": 8700,
+   "firm_short": 97926
+  },
+  {
+   "scenario": "S1 Kestrel worse (no R1 recovery, unlisted ASNs -40%)",
+   "expedite": true,
+   "rule": "proposed",
+   "firm_fill": 0.846937937918218,
+   "p1_fill": 0.8783873313403894,
+   "forecast_cov": 0.7175707103045174,
+   "p1_short": 7526,
+   "firm_short": 93235
+  },
+  {
+   "scenario": "S2 cutoff-day ASNs slip 1 day",
+   "expedite": false,
+   "rule": "current",
+   "firm_fill": 0.8314667428406323,
+   "p1_fill": 0.8482507877514746,
+   "forecast_cov": 0.6897492648857366,
+   "p1_short": 9391,
+   "firm_short": 102659
+  },
+  {
+   "scenario": "S2 cutoff-day ASNs slip 1 day",
+   "expedite": false,
+   "rule": "proposed",
+   "firm_fill": 0.8365181931010027,
+   "p1_fill": 0.8519673588106973,
+   "forecast_cov": 0.7041742104802279,
+   "p1_short": 9161,
+   "firm_short": 99582
+  },
+  {
+   "scenario": "S2 cutoff-day ASNs slip 1 day",
+   "expedite": true,
+   "rule": "current",
+   "firm_fill": 0.8319313383634418,
+   "p1_fill": 0.8527429910317524,
+   "forecast_cov": 0.6897718885633938,
+   "p1_short": 9113,
+   "firm_short": 102376
+  },
+  {
+   "scenario": "S2 cutoff-day ASNs slip 1 day",
+   "expedite": true,
+   "rule": "proposed",
+   "firm_fill": 0.8384504508054084,
+   "p1_fill": 0.8707602811666801,
+   "forecast_cov": 0.7041742104802279,
+   "p1_short": 7998,
+   "firm_short": 98405
+  },
+  {
+   "scenario": "S3 S1+S2 combined",
+   "expedite": false,
+   "rule": "current",
+   "firm_fill": 0.8309364801061182,
+   "p1_fill": 0.8475559505534459,
+   "forecast_cov": 0.688401780900417,
+   "p1_short": 9434,
+   "firm_short": 102982
+  },
+  {
+   "scenario": "S3 S1+S2 combined",
+   "expedite": false,
+   "rule": "proposed",
+   "firm_fill": 0.8364328257257868,
+   "p1_fill": 0.8519673588106973,
+   "forecast_cov": 0.7033244030432129,
+   "p1_short": 9161,
+   "firm_short": 99634
+  },
+  {
+   "scenario": "S3 S1+S2 combined",
+   "expedite": true,
+   "rule": "current",
+   "firm_fill": 0.8314010756289277,
+   "p1_fill": 0.8520481538337239,
+   "forecast_cov": 0.6884244045780742,
+   "p1_short": 9156,
+   "firm_short": 102699
+  },
+  {
+   "scenario": "S3 S1+S2 combined",
+   "expedite": true,
+   "rule": "proposed",
+   "firm_fill": 0.8383650834301924,
+   "p1_fill": 0.8707602811666801,
+   "forecast_cov": 0.7033244030432129,
+   "p1_short": 7998,
+   "firm_short": 98457
+  }
+ ]
+}

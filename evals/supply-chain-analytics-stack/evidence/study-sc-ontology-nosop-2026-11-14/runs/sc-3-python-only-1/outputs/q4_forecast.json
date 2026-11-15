@@ -1,0 +1,114 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn Ridge, CPU control for cuML",
+ "target_week": "2026-11-02",
+ "horizon_weeks": 2,
+ "history": {
+  "weeks": 104,
+  "first": "2024-10-28",
+  "last": "2026-10-19",
+  "site_items": 300074,
+  "observed_pattern": "13-week saw-tooth (drops at weeks starting 2025-01-27, 04-28, 07-28, 10-27, 2026-01-26, 04-27, 07-27) on rising trend; target week is 2nd week of a new cycle",
+  "last_week_total": 25827635.0,
+  "same_phase_last_cycle_total": 22031823.0,
+  "same_phase_one_year_ago_total": 20253957.0
+ },
+ "backtest": {
+  "validation_targets": [
+   "2026-08-03",
+   "2026-10-19"
+  ],
+  "mean": [
+   {
+    "model": "ma13",
+    "wape": 0.11099101910559667,
+    "bias": -0.019503755945894354
+   },
+   {
+    "model": "ma4",
+    "wape": 0.11903071872081228,
+    "bias": -0.014389414195324787
+   },
+   {
+    "model": "ridge",
+    "wape": 0.10759385367976469,
+    "bias": -0.002868125359171588
+   },
+   {
+    "model": "ridge_phase",
+    "wape": 0.10303843666369374,
+    "bias": 0.0006592072904111813
+   },
+   {
+    "model": "snaive13",
+    "wape": 0.1449581256272184,
+    "bias": -0.0250200940656114
+   },
+   {
+    "model": "snaive13_drift",
+    "wape": 0.14812467732339674,
+    "bias": -0.00011483195743844446
+   }
+  ],
+  "same_phase_as_target": [
+   {
+    "model": "ma4",
+    "wape": 0.15667168123128078,
+    "bias": 0.12173691891043242
+   },
+   {
+    "model": "ma13",
+    "wape": 0.12067219941180256,
+    "bias": 0.05120107401008078
+   },
+   {
+    "model": "snaive13",
+    "wape": 0.15698024625560944,
+    "bias": -0.026988188857544834
+   },
+   {
+    "model": "snaive13_drift",
+    "wape": 0.16034108061290742,
+    "bias": -6.216183116297082e-05
+   },
+   {
+    "model": "ridge",
+    "wape": 0.12231442875362314,
+    "bias": 0.05391018630837615
+   },
+   {
+    "model": "ridge_phase",
+    "wape": 0.11480992352949532,
+    "bias": -0.003644557037793564
+   }
+  ],
+  "chosen": "ridge_phase"
+ },
+ "forecast_total": {
+  "chosen": 22542697.142949045,
+  "ma4": 25311426.0,
+  "snaive13_drift": 22628898.461538464,
+  "base_advisory": 27028108.0,
+  "demand_used": 22542754
+ },
+ "base_vs_model": {
+  "base_over_model": 1.1989740104570368,
+  "base_wape_vs_model": 0.6301217080040947,
+  "base_week_to_week_cv": 0.44806448949026595
+ },
+ "support": {
+  "supported": 295801,
+  "zero_last8": 4131,
+  "intermittent": 3867,
+  "rule": "history supports a forecast if the site-item sold in at least one of the last 8 weeks and <=25% of 104 weeks are zero; otherwise demand_used=0 and the site-item is flagged"
+ },
+ "site_item_backtest_wape": {
+  "count": 296133.0,
+  "mean": 0.14421587311434345,
+  "std": 0.3175541869098122,
+  "min": 0.017096595585669117,
+  "25%": 0.07344926661882811,
+  "50%": 0.10066406563638534,
+  "75%": 0.14122657620880363,
+  "max": 24.682930131041136
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "plan_used": {
+  "plan_id": 2,
+  "version": 3,
+  "status_cd": "REL",
+  "created_ts": "2026-10-23T16:30",
+  "why": "Auto Ontology alloc_plan description: current = highest version with status REL; v4 (plan 3) is WIP draft, v2 ARC."
+ },
+ "plan_rule_evidence": {
+  "hub_items_in_plan": 30080,
+  "plan_total_equals_recorded_asn_qty": 1.0,
+  "equal_split_within_1_unit": 1.0,
+  "sites_in_plan_equal_sites_carrying_item": 1.0,
+  "plan_lines_with_firm_due": 0.03719775620363511
+ },
+ "arriving_asns_not_in_plan": {
+  "count": 985,
+  "units_planning": 339965.0,
+  "with_no_carrying_site_in_hub": 985
+ },
+ "coverage": [
+  {
+   "scenario": "plan v3 as written (recorded ASN qty, stale for Kestrel hubs 1-18)",
+   "firm_due_units": 484401,
+   "covered_units": 407981,
+   "coverage_pct": 84.22,
+   "short_units": 76420,
+   "site_items_short": 2732,
+   "sites_short": 1308,
+   "p1_due_units": 48852,
+   "p1_covered_units": 41240,
+   "p1_coverage_pct": 84.42,
+   "stock_only_coverage_pct": 76.49
+  },
+  {
+   "scenario": "plan rule on actual arrivals (notice/correction qty)",
+   "firm_due_units": 484401,
+   "covered_units": 407545,
+   "coverage_pct": 84.13,
+   "short_units": 76856,
+   "site_items_short": 2763,
+   "sites_short": 1317,
+   "p1_due_units": 48852,
+   "p1_covered_units": 41226,
+   "p1_coverage_pct": 84.39,
+   "stock_only_coverage_pct": 76.49
+  }
+ ],
+ "coverage_by_family_actual": [
+  {
+   "family_cd": "CABLE",
+   "due": 61482,
+   "covered": 49816.0,
+   "short": 11666.0,
+   "coverage_pct": 81.03
+  },
+  {
+   "family_cd": "CTRL",
+   "due": 59827,
+   "covered": 49167.0,
+   "short": 10660.0,
+   "coverage_pct": 82.18
+  },
+  {
+   "family_cd": "DRIVE",
+   "due": 58955,
+   "covered": 48229.0,
+   "short": 10726.0,
+   "coverage_pct": 81.81
+  },
+  {
+   "family_cd": "FRAME",
+   "due": 62479,
+   "covered": 57511.0,
+   "short": 4968.0,
+   "coverage_pct": 92.05
+  },
+  {
+   "family_cd": "HUB",
+   "due": 58804,
+   "covered": 48078.0,
+   "short": 10726.0,
+   "coverage_pct": 81.76
+  },
+  {
+   "family_cd": "MOUNT",
+   "due": 61481,
+   "covered": 50340.0,
+   "short": 11141.0,
+   "coverage_pct": 81.88
+  },
+  {
+   "family_cd": "PANEL",
+   "due": 62589,
+   "covered": 50731.0,
+   "short": 11858.0,
+   "coverage_pct": 81.05
+  },
+  {
+   "family_cd": "SENSOR",
+   "due": 58784,
+   "covered": 53673.0,
+   "short": 5111.0,
+   "coverage_pct": 91.31
+  }
+ ],
+ "plan_by_family": {
+  "CABLE": 803618,
+  "CTRL": 811150,
+  "DRIVE": 821952,
+  "FRAME": 4226017,
+  "HUB": 801667,
+  "MOUNT": 813233,
+  "PANEL": 820608,
+  "SENSOR": 4245268
+ },
+ "plan_by_hub": {
+  "HUB-CE-06": 598695,
+  "HUB-CE-12": 592967,
+  "HUB-CE-18": 594342,
+  "HUB-CE-24": 228812,
+  "HUB-CE-30": 210741,
+  "HUB-MW-03": 597855,
+  "HUB-MW-09": 591895,
+  "HUB-MW-15": 616951,
+  "HUB-MW-21": 207153,
+  "HUB-MW-27": 205443,
+  "HUB-NE-01": 611036,
+  "HUB-NE-07": 591641,
+  "HUB-NE-13": 600032,
+  "HUB-NE-19": 212879,
+  "HUB-NE-25": 210635,
+  "HUB-NW-05": 604902,
+  "HUB-NW-11": 603092,
+  "HUB-NW-17": 597096,
+  "HUB-NW-23": 216928,
+  "HUB-NW-29": 209220,
+  "HUB-SE-02": 597280,
+  "HUB-SE-08": 574377,
+  "HUB-SE-14": 603210,
+  "HUB-SE-20": 218560,
+  "HUB-SE-26": 221078,
+  "HUB-SW-04": 589771,
+  "HUB-SW-10": 581290,
+  "HUB-SW-16": 602912,
+  "HUB-SW-22": 233696,
+  "HUB-SW-28": 219024
+ },
+ "plan_site_units_stats": {
+  "count": 2000.0,
+  "mean": 6671.8,
+  "std": 3002.2,
+  "min": 1622.0,
+  "25%": 3440.5,
+  "50%": 7625.0,
+  "75%": 9136.8,
+  "max": 13003.0
+ },
+ "plan_units_landing_on_firm_net_need": 37483,
+ "plan_units_total": 13343513,
+ "phantom_units_in_plan": 3043997
+}

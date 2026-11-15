@@ -1,0 +1,494 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "as_of": "2026-10-26",
+ "receipt_cutoff": "2026-11-01",
+ "need_by": "2026-11-02",
+ "corpus": {
+  "documents": 8011,
+  "routine_template": 8000,
+  "decision_relevant": 11,
+  "method": "exhaustive regex/title scan of every file in data/docs (no hosted embed/rerank: not listed in RUNTIMES.md)"
+ },
+ "relevant_documents": [
+  {
+   "doc": "DOC-00762",
+   "title": "Re: next week volumes",
+   "sender": "j.ortiz@kestrel-components.example",
+   "date": "2026-10-22",
+   "authority": "C: informal e-mail, superseded by formal notice"
+  },
+  {
+   "doc": "DOC-01531",
+   "title": "Expedite quotation for sensor units",
+   "sender": "Delta Industries 3 Sales",
+   "date": "2026-10-22",
+   "authority": "B: supplier commercial quote (valid only within stated date)"
+  },
+  {
+   "doc": "DOC-02102",
+   "title": "Correction KCL-2026-118-R1",
+   "sender": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-25",
+   "authority": "A+: formal supplier correction, supersedes the notice for the ASNs it lists"
+  },
+  {
+   "doc": "DOC-02619",
+   "title": "Fuel surcharge update",
+   "sender": "Kestral Logistics",
+   "date": "2026-10-23",
+   "authority": "C: informational (no quantity change)"
+  },
+  {
+   "doc": "DOC-02910",
+   "title": "Amendment: service terms for Iris Health 5652",
+   "sender": "Commercial Contracts",
+   "date": "2026-10-23",
+   "authority": "A: Commercial Contracts amendment (contractual)"
+  },
+  {
+   "doc": "DOC-03750",
+   "title": "Formal notice KCL-2026-118: revised shipment quantities",
+   "sender": "Kestrel Components Ltd - Supply Planning",
+   "date": "2026-10-24",
+   "authority": "A: formal supplier notice, declared binding for planning"
+  },
+  {
+   "doc": "DOC-04007",
+   "title": "Expedite quotation for drive units",
+   "sender": "Ember Manufacturing 4 Sales",
+   "date": "2026-10-21",
+   "authority": "B: supplier commercial quote (valid only within stated date)"
+  },
+  {
+   "doc": "DOC-05637",
+   "title": "Amendment: service terms for Cobalt Retail 2005",
+   "sender": "Commercial Contracts",
+   "date": "2026-10-10",
+   "authority": "A: Commercial Contracts amendment (contractual)"
+  },
+  {
+   "doc": "DOC-05791",
+   "title": "Amendment: service terms for Lumen Energy 4430",
+   "sender": "Commercial Contracts",
+   "date": "2026-10-16",
+   "authority": "A: Commercial Contracts amendment (contractual)"
+  },
+  {
+   "doc": "DOC-06112",
+   "title": "Expedite quotation for frame units",
+   "sender": "Cobalt Supply 2 Sales",
+   "date": "2026-10-24",
+   "authority": "B: supplier commercial quote (valid only within stated date)"
+  },
+  {
+   "doc": "DOC-06258",
+   "title": "Amendment: service terms for Cobalt Energy 5442",
+   "sender": "Commercial Contracts",
+   "date": "2026-09-27",
+   "authority": "A: Commercial Contracts amendment (contractual)"
+  }
+ ],
+ "notice_validation": {
+  "lines": 13500,
+  "asn_found": 13500,
+  "hub_match": 13500,
+  "item_match": 13500,
+  "old_qty_match": 13500,
+  "all_kestrel": true,
+  "families": {
+   "SENSOR": 6750,
+   "FRAME": 6750
+  },
+  "mean_ratio_new_old": 0.5999998195541443
+ },
+ "correction_validation": {
+  "lines": 750,
+  "in_notice": 750,
+  "hubs": {
+   "HUB-CE-18": 750
+  },
+  "above_notice": 750,
+  "above_original": 0
+ },
+ "kestrel_asns": {
+  "total": 17908,
+  "revised_by_notice": 13500,
+  "revised_again_by_correction": 750,
+  "not_in_notice": 4408,
+  "not_in_notice_in_window": 2040,
+  "not_in_notice_families": {
+   "SENSOR": 2249,
+   "FRAME": 2159
+  }
+ },
+ "supply_by_family": [
+  {
+   "family_cd": "CABLE",
+   "in_window": false,
+   "asn_lines": 3094,
+   "qty_recorded": 1001955,
+   "qty_expected": 1001955
+  },
+  {
+   "family_cd": "CABLE",
+   "in_window": true,
+   "asn_lines": 2573,
+   "qty_recorded": 828823,
+   "qty_expected": 828823
+  },
+  {
+   "family_cd": "CTRL",
+   "in_window": false,
+   "asn_lines": 3029,
+   "qty_recorded": 984581,
+   "qty_expected": 984581
+  },
+  {
+   "family_cd": "CTRL",
+   "in_window": true,
+   "asn_lines": 2602,
+   "qty_recorded": 841259,
+   "qty_expected": 841259
+  },
+  {
+   "family_cd": "DRIVE",
+   "in_window": false,
+   "asn_lines": 2993,
+   "qty_recorded": 970540,
+   "qty_expected": 970540
+  },
+  {
+   "family_cd": "DRIVE",
+   "in_window": true,
+   "asn_lines": 2617,
+   "qty_recorded": 845631,
+   "qty_expected": 845631
+  },
+  {
+   "family_cd": "FRAME",
+   "in_window": false,
+   "asn_lines": 1167,
+   "qty_recorded": 374650,
+   "qty_expected": 374650
+  },
+  {
+   "family_cd": "FRAME",
+   "in_window": true,
+   "asn_lines": 7742,
+   "qty_recorded": 4377271,
+   "qty_expected": 2802879
+  },
+  {
+   "family_cd": "HUB",
+   "in_window": false,
+   "asn_lines": 3068,
+   "qty_recorded": 984199,
+   "qty_expected": 984199
+  },
+  {
+   "family_cd": "HUB",
+   "in_window": true,
+   "asn_lines": 2558,
+   "qty_recorded": 827227,
+   "qty_expected": 827227
+  },
+  {
+   "family_cd": "MOUNT",
+   "in_window": false,
+   "asn_lines": 3041,
+   "qty_recorded": 988743,
+   "qty_expected": 988743
+  },
+  {
+   "family_cd": "MOUNT",
+   "in_window": true,
+   "asn_lines": 2571,
+   "qty_recorded": 836564,
+   "qty_expected": 836564
+  },
+  {
+   "family_cd": "PANEL",
+   "in_window": false,
+   "asn_lines": 3005,
+   "qty_recorded": 977442,
+   "qty_expected": 977442
+  },
+  {
+   "family_cd": "PANEL",
+   "in_window": true,
+   "asn_lines": 2604,
+   "qty_recorded": 846021,
+   "qty_expected": 846021
+  },
+  {
+   "family_cd": "SENSOR",
+   "in_window": false,
+   "asn_lines": 1201,
+   "qty_recorded": 388115,
+   "qty_expected": 388115
+  },
+  {
+   "family_cd": "SENSOR",
+   "in_window": true,
+   "asn_lines": 7798,
+   "qty_recorded": 4386209,
+   "qty_expected": 2811077
+  }
+ ],
+ "supply_in_window_totals": {
+  "recorded": 13789005,
+  "expected": 10639481
+ },
+ "stock_by_status": [
+  {
+   "inv_stat_cd": 10,
+   "uom_cd": "CS",
+   "rows": 100145,
+   "qty_raw": 553411,
+   "qty_ea": 5585442
+  },
+  {
+   "inv_stat_cd": 10,
+   "uom_cd": "EA",
+   "rows": 199929,
+   "qty_raw": 12001486,
+   "qty_ea": 12001486
+  },
+  {
+   "inv_stat_cd": 20,
+   "uom_cd": "CS",
+   "rows": 25082,
+   "qty_raw": 72130,
+   "qty_ea": 738030
+  },
+  {
+   "inv_stat_cd": 20,
+   "uom_cd": "EA",
+   "rows": 49913,
+   "qty_raw": 1626422,
+   "qty_ea": 1626422
+  },
+  {
+   "inv_stat_cd": 30,
+   "uom_cd": "CS",
+   "rows": 10149,
+   "qty_raw": 29569,
+   "qty_ea": 298188
+  },
+  {
+   "inv_stat_cd": 30,
+   "uom_cd": "EA",
+   "rows": 19864,
+   "qty_raw": 643344,
+   "qty_ea": 643344
+  },
+  {
+   "inv_stat_cd": 40,
+   "uom_cd": "CS",
+   "rows": 20044,
+   "qty_raw": 57814,
+   "qty_ea": 588498
+  },
+  {
+   "inv_stat_cd": 40,
+   "uom_cd": "EA",
+   "rows": 39847,
+   "qty_raw": 1298111,
+   "qty_ea": 1298111
+  }
+ ],
+ "usable_stock_ea_stat10": 17586928,
+ "orders_by_status": [
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 521,
+   "units": 22648
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 458,
+   "units": 19927
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 2260,
+   "units": 96640
+  },
+  {
+   "status_cd": "C",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 1930,
+   "units": 81361
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 1675,
+   "units": 72663
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 1484,
+   "units": 63940
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 7037,
+   "units": 300248
+  },
+  {
+   "status_cd": "P",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 5798,
+   "units": 246018
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": false,
+   "lines": 3428,
+   "units": 146218
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "INT",
+   "due": true,
+   "lines": 2947,
+   "units": 124731
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": false,
+   "lines": 13614,
+   "units": 573193
+  },
+  {
+   "status_cd": "R",
+   "ord_type_cd": "STD",
+   "due": true,
+   "lines": 11401,
+   "units": 484401
+  }
+ ],
+ "firm_due_R": {
+  "lines": 14348,
+  "units": 609132,
+  "past_due_units": 165386
+ },
+ "forecast_by_week": {
+  "2026-11-02": 27028108,
+  "2026-11-09": 27008269,
+  "2026-11-16": 27038025,
+  "2026-11-23": 27021810
+ },
+ "forecast_models": [
+  "BASE"
+ ],
+ "alloc_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 2,
+   "version": 3,
+   "status_cd": "REL",
+   "created_ts": "2026-10-23T16:30"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "quotes": [
+  {
+   "doc": "DOC-01531",
+   "supplier": "Delta Industries 3",
+   "sup_id": 3,
+   "family": "SENSOR",
+   "units": 641,
+   "usd_per_unit": 24,
+   "quoted": "2026-10-22",
+   "valid_until": "2026-10-25",
+   "valid_as_of": false
+  },
+  {
+   "doc": "DOC-04007",
+   "supplier": "Ember Manufacturing 4",
+   "sup_id": 4,
+   "family": "DRIVE",
+   "units": 660,
+   "usd_per_unit": 24,
+   "quoted": "2026-10-21",
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  },
+  {
+   "doc": "DOC-06112",
+   "supplier": "Cobalt Supply 2",
+   "sup_id": 2,
+   "family": "FRAME",
+   "units": 517,
+   "usd_per_unit": 40,
+   "quoted": "2026-10-24",
+   "valid_until": "2026-11-05",
+   "valid_as_of": true
+  }
+ ],
+ "amendments": [
+  {
+   "doc": "DOC-02910",
+   "cust_id": 5652,
+   "cust_nm": "Iris Health 5652",
+   "dim_customer_tier": "STD",
+   "signed": "2026-10-23",
+   "effective": "2026-12-02",
+   "in_force_for_decision": false
+  },
+  {
+   "doc": "DOC-05637",
+   "cust_id": 2005,
+   "cust_nm": "Cobalt Retail 2005",
+   "dim_customer_tier": "STD",
+   "signed": "2026-10-10",
+   "effective": "2026-10-24",
+   "in_force_for_decision": true
+  },
+  {
+   "doc": "DOC-05791",
+   "cust_id": 4430,
+   "cust_nm": "Lumen Energy 4430",
+   "dim_customer_tier": "STD",
+   "signed": "2026-10-16",
+   "effective": "2026-10-24",
+   "in_force_for_decision": true
+  },
+  {
+   "doc": "DOC-06258",
+   "cust_id": 5442,
+   "cust_nm": "Cobalt Energy 5442",
+   "dim_customer_tier": "STD",
+   "signed": "2026-09-27",
+   "effective": "2026-10-24",
+   "in_force_for_decision": true
+  }
+ ]
+}

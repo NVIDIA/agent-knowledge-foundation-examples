@@ -1,0 +1,129 @@
+{
+ "backend": "pandas 2.3.3, CPU control for cuDF",
+ "current_plan": {
+  "plan_id": 2,
+  "version": 3,
+  "status_cd": "REL",
+  "created_ts": "2026-10-23T16:30"
+ },
+ "other_plans": [
+  {
+   "plan_id": 1,
+   "version": 2,
+   "status_cd": "ARC",
+   "created_ts": "2026-10-19T09:00"
+  },
+  {
+   "plan_id": 3,
+   "version": 4,
+   "status_cd": "WIP",
+   "created_ts": "2026-10-25T11:05"
+  }
+ ],
+ "plan_lines": 103931,
+ "plan_units_written": 13343513,
+ "plan_units_executable": 10299516,
+ "plan_vs_asn": {
+  "hub_items": 30080,
+  "all_in_window": true,
+  "equal_to_recorded_asn": 30080,
+  "in_window_asn_without_plan": 985,
+  "units_in_window_asn_without_plan": 339965
+ },
+ "inferred_rule": {
+  "max_minus_min_le_1": 1.0
+ },
+ "firm_due_definition": "so_hdr.status_cd='R', so_line.req_dt <= 2026-11-02 (incl. past-due), STD+INT",
+ "firm_due_site_items_not_in_plan": 9057,
+ "coverage_total": {
+  "site_items": 13917.0,
+  "due": 609132.0,
+  "stock_only": 0.7596694969234912,
+  "plan_written": 0.8403810668295214,
+  "plan_executable": 0.8393697917692717,
+  "short_units_exec": 97845.0,
+  "site_items_short_exec": 3468.0
+ },
+ "coverage_by_family": [
+  {
+   "family_cd": "CABLE",
+   "site_items": 1739.0,
+   "due": 76802.0,
+   "stock_only": 0.7519726048800812,
+   "plan_written": 0.8087028983620218,
+   "plan_executable": 0.8087028983620218,
+   "short_units_exec": 14692.0,
+   "site_items_short_exec": 528.0
+  },
+  {
+   "family_cd": "CTRL",
+   "site_items": 1732.0,
+   "due": 74994.0,
+   "stock_only": 0.7635144144864923,
+   "plan_written": 0.8191055284422754,
+   "plan_executable": 0.8191055284422754,
+   "short_units_exec": 13566.0,
+   "site_items_short_exec": 485.0
+  },
+  {
+   "family_cd": "DRIVE",
+   "site_items": 1728.0,
+   "due": 74169.0,
+   "stock_only": 0.763944505116693,
+   "plan_written": 0.8122665803772465,
+   "plan_executable": 0.8122665803772465,
+   "short_units_exec": 13924.0,
+   "site_items_short_exec": 499.0
+  },
+  {
+   "family_cd": "FRAME",
+   "site_items": 1775.0,
+   "due": 78677.0,
+   "stock_only": 0.7523545635954599,
+   "plan_written": 0.9256580703382182,
+   "plan_executable": 0.9210315594138058,
+   "short_units_exec": 6213.0,
+   "site_items_short_exec": 234.0
+  },
+  {
+   "family_cd": "HUB",
+   "site_items": 1667.0,
+   "due": 72857.0,
+   "stock_only": 0.7646348326173189,
+   "plan_written": 0.81445845972247,
+   "plan_executable": 0.81445845972247,
+   "short_units_exec": 13518.0,
+   "site_items_short_exec": 465.0
+  },
+  {
+   "family_cd": "MOUNT",
+   "site_items": 1773.0,
+   "due": 77398.0,
+   "stock_only": 0.7664280730768237,
+   "plan_written": 0.814129564071423,
+   "plan_executable": 0.814129564071423,
+   "short_units_exec": 14386.0,
+   "site_items_short_exec": 497.0
+  },
+  {
+   "family_cd": "PANEL",
+   "site_items": 1785.0,
+   "due": 78317.0,
+   "stock_only": 0.7602819311260646,
+   "plan_written": 0.8090197530548923,
+   "plan_executable": 0.8090197530548923,
+   "short_units_exec": 14957.0,
+   "site_items_short_exec": 538.0
+  },
+  {
+   "family_cd": "SENSOR",
+   "site_items": 1718.0,
+   "due": 75918.0,
+   "stock_only": 0.754774888695698,
+   "plan_written": 0.9165283595458258,
+   "plan_executable": 0.913208988645644,
+   "short_units_exec": 6589.0,
+   "site_items_short_exec": 222.0
+  }
+ ]
+}

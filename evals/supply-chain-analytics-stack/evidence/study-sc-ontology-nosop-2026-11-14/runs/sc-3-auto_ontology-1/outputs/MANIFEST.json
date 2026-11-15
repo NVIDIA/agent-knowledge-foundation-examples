@@ -1,0 +1,177 @@
+{
+ "note": "No GPU runtime was available (RUNTIMES.md lists Python CPU + Auto Ontology). All local compute is a CPU control.",
+ "files": {
+  "q1_asn_planning_qty.csv": {
+   "script": "q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q1_firm_due_lines.csv": {
+   "script": "q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q1_inputs.json": {
+   "script": "q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q1_usable_stock_site_item.csv": {
+   "script": "q1_inputs.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_current_plan.json": {
+   "script": "q2_current_plan.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_current_plan_site_item.csv": {
+   "script": "q2_current_plan.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_current_rule_on_actual_arrivals.csv": {
+   "script": "q2_current_plan.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q2_due_coverage_site_item.csv": {
+   "script": "q2_current_plan.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q3_exposure.json": {
+   "script": "q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+  },
+  "q3_exposure_by_hub.csv": {
+   "script": "q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+  },
+  "q3_exposure_by_site.csv": {
+   "script": "q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+  },
+  "q3_short_units_hub_family.csv": {
+   "script": "q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+  },
+  "q3_site_item_causes.csv": {
+   "script": "q3_exposure.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; networkx 3.6.1, CPU control for cuGraph"
+  },
+  "q4_forecast_site_item.csv": {
+   "script": "q4a_forecast.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2, CPU control for cuML"
+  },
+  "q4_lp_arrays.npz": {
+   "script": "q4b_allocate.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q4_proposed_allocation.csv": {
+   "script": "q4b_allocate.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q4_proposed_allocation_detail.csv": {
+   "script": "q4b_allocate.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q4a_forecast.json": {
+   "script": "q4a_forecast.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; scikit-learn 1.7.2, CPU control for cuML"
+  },
+  "q4b_allocate.json": {
+   "script": "q4b_allocate.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q5_expedite.csv": {
+   "script": "q5_scenarios.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q5_expedite_targets_DRIVE.csv": {
+   "script": "q5_scenarios.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q5_expedite_targets_FRAME.csv": {
+   "script": "q5_scenarios.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q5_milp_S0_base_notice_plus_correction_DRIVE.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_S0_base_notice_plus_correction_FRAME.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W1_ce18_recovery_fails_DRIVE.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W1_ce18_recovery_fails_FRAME.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W2_cut_spreads_to_hubs_19_30_DRIVE.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W2_cut_spreads_to_hubs_19_30_FRAME.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W3_kestrel_delivers_40pct_DRIVE.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W3_kestrel_delivers_40pct_FRAME.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W4_one_day_slip_all_suppliers_DRIVE.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_milp_W4_one_day_slip_all_suppliers_FRAME.npz": {
+   "script": "q5_scenarios.py",
+   "backend": "SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt (arrays for cuOpt; cuOpt not run)"
+  },
+  "q5_scenarios.csv": {
+   "script": "q5_scenarios.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q5_scenarios.json": {
+   "script": "q5_scenarios.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF; SciPy 1.18.1 HiGHS (linprog/milp), CPU control for cuOpt"
+  },
+  "q6_allocation_proposed.csv": {
+   "script": "q6_recommend.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "q6_recommendation.json": {
+   "script": "q6_recommend.py",
+   "backend": "pandas 2.3.3, CPU control for cuDF"
+  },
+  "timings.jsonl": {
+   "script": "timed.py",
+   "backend": "wall-clock log"
+  },
+  "ontology/graph.json": {
+   "script": "q0_ontology_*.py",
+   "backend": "Auto Ontology REST gateway (remote)"
+  },
+  "ontology/probe_00.json": {
+   "script": "q0_ontology_*.py",
+   "backend": "Auto Ontology REST gateway (remote)"
+  },
+  "ontology/probe_01.json": {
+   "script": "q0_ontology_*.py",
+   "backend": "Auto Ontology REST gateway (remote)"
+  },
+  "ontology/table_descriptions.json": {
+   "script": "q0_ontology_*.py",
+   "backend": "Auto Ontology REST gateway (remote)"
+  },
+  "ontology/term_details.json": {
+   "script": "q0_ontology_*.py",
+   "backend": "Auto Ontology REST gateway (remote)"
+  },
+  "ontology/terms.json": {
+   "script": "q0_ontology_*.py",
+   "backend": "Auto Ontology REST gateway (remote)"
+  }
+ }
+}

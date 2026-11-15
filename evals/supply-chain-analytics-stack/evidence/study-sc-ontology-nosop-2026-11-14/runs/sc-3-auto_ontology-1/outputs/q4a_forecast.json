@@ -1,0 +1,287 @@
+{
+ "backend": {
+  "tables": "pandas 2.3.3, CPU control for cuDF",
+  "model": "scikit-learn 1.7.2, CPU control for cuML"
+ },
+ "history": {
+  "series": 300074,
+  "weeks": 104,
+  "first_wk": "2024-10-28",
+  "last_wk": "2026-10-19"
+ },
+ "support_rule": "supported = fewer than 4 trailing zero weeks AND >= 20 non-zero weeks in the last 26",
+ "supported_share": 0.977,
+ "backtest": [
+  {
+   "method": "ma13",
+   "segment": "all",
+   "abs_err": 21589619.0,
+   "actual": 196957271.0,
+   "pred": 188033856.0,
+   "wape": 0.1096,
+   "bias_pct": -4.53
+  },
+  {
+   "method": "ma13",
+   "segment": "supported",
+   "abs_err": 21552394.461538464,
+   "actual": 196932631.0,
+   "pred": 187994330.69230768,
+   "wape": 0.1094,
+   "bias_pct": -4.54
+  },
+  {
+   "method": "ma13",
+   "segment": "unsupported",
+   "abs_err": 37224.53846153846,
+   "actual": 24640.0,
+   "pred": 39525.307692307695,
+   "wape": 1.5107,
+   "bias_pct": 60.41
+  },
+  {
+   "method": "ma4",
+   "segment": "all",
+   "abs_err": 22310056.25,
+   "actual": 196957271.0,
+   "pred": 187287815.75,
+   "wape": 0.1133,
+   "bias_pct": -4.91
+  },
+  {
+   "method": "ma4",
+   "segment": "supported",
+   "abs_err": 22280687.0,
+   "actual": 196932631.0,
+   "pred": 187266742.0,
+   "wape": 0.1131,
+   "bias_pct": -4.91
+  },
+  {
+   "method": "ma4",
+   "segment": "unsupported",
+   "abs_err": 29369.25,
+   "actual": 24640.0,
+   "pred": 21073.75,
+   "wape": 1.1919,
+   "bias_pct": -14.47
+  },
+  {
+   "method": "ma4_plus_trend",
+   "segment": "all",
+   "abs_err": 22706577.846153848,
+   "actual": 196957271.0,
+   "pred": 188025365.3076923,
+   "wape": 0.1153,
+   "bias_pct": -4.53
+  },
+  {
+   "method": "ma4_plus_trend",
+   "segment": "supported",
+   "abs_err": 22677751.03846154,
+   "actual": 196932631.0,
+   "pred": 188007692.5,
+   "wape": 0.1152,
+   "bias_pct": -4.53
+  },
+  {
+   "method": "ma4_plus_trend",
+   "segment": "unsupported",
+   "abs_err": 28826.80769230769,
+   "actual": 24640.0,
+   "pred": 17672.80769230769,
+   "wape": 1.1699,
+   "bias_pct": -28.28
+  },
+  {
+   "method": "ma8",
+   "segment": "all",
+   "abs_err": 22168029.875,
+   "actual": 196957271.0,
+   "pred": 186633396.875,
+   "wape": 0.1126,
+   "bias_pct": -5.24
+  },
+  {
+   "method": "ma8",
+   "segment": "supported",
+   "abs_err": 22136037.625,
+   "actual": 196932631.0,
+   "pred": 186605623.125,
+   "wape": 0.1124,
+   "bias_pct": -5.24
+  },
+  {
+   "method": "ma8",
+   "segment": "unsupported",
+   "abs_err": 31992.25,
+   "actual": 24640.0,
+   "pred": 27773.75,
+   "wape": 1.2984,
+   "bias_pct": 12.72
+  },
+  {
+   "method": "naive_last",
+   "segment": "all",
+   "abs_err": 26682405.0,
+   "actual": 196957271.0,
+   "pred": 191427720.0,
+   "wape": 0.1355,
+   "bias_pct": -2.81
+  },
+  {
+   "method": "naive_last",
+   "segment": "supported",
+   "abs_err": 26648630.0,
+   "actual": 196932631.0,
+   "pred": 191405233.0,
+   "wape": 0.1353,
+   "bias_pct": -2.81
+  },
+  {
+   "method": "naive_last",
+   "segment": "unsupported",
+   "abs_err": 33775.0,
+   "actual": 24640.0,
+   "pred": 22487.0,
+   "wape": 1.3707,
+   "bias_pct": -8.74
+  },
+  {
+   "method": "ridge_pooled",
+   "segment": "all",
+   "abs_err": 20600581.860061206,
+   "actual": 196957271.0,
+   "pred": 192173491.06220838,
+   "wape": 0.1046,
+   "bias_pct": -2.43
+  },
+  {
+   "method": "ridge_pooled",
+   "segment": "supported",
+   "abs_err": 20567594.587835107,
+   "actual": 196932631.0,
+   "pred": 192140833.13807604,
+   "wape": 0.1044,
+   "bias_pct": -2.43
+  },
+  {
+   "method": "ridge_pooled",
+   "segment": "unsupported",
+   "abs_err": 32987.272226098175,
+   "actual": 24640.0,
+   "pred": 32657.924132353062,
+   "wape": 1.3388,
+   "bias_pct": 32.54
+  },
+  {
+   "method": "seasonal_naive_52",
+   "segment": "all",
+   "abs_err": 41380810.0,
+   "actual": 196957271.0,
+   "pred": 178001483.0,
+   "wape": 0.2101,
+   "bias_pct": -9.62
+  },
+  {
+   "method": "seasonal_naive_52",
+   "segment": "supported",
+   "abs_err": 41036573.0,
+   "actual": 196932631.0,
+   "pred": 177632970.0,
+   "wape": 0.2084,
+   "bias_pct": -9.8
+  },
+  {
+   "method": "seasonal_naive_52",
+   "segment": "unsupported",
+   "abs_err": 344237.0,
+   "actual": 24640.0,
+   "pred": 368513.0,
+   "wape": 13.9707,
+   "bias_pct": 1395.59
+  }
+ ],
+ "chosen_method": "ridge_pooled",
+ "base_vs_model_vs_recent": [
+  {
+   "supported": false,
+   "series": 6906,
+   "base": 624691,
+   "model": 1755.6,
+   "recent_ma4": 3339.5
+  },
+  {
+   "supported": true,
+   "series": 293168,
+   "base": 26403417,
+   "model": 23958369.3,
+   "recent_ma4": 25308086.5
+  }
+ ],
+ "base_unsupported_series_mean": 90.5,
+ "base_unsupported_series_recent_ma4_mean": 0.48,
+ "base_vs_recent_corr_supported": 0.001,
+ "model_vs_recent_corr_supported": 0.993,
+ "base_wape_vs_recent_ma4_supported": 0.5496,
+ "by_family_supported": [
+  {
+   "family_cd": "CABLE",
+   "model": 2984711.0,
+   "base": 3287303,
+   "recent_ma4": 3152332.0
+  },
+  {
+   "family_cd": "CTRL",
+   "model": 3004407.0,
+   "base": 3307455,
+   "recent_ma4": 3173657.0
+  },
+  {
+   "family_cd": "DRIVE",
+   "model": 2978850.0,
+   "base": 3303580,
+   "recent_ma4": 3146142.0
+  },
+  {
+   "family_cd": "FRAME",
+   "model": 3002418.0,
+   "base": 3300419,
+   "recent_ma4": 3169662.0
+  },
+  {
+   "family_cd": "HUB",
+   "model": 2979738.0,
+   "base": 3280080,
+   "recent_ma4": 3148346.0
+  },
+  {
+   "family_cd": "MOUNT",
+   "model": 2989629.0,
+   "base": 3294762,
+   "recent_ma4": 3157675.0
+  },
+  {
+   "family_cd": "PANEL",
+   "model": 3010197.0,
+   "base": 3305799,
+   "recent_ma4": 3182189.0
+  },
+  {
+   "family_cd": "SENSOR",
+   "model": 3008420.0,
+   "base": 3324019,
+   "recent_ma4": 3178082.0
+  }
+ ],
+ "ridge_coef": {
+  "last": 0.0642,
+  "ma4": 0.0984,
+  "ma8": -0.6706,
+  "ma13": 1.1735,
+  "ma26": 0.4133,
+  "seas52": 0.0648,
+  "seas_ma3": -0.1214,
+  "slope": 0.1449
+ }
+}
