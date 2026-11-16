@@ -29,7 +29,7 @@ def evaluate(episode, source, rubric, checks, model):
     if (type(checks.get('passed')) is not bool or not isinstance(flags, dict) or not flags or
             any(type(v) is not bool for v in flags.values())):
         raise ValueError('Supply independent validation results, not an assumed pass')
-    receipt = call({'model': model, 'max_tokens': 2048, 'response_format': {'type': 'json_object'},
+    receipt = call({'model': model, 'max_tokens': 8192, 'response_format': {'type': 'json_object'},
                     'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': json.dumps({
                         'episode': episode, 'approved_source': source, 'rubric': rubric, 'validation': checks})}]})
     choice = receipt['response']['choices'][0]
