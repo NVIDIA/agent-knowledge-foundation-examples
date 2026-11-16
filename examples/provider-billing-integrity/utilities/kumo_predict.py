@@ -49,7 +49,7 @@ def build_frames():
 
     providers = pd.read_csv(DATA / 'providers.csv')
     providers = providers[providers['enrolled_date'] <= ANCHOR_DATE][['provider_id', 'specialty', 'state', 'address_id']]
-    addresses = pd.read_csv(DATA / 'addresses.csv')
+    addresses = pd.read_csv(DATA / 'addresses.csv')[['address_id', 'state']]  # the hosted model reads no free text; shared addresses link by id
     claims = pd.read_csv(DATA / 'claims.csv', dtype={'procedure_code': str})
     claims = utc(claims[claims['claim_date'] <= ANCHOR_DATE].copy(), 'claim_date')
     findings = pd.read_csv(DATA / 'audit_findings.csv')
@@ -91,7 +91,13 @@ class _Handler(BaseHTTPRequestHandler):
         if self.path != '/v1/predictions' or not 0 < length <= self.server.max_bytes:
             self._send(404 if self.path != '/v1/predictions' else 413, b'{"detail": "unsupported or oversized request"}')
             return
-        request = urllib.request.Request(self.server.hosted_url + '/predictions', self.rfile.read(length), method='POST',
+        try:  # kumo-relational-client 1.0.2 fills inference.inference_config, which the hosted model rejects (HTTP 400)
+            body = json.loads(self.rfile.read(length))
+            body.get('inference', {}).pop('inference_config', None)
+        except (ValueError, AttributeError):
+            self._send(400, b'{"detail": "the request body is not a JSON object"}')
+            return
+        request = urllib.request.Request(self.server.hosted_url + '/predictions', json.dumps(body).encode(), method='POST',
                                          headers={'Authorization': f'Bearer {self.server.api_key}', 'Accept': 'application/json',
                                                   'Content-Type': 'application/json'})
         started = time.monotonic()

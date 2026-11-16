@@ -99,7 +99,13 @@ class _Handler(BaseHTTPRequestHandler):
         if self.path != '/v1/predictions' or not 0 < length <= self.server.max_bytes:
             self._send(404 if self.path != '/v1/predictions' else 413, b'{"detail": "unsupported or oversized request"}')
             return
-        request = urllib.request.Request(self.server.hosted_url + '/predictions', self.rfile.read(length), method='POST',
+        try:  # kumo-relational-client 1.0.2 fills inference.inference_config, which the hosted model rejects (HTTP 400)
+            body = json.loads(self.rfile.read(length))
+            body.get('inference', {}).pop('inference_config', None)
+        except (ValueError, AttributeError):
+            self._send(400, b'{"detail": "the request body is not a JSON object"}')
+            return
+        request = urllib.request.Request(self.server.hosted_url + '/predictions', json.dumps(body).encode(), method='POST',
                                          headers={'Authorization': f'Bearer {self.server.api_key}', 'Accept': 'application/json',
                                                   'Content-Type': 'application/json'})
         started = time.monotonic()

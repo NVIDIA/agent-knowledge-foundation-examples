@@ -3,7 +3,8 @@
 
 kumo-relational-client posts to <url>/v1/predictions with no key; the hosted model takes the same request at
 https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions with a Bearer key. This adapter
-listens on 127.0.0.1, forwards that one route and adds the key, so the client runs unchanged. Standard library only.
+listens on 127.0.0.1, forwards that one route and adds the key, so the client runs unchanged. It drops
+inference.inference_config, which client 1.0.2 fills and the hosted model rejects. Standard library only.
 
     from kumo_hosted_adapter import HostedRouteAdapter
     with HostedRouteAdapter(os.environ['NVIDIA_API_KEY'], HOSTED_URL) as route:
@@ -11,6 +12,7 @@ listens on 127.0.0.1, forwards that one route and adds the key, so the client ru
             frame = client.relational(graph).predict(PQL, ids, anchor_time=anchor, run_mode='fast')
         print(route.calls)   # status and seconds per hosted call, for the receipt
 """
+import json
 import threading
 import time
 import urllib.error
@@ -47,7 +49,13 @@ class _Handler(BaseHTTPRequestHandler):
         if self.path != '/v1/predictions' or not 0 < length <= self.server.max_bytes:
             self._send(404 if self.path != '/v1/predictions' else 413, b'{"detail": "unsupported or oversized request"}')
             return
-        request = urllib.request.Request(self.server.hosted_url + '/predictions', self.rfile.read(length), method='POST',
+        try:  # kumo-relational-client 1.0.2 fills inference.inference_config, which the hosted model rejects (HTTP 400)
+            body = json.loads(self.rfile.read(length))
+            body.get('inference', {}).pop('inference_config', None)
+        except (ValueError, AttributeError):
+            self._send(400, b'{"detail": "the request body is not a JSON object"}')
+            return
+        request = urllib.request.Request(self.server.hosted_url + '/predictions', json.dumps(body).encode(), method='POST',
                                          headers={'Authorization': f'Bearer {self.server.api_key}', 'Accept': 'application/json',
                                                   'Content-Type': 'application/json'})
         started = time.monotonic()

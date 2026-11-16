@@ -107,334 +107,334 @@
       "latest": "2026-04-20 00:00:00+00:00"
     }
   },
-  "graph_fingerprint": "356817425b3b32237dd4ddf492bbbe9c2414f92c04a4f2da7883a4ec201d7f2c",
+  "graph_fingerprint": "4de5310459ea246fec44aa6ebaecd942703aae9ef2088aed7c328674e2b680db",
   "http_calls": [
     {
       "status": 200,
-      "seconds": 1.204
+      "seconds": 2.228
     }
   ],
-  "elapsed_seconds": 1.77,
+  "elapsed_seconds": 2.61,
   "predictions": [
     {
       "provider_id": "P004",
-      "probability": 0.2598256468772888
+      "probability": 0.049670908600091934
     },
     {
       "provider_id": "P005",
-      "probability": 0.24148939549922943
-    },
-    {
-      "provider_id": "P001",
-      "probability": 0.18242551386356354
-    },
-    {
-      "provider_id": "P002",
-      "probability": 0.18126320838928223
+      "probability": 0.04649351164698601
     },
     {
       "provider_id": "P006",
-      "probability": 0.17895591259002686
+      "probability": 0.04070987552404404
+    },
+    {
+      "provider_id": "P001",
+      "probability": 0.038082752376794815
+    },
+    {
+      "provider_id": "P002",
+      "probability": 0.038082752376794815
     },
     {
       "provider_id": "P003",
-      "probability": 0.15456733107566833
+      "probability": 0.03444517403841019
     },
     {
       "provider_id": "P020",
-      "probability": 0.07055959850549698
-    },
-    {
-      "provider_id": "P008",
-      "probability": 0.057918086647987366
-    },
-    {
-      "provider_id": "P044",
-      "probability": 0.023241925984621048
-    },
-    {
-      "provider_id": "P052",
-      "probability": 0.022371459752321243
-    },
-    {
-      "provider_id": "P072",
-      "probability": 0.022201228886842728
-    },
-    {
-      "provider_id": "P078",
-      "probability": 0.018689308315515518
-    },
-    {
-      "provider_id": "P055",
-      "probability": 0.016721144318580627
-    },
-    {
-      "provider_id": "P073",
-      "probability": 0.01584536023437977
-    },
-    {
-      "provider_id": "P060",
-      "probability": 0.01542455144226551
-    },
-    {
-      "provider_id": "P043",
-      "probability": 0.015189049765467644
-    },
-    {
-      "provider_id": "P037",
-      "probability": 0.014899643138051033
-    },
-    {
-      "provider_id": "P033",
-      "probability": 0.01400956604629755
-    },
-    {
-      "provider_id": "P010",
-      "probability": 0.013955710455775261
-    },
-    {
-      "provider_id": "P030",
-      "probability": 0.013480104506015778
-    },
-    {
-      "provider_id": "P074",
-      "probability": 0.013480104506015778
-    },
-    {
-      "provider_id": "P034",
-      "probability": 0.01342825498431921
-    },
-    {
-      "provider_id": "P036",
-      "probability": 0.012970387935638428
-    },
-    {
-      "provider_id": "P054",
-      "probability": 0.012920473702251911
-    },
-    {
-      "provider_id": "P068",
-      "probability": 0.012722709216177464
-    },
-    {
-      "provider_id": "P070",
-      "probability": 0.012241275981068611
-    },
-    {
-      "provider_id": "P021",
-      "probability": 0.011642225086688995
-    },
-    {
-      "provider_id": "P047",
-      "probability": 0.011597362346947193
-    },
-    {
-      "provider_id": "P042",
-      "probability": 0.011508150026202202
-    },
-    {
-      "provider_id": "P014",
-      "probability": 0.011201214045286179
-    },
-    {
-      "provider_id": "P051",
-      "probability": 0.010818447917699814
-    },
-    {
-      "provider_id": "P064",
-      "probability": 0.01065251138061285
-    },
-    {
-      "provider_id": "P066",
-      "probability": 0.010570487938821316
-    },
-    {
-      "provider_id": "P069",
-      "probability": 0.010570487938821316
-    },
-    {
-      "provider_id": "P049",
-      "probability": 0.010529711842536926
-    },
-    {
-      "provider_id": "P045",
-      "probability": 0.010448625311255455
-    },
-    {
-      "provider_id": "P058",
-      "probability": 0.01028829999268055
-    },
-    {
-      "provider_id": "P046",
-      "probability": 0.01024860143661499
-    },
-    {
-      "provider_id": "P079",
-      "probability": 0.010091315023601055
-    },
-    {
-      "provider_id": "P048",
-      "probability": 0.01005236804485321
-    },
-    {
-      "provider_id": "P053",
-      "probability": 0.01005236804485321
-    },
-    {
-      "provider_id": "P015",
-      "probability": 0.010013571009039879
-    },
-    {
-      "provider_id": "P039",
-      "probability": 0.010013571009039879
-    },
-    {
-      "provider_id": "P038",
-      "probability": 0.009670993313193321
-    },
-    {
-      "provider_id": "P018",
-      "probability": 0.009633652865886688
-    },
-    {
-      "provider_id": "P035",
-      "probability": 0.009596454910933971
-    },
-    {
-      "provider_id": "P056",
-      "probability": 0.009522486478090286
-    },
-    {
-      "provider_id": "P019",
-      "probability": 0.0091610262170434
-    },
-    {
-      "provider_id": "P057",
-      "probability": 0.009055264294147491
-    },
-    {
-      "provider_id": "P012",
-      "probability": 0.008985428139567375
+      "probability": 0.018737124279141426
     },
     {
       "provider_id": "P063",
-      "probability": 0.008950711227953434
+      "probability": 0.0181092768907547
+    },
+    {
+      "provider_id": "P012",
+      "probability": 0.016914913430809975
     },
     {
       "provider_id": "P007",
-      "probability": 0.008847354911267757
-    },
-    {
-      "provider_id": "P059",
-      "probability": 0.008711383678019047
-    },
-    {
-      "provider_id": "P071",
-      "probability": 0.00851130299270153
-    },
-    {
-      "provider_id": "P024",
-      "probability": 0.00821969285607338
-    },
-    {
-      "provider_id": "P027",
-      "probability": 0.008156249299645424
-    },
-    {
-      "provider_id": "P080",
-      "probability": 0.008093290962278843
-    },
-    {
-      "provider_id": "P061",
-      "probability": 0.007665874436497688
-    },
-    {
-      "provider_id": "P026",
-      "probability": 0.007636216469109058
-    },
-    {
-      "provider_id": "P017",
-      "probability": 0.007518718484789133
-    },
-    {
-      "provider_id": "P050",
-      "probability": 0.007431773468852043
-    },
-    {
-      "provider_id": "P077",
-      "probability": 0.007176882121711969
-    },
-    {
-      "provider_id": "P076",
-      "probability": 0.007093861699104309
-    },
-    {
-      "provider_id": "P029",
-      "probability": 0.00695760827511549
-    },
-    {
-      "provider_id": "P041",
-      "probability": 0.00695760827511549
+      "probability": 0.016347112134099007
     },
     {
       "provider_id": "P013",
-      "probability": 0.006241259630769491
+      "probability": 0.01634710468351841
     },
     {
-      "provider_id": "P032",
-      "probability": 0.0061212810687720776
+      "provider_id": "P061",
+      "probability": 0.01526715513318777
     },
     {
-      "provider_id": "P016",
-      "probability": 0.005911068990826607
+      "provider_id": "P054",
+      "probability": 0.014753831550478935
     },
     {
-      "provider_id": "P028",
-      "probability": 0.005888159386813641
+      "provider_id": "P078",
+      "probability": 0.014753831550478935
+    },
+    {
+      "provider_id": "P015",
+      "probability": 0.014753824099898338
+    },
+    {
+      "provider_id": "P033",
+      "probability": 0.014753824099898338
+    },
+    {
+      "provider_id": "P037",
+      "probability": 0.014753824099898338
+    },
+    {
+      "provider_id": "P056",
+      "probability": 0.014753824099898338
+    },
+    {
+      "provider_id": "P073",
+      "probability": 0.014753824099898338
+    },
+    {
+      "provider_id": "P074",
+      "probability": 0.014753824099898338
     },
     {
       "provider_id": "P075",
-      "probability": 0.0057974006049335
-    },
-    {
-      "provider_id": "P025",
-      "probability": 0.005730246659368277
-    },
-    {
-      "provider_id": "P065",
-      "probability": 0.005641908850520849
-    },
-    {
-      "provider_id": "P067",
-      "probability": 0.005405900068581104
-    },
-    {
-      "provider_id": "P023",
-      "probability": 0.005384937860071659
+      "probability": 0.014753824099898338
     },
     {
       "provider_id": "P022",
-      "probability": 0.005099818110466003
+      "probability": 0.014257519505918026
     },
     {
-      "provider_id": "P040",
-      "probability": 0.004451041109859943
+      "provider_id": "P041",
+      "probability": 0.014257519505918026
     },
     {
-      "provider_id": "P011",
-      "probability": 0.004182493779808283
-    },
-    {
-      "provider_id": "P062",
-      "probability": 0.004038591403514147
-    },
-    {
-      "provider_id": "P009",
-      "probability": 0.002878348110243678
+      "provider_id": "P017",
+      "probability": 0.014257512986660004
     },
     {
       "provider_id": "P031",
-      "probability": 0.0024343819823116064
+      "probability": 0.014257512986660004
+    },
+    {
+      "provider_id": "P046",
+      "probability": 0.014257512986660004
+    },
+    {
+      "provider_id": "P049",
+      "probability": 0.014257512986660004
+    },
+    {
+      "provider_id": "P010",
+      "probability": 0.014257506467401981
+    },
+    {
+      "provider_id": "P011",
+      "probability": 0.014257506467401981
+    },
+    {
+      "provider_id": "P019",
+      "probability": 0.014257506467401981
+    },
+    {
+      "provider_id": "P026",
+      "probability": 0.014257506467401981
+    },
+    {
+      "provider_id": "P051",
+      "probability": 0.014257506467401981
+    },
+    {
+      "provider_id": "P039",
+      "probability": 0.013777665793895721
+    },
+    {
+      "provider_id": "P018",
+      "probability": 0.013777659274637699
+    },
+    {
+      "provider_id": "P043",
+      "probability": 0.013777659274637699
+    },
+    {
+      "provider_id": "P071",
+      "probability": 0.013777659274637699
+    },
+    {
+      "provider_id": "P038",
+      "probability": 0.013777653686702251
+    },
+    {
+      "provider_id": "P053",
+      "probability": 0.013777653686702251
+    },
+    {
+      "provider_id": "P009",
+      "probability": 0.013313742354512215
+    },
+    {
+      "provider_id": "P036",
+      "probability": 0.013313742354512215
+    },
+    {
+      "provider_id": "P080",
+      "probability": 0.013313742354512215
+    },
+    {
+      "provider_id": "P008",
+      "probability": 0.013313736766576767
+    },
+    {
+      "provider_id": "P023",
+      "probability": 0.013313736766576767
+    },
+    {
+      "provider_id": "P050",
+      "probability": 0.013313736766576767
+    },
+    {
+      "provider_id": "P065",
+      "probability": 0.013313736766576767
+    },
+    {
+      "provider_id": "P040",
+      "probability": 0.013313730247318745
+    },
+    {
+      "provider_id": "P060",
+      "probability": 0.013313730247318745
+    },
+    {
+      "provider_id": "P077",
+      "probability": 0.013313730247318745
+    },
+    {
+      "provider_id": "P048",
+      "probability": 0.012865237891674042
+    },
+    {
+      "provider_id": "P069",
+      "probability": 0.012865237891674042
+    },
+    {
+      "provider_id": "P024",
+      "probability": 0.01286523137241602
+    },
+    {
+      "provider_id": "P025",
+      "probability": 0.01286523137241602
+    },
+    {
+      "provider_id": "P030",
+      "probability": 0.01286523137241602
+    },
+    {
+      "provider_id": "P064",
+      "probability": 0.01286523137241602
+    },
+    {
+      "provider_id": "P021",
+      "probability": 0.01243165135383606
+    },
+    {
+      "provider_id": "P027",
+      "probability": 0.01243165135383606
+    },
+    {
+      "provider_id": "P034",
+      "probability": 0.01243165135383606
+    },
+    {
+      "provider_id": "P042",
+      "probability": 0.01243165135383606
+    },
+    {
+      "provider_id": "P045",
+      "probability": 0.01243165135383606
+    },
+    {
+      "provider_id": "P076",
+      "probability": 0.01243165135383606
+    },
+    {
+      "provider_id": "P068",
+      "probability": 0.012431644834578037
+    },
+    {
+      "provider_id": "P029",
+      "probability": 0.012012500315904617
+    },
+    {
+      "provider_id": "P059",
+      "probability": 0.012012500315904617
+    },
+    {
+      "provider_id": "P014",
+      "probability": 0.012012495659291744
+    },
+    {
+      "provider_id": "P028",
+      "probability": 0.012012495659291744
+    },
+    {
+      "provider_id": "P058",
+      "probability": 0.012012495659291744
+    },
+    {
+      "provider_id": "P079",
+      "probability": 0.012012495659291744
+    },
+    {
+      "provider_id": "P044",
+      "probability": 0.011607314459979534
+    },
+    {
+      "provider_id": "P047",
+      "probability": 0.011607314459979534
+    },
+    {
+      "provider_id": "P057",
+      "probability": 0.011607314459979534
+    },
+    {
+      "provider_id": "P066",
+      "probability": 0.011607314459979534
+    },
+    {
+      "provider_id": "P016",
+      "probability": 0.011607308872044086
+    },
+    {
+      "provider_id": "P052",
+      "probability": 0.011607308872044086
+    },
+    {
+      "provider_id": "P055",
+      "probability": 0.011607308872044086
+    },
+    {
+      "provider_id": "P062",
+      "probability": 0.01121564581990242
+    },
+    {
+      "provider_id": "P035",
+      "probability": 0.011215640231966972
+    },
+    {
+      "provider_id": "P032",
+      "probability": 0.011215634644031525
+    },
+    {
+      "provider_id": "P067",
+      "probability": 0.011215634644031525
+    },
+    {
+      "provider_id": "P072",
+      "probability": 0.011215634644031525
+    },
+    {
+      "provider_id": "P070",
+      "probability": 0.010837043635547161
     }
   ]
 }

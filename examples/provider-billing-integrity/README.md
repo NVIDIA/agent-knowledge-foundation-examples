@@ -23,7 +23,7 @@ Kumo's PQL is `PREDICT COUNT(audit_findings.*, 0, 90, days) > 0 FOR EACH provide
 
 ## What was run
 
-Receipts hold the detail; the summary is short. The hosted Kumo model (HTTP 200, 80 providers, 1.8 s, `receipts/kumo-risk.json`) ranked the six ring providers highest (0.15 to 0.26) and the high-volume decoy P020 seventh (0.07); the rule baseline gives the same top six. With eleven findings this shows the pipeline works, not that Kumo is accurate on real programs. Retrieval returned 42 CFR 455.23 passages (`receipts/policy-retrieval.json`). On an H100 the optional GPU path matched the CPU tools exactly (`receipts/gpu-parity.json`) and cuGraph showed bank account B901 and owner O901 as the hubs holding the ring together; it is slower at 80 providers and faster from about 10,000 (see the [eval kit](../../evals/provider-billing-integrity/README.md)).
+Receipts hold the detail; the summary is short. The hosted Kumo model (HTTP 200, 80 providers, 2.6 s, `receipts/kumo-risk.json`) ranked the six ring providers highest (0.03 to 0.05) and the high-volume decoy P020 seventh (0.02); the rule baseline gives the same top six. With eleven findings this shows the pipeline works, not that Kumo is accurate on real programs. Retrieval returned 42 CFR 455.23 passages (`receipts/policy-retrieval.json`). On an H100 the optional GPU path matched the CPU tools exactly (`receipts/gpu-parity.json`) and cuGraph showed bank account B901 and owner O901 as the hubs holding the ring together; it is slower at 80 providers and faster from about 10,000 (see the [eval kit](../../evals/provider-billing-integrity/README.md)).
 
 ## Auto Ontology layer
 
