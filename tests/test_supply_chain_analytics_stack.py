@@ -41,7 +41,8 @@ def test_example_stays_lightweight_and_independent_of_the_kit():
         'utilities/models.py', 'utilities/evaluate.py', 'memory/check.py', 'memory/replay.py', 'gym/build_tasks.py',
         'gym/resources_servers/supply_decision/app.py', 'gym/resources_servers/analysis_questions/app.py',
         'check_run.py', 'evaluate_run.py', 'enterprise/validate_truth.py', 'enterprise/score_run.py', 'enterprise/retrieval_uplift.py', 'enterprise/ontology_uplift.py', 'enterprise/aggregate.py', 'ontology/make_db.py', 'ontology/compare.py', 'retrieval/schema_linking.py', 'retrieval/embed_variants.py',
-        'retrieval/ao_variant.py', 'retrieval/parse_compare.py', 'gpu/benchmark.py', 'enterprise/run_study.py', 'ontology/load_definitions.py'}
+        'retrieval/ao_variant.py', 'retrieval/parse_compare.py', 'gpu/benchmark.py', 'gpu/solve_lp.py', 'enterprise/run_study.py',
+        'ontology/load_definitions.py', 'fullstack/fullstack.py', 'fullstack/gpu_setup.py'}
 
 
 def test_runtimes_template_survives_deleting_optional_lines():

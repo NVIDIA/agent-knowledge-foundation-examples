@@ -2,11 +2,13 @@
 
 Same questions, same database, same execution-match scoring. Gold SQL is evaluator-only.
 Run inside ontology-sql-eval/.venv with /tmp/ontology-mvp/env.sh sourced.
+AUTO_ONTOLOGY_TIMEOUT_S (default 600) bounds each Auto-Ontology call; a question past it scores as wrong, status 'timeout'.
 """
 import json
 import os
 import sqlite3
 import sys
+import signal
 from pathlib import Path
 
 from openai import OpenAI
@@ -22,6 +24,29 @@ REPEATS = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 QIDS = {int(x) for x in os.environ.get('QIDS', '').split(',') if x}
 QS = [q for q in QS if not QIDS or q['question_id'] in QIDS]
 OUT = os.environ.get('OUT', 'compare-latest.json')
+TIMEOUT_S = int(os.environ.get('AUTO_ONTOLOGY_TIMEOUT_S', '600'))  # per-question limit on the auto_ontology arm
+TIMED_OUT = object()
+
+
+def with_time_limit(fn, seconds):
+    """fn() on this thread with an alarm: its value, or TIMED_OUT when `seconds` pass first. The alarm raises inside the
+    agent's stream (which has no cancel of its own), so the call ends instead of running on in the background. Main
+    thread only, which is where these scripts run."""
+    class Alarm(BaseException):  # not Exception: the agent's own handlers must not swallow it
+        pass
+
+    def ring(signum, frame):
+        raise Alarm
+
+    previous = signal.signal(signal.SIGALRM, ring)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        return fn()
+    except Alarm:
+        return TIMED_OUT
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def run(sql):
@@ -69,8 +94,12 @@ for arm, fn in (('schema_only', control), ('auto_ontology', ontology)):
         gold, _ = run(q['SQL'])
         for rep in range(REPEATS):
             try:
-                sql, nodes = fn(q['question'])
-                pred, err = run(sql) if sql else (None, 'no_sql')
+                out = with_time_limit(lambda: fn(q['question']), TIMEOUT_S) if arm == 'auto_ontology' else fn(q['question'])
+                if out is TIMED_OUT:  # scored as wrong, labelled as timeout
+                    sql, nodes, pred, err = '', [], None, f'timeout: >{TIMEOUT_S} s'
+                else:
+                    sql, nodes = out
+                    pred, err = run(sql) if sql else (None, 'no_sql')
             except Exception as e:  # provider outage etc.: health, not a wrong answer
                 sql, nodes, pred, err = '', [], None, f'model_error: {type(e).__name__}'
             ok = pred is not None and result_sets_match(gold, pred)

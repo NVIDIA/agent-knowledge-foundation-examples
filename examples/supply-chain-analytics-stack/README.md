@@ -184,6 +184,10 @@ scripts still used. With the traces beside the runs (`runs/ent-a-turn1.jsonl`, f
 fixed prompts and clustered statistics. Change the model in your harness to compare models; see
 [`models.json`](models.json) for the models this example was run with.
 
+To set up and run all of this (GPU machine, Kumo, Auto Ontology, the runs, the benchmark and the studies) from one
+config file, with only the steps that need a person left manual, see the kit's
+[full-stack tooling](../../evals/supply-chain-analytics-stack/fullstack/README.md).
+
 For a quick GPU demo on the small scenario's schema, `scale_scenario.py --sites 5000 --periods 104 --hubs 40` writes a
 larger `scenario.json` for `PROMPT.md`. For production-scale GPU receipts, see
 [supply-chain-forecast-to-commit](https://github.com/NVIDIA-dev/agentic-analytics-experiments/tree/568185e502585d3487a85b534a85ffd476859d86/examples/supply-chain-forecast-to-commit).
