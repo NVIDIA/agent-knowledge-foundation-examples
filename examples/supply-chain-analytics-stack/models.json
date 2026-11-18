@@ -29,11 +29,10 @@
   "response": "rankings: [{index, logit}], best first"
  },
  "parse": {
-  "model": "nvidia/nemotron-parse",
-  "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
-  "request": "one user message with the page as an image_url data URL, and tools [{type: function, function: {name: markdown_bbox}}]",
-  "response": "choices[0].message.tool_calls[0].function.arguments: JSON list of pages, each a list of {bbox, type, text}",
-  "note": "Nemotron 3.5 parse is not hosted on build.nvidia.com yet (HTTP 404, 2026-11-14); this is the hosted parse model."
+  "model": "nvidia/nemotron-3.5-parse",
+  "endpoint": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-parse/parse",
+  "request": "multipart/form-data with one page image (PNG or JPEG, up to 1664 x 2048) in the document part; Accept: application/json",
+  "response": "content: each element's text between its normalized corners (<x_..><y_..>), followed by its class (<class_Text>, <class_Table>, ...)"
  },
  "kumo": {
   "model": "nvidia/kumo-relational",
