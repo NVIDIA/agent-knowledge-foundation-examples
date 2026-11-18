@@ -47,8 +47,9 @@ start your agent in
 
 > Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.
 
-Keep run directories, and `generate_data.py` output (its `truth/`), outside this repository: the agent must not
-be able to read the eval kit or the answers. For scored comparisons, `run_study.py` also sandboxes the agent.
+The run directory sits outside this repository, so the same run can be scored in eval mode against answers the agent
+never saw; put `generate_data.py` output (its `truth/`) outside it too. For scored comparisons, `run_study.py` also
+sandboxes the agent.
 
 For example, with Pi: `pi --provider <your provider> --model <chat model> --tools read,bash,write,edit "<prompt above>"`.
 The agent is your harness's own model; any capable chat model works.

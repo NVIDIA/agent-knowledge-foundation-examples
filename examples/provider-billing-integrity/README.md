@@ -31,9 +31,9 @@ Auto Ontology ingests the SQLite from `utilities/build_database.py` and builds i
 
 ## Run it
 
-`PROMPT.md` is the agent prompt (questions, answer format, rules) and `RUNBOOK.md` the commands. Run the agent in a
-directory outside this repository, so it cannot reach `evals/`, which holds the reference answers (`tasks.json`). From this
-folder:
+`PROMPT.md` is the agent prompt (questions, answer format, rules) and `RUNBOOK.md` the commands. Run it as a demo, then grade the
+same run in eval mode against the eval kit's reference answers (`tasks.json`). The run gets its own directory outside
+this repository, so the agent never sees them. From this folder:
 
 ```bash
 R=~/pb-runs/demo && mkdir -p $R/answers $R/receipts
