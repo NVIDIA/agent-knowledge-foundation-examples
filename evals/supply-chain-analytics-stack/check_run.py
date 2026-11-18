@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'utilities'))
+import npz  # noqa: E402  array names and shapes without numpy
+
 run = Path(sys.argv[1])
 SCENARIO = run / 'scenario.json'
 if not SCENARIO.exists():  # recorded evidence folders omit it; the example's scenario is the approved source
@@ -53,10 +56,8 @@ analytic = [t for k, t in outputs.items() if t.lstrip().startswith('{') and '"in
 checks['cpu_analog_backends_labeled'] = bool(analytic) and all(re.search(r'"[a-z_]*backends?(_that_ran)?"', t) for t in analytic)
 def _npz_formulation(path):
     try:
-        import numpy as np
-        with np.load(path, allow_pickle=False) as arrays:
-            keys = set(arrays.files)
-    except Exception:  # numpy missing or unreadable file: not evidence
+        keys = set(npz.arrays(path))
+    except ValueError:  # not a readable .npz: not evidence
         return False
     return 'integrality' in keys and any(k == 'A' or k.startswith('A_') or 'constraint' in k.lower() for k in keys)
 checks['solver_formulation_saved'] = (any(re.search(r'"integrality"', t) and re.search(r'"A"|constraint', t) for t in outputs.values())

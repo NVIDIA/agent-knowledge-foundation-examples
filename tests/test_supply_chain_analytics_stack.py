@@ -39,7 +39,7 @@ def test_example_stays_lightweight_and_independent_of_the_kit():
         'gym/resources_servers/supply_decision/app.py', 'gym/resources_servers/analysis_questions/app.py',
         'check_run.py', 'evaluate_run.py', 'enterprise/validate_truth.py', 'enterprise/score_run.py', 'enterprise/retrieval_uplift.py', 'enterprise/ontology_uplift.py', 'enterprise/aggregate.py', 'ontology/make_db.py', 'ontology/compare.py', 'retrieval/schema_linking.py', 'retrieval/embed_variants.py',
         'retrieval/ao_variant.py', 'retrieval/parse_compare.py', 'gpu/benchmark.py', 'gpu/solve_lp.py', 'enterprise/run_study.py',
-        'ontology/load_definitions.py', 'fullstack/fullstack.py', 'fullstack/gpu_setup.py'}
+        'ontology/load_definitions.py', 'fullstack/fullstack.py', 'fullstack/gpu_setup.py', 'utilities/npz.py'}
 
 
 def test_runtimes_template_survives_deleting_optional_lines():
@@ -587,6 +587,31 @@ def test_solver_formulation_accepts_npz_arrays(tmp_path):
     assert check(run)['checks']['solver_formulation_saved'] is True
     np.savez(run / 'outputs/lp_arrays.npz', c=np.ones(3), integrality=np.ones(3))  # no constraint matrix: not a formulation
     assert check(run)['checks']['solver_formulation_saved'] is False
+
+
+def test_npz_arrays_are_read_without_numpy(tmp_path):
+    import numpy as np
+    sys.path.insert(0, str(UTILS))
+    import npz
+    np.savez(tmp_path / 'a.npz', A_ub=np.zeros((2, 3)), integrality=np.ones(3, dtype=np.int8), scalar=np.float64(1))
+    np.savez_compressed(tmp_path / 'b.npz', A_eq_val=np.zeros(5))
+    assert npz.arrays(tmp_path / 'a.npz') == {'A_ub': (2, 3), 'integrality': (3,), 'scalar': ()}
+    assert npz.arrays(tmp_path / 'b.npz') == {'A_eq_val': (5,)}
+    (tmp_path / 'c.npz').write_text('not a zip')
+    with pytest.raises(ValueError):
+        npz.arrays(tmp_path / 'c.npz')
+    run = minimal_run(tmp_path / 'run')  # the kit's own scripts, run where numpy cannot be imported
+    np.savez(run / 'outputs/lp_arrays.npz', A_ub=np.zeros((2, 3)), integrality=np.ones(3))
+    blocker = tmp_path / 'no-numpy'
+    (blocker / 'numpy').mkdir(parents=True)
+    (blocker / 'numpy/__init__.py').write_text('raise ImportError("numpy is not installed here")')
+    env = dict(os.environ, PYTHONPATH=str(blocker), PYTHONDONTWRITEBYTECODE='1')
+    done = subprocess.run([sys.executable, str(KIT / 'check_run.py'), str(run)], capture_output=True, text=True, env=env)
+    assert json.loads(done.stdout)['checks']['solver_formulation_saved'] is True, done.stderr
+    done = subprocess.run([sys.executable, str(KIT / 'evaluate_run.py'), str(run), str(tmp_path / 'eval'), '--no-judge'],
+                          capture_output=True, text=True, env=env)
+    receipts = json.loads((tmp_path / 'eval/episode.json').read_text())['evidence']['output_receipts']
+    assert receipts['outputs/lp_arrays.npz'] == {'format': 'npz', 'arrays': 'A_ub (2, 3), integrality (3,)'}, done.stderr
 
 
 def test_cost_per_gap_unit_is_recomputed_when_present(tmp_path):

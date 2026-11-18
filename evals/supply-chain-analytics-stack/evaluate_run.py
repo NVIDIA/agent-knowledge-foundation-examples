@@ -13,6 +13,8 @@ import subprocess
 import sys
 
 KIT = Path(__file__).resolve().parent
+sys.path.insert(0, str(KIT / 'utilities'))
+import npz  # noqa: E402  array names and shapes without numpy
 p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 p.add_argument('run', type=Path)
 p.add_argument('out', type=Path)
@@ -46,10 +48,9 @@ for f in sorted((run / 'outputs').rglob('*.json')):
             receipts[f.relative_to(run).as_posix()] = keep
 for f in sorted((run / 'outputs').rglob('*.npz')):
     try:
-        import numpy as np
-        with np.load(f, allow_pickle=False) as arrays:
-            receipts[f.relative_to(run).as_posix()] = {'format': 'npz', 'arrays': ', '.join(f'{k} {arrays[k].shape}' for k in arrays.files)[:400]}
-    except Exception:
+        shapes = ', '.join(f'{k} {s}' for k, s in npz.arrays(f).items())
+        receipts[f.relative_to(run).as_posix()] = {'format': 'npz', 'arrays': shapes[:400]}
+    except ValueError:
         receipts[f.relative_to(run).as_posix()] = {'format': 'npz', 'arrays': 'unreadable'}
 files = {d: sorted(p.relative_to(run).as_posix() for p in (run / d).rglob('*') if p.is_file())
          for d in ('answers', 'scripts', 'outputs') if (run / d).exists()}
