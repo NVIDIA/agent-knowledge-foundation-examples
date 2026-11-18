@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Create a run directory for the agent: what it may see, with the switches that turn runtimes off.
 
-  python3.12 utilities/prepare_run.py runs/demo                            # the simple scenario
-  python3.12 utilities/prepare_run.py runs/ent-a --enterprise runs/ent     # turn 1 on generate_data.py output
-  python3.12 utilities/prepare_run.py runs/ent-a --checkpoints runs/ent    # turn 2: freeze answers/q*, add the checkpoints
-  python3.12 utilities/prepare_run.py runs/ent-b --enterprise runs/ent --retrieval off --ontology off
+  python3.12 utilities/prepare_run.py ~/sc-runs/demo                            # the simple scenario
+  python3.12 utilities/prepare_run.py ~/sc-runs/ent-a --enterprise ~/sc-runs/ent     # turn 1 on generate_data.py output
+  python3.12 utilities/prepare_run.py ~/sc-runs/ent-a --checkpoints ~/sc-runs/ent    # turn 2: freeze answers/q*, add the checkpoints
+  python3.12 utilities/prepare_run.py ~/sc-runs/ent-b --enterprise ~/sc-runs/ent --retrieval off --ontology off
 
 Copies the prompt, RUNTIMES.md and models.json, the data (scenario.json, or OUT/data cloned copy-on-write plus timed.py),
 and installs the skills into RUN/.agents/skills with the repository's installer, so the agent needs no access to the
@@ -145,6 +145,9 @@ def main():
         p.add_argument(f'--{switch}', choices=['on', 'off'], default='on', help=f'{what} line(s) in RUNTIMES.md (default on)')
     p.add_argument('--no-skills', action='store_true', help='skip installing the skills (outside this repository)')
     a = p.parse_args()
+    if REPO in a.run.resolve().parents:  # the agent could read the eval kit and generated truth from here
+        print(f'warning: {a.run} is inside the repository; the agent can reach evals/ from it. Use a directory outside '
+              f'it, e.g. ~/sc-runs/demo (run_study.py sandboxes its runs instead).', file=sys.stderr)
     off = [s for s in SWITCHES if getattr(a, s) == 'off']
     try:
         if a.checkpoints:

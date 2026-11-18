@@ -3,9 +3,9 @@
 harness that runs headless and streams JSON events works; pi, claude and codex are built in (--harness, default pi).
 From an example folder, e.g. examples/supply-chain-analytics-stack:
 
-  python3.12 ../../evals/shared/run_agent.py runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
-  python3.12 ../../evals/shared/run_agent.py runs/ent-a "Read PROMPT-checkpoints.md and complete the task." --continue
-  python3.12 ../../evals/shared/run_agent.py runs/demo "..." --harness codex
+  python3.12 ../../evals/shared/run_agent.py ~/sc-runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
+  python3.12 ../../evals/shared/run_agent.py ~/sc-runs/ent-a "Read PROMPT-checkpoints.md and complete the task." --continue
+  python3.12 ../../evals/shared/run_agent.py ~/sc-runs/demo "..." --harness codex
 
 Prints one timestamped line per agent action (files read and written, commands run, failed tool calls, notes), a status
 line redrawn in place (--no-spinner: a heartbeat every 30 s instead), each file as it appears in RUN/answers/, and a

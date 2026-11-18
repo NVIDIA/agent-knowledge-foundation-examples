@@ -36,36 +36,39 @@ python3.12 -m venv .venv && . .venv/bin/activate   # or use any Python 3.12 env 
 pip install pandas networkx scikit-learn scipy     # CPU analogs
 cp .env.example .env            # fill in NVIDIA_API_KEY and any optional runtimes
 set -a; . ./.env; set +a
-python3.12 utilities/prepare_run.py runs/demo    # copies what the agent may see and installs the skills
+python3.12 utilities/prepare_run.py ~/sc-runs/demo    # copies what the agent may see and installs the skills
 ```
 
 The NVIDIA models (embed, rerank, parse) and hosted Kumo use one build.nvidia.com key, `NVIDIA_API_KEY`; the agent itself
 is your harness's model. Switch off what you don't have, e.g. `--gpu off --kumo off --ontology off` (`--parse` and
 `--retrieval` are the others): the script deletes those lines from `RUNTIMES.md` and prints the variables to unset. Then
 start your agent in
-`runs/demo` with:
+`~/sc-runs/demo` with:
 
 > Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.
+
+Keep run directories, and `generate_data.py` output (its `truth/`), outside this repository: the agent must not
+be able to read the eval kit or the answers. For scored comparisons, `run_study.py` also sandboxes the agent.
 
 For example, with Pi: `pi --provider <your provider> --model <chat model> --tools read,bash,write,edit "<prompt above>"`.
 The agent is your harness's own model; any capable chat model works.
 The agent writes `scripts/`, `outputs/` (each with the backend that actually ran) and `answers/q1–q6`.
 The final answer is a proposal marked `PROPOSED_FOR_REVIEW`.
 
-**Evaluate the run (optional):** keep the harness trace (by hand with Pi, add `--mode json > runs/demo-turn1.jsonl`; the
+**Evaluate the run (optional):** keep the harness trace (by hand with Pi, add `--mode json > ~/sc-runs/demo-turn1.jsonl`; the
 runner below saves it for you), then
-`python3.12 ../../evals/supply-chain-analytics-stack/evaluate_run.py runs/demo runs/demo-eval --judge nvidia/nemotron-3-ultra-550b-a55b --trace runs/demo-turn1.jsonl`.
+`python3.12 ../../evals/supply-chain-analytics-stack/evaluate_run.py ~/sc-runs/demo ~/sc-runs/demo-eval --judge nvidia/nemotron-3-ultra-550b-a55b --trace ~/sc-runs/demo-turn1.jsonl`.
 It runs the independent checks and a separate model judge on build.nvidia.com with the same `NVIDIA_API_KEY` (pick a
-judge other than the agent's model), and writes `runs/demo-eval/summary.json`.
+judge other than the agent's model), and writes `~/sc-runs/demo-eval/summary.json`.
 
 **Run it headless (optional):** the repository's [`evals/shared/run_agent.py`](../../evals/shared/run_agent.py) starts
 any harness that streams JSON events (`--harness pi|claude|codex`, default `pi`) in a run directory, prints one line per
-agent action and each answer as it lands, and saves the trace beside the run (`runs/demo-turn1.jsonl`, `-turn2.jsonl`
+agent action and each answer as it lands, and saves the trace beside the run (`~/sc-runs/demo-turn1.jsonl`, `-turn2.jsonl`
 with `--continue`), which the evals read for skill reads, wall clock, tokens and cost. `prepare_run.py` prints the
 command for each turn.
 
 ```bash
-python3.12 ../../evals/shared/run_agent.py runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
+python3.12 ../../evals/shared/run_agent.py ~/sc-runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
 ```
 
 ## What you'll see
@@ -104,7 +107,7 @@ Only the first row is required. Each extra runtime you list in `RUNTIMES.md` add
 | `GPU_PYTHON` | The same scripts on GPU: `cudf.pandas`, nx-cugraph, `cuml.accel`, cuOpt on the saved LP/MILP arrays |
 | `NVIDIA_API_KEY` + `kumo-relational-client` | Hosted Kumo relational forecasts next to simple baselines |
 | `NVIDIA_API_KEY` | Nemotron 3.5 embed and rerank for supplier notes, called directly over HTTP |
-| `NVIDIA_API_KEY` + document images | Nemotron parse of supplier documents, called directly (put images, e.g. renders of the notes, in `runs/demo/documents/`) |
+| `NVIDIA_API_KEY` + document images | Nemotron parse of supplier documents, called directly (put images, e.g. renders of the notes, in `~/sc-runs/demo/documents/`) |
 | `AUTO_ONTOLOGY_API_URL` + `AUTO_ONTOLOGY_API_TOKEN` | Governed definitions and text-to-SQL from an Auto Ontology deployment |
 
 ## Demo and eval mode
@@ -131,18 +134,18 @@ priority customers, valid quotes) are only in documents.
 | `large` | 2,000 / 3,000 | ~31M | ~8,000 | ~1.7 GB (GPU scale; ~4 min) |
 
 ```bash
-python3.12 generate_data.py --preset medium --codes opaque --out runs/ent
-python3.12 utilities/prepare_run.py runs/ent-a --enterprise runs/ent      # data/, prompt, RUNTIMES.md, timed.py, .agents/skills/
-# turn 1, in runs/ent-a: "Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
-python3.12 utilities/prepare_run.py runs/ent-a --checkpoints runs/ent     # freezes answers/q*, adds checkpoints.json and its prompt
+python3.12 generate_data.py --preset medium --codes opaque --out ~/sc-runs/ent
+python3.12 utilities/prepare_run.py ~/sc-runs/ent-a --enterprise ~/sc-runs/ent      # data/, prompt, RUNTIMES.md, timed.py, .agents/skills/
+# turn 1, in ~/sc-runs/ent-a: "Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
+python3.12 utilities/prepare_run.py ~/sc-runs/ent-a --checkpoints ~/sc-runs/ent     # freezes answers/q*, adds checkpoints.json and its prompt
 # turn 2, same session (Pi: --continue): "Read PROMPT-checkpoints.md and complete the task."
 ```
 
-Each run is two turns. **Turn 1** is the analysis: `runs/ent/data/` and the six questions, without the checkpoints.
+Each run is two turns. **Turn 1** is the analysis: `~/sc-runs/ent/data/` and the six questions, without the checkpoints.
 **Turn 2** comes after `q6` is written and frozen: `checkpoints.json` asks short factual questions the analysis had to
 settle (usable stock, firm demand, the current plan, supply after the supplier notices, priority customers, valid
 quotes). Asked earlier, they would tell the agent exactly what to look up. `timed.py` runs each script and writes its time
-to `outputs/timings.jsonl`. `runs/ent/ontology/` holds inputs for an Auto Ontology catalog, and `runs/ent/truth/`
+to `outputs/timings.jsonl`. `~/sc-runs/ent/ontology/` holds inputs for an Auto Ontology catalog, and `~/sc-runs/ent/truth/`
 holds the evaluator's answers: never copy it into a run (`prepare_run.py` does not). `--render-scans` keeps supplier notices only as images, for
 parse. `--codes erp` adds two realistic rules only the definitions explain (vendor consignment stock, internal transfers),
 and `--no-sop` leaves the definitions out of the documents so they live only in the ontology.
@@ -154,13 +157,13 @@ and `--no-sop` leaves the definitions out of the documents so they live only in 
 | GPU | the GPU line (`--gpu off`; use `--preset large`); `GPU_PYTHON`, `GPU_HOST` | CPU controls | seconds per script |
 
 Score the runs with
-`python3.12 ../../evals/supply-chain-analytics-stack/enterprise/score_run.py runs/ent runs/ent-a runs/ent-b`
-(`--json runs/ent-scores.json` also writes the table as `runs/ent-scores.md`).
+`python3.12 ../../evals/supply-chain-analytics-stack/enterprise/score_run.py ~/sc-runs/ent ~/sc-runs/ent-a ~/sc-runs/ent-b`
+(`--json ~/sc-runs/ent-scores.json` also writes the table as `~/sc-runs/ent-scores.md`).
 For each run it prints checkpoints correct by kind, answers that took the shortcut a missing rule or document gives,
 and missing answers: can the agent look the facts up? It then checks whether the `q6` decision used them: allocations
 within the corrected cut, expedite only from valid quotes, and priority-one firm need filled first. It also prints
 seconds per script from `timings.jsonl` (time waiting on hosted models shown apart), and any switched-off runtime the
-scripts still used. With the traces beside the runs (`runs/ent-a-turn1.jsonl`, from the runner or Pi's
+scripts still used. With the traces beside the runs (`~/sc-runs/ent-a-turn1.jsonl`, from the runner or Pi's
 `--mode json`), it adds wall clock, tool calls, tokens and cost. Repeat each setting a few times before drawing conclusions. The eval kit's
 [controlled studies](../../evals/supply-chain-analytics-stack/enterprise/README.md) isolate each component with
 fixed prompts and clustered statistics. Change the model in your harness to compare models; see
