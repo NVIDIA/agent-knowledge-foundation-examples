@@ -60,7 +60,8 @@ Start with the example's README: it has the quickstart, the prompt and the runti
 every example on CPU; an NVIDIA API key adds Kumo and Nemotron, an Auto Ontology deployment adds the ontology, and a
 GPU with RAPIDS and cuOpt adds the accelerated paths. Install the agent skills where your harness finds them:
 `python3 scripts/install_skills.py --global`, or into a run with `python3 scripts/install_skills.py RUN/.agents/skills`
-(each example's quickstart does this). Never give the agent `evals/`: it holds the reference answers.
+(each example's quickstart does this). Run the agent in a directory outside this repository, never inside it: `evals/`
+holds the reference answers.
 
 ## Layout
 

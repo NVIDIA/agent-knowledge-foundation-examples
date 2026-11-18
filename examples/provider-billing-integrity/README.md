@@ -31,7 +31,20 @@ Auto Ontology ingests the SQLite from `utilities/build_database.py` and builds i
 
 ## Run it
 
-`PROMPT.md` is the agent prompt (questions, answer format, rules) and `RUNBOOK.md` the commands. To measure retrieval, ontology and GPU uplift, see the [eval kit](../../evals/provider-billing-integrity/README.md); do not give the agent `evals/`, which holds the reference answers (`tasks.json`).
+`PROMPT.md` is the agent prompt (questions, answer format, rules) and `RUNBOOK.md` the commands. Run the agent in a
+directory outside this repository, so it cannot reach `evals/`, which holds the reference answers (`tasks.json`). From this
+folder:
+
+```bash
+R=~/pb-runs/demo && mkdir -p $R/answers $R/receipts
+cp -R PROMPT.md RUNBOOK.md models.json data utilities ontology $R/   # not receipts/: the run makes its own
+python3 ../../scripts/install_skills.py $R/.agents/skills
+```
+
+Then start your agent in `$R` with: "Read PROMPT.md in this directory and answer every question as it says; RUNBOOK.md
+has the commands. Work only in this directory." Grade it from the repository root with
+`python3 evals/provider-billing-integrity/grade.py ~/pb-runs/demo ~/pb-runs/demo-eval`. To measure retrieval, ontology and
+GPU uplift, see the [eval kit](../../evals/provider-billing-integrity/README.md).
 
 ## Files
 

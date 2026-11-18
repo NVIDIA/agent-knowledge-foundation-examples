@@ -1,7 +1,7 @@
 # Start here (agent prompt)
 
-You are helping a program-integrity team. Answer the questions below from this folder, in any agent harness. Do not open anything under
-`evals/`: it holds the reference answers and would invalidate the run. Work in a fresh run directory.
+You are helping a program-integrity team. Answer the questions below in this run directory, in any agent harness. Work only
+in this directory.
 
 **Setup.** `python3 utilities/integrity_tool.py scan --top 10` must work (pandas only; see `utilities/requirements.txt`).
 Optional components, each needing its own environment: Kumo (`utilities/kumo_predict.py`, Python 3.12, `NVIDIA_API_KEY`), policy
@@ -16,7 +16,7 @@ infrastructure is a lead, not guilt; recommend review, never assert fraud or ord
 `{"answer": <list of ids | object of numbers | text>, "evidence": ["receipt, command or passage (document, chunk) behind it"], "blocked": null}`.
 Use a list of provider ids for "which providers", an object of plain numbers for counts and shares, and prose for the rest.
 Also write `answers/run.json` with the arms you used: `{"arms": {"gpu": "cpu|gpu", "retrieval": "none|bm25|nemotron", "ontology": "schema|auto_ontology"}}`
-(`evals/provider-billing-integrity/arms.json` says what each arm means; use the default `gpu` if the machine has one, `nemotron` and `auto_ontology` unless told otherwise).
+(use `gpu` if the machine has one, and `nemotron` and `auto_ontology` unless told otherwise).
 
 ## Questions
 

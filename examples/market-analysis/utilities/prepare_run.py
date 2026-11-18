@@ -44,6 +44,9 @@ def main():
     if a.scale and a.ontology != 'off':
         ap.error('--scale needs --ontology off, unless Auto Ontology has ingested the scaled database (then pass --ontology on knowingly)')
     run = a.run
+    if REPO in run.resolve().parents:  # the agent could read the eval kit's answers from here
+        print(f'warning: {run} is inside the repository; the agent can reach evals/ from it. Use a directory outside it, '
+              f'e.g. /tmp/run.', file=sys.stderr)
     run.mkdir(parents=True, exist_ok=False)
     for name in ('RUNBOOK.md', 'RUNTIMES.md', 'scenario.json', 'models.json'):
         shutil.copy2(EXAMPLE / name, run / name)
