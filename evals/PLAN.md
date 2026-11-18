@@ -66,8 +66,8 @@ variants) within a fixed time, not time one pass.
 These need more design before a spec can be written; each is a medium- or low-confidence step.
 
 - **supply-chain-retrieval-scans**: the same arms plus parse, with `--render-scans` (supplier notices only as images), so
-  the agent's own text search cannot read the cut or its correction. Parse is a direct model call (`nvidia/nemotron-parse`
-  on build.nvidia.com; Nemotron 3.5 parse on NVIDIA's internal endpoint), no SDK needed.
+  the agent's own text search cannot read the cut or its correction. Parse is a direct model call (`nvidia/nemotron-3.5-parse`
+  on build.nvidia.com's retrieval route), no SDK needed.
 - The priority-one checkpoint as a count ("How many customers are priority-one accounts on ...?"): at the large preset
   the list has about 600 names and agents answered only the three amendment customers (20 of 30 runs).
 - Paraphrased retrieval questions (supply chain, market) and superseded near-duplicate documents (supply chain): the
