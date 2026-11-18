@@ -177,6 +177,15 @@ def http(url, headers=None, method='GET', body=None, timeout=60):
         return 0, str(e)
 
 
+def probe(url, headers=None, method='GET', body=None, timeout=60, wait=2):
+    """http() for the checks, with one retry after a dropped connection (status 0), which a first call can hit."""
+    status, text = http(url, headers, method, body, timeout)
+    if status == 0:
+        time.sleep(wait)
+        status, text = http(url, headers, method, body, timeout)
+    return status, text
+
+
 def env_u(switches_off):
     """`env -u VAR ...` for what prepare_run.py says makes the switched-off runtimes callable (the shared key only when
     every runtime using it is off)."""
@@ -256,8 +265,8 @@ def check_keys(cfg, env, r):
     if r.dry_run:
         return 'NVIDIA_API_KEY set'
     embed = json.loads((EXAMPLE / 'models.json').read_text())['embed']
-    status, _ = http(embed['endpoint'], {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST',
-                     body={'model': embed['model'], 'input': ['ping'], 'input_type': 'query'})
+    status, _ = probe(embed['endpoint'], {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST',
+                      body={'model': embed['model'], 'input': ['ping'], 'input_type': 'query'})
     if status != 200:
         raise Step(f'a one-word embed request to {embed["endpoint"]} returned {status}: '
                    + ('the key is rejected' if status in (401, 403) else 'check the key, the network and models.json'))
@@ -265,7 +274,7 @@ def check_keys(cfg, env, r):
     judge = cfg['runs']['judge']
     if judge:
         base, key, name = judge_endpoint(env)
-        status, text = http(base.rstrip('/') + '/models', {'Authorization': 'Bearer ' + key})
+        status, text = probe(base.rstrip('/') + '/models', {'Authorization': 'Bearer ' + key})
         ids = {m.get('id') for m in json.loads(text).get('data', [])} if status == 200 else set()
         if judge not in ids:
             raise Step(f'judge {judge} is not listed by {name} (status {status}); set runs.judge to one it lists')
@@ -287,11 +296,12 @@ def check_kumo(cfg, env, r):
         raise Step(f'kumo-relational-client is not installed for {PYTHON}: `fullstack.py setup local`')
     endpoint = json.loads((EXAMPLE / 'models.json').read_text()).get('kumo', {}).get('endpoint', '')
     if not r.dry_run and endpoint and env.get('NVIDIA_API_KEY'):
-        status, _ = http(endpoint, {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST', body={})
+        url = endpoint.rstrip('/') + '/predictions'  # the route the kumo-prediction skill's adapter forwards to
+        status, _ = probe(url, {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST', body={})
         if status in (0, 401, 403):
-            raise Step(f'{endpoint} answered {status}: unreachable or the key is not accepted')
+            raise Step(f'{url} answered {status}: unreachable or the key is not accepted')
         if status not in (400, 422):  # an empty request is rejected as invalid by a reachable, authenticated endpoint
-            raise Step(f'{endpoint} answered {status} to an empty request; expected 400 or 422 (check models.json)')
+            raise Step(f'{url} answered {status} to an empty request; expected 400 or 422 (check models.json)')
     return f'client {done.stdout.strip() or "?"}; endpoint accepts the key (a prediction is the real proof: run simple with Kumo on)'
 
 

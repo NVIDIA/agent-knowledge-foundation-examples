@@ -173,3 +173,17 @@ def test_judge_endpoint_follows_the_judge_client_rule():
     assert fs.judge_endpoint({'NVIDIA_API_KEY': 'k', 'NVIDIA_INFERENCE_ENDPOINT': 'https://x/v1'})[2] == 'build.nvidia.com'  # needs both
     assert fs.judge_endpoint({'NVIDIA_API_KEY': 'k', 'NVIDIA_INFERENCE_ENDPOINT': 'https://x/v1', 'NVIDIA_INFERENCE_API_KEY': 'j'}) == (
         'https://x/v1', 'j', 'NVIDIA_INFERENCE_ENDPOINT')
+
+
+def test_checks_retry_a_dropped_connection_and_probe_kumo_on_its_route(tmp_path, monkeypatch):
+    fs = load()
+    calls = []
+    replies = iter([(0, 'reset'), (200, '{}'), (422, '{}')])
+    monkeypatch.setattr(fs, 'http', lambda url, *a, **k: calls.append(url) or next(replies))
+    monkeypatch.setattr(fs.time, 'sleep', lambda s: None)
+    cfg = {'paths': {'env_file': tmp_path / '.env'}, 'runs': {'judge': ''}}
+    assert 'accepted' in fs.check_keys(cfg, {'NVIDIA_API_KEY': 'k'}, fs.Runner())  # the first call dropped, the retry answered
+    assert calls[0] == calls[1] and calls[0].endswith('/embeddings')
+    monkeypatch.setattr(fs.Runner, 'sh', lambda self, cmd, **k: subprocess.CompletedProcess(cmd, 0, '1.0.2', ''))
+    assert 'accepts the key' in fs.check_kumo(cfg, {'NVIDIA_API_KEY': 'k'}, fs.Runner())
+    assert calls[2] == 'https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions'
