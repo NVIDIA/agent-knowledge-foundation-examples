@@ -51,6 +51,20 @@ def test_runtimes_template_survives_deleting_optional_lines():
     assert 'RETRIEVER_PYTHON' not in text and 'skills/loaded-skills' not in text
 
 
+RETIRED_MODELS = {'nvidia/nemotron-parse': 'end of life on build.nvidia.com on 2026-11-16 (HTTP 410)'}
+
+
+def test_runtimes_and_models_json_name_the_same_live_models():
+    text = (EXAMPLE / 'RUNTIMES.md').read_text()
+    models = json.loads((EXAMPLE / 'models.json').read_text())
+    nvidia = next(b for b in text.split('\n- ') if b.startswith('**NVIDIA models**'))
+    for kind in ('embed', 'rerank', 'parse'):  # what the agent is told to call is what models.json records
+        assert models[kind]['model'] in nvidia and models[kind]['endpoint'] in nvidia, kind
+    assert models['kumo']['model'] in text
+    for retired, why in RETIRED_MODELS.items():
+        assert f'"{retired}"' not in json.dumps(models) and f'`{retired}`' not in text, f'{retired}: {why}'
+
+
 def test_recorded_runs_rescore_offline(tmp_path):
     out = tmp_path / 'eval'
     result = subprocess.run([sys.executable, str(KIT / 'evaluate_run.py'), str(KIT / 'evidence/prompt-first-run-3-full-stack'),
