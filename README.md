@@ -9,6 +9,8 @@ framework.
 This repository holds business decisions an agent works through with those components. Each example is a prompt and
 data for the agent harness you already use, plus an eval kit that scores the run. Its goals:
 
+- **Show how to use the Agent Knowledge Foundation components** in actual business analysis and decision-making
+  workflows.
 - **Show each component's value with real run evidence.** Measure accuracy, efficiency, and performance for Auto
   Ontology, Nemotron Parse, Embed, and Rerank, Kumo models, and CUDA-X (cuDF, cuML, cuGraph, cuOpt). Use each
   component only where it naturally helps answer the business question, without forcing it into an example.
