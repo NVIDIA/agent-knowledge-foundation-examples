@@ -10,7 +10,8 @@ Copies the prompt, RUNTIMES.md and models.json, the data (scenario.json, or OUT/
 and installs the skills into RUN/.agents/skills with the repository's installer, so the agent needs no access to the
 repository. Never copies OUT/truth, nor OUT/checkpoints.json before turn 2. Each switch (--gpu, --parse, --retrieval,
 --ontology, --kumo; on by default) deletes its RUNTIMES.md line when off and names the variables to unset, since a deleted
-line alone leaves the runtime callable. Prints the run_agent.py command that comes next.
+line alone leaves the runtime callable. Prints the prompt for the next turn, and the command that runs it headless with
+the repository's evals/shared/run_agent.py.
 """
 import argparse
 import os
@@ -170,8 +171,10 @@ def main():
         print(f'note: {key} stays for {", ".join(u for u in users if u not in off)}, so what is off is still callable; '
               'score_run.py flags its use')
     env = 'env ' + ' '.join(f'-u {v}' for v in unset) + ' ' if unset else ''
-    agent = os.path.relpath(EXAMPLE / 'utilities/run_agent.py')
-    print(f'next: {env}python3.12 {agent} {a.run} "{PROMPTS[mode]}"' + (' --continue' if mode == 'checkpoints' else ''))
+    where = f'in {a.run}' + (', the same session as turn 1' if mode == 'checkpoints' else '') + (f', started with {env.strip()}' if env else '')
+    print(f'next: give your agent ({where}) this prompt: "{PROMPTS[mode]}"')
+    runner = os.path.relpath(REPO / 'evals/shared/run_agent.py')  # optional: headless, with a trace for the evals
+    print(f'  or headless: {env}python3.12 {runner} {a.run} "{PROMPTS[mode]}"' + (' --continue' if mode == 'checkpoints' else ''))
 
 
 if __name__ == '__main__':

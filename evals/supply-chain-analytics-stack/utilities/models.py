@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""One configured model API call. No agent loop, tool registry or fallback."""
+"""One configured model API call. No agent loop, tool registry or fallback.
+
+The endpoint comes from the environment: build.nvidia.com with NVIDIA_API_KEY, the one key the example uses, or another
+OpenAI-compatible endpoint when NVIDIA_INFERENCE_ENDPOINT and NVIDIA_INFERENCE_API_KEY are both set. The judge uses chat;
+on build.nvidia.com rerank has its own URL (see the example's models.json), so the rerank route needs the second form.
+"""
 import argparse
 import json
 import os
@@ -8,15 +13,26 @@ import time
 from urllib.request import Request, urlopen
 
 ROUTES = {'chat': '/chat/completions', 'embed': '/embeddings', 'rerank': '/rerank'}  # parse = chat with an image
+BUILD = 'https://integrate.api.nvidia.com/v1'
+
+
+def endpoint():
+    """(base URL, key) from the environment; raises when neither form is set."""
+    if os.environ.get('NVIDIA_INFERENCE_ENDPOINT') and os.environ.get('NVIDIA_INFERENCE_API_KEY'):
+        return os.environ['NVIDIA_INFERENCE_ENDPOINT'], os.environ['NVIDIA_INFERENCE_API_KEY']
+    if os.environ.get('NVIDIA_API_KEY'):
+        return BUILD, os.environ['NVIDIA_API_KEY']
+    raise RuntimeError('Set NVIDIA_API_KEY (a build.nvidia.com key), or NVIDIA_INFERENCE_ENDPOINT and '
+                       'NVIDIA_INFERENCE_API_KEY for another OpenAI-compatible endpoint')
 
 
 def call(body, kind='chat'):
     if not isinstance(body, dict) or not isinstance(body.get('model'), str) or not body['model'].strip():
         raise ValueError('Specify an endpoint-supported model explicitly')
+    base, key = endpoint()
     started = time.monotonic()
-    request = Request(os.environ['NVIDIA_INFERENCE_ENDPOINT'].rstrip('/') + ROUTES[kind],
-                      json.dumps(body).encode(), {'Content-Type': 'application/json',
-                      'Authorization': 'Bearer ' + os.environ['NVIDIA_INFERENCE_API_KEY']})
+    request = Request(base.rstrip('/') + ROUTES[kind], json.dumps(body).encode(),
+                      {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
     with urlopen(request, timeout=120) as response:
         result = json.load(response)
     return {'requested_model': body['model'], 'returned_model': result.get('model'),

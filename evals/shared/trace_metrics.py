@@ -4,8 +4,8 @@
   python3 evals/shared/trace_metrics.py TRACE [TRACE ...]      # one run's turns, e.g. run-turn1.jsonl run-turn2.jsonl
 
 Reads the JSON event streams of the harnesses the examples run with, one file per turn: `pi --mode json`,
-`claude -p --output-format stream-json --verbose` or `codex exec --json`, written by the harness itself or saved by an
-example's run_agent.py. The streams are told apart by their event types (READERS):
+`claude -p --output-format stream-json --verbose` or `codex exec --json`, written by the harness itself or saved by
+evals/shared/run_agent.py. The streams are told apart by their event types (READERS):
 - pi: assistant messages carry usage (tokens, cost) and a timestamp, tool executions carry durationMs and isError, and
   auto-retries carry the provider error (429 rate limits are counted apart, with the back-off they waited, since they
   measure the provider, not the component). Wall clock runs from the turn's first to its last message.
