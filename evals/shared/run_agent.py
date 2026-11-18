@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Run the agent in a run directory with live progress, and keep its event trace. Any harness that runs headless and
-streams JSON events works; pi, claude and codex are built in (--harness, default pi).
+"""Run an example's agent headless in a run directory with live progress, and keep its event trace for the evals. Any
+harness that runs headless and streams JSON events works; pi, claude and codex are built in (--harness, default pi).
+From an example folder, e.g. examples/supply-chain-analytics-stack:
 
-  python3.12 utilities/run_agent.py runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
-  python3.12 utilities/run_agent.py runs/ent-a "Read PROMPT-checkpoints.md and complete the task." --continue
-  python3.12 utilities/run_agent.py runs/demo "..." --harness codex
+  python3.12 ../../evals/shared/run_agent.py runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
+  python3.12 ../../evals/shared/run_agent.py runs/ent-a "Read PROMPT-checkpoints.md and complete the task." --continue
+  python3.12 ../../evals/shared/run_agent.py runs/demo "..." --harness codex
 
 Prints one timestamped line per agent action (files read and written, commands run, failed tool calls, notes), a status
-line redrawn in place (--no-spinner: a heartbeat every 30 s instead), each answer as it appears in answers/, and a final
-line with time, turns, status and cost where the harness reports them. The trace goes next to the run directory as
-RUN_DIR-turn1.jsonl, or RUN_DIR-turn2.jsonl with --continue (--turn N overrides), the names score_run.py reads for
-efficiency; pass one to evaluate_run.py with --trace. Its last line is a harness_run record (harness, wall clock, exit
-code). Arguments after `--` go to the harness unchanged. Another harness is one more HARNESSES entry: its command line
-and how its events map to actions.
+line redrawn in place (--no-spinner: a heartbeat every 30 s instead), each file as it appears in RUN/answers/, and a
+final line with time, turns, status and cost where the harness reports them. The trace goes next to the run directory as
+RUN_DIR-turn1.jsonl, or RUN_DIR-turn2.jsonl with --continue (--turn N overrides), the names the evals read for
+efficiency (trace_metrics.py) and skill reads (evaluate_run.py --trace). Its last line is a harness_run record (harness,
+wall clock, exit code). --tools narrows the tools where the harness has an allowlist; --model picks the model (else the
+harness's default). Arguments after `--` go to the harness unchanged. The runner only needs the harness's name on PATH,
+so a wrapper of that name works too (e.g. one that starts the harness in a container from the same directory). Another
+harness is one more HARNESSES entry: its command line and how its events map to actions.
 """
 import argparse
 import itertools

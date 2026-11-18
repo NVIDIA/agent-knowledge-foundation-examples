@@ -47,44 +47,26 @@ start your agent in
 
 > Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.
 
-For example, with Pi: `pi --provider <your provider> --model <chat model> --tools read,bash,write,edit "<prompt above>"`
-(we used `azure/anthropic/claude-opus-5-5`; see `models.json`).
+For example, with Pi: `pi --provider <your provider> --model <chat model> --tools read,bash,write,edit "<prompt above>"`.
+The agent is your harness's own model; any capable chat model works.
 The agent writes `scripts/`, `outputs/` (each with the backend that actually ran) and `answers/q1–q6`.
 The final answer is a proposal marked `PROPOSED_FOR_REVIEW`.
 
-**Evaluate the run (optional):** keep the harness trace (`run_agent.py` below saves it as `runs/demo-turn1.jsonl`; by
-hand with Pi, add `--mode json > runs/demo-turn1.jsonl`), then
-`python3.12 ../../evals/supply-chain-analytics-stack/evaluate_run.py runs/demo runs/demo-eval --judge <another model> --trace runs/demo-turn1.jsonl`.
-It runs the independent checks and a separate model judge, and writes `runs/demo-eval/summary.json`.
+**Evaluate the run (optional):** keep the harness trace (by hand with Pi, add `--mode json > runs/demo-turn1.jsonl`; the
+runner below saves it for you), then
+`python3.12 ../../evals/supply-chain-analytics-stack/evaluate_run.py runs/demo runs/demo-eval --judge nvidia/nemotron-3-ultra-550b-a55b --trace runs/demo-turn1.jsonl`.
+It runs the independent checks and a separate model judge on build.nvidia.com with the same `NVIDIA_API_KEY` (pick a
+judge other than the agent's model), and writes `runs/demo-eval/summary.json`.
 
-## Running headless with live progress
-
-`utilities/run_agent.py` runs the agent headless in a run directory with any harness that streams JSON events
-(`--harness pi|claude|codex`, default `pi`) and shows what it is doing: one timestamped line per action (files read and
-written, commands run, failed tool calls), a status line while it works, each answer as it lands in `answers/`, and a
-final line with time, turns, status and cost where the harness reports them. A headless run otherwise prints nothing
-until it ends.
+**Run it headless (optional):** the repository's [`evals/shared/run_agent.py`](../../evals/shared/run_agent.py) starts
+any harness that streams JSON events (`--harness pi|claude|codex`, default `pi`) in a run directory, prints one line per
+agent action and each answer as it lands, and saves the trace beside the run (`runs/demo-turn1.jsonl`, `-turn2.jsonl`
+with `--continue`), which the evals read for skill reads, wall clock, tokens and cost. `prepare_run.py` prints the
+command for each turn.
 
 ```bash
-python3.12 utilities/run_agent.py runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
-python3.12 utilities/run_agent.py runs/ent-a "Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
-python3.12 utilities/prepare_run.py runs/ent-a --checkpoints runs/ent
-python3.12 utilities/run_agent.py runs/ent-a "Read PROMPT-checkpoints.md and complete the task." --continue
+python3.12 ../../evals/shared/run_agent.py runs/demo "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory."
 ```
-
-The agent runs inside the run directory with the harness's read, write, edit and shell tools (`--tools` narrows them
-where the harness has an allowlist). `--continue` resumes the harness's most recent session there for turn 2; `--model`
-picks the model (otherwise the harness's default); `--no-spinner` replaces the status line with a heartbeat every 30 s
-for terminals that cannot redraw a line; arguments after `--` go to the harness unchanged (for pi, e.g. `-- --provider
-<name>`). `prepare_run.py` prints the exact command for the next turn, with an `env -u ...` prefix for the runtimes
-switched off. Another harness is one entry in the script's `HARNESSES` table: its command line and how its events map
-to actions. The runner only needs the harness's name on `PATH`, so a wrapper script of that name works too, for example
-one that starts the harness inside a container from the same directory.
-
-The events are saved beside the run as `runs/demo-turn1.jsonl` (`-turn2.jsonl` for the second turn), in the harness's
-own format plus one closing `harness_run` record. `evaluate_run.py --trace` reads them for the skill files read and the
-commands run; `score_run.py` reads them for wall clock, tool calls, tokens and cost. `models.json` records the model IDs
-and endpoints this example was run with.
 
 ## What you'll see
 
@@ -178,7 +160,7 @@ For each run it prints checkpoints correct by kind, answers that took the shortc
 and missing answers: can the agent look the facts up? It then checks whether the `q6` decision used them: allocations
 within the corrected cut, expedite only from valid quotes, and priority-one firm need filled first. It also prints
 seconds per script from `timings.jsonl` (time waiting on hosted models shown apart), and any switched-off runtime the
-scripts still used. With the traces beside the runs (`runs/ent-a-turn1.jsonl`, from `run_agent.py` or Pi's
+scripts still used. With the traces beside the runs (`runs/ent-a-turn1.jsonl`, from the runner or Pi's
 `--mode json`), it adds wall clock, tool calls, tokens and cost. Repeat each setting a few times before drawing conclusions. The eval kit's
 [controlled studies](../../evals/supply-chain-analytics-stack/enterprise/README.md) isolate each component with
 fixed prompts and clustered statistics. Change the model in your harness to compare models; see
@@ -209,8 +191,8 @@ Full runs with independent checks and a separate model judge (synthetic data; pr
 | `scenario.json` | Approved synthetic input (3 sites, 3 supply cases, 2 supplier notes) |
 | `scale_scenario.py` | Optional: same schema at any size |
 | `generate_data.py`, `PROMPT-enterprise.md`, `PROMPT-checkpoints.md`, `timed.py` | Optional: enterprise-shaped database + documents, its prompt, the second-turn checkpoint prompt, and the script timer |
-| `models.json` | Models used, with request notes (parse SDK contract, embed prefixes) |
-| `utilities/prepare_run.py`, `utilities/run_agent.py` | Run setup (what the agent may see, runtime switches, turn 2) and a headless runner for pi, claude or codex with live progress and the event trace |
-| `.env.example` | Endpoint/key and optional runtime locations |
+| `models.json` | The NVIDIA models the example calls on build.nvidia.com: IDs, endpoints and request shapes |
+| `utilities/prepare_run.py` | Run setup: what the agent may see, the runtime switches, and turn 2 |
+| `.env.example` | The build.nvidia.com key and the optional runtime locations |
 
 Inputs are synthetic. Results are proposals for human review: no approvals, bookings or releases.
