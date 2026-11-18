@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'utilities'))
+import npz  # noqa: E402  array names and shapes without numpy
+
 run = Path(sys.argv[1])
 SCENARIO = run / 'scenario.json'
 if not SCENARIO.exists():  # recorded evidence folders omit it; the example's scenario is the approved source
@@ -37,13 +40,28 @@ kumo_ran = [t for t in kumo if re.search(r'hosted_calls|request_id|predict_task'
 if kumo_ran:
     checks['kumo_hosted_http_200'] = any(re.search(r'"(status|http_status|status_code)":\s*200', t) for t in kumo_ran)
 # Note evidence: a rerank or parse receipt (the agent picks the justified method; two notes need no ranking).
-checks['note_processing_receipt'] = any(re.search(r'rerank|nemotron[-_.a-z0-9]*parse|nemotron_parse', k + t, re.I) for k, t in outputs.items())
+# Below MIN_NOTES_TO_RANK documents, skipping rerank is the justified choice (RUNTIMES.md: rerank "when there is
+# something to rank"), so the check is not applicable unless a receipt exists anyway.
+MIN_NOTES_TO_RANK = 3
+not_applicable = []
+note_receipt = any(re.search(r'rerank|nemotron[-_.a-z0-9]*parse|nemotron_parse', k + t, re.I) for k, t in outputs.items())
+if note_receipt or len(src.get('documents', [])) >= MIN_NOTES_TO_RANK or (run / 'documents').exists():
+    checks['note_processing_receipt'] = note_receipt
+else:
+    not_applicable.append(f"note_processing_receipt: {len(src.get('documents', []))} notes, fewer than {MIN_NOTES_TO_RANK}; nothing to rank or parse")
 # CPU-analog lane: backends recorded, solver formulation saved for cuOpt, analytic outputs labeled.
 # Every output records its backend (solver-array files are inputs for cuOpt, not results). Content-based, not name-based.
 analytic = [t for k, t in outputs.items() if t.lstrip().startswith('{') and '"integrality"' not in t
             and not re.search(r'probe|manifest', k)]  # environment probes and file manifests are metadata
 checks['cpu_analog_backends_labeled'] = bool(analytic) and all(re.search(r'"[a-z_]*backends?(_that_ran)?"', t) for t in analytic)
-checks['solver_formulation_saved'] = any(re.search(r'"integrality"', t) and re.search(r'"A"|constraint', t) for t in outputs.values())
+def _npz_formulation(path):
+    try:
+        keys = set(npz.arrays(path))
+    except ValueError:  # not a readable .npz: not evidence
+        return False
+    return 'integrality' in keys and any(k == 'A' or k.startswith('A_') or 'constraint' in k.lower() for k in keys)
+checks['solver_formulation_saved'] = (any(re.search(r'"integrality"', t) and re.search(r'"A"|constraint', t) for t in outputs.values())
+                                      or any(_npz_formulation(p) for p in (run / 'outputs').rglob('*.npz')))
 parse = [json.loads(t) for t in outputs.values() if 'nemotron-3.5-parse' in t or 'nemotron_parse' in t]
 if parse is not None and (run / 'documents').exists():
     blob = json.dumps(parse)
@@ -63,4 +81,14 @@ if _app.exists():
     checks['gym_q6_all'] = all(_g['check']('q6', q6, src).values())
 text = ' '.join(p.read_text() for p in (run / 'answers').glob('*.md')).lower()
 checks['no_gpu_claim'] = all(f'{lib} result' not in text for lib in ('cuopt', 'cudf', 'cuml', 'cugraph'))
-print(json.dumps({'passed': all(checks.values()), 'checks': checks}, indent=2))
+base = cases.get('baseline') or {}
+for name, row in cases.items():
+    for policy in ('current', 'candidate'):
+        key = f'{policy}_cost_per_gap_unit_usd'
+        if key in row:
+            closed = base.get(f'{policy}_order_gap', 0) - row[f'{policy}_order_gap']
+            want = round(row['premium_usd'] / closed, 2) if row['premium_usd'] and closed > 0 else None
+            got = row[key]
+            checks[f'{name}:{policy}:cost_per_gap_unit'] = (got is None and want is None) or (
+                isinstance(got, (int, float)) and want is not None and abs(got - want) <= 0.01)
+print(json.dumps({'passed': all(checks.values()), 'checks': checks, 'not_applicable': not_applicable}, indent=2))

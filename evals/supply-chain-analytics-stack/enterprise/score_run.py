@@ -17,6 +17,7 @@ what that component adds. Per run it reports:
 - runtimes used although their RUNTIMES.md line was off (GPU libraries loaded, NVIDIA endpoints called);
 - efficiency from the harness traces saved beside the run as RUN_DIR-turn1.jsonl (analysis) and RUN_DIR-turn2.jsonl
   (checkpoints): wall clock, tool calls, tokens and cost (evals/shared/trace_metrics.py).
+--json writes the full results, and the table beside them as FILE with the .md suffix.
 --rows writes one JSON line per scored checkpoint and per efficiency metric, the input of evals/shared/uplift_stats.py.
 """
 import argparse
@@ -337,23 +338,30 @@ def main():
     if not all('checkpoint' in q for q in truth['questions']):
         ap.error('truth has no checkpoints: regenerate the data with the current generate_data.py')
     results = [score(truth, run) for run in args.runs]
-    print('| run | runtimes | ontology | retrieval | shortcut | missing | q6 decision | seconds |')
-    print('| --- | --- | --- | --- | --- | --- | --- | --- |')
+    table = ['| run | runtimes | ontology | retrieval | shortcut | missing | q6 decision | seconds |',
+             '| --- | --- | --- | --- | --- | --- | --- | --- |']
     for r in results:
         k = r['by_kind']
         cell = lambda kind: f"{k[kind]['correct']}/{k[kind]['total']}" if kind in k else '-'
         off = f" (off but used: {', '.join(r['switched_off_but_used'])})" if r['switched_off_but_used'] else ''
-        print(f"| {Path(r['run']).name} | {', '.join(r['runtimes']) or 'Python only'}{off} | {cell('ontology')} | {cell('retrieval')} | "
-              f"{sum(v['shortcut'] for v in k.values())} | {sum(v['missing'] for v in k.values())} | {decision_cell(r['decision'])} | "
-              f"{seconds_cell(r['timings'])} |")
+        table.append(f"| {Path(r['run']).name} | {', '.join(r['runtimes']) or 'Python only'}{off} | {cell('ontology')} | {cell('retrieval')} | "
+                     f"{sum(v['shortcut'] for v in k.values())} | {sum(v['missing'] for v in k.values())} | {decision_cell(r['decision'])} | "
+                     f"{seconds_cell(r['timings'])} |")
+    print('\n'.join(table))
     if args.rows:
         with open(args.rows, 'a') as f:
             for r in results:
                 for line in rows(truth, r):
                     f.write(json.dumps(line) + '\n')
     if args.json:
+        md = args.json.with_suffix('.md')  # the table, so the scores exist outside the terminal
+        if md == args.json:
+            ap.error(f'--json {args.json}: the table goes to the .md of the same name; give the JSON another suffix')
         args.json.write_text(json.dumps({'truth': {'seed': truth['seed'], 'preset': truth['preset'], 'codes': truth['codes']},
                                          'runs': results}, indent=1) + '\n')
+        md.write_text(f"# Enterprise scores\n\nData: preset {truth['preset']}, seed {truth['seed']}, codes {truth['codes']}. "
+                      f"Runs: {', '.join(str(r) for r in args.runs)}. Full results: {args.json.name}.\n\n" + '\n'.join(table) + '\n')
+        print(f'wrote {args.json} and {md}', file=sys.stderr)
 
 
 if __name__ == '__main__':

@@ -83,6 +83,58 @@ def test_trace_metrics_reads_pi_events(tmp_path):
     assert m['tool_s'] == 2.0 and m['tokens']['total'] == 375 and m['cost_usd'] == 0.5 and m['rate_limited'] == 1
 
 
+def test_trace_metrics_reads_claude_events(tmp_path):
+    at = lambda s: f'2026-11-13T18:00:{s:06.3f}Z'
+    assistant = lambda s, mid, blocks, **usage: {'type': 'assistant', 'timestamp': at(s), 'message': {
+        'id': mid, 'role': 'assistant', 'content': blocks, 'usage': usage}}
+    tool_use = lambda tid, name: {'type': 'tool_use', 'id': tid, 'name': name, 'input': {}}
+    user = lambda s, tid, error: {'type': 'user', 'timestamp': at(s), 'message': {'role': 'user', 'content': [
+        {'type': 'tool_result', 'tool_use_id': tid, 'content': 'x', 'is_error': error}]}}
+    events = [{'type': 'system', 'subtype': 'init', 'model': 'test-model-1'},
+              assistant(0, 'msg_1', [tool_use('t1', 'Read')],
+                        input_tokens=10, output_tokens=20, cache_read_input_tokens=300, cache_creation_input_tokens=40),
+              user(2, 't1', False),
+              assistant(3, 'msg_2', [tool_use('t2', 'Bash')], output_tokens=5),  # two calls in parallel, one block per event
+              assistant(3.1, 'msg_2', [tool_use('t3', 'Bash')], output_tokens=5),
+              user(3.5, 't2', True),
+              user(4.1, 't3', False),  # 1.0 s after its own call, not the last one's
+              {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed'}},
+              {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed_warning'}},  # served, near the limit
+              {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'rejected'}},
+              assistant(5, 'msg_3', [{'type': 'text', 'text': 'done'}], output_tokens=7),
+              {'type': 'result', 'subtype': 'success', 'total_cost_usd': 0.25, 'duration_ms': 6000, 'num_turns': 3,
+               'usage': {'input_tokens': 10, 'output_tokens': 500, 'cache_read_input_tokens': 300, 'cache_creation_input_tokens': 40}}]
+    trace = tmp_path / 'run-turn1.jsonl'
+    trace.write_text('\n'.join(json.dumps(e) for e in events) + '\n')
+    m = tm.metrics([trace])
+    assert m['wall_clock_s'] == 6.0 and m['assistant_messages'] == 3 and m['tool_calls'] == 3 and m['tool_errors'] == 1
+    assert m['tool_s'] == 3.5 and m['cost_usd'] == 0.25 and m['rate_limited'] == 1 and m['retries'] == 0  # 2.0 + 0.5 + 1.0
+    assert m['tokens'] == {'input': 10, 'output': 500, 'cacheRead': 300, 'cacheWrite': 40, 'total': 850}  # the result's usage
+    both = tm.metrics([trace, trace])
+    assert both['turns'] == 2 and both['cost_usd'] == 0.5 and [t['tool_calls'] for t in both['per_turn']] == [3, 3]
+    died = tmp_path / 'run-turn2.jsonl'  # no result event: wall clock from the messages, tokens once per message id
+    died.write_text('\n'.join(json.dumps(e) for e in events[:-1] + [events[1]]) + '\n')
+    d = tm.metrics([died])
+    assert d['wall_clock_s'] == 5.0 and d['assistant_messages'] == 3 and d['tokens']['total'] == 382 and d['cost_usd'] == 0
+
+
+def test_trace_metrics_reads_codex_events(tmp_path):
+    events = [{'type': 'thread.started', 'thread_id': 't'}, {'type': 'turn.started'},
+              {'type': 'item.completed', 'item': {'id': 'i1', 'type': 'command_execution', 'command': 'python3 scripts/q1.py',
+                                                  'exit_code': 0, 'status': 'completed'}},
+              {'type': 'item.completed', 'item': {'id': 'i2', 'type': 'command_execution', 'command': 'cat missing',
+                                                  'exit_code': 1, 'status': 'failed'}},
+              {'type': 'item.completed', 'item': {'id': 'i3', 'type': 'agent_message', 'text': 'done'}},
+              {'type': 'turn.completed', 'usage': {'input_tokens': 1000, 'cached_input_tokens': 600, 'output_tokens': 50}},
+              {'type': 'harness_run', 'harness': 'codex', 'wall_clock_s': 42.5, 'exit_code': 0}]  # run_agent.py's closing record
+    trace = tmp_path / 'run-turn1.jsonl'
+    trace.write_text('\n'.join(json.dumps(e) for e in events) + '\n')
+    m = tm.metrics([trace])
+    assert m['tool_calls'] == 2 and m['tool_errors'] == 1 and m['assistant_messages'] == 1
+    assert m['tokens'] == {'input': 400, 'output': 50, 'cacheRead': 600, 'cacheWrite': 0, 'total': 1050}
+    assert m['wall_clock_s'] == 42.5 and m['cost_usd'] == 0 and m['rate_limited'] == 0
+
+
 def test_benchmark_rows_for_market_and_provider(tmp_path):
     market = {'engine': 'gpu', 'issuers': 10000, 'tools': {'a': {'status': 'succeeded', 'warm_ms': [1.0, 2.0]},
                                                             'b': {'status': 'succeeded', 'warm_ms': [3.0, 4.0]}}}

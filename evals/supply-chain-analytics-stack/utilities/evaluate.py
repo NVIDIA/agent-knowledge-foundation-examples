@@ -13,6 +13,9 @@ Return JSON: passed (boolean), criteria (one boolean per rubric criterion ID), i
 (list of strings). Distinguish native execution from controls, plans and unavailable
 services. Do not invent model accuracy, optimality, publication, approval or execution.
 """
+# Reasoning judges (e.g. nemotron-3.5-super-vl) count their reasoning against this budget; one verdict
+# on the demo episode used about 11,400 reasoning tokens, so 2,048 returned finish_reason "length" and no content.
+MAX_TOKENS = 16384
 
 
 def evaluate(episode, source, rubric, checks, model):
@@ -29,12 +32,13 @@ def evaluate(episode, source, rubric, checks, model):
     if (type(checks.get('passed')) is not bool or not isinstance(flags, dict) or not flags or
             any(type(v) is not bool for v in flags.values())):
         raise ValueError('Supply independent validation results, not an assumed pass')
-    receipt = call({'model': model, 'max_tokens': 8192, 'response_format': {'type': 'json_object'},
+    receipt = call({'model': model, 'max_tokens': MAX_TOKENS, 'response_format': {'type': 'json_object'},
                     'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': json.dumps({
                         'episode': episode, 'approved_source': source, 'rubric': rubric, 'validation': checks})}]})
     choice = receipt['response']['choices'][0]
-    if choice.get('finish_reason') != 'stop':
-        raise ValueError('Judge completion missing or truncated; not accepted')
+    if choice.get('finish_reason') != 'stop' or not (choice.get('message') or {}).get('content'):
+        raise ValueError(f"Judge completion missing or truncated (finish_reason={choice.get('finish_reason')!r}, "
+                         f"usage={receipt['response'].get('usage')}, max_tokens={MAX_TOKENS}); not accepted")
     verdict = json.loads(choice['message']['content'])
     criteria = verdict.get('criteria')
     if (type(verdict.get('passed')) is not bool or not isinstance(criteria, dict) or
@@ -58,6 +62,12 @@ if __name__ == '__main__':
         result = evaluate(*(json.loads(getattr(args, name).read_text()) for name in ('episode', 'source', 'rubric', 'checks')), args.model)
         save(args.output, result)
     except Exception as exc:
-        parser.exit(1, f'Evaluation not accepted: {type(exc).__name__}.\n')
+        detail = str(exc)
+        if hasattr(exc, 'read'):  # HTTPError: the endpoint's body names the problem (e.g. unknown model ID)
+            try:
+                detail += ' ' + exc.read().decode(errors='replace')[:300]
+            except Exception:
+                pass
+        parser.exit(1, f'Evaluation not accepted: {type(exc).__name__}: {detail}\n')
     print(args.output)
     raise SystemExit(0 if result['passed'] else 1)

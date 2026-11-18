@@ -38,13 +38,5 @@
   "model": "nvidia/kumo-relational",
   "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational",
   "client": "kumo-relational-client[relational] 1.0.2 through the kumo-prediction skill's route adapter"
- },
- "alternative_endpoint": {
-  "note": "NVIDIA's internal inference endpoint serves all three Nemotron 3.5 models; the retrieval study used it.",
-  "endpoint": "https://inference-api.nvidia.com/v1",
-  "key": "NVIDIA_INFERENCE_API_KEY",
-  "embed": "nvidia/nvidia/nemotron-3.5-embed-1b-nvfp4 (POST /embeddings; prefix texts with 'query: ' or 'passage: ', input_type is ignored)",
-  "rerank": "nvidia/nvidia/nemotron-3.5-rerank-8b-bf16 (POST /rerank with {model, query, documents: [str]})",
-  "parse": "nvidia/nvidia/nemotron-3.5-parse (POST /chat/completions: a text part '</s><s><predict_bbox><predict_classes><output_markdown><predict_no_text_in_pic>' then the image, repetition_penalty 1.1, max_tokens 8192; tagged markdown in content)"
  }
 }

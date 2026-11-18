@@ -28,39 +28,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 EXAMPLE = ROOT / 'examples/supply-chain-analytics-stack'
 KIT = ROOT / 'evals/supply-chain-analytics-stack'
+sys.path.insert(0, str(EXAMPLE / 'utilities'))
+import prepare_run  # noqa: E402  the example's run setup: RUNTIMES.md trimming, data clone, skills, turn 2
 PROVIDER, MODEL = 'nv-inference-hub', 'azure/anthropic/claude-opus-5-5'
 TURN1 = 'Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'
 TURN2 = 'Read PROMPT-checkpoints.md and complete the task.'
 NVIDIA_KEYS = ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT', 'NV_DEV_KEY', 'KUMO_RFM_API_KEY',
                'KUMO_RELATIONAL_NIM_API_KEY', 'GSF_API_TOKEN', 'AUTO_ONTOLOGY_API_TOKEN', 'AUTO_ONTOLOGY_API_URL')
 HARNESS_KEY = 'NV_INFERENCE_HUB_API_KEY'  # the model key Pi reads (models.json names it); tools never get it
-# arm -> (RUNTIMES.md bullets kept, NVIDIA sub-bullets kept, tool network, tool variables passed)
-ARMS = {'python-only': (('Python', 'Skills'), (), False, ()),
-        'embed,rerank': (('Python', 'NVIDIA models', 'Skills'), ('Embed', 'Rerank'), True,
+# arm -> (prepare_run.py switches off, tool network, tool variables passed)
+ARMS = {'python-only': (('gpu', 'parse', 'retrieval', 'kumo', 'ontology'), False, ()),
+        'embed,rerank': (('gpu', 'parse', 'kumo', 'ontology'), True,
                          ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT')),
-        'auto_ontology': (('Python', 'Auto Ontology', 'Skills'), (), True, ('AUTO_ONTOLOGY_API_URL', 'AUTO_ONTOLOGY_API_TOKEN'))}
+        'auto_ontology': (('gpu', 'parse', 'retrieval', 'kumo'), True, ('AUTO_ONTOLOGY_API_URL', 'AUTO_ONTOLOGY_API_TOKEN'))}
 
 
 def runtimes_for(arm):
-    keep, sub, _, _ = ARMS[arm]
-    text = (EXAMPLE / 'RUNTIMES.md').read_text()
-    head, *bullets = text.split('\n- ')
-    out = [head]
-    for b in bullets:
-        name = b[2:].split(':**')[0].split('**')[0].split(' (')[0]
-        if not any(name.startswith(k) for k in keep):
-            continue
-        if name.startswith('NVIDIA models'):
-            first, *subs = b.split('\n  - ')
-            b = '\n  - '.join([first] + [s for s in subs if s.split(' ')[0].rstrip(':,') in sub])
-        out.append(b)
-    return '\n- '.join(out).rstrip() + '\n'
+    return prepare_run.trim_runtimes((EXAMPLE / 'RUNTIMES.md').read_text(), ARMS[arm][0])
 
 
 def tool_shell(work, arm):
     """The arm's tool shell: drops the harness key (and NVIDIA keys when they are off), the network when it is off, and
     (macOS) reading the study's data and truth or the repository's evals/, so no run can see an answer."""
-    _, _, network, passed = ARMS[arm]
+    _, network, passed = ARMS[arm]
     drop = [HARNESS_KEY] + [k for k in NVIDIA_KEYS if k not in passed]
     unset = ' '.join(f'-u {k}' for k in drop)
     hidden = [str((work / 'data').resolve()), str((ROOT / 'evals').resolve())]
@@ -89,17 +79,6 @@ def tool_shell(work, arm):
     return path.parent
 
 
-def clone_tree(src, dst):
-    """An independent copy that costs no disk where the file system clones (APFS cp -c, Linux --reflink)."""
-    if dst.exists():
-        return
-    for cmd in (['cp', '-cR', str(src), str(dst)], ['cp', '-R', '--reflink=auto', str(src), str(dst)], ['cp', '-R', str(src), str(dst)]):
-        if subprocess.run(cmd, capture_output=True).returncode == 0:
-            return
-        shutil.rmtree(dst, ignore_errors=True)
-    sys.exit(f'could not copy {src}')
-
-
 def generate(spec, work, seed):
     out = work / 'data' / f'sc-{seed}'
     if (out / 'truth' / 'truth.json').exists():
@@ -116,15 +95,8 @@ def generate(spec, work, seed):
 
 def prepare(work, out, arm, rep):
     run = work / f'{out.name}-{arm.replace(",", "+")}-{rep}'
-    if (run / 'PROMPT-enterprise.md').exists():
-        return run
-    run.mkdir(parents=True, exist_ok=True)
-    clone_tree(out / 'data', run / 'data')
-    for name in ('PROMPT-enterprise.md', 'models.json', 'timed.py'):
-        shutil.copy(EXAMPLE / name, run / name)
-    (run / 'RUNTIMES.md').write_text(runtimes_for(arm))
-    subprocess.run([sys.executable, str(ROOT / 'scripts/install_skills.py'), str(run / '.agents' / 'skills')],
-                   check=True, capture_output=True)  # the library skills, where the harness finds them
+    if not (run / 'PROMPT-enterprise.md').exists():
+        prepare_run.prepare(run, enterprise=out, off=ARMS[arm][0])  # data cloned, prompt, RUNTIMES.md, timed.py, skills
     return run
 
 
@@ -148,7 +120,7 @@ def execute(job, timeout):
         return run.name, 'done before'
     meta.update({'arm': arm, 'seed': out.name, 'provider': PROVIDER, 'model': MODEL,
                  'pi': subprocess.run(['pi', '--version'], capture_output=True, text=True).stdout.strip(),
-                 'tool_network': ARMS[arm][2], 'started': time.strftime('%Y-%m-%dT%H:%M:%S%z')})
+                 'tool_network': ARMS[arm][1], 'started': time.strftime('%Y-%m-%dT%H:%M:%S%z')})
     t = time.time()
     meta['turn1_exit'] = pi(run, agent_dir, env, TURN1, run.with_name(run.name + '-turn1.jsonl'), False, timeout)
     meta['turn1_s'] = round(time.time() - t, 1)
@@ -156,10 +128,7 @@ def execute(job, timeout):
         meta['turn2_exit'], meta['turn2_s'] = 'skipped', 0
         meta_path.write_text(json.dumps(meta, indent=1) + '\n')
         return run.name, f"turn1 {meta['turn1_exit']} ({meta['turn1_s']} s); turn 2 skipped"
-    for q in (run / 'answers').glob('q*'):
-        q.chmod(0o444)  # turn 2 may not change the analysis
-    shutil.copy(out / 'checkpoints.json', run / 'checkpoints.json')
-    shutil.copy(EXAMPLE / 'PROMPT-checkpoints.md', run / 'PROMPT-checkpoints.md')
+    prepare_run.checkpoints(run, out)  # answers frozen, checkpoints.json and its prompt added
     t = time.time()
     meta['turn2_exit'] = pi(run, agent_dir, env, TURN2, run.with_name(run.name + '-turn2.jsonl'), True, timeout)
     meta['turn2_s'] = round(time.time() - t, 1)
@@ -219,9 +188,9 @@ def main():
     jobs = []
     for arm in arms:
         agent_dir = tool_shell(work, arm)
-        env = {**base_env, **{k: extra[k] for k in ARMS[arm][3] if k in extra}}
-        if ARMS[arm][3] and not any(k in env for k in ARMS[arm][3]):
-            sys.exit(f'{arm}: needs one of {list(ARMS[arm][3])} (use --env-file)')
+        env = {**base_env, **{k: extra[k] for k in ARMS[arm][2] if k in extra}}
+        if ARMS[arm][2] and not any(k in env for k in ARMS[arm][2]):
+            sys.exit(f'{arm}: needs one of {list(ARMS[arm][2])} (use --env-file)')
         for seed in seeds:
             for rep in range(1, repeats + 1):
                 jobs.append((prepare(work, outs[seed], arm, rep), outs[seed], arm, agent_dir, env))

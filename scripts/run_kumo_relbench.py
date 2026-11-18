@@ -33,7 +33,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from evals.nemo_gym.relbench.adapter import RelBenchTaskAdapter, roc_auc
+# The RelBench adapter (evals.nemo_gym.relbench) is imported inside grade_task and run, the only places that need it,
+# so HostedKumoRouteAdapter imports in a checkout without it.
 
 DEFAULT_DATA_ROOT = PROJECT_ROOT / "evals/datasets/relbench/materialized"
 DEFAULT_OUTPUT = PROJECT_ROOT / ".tmp/kumo-relbench-hosted"
@@ -312,6 +313,8 @@ def grade_task(
     selected: pd.DataFrame,
     predictions: pd.DataFrame,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    from evals.nemo_gym.relbench.adapter import roc_auc
+
     definition = adapter.definition
     entity = definition["entity_col"]
     timestamp = definition["time_col"]
@@ -386,6 +389,8 @@ def _graph_identity(dataset_root: Path) -> dict[str, Any]:
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
+    from evals.nemo_gym.relbench.adapter import RelBenchTaskAdapter
+
     if args.env_file:
         load_env_file(args.env_file)
     hosted_url = (
