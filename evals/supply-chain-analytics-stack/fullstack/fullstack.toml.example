@@ -10,7 +10,7 @@ name = "pi"        # pi, claude or codex: what run_agent.py starts (a wrapper of
 model = ""         # model for the harness; "" means its own default
 
 [gpu]
-host = "rapids-box"   # SSH name of the GPU machine (brev refresh writes it to ~/.ssh/config); "" means none
+host = ""   # SSH name of the GPU machine (brev refresh writes it to ~/.ssh/config); "" means none: GPU checks and runs are skipped
 venv = "~/rapids"     # RAPIDS environment on that machine
 rapids = "26.10"      # RAPIDS and cuOpt release to install; 26.2 is the one the repository's cuOpt code was tested on
 cuda = ""             # "12" or "13"; "" picks from the driver version

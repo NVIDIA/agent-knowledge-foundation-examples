@@ -36,6 +36,9 @@ def workspace(tmp_path, env_lines):
     assert code == 0, out + err
     if env_lines:
         env.write_text(''.join(f'{l}\n' for l in env_lines))
+    host = next((l.split('=', 1)[1] for l in env_lines if l.startswith('GPU_HOST=')), '')
+    if host:  # the template leaves gpu.host empty (no GPU); a test with a GPU names the machine
+        config.write_text(config.read_text().replace('host = ""', f'host = "{host}"', 1))
     return config, env
 
 

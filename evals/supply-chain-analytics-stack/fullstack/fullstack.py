@@ -265,11 +265,13 @@ def check_keys(cfg, env, r):
     if r.dry_run:
         return 'NVIDIA_API_KEY set'
     embed = json.loads((EXAMPLE / 'models.json').read_text())['embed']
-    status, _ = probe(embed['endpoint'], {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST',
-                      body={'model': embed['model'], 'input': ['ping'], 'input_type': 'query'})
+    status, text = probe(embed['endpoint'], {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST',
+                         body={'model': embed['model'], 'input': ['ping'], 'input_type': 'query'})
     if status != 200:
-        raise Step(f'a one-word embed request to {embed["endpoint"]} returned {status}: '
-                   + ('the key is rejected' if status in (401, 403) else 'check the key, the network and models.json'))
+        got = f'HTTP {status}' if status else f'no response ({text[:120]})'
+        raise Step(f'a one-word embed request to {embed["endpoint"]} got {got}: '
+                   + ('the key is rejected' if status in (401, 403) else 'the service is unavailable, retry later'
+                      if status >= 500 or not status else 'check the key, the network and models.json'))
     detail = f'NVIDIA_API_KEY accepted ({embed["model"]})'
     judge = cfg['runs']['judge']
     if judge:

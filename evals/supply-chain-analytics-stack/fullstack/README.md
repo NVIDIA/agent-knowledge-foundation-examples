@@ -35,7 +35,7 @@ python3.12 $K/fullstack.py run studies          # run_study.py for the retrieval
 python3.12 $K/fullstack.py report               # WORKSPACE/REPORT.md from every receipt and score file
 ```
 
-`--dry-run` prints the commands a step would run; `--force` redoes steps the state file marks done; `--json` gives
+The options go before the command (`fullstack.py --dry-run run benchmark`): `--dry-run` prints the commands a step would run; `--force` redoes steps the state file marks done; `--json` gives
 machine-readable results. Every step is idempotent and resumable (`WORKSPACE/fullstack-state.json`). An agent turn
 that reaches `runs.turn_timeout_s` is stopped (the runner ends the harness and closes the trace). With Auto Ontology on,
 the run commands wait up to `auto_ontology.ingest_wait_s` for each seed's warehouse to be ingested, then load the
