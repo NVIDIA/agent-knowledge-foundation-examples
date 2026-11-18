@@ -24,7 +24,7 @@ def python(source, *args):
 
 def test_example_stays_lightweight_and_independent_of_the_kit():
     files = {p.relative_to(EXAMPLE).as_posix() for p in EXAMPLE.rglob('*')
-             if p.is_file() and not {'runs', '.venv'} & set(p.parts) and p.name != '.env'}
+             if p.is_file() and not {'runs', '.venv', '__pycache__'} & set(p.parts) and p.name != '.env'}
     assert files == {'README.md', 'PROMPT.md', 'RUNTIMES.md', 'scenario.json', 'scale_scenario.py', 'models.json',
                      '.env.example', '.gitignore', 'generate_data.py', 'PROMPT-enterprise.md', 'PROMPT-checkpoints.md', 'timed.py',
                      'utilities/prepare_run.py'}
@@ -456,7 +456,7 @@ print(json.dumps({'error':error,'message':message}))
 ''', fault)
     assert result['error'] == 'ValueError'
     if fault in ('truncated_judge', 'empty_content'):  # the error names the finish reason, the usage and the budget
-        assert 'finish_reason=' in result['message'] and 'completion_tokens' in result['message'] and 'max_tokens=8192' in result['message']
+        assert 'finish_reason=' in result['message'] and 'completion_tokens' in result['message'] and 'max_tokens=16384' in result['message']
 
 
 @pytest.mark.parametrize('utility', ['models.py', 'evaluate.py'])
