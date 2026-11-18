@@ -8,8 +8,9 @@ the kit's scorers and `run_study.py`; it adds no second way to do any of those.
 
 These need a person. `fullstack.py check` tells you which are missing and prints the fix.
 
-1. Keys in the example's `.env`: `NVIDIA_API_KEY` from build.nvidia.com (embed, rerank, parse and Kumo), and
-   `NVIDIA_INFERENCE_ENDPOINT` with `NVIDIA_INFERENCE_API_KEY` for the judge. Nothing copies or prints them.
+1. One key in the example's `.env`: `NVIDIA_API_KEY` from build.nvidia.com, for embed, rerank, parse, Kumo and the
+   judge. Nothing copies or prints it. (`NVIDIA_INFERENCE_ENDPOINT` with `NVIDIA_INFERENCE_API_KEY` is optional and only
+   points the judge at another OpenAI-compatible endpoint; agent turns never get them.)
 2. The harness login (`pi`, `claude` or `codex`), once.
 3. GPU: Brev credits, `brev login`, `brev create <name> --gpu <type>` (it spends money), `brev refresh`; the SSH name goes
    into `gpu.host`. `brev stop <name>` when done.
@@ -30,7 +31,7 @@ python3.12 $K/fullstack.py setup ontology       # checks the deployment; prints 
 python3.12 $K/fullstack.py run simple           # one run with every runtime the .env makes available, then evaluate_run.py
 python3.12 $K/fullstack.py run enterprise       # per seed: data, one two-turn run per arm (all, no-X per runtime on), score_run.py
 python3.12 $K/fullstack.py run benchmark        # gpu/benchmark.py cpu and gpu on gpu.host, --compare, cuOpt on the saved LP
-python3.12 $K/fullstack.py run studies          # run_study.py for the retrieval and ontology specs (pi: its tool shell makes off mean absent)
+python3.12 $K/fullstack.py run studies          # run_study.py for the retrieval and ontology specs, with Pi's own provider and model
 python3.12 $K/fullstack.py report               # WORKSPACE/REPORT.md from every receipt and score file
 ```
 
@@ -42,9 +43,11 @@ definitions; `auto_ontology.timeout_s` is passed to the uplift scripts as `AUTO_
 
 "Off means absent" is kept the way the example README describes it: for every runtime a run leaves out, its
 `RUNTIMES.md` line is deleted by `prepare_run.py` and its variables are removed from the agent's environment with
-`env -u` (the shared `NVIDIA_API_KEY` only when parse, retrieval and Kumo are all off). The judge's
-`NVIDIA_INFERENCE_*` variables stay set in every run, so `run enterprise` pairs are demos with one runtime removed; for a
-controlled comparison use `run studies`, whose tool shell also strips those and blocks the network.
+`env -u` (the shared `NVIDIA_API_KEY` only when parse, retrieval and Kumo are all off). `run enterprise` pairs are demos
+with one runtime removed: the harness keeps its own model key and the network. For a controlled comparison use
+`run studies`. It runs Pi only, because Pi's tool shell is what keeps the model's key from the tools and blocks the
+network for the off arm; any Pi provider works (`run_study.py --provider --model --model-key`, defaulting to Pi's own
+settings).
 
 ## Files
 

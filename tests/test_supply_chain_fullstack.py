@@ -47,6 +47,7 @@ def test_config_resolves_paths_against_the_file_and_fills_defaults(tmp_path):
     assert cfg['paths']['workspace'] == (tmp_path / 'work').resolve()
     assert cfg['paths']['env_file'] == Path.home() / 'x/.env'
     assert cfg['gpu']['host'] == '' and cfg['gpu']['rapids'] == '26.10' and cfg['runs']['seeds'] == [7, 11, 23]  # template defaults
+    assert cfg['runs']['judge'] == 'nvidia/nemotron-3-ultra-550b-a55b'  # a build.nvidia.com judge: one key for everything
     with pytest.raises(fs.Step):
         fs.load_config(tmp_path / 'missing.toml')
 
@@ -107,13 +108,14 @@ def test_run_plans_prepare_each_arm_and_strip_the_variables_of_what_is_off(tmp_p
     cmds = [l for l in out.splitlines() if l.startswith('$ ')]
     assert cmds[0].startswith('$ python3.12 ') and 'generate_data.py --preset medium --codes opaque --seed 7' in cmds[0]
     assert f'prepare_run.py {ws}/runs/ent-7-all --enterprise {ws}/data/sc-medium-7 --ontology off' in cmds[1]
-    assert cmds[2].startswith('$ env -u AUTO_ONTOLOGY_API_URL -u AUTO_ONTOLOGY_API_TOKEN python3.12') and '--harness pi --no-spinner' in cmds[2]
+    assert cmds[2].startswith('$ env -u AUTO_ONTOLOGY_API_URL -u AUTO_ONTOLOGY_API_TOKEN -u NVIDIA_INFERENCE_ENDPOINT -u NVIDIA_INFERENCE_API_KEY python3.12')
+    assert 'evals/shared/run_agent.py' in cmds[2] and '--harness pi --no-spinner' in cmds[2]  # the judge's override never reaches the agent
     assert '--checkpoints' in cmds[3] and cmds[4].endswith("--harness pi --no-spinner --continue")
     assert '--gpu off --ontology off' in cmds[5] and cmds[6].startswith('$ env -u GPU_PYTHON -u GPU_HOST -u AUTO_ONTOLOGY_API_URL')
     assert 'score_run.py' in cmds[-1] and f'--json {ws}/results/ent-7-scores.json' in cmds[-1]
     assert not (ws / 'fullstack-state.json').exists() and not (ws / 'results').exists()  # a dry run writes nothing
     code, out, _ = fullstack(config, '--dry-run', 'run', 'simple')
-    assert code == 0 and '[ok] run simple: on: gpu, parse, retrieval, kumo' in out and '--no-judge' in out
+    assert code == 0 and '[ok] run simple: on: gpu, parse, retrieval, kumo' in out and '--judge nvidia/nemotron-3-ultra-550b-a55b' in out
     code, out, _ = fullstack(config, '--dry-run', 'run', 'benchmark', '--seeds', '7')
     assert code == 0 and 'scp -q' in out and '--engine gpu' in out and 'solve_lp.py' in out
     code, out, _ = fullstack(config, '--dry-run', 'run', 'studies', '--seeds', '7')
@@ -163,3 +165,11 @@ def test_a_turn_past_its_time_limit_is_stopped_not_orphaned(tmp_path):
     time.sleep(0.2)
     assert not marker.exists()  # terminated, so it never got to write
     assert fs.run_with_time_limit(r, [sys.executable, '-c', 'raise SystemExit(3)'], {}, 5) == 3
+
+
+def test_judge_endpoint_follows_the_judge_client_rule():
+    fs = load()
+    assert fs.judge_endpoint({'NVIDIA_API_KEY': 'k'}) == ('https://integrate.api.nvidia.com/v1', 'k', 'build.nvidia.com')
+    assert fs.judge_endpoint({'NVIDIA_API_KEY': 'k', 'NVIDIA_INFERENCE_ENDPOINT': 'https://x/v1'})[2] == 'build.nvidia.com'  # needs both
+    assert fs.judge_endpoint({'NVIDIA_API_KEY': 'k', 'NVIDIA_INFERENCE_ENDPOINT': 'https://x/v1', 'NVIDIA_INFERENCE_API_KEY': 'j'}) == (
+        'https://x/v1', 'j', 'NVIDIA_INFERENCE_ENDPOINT')

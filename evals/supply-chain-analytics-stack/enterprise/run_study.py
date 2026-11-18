@@ -2,7 +2,12 @@
 """Run a supply-chain study spec with Pi: data per seed, two-turn agent runs per arm and repeat, then the verdicts.
 
   python3.12 evals/supply-chain-analytics-stack/enterprise/run_study.py evals/studies/supply-chain-retrieval.json WORK \
-      [--concurrency 3] [--seeds 3 11] [--prepare-only] [--score-only] [--env-file .env]
+      [--concurrency 3] [--seeds 3 11] [--prepare-only] [--score-only] [--env-file .env] \
+      [--provider P --model M --model-key VAR]
+
+The agent is Pi with any provider: --provider and --model default to Pi's own settings.json, and --model-key names the
+environment variable that holds the model's key (default: the $NAME that Pi's models.json gives that provider). The key
+comes from the environment, since each arm's Pi configuration copies models.json and settings, never auth.json.
 
 WORK holds data/sc-SEED (generate_data.py output, made read-only), one directory per run (sc-SEED-ARM-REP, data cloned
 copy-on-write), its traces beside it (sc-SEED-ARM-REP-turn1.jsonl, -turn2.jsonl, .meta.json), the per-arm Pi configuration
@@ -11,7 +16,7 @@ copy-on-write), its traces beside it (sc-SEED-ARM-REP-turn1.jsonl, -turn2.jsonl,
 Off means absent. Each arm gets its own Pi agent directory (PI_CODING_AGENT_DIR) whose shellPath is a wrapper, so the
 model's own key stays with Pi and never reaches the tools: an arm with no NVIDIA models runs its tools with every
 NVIDIA key removed and outbound network blocked (sandbox-exec on macOS, unshare -n on Linux; without either the arm
-refuses to run); the retrieval arm's tools get NVIDIA_INFERENCE_* and the network. Runs are interleaved across arms in
+refuses to run); the retrieval arm's tools get NVIDIA_API_KEY (and NVIDIA_INFERENCE_* when set) and the network. Runs are interleaved across arms in
 a fixed random order so time of day and provider rate limits fall on both arms alike.
 """
 import argparse
@@ -30,12 +35,11 @@ EXAMPLE = ROOT / 'examples/supply-chain-analytics-stack'
 KIT = ROOT / 'evals/supply-chain-analytics-stack'
 sys.path.insert(0, str(EXAMPLE / 'utilities'))
 import prepare_run  # noqa: E402  the example's run setup: RUNTIMES.md trimming, data clone, skills, turn 2
-PROVIDER, MODEL = 'nv-inference-hub', 'azure/anthropic/claude-opus-5-5'
+PI_DIR = Path(os.environ.get('PI_CODING_AGENT_DIR', Path.home() / '.pi/agent'))  # the user's own Pi configuration
 TURN1 = 'Read PROMPT-enterprise.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'
 TURN2 = 'Read PROMPT-checkpoints.md and complete the task.'
 NVIDIA_KEYS = ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT', 'NV_DEV_KEY', 'KUMO_RFM_API_KEY',
                'KUMO_RELATIONAL_NIM_API_KEY', 'GSF_API_TOKEN', 'AUTO_ONTOLOGY_API_TOKEN', 'AUTO_ONTOLOGY_API_URL')
-HARNESS_KEY = 'NV_INFERENCE_HUB_API_KEY'  # the model key Pi reads (models.json names it); tools never get it
 # arm -> (prepare_run.py switches off, tool network, tool variables passed)
 ARMS = {'python-only': (('gpu', 'parse', 'retrieval', 'kumo', 'ontology'), False, ()),
         'embed,rerank': (('gpu', 'parse', 'kumo', 'ontology'), True,
@@ -47,11 +51,24 @@ def runtimes_for(arm):
     return prepare_run.trim_runtimes((EXAMPLE / 'RUNTIMES.md').read_text(), ARMS[arm][0])
 
 
-def tool_shell(work, arm):
-    """The arm's tool shell: drops the harness key (and NVIDIA keys when they are off), the network when it is off, and
+def agent_model(provider=None, model=None, key=None):
+    """{'provider', 'model', 'key'} for Pi: the arguments, else Pi's settings.json and the provider's $NAME in models.json."""
+    settings = json.loads((PI_DIR / 'settings.json').read_text()) if (PI_DIR / 'settings.json').exists() else {}
+    provider, model = provider or settings.get('defaultProvider'), model or settings.get('defaultModel')
+    if not (provider and model):
+        sys.exit(f'no Pi provider and model: pass --provider and --model, or set defaultProvider and defaultModel in {PI_DIR}/settings.json')
+    if not key:
+        providers = json.loads((PI_DIR / 'models.json').read_text()).get('providers', {}) if (PI_DIR / 'models.json').exists() else {}
+        named = str((providers.get(provider) or {}).get('apiKey', ''))
+        key = named.strip('${}') if named.startswith('$') else None
+    return {'provider': provider, 'model': model, 'key': key}
+
+
+def tool_shell(work, arm, agent):
+    """The arm's tool shell: drops the model's key (and NVIDIA keys when they are off), the network when it is off, and
     (macOS) reading the study's data and truth or the repository's evals/, so no run can see an answer."""
     _, network, passed = ARMS[arm]
-    drop = [HARNESS_KEY] + [k for k in NVIDIA_KEYS if k not in passed]
+    drop = ([agent['key']] if agent['key'] else []) + [k for k in NVIDIA_KEYS if k not in passed]
     unset = ' '.join(f'-u {k}' for k in drop)
     hidden = [str((work / 'data').resolve()), str((ROOT / 'evals').resolve())]
     if shutil.which('sandbox-exec'):
@@ -71,10 +88,9 @@ def tool_shell(work, arm):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f'#!/bin/bash\n# Tool shell for arm {arm}.\n{body}\n')
     path.chmod(0o755)
-    models = Path(os.environ.get('PI_CODING_AGENT_DIR', Path.home() / '.pi/agent')) / 'models.json'
-    if models.exists():  # the harness's provider definitions (keys are environment names there, not values)
-        shutil.copy(models, path.parent / 'models.json')
-    (path.parent / 'settings.json').write_text(json.dumps({'defaultProvider': PROVIDER, 'defaultModel': MODEL,
+    if (PI_DIR / 'models.json').exists():  # the harness's provider definitions (keys are environment names there, not values)
+        shutil.copy(PI_DIR / 'models.json', path.parent / 'models.json')
+    (path.parent / 'settings.json').write_text(json.dumps({'defaultProvider': agent['provider'], 'defaultModel': agent['model'],
                                                            'shellPath': str(path)}, indent=1) + '\n')
     return path.parent
 
@@ -100,8 +116,8 @@ def prepare(work, out, arm, rep):
     return run
 
 
-def pi(run, agent_dir, env, prompt, trace, cont, timeout):
-    cmd = ['pi'] + (['--continue'] if cont else []) + ['--provider', PROVIDER, '--model', MODEL,
+def pi(run, agent_dir, env, prompt, trace, cont, timeout, agent):
+    cmd = ['pi'] + (['--continue'] if cont else []) + ['--provider', agent['provider'], '--model', agent['model'],
                                                        '--tools', 'read,bash,write,edit', '--mode', 'json', prompt]
     with open(trace, 'w') as f:
         try:
@@ -112,17 +128,17 @@ def pi(run, agent_dir, env, prompt, trace, cont, timeout):
             return 'timeout'
 
 
-def execute(job, timeout):
+def execute(job, timeout, agent):
     run, out, arm, agent_dir, env = job
     meta_path = run.with_name(run.name + '.meta.json')
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     if meta.get('turn2_exit') == 0:
         return run.name, 'done before'
-    meta.update({'arm': arm, 'seed': out.name, 'provider': PROVIDER, 'model': MODEL,
+    meta.update({'arm': arm, 'seed': out.name, 'provider': agent['provider'], 'model': agent['model'],
                  'pi': subprocess.run(['pi', '--version'], capture_output=True, text=True).stdout.strip(),
                  'tool_network': ARMS[arm][1], 'started': time.strftime('%Y-%m-%dT%H:%M:%S%z')})
     t = time.time()
-    meta['turn1_exit'] = pi(run, agent_dir, env, TURN1, run.with_name(run.name + '-turn1.jsonl'), False, timeout)
+    meta['turn1_exit'] = pi(run, agent_dir, env, TURN1, run.with_name(run.name + '-turn1.jsonl'), False, timeout, agent)
     meta['turn1_s'] = round(time.time() - t, 1)
     if meta['turn1_exit'] != 0:  # a provider or harness failure: reported apart from accuracy, no checkpoint turn
         meta['turn2_exit'], meta['turn2_s'] = 'skipped', 0
@@ -130,7 +146,7 @@ def execute(job, timeout):
         return run.name, f"turn1 {meta['turn1_exit']} ({meta['turn1_s']} s); turn 2 skipped"
     prepare_run.checkpoints(run, out)  # answers frozen, checkpoints.json and its prompt added
     t = time.time()
-    meta['turn2_exit'] = pi(run, agent_dir, env, TURN2, run.with_name(run.name + '-turn2.jsonl'), True, timeout)
+    meta['turn2_exit'] = pi(run, agent_dir, env, TURN2, run.with_name(run.name + '-turn2.jsonl'), True, timeout, agent)
     meta['turn2_s'] = round(time.time() - t, 1)
     meta['finished'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
     meta_path.write_text(json.dumps(meta, indent=1) + '\n')
@@ -165,6 +181,9 @@ def main():
     ap.add_argument('--env-file', type=Path, help='KEY=VALUE lines for the arms that pass NVIDIA variables')
     ap.add_argument('--prepare-only', action='store_true')
     ap.add_argument('--score-only', action='store_true')
+    ap.add_argument('--provider', help="Pi provider for the agent (default: Pi's settings.json)")
+    ap.add_argument('--model', help="model for the agent (default: Pi's settings.json)")
+    ap.add_argument('--model-key', help="environment variable with the model's key, kept from the tools (default: from Pi's models.json)")
     a = ap.parse_args()
     spec = {**json.loads(a.spec.read_text()), '_path': str(a.spec.resolve())}
     arms = a.arms or list(spec['arms'])
@@ -182,12 +201,16 @@ def main():
             if '=' in line and not line.lstrip().startswith('#'):
                 k, v = line.split('=', 1)
                 extra[k.strip()] = v.strip().strip('"').strip("'")
+    agent = agent_model(a.provider, a.model, a.model_key)
+    if not agent['key']:
+        print(f"no --model-key and none in Pi's models.json for {agent['provider']}: make sure the model key is not "
+              'readable by the tools', file=sys.stderr)
     base_env = {k: v for k, v in os.environ.items() if k not in NVIDIA_KEYS}
     with ThreadPoolExecutor(max_workers=min(len(seeds), 3)) as pool:
         outs = dict(zip(seeds, pool.map(lambda s: generate(spec, work, s), seeds)))
     jobs = []
     for arm in arms:
-        agent_dir = tool_shell(work, arm)
+        agent_dir = tool_shell(work, arm, agent)
         env = {**base_env, **{k: extra[k] for k in ARMS[arm][2] if k in extra}}
         if ARMS[arm][2] and not any(k in env for k in ARMS[arm][2]):
             sys.exit(f'{arm}: needs one of {list(ARMS[arm][2])} (use --env-file)')
@@ -200,7 +223,7 @@ def main():
     if a.prepare_only:
         return
     with ThreadPoolExecutor(max_workers=a.concurrency) as pool:
-        for name, status in pool.map(lambda j: execute(j, a.timeout), jobs):
+        for name, status in pool.map(lambda j: execute(j, a.timeout, agent), jobs):
             print(time.strftime('%H:%M:%S'), name, status, flush=True)
     score(spec, work, seeds)
 

@@ -10,7 +10,7 @@ Common options: --config FILE (default: $FULLSTACK_CONFIG, else ../sc-work/fulls
 --dry-run (print the commands, run nothing), --force (redo steps the state file marks done), --json.
 
 Manual steps, checked and never done by the script: keys in the example's .env (NVIDIA_API_KEY from build.nvidia.com
-for embed, rerank, parse and Kumo; NVIDIA_INFERENCE_ENDPOINT and its key for the judge), the harness's own login, the
+for embed, rerank, parse, Kumo and the judge), the harness's own login, the
 Brev login and `brev create` of the GPU machine (it spends money; `brev stop` when done), Docker for Auto Ontology, and
 the Auto Ontology deployment itself (the nvidia-ontology-setup skill is its installer; this script connects to it, waits
 for ingestion and loads the definitions). Every step is idempotent: state lives in WORKSPACE/fullstack-state.json. The
@@ -36,7 +36,8 @@ KIT = ROOT / 'evals/supply-chain-analytics-stack'
 TEMPLATE = HERE / 'fullstack.toml.example'
 PYTHON = 'python3.12'
 KUMO_CLIENT = 'kumo-relational-client[relational]==1.0.2'
-BUILD_MODELS = 'https://integrate.api.nvidia.com/v1/models'
+BUILD = 'https://integrate.api.nvidia.com/v1'
+JUDGE_ONLY = ('NVIDIA_INFERENCE_ENDPOINT', 'NVIDIA_INFERENCE_API_KEY')  # an optional endpoint for the judge; never the agent's
 sys.path.insert(0, str(EXAMPLE / 'utilities'))
 import prepare_run  # noqa: E402  the switch names, their variables and the shared-key rule, so they cannot drift
 # switch -> the .env variables that must be set for the runtime to count as available
@@ -219,7 +220,7 @@ def cmd_init(a, r):
         env_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(EXAMPLE / '.env.example', env_path)
         r.say('ok', 'env', f'created {env_path} from .env.example; fill in the keys')
-    manual = ['NVIDIA_API_KEY (build.nvidia.com) and NVIDIA_INFERENCE_ENDPOINT/NVIDIA_INFERENCE_API_KEY (judge) in the example .env',
+    manual = ['NVIDIA_API_KEY (a build.nvidia.com key) in the example .env: embed, rerank, parse, Kumo and the judge',
               'log in to the harness (pi, claude or codex) once',
               'GPU: brev login; brev create <name> --gpu <type>; brev refresh; set gpu.host; `fullstack.py setup gpu`',
               'Auto Ontology: deploy it with the nvidia-ontology-setup skill; set AUTO_ONTOLOGY_API_URL and _TOKEN in .env']
@@ -239,30 +240,37 @@ def rel(path, base):
 
 # ----- check
 
+def judge_endpoint(env):
+    """(base URL, key, name) the judge uses, by utilities/models.py's rule: NVIDIA_INFERENCE_* when both are set, else
+    build.nvidia.com with NVIDIA_API_KEY."""
+    if env.get('NVIDIA_INFERENCE_ENDPOINT') and env.get('NVIDIA_INFERENCE_API_KEY'):
+        return env['NVIDIA_INFERENCE_ENDPOINT'], env['NVIDIA_INFERENCE_API_KEY'], 'NVIDIA_INFERENCE_ENDPOINT'
+    return BUILD, env.get('NVIDIA_API_KEY', ''), 'build.nvidia.com'
+
+
 def check_keys(cfg, env, r):
-    names = [k for k in ('NVIDIA_API_KEY', 'NVIDIA_INFERENCE_ENDPOINT', 'NVIDIA_INFERENCE_API_KEY') if env.get(k)]
-    missing = [k for k in ('NVIDIA_API_KEY',) if k not in names]
-    if missing:
-        raise Step(f'{", ".join(missing)} not set in {cfg["paths"]["env_file"]} (build.nvidia.com key for embed, rerank, parse and Kumo)')
+    """The build.nvidia.com key works (one one-word embed request: the model list there answers without a key), and the
+    judge, when set, is listed by the endpoint evaluate_run.py will call."""
+    if not env.get('NVIDIA_API_KEY'):
+        raise Step(f'NVIDIA_API_KEY not set in {cfg["paths"]["env_file"]} (a build.nvidia.com key: embed, rerank, parse, Kumo and the judge)')
     if r.dry_run:
-        return f'set: {", ".join(names)}'
-    status, text = http(BUILD_MODELS, {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']})
+        return 'NVIDIA_API_KEY set'
+    embed = json.loads((EXAMPLE / 'models.json').read_text())['embed']
+    status, _ = http(embed['endpoint'], {'Authorization': 'Bearer ' + env['NVIDIA_API_KEY']}, method='POST',
+                     body={'model': embed['model'], 'input': ['ping'], 'input_type': 'query'})
     if status != 200:
-        raise Step(f'GET {BUILD_MODELS} returned {status}: the key is rejected or the endpoint unreachable')
-    ids = {m.get('id') for m in json.loads(text).get('data', [])}
-    models = json.loads((EXAMPLE / 'models.json').read_text())
-    wanted = {k: models[k]['model'] for k in ('embed', 'parse') if isinstance(models.get(k), dict)}
-    absent = [f'{k} {v}' for k, v in wanted.items() if v not in ids]
-    if absent:
-        raise Step(f'models.json IDs not listed by the endpoint: {", ".join(absent)}')
+        raise Step(f'a one-word embed request to {embed["endpoint"]} returned {status}: '
+                   + ('the key is rejected' if status in (401, 403) else 'check the key, the network and models.json'))
+    detail = f'NVIDIA_API_KEY accepted ({embed["model"]})'
     judge = cfg['runs']['judge']
     if judge:
-        if not (env.get('NVIDIA_INFERENCE_ENDPOINT') and env.get('NVIDIA_INFERENCE_API_KEY')):
-            raise Step('runs.judge is set but NVIDIA_INFERENCE_ENDPOINT or NVIDIA_INFERENCE_API_KEY is not')
-        status, text = http(env['NVIDIA_INFERENCE_ENDPOINT'].rstrip('/') + '/models', {'Authorization': 'Bearer ' + env['NVIDIA_INFERENCE_API_KEY']})
-        if status != 200 or judge not in {m.get('id') for m in json.loads(text).get('data', [])}:
-            raise Step(f'judge {judge} is not listed by NVIDIA_INFERENCE_ENDPOINT (status {status})')
-    return f'set: {", ".join(names)}; {", ".join(wanted.values())} listed' + (f'; judge {judge} listed' if judge else '')
+        base, key, name = judge_endpoint(env)
+        status, text = http(base.rstrip('/') + '/models', {'Authorization': 'Bearer ' + key})
+        ids = {m.get('id') for m in json.loads(text).get('data', [])} if status == 200 else set()
+        if judge not in ids:
+            raise Step(f'judge {judge} is not listed by {name} (status {status}); set runs.judge to one it lists')
+        detail += f'; judge {judge} listed by {name}'
+    return detail
 
 
 def check_harness(cfg, env, r):
@@ -437,9 +445,10 @@ def cmd_setup(a, r, cfg):
 # ----- runs
 
 def agent_turn(r, cfg, run, prompt, cont, switches_off, env):
-    """One run_agent.py turn in RUN with the switched-off runtimes' variables removed from the environment."""
+    """One run_agent.py turn in RUN with the switched-off runtimes' variables, and the judge's, removed from the environment."""
     harness = cfg['harness']
-    cmd = env_u(switches_off) + [PYTHON, str(EXAMPLE / 'utilities/run_agent.py'), str(run), prompt, '--harness', harness['name'], '--no-spinner']
+    unset = (env_u(switches_off) or ['env']) + [a for v in JUDGE_ONLY for a in ('-u', v)]
+    cmd = unset + [PYTHON, str(ROOT / 'evals/shared/run_agent.py'), str(run), prompt, '--harness', harness['name'], '--no-spinner']
     cmd += ['--continue'] if cont else []
     cmd += ['--model', harness['model']] if harness['model'] else []
     code = run_with_time_limit(r, cmd, env, cfg['runs']['turn_timeout_s'])

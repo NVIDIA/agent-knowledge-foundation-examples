@@ -24,4 +24,4 @@ preset = "medium"               # generate_data.py preset for enterprise runs an
 seeds = [7, 11, 23]
 repeats = 3
 turn_timeout_s = 5400           # per agent turn
-judge = ""                      # judge model for evaluate_run.py on simple runs; "" runs the checks without a judge
+judge = "nvidia/nemotron-3-ultra-550b-a55b"  # judge for evaluate_run.py on simple runs (build.nvidia.com); "" runs the checks only

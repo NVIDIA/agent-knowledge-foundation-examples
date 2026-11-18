@@ -520,14 +520,24 @@ def test_study_runner_arms_switch_runtimes_keys_and_network(tmp_path):
     assert detected(rs.runtimes_for('python-only')) == []
     assert detected(rs.runtimes_for('embed,rerank')) == ['embed', 'rerank']
     assert '**Skills:**' in rs.runtimes_for('python-only') and '**Python (always):**' in rs.runtimes_for('embed,rerank')
-    off = (rs.tool_shell(tmp_path, 'python-only') / 'tool-shell').read_text()
-    on = (rs.tool_shell(tmp_path, 'embed,rerank') / 'tool-shell').read_text()
-    assert '-u NV_INFERENCE_HUB_API_KEY' in off and '-u NV_INFERENCE_HUB_API_KEY' in on  # the harness key never reaches tools
+    agent = {'provider': 'any-provider', 'model': 'any-model', 'key': 'MY_MODEL_KEY'}
+    off = (rs.tool_shell(tmp_path, 'python-only', agent) / 'tool-shell').read_text()
+    on = (rs.tool_shell(tmp_path, 'embed,rerank', agent) / 'tool-shell').read_text()
+    assert '-u MY_MODEL_KEY' in off and '-u MY_MODEL_KEY' in on  # the model's key never reaches tools
     assert '-u NVIDIA_INFERENCE_API_KEY' in off and '-u NVIDIA_INFERENCE_API_KEY' not in on
     assert ('deny network-outbound' in off or 'unshare' in off) and 'deny network-outbound' not in on and 'unshare' not in on
     if 'sandbox-exec' in on:  # macOS: no arm may read the study's data and truth or the repository's evals/
         assert all(f'(deny file-read* (subpath "{(ROOT / "evals").resolve()}"))' in shell for shell in (off, on))
-    assert set(json.loads(tmp_path.joinpath('.pi-python-only/settings.json').read_text())) >= {'shellPath'}
+    settings = json.loads(tmp_path.joinpath('.pi-python-only/settings.json').read_text())
+    assert settings['defaultProvider'] == 'any-provider' and settings['defaultModel'] == 'any-model' and 'shellPath' in settings
+    pi_dir = tmp_path / 'pi'  # defaults come from the user's own Pi configuration
+    pi_dir.mkdir()
+    (pi_dir / 'settings.json').write_text(json.dumps({'defaultProvider': 'hub', 'defaultModel': 'm1'}))
+    (pi_dir / 'models.json').write_text(json.dumps({'providers': {'hub': {'apiKey': '$HUB_KEY'}}}))
+    rs.PI_DIR = pi_dir
+    assert rs.agent_model() == {'provider': 'hub', 'model': 'm1', 'key': 'HUB_KEY'}
+    assert rs.agent_model('other', 'm2', 'K') == {'provider': 'other', 'model': 'm2', 'key': 'K'}
+    assert rs.agent_model('other', 'm2')['key'] is None  # a provider models.json does not define: --model-key names it
     for name in json.loads((ROOT / 'evals/studies/supply-chain-retrieval.json').read_text())['arms']:
         assert name in rs.ARMS
 
