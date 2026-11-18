@@ -19,11 +19,11 @@ the environment; never print or write them.
   cuOpt on the saved LP/MILP arrays. Report CPU and GPU timings per stage.
 - **NVIDIA models** (`$NVIDIA_API_KEY`, a build.nvidia.com key; model IDs and endpoints in `models.json`). Call
   them directly over HTTP with `Authorization: Bearer $NVIDIA_API_KEY`:
-  - Parse (for document images, e.g. `data/docs/scans/`): `POST https://integrate.api.nvidia.com/v1/chat/completions`
-    with model `nvidia/nemotron-parse`, one user message holding the page as
-    `{"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}`, and
-    `"tools": [{"type": "function", "function": {"name": "markdown_bbox"}}]`; the text comes back in the tool call's
-    arguments (JSON: a list of pages, each a list of elements with `bbox`, `type` and `text`).
+  - Parse (for document images, e.g. `data/docs/scans/`), model `nvidia/nemotron-3.5-parse`:
+    `POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-parse/parse` as `multipart/form-data` with one
+    page image (PNG or JPEG, up to 1664 x 2048) in the `document` part and `Accept: application/json`; the text comes
+    back in `content`, each element between its normalized corners (`<x_..><y_..>`) and followed by its class
+    (`<class_Text>`, `<class_Table>`, ...).
   - Embed: `POST https://integrate.api.nvidia.com/v1/embeddings` with
     `{"model": "nvidia/nemotron-3.5-embed-1b", "input": [str], "input_type": "query" | "passage"}`.
   - Rerank: `POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking` with

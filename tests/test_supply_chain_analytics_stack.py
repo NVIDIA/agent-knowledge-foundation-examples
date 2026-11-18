@@ -24,7 +24,7 @@ def python(source, *args):
 
 def test_example_stays_lightweight_and_independent_of_the_kit():
     files = {p.relative_to(EXAMPLE).as_posix() for p in EXAMPLE.rglob('*')
-             if p.is_file() and not {'runs', '.venv'} & set(p.parts) and p.name != '.env'}
+             if p.is_file() and not {'runs', '.venv', '__pycache__'} & set(p.parts) and p.name != '.env'}
     assert files == {'README.md', 'PROMPT.md', 'RUNTIMES.md', 'scenario.json', 'scale_scenario.py', 'models.json',
                      '.env.example', '.gitignore', 'generate_data.py', 'PROMPT-enterprise.md', 'PROMPT-checkpoints.md', 'timed.py',
                      'utilities/prepare_run.py'}
@@ -53,6 +53,20 @@ def test_runtimes_template_survives_deleting_optional_lines():
     models = next(b for b in bullets if b.startswith('**NVIDIA models**'))
     assert all(f'- {m}' in models for m in ('Parse', 'Embed', 'Rerank')) and 'NVIDIA_API_KEY' in models
     assert 'RETRIEVER_PYTHON' not in text and 'skills/loaded-skills' not in text
+
+
+RETIRED_MODELS = {'nvidia/nemotron-parse': 'end of life on build.nvidia.com on 2026-11-16 (HTTP 410)'}
+
+
+def test_runtimes_and_models_json_name_the_same_live_models():
+    text = (EXAMPLE / 'RUNTIMES.md').read_text()
+    models = json.loads((EXAMPLE / 'models.json').read_text())
+    nvidia = next(b for b in text.split('\n- ') if b.startswith('**NVIDIA models**'))
+    for kind in ('embed', 'rerank', 'parse'):  # what the agent is told to call is what models.json records
+        assert models[kind]['model'] in nvidia and models[kind]['endpoint'] in nvidia, kind
+    assert models['kumo']['model'] in text
+    for retired, why in RETIRED_MODELS.items():
+        assert f'"{retired}"' not in json.dumps(models) and f'`{retired}`' not in text, f'{retired}: {why}'
 
 
 def test_recorded_runs_rescore_offline(tmp_path):
@@ -442,7 +456,7 @@ print(json.dumps({'error':error,'message':message}))
 ''', fault)
     assert result['error'] == 'ValueError'
     if fault in ('truncated_judge', 'empty_content'):  # the error names the finish reason, the usage and the budget
-        assert 'finish_reason=' in result['message'] and 'completion_tokens' in result['message'] and 'max_tokens=8192' in result['message']
+        assert 'finish_reason=' in result['message'] and 'completion_tokens' in result['message'] and 'max_tokens=16384' in result['message']
 
 
 @pytest.mark.parametrize('utility', ['models.py', 'evaluate.py'])

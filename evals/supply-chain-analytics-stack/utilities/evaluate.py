@@ -15,7 +15,7 @@ services. Do not invent model accuracy, optimality, publication, approval or exe
 """
 # Reasoning judges (e.g. nemotron-3.5-super-vl) count their reasoning against this budget; one verdict
 # on the demo episode used about 11,400 reasoning tokens, so 2,048 returned finish_reason "length" and no content.
-MAX_TOKENS = 8192
+MAX_TOKENS = 16384
 
 
 def evaluate(episode, source, rubric, checks, model):

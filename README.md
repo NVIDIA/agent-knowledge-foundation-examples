@@ -1,8 +1,21 @@
 # Agent Knowledge Foundation examples
 
-Business decisions an agent works through with the Agent Knowledge Foundation: Auto Ontology, Kumo, Nemotron
-retrieval and the CUDA-X libraries (cuDF, cuML, cuGraph, cuOpt). Each example is a prompt and data for the agent
-harness you already use, plus an eval kit that scores the run.
+NVIDIA Agent Knowledge Foundation is a set of open models and accelerated CUDA-X libraries that help enterprise AI
+agents turn company data into knowledge. With it, agents can retrieve relevant context, give answers grounded in
+company data, analyze and predict outcomes, and optimize actions. The components are modular: teams can adopt any one
+on its own or combine them, and none requires replacing an existing data platform, ontology, vector database, or agent
+framework.
+
+This repository holds business decisions an agent works through with those components. Each example is a prompt and
+data for the agent harness you already use, plus an eval kit that scores the run. Its goals:
+
+- **Show how to use the Agent Knowledge Foundation components** in actual business analysis and decision-making
+  workflows.
+- **Show each component's value with real run evidence.** Measure accuracy, efficiency, and performance for Auto
+  Ontology, Nemotron Parse, Embed, and Rerank, Kumo models, and CUDA-X (cuDF, cuML, cuGraph, cuOpt). Use each
+  component only where it naturally helps answer the business question, without forcing it into an example.
+- **Runnable by an external developer** with one build.nvidia.com key in any coding harness.
+- **Lightweight,** with few files and little code per example and the eval tooling kept separate.
 
 | Example | Business decision | What the agent answers | NVIDIA tools | Eval kit |
 | --- | --- | --- | --- | --- |
