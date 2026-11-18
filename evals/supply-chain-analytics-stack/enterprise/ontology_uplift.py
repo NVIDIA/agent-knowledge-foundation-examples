@@ -7,14 +7,17 @@ Arms (same model, same single-query prompt for the first two; only the knowledge
                       (no pre-written analyses: those would be the gold queries)
 An answer must be exactly one scalar; anything else is 'malformed'. Provider failures are 'health'.
 Run inside the Auto-Ontology environment (for the auto_ontology arm, catalog name 'warehouse').
+AUTO_ONTOLOGY_TIMEOUT_S (default 600) bounds each auto_ontology call; a question past it is a 'health: timeout' row.
 """
-import json, os, re, sqlite3, sys, time
+import json, os, re, signal, sqlite3, sys, time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 BASE, OUT, REPEATS = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
 ARMS = sys.argv[4].split(',') if len(sys.argv) > 4 else ['schema_profile', 'schema_definitions', 'auto_ontology']
 MODEL = os.environ['REASONING_MODEL']  # the model Auto-Ontology uses internally
+TIMEOUT_S = int(os.environ.get('AUTO_ONTOLOGY_TIMEOUT_S', '600'))  # per-question limit on the auto_ontology arm
+TIMED_OUT = object()
 DB = BASE / 'data/warehouse.sqlite'
 qs = [q for q in json.loads((BASE / 'truth/truth.json').read_text())['questions'] if q['kind'] == 'ontology']
 con0 = sqlite3.connect(DB)
@@ -26,6 +29,27 @@ PROFILE = '\n'.join(
 meta = json.loads((BASE / 'ontology/metadata.json').read_text())
 DEFINITIONS = '\n'.join([f'{t}: {m["description"]}' for t, m in meta.items()] +
                         [f'{t}.{c["name"]}: {c["description"]}' for t, m in meta.items() for c in m['columns']])
+
+
+def with_time_limit(fn, seconds):
+    """fn() on this thread with an alarm: its value, or TIMED_OUT when `seconds` pass first. The alarm raises inside the
+    agent's stream (which has no cancel of its own), so the call ends instead of running on in the background. Main
+    thread only, which is where these scripts run."""
+    class Alarm(BaseException):  # not Exception: the agent's own handlers must not swallow it
+        pass
+
+    def ring(signum, frame):
+        raise Alarm
+
+    previous = signal.signal(signal.SIGALRM, ring)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        return fn()
+    except Alarm:
+        return TIMED_OUT
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def run(sql):
@@ -68,17 +92,24 @@ if 'auto_ontology' in ARMS:
     dr, sr = get_data_objects_retriever(), get_semantic_objects_retriever()
 
 
-def auto_ontology(q):
+def auto_ontology_sql(q):
     sql = ''
+    for ev in stream_agent_response(TextToSQLPayload(question=q['question'], calculation_only=True, connectors=[conn], path_state={},
+                                                     custom_prompts='', acronyms=[], data_retriever=dr, semantic_retriever=sr)):
+        if ev.get('type') == 'sql' and ev.get('sql'):
+            sql = sql or ev['sql']
+        if ev.get('type') == 'result':
+            sql = (ev.get('answer') or {}).get('sql_code') or sql
+    return sql
+
+
+def auto_ontology(q):
     try:
-        for ev in stream_agent_response(TextToSQLPayload(question=q['question'], calculation_only=True, connectors=[conn], path_state={},
-                                                         custom_prompts='', acronyms=[], data_retriever=dr, semantic_retriever=sr)):
-            if ev.get('type') == 'sql' and ev.get('sql'):
-                sql = sql or ev['sql']
-            if ev.get('type') == 'result':
-                sql = (ev.get('answer') or {}).get('sql_code') or sql
+        sql = with_time_limit(lambda: auto_ontology_sql(q), TIMEOUT_S)
     except Exception as e:
         return '', f'health: {type(e).__name__}'
+    if sql is TIMED_OUT:
+        return '', f'health: timeout >{TIMEOUT_S} s'
     return sql, 'ok' if sql else 'health: no SQL returned'
 
 

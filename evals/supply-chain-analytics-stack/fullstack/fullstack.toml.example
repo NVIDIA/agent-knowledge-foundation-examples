@@ -1,0 +1,27 @@
+# Settings for fullstack.py. `fullstack.py init` copies this next to your workspace, outside the repository, and fills
+# in the paths it can detect. Relative paths resolve against this file. No secrets here: keys stay in the example's .env.
+
+[paths]
+workspace = "."                                   # generated data, runs, results and fullstack-state.json
+env_file = "../agent-knowledge-foundation-examples/examples/supply-chain-analytics-stack/.env"
+
+[harness]
+name = "pi"        # pi, claude or codex: what run_agent.py starts (a wrapper of that name on PATH works too)
+model = ""         # model for the harness; "" means its own default
+
+[gpu]
+host = ""   # SSH name of the GPU machine (brev refresh writes it to ~/.ssh/config); "" means none: GPU checks and runs are skipped
+venv = "~/rapids"     # RAPIDS environment on that machine
+rapids = "26.10"      # RAPIDS and cuOpt release to install; 26.2 is the one the repository's cuOpt code was tested on
+cuda = ""             # "12" or "13"; "" picks from the driver version
+
+[auto_ontology]
+ingest_wait_s = 1800  # how long the run commands wait for a seed's warehouse to be ingested before loading the definitions
+timeout_s = 600       # per question in ontology/compare.py and enterprise/ontology_uplift.py (AUTO_ONTOLOGY_TIMEOUT_S), passed through
+
+[runs]
+preset = "medium"               # generate_data.py preset for enterprise runs and studies; benchmark always uses large
+seeds = [7, 11, 23]
+repeats = 3
+turn_timeout_s = 5400           # per agent turn
+judge = "nvidia/nemotron-3-ultra-550b-a55b"  # judge for evaluate_run.py on simple runs (build.nvidia.com); "" runs the checks only

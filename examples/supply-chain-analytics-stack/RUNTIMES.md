@@ -34,7 +34,7 @@ the environment; never print or write them.
   the route adapter the client needs.
 - **Auto Ontology (optional):** a deployment at `$AUTO_ONTOLOGY_API_URL` (token in `$AUTO_ONTOLOGY_API_TOKEN`) that
   has ingested `data/warehouse.sqlite` as database `warehouse`. Ask it as the `nvidia-ontology-query` skill describes
-  (MCP, or the REST gateway); a question takes tens of seconds to minutes. Check its SQL and rows before relying on an
-  answer.
+  (MCP, or the REST gateway); a question takes tens of seconds to minutes. If one has not answered after 10 minutes,
+  stop waiting on it and record it as unanswered. Check its SQL and rows before relying on an answer.
 - **Skills:** in `.agents/skills/`, where your harness finds them: cuDF, cuML, cuOpt and Auto Ontology skills from
   those libraries' repositories, and `kumo-prediction` and `cugraph-graph-analysis` from this example's repository.
