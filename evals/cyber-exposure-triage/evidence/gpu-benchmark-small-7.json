@@ -1,0 +1,313 @@
+{
+ "out": "runs/cy-7-small",
+ "preset": "small",
+ "seed": 7,
+ "as_of": "2026-11-16T00:00:00Z",
+ "days": 30,
+ "repeats": 5,
+ "scanner_ips": [
+  "10.7.0.1",
+  "10.7.0.2"
+ ],
+ "indicators": 11,
+ "note": "CPU control (pandas, NetworkX) and cudf.pandas/nx-cugraph on the same host",
+ "engines": {
+  "pandas": {
+   "host": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpus": 8
+   },
+   "backend": [
+    "pandas 2.3.3, CPU control for cuDF",
+    "networkx 3.7, CPU control for nx-cugraph"
+   ],
+   "versions": {
+    "pandas": "2.3.3",
+    "networkx": "3.7",
+    "numpy": "2.4.6"
+   },
+   "device": "CPU x86_64 (8 cores)",
+   "mechanism": "in-process pandas and NetworkX",
+   "string_dtype": "category",
+   "events_unattributed": 69
+  },
+  "gpu": {
+   "host": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpus": 8
+   },
+   "backend": [
+    "cudf.pandas 26.06.00",
+    "nx-cugraph 26.6.0"
+   ],
+   "versions": {
+    "cudf": "26.06.00",
+    "nx_cugraph": "26.6.0",
+    "pandas": "2.3.3",
+    "networkx": "3.7"
+   },
+   "device": "NVIDIA L40S",
+   "driver": "565.57.01",
+   "gpu_memory": "46068 MiB",
+   "cudf_pandas_loaded": true,
+   "nx_cugraph_autoconfig": "True",
+   "nx_backend_priority": "BackendPriorities(algos=['cugraph'], generators=['cugraph'], classes=['cugraph'])",
+   "mechanism": "subprocess of this script; cudf.pandas.install() before pandas is imported (the in-process form of python -m cudf.pandas) with NX_CUGRAPH_AUTOCONFIG=True; nvrtc preloaded through cuda.pathfinder",
+   "string_dtype": "object",
+   "events_unattributed": 69
+  }
+ },
+ "stages": {
+  "read": {
+   "cpu_s": [
+    0.101,
+    0.1087,
+    0.1048,
+    0.1053,
+    0.1052
+   ],
+   "gpu_s": [
+    0.4464,
+    0.4465,
+    0.4334,
+    0.452,
+    0.4496
+   ],
+   "median_cpu_s": 0.1052,
+   "median_gpu_s": 0.4465,
+   "speedup": 0.24
+  },
+  "attribute": {
+   "cpu_s": [
+    0.7829,
+    0.7747,
+    0.7975,
+    0.787,
+    0.8039
+   ],
+   "gpu_s": [
+    1.008,
+    1.0628,
+    0.9972,
+    1.0136,
+    1.0378
+   ],
+   "median_cpu_s": 0.787,
+   "median_gpu_s": 1.0136,
+   "speedup": 0.78
+  },
+  "match": {
+   "cpu_s": [
+    0.0471,
+    0.0468,
+    0.0468,
+    0.0467,
+    0.0469
+   ],
+   "gpu_s": [
+    0.2014,
+    0.1969,
+    0.2018,
+    0.2029,
+    0.2048
+   ],
+   "median_cpu_s": 0.0468,
+   "median_gpu_s": 0.2018,
+   "speedup": 0.23
+  },
+  "aggregate": {
+   "cpu_s": [
+    0.1827,
+    0.1836,
+    0.1841,
+    0.1822,
+    0.1839
+   ],
+   "gpu_s": [
+    1.8722,
+    1.8182,
+    1.8407,
+    1.8849,
+    1.8568
+   ],
+   "median_cpu_s": 0.1836,
+   "median_gpu_s": 1.8568,
+   "speedup": 0.1
+  },
+  "graph": {
+   "cpu_s": [
+    0.0226,
+    0.0228,
+    0.0232,
+    0.0228,
+    0.023
+   ],
+   "gpu_s": [
+    0.3112,
+    0.3145,
+    0.3299,
+    0.2966,
+    0.3148
+   ],
+   "median_cpu_s": 0.0228,
+   "median_gpu_s": 0.3145,
+   "speedup": 0.07
+  },
+  "pipeline": {
+   "cpu_s": [
+    1.1363,
+    1.1366,
+    1.1564,
+    1.144,
+    1.1629
+   ],
+   "gpu_s": [
+    3.8392,
+    3.8389,
+    3.803,
+    3.85,
+    3.8638
+   ],
+   "median_cpu_s": 1.144,
+   "median_gpu_s": 3.8392,
+   "speedup": 0.3
+  }
+ },
+ "parity": {
+  "equal": true,
+  "checks": {
+   "exploit_attempt_assets": true,
+   "hvas_reachable": true,
+   "chokepoint": true,
+   "betweenness_within_1e-06": true,
+   "aggregates": true
+  },
+  "betweenness_max_abs_diff": 1.2417634351336027e-09
+ },
+ "results": {
+  "exploit_attempt_assets": [
+   "AS-10231",
+   "AS-10306",
+   "AS-10316",
+   "AS-10666",
+   "AS-10939",
+   "AS-11126",
+   "AS-11255",
+   "AS-11291",
+   "AS-11346",
+   "AS-11594",
+   "AS-11751",
+   "AS-11758"
+  ],
+  "hvas_reachable": 31,
+  "chokepoint": "FW-0014"
+ },
+ "details": {
+  "assets_with_hits": 26,
+  "hit_pairs": 29,
+  "hit_rows": 246,
+  "open_pairs": 2560,
+  "assets_with_events": 582,
+  "http_events_attributed": 1354378,
+  "auth_events_attributed": 24004,
+  "hva_count": 35,
+  "chokepoint_scores": [
+   [
+    1,
+    "FW-0014"
+   ],
+   [
+    31,
+    "FW-0001"
+   ],
+   [
+    31,
+    "FW-0002"
+   ],
+   [
+    31,
+    "FW-0003"
+   ],
+   [
+    31,
+    "FW-0005"
+   ]
+  ],
+  "segment_edges_in_force": 17,
+  "betweenness": {
+   "SEG-APP-1": 0.041666666666666664,
+   "SEG-APP-CORP": 0.0,
+   "SEG-APP-INT": 0.013888888888888888,
+   "SEG-DATA-1": 0.0,
+   "SEG-DMZ-1A": 0.013888888888888888,
+   "SEG-DMZ-1B": 0.013888888888888888,
+   "SEG-DMZ-PUB": 0.0,
+   "SEG-EXT-1": 0.0,
+   "SEG-LAB-1": 0.0,
+   "SEG-MGMT-1": 0.0
+  }
+ },
+ "gpu_results": {
+  "exploit_attempt_assets": [
+   "AS-10231",
+   "AS-10306",
+   "AS-10316",
+   "AS-10666",
+   "AS-10939",
+   "AS-11126",
+   "AS-11255",
+   "AS-11291",
+   "AS-11346",
+   "AS-11594",
+   "AS-11751",
+   "AS-11758"
+  ],
+  "assets_with_hits": 26,
+  "hit_pairs": 29,
+  "hit_rows": 246,
+  "open_pairs": 2560,
+  "assets_with_events": 582,
+  "http_events_attributed": 1354378,
+  "auth_events_attributed": 24004,
+  "hvas_reachable": 31,
+  "hva_count": 35,
+  "chokepoint": "FW-0014",
+  "chokepoint_scores": [
+   [
+    1,
+    "FW-0014"
+   ],
+   [
+    31,
+    "FW-0001"
+   ],
+   [
+    31,
+    "FW-0002"
+   ],
+   [
+    31,
+    "FW-0003"
+   ],
+   [
+    31,
+    "FW-0005"
+   ]
+  ],
+  "segment_edges_in_force": 17,
+  "betweenness": {
+   "SEG-APP-1": 0.0416666679084301,
+   "SEG-APP-CORP": 0.0,
+   "SEG-APP-INT": 0.013888888992369175,
+   "SEG-DATA-1": 0.0,
+   "SEG-DMZ-1A": 0.013888888992369175,
+   "SEG-DMZ-1B": 0.013888888992369175,
+   "SEG-DMZ-PUB": 0.0,
+   "SEG-EXT-1": 0.0,
+   "SEG-LAB-1": 0.0,
+   "SEG-MGMT-1": 0.0
+  }
+ }
+}

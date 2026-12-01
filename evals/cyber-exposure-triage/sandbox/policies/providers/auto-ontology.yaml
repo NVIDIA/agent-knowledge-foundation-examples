@@ -1,0 +1,44 @@
+# OpenShell provider profile draft for the Auto Ontology deployment token (AUTO_ONTOLOGY_API_TOKEN,
+# resource EX-07). Custom profile written from the Profiles page schema; there is no example
+# profile for this service in the OpenShell repository.
+# Profile schema: https://docs.nvidia.com/openshell/latest/how-it-works/providers/profiles.md
+# Before import, replace the host with the deployment host (the same value as AUTO_ONTOLOGY_HOST
+# used when rendering the policy).
+# Import: openshell profile lint -f auto-ontology.yaml && openshell profile import -f auto-ontology.yaml
+# Create: AUTO_ONTOLOGY_API_TOKEN=... openshell provider create --name auto-ontology --type auto-ontology --from-existing
+# ASSUMED: bearer auth in the Authorization header (provider billing's ontology_qa.py sends the
+# token that way; confirm against the deployment).
+id: auto-ontology
+display_name: Auto Ontology
+description: Auto Ontology deployment used by utilities/ontology_qa.py
+category: knowledge
+inference_capable: false
+
+credentials:
+  - name: api_token
+    description: Auto Ontology API token
+    env_vars:
+      - AUTO_ONTOLOGY_API_TOKEN
+    required: true
+    # utilities/ontology_qa.py sends the token as x-api-key (Auto Ontology accepts bearer only for SSO), and the
+    # supervisor resolves a placeholder outside the Authorization header only with an explicit header declaration
+    # (profiles page: auth_style header + header_name). The first draft said bearer, which would never resolve.
+    auth_style: header
+    header_name: x-api-key
+
+discovery:
+  credentials:
+    - api_token
+
+# The deployment's web origin (the host and port the policy delta ontology-auto_ontology.yaml also names). Under D-16
+# this is the L40S host's bridge address and port 3000, plain HTTP; spike/ontology_placement.py renders this file
+# with the real host and port from AUTO_ONTOLOGY_HOST before importing it (import is create-only).
+endpoints:
+  - host: auto-ontology.example.internal
+    port: 443
+    protocol: rest
+    access: read-write
+    enforcement: enforce
+
+binaries:
+  - /usr/local/bin/python3.12

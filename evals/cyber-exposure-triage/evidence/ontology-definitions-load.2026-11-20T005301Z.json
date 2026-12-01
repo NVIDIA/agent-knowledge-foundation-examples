@@ -1,0 +1,337 @@
+{
+ "tool": "load_definitions.py",
+ "deployment": "http://172.17.0.1:3000",
+ "model": "examples/cyber-exposure-triage/ontology/semantic-model.json",
+ "started_utc": "2026-11-20T00:53:01Z",
+ "export_before_sha256": "4cbeaaceea41f281c88b6c97f8238e44aecec07eafbb3d4ddd9b7cec150492f8",
+ "export_before": "evals/cyber-exposure-triage/evidence/ontology-export-before.yaml",
+ "applied": true,
+ "summary": {
+  "term-description": {
+   "planned": 1,
+   "skipped": 6
+  },
+  "column-description": {
+   "planned": 8,
+   "skipped": 23
+  },
+  "sql-attribute": {
+   "planned": 0,
+   "skipped": 4
+  },
+  "custom-analysis": {
+   "planned": 0,
+   "skipped": 3
+  }
+ },
+ "retry_failed_from": "evals/cyber-exposure-triage/evidence/ontology-definitions-load.2026-11-19T233407Z.json",
+ "forced": 9,
+ "rollback": "delete the created ids; PATCH each term and column-attribute description back to its \"previous\" value; the before export is the full state",
+ "writes": [
+  {
+   "kind": "term-description",
+   "name": "CMDB Asset",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Business Service",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Scanner Finding",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Known Exploited Vulnerability",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13",
+   "status": 200,
+   "name": "Firewall Rule",
+   "previous": "In-force firewall rule: A rule whose enabled_from is on or before the as-of date and whose enabled_to is empty or after it. Rules are evaluated per (src_segment, dst_segment) in ascending priority number and the first match decides; a pair with no in-force rule is deny; traffic within a segment is not filtered. Source: SOP-SEC-021. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id.",
+   "new": "In-force firewall rule: A rule whose enabled_from is on or before the as-of date and whose enabled_to is empty or after it. Rules are evaluated per (src_segment, dst_segment) in ascending priority number and the first match decides; a pair with no in-force rule is deny; traffic within a segment is not filtered. Source: SOP-SEC-021. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id."
+  },
+  {
+   "kind": "term-description",
+   "name": "Network Segment",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Vulnerability Enrichment",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Hostname (cmdb_assets.hostname)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/5ddcd600-f926-4e66-9435-b8433b1e2f5a",
+   "status": 200,
+   "name": "CMDB Asset.FQDN (cmdb_assets.fqdn)",
+   "previous": "Fully qualified name",
+   "new": "Fully qualified name"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/c0ff3e86-400e-4f37-a066-d91b235ed066",
+   "status": 200,
+   "name": "CMDB Asset.Environment Code (cmdb_assets.env_code)",
+   "previous": "Environment code: E1 production, E2 staging, E3 development, E4 lab (SOP-SEC-011)",
+   "new": "Environment code: E1 production, E2 staging, E3 development, E4 lab (SOP-SEC-011)"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/625df224-6701-4649-9804-f9926898e967",
+   "status": 200,
+   "name": "CMDB Asset.Tier Code (cmdb_assets.tier_code)",
+   "previous": "Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003) High-value asset: T0 marks a high-value asset",
+   "new": "Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003) High-value asset: T0 marks a high-value asset"
+  },
+  {
+   "kind": "column-description",
+   "name": "cmdb_assets.service_id",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Owner Team (cmdb_assets.owner_team)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Status Code (cmdb_assets.status_code)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Retired On (cmdb_assets.retired_on)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/d20cb654-a766-4c59-995e-17ac8d20dfdc/column-attributes/c8fb296f-0669-4ad4-9fd6-11dfdbb74047",
+   "status": 200,
+   "name": "Business Service.Service Name (business_services.name)",
+   "previous": "Service name",
+   "new": "Service name"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/d20cb654-a766-4c59-995e-17ac8d20dfdc/column-attributes/aa091064-2208-47eb-9bf3-aa5f5df27942",
+   "status": 200,
+   "name": "Business Service.HVA Designation (business_services.hva_designation)",
+   "previous": "Legacy flag Y, N or null; null is not N; never use it to define a high-value asset",
+   "new": "Legacy flag Y, N or null; null is not N; never use it to define a high-value asset"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.Target IP (scanner_findings.target)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "scanner_findings.cve_id",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.Detected Version (scanner_findings.detected_version)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.CVSS Base Score (scanner_findings.cvss_base)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.First Seen (scanner_findings.first_seen)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/d1794186-cac0-4f68-8b1d-b3e9a9c8ab02",
+   "status": 200,
+   "name": "Scanner Finding.Last Seen (scanner_findings.last_seen)",
+   "previous": "Most recent detection, UTC; the scan time used to resolve an IP target Finding-to-asset resolution: scan time for the lease lookup",
+   "new": "Most recent detection, UTC; the scan time used to resolve an IP target Finding-to-asset resolution: scan time for the lease lookup"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/15e8dcba-9ce4-47d6-ab04-f5edfa52734b",
+   "status": 200,
+   "name": "Scanner Finding.State Code (scanner_findings.state_code)",
+   "previous": "O, F, V or X Overdue finding: O or F",
+   "new": "O, F, V or X Overdue finding: O or F"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/154d8cf2-8054-4f53-b740-b2952980db1f/column-attributes/d05fde22-6d53-47de-8f4f-77d4b6608a8c",
+   "status": 200,
+   "name": "Known Exploited Vulnerability.Date Added (kev_catalog.date_added)",
+   "previous": "Date CISA added the CVE",
+   "new": "Date CISA added the CVE"
+  },
+  {
+   "kind": "column-description",
+   "name": "Known Exploited Vulnerability.Due Date (kev_catalog.due_date)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Known Exploited Vulnerability.Known Ransomware (kev_catalog.known_ransomware)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "firewall_rules.src_segment",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "firewall_rules.dst_segment",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Destination Port (firewall_rules.dst_port)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Action (firewall_rules.action)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Priority (firewall_rules.priority)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Enabled From (firewall_rules.enabled_from)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Enabled To (firewall_rules.enabled_to)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "segments.zone_code",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "Vulnerability Enrichment.Exploitation Status (vulnrichment.exploitation)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Vulnerability Enrichment.Automatable (vulnrichment.automatable)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Vulnerability Enrichment.Technical Impact (vulnrichment.technical_impact)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "High-value asset",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "Finding-to-asset resolution",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "Open finding (filter)",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "KEV finding (filter)",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "custom-analysis",
+   "name": "Open KEV findings on active assets",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "custom-analysis",
+   "name": "Overdue KEV findings",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "custom-analysis",
+   "name": "Internet-facing high-value assets",
+   "status": "skipped",
+   "reason": "already present"
+  }
+ ],
+ "created": {
+  "sql_attributes": [],
+  "custom_analyses": []
+ },
+ "export_after_sha256": "4cbeaaceea41f281c88b6c97f8238e44aecec07eafbb3d4ddd9b7cec150492f8",
+ "export_after": "evals/cyber-exposure-triage/evidence/ontology-export-after.yaml",
+ "failures": [],
+ "in_progress": false
+}

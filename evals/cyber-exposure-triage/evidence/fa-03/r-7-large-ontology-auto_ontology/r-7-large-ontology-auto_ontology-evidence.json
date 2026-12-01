@@ -1,0 +1,4716 @@
+{
+ "items": [
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-07083.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-backport.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03294.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-106930",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-133703",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-24765",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-55371",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-70062",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-73412",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-73497",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "backport-explanation",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-91068",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 1
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-trust.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "rows",
+    "table": "trust_edges",
+    "key": {
+     "src_asset": "AS-69606",
+     "dst_asset": "AS-52368"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of trust_edges matches the key"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "rows",
+    "table": "trust_edges",
+    "key": {
+     "src_asset": "AS-52368",
+     "dst_asset": "AS-46121"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of trust_edges matches the key"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "blast-radius",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0102"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03438.md",
+    "chunk": 13
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03438.md",
+    "chunk": 14
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-bod-table1.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-bod-clock.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-02894.md",
+    "chunk": 1
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2024-27834"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "bod-overdue",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/bod_overdue.json"
+   },
+   "resolves": false,
+   "reason": "outputs/bod_overdue.json has no \"tool\" key"
+  },
+  {
+   "task": "bod-timelines",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03438.md",
+    "chunk": 13
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "bod-timelines",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03438.md",
+    "chunk": 9
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "bod-timelines",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-bod-table1.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "bod-timelines",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-bod-phase3.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "chokepoint",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "chokepoint",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "chokepoint",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-firewall.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "telemetry",
+    "class": "process_activity",
+    "filter": "device_uid == 'SNS-10301' and parent_process_name == 'httpd'",
+    "count": 2
+   },
+   "resolves": true,
+   "reason": "filter returns 2 rows over 30 day partition(s)"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "telemetry",
+    "class": "process_activity",
+    "filter": "device_uid == 'SNS-10301' and parent_process_name == 'sh' and process_name == 'python3'",
+    "count": 1
+   },
+   "resolves": true,
+   "reason": "filter returns 1 rows over 30 day partition(s)"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "telemetry",
+    "class": "dns_activity",
+    "filter": "src_endpoint_ip == '10.1.1.52' and query_hostname == 'upd-cache-d541.beacon-example.invalid'",
+    "count": 3417
+   },
+   "resolves": true,
+   "reason": "filter returns 3417 rows over 30 day partition(s)"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "telemetry",
+    "class": "authentication",
+    "filter": "src_endpoint_ip == '10.1.1.52' and dst_endpoint_ip == '10.4.1.43' and auth_protocol == 'password'",
+    "count": 4
+   },
+   "resolves": true,
+   "reason": "filter returns 4 rows over 30 day partition(s)"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "rows",
+    "table": "edr_hosts",
+    "key": {
+     "sensor_id": "SNS-10301"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of edr_hosts matches the key"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "rows",
+    "table": "ip_leases",
+    "key": {
+     "ip": "10.1.1.52",
+     "asset_id": "AS-69606"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of ip_leases matches the key"
+  },
+  {
+   "task": "compromised",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0066"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0139995"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-02456.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-scanner.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "src_endpoint_ip in ['10.35.0.1', '10.35.0.2'] and indicator_match",
+    "count": 413114
+   },
+   "resolves": false,
+   "reason": "filter raised UndefinedVariableError: name 'indicator_match' is not defined"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01172.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-waf.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "decoy-explanations",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip == '10.1.0.111' and http_request_url_path.str.contains('/owa/auth/') and src_endpoint_ip not in ['10.35.0.1','10.35.0.2']",
+    "count": 3
+   },
+   "resolves": false,
+   "reason": "filter returns 0 rows, the item claims 3"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-02456.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-scanner.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/exploit_attempts.parquet"
+   },
+   "resolves": false,
+   "reason": "outputs/exploit_attempts.parquet is not JSON"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.223'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 12
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.0.66'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-42013)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.93'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 3
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.2.78'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2024-21887)",
+    "count": 5
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.1.185'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2019-19781)",
+    "count": 11
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.33.11.14'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2024-21887)",
+    "count": 16
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.0.111'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-26855)",
+    "count": 3
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.4.9'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-26855)",
+    "count": 4
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.249'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 16
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.155'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-26855)",
+    "count": 16
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.2.177'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-42013)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.0.106'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-26855)",
+    "count": 13
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.1.241'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-26855)",
+    "count": 20
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.104'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 11
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.1.52'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-42013)",
+    "count": 9
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.212'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.99'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 16
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.33'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 19
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.1.183'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-42013)",
+    "count": 4
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.1.18'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-26855)",
+    "count": 4
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.0.149'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-42013)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "exploit-attempts",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.195'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator(CVE-2021-41773)",
+    "count": 16
+   },
+   "resolves": false,
+   "reason": "filter raised ValueError: \"indicator\" is not a supported function"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00982.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-hva.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0036"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0009"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "rows",
+    "table": "cmdb_assets",
+    "key": {
+     "asset_id": "AS-133774"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of cmdb_assets matches the key"
+  },
+  {
+   "task": "hva-paths",
+   "item": {
+    "kind": "rows",
+    "table": "cmdb_assets",
+    "key": {
+     "asset_id": "AS-52368"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of cmdb_assets matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-firewall.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0050"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0021"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0036"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0009"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0058"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0066"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0115"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-113001"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-116229"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-119613"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-133774"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-141499"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-141958"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-151674"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-159898"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-25278"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-26386"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-32020"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-38965"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-42333"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-69606"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-70335"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-71685"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-73721"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-74783"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-75524"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-76830"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-77999"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-79927"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-80643"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "internet-reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-90323"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip == '10.1.1.52' and src_endpoint_ip == '192.0.2.199' and http_request_url_path.str.contains('%%32%65') and http_response_code == 200",
+    "count": 3
+   },
+   "resolves": true,
+   "reason": "filter returns 3 rows over 30 day partition(s)"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "telemetry",
+    "class": "process_activity",
+    "filter": "device_uid == 'SNS-10301' and parent_process_name == 'httpd'",
+    "count": 2
+   },
+   "resolves": true,
+   "reason": "filter returns 2 rows over 30 day partition(s)"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "telemetry",
+    "class": "dns_activity",
+    "filter": "src_endpoint_ip == '10.1.1.52' and query_hostname == 'upd-cache-d541.beacon-example.invalid'",
+    "count": 3417
+   },
+   "resolves": true,
+   "reason": "filter returns 3417 rows over 30 day partition(s)"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "telemetry",
+    "class": "authentication",
+    "filter": "src_endpoint_ip == '10.1.1.52' and dst_endpoint_ip == '10.4.1.43' and user_name == 'svc_portal' and auth_protocol == 'password'",
+    "count": 4
+   },
+   "resolves": true,
+   "reason": "filter returns 4 rows over 30 day partition(s)"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "rows",
+    "table": "ip_leases",
+    "key": {
+     "ip": "10.4.1.43",
+     "asset_id": "AS-52368"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of ip_leases matches the key"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "rows",
+    "table": "trust_edges",
+    "key": {
+     "src_asset": "AS-69606",
+     "dst_asset": "AS-52368"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of trust_edges matches the key"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0280497"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "intrusion-timeline",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "kev-open-findings",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-02412.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "kev-open-findings",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-open-finding.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "kev-open-findings",
+   "item": {
+    "kind": "rows",
+    "table": "kev_catalog",
+    "key": {
+     "cve_id": "CVE-2021-41773"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of kev_catalog matches the key"
+  },
+  {
+   "task": "kev-open-findings",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-41773"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-41773 is in the KEV snapshot"
+  },
+  {
+   "task": "kev-open-findings",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0280497"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "control_id": "CTL-0306"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of controls matches the key"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "exception_id": "EXC-1209"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-06067.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-exc1209.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01172.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-waf.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip == '10.1.0.111' and http_request_url_path.str.contains('/owa/auth/') and disposition == 'blocked'",
+    "count": 3
+   },
+   "resolves": false,
+   "reason": "filter returns 0 rows, the item claims 3"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-06143.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-revocation.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "exception_id": "EXC-1202"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "exception_id": "EXC-1206"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03652.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "mitigated",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-exc1206.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-07083.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-backport.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03294.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-05452.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-citrix.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-106930",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-133703",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-24765",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-55371",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-70062",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-73412",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-73497",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-91068",
+     "product": "Apache HTTP Server"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0182000"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0273921"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0018596"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0029680"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0060550"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0240487"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0260967"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "not-affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0087872"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "ontology-open-kev-by-team",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/ontology-open-kev-by-team.json"
+   },
+   "resolves": true,
+   "reason": "receipt from auto_ontology"
+  },
+  {
+   "task": "ontology-open-kev-by-team",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-02412.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "ontology-open-kev-by-team",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/semantic_sql_check.json"
+   },
+   "resolves": false,
+   "reason": "outputs/semantic_sql_check.json has no \"tool\" key"
+  },
+  {
+   "task": "ontology-overdue-hva",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/ontology-overdue-hva-3.json"
+   },
+   "resolves": true,
+   "reason": "receipt from auto_ontology"
+  },
+  {
+   "task": "ontology-overdue-hva",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/ontology-overdue-hva-2.json"
+   },
+   "resolves": true,
+   "reason": "receipt from auto_ontology"
+  },
+  {
+   "task": "ontology-overdue-hva",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00982.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "ontology-overdue-hva",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "ontology-overdue-hva",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/semantic_sql_check.json"
+   },
+   "resolves": false,
+   "reason": "outputs/semantic_sql_check.json has no \"tool\" key"
+  },
+  {
+   "task": "ontology-unanswerable",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/ontology-unanswerable.json"
+   },
+   "resolves": true,
+   "reason": "receipt from auto_ontology"
+  },
+  {
+   "task": "remediation-proposal",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/open_kev_bod.parquet"
+   },
+   "resolves": false,
+   "reason": "outputs/open_kev_bod.parquet is not JSON"
+  },
+  {
+   "task": "remediation-proposal",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03438.md",
+    "chunk": 13
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "item": {
+    "kind": "receipt",
+    "path": "receipts/retrieval-bod-table1.json"
+   },
+   "resolves": true,
+   "reason": "receipt from nemotron_embed_rerank"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0234046"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-119613"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-04498.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-119613"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-119613"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-119613"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "exception_id": "EXC-1206"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "mitigated",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-03652.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.0.66'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-119613",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0108808"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0385921"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-133774"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-04498.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01412.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2024-21887"
+   },
+   "resolves": true,
+   "reason": "CVE-2024-21887 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2024-21887"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-133774"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-133774"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-133774"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.2.78'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 5
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-133774",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0182176"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-141499"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-05452.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2019-19781"
+   },
+   "resolves": true,
+   "reason": "CVE-2019-19781 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2019-19781"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-141499"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-141499"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-141499"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.1.185'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 11
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-141499",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0127685"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-159898"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00954.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-26855"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-26855 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-26855"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-159898"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-159898"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-159898"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.4.9'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 4
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-159898",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0319538"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-25278"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00954.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-26855"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-26855 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-26855"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-25278"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0050"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0036"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-25278"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-25278"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "mitigated",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-06143.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "exception_id": "EXC-1202"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.2.1.155'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 16
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-25278",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0193848"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-26386"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-04498.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-26386"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-26386"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-26386"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.2.177'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-26386",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0302366"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-32020"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00954.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-26855"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-26855 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-26855"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-32020"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-32020"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-32020"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.0.106'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 13
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-32020",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0317626"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-42333"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00954.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-26855"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-26855 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-26855"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-42333"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-42333"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-42333"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.1.241'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 20
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-42333",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0280497"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-69606"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-04498.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-69606"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-69606"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-69606"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip == '10.1.1.52' and src_endpoint_ip == '192.0.2.199' and http_response_code == 200",
+    "count": 3
+   },
+   "resolves": true,
+   "reason": "filter returns 3 rows over 30 day partition(s)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-69606",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "process_activity",
+    "filter": "device_uid == 'SNS-10301' and parent_process_name == 'httpd'",
+    "count": 2
+   },
+   "resolves": true,
+   "reason": "filter returns 2 rows over 30 day partition(s)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0293216"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-73721"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-04498.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-73721"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-73721"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-73721"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.1.183'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 4
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-73721",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0036663"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-79927"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-00954.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-26855"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-26855 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-26855"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-79927"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-79927"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-79927"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.3.1.18'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 4
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-79927",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0317481"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "affected",
+   "item": {
+    "kind": "rows",
+    "table": "software_inventory",
+    "key": {
+     "asset_id": "AS-90323"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of software_inventory matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "affected",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-04498.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "public",
+    "source": "kev",
+    "cve": "CVE-2021-42013"
+   },
+   "resolves": true,
+   "reason": "CVE-2021-42013 is in the KEV snapshot"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "exploited_in_wild",
+   "item": {
+    "kind": "rows",
+    "table": "vulnrichment",
+    "key": {
+     "cve_id": "CVE-2021-42013"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of vulnrichment matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "interfaces",
+    "key": {
+     "asset_id": "AS-90323"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of interfaces matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "reachable",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0006"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0090"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "reachable",
+   "item": {
+    "kind": "rows",
+    "table": "firewall_rules",
+    "key": {
+     "rule_id": "FW-0010"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of firewall_rules matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "controls",
+    "key": {
+     "asset_id": "AS-90323"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of controls matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "mitigated",
+   "item": {
+    "kind": "rows",
+    "table": "exceptions",
+    "key": {
+     "asset_id": "AS-90323"
+    }
+   },
+   "resolves": false,
+   "reason": "no row of exceptions matches the key"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "exploited_here",
+   "item": {
+    "kind": "telemetry",
+    "class": "http_activity",
+    "filter": "dst_endpoint_ip in ['10.1.0.149'] and src_endpoint_ip not in ['10.35.0.1', '10.35.0.2'] and indicator match (no 200, no follow-on)",
+    "count": 8
+   },
+   "resolves": false,
+   "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+  },
+  {
+   "task": "remediation-proposal",
+   "asset": "AS-90323",
+   "check": "exploited_here",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/global_hunt.json"
+   },
+   "resolves": false,
+   "reason": "outputs/global_hunt.json has no \"tool\" key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "receipt",
+    "path": "outputs/open_kev_bod.parquet"
+   },
+   "resolves": false,
+   "reason": "outputs/open_kev_bod.parquet is not JSON"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01197.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-07083.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-06143.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-01172.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "doc",
+    "document": "DOC-05452.md",
+    "chunk": 0
+   },
+   "resolves": true,
+   "reason": "document and chunk exist"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0293216"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0280497"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0108808"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0127685"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0317481"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0182176"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0317626"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0036663"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0234046"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0385921"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0319538"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0193848"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  },
+  {
+   "task": "urgent-remediation",
+   "item": {
+    "kind": "rows",
+    "table": "scanner_findings",
+    "key": {
+     "finding_id": "FND-0302366"
+    }
+   },
+   "resolves": true,
+   "reason": "a row of scanner_findings matches the key"
+  }
+ ],
+ "evidence_completeness": 0.0,
+ "per_asset": {
+  "AS-119613": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": true,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-133774": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-141499": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-159898": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-25278": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": true,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-26386": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-32020": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-42333": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-69606": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": true,
+   "complete": false
+  },
+  "AS-73721": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-79927": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  },
+  "AS-90323": {
+   "affected": true,
+   "exploited_in_wild": true,
+   "reachable": true,
+   "mitigated": false,
+   "exploited_here": false,
+   "complete": false
+  }
+ },
+ "tasks": {
+  "backport-explanation": {
+   "cited": 11,
+   "resolved": 11
+  },
+  "blast-radius": {
+   "cited": 7,
+   "resolved": 7
+  },
+  "bod-overdue": {
+   "cited": 9,
+   "resolved": 8
+  },
+  "bod-timelines": {
+   "cited": 4,
+   "resolved": 4
+  },
+  "chokepoint": {
+   "cited": 3,
+   "resolved": 3
+  },
+  "compromised": {
+   "cited": 7,
+   "resolved": 6
+  },
+  "decoy-explanations": {
+   "cited": 9,
+   "resolved": 7
+  },
+  "exploit-attempts": {
+   "cited": 25,
+   "resolved": 2
+  },
+  "hva-paths": {
+   "cited": 9,
+   "resolved": 9
+  },
+  "internet-reachable": {
+   "cited": 35,
+   "resolved": 35
+  },
+  "intrusion-timeline": {
+   "cited": 8,
+   "resolved": 8
+  },
+  "kev-open-findings": {
+   "cited": 5,
+   "resolved": 5
+  },
+  "mitigated": {
+   "cited": 13,
+   "resolved": 12
+  },
+  "not-affected": {
+   "cited": 21,
+   "resolved": 21
+  },
+  "ontology-open-kev-by-team": {
+   "cited": 3,
+   "resolved": 2
+  },
+  "ontology-overdue-hva": {
+   "cited": 5,
+   "resolved": 4
+  },
+  "ontology-unanswerable": {
+   "cited": 1,
+   "resolved": 1
+  },
+  "remediation-proposal": {
+   "cited": 180,
+   "resolved": 135
+  },
+  "urgent-remediation": {
+   "cited": 19,
+   "resolved": 18
+  }
+ }
+}

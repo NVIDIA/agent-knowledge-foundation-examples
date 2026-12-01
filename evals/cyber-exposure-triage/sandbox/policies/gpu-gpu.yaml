@@ -1,0 +1,19 @@
+# Arm gpu=gpu. The policy schema has no GPU key; GPU passthrough is requested with the create flag
+# `openshell sandbox create --gpu` (make_policy.create_args returns it for this arm), which Docker
+# serves through NVIDIA CDI. The Default Policy page (re-read 2026-11-19) says a sandbox that
+# requests a GPU receives, at runtime only and only when the node exists in the workload, read-write
+# /dev/nvidiactl, /dev/nvidia-uvm, /dev/nvidia-uvm-tools, /dev/nvidia-modeset, /dev/dxg and the
+# numbered /dev/nvidia<N>, plus read-only /run/nvidia-persistenced and /usr/lib/wsl; these grants
+# are not saved in the policy and `openshell policy get` does not show them.
+# The two nodes below are therefore not what grants the GPU: they are the policy-visible marker of
+# the arm (each arm combination has its own policy hash, C-07) and a belt-and-braces grant for the
+# two nodes every CDI-injected NVIDIA GPU has. The earlier draft also listed /dev/nvidia-uvm and
+# /dev/nvidia-uvm-tools; under landlock.compatibility: hard_requirement every listed path must exist
+# at start, and uvm-tools is not always present, so SP-04 runs with this minimal set first.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md
+# GPU flag and runtime grants: sandboxes/runtimes.md, policies/default-policy.md
+merge:
+  filesystem_policy:
+    read_write:
+      - /dev/nvidiactl
+      - /dev/nvidia0

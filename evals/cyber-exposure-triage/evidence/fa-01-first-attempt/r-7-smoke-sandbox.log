@@ -1,0 +1,173 @@
+[1795115316.322] [sandbox] [OCSF ] [ocsf] CONFIG:READY [INFO] Policy DNS connected to isolation boundary
+[1795115316.322] [sandbox] [OCSF ] [ocsf] NET:LISTEN [INFO] 127.0.0.1:3128
+[1795115316.322] [sandbox] [WARN ] [openshell_supervisor_network::proxy] host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled ip=127.0.0.1
+[1795115316.336] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary agent started backend=openshell-sandbox
+[1795115316.337] [sandbox] [OCSF ] [ocsf] SSH:LISTEN [INFO]
+[1795115316.337] [sandbox] [INFO ] [openshell_supervisor] Control-mode access plane started backend=openshell-sandbox
+[1795115316.349] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:1] [hash:7befa2312cad134a29fb9beb444061304fe942c8d87d7d8baea57ab71ad21883]
+[1795115316.351] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:17670
+[1795115316.397] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=5e0a9031-02ea-4531-9000-4346b463b324, target=unix:/run/openshell/ssh.sock)
+[1795115316.397] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795115319.346] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.190.165.148,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=f7523066-24f1-4ad2-bda6-6977b7e54234
+[1795115319.604] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1795115319.669] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115323.228] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115326.170] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115326.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-smoke
+[1795115330.844] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115334.135] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115336.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-smoke
+[1795115337.459] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115342.501] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115346.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-smoke
+[1795115346.665] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=94321c25-c9c8-4265-9bfc-4eaccdabb681
+[1795115347.382] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1795115347.392] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115356.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115467.535] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.190.165.148,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=a915688f-2f07-45fb-ad0d-d498003e0b16
+[1795115467.602] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1795115467.666] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115470.534] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115476.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-smoke
+[1795115476.470] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115476.675] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=946bc0e0-7c5c-4b75-8f8b-e684aac5d499
+[1795115476.681] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:embed_nemotron engine:opa]
+[1795115476.688] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:embed_nemotron engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115480.854] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115485.140] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115486.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-smoke
+[1795115491.438] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115496.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115497.043] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115506.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115511.415] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115516.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115519.429] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115526.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115536.138] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115536.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115551.900] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115556.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115567.747] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115576.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115582.229] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115586.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115605.349] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115606.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115633.347] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115636.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115638.712] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=44b75dd1-41fd-4404-9bd6-66a94b3fe146
+[1795115638.718] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1795115638.725] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115646.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115758.834] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.190.165.148,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=11730f3c-a63e-4336-8c26-51bf37f2c283
+[1795115758.898] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1795115758.962] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115766.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115766.999] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115771.077] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115773.766] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115776.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-smoke
+[1795115784.572] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115786.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115795.429] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115796.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115802.575] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115806.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115812.191] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115816.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115817.946] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115825.498] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115826.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-smoke
+[1795115836.236] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115836.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115854.972] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115856.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115882.780] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115886.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115927.775] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115936.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795115985.447] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795115986.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116054.513] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116056.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116063.724] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116066.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116123.169] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.190.165.148,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=e2b9b4d3-9d5b-4921-ba8b-bf2333abd9ac
+[1795116123.237] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1795116123.305] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116126.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116159.859] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116166.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116205.784] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116206.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116216.355] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116226.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116252.773] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116256.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116296.369] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116306.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116332.176] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116336.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116371.162] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116376.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116409.220] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116416.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116443.640] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116446.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116549.870] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.190.165.148,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=a1346328-8b5d-412b-b1da-06e696c71124
+[1795116549.933] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1795116549.999] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116556.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116600.171] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116606.325] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116610.120] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116616.210] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116616.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-smoke
+[1795116618.324] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795116626.324] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-smoke
+[1795116633.301] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=5e0a9031-02ea-4531-9000-4346b463b324, target=unix:/run/openshell/ssh.sock)
+[1795116633.340] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d667bb42-8b8b-4107-970e-7b8173a7629b, target=unix:/run/openshell/ssh.sock)
+[1795116633.340] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116633.618] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d667bb42-8b8b-4107-970e-7b8173a7629b, target=unix:/run/openshell/ssh.sock)
+[1795116633.888] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d2eaecda-c9c5-4206-923e-712bf3f4e354, target=unix:/run/openshell/ssh.sock)
+[1795116633.888] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116634.128] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d2eaecda-c9c5-4206-923e-712bf3f4e354, target=unix:/run/openshell/ssh.sock)
+[1795116634.169] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=1245121a-df95-482b-b981-72c4c2e2ac84, target=unix:/run/openshell/ssh.sock)
+[1795116634.169] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116634.405] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1795116634.405] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=1245121a-df95-482b-b981-72c4c2e2ac84, target=unix:/run/openshell/ssh.sock)
+[1795116634.445] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e3b66ff2-ac4c-4040-b903-bdb22e8db03d, target=unix:/run/openshell/ssh.sock)
+[1795116634.446] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116634.698] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1795116634.698] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e3b66ff2-ac4c-4040-b903-bdb22e8db03d, target=unix:/run/openshell/ssh.sock)
+[1795116634.777] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=005c3713-ba2c-4a27-89af-3880a730796e, target=unix:/run/openshell/ssh.sock)
+[1795116634.777] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116635.033] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1795116635.033] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=005c3713-ba2c-4a27-89af-3880a730796e, target=unix:/run/openshell/ssh.sock)
+[1795116635.075] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b68476bb-f093-4031-9ef4-0fb25f551134, target=unix:/run/openshell/ssh.sock)
+[1795116635.075] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116635.315] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b68476bb-f093-4031-9ef4-0fb25f551134, target=unix:/run/openshell/ssh.sock)
+[1795116635.356] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d7622168-d889-489e-a975-4e7b4989c0b8, target=unix:/run/openshell/ssh.sock)
+[1795116635.357] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116635.603] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1795116635.603] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d7622168-d889-489e-a975-4e7b4989c0b8, target=unix:/run/openshell/ssh.sock)
+[1795116635.683] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=aa615989-0215-44e6-ad3a-3df195fae58d, target=unix:/run/openshell/ssh.sock)
+[1795116635.683] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116635.917] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=aa615989-0215-44e6-ad3a-3df195fae58d, target=unix:/run/openshell/ssh.sock)
+[1795116635.959] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=54d7ba3c-8c7a-464f-9205-c9cd50314379, target=unix:/run/openshell/ssh.sock)
+[1795116635.959] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116636.195] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1795116636.195] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=54d7ba3c-8c7a-464f-9205-c9cd50314379, target=unix:/run/openshell/ssh.sock)
+[1795116636.236] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=bbaac050-1a1d-4ad3-a472-f5caa837726f, target=unix:/run/openshell/ssh.sock)
+[1795116636.237] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116636.473] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=bbaac050-1a1d-4ad3-a472-f5caa837726f, target=unix:/run/openshell/ssh.sock)
+[1795116636.553] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=8a50cb4c-7c99-4658-ad7a-da1bfb1c3943, target=unix:/run/openshell/ssh.sock)
+[1795116636.553] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116636.795] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1795116636.795] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=8a50cb4c-7c99-4658-ad7a-da1bfb1c3943, target=unix:/run/openshell/ssh.sock)
+[1795116636.835] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=0d4b9426-da9a-4691-9f19-0943181508c4, target=unix:/run/openshell/ssh.sock)
+[1795116636.836] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795116637.074] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=0d4b9426-da9a-4691-9f19-0943181508c4, target=unix:/run/openshell/ssh.sock)
+[1795116637.115] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=9213f95c-29a8-4f64-a431-da327bb7a7bd, target=unix:/run/openshell/ssh.sock)
+[1795116637.115] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED

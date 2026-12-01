@@ -1,0 +1,6 @@
+# Listed explicitly so Gym installs them into this server's venv (no editable Gym checkout here).
+nemo-gym==0.7.0
+# The verifier loads the kit's grade.py and, when a row has no expected_answer, recomputes gold with reference.py.
+pandas>=2.0
+networkx>=3.0
+pyarrow>=14.0

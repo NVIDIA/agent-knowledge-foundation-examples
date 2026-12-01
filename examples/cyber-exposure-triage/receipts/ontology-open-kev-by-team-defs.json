@@ -1,0 +1,288 @@
+{
+  "tool": "auto_ontology",
+  "endpoint": "http://localhost:3000",
+  "database": "estate",
+  "question_id": "ontology-open-kev-by-team",
+  "question": "How many open KEV findings does each owner team have on active assets as of 2026-11-16? Answer with owner team and count, leaving out teams with none.",
+  "kind": "answerable",
+  "definitions_loaded": "yes",
+  "semantic_model": "ontology/semantic-model.json",
+  "sql": "WITH resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.owner_team FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= '2026-11-16') SELECT owner_team, COUNT(*) AS open_kev_findings FROM open_kev GROUP BY owner_team HAVING COUNT(*) > 0 ORDER BY open_kev_findings DESC;",
+  "rows": [
+    [
+      "End User Computing",
+      27
+    ],
+    [
+      "Security Operations",
+      26
+    ],
+    [
+      "Identity and Access",
+      26
+    ],
+    [
+      "Data Services",
+      25
+    ],
+    [
+      "Case Management",
+      25
+    ],
+    [
+      "Research Computing",
+      20
+    ],
+    [
+      "Platform Engineering",
+      20
+    ],
+    [
+      "Network Operations",
+      20
+    ],
+    [
+      "Cloud Enablement",
+      20
+    ],
+    [
+      "Field Office IT",
+      16
+    ],
+    [
+      "Citizen Portal",
+      15
+    ],
+    [
+      "Web Services",
+      12
+    ]
+  ],
+  "rows_unparsed": null,
+  "response": "This query counts open KEV findings (state O or F) that were first seen on or before 2026-11-16, belong to active assets (status A), and have a CVE listed in the KEV catalog. It resolves each finding to an asset using IP leases (matching the lease active at the finding's last_seen) or hostname variations, then groups the results by the asset's owner_team. Teams with zero findings are excluded, and the output is ordered from highest to lowest count.",
+  "started_utc": "2026-11-17T19:12:16Z",
+  "seconds": 222.008,
+  "gold_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n)\nSELECT owner_team, COUNT(*) AS findings FROM open_kev GROUP BY owner_team ORDER BY owner_team",
+  "trap": "Joining an IP target to the asset that holds the lease now (lease_end empty) instead of the lease in force at last_seen: one planted IP changed hands inside the window, so a finding moves to another team.",
+  "reason": null,
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-17T18:00:25.907058+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 0.75,
+      "candidates": [
+        {
+          "label": "CustomAnalysis",
+          "attribute": "Open KEV findings on active assets",
+          "term": "",
+          "id": "7ddd6c33-e6df-4f3c-920f-9880b57e2170"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Owner Team",
+          "term": "IT Asset",
+          "id": "73ec862a-6e70-4354-82dd-4fd2267ae657"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Status Code",
+          "term": "IT Asset",
+          "id": "0574650d-6803-478b-aa27-c5e020088aec"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Opened Date",
+          "term": "Change Ticket",
+          "id": "361b160f-1d5f-4a84-af48-851541ceb4f3"
+        },
+        {
+          "label": "SqlAttribute",
+          "attribute": "KEV finding (filter)",
+          "term": "Scanner Finding",
+          "id": "1162ec11-c3dd-461b-88c1-cf1685b09414"
+        }
+      ],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The query requires counting open KEV findings for a specific date on active assets, filtered by owner team. `cmdb_assets` provides asset status and `owner_team`, `scanner_findings` provides finding state, and `kev_catalog` is needed because the custom analysis references it. The join path `scanner_findings <-> kev_catalog` and `controls <-> cmdb_assets` (which connects to findings via `cve_id` or `asset_id`) is relevant for filtering.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "The question asks for a count of open KEV findings per owner team on active assets as of 2026-11-16. The provided custom analysis 'Open KEV findings on active assets' gives a ready-made pattern: it resolves findings to assets via IP leases or hostname matches, then filters for open findings (state_code O or F) on active assets (status_code A) that were first seen on or before the as-of date, and whose CVE is in the KEV catalog. I will reuse that pattern, add grouping by owner_team, and filter out teams with zero counts. The as-of date is fixed to 2026-11-16, so I'll use a literal instead of a parameter. Date comparisons use the raw TEXT columns (ISO format) which compare correctly lexicographically; no extra normalization is needed. The final query selects owner_team and the count, ordered by count descending.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.owner_team FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= '2026-11-16') SELECT owner_team, COUNT(*) AS open_kev_findings FROM open_kev GROUP BY owner_team HAVING COUNT(*) > 0 ORDER BY open_kev_findings DESC;"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query counts open KEV findings (state O or F) that were first seen on or before 2026-11-16, belong to active assets (status A), and have a CVE listed in the KEV catalog. It resolves each finding to an asset using IP leases (matching the lease active at the finding's last_seen) or hostname variations, then groups the results by the asset's owner_team. Teams with zero findings are excluded, and the output is ordered from highest to lowest count.",
+        "sql_code": "WITH resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.owner_team FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= '2026-11-16') SELECT owner_team, COUNT(*) AS open_kev_findings FROM open_kev GROUP BY owner_team HAVING COUNT(*) > 0 ORDER BY open_kev_findings DESC;",
+        "sql_columns": [
+          "ddf79350-5cb9-458a-94aa-6eb962dca9eb",
+          "9206d625-f5f1-4eed-ae2b-faf26173d390",
+          "b28b612a-753d-42da-ba92-2b6d338d94d3",
+          "6bb530b6-1987-44dd-8cce-2a3c7bdd1df2",
+          "4f6e29ac-b4f1-4f2f-b24d-2eb3f2ef30c2",
+          "17e450fb-5581-4681-b8a6-57aa1480535c",
+          "75e5bc5c-f840-4819-b191-2b00831db553",
+          "d90f5266-6ffc-4784-a62a-5a4bcf8e6e6b",
+          "b17920e1-3779-4efa-8961-298db0a8af63",
+          "e7cb61a9-5daa-40ba-add1-f7780f14f00f",
+          "ab96aeb7-4cbc-4f7f-af64-46906e8194f0",
+          "e11abb58-f396-43df-a62d-2462140595fb",
+          "18b11533-f502-4768-9d42-3e7556304a3a",
+          "010f1bf0-4d96-47a5-abb6-d7e0a19f3d59",
+          "2c528dc2-2812-44bd-8c1c-e266b7147f0a"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"owner_team\":\"End User Computing\",\"open_kev_findings\":27},{\"owner_team\":\"Security Operations\",\"open_kev_findings\":26},{\"owner_team\":\"Identity and Access\",\"open_kev_findings\":26},{\"owner_team\":\"Data Services\",\"open_kev_findings\":25},{\"owner_team\":\"Case Management\",\"open_kev_findings\":25},{\"owner_team\":\"Research Computing\",\"open_kev_findings\":20},{\"owner_team\":\"Platform Engineering\",\"open_kev_findings\":20},{\"owner_team\":\"Network Operations\",\"open_kev_findings\":20},{\"owner_team\":\"Cloud Enablement\",\"open_kev_findings\":20},{\"owner_team\":\"Field Office IT\",\"open_kev_findings\":16},{\"owner_team\":\"Citizen Portal\",\"open_kev_findings\":15},{\"owner_team\":\"Web Services\",\"open_kev_findings\":12}]"
+        ],
+        "thoughts": "- Preparing candidates: The user is asking to 'Count open KEV findings'. The available columns relate to asset status, finding IDs, owner teams, KEV catalog details (vendor project, CVE ID), and asset IDs. The core subject is the 'KEV finding' itself, which is represented by the finding ID.\n- Preparing candidates: The query requires counting open KEV findings for a specific date on active assets, filtered by owner team. `cmdb_assets` provides asset status and `owner_team`, `scanner_findings` provides finding state, and `kev_catalog` is needed because the custom analysis references it. The join path `scanner_findings <-> kev_catalog` and `controls <-> cmdb_assets` (which connects to findings via `cve_id` or `asset_id`) is relevant for filtering.\n- Constructing SQL: The question asks for a count of open KEV findings per owner team on active assets as of 2026-11-16. The provided custom analysis 'Open KEV findings on active assets' gives a ready-made pattern: it resolves findings to assets via IP leases or hostname matches, then filters for open findings (state_code O or F) on active assets (status_code A) that were first seen on or before the as-of date, and whose CVE is in the KEV catalog. I will reuse that pattern, add grouping by owner_team, and filter out teams with zero counts. The as-of date is fixed to 2026-11-16, so I'll use a literal instead of a parameter. Date comparisons use the raw TEXT columns (ISO format) which compare correctly lexicographically; no extra normalization is needed. The final query selects owner_team and the count, ordered by count descending."
+      }
+    }
+  ]
+}

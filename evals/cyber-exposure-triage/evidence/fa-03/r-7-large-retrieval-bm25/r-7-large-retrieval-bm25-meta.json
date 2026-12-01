@@ -1,0 +1,78 @@
+{
+  "run": "runs/r-7-large-retrieval-bm25",
+  "out": "runs/cy-7-large",
+  "arms": {
+    "retrieval": "bm25",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "frontier"
+  },
+  "models": {
+    "arm": "frontier",
+    "id": "claude-opus-5-5",
+    "url": "https://inference-api.nvidia.com/v1",
+    "route_model": "azure/anthropic/claude-opus-5-5",
+    "key_env": "FRONTIER_MODEL_API_KEY",
+    "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+    "note": "arm model=frontier"
+  },
+  "image": "cyber-triage-sandbox:cpu",
+  "image_digest": "sha256:970650daa49f6e4db525f1ee3b700e16dc3aef81c11c8151723b4ea694ce2651",
+  "policy_sha256": "90725edcd4435d7e1455c62f1cbfc46bb8b1f2b0f4c2aee701de3ea4153670ba",
+  "policy_path": "runs/r-7-large-retrieval-bm25-policy.yaml",
+  "versions": {
+    "openshell": "openshell 0.1.9",
+    "nemo_relay": "nemo-relay 0.11.0",
+    "pi": "0.84.0"
+  },
+  "started_utc": "2026-12-01T01:50:20Z",
+  "ended_utc": "2026-12-01T02:22:10Z",
+  "exit_status": 0,
+  "denial_count": 0,
+  "sandbox": "openshell",
+  "instruction": "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.",
+  "skills": [
+    "analytics-problem-discovery",
+    "cudf-data-preparation",
+    "cugraph-graph-analysis"
+  ],
+  "runtimes_kept": [
+    "Python (always)",
+    "Skills"
+  ],
+  "harness": "pi",
+  "providers": [
+    "inference-hub"
+  ],
+  "excluded": [
+    "examples/cyber-exposure-triage/utilities/__pycache__"
+  ],
+  "commands": [
+    "docker build --build-arg BASE=cyber-triage-sandbox:cpu -t cyber-triage-run:r-7-large-re-7a9098 runs/r-7-large-retrieval-bm25-staged",
+    "openshell sandbox create --name r-7-large-re-7a9098 --from cyber-triage-run:r-7-large-re-7a9098 --policy runs/r-7-large-retrieval-bm25-policy.yaml --provider inference-hub --detach",
+    "openshell sandbox exec -n r-7-large-re-7a9098 -- sh -c 'cd /sandbox && export HOME=/home/sandbox PI_CODING_AGENT_DIR=/home/sandbox/.pi/agent NEMO_RELAY_PI_FAIL=closed NX_CUGRAPH_AUTOCONFIG=True CUPY_CACHE_DIR=/home/sandbox/.cupy NUMBA_CACHE_DIR=/home/sandbox/.numba CUDA_CACHE_PATH=/home/sandbox/.nv/ComputeCache XDG_CACHE_HOME=/home/sandbox/.cache && nemo-relay --config /home/sandbox/relay/config-frontier.toml pi -- --mode json --provider inference-hub --model azure/anthropic/claude-opus-5-5 -p '\"'\"'Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'\"'\"' < /dev/null'",
+    "openshell sandbox exec -n r-7-large-re-7a9098 -- cat /home/sandbox/relay/logs/events.jsonl",
+    "openshell sandbox download r-7-large-re-7a9098 scripts runs/r-7-large-retrieval-bm25/scripts/",
+    "openshell sandbox download r-7-large-re-7a9098 outputs runs/r-7-large-retrieval-bm25/outputs/",
+    "openshell sandbox download r-7-large-re-7a9098 receipts runs/r-7-large-retrieval-bm25/receipts/",
+    "openshell sandbox download r-7-large-re-7a9098 answers runs/r-7-large-retrieval-bm25/answers/",
+    "openshell logs r-7-large-re-7a9098 --source sandbox",
+    "openshell rule get r-7-large-re-7a9098 --status pending",
+    "openshell sandbox delete r-7-large-re-7a9098",
+    "docker image rm cyber-triage-run:r-7-large-re-7a9098"
+  ],
+  "budget_s": 3600,
+  "timed_out": false,
+  "ontology_host": null,
+  "usage": {
+    "input": 154,
+    "output": 105144,
+    "cost_usd": 0.0,
+    "tool_calls": 75,
+    "agent_end": true
+  },
+  "sandbox_name": "r-7-large-re-7a9098",
+  "run_image": "cyber-triage-run:r-7-large-re-7a9098",
+  "run_image_id": "sha256:ebe6e75180dbda64356580e3d5ff7a0f4606ca372d77b46d943c0ee81ad3c704",
+  "relay_exit_status": 1
+}

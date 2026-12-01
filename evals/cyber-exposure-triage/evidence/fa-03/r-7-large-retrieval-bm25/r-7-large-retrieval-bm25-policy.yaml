@@ -1,0 +1,49 @@
+# Rendered by evals/cyber-exposure-triage/sandbox/make_policy.py (contract C-07).
+# arms: retrieval=bm25,ontology=schema,gpu=cpu,model=frontier
+# run: runs/r-7-large-retrieval-bm25
+# policy_sha256: 90725edcd4435d7e1455c62f1cbfc46bb8b1f2b0f4c2aee701de3ea4153670ba
+# schema: OpenShell Latest (v0.1.8) https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md
+filesystem_policy:
+  include_workdir: false
+  read_only:
+  - /bin
+  - /usr
+  - /lib
+  - /lib64
+  - /etc
+  - /proc
+  - /var/log
+  - /dev/urandom
+  - /sandbox
+  - /sandbox-documents
+  read_write:
+  - /tmp
+  - /dev/null
+  - /home/sandbox
+  - /sandbox/scripts
+  - /sandbox/outputs
+  - /sandbox/receipts
+  - /sandbox/answers
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  chat_frontier:
+    binaries:
+    - path: /usr/local/bin/nemo-relay
+    endpoints:
+    - enforcement: enforce
+      host: inference-api.nvidia.com
+      port: 443
+      protocol: rest
+      rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+      - allow:
+          method: GET
+          path: /v1/models
+    name: chat_frontier
+process:
+  run_as_group: '1000'
+  run_as_user: '1000'
+version: 1

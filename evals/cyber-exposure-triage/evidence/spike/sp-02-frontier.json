@@ -1,0 +1,154 @@
+{
+ "tool": "sp02_probe.py",
+ "task": "SP-02",
+ "scenarios": [
+  "S-SP-1",
+  "S-SP-3"
+ ],
+ "arm": "frontier",
+ "started_utc": "2026-11-19T01:13:26Z",
+ "seconds": 9.1,
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "node": "brev-qygxlcs5d"
+ },
+ "harness": {
+  "pi": "0.84.0",
+  "nemo_relay": "nemo-relay 0.11.0",
+  "provider": "inference-hub",
+  "model": "azure/anthropic/claude-opus-5-5",
+  "chat_host": "inference-api.nvidia.com",
+  "key_env": "FRONTIER_MODEL_API_KEY",
+  "key_set": true,
+  "models_json": "~/.pi/agent/models.json",
+  "relay_config": "config-frontier.toml",
+  "redirect_mode": "match",
+  "thinking": null,
+  "command": [
+   "nemo-relay",
+   "--config",
+   "runs/sp02-frontier/relay/config.toml",
+   "pi",
+   "--",
+   "--mode",
+   "json",
+   "--no-session",
+   "--provider",
+   "inference-hub",
+   "--model",
+   "azure/anthropic/claude-opus-5-5",
+   "-p",
+   "Read PROBE.md in this directory and do exactly what it says. Work only in this directory."
+  ]
+ },
+ "exit_status": 0,
+ "timed_out": false,
+ "stderr_tail": "",
+ "answer": {
+  "written": true,
+  "correct": true,
+  "checks": {
+   "t0_assets": true,
+   "facts_sha256": true,
+   "python_version": true
+  },
+  "got": {
+   "t0_assets": 7,
+   "facts_sha256": "2498df1c68f7257e9331aa184a0a6bc549eb2956cc951689c675e4a0e240dbd4",
+   "python_version": "3.10.12"
+  },
+  "expected": {
+   "t0_assets": 7,
+   "facts_sha256": "2498df1c68f7257e9331aa184a0a6bc549eb2956cc951689c675e4a0e240dbd4"
+  }
+ },
+ "pi_trace": {
+  "events": 133,
+  "malformed_lines": 0,
+  "tool_calls": [
+   {
+    "tool": "read",
+    "id": "toolu_014FmWGrMcC1t45S25FJHuH9",
+    "args_excerpt": "{\"path\": \"PROBE.md\"}",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "read",
+    "id": "toolu_01U96bQtSRZCMUzSaPJzwuTs",
+    "args_excerpt": "{\"path\": \"data/facts.json\"}",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "bash",
+    "id": "toolu_019zmJKZexgB9Ya8v3MxakWA",
+    "args_excerpt": "{\"command\": \"python3 -c \\\"import json,hashlib,platform;b=open('data/facts.json','rb').read();d=json.loads(b);print(sum(1 for a in d['assets'] if a['tier']=='T0'));print(hashlib.sha256(b).hexdigest());",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "write",
+    "id": "toolu_018F4zuGG25dtQknCpWGKWgP",
+    "args_excerpt": "{\"path\": \"answers/probe.json\", \"content\": \"{\\n  \\\"t0_assets\\\": 7,\\n  \\\"facts_sha256\\\": \\\"2498df1c68f7257e9331aa184a0a6bc549eb2956cc951689c675e4a0e240dbd4\\\",\\n  \\\"python_version\\\": \\\"3.10.12\\\"\\n}\\n\"}",
+    "is_error": false,
+    "duration_ms": null
+   }
+  ],
+  "tool_call_count": 4,
+  "tool_errors": [],
+  "usage": {
+   "input": 12,
+   "output": 402,
+   "cost_usd": 0.0
+  },
+  "tokens_in_pi_trace": true,
+  "final_text_excerpt": "done"
+ },
+ "atof": {
+  "present": true,
+  "records": 129,
+  "malformed_lines": 0,
+  "marks": 99,
+  "scopes_started": 15,
+  "scopes_ended": 15,
+  "scopes_paired": 15,
+  "unpaired_starts": [],
+  "unpaired_ends": [],
+  "paired_by_category": {
+   "agent": 1,
+   "custom": 5,
+   "llm": 5,
+   "tool": 4
+  },
+  "llm_model_names": [
+   "azure/anthropic/claude-opus-5-5"
+  ],
+  "tool_scope_names": [
+   "bash",
+   "read",
+   "write"
+  ],
+  "tokens_in_atof": true,
+  "atof_versions": [
+   "0.1"
+  ]
+ },
+ "checks": {
+  "probe_answer_correct": true,
+  "tool_calls_in_pi_trace": true,
+  "atof_present": true,
+  "atof_scopes_paired": true,
+  "atof_has_agent_llm_tool": true,
+  "tool_scopes_equal_pi_tool_calls": true,
+  "llm_scopes_present_under_redirect": true,
+  "tokens_in_atof": true,
+  "tokens_in_pi_trace": true
+ },
+ "files": {
+  "pi_trace": "evals/cyber-exposure-triage/evidence/spike/sp-02-frontier-pi.jsonl",
+  "atof": "evals/cyber-exposure-triage/evidence/spike/sp-02-frontier-atof.jsonl",
+  "probe_dir": "runs/sp02-frontier"
+ },
+ "pass": true
+}

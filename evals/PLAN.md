@@ -27,6 +27,10 @@ planned effect. Change a spec only in a new, dated version, and report every ana
 | [supply-chain-gpu-runtime](studies/supply-chain-gpu-runtime.json) | CPU · GPU (same host) | Large preset, 3 seeds | 5 timed repeats per arm and seed | Needs a GPU host; CPU side validated ([sizing](supply-chain-analytics-stack/evidence/gpu-benchmark-cpu-sizing-large.json)) |
 | [market-gpu-runtime](studies/market-gpu-runtime.json) | CPU · GPU (same host) | 10k and 50k issuers, 3 seeds | 5 timed repeats | Needs a GPU host |
 | [provider-billing-gpu-runtime](studies/provider-billing-gpu-runtime.json) | CPU · GPU (same host) | 100k and 1M providers | 5 invocations | Needs a GPU host |
+| [cyber-retrieval](studies/cyber-retrieval.json) | retrieval none · nemotron (bm25 as a second treatment after); ontology schema, gpu cpu, model frontier fixed | Large preset (decision D-10), 4 deterministic tasks per seed (3 retrieval plus the urgent set), 6 seeds (24 units; 16 needed for 0.4 → 0.9) | 36 sandboxed agent runs (3 repeats) | Needs `NVIDIA_API_KEY`, a frontier key for Pi and the OpenShell host |
+| [cyber-ontology](studies/cyber-ontology.json) | ontology schema · auto_ontology with the SOP definitions loaded; other arms fixed | Large preset (decision D-10), 5 deterministic tasks per seed (4 ontology plus the urgent set), 6 seeds (30 units; 23 needed for 0.5 → 0.9) | 36 sandboxed agent runs | Needs an Auto Ontology deployment (OD-02) |
+| [cyber-model](studies/cyber-model.json) | model nemotron (`nemotron-3.5-super-vl-120b-a12b`, D-14) · frontier (`claude-opus-5-5`); retrieval nemotron, ontology schema, gpu cpu fixed | Large preset (decision D-10), 15 deterministic tasks per seed, 5 seeds (75 units; 65 needed for 0.7 → 0.9) | 30 sandboxed agent runs | Needs both model keys and the host |
+| [cyber-gpu-runtime](studies/cyber-gpu-runtime.json) | CPU (pandas, NetworkX) · GPU (`cudf.pandas`, nx-cugraph), same host, outside the sandbox | Small, medium and large presets as a scaling curve (large is the main result), 3 seeds, per-stage and pipeline seconds | 5 timed repeats per arm, seed and preset | Needs the L40S host; the GPU agent arm is separate and blocked without GPU passthrough (OD-05) |
 
 ## How a study runs
 
@@ -60,6 +64,13 @@ variants) within a fixed time, not time one pass.
 3. **The three GPU runtime studies**, on one GPU host.
 4. Market and provider-billing retrieval and ontology studies, once their scale-ups below are built.
 5. Kumo backtests.
+
+The four cyber studies slot in as their blockers clear. The keys, the sandbox and an Auto Ontology deployment exist and
+one pilot run per arm is recorded ([RESULTS.md](RESULTS.md)); what blocks the studies now is the providers. cyber-retrieval
+needs an embed endpoint that holds for a large run (it timed out in three of four sandboxed runs), then bm25 as its second
+treatment; cyber-model needs Nemotron to finish a run under build.nvidia.com rate limits (its one attempt stopped within a
+minute); cyber-ontology needs the runner failure of its pilot fixed; cyber-gpu-runtime has its benchmark (8.8× at large) and
+needs the GPU arm rerun after the host's CDI check.
 
 ## Not built yet
 

@@ -1,0 +1,266 @@
+{
+  "tool": "auto_ontology",
+  "endpoint": "http://localhost:3000",
+  "database": "estate",
+  "question_id": "ontology-overdue-hva",
+  "question": "How many open KEV findings on internet-facing high-value assets are past their KEV due date as of 2026-11-16? Answer with one number, findings.",
+  "kind": "answerable",
+  "definitions_loaded": "yes",
+  "semantic_model": "ontology/semantic-model.json",
+  "sql": "WITH resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.tier_code, a.status_code, f.cve_id, k.due_date FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND date(f.first_seen) <= '2026-11-16'), rules_in_force AS (SELECT * FROM firewall_rules WHERE enabled_from <= '2026-11-16' AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > '2026-11-16')), first_match AS (SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2 WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)), facing_assets AS (SELECT DISTINCT i.asset_id FROM interfaces i JOIN first_match m ON m.dst_segment = i.segment_id WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'), internet_facing_high_value AS (SELECT a.asset_id FROM cmdb_assets a JOIN facing_assets fa ON fa.asset_id = a.asset_id WHERE a.tier_code = 'T0' AND a.status_code = 'A') SELECT COUNT(*) AS findings FROM open_kev ok JOIN internet_facing_high_value ifhv ON ifhv.asset_id = ok.asset_id WHERE ok.due_date < '2026-11-16';",
+  "rows": [
+    [
+      2
+    ]
+  ],
+  "rows_unparsed": null,
+  "response": "This query counts open KEV findings (state O or F) on active, high-value (T0) assets that are internet-facing and whose KEV remediation due date has passed as of 2026-11-16. It first resolves each finding to an asset via IP leases (at the finding's last_seen time) or hostname matching. Then it identifies internet-facing assets by evaluating firewall rules in force on the as-of date, taking the first-match allow rule from the external segment SEG-EXT-1. The final count joins the open KEV findings with the internet-facing high-value asset list and filters for due_date < 2026-11-16.",
+  "started_utc": "2026-11-17T19:12:16Z",
+  "seconds": 407.059,
+  "gold_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n),\nrules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS findings FROM open_kev o JOIN facing_assets fa ON fa.asset_id = o.asset_id WHERE o.tier_code = 'T0' AND o.due_date < :as_of",
+  "trap": "Taking high-value from business_services.hva_designation = 'Y' instead of cmdb_assets.tier_code = 'T0' (the generator plants a service with the legacy flag and no T0 asset). A second trap is dropping the internet-facing condition and counting every overdue finding on T0 assets.",
+  "reason": null,
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-17T18:00:25.907058+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 0.5,
+      "candidates": [
+        {
+          "label": "CustomAnalysis",
+          "attribute": "Overdue KEV findings",
+          "term": "",
+          "id": "fb4bc05b-f67d-4642-82f6-f486fd8b3c19"
+        },
+        {
+          "label": "CustomAnalysis",
+          "attribute": "Internet-facing high-value assets",
+          "term": "",
+          "id": "1f210a39-7150-4d41-bae1-58172a340527"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Tier Code",
+          "term": "IT Asset",
+          "id": "0582aeb1-55f3-466a-9c20-ef1389c6dc26"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Status Code",
+          "term": "IT Asset",
+          "id": "0574650d-6803-478b-aa27-c5e020088aec"
+        },
+        {
+          "label": "SqlAttribute",
+          "attribute": "KEV finding (filter)",
+          "term": "Scanner Finding",
+          "id": "1162ec11-c3dd-461b-88c1-cf1685b09414"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Due Date",
+          "term": "Known Exploited Vulnerability",
+          "id": "4471ab62-2b8d-4228-975f-3910a18f4a7c"
+        },
+        {
+          "label": "SqlAttribute",
+          "attribute": "High-value asset",
+          "term": "IT Asset",
+          "id": "4b38f7d3-96dc-4e6a-9b9a-7dabafd7024e"
+        }
+      ],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The query requires finding open KEV findings, filtering them by due date, and restricting the results to assets that are both high-value (T0) and internet-facing. The necessary information is spread across `scanner_findings`, `kev_catalog`, `cmdb_assets`, and `interfaces` (to determine internet-facing status).",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "The query combines two semantic analyses: 'Overdue KEV findings' and 'Internet-facing high-value assets'. First, we resolve each finding to an asset using IP leases (at last_seen) or hostname variants. Then we filter for open KEV findings (state O/F) on active assets with first_seen <= 2026-11-16. Separately, we determine internet-facing assets by finding firewall rules in force on 2026-11-16, taking the first-match (lowest priority) per segment pair, and selecting assets in segments reachable from SEG-EXT-1 via an allow rule. We then intersect with high-value assets (tier_code='T0', status_code='A'). Finally, we count findings from the open KEV set whose asset is in the internet-facing high-value set and whose KEV due_date is before 2026-11-16. Assumptions: date comparisons use the given as_of date literally; first_seen timestamps are cast to date; lease_start/lease_end comparisons follow the provided pattern; due_date is stored as YYYY-MM-DD so string comparison works.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.tier_code, a.status_code, f.cve_id, k.due_date FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND date(f.first_seen) <= '2026-11-16'), rules_in_force AS (SELECT * FROM firewall_rules WHERE enabled_from <= '2026-11-16' AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > '2026-11-16')), first_match AS (SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2 WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)), facing_assets AS (SELECT DISTINCT i.asset_id FROM interfaces i JOIN first_match m ON m.dst_segment = i.segment_id WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'), internet_facing_high_value AS (SELECT a.asset_id FROM cmdb_assets a JOIN facing_assets fa ON fa.asset_id = a.asset_id WHERE a.tier_code = 'T0' AND a.status_code = 'A') SELECT COUNT(*) AS findings FROM open_kev ok JOIN internet_facing_high_value ifhv ON ifhv.asset_id = ok.asset_id WHERE ok.due_date < '2026-11-16';"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query counts open KEV findings (state O or F) on active, high-value (T0) assets that are internet-facing and whose KEV remediation due date has passed as of 2026-11-16. It first resolves each finding to an asset via IP leases (at the finding's last_seen time) or hostname matching. Then it identifies internet-facing assets by evaluating firewall rules in force on the as-of date, taking the first-match allow rule from the external segment SEG-EXT-1. The final count joins the open KEV findings with the internet-facing high-value asset list and filters for due_date < 2026-11-16.",
+        "sql_code": "WITH resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.tier_code, a.status_code, f.cve_id, k.due_date FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND date(f.first_seen) <= '2026-11-16'), rules_in_force AS (SELECT * FROM firewall_rules WHERE enabled_from <= '2026-11-16' AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > '2026-11-16')), first_match AS (SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2 WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)), facing_assets AS (SELECT DISTINCT i.asset_id FROM interfaces i JOIN first_match m ON m.dst_segment = i.segment_id WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'), internet_facing_high_value AS (SELECT a.asset_id FROM cmdb_assets a JOIN facing_assets fa ON fa.asset_id = a.asset_id WHERE a.tier_code = 'T0' AND a.status_code = 'A') SELECT COUNT(*) AS findings FROM open_kev ok JOIN internet_facing_high_value ifhv ON ifhv.asset_id = ok.asset_id WHERE ok.due_date < '2026-11-16';",
+        "sql_columns": [
+          "6bb530b6-1987-44dd-8cce-2a3c7bdd1df2",
+          "2c528dc2-2812-44bd-8c1c-e266b7147f0a",
+          "3db45746-5a02-4bc8-8858-cc746f608935",
+          "ad8893f4-2d92-4cc0-b0f0-1326386adac1",
+          "e485d125-03e8-4470-bc68-36a62b1f27e6",
+          "ab96aeb7-4cbc-4f7f-af64-46906e8194f0",
+          "75e5bc5c-f840-4819-b191-2b00831db553",
+          "18b11533-f502-4768-9d42-3e7556304a3a",
+          "daa955d7-8a1a-41b3-b393-33f52723dcd8",
+          "6bd9220b-3c20-4ed8-b13c-f97e1ae93184",
+          "010f1bf0-4d96-47a5-abb6-d7e0a19f3d59",
+          "babbdc3e-ca1f-4d31-822f-0c1acc9ce979",
+          "4aff706f-85a7-4136-925f-9a381417f383",
+          "7c1cdb51-dc0d-41de-a9bb-2f3ddde743ba",
+          "d90f5266-6ffc-4784-a62a-5a4bcf8e6e6b",
+          "9206d625-f5f1-4eed-ae2b-faf26173d390",
+          "4f6e29ac-b4f1-4f2f-b24d-2eb3f2ef30c2",
+          "b763bc4f-15f0-4bfc-936c-c995c808eaf0",
+          "03d13629-4421-4718-ac70-8e1952a7bddf",
+          "02605345-c328-4f10-9930-0a9f7d1b0098",
+          "17e450fb-5581-4681-b8a6-57aa1480535c",
+          "505b3d98-e4cc-4970-8d2b-b183d1e0f47f",
+          "e11abb58-f396-43df-a62d-2462140595fb",
+          "b17920e1-3779-4efa-8961-298db0a8af63",
+          "e7cb61a9-5daa-40ba-add1-f7780f14f00f",
+          "ddf79350-5cb9-458a-94aa-6eb962dca9eb"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"findings\":2}]"
+        ],
+        "thoughts": "- Preparing candidates: The user is asking 'How many open KEV findings on internet-facing high-value assets are past KEV due date as of 2026-11-16?'. The core of the question is counting findings that meet specific criteria (open, KEV, past due date). The most critical attribute for determining if a finding is 'past KEV due date' is the due date itself. While 'state_code' helps with 'open', the temporal aspect ('past KEV due date') is directly tied to the 'due_date'. The other attributes (finding_id, cve_id) are identifiers, not the focus of the count/filter.\n- Preparing candidates: The query requires finding open KEV findings, filtering them by due date, and restricting the results to assets that are both high-value (T0) and internet-facing. The necessary information is spread across `scanner_findings`, `kev_catalog`, `cmdb_assets`, and `interfaces` (to determine internet-facing status).\n- Constructing SQL: The query combines two semantic analyses: 'Overdue KEV findings' and 'Internet-facing high-value assets'. First, we resolve each finding to an asset using IP leases (at last_seen) or hostname variants. Then we filter for open KEV findings (state O/F) on active assets with first_seen <= 2026-11-16. Separately, we determine internet-facing assets by finding firewall rules in force on 2026-11-16, taking the first-match (lowest priority) per segment pair, and selecting assets in segments reachable from SEG-EXT-1 via an allow rule. We then intersect with high-value assets (tier_code='T0', status_code='A'). Finally, we count findings from the open KEV set whose asset is in the internet-facing high-value set and whose KEV due_date is before 2026-11-16. Assumptions: date comparisons use the given as_of date literally; first_seen timestamps are cast to date; lease_start/lease_end comparisons follow the provided pattern; due_date is stored as YYYY-MM-DD so string comparison works."
+      }
+    }
+  ]
+}

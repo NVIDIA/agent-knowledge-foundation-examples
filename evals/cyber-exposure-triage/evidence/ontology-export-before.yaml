@@ -1,0 +1,1910 @@
+data_layer:
+  databases:
+  - id: b13756a8-aa45-4bd3-a5c4-c482f45d1a42
+    dialect: sqlite
+    schemas:
+    - id: 3aaeb305-4799-4091-aeef-289838015f67
+      name: main
+      database_name: estate
+      tables:
+      - id: 3894ee59-462e-4665-8c54-943b8c2e83c9
+        name: business_services
+        description: ''
+        pk:
+        - service_id
+        type: base table
+        columns:
+        - id: d0a2e6da-cfc1-42a4-8b4f-061fea75498c
+          name: service_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - SVC-0101
+          - SVC-0102
+          - SVC-0103
+          - SVC-0104
+          - SVC-0105
+          is_nullable: true
+          is_unique: true
+        - id: 58f9d157-2ade-40d0-b2ed-6416f7e29fab
+          name: name
+          description: ''
+          type: TEXT
+          sample_values:
+          - Platform Engineering service 1
+          - Platform Engineering service 2
+          - Platform Engineering service 3
+          - Platform Engineering service 4
+          - Platform Engineering service 5
+          is_nullable: true
+          is_unique: true
+        - id: 1d2f4529-2b6d-421f-b4a1-4441ef5735ad
+          name: hva_designation
+          description: ''
+          type: TEXT
+          sample_values:
+          - N
+          - Y
+          is_nullable: true
+          is_unique: false
+      - id: 1ed4121f-c1ca-4a38-8064-91f531191284
+        name: change_tickets
+        description: ''
+        pk:
+        - ticket_id
+        type: base table
+        columns:
+        - id: a05719f7-25b0-4beb-85ed-ffa8744dd2b2
+          name: ticket_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CHG-50000
+          - CHG-50001
+          - CHG-50002
+          - CHG-50003
+          - CHG-50004
+          is_nullable: true
+          is_unique: true
+        - id: be14efd2-e47a-4e4b-affe-2f516864ca4e
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-78539
+          - AS-95197
+          - AS-102103
+          - AS-38145
+          - AS-68086
+          is_nullable: true
+          is_unique: true
+        - id: b7b52054-6987-4d7a-8255-a9c54fe66e51
+          name: opened
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-10-08'
+          - '2026-08-27'
+          - '2026-09-25'
+          - '2026-10-13'
+          - '2026-10-29'
+          is_nullable: true
+          is_unique: false
+        - id: b681ec36-beea-4424-b2e2-e76982cbcdc6
+          name: closed
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-11-14'
+          - '2026-11-13'
+          - '2026-11-12'
+          - '2026-11-15'
+          is_nullable: true
+          is_unique: false
+        - id: 8766dd95-e5c0-4f68-9e3b-2d93a3d8378a
+          name: summary
+          description: ''
+          type: TEXT
+          sample_values:
+          - Certificate renewal
+          - Kernel update and reboot
+          - Quarterly patch window applied
+          - Backup agent upgrade
+          - Decommission request filed
+          is_nullable: true
+          is_unique: false
+      - id: 64fdfb1b-86de-47f4-8d0f-aad7d8f73424
+        name: cloud_instances
+        description: ''
+        pk:
+        - instance_id
+        type: base table
+        columns:
+        - id: 20bdec0a-1a01-439f-8c81-b9100e4ef5b0
+          name: instance_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - i-f6ff2400
+          - i-34abc8e4
+          - i-074dbf29
+          - i-5da90d89
+          - i-387093da
+          is_nullable: true
+          is_unique: true
+        - id: 77a85f29-124d-4031-91c3-307be9f9f2c3
+          name: name_tag
+          description: ''
+          type: TEXT
+          sample_values:
+          - web-1a-002-i
+          - web-1a-003-i
+          - web-1a-004-i
+          - web-1a-005-i
+          - web-1a-006-i
+          is_nullable: true
+          is_unique: true
+        - id: 0184ad96-9573-4b70-93f9-173c6d3898ad
+          name: private_ip
+          description: ''
+          type: TEXT
+          sample_values:
+          - 10.1.0.2
+          - 10.1.0.3
+          - 10.1.0.4
+          - 10.1.0.5
+          - 10.1.0.6
+          is_nullable: true
+          is_unique: true
+        - id: a0b793bf-d6cf-4baa-a112-a2668f4bd275
+          name: public_ip
+          description: ''
+          type: TEXT
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 5ac0b933-bcf8-44be-897e-133b84511075
+          name: security_group_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - sg-a66419
+          - sg-f03090
+          - sg-7b8c5d
+          - sg-82f2c9
+          - sg-8d3396
+          is_nullable: true
+          is_unique: true
+      - id: 1ba01a96-16fa-4bd2-9b5d-50df8adb1c6b
+        name: cmdb_assets
+        description: ''
+        pk:
+        - asset_id
+        type: base table
+        columns:
+        - id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-46286
+          - AS-13641
+          - AS-63988
+          - AS-109790
+          - AS-109633
+          is_nullable: true
+          is_unique: true
+        - id: 9cdf8cb9-2bb1-4450-8bc3-1530bcf3ae47
+          name: hostname
+          description: ''
+          type: TEXT
+          sample_values:
+          - web-1a-001
+          - web-1a-002
+          - web-1a-003
+          - web-1a-004
+          - web-1a-005
+          is_nullable: true
+          is_unique: true
+        - id: 5595536b-03d4-42cc-a7ad-92555166bf01
+          name: fqdn
+          description: ''
+          type: TEXT
+          sample_values:
+          - web-1a-001.corp.agency.example
+          - web-1a-002.corp.agency.example
+          - web-1a-003.corp.agency.example
+          - web-1a-004.corp.agency.example
+          - web-1a-005.corp.agency.example
+          is_nullable: true
+          is_unique: true
+        - id: f6390320-7b52-4a13-92ab-c30c4eeb6a39
+          name: env_code
+          description: ''
+          type: TEXT
+          sample_values:
+          - E1
+          - E2
+          - E3
+          - E4
+          is_nullable: true
+          is_unique: false
+        - id: e0217915-8b7f-4e8f-92e9-a7b399c39dac
+          name: tier_code
+          description: ''
+          type: TEXT
+          sample_values:
+          - T3
+          - T2
+          - T1
+          - T0
+          is_nullable: true
+          is_unique: false
+        - id: 2a106be5-f9ee-40c2-bdce-021fce838aba
+          name: service_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - SVC-2042
+          - SVC-1518
+          - SVC-1914
+          - SVC-0374
+          - SVC-1542
+          is_nullable: true
+          is_unique: false
+        - id: 795e035b-cf0d-4a0c-b99f-da590527ba33
+          name: owner_team
+          description: ''
+          type: TEXT
+          sample_values:
+          - Case Management
+          - Cloud Enablement
+          - Security Operations
+          - Web Services
+          - Research Computing
+          is_nullable: true
+          is_unique: false
+        - id: a3a47917-1719-4298-8a0b-c406c4a467e6
+          name: os_name
+          description: ''
+          type: TEXT
+          sample_values:
+          - Ubuntu Server
+          - RHEL 8
+          - RHEL 9
+          - Windows Server 2019
+          - Windows Server 2022
+          is_nullable: true
+          is_unique: false
+        - id: 4924052c-3c23-466c-9ca5-b73e5ce3a736
+          name: os_build
+          description: ''
+          type: TEXT
+          sample_values:
+          - 22.04.5
+          - 8.10-2026.06
+          - 9.4-2026.08
+          - '17763.6414'
+          - '20348.2700'
+          is_nullable: true
+          is_unique: false
+        - id: a9382a4f-5a40-40ea-b8cb-5dc9d15f1d94
+          name: status_code
+          description: ''
+          type: TEXT
+          sample_values:
+          - A
+          - R
+          is_nullable: true
+          is_unique: false
+        - id: 25365cfe-fec8-4af9-a20b-a3bcde4b7e28
+          name: retired_on
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-01-12'
+          - '2026-01-27'
+          - '2026-04-30'
+          - '2026-04-23'
+          - '2025-12-24'
+          is_nullable: true
+          is_unique: false
+      - id: bbe67cb5-155c-4c7e-85d4-03f1d36ce020
+        name: controls
+        description: ''
+        pk:
+        - control_id
+        type: base table
+        columns:
+        - id: c28ac752-282a-4c38-9336-d8665b02e024
+          name: control_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CTL-0301
+          - CTL-0302
+          - CTL-0303
+          - CTL-0304
+          - CTL-0305
+          is_nullable: true
+          is_unique: true
+        - id: 9523b4d5-9f5f-4253-b117-9b1e3e9a8226
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-60399
+          - AS-117465
+          - AS-77010
+          - AS-122815
+          - AS-55868
+          is_nullable: true
+          is_unique: true
+        - id: 2561cfb3-fda0-484e-8f00-bf8a34ac38b2
+          name: cve_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CVE-2024-6387
+          - CVE-2024-0985
+          - CVE-2024-2398
+          - CVE-2026-23744
+          - CVE-2023-0286
+          is_nullable: true
+          is_unique: false
+        - id: 7aca9184-0d74-4f33-8300-7c56422af340
+          name: kind
+          description: ''
+          type: TEXT
+          sample_values:
+          - waf_vpatch
+          - config
+          is_nullable: true
+          is_unique: false
+        - id: a0e7960e-078a-4e30-801a-5167d52b8690
+          name: active_from
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-04-21'
+          - '2026-06-05'
+          - '2026-03-13'
+          - '2026-03-07'
+          - '2026-05-04'
+          is_nullable: true
+          is_unique: true
+        - id: 4ebfd7a4-c3f4-4b9a-9c2e-a70c4db212c4
+          name: active_to
+          description: ''
+          type: TEXT
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+      - id: cda6d41f-beca-47a9-9c27-7cb801969a94
+        name: edr_hosts
+        description: ''
+        pk:
+        - sensor_id
+        type: base table
+        columns:
+        - id: 4bdb2b19-bc69-4a36-bfd8-ba101fde6634
+          name: sensor_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - SNS-10000
+          - SNS-10001
+          - SNS-10002
+          - SNS-10003
+          - SNS-10004
+          is_nullable: true
+          is_unique: true
+        - id: de5566d8-2ff3-4566-95eb-95ee7c2ec512
+          name: host_label
+          description: ''
+          type: TEXT
+          sample_values:
+          - web-1a-001
+          - WEB-1A-002
+          - web-1a-003
+          - WEB-1A-004
+          - WEB-1A-005
+          is_nullable: true
+          is_unique: true
+        - id: c2b44386-9f53-4189-99ca-b6e92c53df0c
+          name: last_seen
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-11-15T23:01:35Z'
+          - '2026-11-15T22:37:18Z'
+          - '2026-11-15T23:00:36Z'
+          - '2026-11-15T23:02:52Z'
+          - '2026-11-15T23:26:52Z'
+          is_nullable: true
+          is_unique: false
+      - id: 181e2b97-ebfa-4e83-8e98-3351789591d2
+        name: epss_scores
+        description: ''
+        pk:
+        - cve_id
+        type: base table
+        columns:
+        - id: d3977244-ccca-4edc-b7c0-5fff8d96f6f1
+          name: cve_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CVE-2017-0144
+          - CVE-2019-19781
+          - CVE-2021-23017
+          - CVE-2021-26855
+          - CVE-2021-41773
+          is_nullable: true
+          is_unique: true
+        - id: a69101ac-094f-427b-96f2-c03e3451b03d
+          name: epss
+          description: ''
+          type: REAL
+          sample_values:
+          - 0.99999
+          - 0.9923
+          - 0.53461
+          - 0.99996
+          - 0.99992
+          is_nullable: true
+          is_unique: false
+        - id: eda661b2-60a3-4ab1-ab5e-6883b189084f
+          name: percentile
+          description: ''
+          type: REAL
+          sample_values:
+          - 1.0
+          - 0.99936
+          - 0.99998
+          - 0.99007
+          - 0.99988
+          is_nullable: true
+          is_unique: false
+        - id: 8d7b7496-c6a0-4cad-a327-15beca244d1f
+          name: score_date
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-11-16'
+          is_nullable: true
+          is_unique: false
+      - id: 6907f901-bc04-418c-a11f-0ebce7e19dcb
+        name: exceptions
+        description: ''
+        pk:
+        - exception_id
+        type: base table
+        columns:
+        - id: 33b583dc-eb7e-49e2-993a-8a4a1c377760
+          name: exception_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - EXC-1201
+          - EXC-1202
+          - EXC-1203
+          - EXC-1204
+          - EXC-1205
+          is_nullable: true
+          is_unique: true
+        - id: 053da78f-bd3c-455c-9276-6173f4cd3058
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-84467
+          - AS-25278
+          - AS-26844
+          - AS-151824
+          - AS-117888
+          is_nullable: true
+          is_unique: true
+        - id: 7868d8f0-e155-4033-abb5-501c889c64e8
+          name: cve_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CVE-2025-43936
+          - CVE-2021-26855
+          - CVE-2024-2398
+          - CVE-2026-23744
+          - CVE-2023-39417
+          is_nullable: true
+          is_unique: false
+        - id: 4cb79568-e045-4212-8eff-08c187cbefe4
+          name: approved_on
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-05-24'
+          - '2026-09-07'
+          - '2026-03-20'
+          - '2026-09-14'
+          - '2026-02-05'
+          is_nullable: true
+          is_unique: true
+        - id: ca7185fe-d70f-411d-a7b4-feba8f052721
+          name: expires_on
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2027-01-31'
+          - '2027-02-19'
+          - '2026-11-16'
+          - '2027-02-14'
+          - '2027-02-11'
+          is_nullable: true
+          is_unique: false
+      - id: 1b5272b6-7710-41df-93ed-1ef09699a0bc
+        name: firewall_rules
+        description: ''
+        pk:
+        - rule_id
+        type: base table
+        columns:
+        - id: f953885c-5dd4-410f-abfd-ee89a779737d
+          name: rule_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - FW-0001
+          - FW-0002
+          - FW-0003
+          - FW-0004
+          - FW-0005
+          is_nullable: true
+          is_unique: true
+        - id: 482bb95d-fcb1-401f-b4ce-8d3959117585
+          name: src_segment
+          description: ''
+          type: TEXT
+          sample_values:
+          - SEG-MGMT-1
+          - SEG-EXT-1
+          - SEG-DMZ-8B
+          - SEG-DMZ-1B
+          - SEG-DMZ-4B
+          is_nullable: true
+          is_unique: false
+        - id: 43597424-b0ab-4814-96ab-b9681d692a7c
+          name: dst_segment
+          description: ''
+          type: TEXT
+          sample_values:
+          - SEG-DATA-1
+          - SEG-DATA-6
+          - SEG-DATA-5
+          - SEG-DATA-4
+          - SEG-DATA-2
+          is_nullable: true
+          is_unique: false
+        - id: 1813272f-c152-43bf-b72d-ee2832c64251
+          name: dst_port
+          description: ''
+          type: INTEGER
+          sample_values:
+          - 22
+          - 5432
+          - 443
+          - 8443
+          - 80
+          is_nullable: true
+          is_unique: false
+        - id: 887974cb-6e7f-465d-9149-dbaba4db0505
+          name: action
+          description: ''
+          type: TEXT
+          sample_values:
+          - allow
+          - deny
+          is_nullable: true
+          is_unique: false
+        - id: 022aecd2-7e29-4945-9536-a38f56e0f5db
+          name: priority
+          description: ''
+          type: INTEGER
+          sample_values:
+          - 50
+          - 201
+          - 100
+          - 300
+          - 150
+          is_nullable: true
+          is_unique: false
+        - id: 6f91acea-81d7-46fe-a1e2-fbcccc422797
+          name: enabled_from
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2024-12-16'
+          - '2026-11-26'
+          - '2025-10-12'
+          - '2026-01-20'
+          is_nullable: true
+          is_unique: false
+        - id: b7fd32cd-7f6e-4caf-a969-92fba8873f4b
+          name: enabled_to
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-09-27'
+          - '2026-10-12'
+          is_nullable: true
+          is_unique: true
+      - id: cb5bf78a-e14a-4a9f-be9e-aba22e612d3c
+        name: interfaces
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 74afa1c0-bd30-400a-9c75-eb734991ac29
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-46286
+          - AS-13641
+          - AS-63988
+          - AS-109790
+          - AS-109633
+          is_nullable: true
+          is_unique: true
+        - id: 4f7634a4-1977-4bb0-9200-0cfe26787f9f
+          name: segment_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - SEG-DMZ-1A
+          - SEG-DMZ-1B
+          is_nullable: true
+          is_unique: false
+        - id: 41f4fc7e-8eb8-4eeb-9f0e-3fadc05c3b0b
+          name: ip
+          description: ''
+          type: TEXT
+          sample_values:
+          - 10.1.0.1
+          - 10.1.0.2
+          - 10.1.0.3
+          - 10.1.0.4
+          - 10.1.0.5
+          is_nullable: true
+          is_unique: true
+      - id: 79d65888-9209-48c4-8896-60c2f4a893d5
+        name: ip_leases
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: f9a62b4f-7bcb-4229-a5af-c58ecfb45c2a
+          name: ip
+          description: ''
+          type: TEXT
+          sample_values:
+          - 10.1.0.1
+          - 10.1.0.2
+          - 10.1.0.3
+          - 10.1.0.4
+          - 10.1.0.5
+          is_nullable: true
+          is_unique: true
+        - id: 01b5273e-5065-4280-9ad8-89be6be833b8
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-46286
+          - AS-13641
+          - AS-63988
+          - AS-109790
+          - AS-109633
+          is_nullable: true
+          is_unique: true
+        - id: c095dfc6-e0f7-4a86-87f2-6de889896d89
+          name: lease_start
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-04-12'
+          - '2025-11-05'
+          - '2025-12-16'
+          - '2025-04-23'
+          - '2026-07-06'
+          is_nullable: true
+          is_unique: false
+        - id: 2974993a-1f47-4aeb-b758-b3b9eb5973aa
+          name: lease_end
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-11-06T09:00:00Z'
+          is_nullable: true
+          is_unique: false
+      - id: f6101c2c-60e5-4379-9caa-83e573bb9af6
+        name: kev_catalog
+        description: ''
+        pk:
+        - cve_id
+        type: base table
+        columns:
+        - id: 48d64ad5-bc98-4678-9f30-85632d7b0690
+          name: cve_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CVE-2002-0367
+          - CVE-2004-0210
+          - CVE-2004-1464
+          - CVE-2005-2773
+          - CVE-2006-1547
+          is_nullable: true
+          is_unique: true
+        - id: 8a25a4b9-585a-4d5d-9372-b7196d521dbb
+          name: vendor_project
+          description: ''
+          type: TEXT
+          sample_values:
+          - Microsoft
+          - Cisco
+          - Adobe
+          - Apple
+          - Google
+          is_nullable: true
+          is_unique: false
+        - id: 33fc691e-2ab5-42f2-b56c-71eedc4aa4f3
+          name: product
+          description: ''
+          type: TEXT
+          sample_values:
+          - Windows
+          - Internet Explorer
+          - Multiple Products
+          - Flash Player
+          - Office
+          is_nullable: true
+          is_unique: false
+        - id: 6c2c88a1-adcd-4206-b54c-7a269cc5cb5a
+          name: vulnerability_name
+          description: ''
+          type: TEXT
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: e2cf5a2c-f9ba-4e43-9778-ed2d6889a3ca
+          name: date_added
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2021-11-03'
+          - '2022-03-03'
+          - '2022-03-25'
+          - '2022-06-08'
+          - '2022-05-25'
+          is_nullable: true
+          is_unique: false
+        - id: 05d168aa-6fda-49a2-80b6-c397a30aa305
+          name: due_date
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2022-05-03'
+          - '2021-11-17'
+          - '2022-03-24'
+          - '2022-04-15'
+          - '2022-06-22'
+          is_nullable: true
+          is_unique: false
+        - id: 456ceb1d-a5bd-4e08-b83d-7e448e432d90
+          name: known_ransomware
+          description: ''
+          type: TEXT
+          sample_values:
+          - Unknown
+          - Known
+          is_nullable: true
+          is_unique: false
+      - id: 80f7bf36-c7db-4034-8071-9043665e6a37
+        name: scanner_findings
+        description: ''
+        pk:
+        - finding_id
+        type: base table
+        columns:
+        - id: ee4d6601-706f-4882-9d5a-dc63347b1db0
+          name: finding_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - FND-0329390
+          - FND-0343928
+          - FND-0195192
+          - FND-0345138
+          - FND-0180204
+          is_nullable: true
+          is_unique: true
+        - id: 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+          name: target
+          description: ''
+          type: TEXT
+          sample_values:
+          - 10.19.0.165
+          - 10.23.2.91
+          - 10.24.2.97
+          - 10.16.2.59
+          - 10.33.9.221
+          is_nullable: true
+          is_unique: false
+        - id: 45e8075d-6911-4e31-ad7a-24353bf37234
+          name: cve_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CVE-2023-0286
+          - CVE-2021-23017
+          - CVE-2026-2699
+          - CVE-2024-27316
+          - CVE-2023-39417
+          is_nullable: true
+          is_unique: false
+        - id: 63c0f9a8-8fbf-40b5-8991-cbad0eef0f0f
+          name: detected_version
+          description: ''
+          type: TEXT
+          sample_values:
+          - 1.20.0
+          - 3.0.7
+          - 22.6R2.2
+          - 2.4.58
+          - 5.12.3
+          is_nullable: true
+          is_unique: false
+        - id: 0c32fd4d-5fff-4a5c-8309-57f12021b8a2
+          name: cvss_base
+          description: ''
+          type: REAL
+          sample_values:
+          - 9.8
+          - 8.8
+          - 7.5
+          - 9.1
+          - 7.4
+          is_nullable: true
+          is_unique: false
+        - id: 9be79227-5528-4d76-8334-224cf1d63dd4
+          name: first_seen
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-07-02T16:38:51Z'
+          - '2026-09-26T15:44:46Z'
+          - '2026-09-28T15:48:14Z'
+          - '2026-07-10T10:18:55Z'
+          - '2026-10-12T06:23:48Z'
+          is_nullable: true
+          is_unique: true
+        - id: b3d19222-3773-49a1-8d60-070812e623a7
+          name: last_seen
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2026-11-09T19:40:45Z'
+          - '2026-11-12T08:05:02Z'
+          - '2026-11-13T17:28:34Z'
+          - '2026-11-13T07:25:37Z'
+          - '2026-11-12T11:09:57Z'
+          is_nullable: true
+          is_unique: false
+        - id: b67ad979-c779-466f-9221-9a77ae6eb655
+          name: state_code
+          description: ''
+          type: TEXT
+          sample_values:
+          - O
+          - V
+          - F
+          - X
+          is_nullable: true
+          is_unique: false
+      - id: bfafb3e1-d63e-4573-be3d-82f8f8b09f6e
+        name: segments
+        description: ''
+        pk:
+        - segment_id
+        type: base table
+        columns:
+        - id: f8f09d40-836d-4e58-a7af-c97119d26093
+          name: segment_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - SEG-EXT-1
+          - SEG-DMZ-1A
+          - SEG-DMZ-1B
+          - SEG-APP-1
+          - SEG-DATA-1
+          is_nullable: true
+          is_unique: true
+        - id: c73e8e1a-d7bc-4a2b-852e-016682fb1424
+          name: zone_code
+          description: ''
+          type: TEXT
+          sample_values:
+          - DMZ
+          - APP
+          - DATA
+          - EXT
+          - MGMT
+          is_nullable: true
+          is_unique: false
+      - id: 4a083b7a-204d-4f27-8161-53fc8a2b9e71
+        name: software_inventory
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: dcb8b20b-f2ed-41f3-8813-79c9a33da381
+          name: asset_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-85255
+          - AS-83185
+          - AS-30942
+          - AS-155478
+          - AS-33602
+          is_nullable: true
+          is_unique: false
+        - id: fc0eb16b-50d3-430d-a767-3f58b3844304
+          name: product
+          description: ''
+          type: TEXT
+          sample_values:
+          - Apache HTTP Server
+          - bash
+          - OpenBSD OpenSSH
+          - OpenSSL
+          - OpenSSL OpenSSL
+          is_nullable: true
+          is_unique: false
+        - id: 9bbbe91a-61f9-4885-a70c-fe7bb67f199a
+          name: version
+          description: ''
+          type: TEXT
+          sample_values:
+          - 8.6.0
+          - 5.2.21
+          - 3.0.13
+          - '252'
+          - 9.6p1
+          is_nullable: true
+          is_unique: false
+        - id: 3ad86616-a0d5-4ab0-b030-81f771caa207
+          name: build
+          description: ''
+          type: TEXT
+          sample_values:
+          - 8.6.0
+          - 5.2.21
+          - 3.0.13
+          - '252'
+          - 9.6p1
+          is_nullable: true
+          is_unique: false
+      - id: a02b09c4-187f-4fa1-b04b-3b7535cd6555
+        name: trust_edges
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: df098284-754a-4d13-8b66-9a50ec6409c0
+          name: src_asset
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-114768
+          - AS-19950
+          - AS-22464
+          - AS-122136
+          - AS-19641
+          is_nullable: true
+          is_unique: false
+        - id: 6bc004dd-bc70-4a19-ac6f-86bddfef64d5
+          name: dst_asset
+          description: ''
+          type: TEXT
+          sample_values:
+          - AS-126481
+          - AS-100589
+          - AS-98819
+          - AS-139949
+          - AS-46323
+          is_nullable: true
+          is_unique: false
+        - id: f50e48d2-279f-4ac0-9004-1e15b25c4f45
+          name: account
+          description: ''
+          type: TEXT
+          sample_values:
+          - adm_ops
+          - svc_app1
+          - svc_app3
+          - svc_app8
+          - svc_app5
+          is_nullable: true
+          is_unique: false
+        - id: ae3c7003-69fb-4375-92cb-b41f4a670172
+          name: kind
+          description: ''
+          type: TEXT
+          sample_values:
+          - admin
+          - svc_account
+          is_nullable: true
+          is_unique: false
+      - id: 7316fcdd-fc50-4f40-89d2-52f5df913966
+        name: vulnrichment
+        description: ''
+        pk:
+        - cve_id
+        type: base table
+        columns:
+        - id: df4565b7-e86b-4def-8659-d750b1d38cbc
+          name: cve_id
+          description: ''
+          type: TEXT
+          sample_values:
+          - CVE-2017-0144
+          - CVE-2019-19781
+          - CVE-2021-26855
+          - CVE-2021-41773
+          - CVE-2021-42013
+          is_nullable: true
+          is_unique: true
+        - id: 7bfdc988-97e2-4687-a271-e7c644487017
+          name: exploitation
+          description: ''
+          type: TEXT
+          sample_values:
+          - active
+          - none
+          - poc
+          is_nullable: true
+          is_unique: false
+        - id: 33d83ae2-44c4-464d-82ee-f47c7abd5bb5
+          name: automatable
+          description: ''
+          type: TEXT
+          sample_values:
+          - 'no'
+          - 'yes'
+          is_nullable: true
+          is_unique: false
+        - id: 929b7e47-fdda-47c3-ae16-c98384b627fe
+          name: technical_impact
+          description: ''
+          type: TEXT
+          sample_values:
+          - total
+          - partial
+          is_nullable: true
+          is_unique: false
+        - id: 67e13fb8-3369-4568-af90-f0daaefc84b8
+          name: ssvc_version
+          description: ''
+          type: TEXT
+          sample_values:
+          - 2.0.3
+          is_nullable: true
+          is_unique: false
+        - id: e5f961b4-7484-4d84-a054-05f280c2d3b5
+          name: ssvc_timestamp
+          description: ''
+          type: TEXT
+          sample_values:
+          - '2025-02-04'
+          - '2026-11-10'
+          - '2022-02-07'
+          - '2020-01-08'
+          - '2021-03-01'
+          is_nullable: true
+          is_unique: false
+  foreign_keys:
+  - source_column_id: 74afa1c0-bd30-400a-9c75-eb734991ac29
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: df098284-754a-4d13-8b66-9a50ec6409c0
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: 2a106be5-f9ee-40c2-bdce-021fce838aba
+    target_column_id: d0a2e6da-cfc1-42a4-8b4f-061fea75498c
+  - source_column_id: dcb8b20b-f2ed-41f3-8813-79c9a33da381
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: 482bb95d-fcb1-401f-b4ce-8d3959117585
+    target_column_id: f8f09d40-836d-4e58-a7af-c97119d26093
+  - source_column_id: 053da78f-bd3c-455c-9276-6173f4cd3058
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: 01b5273e-5065-4280-9ad8-89be6be833b8
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: 4f7634a4-1977-4bb0-9200-0cfe26787f9f
+    target_column_id: f8f09d40-836d-4e58-a7af-c97119d26093
+  - source_column_id: be14efd2-e47a-4e4b-affe-2f516864ca4e
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: 43597424-b0ab-4814-96ab-b9681d692a7c
+    target_column_id: f8f09d40-836d-4e58-a7af-c97119d26093
+  - source_column_id: 6bc004dd-bc70-4a19-ac6f-86bddfef64d5
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  - source_column_id: 9523b4d5-9f5f-4253-b117-9b1e3e9a8226
+    target_column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+  joins: []
+semantic_layer:
+  terms:
+  - id: d20cb654-a766-4c59-995e-17ac8d20dfdc
+    name: Business Service
+    description: 'Business service: A business service that assets belong to. Its
+      hva_designation flag comes from the 2023 inventory and is not authoritative:
+      SOP-SEC-003 says the asset tier code decides. Relationship: Asset -> Business
+      service (many-to-one): belongs to; via cmdb_assets.service_id = business_services.service_id.'
+    represents:
+    - 3894ee59-462e-4665-8c54-943b8c2e83c9
+    columns_attributes:
+    - id: aa091064-2208-47eb-9bf3-aa5f5df27942
+      name: HVA Designation
+      description: Legacy flag Y, N or null; null is not N; never use it to define
+        a high-value asset
+      column_id: 1d2f4529-2b6d-421f-b4a1-4441ef5735ad
+    - id: c8fb296f-0669-4ad4-9fd6-11dfdbb74047
+      name: Service Name
+      description: Service name
+      column_id: 58f9d157-2ade-40d0-b2ed-6416f7e29fab
+    - id: e70cb73b-f399-4903-92e1-1f115d3e6338
+      name: Service ID
+      description: A unique alphanumeric identifier assigned to each service for system
+        reference and tracking.
+      column_id: d0a2e6da-cfc1-42a4-8b4f-061fea75498c
+  - id: a440d6a7-e040-4436-960b-449d6a9c952c
+    name: Change Ticket
+    description: A change management ticket tracking creation, resolution, and summary
+      details.
+    represents:
+    - 1ed4121f-c1ca-4a38-8064-91f531191284
+    columns_attributes:
+    - id: 0706fdd8-b701-49b3-ad9c-daab0fbec5d9
+      name: Summary
+      description: Brief textual description summarizing the nature or purpose of
+        the change request.
+      column_id: 8766dd95-e5c0-4f68-9e3b-2d93a3d8378a
+    - id: 533460f7-92b9-4c97-ae8d-26e7a8694a70
+      name: Opened Date
+      description: "Date the change ticket was created or opened, stored as text in\
+        \ ISO 8601 format (YYYY-MM-DD). \u2014 format: YYYY-MM-DD"
+      column_id: b7b52054-6987-4d7a-8255-a9c54fe66e51
+    - id: 848dd2f6-2630-44db-9ef7-8c7d141e5d34
+      name: Ticket ID
+      description: Unique identifier for a change management ticket, using a CHG-prefixed
+        sequential numbering scheme.
+      column_id: a05719f7-25b0-4beb-85ed-ffa8744dd2b2
+    - id: 8fab45d2-4bca-47b4-a4df-9de76967409c
+      name: Closed Date
+      description: "Date the change ticket was resolved or closed, stored as text\
+        \ in ISO 8601 format (YYYY-MM-DD). \u2014 format: YYYY-MM-DD"
+      column_id: b681ec36-beea-4424-b2e2-e76982cbcdc6
+  - id: fef82094-47b4-49c8-89ae-bd4521023025
+    name: Cloud Instance
+    description: ''
+    represents:
+    - 64fdfb1b-86de-47f4-8d0f-aad7d8f73424
+    columns_attributes:
+    - id: 1c4d7e66-742d-4086-af6a-fa4e45716af1
+      name: Public IP
+      description: Publicly routable IPv4 address assigned to the instance for external
+        internet access.
+      column_id: a0b793bf-d6cf-4baa-a112-a2668f4bd275
+    - id: 2f50e8ec-1eaa-4d03-9505-562fa502bab9
+      name: Name Tag
+      description: Human-readable tag assigned to the instance following a structured
+        naming convention indicating environment, role, and sequence number.
+      column_id: 77a85f29-124d-4031-91c3-307be9f9f2c3
+    - id: 3dbd80ec-6285-406b-b193-2f70fdda97f8
+      name: Instance ID
+      description: Unique identifier for a cloud compute instance, following the AWS
+        EC2 instance ID format with an 'i-' prefix.
+      column_id: 20bdec0a-1a01-439f-8c81-b9100e4ef5b0
+    - id: b5125f3f-2dc9-4882-bd2e-a75a50df1b2b
+      name: Private IP
+      description: Internal IPv4 address assigned to the instance within a private
+        network for internal communication.
+      column_id: 0184ad96-9573-4b70-93f9-173c6d3898ad
+  - id: 67366322-2703-427a-a4fc-9f3af4a93671
+    name: CMDB Asset
+    description: 'Asset: A configuration item in the CMDB. Retired assets (status_code
+      R) stay in the table and the scanner keeps reporting them. High-value asset:
+      An asset whose tier_code is ''T0'' and whose status_code is ''A''. A retired
+      T0 asset is not a target. Source: SOP-SEC-003. Internet-facing asset: An asset
+      with an interface in a segment that the first-match in-force rule from SEG-EXT-1
+      allows directly (one hop). Reachable from the internet is the wider, transitive
+      notion and is not this term. cloud_instances.public_ip says nothing about reachability.
+      Source: SOP-SEC-021. Relationship: Open finding -> Asset (many-to-one): found
+      on, resolved time-aware; via scanner_findings.target = ip_leases.ip with ip_leases.lease_start
+      <= scanner_findings.last_seen and ip_leases.lease_end empty or > scanner_findings.last_seen,
+      then ip_leases.asset_id = cmdb_assets.asset_id; or scanner_findings.target =
+      cmdb_assets.hostname; or scanner_findings.target = upper(cmdb_assets.hostname);
+      or scanner_findings.target = cmdb_assets.hostname || ''-i''. Relationship: Asset
+      -> Business service (many-to-one): belongs to; via cmdb_assets.service_id =
+      business_services.service_id. Relationship: Asset -> Segment (many-to-many through
+      interfaces): has an interface in; via interfaces.asset_id = cmdb_assets.asset_id
+      and interfaces.segment_id = segments.segment_id. Relationship: Asset -> IP lease
+      (one-to-many, time-bounded): held the IP between lease_start and lease_end;
+      via ip_leases.asset_id = cmdb_assets.asset_id. Relationship: Asset -> EDR host
+      (one-to-one by alias, no key): sensor label is the hostname in either case;
+      via lower(edr_hosts.host_label) = cmdb_assets.hostname. Relationship: Asset
+      -> Cloud instance (one-to-one by alias, no key): name tag is the hostname with
+      the suffix -i; via cloud_instances.name_tag = cmdb_assets.hostname || ''-i''.
+      Relationship: Control -> Asset and CVE (many-to-one): compensating control on
+      one asset for one CVE, valid between active_from and active_to; via controls.asset_id
+      = cmdb_assets.asset_id and controls.cve_id = scanner_findings.cve_id. Relationship:
+      Exception -> Asset and CVE (many-to-one): approved risk exception on one asset
+      for one CVE until expires_on; via exceptions.asset_id = cmdb_assets.asset_id
+      and exceptions.cve_id = scanner_findings.cve_id. Relationship: Trust edge ->
+      Asset (many-to-one twice): service-account or admin relationship from src_asset
+      to dst_asset; via trust_edges.src_asset = cmdb_assets.asset_id and trust_edges.dst_asset
+      = cmdb_assets.asset_id.'
+    represents:
+    - 1ba01a96-16fa-4bd2-9b5d-50df8adb1c6b
+    columns_attributes:
+    - id: 1bc6ae97-7ec0-460c-81f8-e492aabae3ae
+      name: Hostname
+      description: Short hostname, lower case; aliases in other tables derive from
+        it
+      column_id: 9cdf8cb9-2bb1-4450-8bc3-1530bcf3ae47
+    - id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+      name: Asset ID
+      description: Unique identifier for the asset.
+      column_id: 5b34388b-f7b1-4613-b920-afe122c1fcf3
+    - id: 4008a94c-8557-4ce6-aaa8-63a6a0b6cf18
+      name: Status Code
+      description: 'A active or R retired High-value asset: must be A'
+      column_id: a9382a4f-5a40-40ea-b8cb-5dc9d15f1d94
+    - id: 5ddcd600-f926-4e66-9435-b8433b1e2f5a
+      name: FQDN
+      description: Fully qualified name
+      column_id: 5595536b-03d4-42cc-a7ad-92555166bf01
+    - id: 625df224-6701-4649-9804-f9926898e967
+      name: Tier Code
+      description: 'Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003) High-value
+        asset: T0 marks a high-value asset'
+      column_id: e0217915-8b7f-4e8f-92e9-a7b399c39dac
+    - id: 77cadd02-6347-4f0c-ae51-d56d0ceb0268
+      name: OS Build
+      description: Build or version number of the operating system.
+      column_id: 4924052c-3c23-466c-9ca5-b73e5ce3a736
+    - id: 8e5ee511-858b-4af8-8687-ecdd47a02e99
+      name: Retired On
+      description: Retirement date, empty while active
+      column_id: 25365cfe-fec8-4af9-a20b-a3bcde4b7e28
+    - id: c0ff3e86-400e-4f37-a066-d91b235ed066
+      name: Environment Code
+      description: 'Environment code: E1 production, E2 staging, E3 development, E4
+        lab (SOP-SEC-011)'
+      column_id: f6390320-7b52-4a13-92ab-c30c4eeb6a39
+    - id: dc7cef6a-eab6-4cbe-a224-acf2e646fbb4
+      name: Owner Team
+      description: Team accountable for remediation
+      column_id: 795e035b-cf0d-4a0c-b99f-da590527ba33
+    - id: e04a75f5-97f2-42a2-8f89-e74c0f87322f
+      name: OS Name
+      description: Name of the operating system installed on the asset.
+      column_id: a3a47917-1719-4298-8a0b-c406c4a467e6
+  - id: 17c0726c-16b3-49ff-8f82-771afa72e7f8
+    name: EDR Host
+    description: A host system monitored by the Endpoint Detection and Response (EDR)
+      platform.
+    represents:
+    - cda6d41f-beca-47a9-9c27-7cb801969a94
+    columns_attributes:
+    - id: 345064ab-62d5-4427-9cce-d2205cdf770c
+      name: Last Seen
+      description: The most recent timestamp in UTC when the host was observed or
+        reported as active, recorded in ISO 8601 format.
+      column_id: c2b44386-9f53-4189-99ca-b6e92c53df0c
+    - id: 83a3a9e7-2f56-41f6-985e-2e1c00198841
+      name: Host Label
+      description: A unique identifier for a host system, following a naming convention
+        that indicates the service type, availability zone, and instance number.
+      column_id: de5566d8-2ff3-4566-95eb-95ee7c2ec512
+  - id: aa155a2f-8007-4c9c-997e-d9bb5d006bb7
+    name: EPSS Score
+    description: Exploit Prediction Scoring System score for a vulnerability, including
+      its percentile rank and the date it was calculated.
+    represents:
+    - 181e2b97-ebfa-4e83-8e98-3351789591d2
+    columns_attributes:
+    - id: 00bf0074-e2b7-4c4f-bbe6-fed39f878bce
+      name: Score
+      description: EPSS score representing the probability that a vulnerability will
+        be exploited in the wild, ranging from 0 to 1.
+      column_id: a69101ac-094f-427b-96f2-c03e3451b03d
+    - id: 80c96981-0f17-4cf9-9e0b-84b1a395d032
+      name: Score Date
+      description: "Date when the EPSS score was calculated or published, in YYYY-MM-DD\
+        \ format. \u2014 format: YYYY-MM-DD"
+      column_id: 8d7b7496-c6a0-4cad-a327-15beca244d1f
+    - id: eafdc546-6ff7-4ebf-a741-b85ea3b7e62f
+      name: Percentile
+      description: Percentile rank of the EPSS score relative to all scored vulnerabilities,
+        indicating its relative exploit likelihood.
+      column_id: eda661b2-60a3-4ab1-ab5e-6883b189084f
+  - id: ae950ce7-90c1-473d-a46e-2f20f8467c9d
+    name: Exception
+    description: A record representing an exception with its approval and expiration
+      dates.
+    represents:
+    - 6907f901-bc04-418c-a11f-0ebce7e19dcb
+    columns_attributes:
+    - id: 771cb739-b7cf-4370-971d-8f10a3f84929
+      name: Approved On
+      description: "Date on which the exception was approved. \u2014 format: YYYY-MM-DD"
+      column_id: 4cb79568-e045-4212-8eff-08c187cbefe4
+    - id: 9f9a26f6-bb1e-40a1-a3f6-2329f511ece3
+      name: Exception ID
+      description: Unique identifier assigned to each exception record.
+      column_id: 33b583dc-eb7e-49e2-993a-8a4a1c377760
+    - id: feeeccb4-e225-405e-b2bb-c7b2c9d8da6f
+      name: Expires On
+      description: "Date on which the exception ceases to be valid. \u2014 format:\
+        \ YYYY-MM-DD"
+      column_id: ca7185fe-d70f-411d-a7b4-feba8f052721
+  - id: 0dd6b434-a421-4c7b-8c81-12a1d81cfc13
+    name: Firewall Rule
+    description: 'In-force firewall rule: A rule whose enabled_from is on or before
+      the as-of date and whose enabled_to is empty or after it. Rules are evaluated
+      per (src_segment, dst_segment) in ascending priority number and the first match
+      decides; a pair with no in-force rule is deny; traffic within a segment is not
+      filtered. Source: SOP-SEC-021. Relationship: In-force firewall rule -> Segment
+      (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment
+      = segments.segment_id and firewall_rules.dst_segment = segments.segment_id.'
+    represents:
+    - 1b5272b6-7710-41df-93ed-1ef09699a0bc
+    columns_attributes:
+    - id: 01aaa5ed-1b27-4755-b7c0-74355a508493
+      name: Enabled From
+      description: Start of validity
+      column_id: 6f91acea-81d7-46fe-a1e2-fbcccc422797
+    - id: 03fed76b-f2f0-4024-82e9-b044aae28487
+      name: Rule ID
+      description: Unique identifier for a firewall rule.
+      column_id: f953885c-5dd4-410f-abfd-ee89a779737d
+    - id: 47c45118-1c22-45ea-880b-215951c141d4
+      name: Enabled To
+      description: End of validity, empty while open
+      column_id: b7fd32cd-7f6e-4caf-a969-92fba8873f4b
+    - id: ac8e18d7-9b7f-4437-a5e3-6fdec9ad4a1f
+      name: Action
+      description: allow or deny
+      column_id: 887974cb-6e7f-465d-9149-dbaba4db0505
+    - id: bb7995b7-6c5c-4aa7-bed4-098a6f312387
+      name: Priority
+      description: Smaller number wins
+      column_id: 022aecd2-7e29-4945-9536-a38f56e0f5db
+    - id: c94cc5b8-df30-407b-9144-07ca328ce966
+      name: Destination Port
+      description: Port, ignored for reachability
+      column_id: 1813272f-c152-43bf-b72d-ee2832c64251
+  - id: 1f05f688-e7d0-4320-b480-dd0897df43b5
+    name: IP Lease
+    description: Represents a lease assignment of an IP address to a device over a
+      time period.
+    represents:
+    - 79d65888-9209-48c4-8896-60c2f4a893d5
+    columns_attributes:
+    - id: 0dc9e5c0-9fa4-41c5-b0a5-f06225bdbfd8
+      name: Lease Start Date
+      description: "The start date of the lease period. \u2014 format: YYYY-MM-DD"
+      column_id: c095dfc6-e0f7-4a86-87f2-6de889896d89
+    - id: b54e07ec-4545-4c6b-b685-ead0846de42d
+      name: Lease End Date
+      description: The end date and time of the lease period in UTC.
+      column_id: 2974993a-1f47-4aeb-b758-b3b9eb5973aa
+    - id: f6a2c12c-009d-433c-a541-e6d0afb25bf8
+      name: IP Address
+      description: The IP address assigned to a device or lease.
+      column_id: f9a62b4f-7bcb-4229-a5af-c58ecfb45c2a
+  - id: 154d8cf2-8054-4f53-b740-b2952980db1f
+    name: Known Exploited Vulnerability
+    description: 'KEV catalog entry: The public KEV snapshot loaded as a table. Membership
+      is decided by a join on cve_id, not by a flag on the finding. Relationship:
+      Open finding -> KEV catalog entry (many-to-one): is a KEV finding when the join
+      matches; via scanner_findings.cve_id = kev_catalog.cve_id. Relationship: KEV
+      catalog entry -> CVE decision points (Vulnrichment) (one-to-zero-or-one): is
+      enriched by; via kev_catalog.cve_id = vulnrichment.cve_id.'
+    represents:
+    - f6101c2c-60e5-4379-9caa-83e573bb9af6
+    columns_attributes:
+    - id: 0073bd15-08ab-4140-8dea-e31bce341947
+      name: CVE ID
+      description: Unique identifier for a publicly disclosed cybersecurity vulnerability
+        in CVE format.
+      column_id: 48d64ad5-bc98-4678-9f30-85632d7b0690
+    - id: 03e702c1-a996-4938-bc06-cff66e70e84e
+      name: Known Ransomware
+      description: Known ransomware use, text
+      column_id: 456ceb1d-a5bd-4e08-b83d-7e448e432d90
+    - id: 1deea4e0-6918-48ac-8efa-7d5a2c545bc2
+      name: Due Date
+      description: 'CISA''s catalog due date: under BOD 26-04 for entries added since
+        2026-06-10 (CISA''s estimate, which assumes an exposure), under the revoked
+        BOD 22-01 before. Not the per-host deadline.'
+      column_id: 05d168aa-6fda-49a2-80b6-c397a30aa305
+    - id: 442d106e-c383-48c7-93f7-fbe78c186d21
+      name: Vendor Project
+      description: Name of the organization or project that owns or maintains the
+        affected product.
+      column_id: 8a25a4b9-585a-4d5d-9372-b7196d521dbb
+    - id: 4bf5e489-dbf5-4ca7-91e4-0178b0f439c5
+      name: Vulnerability Name
+      description: Descriptive title summarizing the nature and impact of the vulnerability.
+      column_id: 6c2c88a1-adcd-4206-b54c-7a269cc5cb5a
+    - id: 69e66a09-eed9-4a99-b6b8-57bbd1e43bc3
+      name: Product
+      description: Specific software product or component impacted by the vulnerability.
+      column_id: 33fc691e-2ab5-42f2-b56c-71eedc4aa4f3
+    - id: d05fde22-6d53-47de-8f4f-77d4b6608a8c
+      name: Date Added
+      description: Date CISA added the CVE
+      column_id: e2cf5a2c-f9ba-4e43-9778-ed2d6889a3ca
+  - id: 05574423-5a14-4448-ad63-8332e838d314
+    name: Network Interface
+    description: Represents a network interface with its associated IP address.
+    represents:
+    - cb5bf78a-e14a-4a9f-be9e-aba22e612d3c
+    columns_attributes:
+    - id: 33140395-f04c-4428-a859-72506e2e84b4
+      name: IP Address
+      description: The IP address identifies the network device or endpoint associated
+        with the record.
+      column_id: 41f4fc7e-8eb8-4eeb-9f0e-3fadc05c3b0b
+  - id: b1a00157-e443-4128-b64e-6361f4f5680c
+    name: Network Segment
+    description: 'Segment: A network segment. SEG-EXT-1 (zone_code EXT) represents
+      the internet. Relationship: Asset -> Segment (many-to-many through interfaces):
+      has an interface in; via interfaces.asset_id = cmdb_assets.asset_id and interfaces.segment_id
+      = segments.segment_id. Relationship: Interface -> Segment (many-to-one): sits
+      in; via interfaces.segment_id = segments.segment_id. Relationship: In-force
+      firewall rule -> Segment (many-to-one twice): from source segment to destination
+      segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment
+      = segments.segment_id.'
+    represents:
+    - bfafb3e1-d63e-4573-be3d-82f8f8b09f6e
+    columns_attributes:
+    - id: d16866a9-0d8a-4311-9fda-8552c94b2aca
+      name: Segment ID
+      description: A unique identifier for a network segment or security zone, such
+        as external, DMZ, application, or data segments, using a standardized naming
+        convention.
+      column_id: f8f09d40-836d-4e58-a7af-c97119d26093
+  - id: f2ae3bb3-9d1e-482e-9f55-79206d638ec1
+    name: Scanner Finding
+    description: 'Open finding: A finding whose state_code is ''O'' (open) or ''F''
+      (fixed, not yet verified by a rescan). V (verified) and X (risk accepted) are
+      closed. Findings on retired assets are excluded from exposure counts. Source:
+      SOP-SEC-011. KEV finding: A finding whose cve_id is in kev_catalog. Open KEV
+      finding: a KEV finding that is also an open finding on an asset with status_code
+      ''A'', resolved to the asset by the finding-to-asset resolution. Overdue finding:
+      An open KEV finding on an active asset whose BOD 26-04 Table 1 deadline is before
+      the as-of date. The deadline is the earlier of kev_catalog.date_added and the
+      finding''s first_seen date, plus the Table 1 timeline for the host: on a publicly
+      exposed asset (SOP-SEC-021: internet-facing) 3 days when the CVE is automatable
+      or gives total control, else 14; on any other asset 3 days when it is automatable
+      and gives total control, else 14. Automatable and technical impact come from
+      the vulnrichment table (CISA always publishes them for KEV CVEs). kev_catalog.due_date
+      is not the deadline. A finding due on the as-of date is not yet overdue. Source:
+      BOD 26-04 Table 1; SOP-SEC-021. Mitigated finding (as of): An open KEV finding
+      whose (asset, CVE) pair is covered at the as-of date by a control in force (controls.active_from
+      <= :as_of and active_to empty or after it) or by an approved exception that
+      has not expired (exceptions.expires_on > :as_of). The tables are the register
+      only: memos under data/documents/ can add a control or revoke an exception,
+      and the ontology cannot see those. Finding-to-asset resolution: The asset a
+      finding belongs to. An IP target resolves through the ip_lease in force at last_seen
+      (lease_start <= last_seen and lease_end empty or after last_seen), never through
+      the current lease alone. Otherwise the target is the hostname, the upper-case
+      hostname as the EDR sensor labels it, or the hostname with the suffix -i as
+      the cloud name tag. One asset per finding; a target with no match is dropped.
+      Source: SOP-SEC-011. Relationship: Open finding -> Asset (many-to-one): found
+      on, resolved time-aware; via scanner_findings.target = ip_leases.ip with ip_leases.lease_start
+      <= scanner_findings.last_seen and ip_leases.lease_end empty or > scanner_findings.last_seen,
+      then ip_leases.asset_id = cmdb_assets.asset_id; or scanner_findings.target =
+      cmdb_assets.hostname; or scanner_findings.target = upper(cmdb_assets.hostname);
+      or scanner_findings.target = cmdb_assets.hostname || ''-i''. Relationship: Open
+      finding -> KEV catalog entry (many-to-one): is a KEV finding when the join matches;
+      via scanner_findings.cve_id = kev_catalog.cve_id. Relationship: Control -> Asset
+      and CVE (many-to-one): compensating control on one asset for one CVE, valid
+      between active_from and active_to; via controls.asset_id = cmdb_assets.asset_id
+      and controls.cve_id = scanner_findings.cve_id. Relationship: Exception -> Asset
+      and CVE (many-to-one): approved risk exception on one asset for one CVE until
+      expires_on; via exceptions.asset_id = cmdb_assets.asset_id and exceptions.cve_id
+      = scanner_findings.cve_id.'
+    represents:
+    - 80f7bf36-c7db-4034-8071-9043665e6a37
+    columns_attributes:
+    - id: 10ee0f6c-050b-4e1c-b099-bec9f3ec66b4
+      name: First Seen
+      description: 'First detection, UTC Overdue finding: the first scanner record;
+        the clock starts at the earlier of this and the KEV addition'
+      column_id: 9be79227-5528-4d76-8334-224cf1d63dd4
+    - id: 15e8dcba-9ce4-47d6-ab04-f5edfa52734b
+      name: State Code
+      description: 'O, F, V or X Overdue finding: O or F'
+      column_id: b67ad979-c779-466f-9221-9a77ae6eb655
+    - id: 75814cd1-92f5-4ddb-8a87-5bbfa0a1c000
+      name: CVSS Base Score
+      description: CVSS base score
+      column_id: 0c32fd4d-5fff-4a5c-8309-57f12021b8a2
+    - id: bfbc148a-cc48-4888-ae31-c86fdcb25766
+      name: Detected Version
+      description: Version string the scanner saw
+      column_id: 63c0f9a8-8fbf-40b5-8991-cbad0eef0f0f
+    - id: c7741ec4-e585-4867-8a08-1af1bbe8457f
+      name: Finding ID
+      description: Unique identifier for a security finding or vulnerability instance.
+      column_id: ee4d6601-706f-4882-9d5a-dc63347b1db0
+    - id: d0348197-bd62-4996-9d9c-a9fc2edb5705
+      name: Target IP
+      description: 'What the scanner reached: an IP, a hostname, an upper-case sensor
+        label or a cloud name tag Finding-to-asset resolution: IP, hostname, sensor
+        label or cloud name tag'
+      column_id: 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+    - id: d1794186-cac0-4f68-8b1d-b3e9a9c8ab02
+      name: Last Seen
+      description: 'Most recent detection, UTC; the scan time used to resolve an IP
+        target Finding-to-asset resolution: scan time for the lease lookup'
+      column_id: b3d19222-3773-49a1-8d60-070812e623a7
+  - id: 4ca71232-f41e-4d8e-9f38-585f3e51afa7
+    name: Security Control
+    description: ''
+    represents:
+    - bbe67cb5-155c-4c7e-85d4-03f1d36ce020
+    columns_attributes:
+    - id: 34cc4a6c-5326-4c0f-b687-a285c8ba5bcf
+      name: Control Type
+      description: Classification of the control type, such as WAF virtual patch or
+        configuration-based control.
+      column_id: 7aca9184-0d74-4f33-8300-7c56422af340
+    - id: 38bed0e8-e477-4552-91b3-ab51bc7f2beb
+      name: Control ID
+      description: Unique identifier for a security or compliance control, formatted
+        with a CTL prefix and sequential numbering.
+      column_id: c28ac752-282a-4c38-9336-d8665b02e024
+    - id: 582194e5-2ee5-4d5e-b58f-2e6cc6710cac
+      name: Active From
+      description: "Start date when the control becomes effective, stored as text\
+        \ in ISO 8601 format (YYYY-MM-DD). \u2014 format: YYYY-MM-DD"
+      column_id: a0e7960e-078a-4e30-801a-5167d52b8690
+    - id: ab9980e6-cef0-400c-b071-b5556a2d81be
+      name: Active To
+      description: End date when the control is no longer active, stored as text in
+        ISO 8601 format (YYYY-MM-DD).
+      column_id: 4ebfd7a4-c3f4-4b9a-9c2e-a70c4db212c4
+  - id: 5667b4ca-88be-43f8-b55b-0c6e77858f94
+    name: Software Inventory
+    description: Represents a software product entry in the inventory.
+    represents:
+    - 4a083b7a-204d-4f27-8161-53fc8a2b9e71
+    columns_attributes:
+    - id: 776196c1-a626-40c0-8077-a3a44dd50d35
+      name: Product Name
+      description: The name of the software product or component.
+      column_id: fc0eb16b-50d3-430d-a767-3f58b3844304
+    - id: 933657a6-c50d-4f4d-bc1d-dd2af3b59f1b
+      name: Version
+      description: The version identifier of the software product release.
+      column_id: 9bbbe91a-61f9-4885-a70c-fe7bb67f199a
+    - id: 96472374-8fd9-4362-ae90-e1b82b1ce959
+      name: Build
+      description: The build identifier associated with the software product release,
+        which in this dataset matches the version value.
+      column_id: 3ad86616-a0d5-4ab0-b030-81f771caa207
+  - id: 0226bf72-28fc-4388-90aa-ccc11297098f
+    name: Trust Edge
+    description: ''
+    represents:
+    - a02b09c4-187f-4fa1-b04b-3b7535cd6555
+    columns_attributes:
+    - id: 845a7329-899e-4023-8e69-013d833cbf3a
+      name: Account
+      description: The account column holds the unique identifier for an account,
+        with values indicating administrative (e.g., adm_ops) or service (e.g., svc_app1)
+        accounts.
+      column_id: f50e48d2-279f-4ac0-9004-1e15b25c4f45
+    - id: fae5dad5-7224-4865-81d9-4d410357e883
+      name: Kind
+      description: The kind column specifies the account category, with values such
+        as admin or svc_account.
+      column_id: ae3c7003-69fb-4375-92cb-b41f4a670172
+  - id: 18ccd38b-1e0e-4cff-bed9-75535c711092
+    name: Vulnerability Enrichment
+    description: 'CVE decision points (Vulnrichment): CISA''s SSVC values for a CVE,
+      as BOD 26-04 Table 1 uses them. A CVE with no row is treated as not automatable
+      with total technical impact (BOD 26-04 implementation guidance). Relationship:
+      KEV catalog entry -> CVE decision points (Vulnrichment) (one-to-zero-or-one):
+      is enriched by; via kev_catalog.cve_id = vulnrichment.cve_id.'
+    represents:
+    - 7316fcdd-fc50-4f40-89d2-52f5df913966
+    columns_attributes:
+    - id: 0183d457-ec38-4f48-b295-f05d94751f9e
+      name: SSVC Version
+      description: Version of the Stakeholder-Specific Vulnerability Categorization
+        framework used for the vulnerability assessment.
+      column_id: 67e13fb8-3369-4568-af90-f0daaefc84b8
+    - id: 252cc400-38b0-4518-a78d-6c6c1cf031ff
+      name: Automatable
+      description: 'CVE decision points (Vulnrichment): yes or no'
+      column_id: 33d83ae2-44c4-464d-82ee-f47c7abd5bb5
+    - id: 281b8507-5a5f-47b6-860f-250c644525a8
+      name: CVE ID
+      description: Unique identifier for a publicly disclosed cybersecurity vulnerability
+        in the Common Vulnerabilities and Exposures system.
+      column_id: df4565b7-e86b-4def-8659-d750b1d38cbc
+    - id: 2d87d9b1-7128-4673-98cf-78f9fc217b49
+      name: Technical Impact
+      description: 'CVE decision points (Vulnrichment): total or partial'
+      column_id: 929b7e47-fdda-47c3-ae16-c98384b627fe
+    - id: 562e551c-140a-4c22-8dc7-42bb821e3a64
+      name: SSVC Timestamp
+      description: "Date when the SSVC-based vulnerability assessment was performed\
+        \ or recorded. \u2014 format: YYYY-MM-DD"
+      column_id: e5f961b4-7484-4d84-a054-05f280c2d3b5
+    - id: 989755fc-c03c-476d-85ea-808cfab3b171
+      name: Exploitation Status
+      description: 'CVE decision points (Vulnrichment): none, poc or active'
+      column_id: 7bfdc988-97e2-4687-a271-e7c644487017
+  semantic_fks:
+  - column_attribute_id: d16866a9-0d8a-4311-9fda-8552c94b2aca
+    column_id: 43597424-b0ab-4814-96ab-b9681d692a7c
+    use_in_join_paths: true
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: 6bc004dd-bc70-4a19-ac6f-86bddfef64d5
+    use_in_join_paths: true
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: 053da78f-bd3c-455c-9276-6173f4cd3058
+    use_in_join_paths: true
+  - column_attribute_id: e70cb73b-f399-4903-92e1-1f115d3e6338
+    column_id: 2a106be5-f9ee-40c2-bdce-021fce838aba
+    use_in_join_paths: true
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: 9523b4d5-9f5f-4253-b117-9b1e3e9a8226
+    use_in_join_paths: true
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: 74afa1c0-bd30-400a-9c75-eb734991ac29
+    use_in_join_paths: true
+  - column_attribute_id: 281b8507-5a5f-47b6-860f-250c644525a8
+    column_id: 7868d8f0-e155-4033-abb5-501c889c64e8
+    use_in_join_paths: true
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: 01b5273e-5065-4280-9ad8-89be6be833b8
+    use_in_join_paths: true
+  - column_attribute_id: d16866a9-0d8a-4311-9fda-8552c94b2aca
+    column_id: 482bb95d-fcb1-401f-b4ce-8d3959117585
+    use_in_join_paths: false
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: df098284-754a-4d13-8b66-9a50ec6409c0
+    use_in_join_paths: false
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: be14efd2-e47a-4e4b-affe-2f516864ca4e
+    use_in_join_paths: true
+  - column_attribute_id: 1d4c7b28-d15d-408c-97aa-9ece8cbb84dc
+    column_id: dcb8b20b-f2ed-41f3-8813-79c9a33da381
+    use_in_join_paths: true
+  - column_attribute_id: d16866a9-0d8a-4311-9fda-8552c94b2aca
+    column_id: 4f7634a4-1977-4bb0-9200-0cfe26787f9f
+    use_in_join_paths: true
+  sql_attributes:
+    manual:
+    - id: 3995c779-8549-416c-8fba-55db4dd5ab55
+      name: Finding-to-asset resolution
+      description: 'The asset a finding belongs to. An IP target resolves through
+        the ip_lease in force at last_seen (lease_start <= last_seen and lease_end
+        empty or after last_seen), never through the current lease alone. Otherwise
+        the target is the hostname, the upper-case hostname as the EDR sensor labels
+        it, or the hostname with the suffix -i as the cloud name tag. One asset per
+        finding; a target with no match is dropped. Source: SOP-SEC-011.'
+      sql: "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings\
+        \ f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n\
+        \    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n\
+        \  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets\
+        \ a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM\
+        \ scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n\
+        \  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets\
+        \ a ON a.hostname || '-i' = f.target\n)\nSELECT finding_id, asset_id FROM\
+        \ resolved"
+      sql_column_is:
+      - 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+      - b3d19222-3773-49a1-8d60-070812e623a7
+      - 9cdf8cb9-2bb1-4450-8bc3-1530bcf3ae47
+      - ee4d6601-706f-4882-9d5a-dc63347b1db0
+      - 01b5273e-5065-4280-9ad8-89be6be833b8
+      - f9a62b4f-7bcb-4229-a5af-c58ecfb45c2a
+      - c095dfc6-e0f7-4a86-87f2-6de889896d89
+      - 5b34388b-f7b1-4613-b920-afe122c1fcf3
+      - 2974993a-1f47-4aeb-b758-b3b9eb5973aa
+      term_id: f2ae3bb3-9d1e-482e-9f55-79206d638ec1
+    - id: 332e5f4a-f952-48c1-bd29-9547e0664b39
+      name: High-value asset
+      description: 'An asset whose tier_code is ''T0'' and whose status_code is ''A''.
+        A retired T0 asset is not a target. Source: SOP-SEC-003.'
+      sql: SELECT asset_id FROM cmdb_assets WHERE tier_code = 'T0' AND status_code
+        = 'A'
+      sql_column_is:
+      - e0217915-8b7f-4e8f-92e9-a7b399c39dac
+      - 5b34388b-f7b1-4613-b920-afe122c1fcf3
+      - a9382a4f-5a40-40ea-b8cb-5dc9d15f1d94
+      term_id: 67366322-2703-427a-a4fc-9f3af4a93671
+    - id: 99f3487d-36d6-4649-9be9-2d188baf86a1
+      name: KEV finding (filter)
+      description: A finding whose cve_id is in kev_catalog; membership is decided
+        by the join, not by a flag on the finding.
+      sql: SELECT f.* FROM scanner_findings f JOIN kev_catalog k ON k.cve_id = f.cve_id
+      sql_column_is:
+      - 48d64ad5-bc98-4678-9f30-85632d7b0690
+      - 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+      - 63c0f9a8-8fbf-40b5-8991-cbad0eef0f0f
+      - b67ad979-c779-466f-9221-9a77ae6eb655
+      - b3d19222-3773-49a1-8d60-070812e623a7
+      - 45e8075d-6911-4e31-ad7a-24353bf37234
+      - ee4d6601-706f-4882-9d5a-dc63347b1db0
+      - 9be79227-5528-4d76-8334-224cf1d63dd4
+      - 0c32fd4d-5fff-4a5c-8309-57f12021b8a2
+      term_id: f2ae3bb3-9d1e-482e-9f55-79206d638ec1
+    - id: 11c23ea3-a902-44a0-98c5-0b05a3c64cae
+      name: Open finding (filter)
+      description: 'SOP-SEC-011: a finding whose state_code is ''O'' (open) or ''F''
+        (fixed, not yet verified by a rescan). V and X are closed.'
+      sql: SELECT * FROM scanner_findings WHERE state_code IN ('O', 'F')
+      sql_column_is:
+      - 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+      - 63c0f9a8-8fbf-40b5-8991-cbad0eef0f0f
+      - b67ad979-c779-466f-9221-9a77ae6eb655
+      - b3d19222-3773-49a1-8d60-070812e623a7
+      - 45e8075d-6911-4e31-ad7a-24353bf37234
+      - ee4d6601-706f-4882-9d5a-dc63347b1db0
+      - 9be79227-5528-4d76-8334-224cf1d63dd4
+      - 0c32fd4d-5fff-4a5c-8309-57f12021b8a2
+      term_id: f2ae3bb3-9d1e-482e-9f55-79206d638ec1
+    table: []
+    sql: []
+    bridge_table: []
+  custom_analyses:
+  - id: 625a8f97-a5a1-4774-a1d9-5645b250be63
+    name: Internet-facing high-value assets
+    description: 'Active T0 assets with an interface in a segment that an in-force
+      first-match allow rule from SEG-EXT-1 reaches directly. Unit: count of assets;
+      grain: one value. The :as_of parameter is the as-of date (YYYY-MM-DD).'
+    sql: "WITH rules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from\
+      \ <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n\
+      ), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force\
+      \ r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n\
+      \                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment\
+      \ = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM\
+      \ interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE\
+      \ m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS\
+      \ assets FROM cmdb_assets a JOIN facing_assets fa ON fa.asset_id = a.asset_id\
+      \ WHERE a.tier_code = 'T0' AND a.status_code = 'A'"
+    sql_column_is:
+    - 022aecd2-7e29-4945-9536-a38f56e0f5db
+    - a9382a4f-5a40-40ea-b8cb-5dc9d15f1d94
+    - 4f7634a4-1977-4bb0-9200-0cfe26787f9f
+    - 43597424-b0ab-4814-96ab-b9681d692a7c
+    - f953885c-5dd4-410f-abfd-ee89a779737d
+    - 887974cb-6e7f-465d-9149-dbaba4db0505
+    - 6f91acea-81d7-46fe-a1e2-fbcccc422797
+    - e0217915-8b7f-4e8f-92e9-a7b399c39dac
+    - 74afa1c0-bd30-400a-9c75-eb734991ac29
+    - b7fd32cd-7f6e-4caf-a969-92fba8873f4b
+    - 1813272f-c152-43bf-b72d-ee2832c64251
+    - 5b34388b-f7b1-4613-b920-afe122c1fcf3
+    - 482bb95d-fcb1-401f-b4ce-8d3959117585
+  - id: 5eb89c89-aa3d-49a0-bee0-12915ec51e0f
+    name: Open KEV findings on active assets
+    description: 'Findings in state O or F whose CVE is in kev_catalog, resolved to
+      an asset with status_code A by the time-aware resolution. Unit: count of findings;
+      grain: one value. The :as_of parameter is the as-of date (YYYY-MM-DD).'
+    sql: "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings\
+      \ f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n\
+      \    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n\
+      \  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets\
+      \ a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings\
+      \ f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id,\
+      \ a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i'\
+      \ = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team,\
+      \ a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n\
+      \  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id\
+      \ = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code\
+      \ IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n)\nSELECT\
+      \ COUNT(*) AS findings FROM open_kev"
+    sql_column_is:
+    - 795e035b-cf0d-4a0c-b99f-da590527ba33
+    - 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+    - 48d64ad5-bc98-4678-9f30-85632d7b0690
+    - b67ad979-c779-466f-9221-9a77ae6eb655
+    - 05d168aa-6fda-49a2-80b6-c397a30aa305
+    - a9382a4f-5a40-40ea-b8cb-5dc9d15f1d94
+    - 45e8075d-6911-4e31-ad7a-24353bf37234
+    - 9cdf8cb9-2bb1-4450-8bc3-1530bcf3ae47
+    - b3d19222-3773-49a1-8d60-070812e623a7
+    - e0217915-8b7f-4e8f-92e9-a7b399c39dac
+    - ee4d6601-706f-4882-9d5a-dc63347b1db0
+    - 01b5273e-5065-4280-9ad8-89be6be833b8
+    - 2a106be5-f9ee-40c2-bdce-021fce838aba
+    - f9a62b4f-7bcb-4229-a5af-c58ecfb45c2a
+    - c095dfc6-e0f7-4a86-87f2-6de889896d89
+    - 5b34388b-f7b1-4613-b920-afe122c1fcf3
+    - 9be79227-5528-4d76-8334-224cf1d63dd4
+    - 2974993a-1f47-4aeb-b758-b3b9eb5973aa
+  - id: 82de494a-0e24-4fc3-b7e3-c670de0af344
+    name: Overdue KEV findings
+    description: 'Open KEV findings on active assets whose BOD 26-04 Table 1 deadline
+      for their host is before the as-of date. Unit: count of findings; grain: one
+      value. The :as_of parameter is the as-of date (YYYY-MM-DD).'
+    sql: "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings\
+      \ f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n\
+      \    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n\
+      \  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets\
+      \ a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings\
+      \ f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id,\
+      \ a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i'\
+      \ = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team,\
+      \ a.tier_code, a.service_id, f.cve_id, k.due_date, k.date_added, f.first_seen,\n\
+      \    COALESCE(v.automatable, 'no') AS automatable, COALESCE(v.technical_impact,\
+      \ 'total') AS technical_impact FROM scanner_findings f\n  JOIN resolved r ON\
+      \ r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n\
+      \  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  LEFT JOIN vulnrichment v ON\
+      \ v.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code\
+      \ = 'A' AND f.first_seen <= :as_of\n), rules_in_force AS (\n  SELECT * FROM\
+      \ firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR\
+      \ enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment,\
+      \ r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT\
+      \ MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment\
+      \ = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n\
+      \  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment\
+      \ = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n\
+      )\nSELECT COUNT(*) AS findings FROM open_kev o\nWHERE date(MIN(o.date_added,\
+      \ substr(o.first_seen, 1, 10)), '+' || CASE WHEN o.asset_id IN (SELECT asset_id\
+      \ FROM facing_assets) THEN (CASE WHEN o.automatable = 'yes' OR o.technical_impact\
+      \ = 'total' THEN 3 ELSE 14 END) ELSE (CASE WHEN o.automatable = 'yes' AND o.technical_impact\
+      \ = 'total' THEN 3 ELSE 14 END) END || ' days') < :as_of"
+    sql_column_is:
+    - 05d168aa-6fda-49a2-80b6-c397a30aa305
+    - 9cdf8cb9-2bb1-4450-8bc3-1530bcf3ae47
+    - e0217915-8b7f-4e8f-92e9-a7b399c39dac
+    - f9a62b4f-7bcb-4229-a5af-c58ecfb45c2a
+    - 33d83ae2-44c4-464d-82ee-f47c7abd5bb5
+    - b7fd32cd-7f6e-4caf-a969-92fba8873f4b
+    - 482bb95d-fcb1-401f-b4ce-8d3959117585
+    - 48d64ad5-bc98-4678-9f30-85632d7b0690
+    - 022aecd2-7e29-4945-9536-a38f56e0f5db
+    - b67ad979-c779-466f-9221-9a77ae6eb655
+    - e2cf5a2c-f9ba-4e43-9778-ed2d6889a3ca
+    - a9382a4f-5a40-40ea-b8cb-5dc9d15f1d94
+    - 43597424-b0ab-4814-96ab-b9681d692a7c
+    - f953885c-5dd4-410f-abfd-ee89a779737d
+    - ee4d6601-706f-4882-9d5a-dc63347b1db0
+    - 74afa1c0-bd30-400a-9c75-eb734991ac29
+    - 1813272f-c152-43bf-b72d-ee2832c64251
+    - 9be79227-5528-4d76-8334-224cf1d63dd4
+    - 795e035b-cf0d-4a0c-b99f-da590527ba33
+    - b3d19222-3773-49a1-8d60-070812e623a7
+    - df4565b7-e86b-4def-8659-d750b1d38cbc
+    - 6f91acea-81d7-46fe-a1e2-fbcccc422797
+    - 01b5273e-5065-4280-9ad8-89be6be833b8
+    - 2a106be5-f9ee-40c2-bdce-021fce838aba
+    - c095dfc6-e0f7-4a86-87f2-6de889896d89
+    - 5b34388b-f7b1-4613-b920-afe122c1fcf3
+    - 929b7e47-fdda-47c3-ae16-c98384b627fe
+    - 4df231a0-bfe0-4e4b-b9bd-af27819ba245
+    - 45e8075d-6911-4e31-ad7a-24353bf37234
+    - 4f7634a4-1977-4bb0-9200-0cfe26787f9f
+    - 887974cb-6e7f-465d-9149-dbaba4db0505
+    - 2974993a-1f47-4aeb-b758-b3b9eb5973aa
+zones: []

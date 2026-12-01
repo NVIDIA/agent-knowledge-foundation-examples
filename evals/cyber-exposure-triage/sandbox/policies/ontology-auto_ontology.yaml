@@ -1,0 +1,19 @@
+# Arm ontology=auto_ontology: the Auto Ontology deployment host for the Python binary running
+# ontology_qa.py. {AUTO_ONTOLOGY_HOST} and {AUTO_ONTOLOGY_PORT} come from env AUTO_ONTOLOGY_HOST
+# at render time (host, host:port or https://host[:port]); placeholder
+# auto-ontology.example.internal:443 otherwise.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+# access: read-write is the documented preset when no per-path rules are known (the deployment's
+# API paths are operator-specific; SP-03 may narrow this to rules).
+merge:
+  network_policies:
+    auto_ontology:
+      name: auto_ontology
+      endpoints:
+        - host: "{AUTO_ONTOLOGY_HOST}"
+          port: "{AUTO_ONTOLOGY_PORT}"
+          protocol: rest
+          enforcement: enforce
+          access: read-write
+      binaries:
+        - path: /usr/local/bin/python3.12

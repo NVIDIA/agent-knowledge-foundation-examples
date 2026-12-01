@@ -1,0 +1,80 @@
+{
+  "run": "runs/r-7-large-model-nemotron",
+  "out": "runs/cy-7-large",
+  "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "nemotron"
+  },
+  "models": {
+    "arm": "nemotron",
+    "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "url": "https://integrate.api.nvidia.com/v1",
+    "api": "OpenAI chat completions; tool calling verified 2026-11-19 (SP-02 direct check: finish_reason tool_calls)",
+    "history": "decision D-14 (user, 2026-11-19): replaces nvidia/nemotron-3-super-120b-a12b, which the API catalog retired on 2026-10-03 (410 Gone, end of life)",
+    "note": "arm model=nemotron",
+    "embed": "nvidia/nemotron-3.5-embed-1b",
+    "rerank": "nvidia/nemotron-3.5-rerank-8b"
+  },
+  "image": "cyber-triage-sandbox:cpu",
+  "image_digest": "sha256:970650daa49f6e4db525f1ee3b700e16dc3aef81c11c8151723b4ea694ce2651",
+  "policy_sha256": "1839a92efb4a29003c8040c5528c95b683ebbc69474cbd267079d63fce92a3a0",
+  "policy_path": "runs/r-7-large-model-nemotron-policy.yaml",
+  "versions": {
+    "openshell": "openshell 0.1.9",
+    "nemo_relay": "nemo-relay 0.11.0",
+    "pi": "0.84.0"
+  },
+  "started_utc": "2026-12-01T03:24:03Z",
+  "ended_utc": "2026-12-01T04:16:37Z",
+  "exit_status": 0,
+  "denial_count": 0,
+  "sandbox": "openshell",
+  "instruction": "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.",
+  "skills": [
+    "analytics-problem-discovery",
+    "cudf-data-preparation",
+    "cugraph-graph-analysis"
+  ],
+  "runtimes_kept": [
+    "Python (always)",
+    "Nemotron retrieval (optional)",
+    "Skills"
+  ],
+  "harness": "pi",
+  "providers": [
+    "nvidia"
+  ],
+  "excluded": [
+    "examples/cyber-exposure-triage/utilities/__pycache__"
+  ],
+  "commands": [
+    "docker build --build-arg BASE=cyber-triage-sandbox:cpu -t cyber-triage-run:r-7-large-mo-e0183c runs/r-7-large-model-nemotron-staged",
+    "openshell sandbox create --name r-7-large-mo-e0183c --from cyber-triage-run:r-7-large-mo-e0183c --policy runs/r-7-large-model-nemotron-policy.yaml --provider nvidia --detach",
+    "openshell sandbox exec -n r-7-large-mo-e0183c -- sh -c 'cd /sandbox && export HOME=/home/sandbox PI_CODING_AGENT_DIR=/home/sandbox/.pi/agent NEMO_RELAY_PI_FAIL=closed NX_CUGRAPH_AUTOCONFIG=True CUPY_CACHE_DIR=/home/sandbox/.cupy NUMBA_CACHE_DIR=/home/sandbox/.numba CUDA_CACHE_PATH=/home/sandbox/.nv/ComputeCache XDG_CACHE_HOME=/home/sandbox/.cache && nemo-relay --config /home/sandbox/relay/config-nemotron.toml pi -- --mode json --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b -p '\"'\"'Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'\"'\"' < /dev/null'",
+    "openshell sandbox exec -n r-7-large-mo-e0183c -- cat /home/sandbox/relay/logs/events.jsonl",
+    "openshell sandbox download r-7-large-mo-e0183c scripts runs/r-7-large-model-nemotron/scripts/",
+    "openshell sandbox download r-7-large-mo-e0183c outputs runs/r-7-large-model-nemotron/outputs/",
+    "openshell sandbox download r-7-large-mo-e0183c receipts runs/r-7-large-model-nemotron/receipts/",
+    "openshell sandbox download r-7-large-mo-e0183c answers runs/r-7-large-model-nemotron/answers/",
+    "openshell logs r-7-large-mo-e0183c --source sandbox",
+    "openshell rule get r-7-large-mo-e0183c --status pending",
+    "openshell sandbox delete r-7-large-mo-e0183c",
+    "docker image rm cyber-triage-run:r-7-large-mo-e0183c"
+  ],
+  "budget_s": 3600,
+  "timed_out": false,
+  "ontology_host": null,
+  "usage": {
+    "input": 775109,
+    "output": 179033,
+    "cost_usd": 0.0,
+    "tool_calls": 177,
+    "agent_end": true
+  },
+  "sandbox_name": "r-7-large-mo-e0183c",
+  "run_image": "cyber-triage-run:r-7-large-mo-e0183c",
+  "run_image_id": "sha256:d9a01bb16e6e73e19fc1fbdb5cf6fe1dae3d03b39e1ea580b8854043ad6c9101",
+  "relay_exit_status": 1
+}

@@ -1,0 +1,33 @@
+# Arm retrieval=nemotron: embed and rerank endpoints for the Python binary running retrieve.py.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+# Separate rules per endpoint, as the Network Rules page recommends when one binary must reach
+# one destination. The chat path on integrate.api.nvidia.com is not listed here, so a chat
+# call from python3.12 is denied at L7 (policy_denied) even when model=nemotron.
+merge:
+  network_policies:
+    embed_nemotron:
+      name: embed_nemotron
+      endpoints:
+        - host: integrate.api.nvidia.com
+          port: 443
+          protocol: rest
+          enforcement: enforce
+          rules:
+            - allow:
+                method: POST
+                path: /v1/embeddings
+      binaries:
+        - path: /usr/local/bin/python3.12
+    rerank_nemotron:
+      name: rerank_nemotron
+      endpoints:
+        - host: ai.api.nvidia.com
+          port: 443
+          protocol: rest
+          enforcement: enforce
+          rules:
+            - allow:
+                method: POST
+                path: /v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking
+      binaries:
+        - path: /usr/local/bin/python3.12

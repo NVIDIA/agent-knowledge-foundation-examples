@@ -1,0 +1,78 @@
+Version:      1
+Hash:         88ee7f1acd468757300e76153e4b90e22c403f0da399efd7469e7e3a9a80ff70
+Status:       Effective
+Source:       sandbox
+Config rev:   6325485166759811779
+---
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /bin
+    - /usr
+    - /lib
+    - /lib64
+    - /etc
+    - /proc
+    - /var/log
+    - /dev/urandom
+    - /sandbox
+  read_write:
+    - /tmp
+    - /dev/null
+    - /home/sandbox
+    - /sandbox/scripts
+    - /sandbox/outputs
+    - /sandbox/receipts
+    - /sandbox/answers
+    - /dev/nvidiactl
+    - /dev/nvidia0
+landlock:
+  compatibility: hard_requirement
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+network_policies:
+  _provider_nvidia:
+    name: _provider_nvidia
+    endpoints:
+      - host: integrate.api.nvidia.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/chat/completions
+          - allow:
+              method: GET
+              path: /v1/models
+          - allow:
+              method: POST
+              path: /v1/embeddings
+      - host: ai.api.nvidia.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking
+    binaries:
+      - path: /usr/local/bin/nemo-relay
+  chat_nemotron:
+    name: chat_nemotron
+    endpoints:
+      - host: integrate.api.nvidia.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/chat/completions
+          - allow:
+              method: GET
+              path: /v1/models
+    binaries:
+      - path: /usr/local/bin/nemo-relay

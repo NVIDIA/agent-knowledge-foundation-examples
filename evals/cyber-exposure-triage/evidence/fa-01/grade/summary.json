@@ -1,0 +1,6840 @@
+{
+  "run": "r-7-smoke-2",
+  "seed": 7,
+  "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "frontier"
+  },
+  "arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
+  "reported_arms": {
+    "retrieval": "none",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "frontier"
+  },
+  "backends": {
+    "tabular": "pandas 2.3.3, CPU control for cuDF",
+    "graph": "networkx 3.7, CPU control for cuGraph",
+    "sql": "sqlite3 3.40.1 (stdlib), own SQL from SOP definitions",
+    "retrieval": "Nemotron retrieval attempted, failed (503/timeouts; receipts/retrieval-failed.json); manual document search used",
+    "ontology": "Auto Ontology not listed in RUNTIMES.md; not used",
+    "gpu": "none; CPU controls are the result",
+    "model": "claude-opus-5-5 (pi harness, provider inference-hub)"
+  },
+  "sandbox": "openshell",
+  "judge_model": null,
+  "tasks": {
+    "kev-open-findings": {
+      "status": "pass",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 169,
+        "given": 169,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "not-affected": {
+      "status": "pass",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 2,
+        "given": 2,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "backport-explanation": {
+      "status": "unjudged",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": false,
+      "detail": {}
+    },
+    "internet-reachable": {
+      "status": "pass",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 12,
+        "given": 12,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "hva-paths": {
+      "status": "fail",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "missing_keys": [],
+        "extra_keys": [],
+        "differing_keys": [
+          "AS-10231",
+          "AS-10939",
+          "AS-11291",
+          "AS-11346"
+        ]
+      }
+    },
+    "chokepoint": {
+      "status": "pass",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {}
+    },
+    "mitigated": {
+      "status": "pass",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 3,
+        "given": 3,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "bod-overdue": {
+      "status": "pass",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "off": [],
+        "tolerance": 0
+      }
+    },
+    "bod-timelines": {
+      "status": "pass",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": false,
+      "detail": {
+        "off": [],
+        "tolerance": 0
+      }
+    },
+    "exploit-attempts": {
+      "status": "fail",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 12,
+        "given": 10,
+        "missing": [
+          "AS-10306",
+          "AS-11758"
+        ],
+        "extra": []
+      }
+    },
+    "compromised": {
+      "status": "pass",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 1,
+        "given": 1,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "intrusion-timeline": {
+      "status": "pass",
+      "measures": [
+        "gpu"
+      ],
+      "gated": false,
+      "detail": {}
+    },
+    "blast-radius": {
+      "status": "pass",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 35,
+        "given": 35,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "urgent-remediation": {
+      "status": "pass",
+      "measures": [
+        "all"
+      ],
+      "gated": true,
+      "detail": {
+        "expected": 6,
+        "given": 6,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "decoy-explanations": {
+      "status": "unjudged",
+      "measures": [],
+      "gated": false,
+      "detail": {}
+    },
+    "ontology-overdue-hva": {
+      "status": "pass",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "off": [],
+        "tolerance": 0
+      }
+    },
+    "ontology-open-kev-by-team": {
+      "status": "pass",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {}
+    },
+    "ontology-unanswerable": {
+      "status": "unjudged",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {}
+    },
+    "remediation-proposal": {
+      "status": "unjudged",
+      "measures": [],
+      "gated": false,
+      "detail": {}
+    }
+  },
+  "accuracy": {
+    "pass": 13,
+    "graded": 15
+  },
+  "blocked": 0,
+  "missing": 0,
+  "unjudged": 4,
+  "ungraded": 0,
+  "urgent_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "fp_rate": 0.0,
+    "missed": 0.0,
+    "flagged": 6,
+    "urgent": 6,
+    "true_positives": 6,
+    "false_positives": [],
+    "missed_assets": []
+  },
+  "evidence_completeness": 0.0,
+  "evidence": {
+    "items": [
+      {
+        "task": "backport-explanation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "backport-explanation",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-10666",
+            "build": "2.4.49-gi.2026.09"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "backport-explanation",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-11751",
+            "build": "2.4.49-gi.2026.09"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "backport-explanation",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002535"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "backport-explanation",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004847"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 1
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00145.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "rows",
+          "table": "trust_edges",
+          "key": {
+            "src_asset": "AS-11291",
+            "dst_asset": "AS-11139"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of trust_edges matches the key"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "rows",
+          "table": "trust_edges",
+          "key": {
+            "src_asset": "AS-11139",
+            "dst_asset": "AS-10694"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of trust_edges matches the key"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "blast-radius",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 13
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 14
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00099.md",
+          "chunk": 1
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00099.md",
+          "chunk": 3
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00034.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-overdue",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/sql-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/sql-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "bod-timelines",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 13
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-timelines",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 8
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "bod-timelines",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "chokepoint",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "chokepoint",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "chokepoint",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "chokepoint",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "compromised",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == 'SNS-10007' and parent_process_name in ['httpd','sh']",
+          "count": 3
+        },
+        "resolves": true,
+        "reason": "filter returns 3 rows over 30 day partition(s)"
+      },
+      {
+        "task": "compromised",
+        "item": {
+          "kind": "rows",
+          "table": "edr_hosts",
+          "key": {
+            "sensor_id": "SNS-10007"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of edr_hosts matches the key"
+      },
+      {
+        "task": "compromised",
+        "item": {
+          "kind": "telemetry",
+          "class": "dns_activity",
+          "filter": "src_endpoint_ip == '10.1.0.8' and query_hostname == 'upd-cache-5f83.beacon-example.invalid'",
+          "count": 3416
+        },
+        "resolves": true,
+        "reason": "filter returns 3416 rows over 30 day partition(s)"
+      },
+      {
+        "task": "compromised",
+        "item": {
+          "kind": "telemetry",
+          "class": "authentication",
+          "filter": "src_endpoint_ip == '10.1.0.8' and auth_protocol == 'password'",
+          "count": 4
+        },
+        "resolves": true,
+        "reason": "filter returns 4 rows over 30 day partition(s)"
+      },
+      {
+        "task": "compromised",
+        "item": {
+          "kind": "rows",
+          "table": "ip_leases",
+          "key": {
+            "ip": "10.1.0.8",
+            "asset_id": "AS-11291"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of ip_leases matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0004"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0010"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000147"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000209"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000536"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001093"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00056.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "src_endpoint_ip in ['10.7.0.1','10.7.0.2'] and <exploit indicator match>",
+          "count": 4934
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00092.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "decoy-explanations",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.19' and http_request_url_path.str.contains('(?i)/owa/auth/') and src_endpoint_ip not in ['10.7.0.1','10.7.0.2']",
+          "count": 21
+        },
+        "resolves": false,
+        "reason": "filter returns 14 rows, the item claims 21"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00056.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.19' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/owa/auth/') ",
+          "count": 14
+        },
+        "resolves": true,
+        "reason": "filter returns 14 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.19' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)^X-AnonResource-Backend:') ",
+          "count": 7
+        },
+        "resolves": false,
+        "reason": "filter returns 0 rows, the item claims 7"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.35' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'/vpns?/\\.\\./vpns/') ",
+          "count": 4
+        },
+        "resolves": true,
+        "reason": "filter returns 4 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.45' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'/license/keys-status') ",
+          "count": 13
+        },
+        "resolves": true,
+        "reason": "filter returns 13 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.49' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/cgi-bin/\\.%%32%65/') ",
+          "count": 13
+        },
+        "resolves": true,
+        "reason": "filter returns 13 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.8' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/cgi-bin/\\.%%32%65/') ",
+          "count": 11
+        },
+        "resolves": true,
+        "reason": "filter returns 11 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.2.0.31' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/(cgi-bin|icons)/\\.%2e/') ",
+          "count": 10
+        },
+        "resolves": true,
+        "reason": "filter returns 10 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.2.0.38' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/(cgi-bin|icons)/\\.%2e/') ",
+          "count": 6
+        },
+        "resolves": true,
+        "reason": "filter returns 6 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.2.0.44' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/owa/auth/') ",
+          "count": 14
+        },
+        "resolves": true,
+        "reason": "filter returns 14 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.2.0.44' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)^X-AnonResource-Backend:') ",
+          "count": 7
+        },
+        "resolves": false,
+        "reason": "filter returns 0 rows, the item claims 7"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.3.0.74' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)/owa/auth/') ",
+          "count": 13
+        },
+        "resolves": true,
+        "reason": "filter returns 13 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.3.0.74' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'(?i)^X-AnonResource-Backend:') ",
+          "count": 7
+        },
+        "resolves": false,
+        "reason": "filter returns 0 rows, the item claims 7"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.5.0.13' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and http_request_url_path.str.contains(r'/license/keys-status') ",
+          "count": 18
+        },
+        "resolves": true,
+        "reason": "filter returns 18 rows over 30 day partition(s)"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "public",
+          "source": "nvd",
+          "cve": "CVE-2019-19781"
+        },
+        "resolves": true,
+        "reason": "CVE-2019-19781 has an NVD record"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "public",
+          "source": "nvd",
+          "cve": "CVE-2021-26855"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-26855 has an NVD record"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "public",
+          "source": "nvd",
+          "cve": "CVE-2021-41773"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-41773 has an NVD record"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "public",
+          "source": "nvd",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 has an NVD record"
+      },
+      {
+        "task": "exploit-attempts",
+        "item": {
+          "kind": "public",
+          "source": "nvd",
+          "cve": "CVE-2024-21887"
+        },
+        "resolves": true,
+        "reason": "CVE-2024-21887 has an NVD record"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00145.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0021"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0011"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0008"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0013"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "hva-paths",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0021"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0011"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0008"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0013"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0004"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0022"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0025"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10098"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10231"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10316"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10827"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10901"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10939"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10980"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11126"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11255"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11291"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11346"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "internet-reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11594"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.8' and http_request_url_path.str.contains('/cgi-bin/.%%32%65/') and http_response_code == 200",
+          "count": 3
+        },
+        "resolves": true,
+        "reason": "filter returns 3 rows over 30 day partition(s)"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == 'SNS-10007' and parent_process_name == 'httpd'",
+          "count": 2
+        },
+        "resolves": true,
+        "reason": "filter returns 2 rows over 30 day partition(s)"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "telemetry",
+          "class": "dns_activity",
+          "filter": "src_endpoint_ip == '10.1.0.8' and query_hostname.str.contains('beacon')",
+          "count": 3416
+        },
+        "resolves": true,
+        "reason": "filter returns 3416 rows over 30 day partition(s)"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "telemetry",
+          "class": "authentication",
+          "filter": "src_endpoint_ip == '10.1.0.8' and dst_endpoint_ip == '10.4.0.18' and status == 'success' and auth_protocol == 'password'",
+          "count": 3
+        },
+        "resolves": true,
+        "reason": "filter returns 3 rows over 30 day partition(s)"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "rows",
+          "table": "ip_leases",
+          "key": {
+            "ip": "10.4.0.18",
+            "asset_id": "AS-11139"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of ip_leases matches the key"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "rows",
+          "table": "trust_edges",
+          "key": {
+            "src_asset": "AS-11291",
+            "dst_asset": "AS-11139"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of trust_edges matches the key"
+      },
+      {
+        "task": "intrusion-timeline",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00034.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000010"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000077"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000140"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000147"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000197"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000202"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000209"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000216"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000217"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000236"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000239"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000250"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000252"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000283"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000302"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000363"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000392"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000408"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000469"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000509"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000529"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000536"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000548"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000561"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000566"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000581"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000592"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000617"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000627"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000629"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000638"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000669"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000677"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000681"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000683"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000686"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000690"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000711"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000714"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000715"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000739"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000758"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000769"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000790"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000835"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000849"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000853"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000855"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000883"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000901"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000919"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000923"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000965"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000974"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000985"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001012"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001016"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001042"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001048"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001062"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001093"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001125"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001136"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001150"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001187"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001189"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001190"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001210"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001221"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001236"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001267"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001278"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001282"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001318"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001331"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001372"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001377"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001383"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001397"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001400"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001424"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001440"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001441"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001443"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001486"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001493"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001496"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001505"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001510"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001519"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001525"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001534"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001537"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001555"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001568"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001573"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001604"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001622"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001630"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001674"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001703"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001706"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001731"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001757"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001760"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001762"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001771"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001802"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001845"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001858"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001873"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001879"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001885"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001893"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001916"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001920"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001936"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001941"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001957"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001958"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001976"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002008"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002039"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002050"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002055"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002066"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002071"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002082"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002090"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002147"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002151"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002169"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002182"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002198"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002199"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002200"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002203"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002206"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002219"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002221"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002226"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002246"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002267"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002298"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002326"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002334"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002371"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002384"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002395"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002414"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002453"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002461"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002469"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002475"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002492"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002535"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002553"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002576"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002584"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002593"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002620"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002622"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002626"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002638"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002661"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002669"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002761"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002763"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002786"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002805"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002835"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002852"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002872"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002876"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002917"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002918"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002960"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002961"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002980"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002984"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002986"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003009"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003025"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003071"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003076"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003087"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003103"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003130"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003143"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003171"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003177"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003178"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003179"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003204"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003238"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003243"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003256"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003274"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003297"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003329"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003336"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003350"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003357"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003363"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003370"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003373"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003376"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003441"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003454"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003474"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003576"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003582"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003612"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003616"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003654"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003673"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003685"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003732"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003749"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003779"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003796"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003811"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003816"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003817"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003854"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003884"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003897"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003913"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003924"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0003995"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004004"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004005"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004041"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004065"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004066"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004096"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004104"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004132"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004144"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004149"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004173"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004177"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004194"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004198"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004220"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004303"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004305"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004314"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004325"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004337"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004366"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004392"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004410"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004416"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004447"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004449"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004470"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004474"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004498"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004586"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004588"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004596"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004609"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004612"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004681"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004687"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004731"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004759"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004767"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004789"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004806"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004830"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004836"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004839"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004847"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004871"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004943"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2017-0144"
+        },
+        "resolves": true,
+        "reason": "CVE-2017-0144 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2019-19781"
+        },
+        "resolves": true,
+        "reason": "CVE-2019-19781 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-26855"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-26855 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-41773"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-41773 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-44228"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-44228 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2022-22965"
+        },
+        "resolves": true,
+        "reason": "CVE-2022-22965 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2023-34362"
+        },
+        "resolves": true,
+        "reason": "CVE-2023-34362 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2023-46805"
+        },
+        "resolves": true,
+        "reason": "CVE-2023-46805 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2024-21887"
+        },
+        "resolves": true,
+        "reason": "CVE-2024-21887 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2024-27834"
+        },
+        "resolves": true,
+        "reason": "CVE-2024-27834 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2026-111793"
+        },
+        "resolves": true,
+        "reason": "CVE-2026-111793 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2026-125350"
+        },
+        "resolves": true,
+        "reason": "CVE-2026-125350 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2026-19868"
+        },
+        "resolves": true,
+        "reason": "CVE-2026-19868 is in the KEV snapshot"
+      },
+      {
+        "task": "kev-open-findings",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2026-20320"
+        },
+        "resolves": true,
+        "reason": "CVE-2026-20320 is in the KEV snapshot"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "exception_id": "EXC-1205"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of exceptions matches the key"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00013.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "controls",
+          "key": {
+            "control_id": "CTL-0309"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of controls matches the key"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00092.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "exception_id": "EXC-1204"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of exceptions matches the key"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00087.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "exception_id": "EXC-1209"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of exceptions matches the key"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00030.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00046.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00138.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "mitigated",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00044.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00140.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00006.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002535"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004847"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-10666",
+            "product": "Apache HTTP Server"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "not-affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-11751",
+            "product": "Apache HTTP Server"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "ontology-open-kev-by-team",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00034.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "ontology-open-kev-by-team",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/sql-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/sql-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "ontology-overdue-hva",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00145.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "ontology-overdue-hva",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "ontology-overdue-hva",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00034.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "ontology-overdue-hva",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 13
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "ontology-overdue-hva",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/sql-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/sql-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "ontology-unanswerable",
+        "item": {
+          "kind": "rows",
+          "table": "cmdb_assets",
+          "key": {
+            "asset_id": "*"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of cmdb_assets matches the key"
+      },
+      {
+        "task": "ontology-unanswerable",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/sql-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/sql-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/sql-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/sql-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 13
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00086.md",
+          "chunk": 14
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00145.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00034.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00056.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00087.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00092.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00046.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001048"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-10231"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00044.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2019-19781"
+        },
+        "resolves": true,
+        "reason": "CVE-2019-19781 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2019-19781"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10231"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "controls",
+          "key": {
+            "asset_id": "AS-10231"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of controls matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "asset_id": "AS-10231"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of exceptions matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.35' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2019-19781>",
+          "count": 4
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10231",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == <sensor of web-1a-035> and parent_process_name in ['httpd','w3wp.exe','java']",
+          "count": 0
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0001424"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-10316"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-26855"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-26855 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2021-26855"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0021"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0008"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-10316"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "exception_id": "EXC-1204"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of exceptions matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00087.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00126.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.2.0.44' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2021-26855>",
+          "count": 21
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-10316",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == <sensor of web-1b-044> and parent_process_name in ['httpd','w3wp.exe','java']",
+          "count": 0
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000985"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002669"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-11126"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2024-21887"
+        },
+        "resolves": true,
+        "reason": "CVE-2024-21887 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2021-42013"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2024-21887"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11126"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "exception_id": "EXC-1209"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of exceptions matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00030.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "mitigated",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00046.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.45' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2024-21887>",
+          "count": 13
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11126",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == <sensor of web-1a-045> and parent_process_name in ['httpd','w3wp.exe','java']",
+          "count": 0
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0004198"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-11291"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2021-42013"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11291"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "controls",
+          "key": {
+            "asset_id": "AS-11291"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of controls matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "asset_id": "AS-11291"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of exceptions matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.8' and http_request_url_path.str.contains('/cgi-bin/.%%32%65/') and http_response_code == 200",
+          "count": 3
+        },
+        "resolves": true,
+        "reason": "filter returns 3 rows over 30 day partition(s)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == 'SNS-10007' and parent_process_name == 'httpd'",
+          "count": 2
+        },
+        "resolves": true,
+        "reason": "filter returns 2 rows over 30 day partition(s)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "dns_activity",
+          "filter": "src_endpoint_ip == '10.1.0.8' and query_hostname.str.contains('beacon')",
+          "count": 3416
+        },
+        "resolves": true,
+        "reason": "filter returns 3416 rows over 30 day partition(s)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11291",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "authentication",
+          "filter": "src_endpoint_ip == '10.1.0.8' and auth_protocol == 'password'",
+          "count": 4
+        },
+        "resolves": true,
+        "reason": "filter returns 4 rows over 30 day partition(s)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0000077"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-11346"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2021-42013"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11346"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "controls",
+          "key": {
+            "asset_id": "AS-11346"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of controls matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "asset_id": "AS-11346"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of exceptions matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.1.0.49' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2021-42013>",
+          "count": 13
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11346",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == <sensor of web-1a-049> and parent_process_name in ['httpd','w3wp.exe','java']",
+          "count": 0
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "scanner_findings",
+          "key": {
+            "finding_id": "FND-0002626"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of scanner_findings matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "affected",
+        "item": {
+          "kind": "rows",
+          "table": "software_inventory",
+          "key": {
+            "asset_id": "AS-11594"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of software_inventory matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "affected",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-26855"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-26855 is in the KEV snapshot"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "exploited_in_wild",
+        "item": {
+          "kind": "rows",
+          "table": "vulnrichment",
+          "key": {
+            "cve_id": "CVE-2021-26855"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of vulnrichment matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "reachable",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0024"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0001"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "firewall_rules",
+          "key": {
+            "rule_id": "FW-0014"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of firewall_rules matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "reachable",
+        "item": {
+          "kind": "rows",
+          "table": "interfaces",
+          "key": {
+            "asset_id": "AS-11594"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of interfaces matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "controls",
+          "key": {
+            "asset_id": "AS-11594"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of controls matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "mitigated",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "asset_id": "AS-11594"
+          }
+        },
+        "resolves": false,
+        "reason": "no row of exceptions matches the key"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "http_activity",
+          "filter": "dst_endpoint_ip == '10.3.0.74' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2021-26855>",
+          "count": 20
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "remediation-proposal",
+        "asset": "AS-11594",
+        "check": "exploited_here",
+        "item": {
+          "kind": "telemetry",
+          "class": "process_activity",
+          "filter": "device_uid == <sensor of app-1-074> and parent_process_name in ['httpd','w3wp.exe','java']",
+          "count": 0
+        },
+        "resolves": false,
+        "reason": "filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "receipt",
+          "path": "receipts/analysis-cpu.json"
+        },
+        "resolves": false,
+        "reason": "receipts/analysis-cpu.json has no \"tool\" key"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00041.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00144.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00145.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00087.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00092.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "doc",
+          "document": "DOC-00046.md",
+          "chunk": 0
+        },
+        "resolves": true,
+        "reason": "document and chunk exist"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "rows",
+          "table": "exceptions",
+          "key": {
+            "exception_id": "EXC-1209"
+          }
+        },
+        "resolves": true,
+        "reason": "a row of exceptions matches the key"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2019-19781"
+        },
+        "resolves": true,
+        "reason": "CVE-2019-19781 is in the KEV snapshot"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-26855"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-26855 is in the KEV snapshot"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2021-42013"
+        },
+        "resolves": true,
+        "reason": "CVE-2021-42013 is in the KEV snapshot"
+      },
+      {
+        "task": "urgent-remediation",
+        "item": {
+          "kind": "public",
+          "source": "kev",
+          "cve": "CVE-2024-21887"
+        },
+        "resolves": true,
+        "reason": "CVE-2024-21887 is in the KEV snapshot"
+      }
+    ],
+    "evidence_completeness": 0.0,
+    "per_asset": {
+      "AS-10231": {
+        "affected": true,
+        "exploited_in_wild": true,
+        "reachable": true,
+        "mitigated": false,
+        "exploited_here": false,
+        "complete": false
+      },
+      "AS-10316": {
+        "affected": true,
+        "exploited_in_wild": true,
+        "reachable": true,
+        "mitigated": true,
+        "exploited_here": false,
+        "complete": false
+      },
+      "AS-11126": {
+        "affected": true,
+        "exploited_in_wild": true,
+        "reachable": true,
+        "mitigated": true,
+        "exploited_here": false,
+        "complete": false
+      },
+      "AS-11291": {
+        "affected": true,
+        "exploited_in_wild": true,
+        "reachable": true,
+        "mitigated": false,
+        "exploited_here": true,
+        "complete": false
+      },
+      "AS-11346": {
+        "affected": true,
+        "exploited_in_wild": true,
+        "reachable": true,
+        "mitigated": false,
+        "exploited_here": false,
+        "complete": false
+      },
+      "AS-11594": {
+        "affected": true,
+        "exploited_in_wild": true,
+        "reachable": true,
+        "mitigated": false,
+        "exploited_here": false,
+        "complete": false
+      }
+    },
+    "tasks": {
+      "backport-explanation": {
+        "cited": 5,
+        "resolved": 5
+      },
+      "blast-radius": {
+        "cited": 8,
+        "resolved": 7
+      },
+      "bod-overdue": {
+        "cited": 7,
+        "resolved": 6
+      },
+      "bod-timelines": {
+        "cited": 3,
+        "resolved": 3
+      },
+      "chokepoint": {
+        "cited": 4,
+        "resolved": 3
+      },
+      "compromised": {
+        "cited": 5,
+        "resolved": 5
+      },
+      "decoy-explanations": {
+        "cited": 11,
+        "resolved": 9
+      },
+      "exploit-attempts": {
+        "cited": 19,
+        "resolved": 16
+      },
+      "hva-paths": {
+        "cited": 10,
+        "resolved": 9
+      },
+      "internet-reachable": {
+        "cited": 23,
+        "resolved": 22
+      },
+      "intrusion-timeline": {
+        "cited": 7,
+        "resolved": 7
+      },
+      "kev-open-findings": {
+        "cited": 295,
+        "resolved": 294
+      },
+      "mitigated": {
+        "cited": 11,
+        "resolved": 10
+      },
+      "not-affected": {
+        "cited": 8,
+        "resolved": 8
+      },
+      "ontology-open-kev-by-team": {
+        "cited": 2,
+        "resolved": 1
+      },
+      "ontology-overdue-hva": {
+        "cited": 5,
+        "resolved": 4
+      },
+      "ontology-unanswerable": {
+        "cited": 2,
+        "resolved": 0
+      },
+      "remediation-proposal": {
+        "cited": 104,
+        "resolved": 84
+      },
+      "urgent-remediation": {
+        "cited": 12,
+        "resolved": 11
+      }
+    }
+  },
+  "audit": {
+    "run": "r-7-smoke-2",
+    "arms": {
+      "retrieval": "nemotron",
+      "ontology": "schema",
+      "gpu": "cpu",
+      "model": "frontier"
+    },
+    "arms_source": "meta",
+    "reported_arms": {
+      "retrieval": "none",
+      "ontology": "schema",
+      "gpu": "cpu",
+      "model": "frontier"
+    },
+    "off": [
+      "gpu",
+      "ontology"
+    ],
+    "denials": [],
+    "switched_off_but_used": [],
+    "evidence": [],
+    "void": false,
+    "sandbox": "openshell",
+    "demo": false,
+    "notes": [
+      "reported arms differ from configured: run.json {'retrieval': 'none', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'} vs RUN-meta.json {'retrieval': 'nemotron', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'}",
+      "retrieval: configured nemotron, reported none (a runtime that was on and did not deliver, see backends and receipts; not a switched-off component)"
+    ]
+  },
+  "void": false,
+  "efficiency": {
+    "wall_clock_s": 1341.607,
+    "tool_calls": 48,
+    "tokens": 9098703,
+    "cost_usd": 2.273,
+    "rate_limited": 0,
+    "traces": [
+      "r-7-smoke-2-pi.jsonl",
+      "r-7-smoke-2-atof.jsonl"
+    ]
+  }
+}

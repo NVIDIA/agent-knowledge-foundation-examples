@@ -1,0 +1,244 @@
+{
+ "tool": "ontology_placement.py",
+ "decision": "D-16",
+ "arm": {
+  "retrieval": "none",
+  "ontology": "auto_ontology",
+  "gpu": "cpu",
+  "model": "nemotron"
+ },
+ "started_utc": "2026-11-20T21:23:50Z",
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "node": "brev-qygxlcs5d"
+ },
+ "deployment": {
+  "origin": "http://172.17.0.1:3000",
+  "host": "172.17.0.1",
+  "port": 3000
+ },
+ "steps": {
+  "profile_lint": {
+   "argv": [
+    "openshell",
+    "profile",
+    "lint",
+    "-f",
+    "evals/cyber-exposure-triage/evidence/spike/ontology-placement-profile.yaml"
+   ],
+   "exit_status": 0,
+   "stdout": "Provider profile lint passed.\n",
+   "stderr": ""
+  },
+  "profile_import": {
+   "argv": [
+    "openshell",
+    "profile",
+    "import",
+    "-f",
+    "evals/cyber-exposure-triage/evidence/spike/ontology-placement-profile.yaml"
+   ],
+   "exit_status": 0,
+   "stdout": "Imported 1 provider profile.\n",
+   "stderr": ""
+  },
+  "provider_create": {
+   "argv": [
+    "openshell",
+    "provider",
+    "create",
+    "--name",
+    "auto-ontology",
+    "--type",
+    "auto-ontology",
+    "--from-existing"
+   ],
+   "exit_status": 0,
+   "stdout": "\u2713 Created provider auto-ontology\n",
+   "stderr": ""
+  },
+  "providers": {
+   "nvidia": "exists",
+   "inference-hub": "exists"
+  },
+  "build_run_image": {
+   "argv": [
+    "docker",
+    "build",
+    "--build-arg",
+    "BASE=cyber-triage-sandbox:cpu",
+    "-t",
+    "cyber-triage-run:ontology-placement",
+    "runs/ontology-placement-staged"
+   ],
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 101B done\n#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/cyber-triage-sandbox:cpu\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/2] FROM docker.io/library/cyber-triage-sandbox:cpu\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 839.15kB done\n#5 DONE 0.0s\n\n#6 [2/2] COPY --chown=1000:1000 sandbox/ /sandbox/\n#6 CACHED\n\n#7 exporting to image\n#7 exporting layers done\n#7 writing image sha256:3ba361f3fcbf66331174fc8f4013102b5ce96c0c0ed260eaa312e1d8439543cc done\n#7 naming to docker.io/library/cyber-triage-run:ontology-placement done\n#7 DONE 0.0s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n"
+  },
+  "create": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "create",
+    "--name",
+    "ontology-placement",
+    "--from",
+    "cyber-triage-run:ontology-placement",
+    "--policy",
+    "evals/cyber-exposure-triage/evidence/spike/ontology-placement-policy.yaml",
+    "--provider",
+    "auto-ontology",
+    "--provider",
+    "nvidia",
+    "--detach"
+   ],
+   "exit_status": 0,
+   "stdout": "\nCreated sandbox: ontology-placement\n\n  [0.0s] Requesting compute...\n",
+   "stderr": ""
+  },
+  "delete": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "delete",
+    "ontology-placement"
+   ],
+   "exit_status": 0,
+   "stdout": "\u2713 Sandbox ontology-placement deletion accepted; cleanup is pending\n",
+   "stderr": ""
+  },
+  "remove_run_image": {
+   "argv": [
+    "docker",
+    "image",
+    "rm",
+    "cyber-triage-run:ontology-placement"
+   ],
+   "exit_status": 0,
+   "stdout": "Untagged: cyber-triage-run:ontology-placement\nDeleted: sha256:3ba361f3fcbf66331174fc8f4013102b5ce96c0c0ed260eaa312e1d8439543cc\n",
+   "stderr": ""
+  }
+ },
+ "host_facts": {
+  "bridge_address": "172.17.0.1",
+  "discovery": {
+   "status": 200,
+   "body": "{\"scopes_supported\":[\"openid\",\"profile\",\"email\",\"offline_access\"],\"issuer\":\"http://localhost:3000/api/auth\",\"authorization_endpoint\":\"http://localhost:3000/api/auth/oauth2/authorize\",\"token_endpoint\":\"http://localhost:3000/api/auth/oauth2/token\",\"registration_endpoint\":\"http://localhost:3000/api/auth/oauth2/register\",\"introspection_endpoint\":\"http://localhost:3000/api/auth/oauth2/introspect\",\"revocation_endpoint\":\"http://localhost:3000/api/auth/oauth2/revoke\",\"response_types_supported\":[\"code\"],\"response_modes_supported\":[\"query\"],\"grant_types_supported\":[\"authorization_code\",\"client_credentia"
+  },
+  "status": {
+   "status": 200,
+   "body": "{\"calculated\":true,\"running\":false,\"last_success_at\":\"2026-11-20T17:11:20.962276+00:00\",\"last_failure_at\":null}"
+  },
+  "databases": {
+   "status": 200,
+   "body": "{\"data\":[{\"id\":\"b13756a8-aa45-4bd3-a5c4-c482f45d1a42\",\"name\":\"estate\",\"description\":null,\"num_of_schemas\":1,\"owner_id\":null,\"schemas\":[]}],\"count\":1}"
+  }
+ },
+ "policy": {
+  "path": "evals/cyber-exposure-triage/evidence/spike/ontology-placement-policy.yaml",
+  "sha256": "0c881c45df1cfeb530f3d0efbb6e9f5aed0461f65e8e2eb2f805778c9ba61742",
+  "summary": {
+   "readonly_mounts": [
+    "/sandbox"
+   ],
+   "readwrite_mounts": [
+    "/sandbox/answers",
+    "/sandbox/outputs",
+    "/sandbox/receipts",
+    "/sandbox/scripts"
+   ],
+   "allowed_network": {
+    "/usr/local/bin/nemo-relay": [
+     "integrate.api.nvidia.com/v1/chat/completions",
+     "integrate.api.nvidia.com/v1/models"
+    ],
+    "/usr/local/bin/python3.12": [
+     "172.17.0.1"
+    ]
+   },
+   "denied_hosts": [
+    "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "inference-api.nvidia.com/v1/chat/completions",
+    "integrate.api.nvidia.com/v1/embeddings"
+   ],
+   "gpu": false,
+   "mounted_documents": false
+  },
+  "providers_needed": [
+   "auto-ontology",
+   "nvidia"
+  ]
+ },
+ "probes": {
+  "discovery": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nbase, path, with_token = sys.argv[1], sys.argv[2], sys.argv[3] == '\"'\"'token'\"'\"'\nheaders = {'\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"'}\nif with_token:\n    headers['\"'\"'x-api-key'\"'\"'] = os.environ.get('\"'\"'AUTO_ONTOLOGY_API_TOKEN'\"'\"', '\"'\"''\"'\"')\nreq = urllib.request.Request(base + path, headers=headers)\ntry:\n    with urllib.request.urlopen(req, timeout=60) as r:\n        print('\"'\"'status'\"'\"', r.status, r.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"'))\nexcept urllib.error.HTTPError as e:\n    print('\"'\"'status'\"'\"', e.code, e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"'))\nexcept Exception as e:\n    print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300])\n' http://172.17.0.1:3000 /.well-known/oauth-authorization-server none",
+   "exit_status": 0,
+   "stdout": "status 200 {\"scopes_supported\":[\"openid\",\"profile\",\"email\",\"offline_access\"],\"issuer\":\"http://localhost:3000/api/auth\",\"authorization_endpoint\":\"http://localhost:3000/api/auth/oauth2/authorize\",\"token_endpoint\":\"http://localhost:3000/api/auth/oauth2/token\",\"registration_endpoint\":\"http://localhost:3000/api/aut\n",
+   "stderr": ""
+  },
+  "status_with_token": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nbase, path, with_token = sys.argv[1], sys.argv[2], sys.argv[3] == '\"'\"'token'\"'\"'\nheaders = {'\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"'}\nif with_token:\n    headers['\"'\"'x-api-key'\"'\"'] = os.environ.get('\"'\"'AUTO_ONTOLOGY_API_TOKEN'\"'\"', '\"'\"''\"'\"')\nreq = urllib.request.Request(base + path, headers=headers)\ntry:\n    with urllib.request.urlopen(req, timeout=60) as r:\n        print('\"'\"'status'\"'\"', r.status, r.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"'))\nexcept urllib.error.HTTPError as e:\n    print('\"'\"'status'\"'\"', e.code, e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"'))\nexcept Exception as e:\n    print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300])\n' http://172.17.0.1:3000 /api/semantic-compilation/status token",
+   "exit_status": 0,
+   "stdout": "status 200 {\"calculated\":true,\"running\":false,\"last_success_at\":\"2026-11-20T17:11:20.962276+00:00\",\"last_failure_at\":null}\n",
+   "stderr": ""
+  },
+  "status_without_token": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nbase, path, with_token = sys.argv[1], sys.argv[2], sys.argv[3] == '\"'\"'token'\"'\"'\nheaders = {'\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"'}\nif with_token:\n    headers['\"'\"'x-api-key'\"'\"'] = os.environ.get('\"'\"'AUTO_ONTOLOGY_API_TOKEN'\"'\"', '\"'\"''\"'\"')\nreq = urllib.request.Request(base + path, headers=headers)\ntry:\n    with urllib.request.urlopen(req, timeout=60) as r:\n        print('\"'\"'status'\"'\"', r.status, r.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"'))\nexcept urllib.error.HTTPError as e:\n    print('\"'\"'status'\"'\"', e.code, e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"'))\nexcept Exception as e:\n    print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300])\n' http://172.17.0.1:3000 /api/semantic-compilation/status none",
+   "exit_status": 0,
+   "stdout": "status 401 {\"error\":\"Unauthorized\"}\n",
+   "stderr": ""
+  },
+  "token_shape": {
+   "command": "/usr/local/bin/python3.12 -c \"import os; v=os.environ.get('AUTO_ONTOLOGY_API_TOKEN',''); print('set', bool(v), 'length', len(v))\"",
+   "exit_status": 0,
+   "stdout": "set True length 67\n",
+   "stderr": ""
+  },
+  "ask": {
+   "command": "cd /sandbox && export HOME=/home/sandbox AUTO_ONTOLOGY_HOST=http://172.17.0.1:3000 && /usr/local/bin/python3.12 utilities/ontology_qa.py --question-id ontology-open-kev-by-team --as-of 2026-11-16 --output receipts/ontology-placement-ontology-open-kev-by-team.json",
+   "exit_status": 0,
+   "stdout": "receipts/ontology-placement-ontology-open-kev-by-team.json\n",
+   "stderr": ""
+  }
+ },
+ "grade": {
+  "argv": [
+   ".-venv/bin/python",
+   "runs/ontology-placement/utilities/ontology_qa.py",
+   "--grade",
+   "runs/ontology-placement/receipts/ontology-placement-ontology-open-kev-by-team.json",
+   "--out",
+   "runs/cy-7-large"
+  ],
+  "exit_status": 1,
+  "stdout": "{\n  \"verdict\": \"mismatch\",\n  \"detail\": {\n    \"question_id\": \"ontology-open-kev-by-team\",\n    \"rows\": [],\n    \"gold_rows\": [\n      [\n        \"Case Management\",\n        1596\n      ],\n      [\n        \"Citizen Portal\",\n        1490\n      ],\n      [\n        \"Cloud Enablement\",\n        1750\n      ],\n      [\n        \"Data Services\",\n        1592\n      ],\n      [\n        \"End User Computing\",\n        1661\n      ],\n      [\n        \"Field Office IT\",\n        1623\n      ],\n      [\n        \"Identity and Access\",\n        1472\n      ],\n      [\n        \"Network Operations\",\n        1525\n      ],\n      [\n        \"Platform Engineering\",\n        1595\n      ],\n      [\n        \"Research Computing\",\n        1580\n      ],\n      [\n        \"Security Operations\",\n        1531\n      ],\n      [\n        \"Web Services\",\n        1544\n      ]\n    ],\n    \"sql\": \"\",\n    \"gold_sql\": \"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\\n),\\nopen_kev AS (\\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\\n  JOIN resolved r ON r.finding_id = f.finding_id\\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\\n)\\nSELECT owner_team, COUNT(*) AS findings FROM open_kev GROUP BY owner_team ORDER BY owner_team\",\n    \"trap\": \"Joining an IP target to the asset that holds the lease now (lease_end empty) instead of the lease in force at last_seen: one planted IP changed hands inside the window, so a finding moves to another team.\"\n  }\n}\n",
+  "stderr": ""
+ },
+ "sandbox_log": {
+  "lines": 29,
+  "ontology_lines": [
+   "D /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]",
+   "[1795209833.355] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:3000/api/semantic-compilation/status [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1795209833.712] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]",
+   "[1795209833.713] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:3000/api/semantic-compilation/status [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1795209833.778] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]",
+   "[1795209833.778] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:3000/api/question-entity-coverage [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1795209962.118] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]",
+   "[1795209962.118] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:3000/api/chat/completions [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]"
+  ],
+  "denied_lines": []
+ },
+ "verdicts": {
+  "bridge_address_known": true,
+  "host_reachable_from_host": true,
+  "estate_listed": true,
+  "sandbox_created": true,
+  "sandbox_reaches_deployment": true,
+  "token_resolves_in_sandbox": true,
+  "compiled": true,
+  "question_answered": true,
+  "question_matches_gold": false,
+  "placement": "proven"
+ },
+ "seconds": 361.0
+}

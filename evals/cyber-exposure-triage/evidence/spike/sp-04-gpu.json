@@ -1,0 +1,277 @@
+{
+ "tool": "sp04_gpu.py",
+ "task": "SP-04",
+ "scenario": "S-SP-4",
+ "arm": {
+  "retrieval": "none",
+  "ontology": "schema",
+  "gpu": "gpu",
+  "model": "nemotron"
+ },
+ "started_utc": "2026-11-19T18:43:18Z",
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "node": "brev-qygxlcs5d"
+ },
+ "image": "cyber-triage-sandbox:gpu",
+ "steps": {
+  "build": {
+   "argv": [
+    "docker",
+    "build",
+    "-f",
+    "evals/cyber-exposure-triage/sandbox/Dockerfile.gpu",
+    "--build-context",
+    "example=examples/cyber-exposure-triage",
+    "--build-arg",
+    "BASE_IMAGE=cyber-triage-sandbox:cpu",
+    "-t",
+    "cyber-triage-sandbox:gpu",
+    "evals/cyber-exposure-triage/sandbox"
+   ],
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": "olve image config for docker-image://docker.io/docker/dockerfile:1\n#2 DONE 0.1s\n\n#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e\n#3 CACHED\n\n#4 [internal] load metadata for docker.io/library/cyber-triage-sandbox:cpu\n#4 DONE 0.0s\n\n#5 [context example] load .dockerignore\n#5 transferring example: 2B done\n#5 DONE 0.0s\n\n#6 [internal] load .dockerignore\n#6 transferring context: 2B done\n#6 DONE 0.0s\n\n#7 [stage-0 1/7] FROM docker.io/library/cyber-triage-sandbox:cpu\n#7 DONE 0.0s\n\n#8 [context example] load from client\n#8 transferring example: 81B done\n#8 DONE 0.0s\n\n#9 [internal] load build context\n#9 transferring context: 2.53kB done\n#9 DONE 0.0s\n\n#10 [stage-0 2/7] COPY --from=example utilities/requirements-gpu.txt /opt/cyber-triage/requirements-gpu.txt\n#10 CACHED\n\n#11 [stage-0 3/7] RUN pip install -r /opt/cyber-triage/requirements-gpu.txt     && python3.12 -c \"import importlib.util as u; assert u.find_spec('cudf') and u.find_spec('nx_cugraph')\"     && python3.12 -c \"from importlib.metadata import version; print('cudf-cu12', version('cudf-cu12'), 'nx-cugraph-cu12', version('nx-cugraph-cu12'))\"\n#11 CACHED\n\n#12 [stage-0 4/7] COPY sitecustomize.py /usr/local/lib/python3.12/site-packages/sitecustomize.py\n#12 DONE 0.0s\n\n#13 [stage-0 5/7] RUN python3.12 -c \"import libcuvs, libcugraph; assert libcuvs.load_library(), 'libcuvs did not load'; assert len(libcugraph.load_library()) == 3, 'libcugraph did not load'; print('cuvs and cugraph libraries load')\"\n#13 0.464 cuvs and cugraph libraries load\n#13 DONE 0.5s\n\n#14 [stage-0 6/7] RUN mkdir -p /home/sandbox/.cupy /home/sandbox/.numba /home/sandbox/.nv/ComputeCache /home/sandbox/.cache\n#14 DONE 0.2s\n\n#15 [stage-0 7/7] WORKDIR /sandbox\n#15 DONE 0.0s\n\n#16 exporting to image\n#16 exporting layers 0.0s done\n#16 writing image sha256:8f742e8185e1f19cf568fdbe6a5cae29ac6b9a308997ec8c3da03a2df24d0a09 done\n#16 naming to docker.io/library/cyber-triage-sandbox:gpu done\n#16 DONE 0.0s\n"
+  },
+  "providers": {
+   "nvidia": "exists",
+   "inference-hub": "exists"
+  },
+  "build_run_image": {
+   "argv": [
+    "docker",
+    "build",
+    "--build-arg",
+    "BASE=cyber-triage-sandbox:gpu",
+    "-t",
+    "cyber-triage-run:sp04-gpu",
+    "runs/sp03-gpu-staged"
+   ],
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 DONE 0.0s\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 101B done\n#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/cyber-triage-sandbox:gpu\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 298B done\n#4 DONE 0.0s\n\n#5 [1/2] FROM docker.io/library/cyber-triage-sandbox:gpu\n#5 DONE 0.0s\n\n#6 [2/2] COPY --chown=1000:1000 sandbox/ /sandbox/\n#6 DONE 0.0s\n\n#7 exporting to image\n#7 exporting layers 0.0s done\n#7 writing image sha256:f4150fe5b6eb221271831a79325a36d78ca34e0dfe20e2a652c8a5e67c204934 done\n#7 naming to docker.io/library/cyber-triage-run:sp04-gpu done\n#7 DONE 0.0s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n"
+  },
+  "create": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "create",
+    "--name",
+    "sp04-gpu",
+    "--from",
+    "cyber-triage-run:sp04-gpu",
+    "--policy",
+    "evals/cyber-exposure-triage/evidence/spike/sp-04-gpu-policy.yaml",
+    "--provider",
+    "nvidia",
+    "--gpu",
+    "--detach"
+   ],
+   "exit_status": 0,
+   "stdout": "\nCreated sandbox: sp04-gpu\n\n  [0.0s] Requesting compute...\n[0.0s] Sandbox allocated\n[0.0s] Pulling image cyber-triage-run:sp04-gpu\n[0.0s] Image already present\n[0.1s] Starting sandbox Container created\n",
+   "stderr": ""
+  },
+  "delete": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "delete",
+    "sp04-gpu"
+   ],
+   "exit_status": 0,
+   "stdout": "\u2713 Sandbox sp04-gpu deletion accepted; cleanup is pending\n",
+   "stderr": ""
+  },
+  "remove_run_image": {
+   "argv": [
+    "docker",
+    "image",
+    "rm",
+    "cyber-triage-run:sp04-gpu"
+   ],
+   "exit_status": 0,
+   "stdout": "Untagged: cyber-triage-run:sp04-gpu\nDeleted: sha256:f4150fe5b6eb221271831a79325a36d78ca34e0dfe20e2a652c8a5e67c204934\n",
+   "stderr": ""
+  }
+ },
+ "host_facts": {
+  "nvidia_smi": {
+   "argv": [
+    "nvidia-smi",
+    "--query-gpu=name,driver_version,memory.total",
+    "--format=csv,noheader"
+   ],
+   "exit_status": 0,
+   "stdout": "NVIDIA L40S, 565.57.01, 46068 MiB\n",
+   "stderr": ""
+  },
+  "cdi_list": {
+   "argv": [
+    "nvidia-ctk",
+    "cdi",
+    "list"
+   ],
+   "exit_status": 0,
+   "stdout": "nvidia.com/gpu=0\nnvidia.com/gpu=GPU-7f470556-a0c0-a295-c166-87a0092b1f08\nnvidia.com/gpu=all\n",
+   "stderr": "time=\"2026-11-19T18:43:18Z\" level=info msg=\"Found 3 CDI devices\"\n"
+  },
+  "openshell_status": {
+   "argv": [
+    "openshell",
+    "status"
+   ],
+   "exit_status": 0,
+   "stdout": "Server Status\n\n  Gateway: openshell\n  Server: https://127.0.0.1:17670\n  Status: Connected\n  Authentication: Authenticated (mTLS transport)\n  Version: 0.1.9\n",
+   "stderr": ""
+  },
+  "docker_info_cdi": {
+   "argv": [
+    "docker",
+    "info",
+    "--format",
+    "{{json .CDISpecDirs}} {{json .SecurityOptions}}"
+   ],
+   "exit_status": 0,
+   "stdout": "[\"/etc/cdi\",\"/var/run/cdi\"] [\"name=apparmor,profile=default\",\"name=seccomp,profile=builtin\",\"name=cgroupns\"]\n",
+   "stderr": ""
+  },
+  "cdi_device_nodes": [
+   "/dev/dri/card0",
+   "/dev/dri/renderD128",
+   "/dev/nvidia-modeset",
+   "/dev/nvidia-uvm",
+   "/dev/nvidia-uvm-tools",
+   "/dev/nvidia0",
+   "/dev/nvidiactl"
+  ]
+ },
+ "image_id": "sha256:8f742e8185e1f19cf568fdbe6a5cae29ac6b9a308997ec8c3da03a2df24d0a09",
+ "versions": {
+  "openshell": "openshell 0.1.9",
+  "docker": "Docker version 29.10.0, build fdd4b8e"
+ },
+ "policy": {
+  "path": "evals/cyber-exposure-triage/evidence/spike/sp-04-gpu-policy.yaml",
+  "sha256": "56c99dc2fe4236e9c1e1747d35670376472f1391656607603414cea9eb2b4595",
+  "summary": {
+   "readonly_mounts": [
+    "/sandbox"
+   ],
+   "readwrite_mounts": [
+    "/sandbox/answers",
+    "/sandbox/outputs",
+    "/sandbox/receipts",
+    "/sandbox/scripts"
+   ],
+   "allowed_network": {
+    "/usr/local/bin/nemo-relay": [
+     "integrate.api.nvidia.com/v1/chat/completions",
+     "integrate.api.nvidia.com/v1/models"
+    ]
+   },
+   "denied_hosts": [
+    "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "auto-ontology.example.internal",
+    "inference-api.nvidia.com/v1/chat/completions",
+    "integrate.api.nvidia.com/v1/embeddings"
+   ],
+   "gpu": true,
+   "mounted_documents": false
+  },
+  "providers_needed": [
+   "nvidia"
+  ],
+  "create_args": [
+   "--gpu"
+  ]
+ },
+ "attempted_flags": [
+  "--name",
+  "--from",
+  "--policy",
+  "--provider",
+  "--gpu",
+  "--detach"
+ ],
+ "probes": {
+  "writable_dirs": {
+   "command": "for d in /home/sandbox /home/sandbox/.cupy /home/sandbox/relay/logs /tmp /sandbox/scripts /sandbox/answers /sandbox; do if touch \"$d/.sp04-write-test\" 2>/dev/null; then echo \"$d writable\"; rm -f \"$d/.sp04-write-test\"; else echo \"$d DENIED\"; fi; done; ls -ld /home/sandbox /home/sandbox/.cupy 2>&1; id",
+   "exit_status": 0,
+   "stdout": "/home/sandbox writable\n/home/sandbox/.cupy DENIED\n/home/sandbox/relay/logs writable\n/tmp writable\n/sandbox/scripts writable\n/sandbox/answers writable\n/sandbox DENIED\ndrwxr-xr-x 1 sandbox sandbox 4096 Nov 19 18:43 /home/sandbox\ndrwxr-xr-x 2 root    root    4096 Nov 19 18:43 /home/sandbox/.cupy\nuid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox),44(video),110\n",
+   "stderr": ""
+  },
+  "devices": {
+   "command": "ls -la /dev | grep -i nvidia; stat -c \"%n %F\" /dev/nvidiactl /dev/nvidia0 /dev/nvidia-uvm 2>&1; ls /run/nvidia-persistenced 2>&1 | head -3; ls /proc/driver/nvidia/gpus 2>&1",
+   "exit_status": 0,
+   "stdout": "/dev/nvidiactl character special file\n/dev/nvidia0 character special file\n/dev/nvidia-uvm character special file\nsocket\n0002:00:01.0\n",
+   "stderr": "ls: cannot open directory '/dev': Permission denied\n"
+  },
+  "cuda_init": {
+   "command": "/usr/local/bin/python3.12 -c 'import ctypes, json, os\nout = {'\"'\"'home'\"'\"': os.environ.get('\"'\"'HOME'\"'\"'), '\"'\"'cupy_cache'\"'\"': os.environ.get('\"'\"'CUPY_CACHE_DIR'\"'\"')}\ntry:\n    lib = ctypes.CDLL('\"'\"'libcuda.so.1'\"'\"'); rc = lib.cuInit(0); n = ctypes.c_int()\n    out.update(cuInit=rc, device_count=(lib.cuDeviceGetCount(ctypes.byref(n)), n.value))\nexcept Exception as e:\n    out['\"'\"'error'\"'\"'] = type(e).__name__ + '\"'\"': '\"'\"' + str(e)[:300]\nprint(json.dumps(out))\n'",
+   "exit_status": 0,
+   "stdout": "{\"home\": \"/sandbox\", \"cupy_cache\": \"/tmp/sandbox-cache/cupy_cache_dir\", \"cuInit\": 0, \"device_count\": [0, 1]}\n",
+   "stderr": ""
+  },
+  "nvidia_smi": {
+   "command": "command -v nvidia-smi && nvidia-smi -L && nvidia-smi --query-gpu=name,driver_version,memory.used,memory.total --format=csv,noheader",
+   "exit_status": 0,
+   "stdout": "/usr/bin/nvidia-smi\nGPU 0: NVIDIA L40S (UUID: GPU-24ff53d9-fff6-1cea-a643-6c0bcd491aff)\nNVIDIA L40S, 565.57.01, 1 MiB, 46068 MiB\n",
+   "stderr": ""
+  },
+  "cudf": {
+   "command": "/usr/local/bin/python3.12 -c 'import json\ntry:\n    import cudf, cupy\n    df = cudf.DataFrame({'\"'\"'segment'\"'\"': ['\"'\"'a'\"'\"', '\"'\"'b'\"'\"', '\"'\"'a'\"'\"', '\"'\"'c'\"'\"', '\"'\"'b'\"'\"', '\"'\"'a'\"'\"'], '\"'\"'hits'\"'\"': [1, 2, 3, 4, 5, 6]})\n    g = df.groupby('\"'\"'segment'\"'\"').hits.sum().sort_index()\n    dev = cupy.cuda.runtime.getDeviceProperties(0)\n    free, total = cupy.cuda.runtime.memGetInfo()\n    print(json.dumps({'\"'\"'ok'\"'\"': True, '\"'\"'cudf'\"'\"': cudf.__version__, '\"'\"'cupy'\"'\"': cupy.__version__, '\"'\"'groupby'\"'\"': g.to_pandas().to_dict(),\n                      '\"'\"'device'\"'\"': dev['\"'\"'name'\"'\"'].decode() if isinstance(dev['\"'\"'name'\"'\"'], bytes) else str(dev['\"'\"'name'\"'\"']),\n                      '\"'\"'memory_total_gb'\"'\"': round(total / 1e9, 1), '\"'\"'memory_free_gb'\"'\"': round(free / 1e9, 1)}))\nexcept Exception as e:\n    print(json.dumps({'\"'\"'ok'\"'\"': False, '\"'\"'error'\"'\"': type(e).__name__ + '\"'\"': '\"'\"' + str(e)[:400]}))\n'",
+   "exit_status": 0,
+   "stdout": "{\"ok\": true, \"cudf\": \"26.06.00\", \"cupy\": \"14.2.0\", \"groupby\": {\"a\": 10, \"b\": 7, \"c\": 4}, \"device\": \"NVIDIA L40S\", \"memory_total_gb\": 47.7, \"memory_free_gb\": 47.2}\n",
+   "stderr": ""
+  },
+  "nx_cugraph": {
+   "command": "NX_CUGRAPH_AUTOCONFIG=True /usr/local/bin/python3.12 -c 'import json, os, traceback\ntry:\n    import networkx as nx\n    import nx_cugraph\n    g = nx.DiGraph([('\"'\"'internet'\"'\"', '\"'\"'dmz'\"'\"'), ('\"'\"'dmz'\"'\"', '\"'\"'app'\"'\"'), ('\"'\"'app'\"'\"', '\"'\"'data'\"'\"'), ('\"'\"'mgmt'\"'\"', '\"'\"'data'\"'\"')])\n    edges = list(nx.bfs_edges(g, '\"'\"'internet'\"'\"', backend='\"'\"'cugraph'\"'\"'))\n    reach = sorted({v for _, v in edges})\n    print(json.dumps({'\"'\"'ok'\"'\"': True, '\"'\"'nx_cugraph'\"'\"': nx_cugraph.__version__, '\"'\"'networkx'\"'\"': nx.__version__, '\"'\"'bfs_edges'\"'\"': edges,\n                      '\"'\"'reachable'\"'\"': reach, '\"'\"'autoconfig'\"'\"': os.environ.get('\"'\"'NX_CUGRAPH_AUTOCONFIG'\"'\"'), '\"'\"'home'\"'\"': os.environ.get('\"'\"'HOME'\"'\"')}))\nexcept BaseException as e:\n    tb = traceback.format_exc()\n    cause = e.__cause__ or e.__context__\n    print(json.dumps({'\"'\"'ok'\"'\"': False, '\"'\"'error'\"'\"': type(e).__name__ + '\"'\"': '\"'\"' + str(e)[:300], '\"'\"'cause'\"'\"': (type(cause).__name__ + '\"'\"': '\"'\"' + str(cause)[:300]) if cause else None,\n                      '\"'\"'traceback_tail'\"'\"': tb[-1800:], '\"'\"'home'\"'\"': os.environ.get('\"'\"'HOME'\"'\"')}))\n'",
+   "exit_status": 0,
+   "stdout": "{\"ok\": true, \"nx_cugraph\": \"26.06.00\", \"networkx\": \"3.7\", \"bfs_edges\": [[\"internet\", \"dmz\"], [\"dmz\", \"app\"], [\"app\", \"data\"]], \"reachable\": [\"app\", \"data\", \"dmz\"], \"autoconfig\": \"True\", \"home\": \"/sandbox\"}\n",
+   "stderr": ""
+  },
+  "nx_cugraph_home": {
+   "command": "HOME=/home/sandbox NX_CUGRAPH_AUTOCONFIG=True /usr/local/bin/python3.12 -c 'import json, os, traceback\ntry:\n    import networkx as nx\n    import nx_cugraph\n    g = nx.DiGraph([('\"'\"'internet'\"'\"', '\"'\"'dmz'\"'\"'), ('\"'\"'dmz'\"'\"', '\"'\"'app'\"'\"'), ('\"'\"'app'\"'\"', '\"'\"'data'\"'\"'), ('\"'\"'mgmt'\"'\"', '\"'\"'data'\"'\"')])\n    edges = list(nx.bfs_edges(g, '\"'\"'internet'\"'\"', backend='\"'\"'cugraph'\"'\"'))\n    reach = sorted({v for _, v in edges})\n    print(json.dumps({'\"'\"'ok'\"'\"': True, '\"'\"'nx_cugraph'\"'\"': nx_cugraph.__version__, '\"'\"'networkx'\"'\"': nx.__version__, '\"'\"'bfs_edges'\"'\"': edges,\n                      '\"'\"'reachable'\"'\"': reach, '\"'\"'autoconfig'\"'\"': os.environ.get('\"'\"'NX_CUGRAPH_AUTOCONFIG'\"'\"'), '\"'\"'home'\"'\"': os.environ.get('\"'\"'HOME'\"'\"')}))\nexcept BaseException as e:\n    tb = traceback.format_exc()\n    cause = e.__cause__ or e.__context__\n    print(json.dumps({'\"'\"'ok'\"'\"': False, '\"'\"'error'\"'\"': type(e).__name__ + '\"'\"': '\"'\"' + str(e)[:300], '\"'\"'cause'\"'\"': (type(cause).__name__ + '\"'\"': '\"'\"' + str(cause)[:300]) if cause else None,\n                      '\"'\"'traceback_tail'\"'\"': tb[-1800:], '\"'\"'home'\"'\"': os.environ.get('\"'\"'HOME'\"'\"')}))\n'",
+   "exit_status": 0,
+   "stdout": "{\"ok\": true, \"nx_cugraph\": \"26.06.00\", \"networkx\": \"3.7\", \"bfs_edges\": [[\"internet\", \"dmz\"], [\"dmz\", \"app\"], [\"app\", \"data\"]], \"reachable\": [\"app\", \"data\", \"dmz\"], \"autoconfig\": \"True\", \"home\": \"/home/sandbox\"}\n",
+   "stderr": ""
+  },
+  "cugraph_loader": {
+   "command": "/usr/local/bin/python3.12 -c 'import importlib.util, json, os\nfrom importlib.metadata import version, PackageNotFoundError\nout = {}\nfor p in ('\"'\"'libcugraph-cu12'\"'\"', '\"'\"'pylibcugraph-cu12'\"'\"', '\"'\"'nx-cugraph-cu12'\"'\"', '\"'\"'libcudf-cu12'\"'\"', '\"'\"'cudf-cu12'\"'\"', '\"'\"'libcuvs-cu12'\"'\"'):\n    try: out[p] = version(p)\n    except PackageNotFoundError: out[p] = None\nspec = importlib.util.find_spec('\"'\"'libcugraph'\"'\"')\nout['\"'\"'libcugraph_pkg'\"'\"'] = spec.origin if spec else None\nif spec:\n    d = os.path.dirname(spec.origin)\n    out['\"'\"'libcugraph_files'\"'\"'] = {s: sorted(os.listdir(os.path.join(d, s)))[:6] for s in os.listdir(d) if os.path.isdir(os.path.join(d, s))}\ntry:\n    import libcugraph; out['\"'\"'load_library'\"'\"'] = str(libcugraph.load_library())[:200]\nexcept Exception as e:\n    out['\"'\"'load_library_error'\"'\"'] = type(e).__name__ + '\"'\"': '\"'\"' + str(e)[:300]\nprint(json.dumps(out))\n'",
+   "exit_status": 0,
+   "stdout": "{\"libcugraph-cu12\": \"26.6.0\", \"pylibcugraph-cu12\": \"26.6.0\", \"nx-cugraph-cu12\": \"26.6.0\", \"libcudf-cu12\": \"26.6.0\", \"cudf-cu12\": \"26.6.0\", \"libcuvs-cu12\": \"26.6.0\", \"libcugraph_pkg\": \"/usr/local/lib/python3.12/site-packages/libcugraph/__init__.py\", \"libcugraph_files\": {\"include\": [\"cugraph\", \"cugraph_c\", \"rapids\"], \"lib64\": [\"cmake\", \"libcugraph.so\", \"libcugraph_c.so\", \"libcugraph_common.so\", \"libcugraph_mg.so\", \"libcugraph_mtmg.so\"], \"__pycache__\": [\"__init__.cpython-312.pyc\", \"_version.cpython-312.pyc\", \"load.cpython-312.pyc\"]}, \"load_library\": \"[<CDLL '/usr/local/lib/python3.12/site-packages/libcugraph/lib64/libcugraph.so', handle 631952a5f670 at 0x72c7e3f6f050>, <CDLL '/usr/local/lib/python3.12/site-packages/libcugraph/lib64/libcugraph_mg.s\"}\n",
+   "stderr": ""
+  },
+  "cudf_pandas": {
+   "command": "printf %s 'import json, pandas as pd\ntry:\n    import cudf.pandas; loaded = bool(getattr(cudf.pandas, '\"'\"'LOADED'\"'\"', False))\nexcept Exception as e:\n    loaded = '\"'\"'error: '\"'\"' + str(e)[:200]\ndf = pd.DataFrame({'\"'\"'segment'\"'\"': ['\"'\"'a'\"'\"', '\"'\"'b'\"'\"', '\"'\"'a'\"'\"'], '\"'\"'hits'\"'\"': [1, 2, 3]})\nprint(json.dumps({'\"'\"'module'\"'\"': type(df).__module__, '\"'\"'loaded'\"'\"': loaded, '\"'\"'groupby'\"'\"': df.groupby('\"'\"'segment'\"'\"').hits.sum().to_dict()}))\n' > /tmp/pandas_probe.py && /usr/local/bin/python3.12 -m cudf.pandas /tmp/pandas_probe.py",
+   "exit_status": 0,
+   "stdout": "{\"module\": \"pandas.core.frame\", \"loaded\": true, \"groupby\": {\"a\": 4, \"b\": 2}}\n",
+   "stderr": ""
+  },
+  "versions": {
+   "command": "/usr/local/bin/python3.12 -c \"from importlib.metadata import version; print({p: version(p) for p in ('cudf-cu12', 'nx-cugraph-cu12', 'cupy-cuda12x', 'pandas', 'networkx')})\"",
+   "exit_status": 0,
+   "stdout": "{'cudf-cu12': '26.6.0', 'nx-cugraph-cu12': '26.6.0', 'cupy-cuda12x': '14.2.0', 'pandas': '2.3.3', 'networkx': '3.7'}\n",
+   "stderr": ""
+  }
+ },
+ "sandbox_log": {
+  "lines": 32,
+  "denied_lines": [],
+  "gpu_lines": []
+ },
+ "verdicts": {
+  "gpu_sandbox_created": true,
+  "home_writable": true,
+  "relay_log_dir_writable": true,
+  "device_nodes_present": true,
+  "cuda_init": true,
+  "nvidia_smi": true,
+  "cudf_groupby_on_device": true,
+  "nx_cugraph_bfs": true,
+  "nx_cugraph_bfs_with_home": true,
+  "cudf_pandas_accelerator": true,
+  "outcome": "supported"
+ },
+ "seconds": 16.3
+}

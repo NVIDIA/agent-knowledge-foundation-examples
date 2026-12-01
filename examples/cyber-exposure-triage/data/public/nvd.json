@@ -1,0 +1,4397 @@
+{
+  "CVE-2017-0144": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:microsoft:server_message_block:1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_p300_firmware:13.02:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_p300_firmware:13.03:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_p300_firmware:13.20:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_p300_firmware:13.21:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_p500_firmware:va10:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_p500_firmware:vb10:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_sc2000_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.0e",
+        "versionStartIncluding": "4.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_sc2000_firmware:5.0a:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_x700_firmware:1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:acuson_x700_firmware:1.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:syngo_sc2000_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.0e",
+        "versionStartIncluding": "4.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:syngo_sc2000_firmware:5.0a:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:tissue_preparation_system_firmware:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:versant_kpcr_molecular_system_firmware:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:versant_kpcr_sample_prep_firmware:*:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka \"Windows SMB Remote Code Execution Vulnerability.\" This vulnerability is different from those described in CVE-2017-0143, CVE-2017-0145, CVE-2017-0146, and CVE-2017-0148.",
+    "id": "CVE-2017-0144",
+    "lastModified": "2026-08-14T05:16:53.770",
+    "metrics": [
+      {
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.3,
+        "baseSeverity": "HIGH",
+        "vectorString": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+        "version": "2.0"
+      }
+    ],
+    "published": "2017-03-17T00:59:04.010"
+  },
+  "CVE-2019-19781": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:o:citrix:application_delivery_controller_firmware:10.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:application_delivery_controller_firmware:11.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:application_delivery_controller_firmware:12.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:application_delivery_controller_firmware:12.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:application_delivery_controller_firmware:13.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:netscaler_gateway_firmware:10.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:netscaler_gateway_firmware:11.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:netscaler_gateway_firmware:12.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:netscaler_gateway_firmware:12.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:citrix:gateway_firmware:13.0:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "An issue was discovered in Citrix Application Delivery Controller (ADC) and Gateway 10.5, 11.1, 12.0, 12.1, and 13.0. They allow Directory Traversal.",
+    "id": "CVE-2019-19781",
+    "lastModified": "2026-08-12T05:17:21.853",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+        "version": "2.0"
+      }
+    ],
+    "published": "2019-12-27T14:15:12.070"
+  },
+  "CVE-2021-23017": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.20.1",
+        "versionStartIncluding": "0.6.18"
+      },
+      {
+        "criteria": "cpe:2.3:a:openresty:openresty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.19.3.2"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:33:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap_select_deploy_administration_utility:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:blockchain_platform:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "21.1.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_control_plane_monitor:3.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_control_plane_monitor:4.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_control_plane_monitor:4.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_control_plane_monitor:4.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_fraud_monitor:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "4.4",
+        "versionStartIncluding": "3.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:3.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:4.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:4.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:4.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_session_border_controller:8.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_session_border_controller:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_communications_broker:3.3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_session_border_controller:8.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_session_border_controller:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_telephony_fraud_monitor:3.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_telephony_fraud_monitor:4.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_telephony_fraud_monitor:4.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:enterprise_telephony_fraud_monitor:4.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:goldengate:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "21.4.0.0.0"
+      }
+    ],
+    "description": "A security issue in nginx resolver was identified, which might allow an attacker who is able to forge UDP packets from the DNS server to cause 1-byte memory overwrite, resulting in worker process crash or potential other impact.",
+    "id": "CVE-2021-23017",
+    "lastModified": "2026-06-17T03:38:13.130",
+    "metrics": [
+      {
+        "baseScore": 7.7,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 6.8,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+        "version": "2.0"
+      }
+    ],
+    "published": "2021-06-01T13:15:07.853"
+  },
+  "CVE-2021-26855": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2013:cumulative_update_21:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2013:cumulative_update_22:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2013:cumulative_update_23:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_10:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_12:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_13:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_14:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_15:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_16:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_17:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_18:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_19:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_8:*:*:*:*:*:*"
+      }
+    ],
+    "description": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+    "id": "CVE-2021-26855",
+    "lastModified": "2026-08-19T19:22:24.100",
+    "metrics": [
+      {
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+        "version": "2.0"
+      }
+    ],
+    "published": "2021-03-03T00:15:12.103"
+  },
+  "CVE-2021-41773": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:apache:http_server:2.4.49:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_backup:-:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions. The fix in Apache HTTP Server 2.4.50 was found to be incomplete, see CVE-2021-42013.",
+    "id": "CVE-2021-41773",
+    "lastModified": "2026-06-17T04:08:53.933",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 4.3,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "AV:N/AC:M/Au:N/C:P/I:N/A:N",
+        "version": "2.0"
+      }
+    ],
+    "published": "2021-10-05T09:15:07.593"
+  },
+  "CVE-2021-42013": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:apache:http_server:2.4.49:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:http_server:2.4.50:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jd_edwards_enterpriseone_tools:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "9.2.6.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:secure_backup:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "18.1.0.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_backup:-:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue only affects Apache 2.4.49 and Apache 2.4.50 and not earlier versions.",
+    "id": "CVE-2021-42013",
+    "lastModified": "2026-06-17T04:09:09.193",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+        "version": "2.0"
+      }
+    ],
+    "published": "2021-10-07T16:15:09.270"
+  },
+  "CVE-2021-44228": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:o:siemens:6bk1602-0aa12-0tp0_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.7.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:6bk1602-0aa22-0tp0_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.7.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:6bk1602-0aa32-0tp0_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.7.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:6bk1602-0aa42-0tp0_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.7.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:6bk1602-0aa52-0tp0_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.7.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.3.1",
+        "versionStartIncluding": "2.0.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.12.2",
+        "versionStartIncluding": "2.4.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.15.0",
+        "versionStartIncluding": "2.13.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:2.0:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:2.0:beta9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:2.0:rc1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:log4j:2.0:rc2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:siemens:sppa-t3000_ses3000_firmware:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:capital:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2019.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:capital:2019.1:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:capital:2019.1:sp1912:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:comos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.4.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_advanced_reports:3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_advanced_reports:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_advanced_reports:4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_advanced_reports:4.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_advanced_reports:5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_advanced_reports:5.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_info_center:5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:desigo_cc_info_center:5.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:e-car_operation_center:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021-12-13"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:energy_engage:3.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:energyip:8.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:energyip:8.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:energyip:8.7:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:energyip:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:energyip_prepay:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.8.0.12"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:gma-manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "8.6.2j-398"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:head-end_system_universal_device_integration_system:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:industrial_edge_management:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:industrial_edge_management_hub:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021-12-13"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:logo\\!_soft_comfort:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:mendix:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:mindsphere:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021-12-16"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:navigator:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021-12-13"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:nx:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:opcenter_intelligence:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.5",
+        "versionStartIncluding": "3.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:operation_scheduler:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "1.1.3"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sentron_powermanager:4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sentron_powermanager:4.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siguard_dsa:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.4.1",
+        "versionStartIncluding": "4.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sipass_integrated:2.80:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sipass_integrated:2.85:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_command:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "4.16.2.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_control_pro:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_identity:1.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_identity:1.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_vantage:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_viewpoint:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:solid_edge_cam_pro:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:solid_edge_harness_design:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2020"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:solid_edge_harness_design:2020:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:solid_edge_harness_design:2020:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:solid_edge_harness_design:2020:sp2002:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_4:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.70"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_4:4.70:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_4:4.70:sp7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_4:4.70:sp8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_7:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.30"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_7:2.30:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_7:2.30:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:spectrum_power_7:2.30:sp2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:teamcenter:*:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:vesys:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2019.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:vesys:2019.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:vesys:2019.1:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:vesys:2019.1:sp1912:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:vesys:2020.1:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:vesys:2021.1:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:xpedition_enterprise:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:xpedition_package_integrator:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:intel:computer_vision_annotation_tool:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:intel:datacenter_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:intel:genomics_kernel_library:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:intel:oneapi_sample_browser:-:*:*:*:*:eclipse:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:intel:secure_device_onboard:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:intel:system_studio:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:sonicwall:email_security:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.0.13"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:linux:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:windows:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:brocade_san_navigator:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_insights:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_manager:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_secure_agent:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:oncommand_insight:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap_tools:-:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:snapcenter:-:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:solidfire_\\&_hci_storage_node:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:solidfire_enterprise_sds:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:advanced_malware_protection_virtual_private_cloud_appliance:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.5.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:automated_subsea_tuning:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:broadworks:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021.11_1.162"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:business_process_automation:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.0.000.115"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:business_process_automation:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.1.000.044",
+        "versionStartIncluding": "3.1.000.000"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:business_process_automation:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.2.000.009",
+        "versionStartIncluding": "3.2.000.000"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloud_connect:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.6\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.10.0.16"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_cost_optimizer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.5.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_suite_admin:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.3.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_workload_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.5.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.9.1.3"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.10.0.1",
+        "versionStartIncluding": "2.10.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:connected_mobile_experiences:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:contact_center_domain_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:contact_center_management_portal:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_data_gateway:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_data_gateway:3.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_controller:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_controller:3.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_optimization_engine:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_optimization_engine:3.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_platform_infrastructure:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.0.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_platform_infrastructure:4.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_zero_touch_provisioning:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_zero_touch_provisioning:3.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:customer_experience_cloud_agent:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.12.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cyber_vision_sensor_management_extension:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.0.3"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:data_center_network_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.3\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:data_center_network_manager:11.3\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_center:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.1.2.8"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_center:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.2.2.8",
+        "versionStartIncluding": "2.2.2.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_center:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.2.3.4",
+        "versionStartIncluding": "2.2.3.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_spaces\\:_connector:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.5"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:emergency_responder:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.5\\(4\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:enterprise_chat_and_email:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.0\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "4.1.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.6\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:fog_director:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.4.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:2.4.0:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:integrated_management_controller_supervisor:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.3.2.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:intersight_virtual_appliance:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.0.9-361"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:iot_operations_dashboard:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_assurance_engine:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "6.0.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.3.5.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.4.5.2",
+        "versionStartIncluding": "5.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.5.4.1",
+        "versionStartIncluding": "5.5"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.6.3.1",
+        "versionStartIncluding": "5.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:nexus_dashboard:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.1.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:nexus_insights:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "6.0.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:optical_network_controller:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:packaged_contact_center_enterprise:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:packaged_contact_center_enterprise:11.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.4.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:prime_service_catalog:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "20.3.4.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "20.4.2.1",
+        "versionStartIncluding": "20.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "20.5.1.1",
+        "versionStartIncluding": "20.5"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "20.6.2.1",
+        "versionStartIncluding": "20.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.2.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0\\(1p\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_director:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "6.8.2.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:*:*:*:*:-:*:*:*",
+        "versionEndExcluding": "11.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:*:*:*:*:session_management:*:*:*",
+        "versionEndExcluding": "11.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1\\):*:*:*:-:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1\\):*:*:*:session_management:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1\\)su3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager_im_and_presence_service:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager_im_and_presence_service:11.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.6\\(2\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:11.6\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_express:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:11.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:12.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:12.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_intelligence_center:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.6\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unity_connection:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:video_surveillance_operations_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "7.14.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:virtual_topology_system:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.6.7"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:virtualized_infrastructure_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.2.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:virtualized_infrastructure_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.4.4",
+        "versionStartIncluding": "3.4.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:virtualized_voice_browser:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "7.3.0.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release3:-:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release3_security_patch4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release3_security_patch5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release3_service_pack_2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release3_service_pack_3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:maintenance_release4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:4.0:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:4.0:maintenance_release1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:4.0:maintenance_release2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:4.0:maintenance_release3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:workload_optimization_manager:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.2.1"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:unified_sip_proxy:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.2.1v2"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:unified_workforce_optimization:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.5\\(1\\)"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:6.2.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:6.3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:6.4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:6.5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:6.6.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:6.7.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:7.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:cisco:fxos:7.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:automated_subsea_tuning:02.01.00:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:broadworks:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_suite:4.10.0.15:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_suite:5.3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_suite:5.4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_suite:5.5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cloudcenter_suite:5.5.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.009\\(000.000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.009\\(000.001\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.009\\(000.002\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.009\\(001.000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.009\\(001.001\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.009\\(001.002\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:common_services_platform_collector:002.010\\(000.000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_automation:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_automation:2.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_automation:3.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_automation:4.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:crosswork_network_automation:4.1.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cx_cloud_agent:001.012:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cyber_vision:4.0.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cyber_vision_sensor_management_extension:4.0.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_center:2.2.2.8:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_spaces:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:dna_spaces_connector:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:emergency_responder:11.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:emergency_responder:11.5\\(4.65000.14\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:emergency_responder:11.5\\(4.66000.14\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:enterprise_chat_and_email:12.0\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:enterprise_chat_and_email:12.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:enterprise_chat_and_email:12.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:3.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:evolved_programmable_network_manager:5.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.5\\(1\\):su1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.5\\(1\\):su2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.6\\(1\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.6\\(1\\):es01:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.6\\(1\\):es02:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:finesse:12.6\\(1\\):es03:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:002.004\\(000.914\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:002.006\\(000.156\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:002.007\\(000.356\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:003.000\\(000.458\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:003.001\\(000.518\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:identity_services_engine:003.002\\(000.116\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:integrated_management_controller_supervisor:002.003\\(002.000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:integrated_management_controller_supervisor:2.3.2.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:intersight_virtual_appliance:1.0.9-343:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:mobility_services_engine:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_assurance_engine:6.0\\(2.1912\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.0\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.1\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.2\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.3\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.4\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.5\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_dashboard_fabric_controller:11.5\\(3\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_insights_for_data_center:6.0\\(2.1914\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:network_services_orchestrator:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:optical_network_controller:1.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:8.3\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:8.4\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:8.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:9.0\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:9.0\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:9.1\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:12.5\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:paging_server:14.0\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:prime_service_catalog:12.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.6.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.7:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:sd-wan_vmanage:20.8:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:6.2.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:6.3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:6.4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:6.5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:6.6.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:6.7.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:7.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:secure_firewall_threat_defense:7.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:3.1.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:3.1.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:3.1.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:3.1.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:3.2.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:smart_phy:21.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1a\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1b\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1c\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1d\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1e\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1f\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1g\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1h\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1k\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:ucs_central_software:2.0\\(1l\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1.17900.52\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1.18119.2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1.18900.97\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1.21900.40\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager:11.5\\(1.22900.28\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager_im_\\&_presence_service:11.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_communications_manager_im_\\&_presence_service:11.5\\(1.22900.6\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_computing_system:006.008\\(001.000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:11.6\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:12.0\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:12.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:12.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_enterprise:12.6\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_express:12.5\\(1\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_express:12.5\\(1\\):su1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_express:12.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_express:12.6\\(2\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_contact_center_management_portal:12.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:11.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:12.0\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:12.5\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_customer_voice_portal:12.6\\(1\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_intelligence_center:12.6\\(1\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_intelligence_center:12.6\\(1\\):es01:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_intelligence_center:12.6\\(1\\):es02:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_intelligence_center:12.6\\(2\\):-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_sip_proxy:010.000\\(000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_sip_proxy:010.000\\(001\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_sip_proxy:010.002\\(000\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_sip_proxy:010.002\\(001\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unified_workforce_optimization:11.5\\(1\\):sr7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unity_connection:11.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:unity_connection:11.5\\(1.10000.6\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:video_surveillance_manager:7.14\\(1.26\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:video_surveillance_manager:7.14\\(2.26\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:video_surveillance_manager:7.14\\(3.025\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:video_surveillance_manager:7.14\\(4.018\\):*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:virtual_topology_system:2.6.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.1.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.2.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.2.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.2.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:wan_automation_engine:7.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:webex_meetings_server:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:snowsoftware:snow_commander:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "8.10.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:snowsoftware:vm_access_proxy:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:bentley:synchro:*:*:*:*:pro:*:*:*",
+        "versionEndExcluding": "6.2.4.2",
+        "versionStartIncluding": "6.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:bentley:synchro_4d:*:*:*:*:pro:*:*:*",
+        "versionEndExcluding": "6.4.3.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:percussion:rhythmyx:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "7.3.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:apple:xcode:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "13.3"
+      }
+    ],
+    "description": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled. From log4j 2.15.0, this behavior has been disabled by default. From version 2.16.0 (along with 2.12.2, 2.12.3, and 2.3.1), this functionality has been completely removed. Note that this vulnerability is specific to log4j-core and does not affect log4net, log4cxx, or other Apache Logging Services projects.",
+    "id": "CVE-2021-44228",
+    "lastModified": "2026-08-11T19:33:44.513",
+    "metrics": [
+      {
+        "baseScore": 10.0,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 10.0,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.3,
+        "baseSeverity": "HIGH",
+        "vectorString": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+        "version": "2.0"
+      }
+    ],
+    "published": "2021-12-10T10:15:09.143"
+  },
+  "CVE-2022-22965": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:vmware:spring_framework:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.2.20"
+      },
+      {
+        "criteria": "cpe:2.3:a:vmware:spring_framework:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.3.18",
+        "versionStartIncluding": "5.3.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:cx_cloud_agent:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_automated_test_suite:1.9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_automated_test_suite:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_console:1.9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_console:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_exposure_function:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_function_cloud_native_environment:1.10.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_function_cloud_native_environment:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_repository_function:1.15.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_repository_function:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_slice_selection_function:1.8.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_slice_selection_function:1.15.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_network_slice_selection_function:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_policy:1.15.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_policy:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_security_edge_protection_proxy:1.7.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_security_edge_protection_proxy:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_unified_data_repository:1.15.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_unified_data_repository:22.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_policy_management:12.6.0.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_analytical_applications_infrastructure:8.1.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_analytical_applications_infrastructure:8.1.2.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_behavior_detection_platform:8.1.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_behavior_detection_platform:8.1.1.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_behavior_detection_platform:8.1.2.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_enterprise_case_management:8.1.1.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_enterprise_case_management:8.1.1.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:financial_services_enterprise_case_management:8.1.2.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:mysql_enterprise_monitor:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "8.0.29"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:product_lifecycle_analytics:3.6.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_xstore_point_of_service:20.0.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_xstore_point_of_service:21.0.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:sd-wan_edge:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:sd-wan_edge:9.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:operation_scheduler:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sipass_integrated:2.80:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sipass_integrated:2.85:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_identity:1.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_identity:1.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:access_appliance:7.4.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:access_appliance:7.4.3.100:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:access_appliance:7.4.3.200:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:access_appliance:7.4.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:access_appliance:7.4.3.100:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:access_appliance:7.4.3.200:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:flex_appliance:1.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:flex_appliance:2.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:flex_appliance:2.0.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:flex_appliance:2.0.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:flex_appliance:2.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:netbackup_flex_scale_appliance:2.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:veritas:netbackup_flex_scale_appliance:3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.0.0.1:maintenance_release1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.0.0.1:maintenance_release2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.0.0.1:maintenance_release3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.1.0.1:maintenance_release1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_appliance:4.1.0.1:maintenance_release2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.0.0.1:maintenance_release1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.0.0.1:maintenance_release2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.0.0.1:maintenance_release3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.1.0.1:maintenance_release1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:h:veritas:netbackup_virtual_appliance:4.1.0.1:maintenance_release2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:operation_scheduler:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:simatic_speech_assistant_for_machines:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.2.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sinec_network_management_system:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.0.3"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sipass_integrated:2.80:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:sipass_integrated:2.85:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_identity:1.5:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:siemens:siveillance_identity:1.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:commerce_platform:11.3.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_cloud_native_core_binding_support_function:22.1.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_unified_inventory_management:7.4.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_unified_inventory_management:7.4.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:communications_unified_inventory_management:7.5.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_bulk_data_integration:16.0.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_customer_management_and_segmentation_foundation:17.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_customer_management_and_segmentation_foundation:18.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_customer_management_and_segmentation_foundation:19.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_financial_integration:14.1.3.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_financial_integration:15.0.3.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_financial_integration:16.0.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_financial_integration:19.0.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_integration_bus:14.1.3.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_integration_bus:15.0.3.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_integration_bus:16.0.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_integration_bus:19.0.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_merchandising_system:16.0.3:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:retail_merchandising_system:19.0.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:weblogic_server:12.2.1.3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:weblogic_server:12.2.1.4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:weblogic_server:14.1.1.0.0:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "A Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution (RCE) via data binding. The specific exploit requires the application to run on Tomcat as a WAR deployment. If the application is deployed as a Spring Boot executable jar, i.e. the default, it is not vulnerable to the exploit. However, the nature of the vulnerability is more general, and there may be other ways to exploit it.",
+    "id": "CVE-2022-22965",
+    "lastModified": "2026-06-17T04:29:15.610",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+        "version": "2.0"
+      }
+    ],
+    "published": "2022-04-01T23:15:13.870"
+  },
+  "CVE-2023-0286": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.0.2zg",
+        "versionStartIncluding": "1.0.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.1.1t",
+        "versionStartIncluding": "1.1.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.0.8",
+        "versionStartIncluding": "3.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:stormshield:stormshield_management_center:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.3.3"
+      },
+      {
+        "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.7.11",
+        "versionStartIncluding": "2.7.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.7.34",
+        "versionStartIncluding": "2.8.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.11.22",
+        "versionStartIncluding": "3.8.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.3.16",
+        "versionStartIncluding": "4.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.6.3",
+        "versionStartIncluding": "4.4.0"
+      }
+    ],
+    "description": "There is a type confusion vulnerability relating to X.400 address processing\ninside an X.509 GeneralName. X.400 addresses were parsed as an ASN1_STRING but\nthe public structure definition for GENERAL_NAME incorrectly specified the type\nof the x400Address field as ASN1_TYPE. This field is subsequently interpreted by\nthe OpenSSL function GENERAL_NAME_cmp as an ASN1_TYPE rather than an\nASN1_STRING.\n\nWhen CRL checking is enabled (i.e. the application sets the\nX509_V_FLAG_CRL_CHECK flag), this vulnerability may allow an attacker to pass\narbitrary pointers to a memcmp call, enabling them to read memory contents or\nenact a denial of service. In most cases, the attack requires the attacker to\nprovide both the certificate chain and CRL, neither of which need to have a\nvalid signature. If the attacker only controls one of these inputs, the other\ninput must already contain an X.400 address as a CRL distribution point, which\nis uncommon. As such, this vulnerability is most likely to only affect\napplications which have implemented their own functionality for retrieving CRLs\nover a network.",
+    "id": "CVE-2023-0286",
+    "lastModified": "2026-10-14T20:17:22.450",
+    "metrics": [
+      {
+        "baseScore": 7.4,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.4,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2023-02-08T20:15:24.267"
+  },
+  "CVE-2023-21930": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:oracle:graalvm:20.3.9:*:*:*:enterprise:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:graalvm:21.3.5:*:*:*:enterprise:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:graalvm:22.3.1:*:*:*:enterprise:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jdk:1.8.0:update361:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jdk:11.0.18:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jdk:17.0.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jdk:20:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jre:1.8.0:update361:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jre:11.0.18:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jre:17.0.6:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:jre:20:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:7-mode_transition_tool:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:brocade_san_navigator:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_insights_acquisition_unit:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:cloud_insights_storage_workload_security_agent:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:oncommand_insight:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "8"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "11.0.18",
+        "versionStartIncluding": "11"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "17.0.6",
+        "versionStartIncluding": "17"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:milestone9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update101:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update102:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update111:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update112:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update121:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update131:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update141:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update151:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update152:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update161:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update162:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update171:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update172:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update181:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update191:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update192:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update20:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update201:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update202:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update211:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update212:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update221:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update222:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update231:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update232:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update241:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update242:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update25:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update252:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update262:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update271:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update281:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update282:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update291:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update301:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update302:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update31:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update312:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update322:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update332:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update342:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update352:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update362:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update40:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update45:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update51:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update60:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update65:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update66:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update71:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update72:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update73:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update74:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update77:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update91:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:8:update92:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:oracle:openjdk:20:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "Vulnerability in the Oracle Java SE, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE).  Supported versions that are affected are Oracle Java SE: 8u361, 8u361-perf, 11.0.18, 17.0.6, 20; Oracle GraalVM Enterprise Edition: 20.3.9, 21.3.5 and  22.3.1. Difficult to exploit vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Java SE, Oracle GraalVM Enterprise Edition.  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Java SE, Oracle GraalVM Enterprise Edition accessible data as well as  unauthorized access to critical data or complete access to all Oracle Java SE, Oracle GraalVM Enterprise Edition accessible data. Note: This vulnerability applies to Java deployments, typically in clients running sandboxed Java Web Start applications or sandboxed Java applets, that load and run untrusted code (e.g., code that comes from the internet) and rely on the Java sandbox for security. This vulnerability can also be exploited by using APIs in the specified Component, e.g., through a web service which supplies data to the APIs. CVSS 3.1 Base Score 7.4 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N).",
+    "id": "CVE-2023-21930",
+    "lastModified": "2026-06-17T05:34:21.937",
+    "metrics": [
+      {
+        "baseScore": 7.4,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2023-04-18T20:15:13.883"
+  },
+  "CVE-2023-27522": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.4.56",
+        "versionStartIncluding": "2.4.30"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:unbit:uwsgi:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.0.22"
+      }
+    ],
+    "description": "HTTP Response Smuggling vulnerability in Apache HTTP Server via mod_proxy_uwsgi. This issue affects Apache HTTP Server: from 2.4.30 through 2.4.55.\n\nSpecial characters in the origin response header can truncate/split the response forwarded to the client.",
+    "id": "CVE-2023-27522",
+    "lastModified": "2026-06-17T05:45:23.607",
+    "metrics": [
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2023-03-07T16:15:09.613"
+  },
+  "CVE-2023-34362": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_cloud:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.0.5.45"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_cloud:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.1.6.97",
+        "versionStartIncluding": "14.1.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_cloud:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "15.0.2.39",
+        "versionStartIncluding": "15.0.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021.0.7"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2021.1.5",
+        "versionStartIncluding": "2021.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2022.0.5",
+        "versionStartIncluding": "2022.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2022.1.6",
+        "versionStartIncluding": "2022.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2023.0.2",
+        "versionStartIncluding": "2023.0.0"
+      }
+    ],
+    "description": "In Progress MOVEit Transfer before 2021.0.6 (13.0.6), 2021.1.4 (13.1.4), 2022.0.4 (14.0.4), 2022.1.5 (14.1.5), and 2023.0.1 (15.0.1), a SQL injection vulnerability has been found in the MOVEit Transfer web application that could allow an unauthenticated attacker to gain access to MOVEit Transfer's database. Depending on the database engine being used (MySQL, Microsoft SQL Server, or Azure SQL), an attacker may be able to infer information about the structure and contents of the database, and execute SQL statements that alter or delete database elements. NOTE: this is exploited in the wild in May and June 2023; exploitation of unpatched systems can occur via HTTP or HTTPS. All versions (e.g., 2020.0 and 2019x) before the five explicitly mentioned versions are affected, including older unsupported versions.",
+    "id": "CVE-2023-34362",
+    "lastModified": "2026-06-17T06:03:28.760",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2023-06-02T14:15:09.487"
+  },
+  "CVE-2023-39417": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.21",
+        "versionStartIncluding": "11.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.16",
+        "versionStartIncluding": "12.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "13.12",
+        "versionStartIncluding": "13.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.9",
+        "versionStartIncluding": "14.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "15.4",
+        "versionStartIncluding": "15.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:software_collections:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:8.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "IN THE EXTENSION SCRIPT, a SQL Injection vulnerability was found in PostgreSQL if it uses @extowner@, @extschema@, or @extschema:...@ inside a quoting construct (dollar quoting, '', or \"\"). If an administrator has installed files of a vulnerable, trusted, non-bundled extension, an attacker with database-level CREATE privilege can execute arbitrary code as the bootstrap superuser.",
+    "id": "CVE-2023-39417",
+    "lastModified": "2026-11-06T21:17:01.350",
+    "metrics": [
+      {
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2023-08-11T13:15:09.870"
+  },
+  "CVE-2023-46805": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r10:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11.3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11.4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11.5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r12:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r12.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r13:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r13.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r14:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r15:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r15.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r16:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r16.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r17:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r17.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r18:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4.3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r8.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r8.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r9.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.2:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.2:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.3:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.4:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.4:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.5:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.6:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.6:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.6:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r10:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r12:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r13:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r13.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r14:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r15:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r16:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r17:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r18:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r3.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r4.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r4.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r8.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r8.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.2:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.2:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.3:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.3:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.4:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.4:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.4:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.5:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.5:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.6:r1:*:*:*:*:*:*"
+      }
+    ],
+    "description": "An authentication bypass vulnerability in the web component of Ivanti ICS 9.x, 22.x and Ivanti Policy Secure allows a remote attacker to access restricted resources by bypassing control checks.",
+    "id": "CVE-2023-46805",
+    "lastModified": "2026-10-01T21:17:17.487",
+    "metrics": [
+      {
+        "baseScore": 8.2,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 8.2,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "version": "3.0"
+      }
+    ],
+    "published": "2024-01-12T17:15:09.530"
+  },
+  "CVE-2023-48795": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "9.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:putty:putty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "0.80"
+      },
+      {
+        "criteria": "cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.66.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:panic:transmit_5:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.10.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:panic:nova:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.8"
+      },
+      {
+        "criteria": "cpe:2.3:a:roumenpetrov:pkixssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:winscp:winscp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "6.2.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:bitvise:ssh_client:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "9.33"
+      },
+      {
+        "criteria": "cpe:2.3:a:bitvise:ssh_server:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "9.32"
+      },
+      {
+        "criteria": "cpe:2.3:o:lancom-systems:lcos:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "3.66.4"
+      },
+      {
+        "criteria": "cpe:2.3:o:lancom-systems:lcos_fx:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:lancom-systems:lcos_lx:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:lancom-systems:lcos_sx:4.20:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:lancom-systems:lcos_sx:5.20:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:lancom-systems:lanconfig:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:vandyke:securecrt:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "9.4.3"
+      },
+      {
+        "criteria": "cpe:2.3:a:libssh:libssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "0.10.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:net-ssh:net-ssh:7.2.0:*:*:*:*:ruby:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ssh2_project:ssh2:*:*:*:*:*:node.js:*:*",
+        "versionEndIncluding": "1.11.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:proftpd:proftpd:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "1.3.8b"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "12.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:crates:thrussh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "0.35.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:tera_term_project:tera_term:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "5.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:oryx-embedded:cyclone_ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.3.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:crushftp:crushftp:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "10.6.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:netsarang:xshell_7:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "build__0144"
+      },
+      {
+        "criteria": "cpe:2.3:a:paramiko:paramiko:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.4.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_container_platform:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openstack_platform:16.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openstack_platform:16.2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openstack_platform:17.1:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:ceph_storage:6.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_serverless:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_gitops:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_pipelines:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_developer_tools_and_services:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_data_foundation:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_api_for_data_protection:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_virtualization:4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:storage:3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:discovery:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_dev_spaces:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:cert-manager_operator_for_red_hat_openshift:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:keycloak:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:jboss_enterprise_application_platform:7.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:single_sign-on:7.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:advanced_cluster_security:3.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:advanced_cluster_security:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:golang:crypto:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "0.17.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:russh_project:russh:*:*:*:*:*:rust:*:*",
+        "versionEndExcluding": "0.40.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:sftpgo_project:sftpgo:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.5.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "22.3.4.27"
+      },
+      {
+        "criteria": "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "23.3.4.20",
+        "versionStartIncluding": "23.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "24.3.4.15",
+        "versionStartIncluding": "24.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "25.3.2.8",
+        "versionStartIncluding": "25.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "26.2.1",
+        "versionStartIncluding": "26.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:matez:jsch:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "0.2.15"
+      },
+      {
+        "criteria": "cpe:2.3:a:libssh2:libssh2:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.11.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:asyncssh_project:asyncssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.14.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2022.83"
+      },
+      {
+        "criteria": "cpe:2.3:a:jadaptive:maverick_synergy_java_ssh_api:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.1.0-snapshot"
+      },
+      {
+        "criteria": "cpe:2.3:a:ssh:ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.9.1.5"
+      },
+      {
+        "criteria": "cpe:2.3:a:ssh:ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.11.1.7",
+        "versionStartIncluding": "4.10"
+      },
+      {
+        "criteria": "cpe:2.3:a:ssh:ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.13.2.4",
+        "versionStartIncluding": "4.12"
+      },
+      {
+        "criteria": "cpe:2.3:a:ssh:ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.15.3.1",
+        "versionStartIncluding": "4.14"
+      },
+      {
+        "criteria": "cpe:2.3:a:ssh:ssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.1.1",
+        "versionStartIncluding": "5.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:thorntech:sftp_gateway_firmware:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.4.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:netgate:pfsense_plus:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "23.09.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:netgate:pfsense_ce:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "2.7.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:crushftp:crushftp:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.6.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:connectbot:sshlib:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.2.22"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:sshd:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "2.11.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:apache:sshj:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "0.37.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:tinyssh:tinyssh:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "20230101"
+      },
+      {
+        "criteria": "cpe:2.3:a:trilead:ssh2:6401:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:9bis:kitty:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "0.76.1.13"
+      },
+      {
+        "criteria": "cpe:2.3:a:gentoo:security:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.4",
+        "versionStartIncluding": "14.0"
+      }
+    ],
+    "description": "The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack. This occurs because the SSH Binary Packet Protocol (BPP), implemented by these extensions, mishandles the handshake phase and mishandles use of sequence numbers. For example, there is an effective attack against SSH's use of ChaCha20-Poly1305 (and CBC with Encrypt-then-MAC). The bypass occurs in chacha20-poly1305@openssh.com and (if CBC is used) the -etm@openssh.com MAC algorithms. This also affects Maverick Synergy Java SSH API before 3.1.0-SNAPSHOT, Dropbear through 2022.83, Ssh before 5.1.1 in Erlang/OTP, PuTTY before 0.80, AsyncSSH before 2.14.2, golang.org/x/crypto before 0.17.0, libssh before 0.10.6, libssh2 through 1.11.0, Thorn Tech SFTP Gateway before 3.4.6, Tera Term before 5.1, Paramiko before 3.4.0, jsch before 0.2.15, SFTPGo before 2.5.6, Netgate pfSense Plus through 23.09.1, Netgate pfSense CE through 2.7.2, HPN-SSH through 18.2.0, ProFTPD before 1.3.8b (and before 1.3.9rc2), ORYX CycloneSSH before 2.3.4, NetSarang XShell 7 before Build 0144, CrushFTP before 10.6.0, ConnectBot SSH library before 2.2.22, Apache MINA sshd through 2.11.0, sshj through 0.37.0, TinySSH through 20230101, trilead-ssh2 6401, LANCOM LCOS and LANconfig, FileZilla before 3.66.4, Nova before 11.8, PKIX-SSH before 14.4, SecureCRT before 9.4.3, Transmit5 before 5.10.4, Win32-OpenSSH before 9.5.0.0p1-Beta, WinSCP before 6.2.2, Bitvise SSH Server before 9.32, Bitvise SSH Client before 9.33, KiTTY through 0.76.1.13, the net-ssh gem 7.2.0 for Ruby, the mscdex ssh2 module before 1.15.0 for Node.js, the thrussh library before 0.35.1 for Rust, and the Russh crate before 0.40.2 for Rust.",
+    "id": "CVE-2023-48795",
+    "lastModified": "2026-10-15T01:17:10.937",
+    "metrics": [
+      {
+        "baseScore": 5.9,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 5.9,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2023-12-18T16:15:10.897"
+  },
+  "CVE-2024-0727": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.0.2zj",
+        "versionStartIncluding": "1.0.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.1.1x",
+        "versionStartIncluding": "1.1.1"
+      },
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.0.13",
+        "versionStartIncluding": "3.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "3.1.5",
+        "versionStartIncluding": "3.1.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:openssl:openssl:3.2.0:-:*:*:*:*:*:*"
+      }
+    ],
+    "description": "Issue summary: Processing a maliciously formatted PKCS12 file may lead OpenSSL\nto crash leading to a potential Denial of Service attack\n\nImpact summary: Applications loading files in the PKCS12 format from untrusted\nsources might terminate abruptly.\n\nA file in PKCS12 format can contain certificates and keys and may come from an\nuntrusted source. The PKCS12 specification allows certain fields to be NULL, but\nOpenSSL does not correctly check for this case. This can lead to a NULL pointer\ndereference that results in OpenSSL crashing. If an application processes PKCS12\nfiles from an untrusted source using the OpenSSL APIs then that application will\nbe vulnerable to this issue.\n\nOpenSSL APIs that are vulnerable to this are: PKCS12_parse(),\nPKCS12_unpack_p7data(), PKCS12_unpack_p7encdata(), PKCS12_unpack_authsafes()\nand PKCS12_newpass().\n\nWe have also fixed a similar issue in SMIME_write_PKCS7(). However since this\nfunction is related to writing data we do not consider it security significant.\n\nThe FIPS modules in 3.2, 3.1 and 3.0 are not affected by this issue.",
+    "id": "CVE-2024-0727",
+    "lastModified": "2026-10-15T01:17:18.263",
+    "metrics": [
+      {
+        "baseScore": 5.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 5.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-01-26T09:15:07.637"
+  },
+  "CVE-2024-0985": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.18",
+        "versionStartIncluding": "12.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "13.14",
+        "versionStartIncluding": "13.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.11",
+        "versionStartIncluding": "14.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "15.6",
+        "versionStartIncluding": "15.0"
+      }
+    ],
+    "description": "Late privilege drop in REFRESH MATERIALIZED VIEW CONCURRENTLY in PostgreSQL allows an object creator to execute arbitrary SQL functions as the command issuer. The command intends to run SQL functions as the owner of the materialized view, enabling safe refresh of untrusted materialized views. The victim is a superuser or member of one of the attacker's roles. The attack requires luring the victim into running REFRESH MATERIALIZED VIEW CONCURRENTLY on the attacker's materialized view. Versions before PostgreSQL 16.2, 15.6, 14.11, 13.14, and 12.18 are affected.",
+    "id": "CVE-2024-0985",
+    "lastModified": "2026-06-17T06:54:42.153",
+    "metrics": [
+      {
+        "baseScore": 8.0,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 8.0,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-02-08T13:15:08.927"
+  },
+  "CVE-2024-21887": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r10:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11.3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11.4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r11.5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r12:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r12.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r13:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r13.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r14:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r15:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r15.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r16:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r16.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r17:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r17.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r18:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r4.3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r8.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r8.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:9.1:r9.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.2:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.2:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.3:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.4:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.4:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.5:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.6:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.6:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:connect_secure:22.6:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r10:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r12:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r13:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r13.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r14:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r15:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r16:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r17:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r18:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r3.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r4.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r4.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r8.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r8.2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:9.1:r9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.1:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.1:r6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.2:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.2:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.3:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.3:r3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.4:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.4:r2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.4:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.5:r1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.5:r2.1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:ivanti:policy_secure:22.6:r1:*:*:*:*:*:*"
+      }
+    ],
+    "description": "A command injection vulnerability in web components of Ivanti Connect Secure (9.x, 22.x) and Ivanti Policy Secure (9.x, 22.x)  allows an authenticated administrator to send specially crafted requests and execute arbitrary commands on the appliance.",
+    "id": "CVE-2024-21887",
+    "lastModified": "2026-08-04T05:16:30.193",
+    "metrics": [
+      {
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.0"
+      }
+    ],
+    "published": "2024-01-12T17:15:10.017"
+  },
+  "CVE-2024-2398": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:haxx:curl:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "8.7.0",
+        "versionStartIncluding": "7.44.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.7.6"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "13.6.8",
+        "versionStartIncluding": "13.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.6",
+        "versionStartIncluding": "14.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap_select_deploy_administration_utility:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:brocade_fabric_operating_system:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:bootstrap_os:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h610c_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h610s_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h615c_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "When an application tells libcurl it wants to allow HTTP/2 server push, and the amount of received headers for the push surpasses the maximum allowed limit (1000), libcurl aborts the server push. When aborting, libcurl inadvertently does not free all the previously allocated headers and instead leaks the memory.  Further, this error condition fails silently and is therefore not easily detected by an application.",
+    "id": "CVE-2024-2398",
+    "lastModified": "2026-10-15T01:17:43.520",
+    "metrics": [
+      {
+        "baseScore": 8.6,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-03-27T08:15:41.283"
+  },
+  "CVE-2024-27316": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.4.59",
+        "versionStartIncluding": "2.4.17"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap:9:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "HTTP/2 incoming headers exceeding the limit are temporarily buffered in nghttp2 in order to generate an informative HTTP 413 response. If a client does not stop sending headers, this leads to memory exhaustion.",
+    "id": "CVE-2024-27316",
+    "lastModified": "2026-06-17T07:19:38.200",
+    "metrics": [
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-04-04T20:15:08.720"
+  },
+  "CVE-2024-27834": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:apple:safari:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "17.5"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:ipados:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "16.7.8"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:ipados:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "17.5",
+        "versionStartIncluding": "17.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "16.7.8"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "17.5",
+        "versionStartIncluding": "17.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.5"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:tvos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "17.5"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:watchos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.5"
+      },
+      {
+        "criteria": "cpe:2.3:a:webkitgtk:webkitgtk:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.44.2"
+      },
+      {
+        "criteria": "cpe:2.3:a:wpewebkit:wpe_webkit:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2.44.2"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:39:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:fedoraproject:fedora:40:*:*:*:*:*:*:*"
+      }
+    ],
+    "description": "The issue was addressed with improved checks. This issue is fixed in Safari 17.5, iOS 16.7.8 and iPadOS 16.7.8, iOS 17.5 and iPadOS 17.5, macOS Sonoma 14.5, tvOS 17.5, watchOS 10.5. An attacker with arbitrary read and write capability may be able to bypass Pointer Authentication.",
+    "id": "CVE-2024-27834",
+    "lastModified": "2026-11-05T12:56:20.313",
+    "metrics": [
+      {
+        "baseScore": 5.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 5.5,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-05-14T15:13:06.953"
+  },
+  "CVE-2024-43532": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.10240.20796"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:x86:*",
+        "versionEndExcluding": "10.0.10240.20796"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.14393.7428"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:x86:*",
+        "versionEndExcluding": "10.0.14393.7428"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.17763.6414"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:x86:*",
+        "versionEndExcluding": "10.0.17763.6414"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:arm64:*",
+        "versionEndExcluding": "10.0.19044.5011"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.19044.5011"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:x86:*",
+        "versionEndExcluding": "10.0.19044.5011"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:arm64:*",
+        "versionEndExcluding": "10.0.19045.5011"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.19045.5011"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:x86:*",
+        "versionEndExcluding": "10.0.19045.5011"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:arm64:*",
+        "versionEndExcluding": "10.0.22000.3260"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.22000.3260"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_22h2:*:*:*:*:*:*:arm64:*",
+        "versionEndExcluding": "10.0.22621.4317"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_22h2:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.22621.4317"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_23h2:*:*:*:*:*:*:arm64:*",
+        "versionEndExcluding": "10.0.22631.4317"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_23h2:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.22631.4317"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:arm64:*",
+        "versionEndExcluding": "10.0.26100.2033"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:x64:*",
+        "versionEndExcluding": "10.0.26100.2033"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:x64:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:x86:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:x64:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.0.14393.7428"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.0.17763.6414"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.0.20348.2762"
+      },
+      {
+        "criteria": "cpe:2.3:o:microsoft:windows_server_2022_23h2:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.0.25398.1189"
+      }
+    ],
+    "description": "Remote Registry Service Elevation of Privilege Vulnerability",
+    "id": "CVE-2024-43532",
+    "lastModified": "2026-06-17T07:51:13.947",
+    "metrics": [
+      {
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-10-08T18:15:17.230"
+  },
+  "CVE-2024-6387": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sma_6200_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sma_7200_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:arista:eos:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "4.32.1f",
+        "versionStartIncluding": "4.32.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:canonical:ubuntu_linux:23.10:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:canonical:ubuntu_linux:24.04:*:*:*:lts:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:almalinux:almalinux:9.0:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sma_6210_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sma_7210_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sma_8200v_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sra_ex_7000_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a1k_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a70_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a90_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a700s_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:8300_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:8700_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a400_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:c400_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a250_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:500f_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:c250_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a800_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:c800_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a900_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a9500_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:c190_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a150_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:a220_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:fas2720_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:fas2750_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:fas2820_firmware:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netapp:bootstrap_os:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.7.6",
+        "versionStartIncluding": "12.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "13.6.8",
+        "versionStartIncluding": "13.0"
+      },
+      {
+        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "14.6",
+        "versionStartIncluding": "14.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.4"
+      },
+      {
+        "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "9.8",
+        "versionStartIncluding": "8.6"
+      },
+      {
+        "criteria": "cpe:2.3:a:openbsd:openssh:4.4:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:openbsd:openssh:8.5:p1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:openbsd:openssh:8.6:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:redhat:openshift_container_platform:4.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux:9.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_eus:9.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_for_arm_64:9.0_aarch64:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_for_arm_64_eus:9.4_aarch64:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_for_ibm_z_systems:9.0_s390x:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_for_ibm_z_systems_eus:9.4_s390x:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_for_power_little_endian:9.0_ppc64le:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_for_power_little_endian_eus:9.4_ppc64le:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:redhat:enterprise_linux_server_aus:9.4:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:suse:linux_enterprise_micro:6.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:canonical:ubuntu_linux:22.10:*:*:*:-:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:canonical:ubuntu_linux:23.04:*:*:*:lts:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:amazon:amazon_linux:2023.0:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:e-series_santricity_os_controller:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "11.70.2",
+        "versionStartIncluding": "11.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap:9:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap_select_deploy_administration_utility:-:*:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap_tools:9:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:a:netapp:ontap_tools:10:*:*:*:*:vmware_vsphere:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p10:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p11:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p8:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.2:p9:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.3:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.3:p1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.3:p2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:13.3:p3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:beta5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p2:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p4:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p5:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p6:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:p7:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:rc3:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.0:rc4-p1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.1:-:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:freebsd:freebsd:14.1:p1:*:*:*:*:*:*"
+      },
+      {
+        "criteria": "cpe:2.3:o:netbsd:netbsd:*:*:*:*:*:*:*:*",
+        "versionEndIncluding": "10.0.0"
+      }
+    ],
+    "description": "A security regression (CVE-2006-5051) was discovered in OpenSSH's server (sshd). There is a race condition which can lead sshd to handle some signals in an unsafe manner. An unauthenticated, remote attacker may be able to trigger it by failing to authenticate within a set time period.",
+    "id": "CVE-2024-6387",
+    "lastModified": "2026-11-06T21:17:02.587",
+    "metrics": [
+      {
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2024-07-01T13:15:06.467"
+  },
+  "CVE-2025-43936": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:dell:objectscale:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "4.4.0.0"
+      }
+    ],
+    "description": "Dell ObjectScale, versions prior to ObjectScale 4.4.0.0, contains an Improper Authentication vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Unauthorized access.",
+    "id": "CVE-2025-43936",
+    "lastModified": "2026-10-14T19:10:00.297",
+    "metrics": [
+      {
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-09-16T16:17:02.877"
+  },
+  "CVE-2026-10050": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "9.4.63",
+        "versionStartIncluding": "9.4.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "10.0.31",
+        "versionStartIncluding": "10.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "11.0.31",
+        "versionStartIncluding": "11.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.0.36",
+        "versionStartIncluding": "12.0.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "12.1.10",
+        "versionStartIncluding": "12.1.0"
+      }
+    ],
+    "description": "In Eclipse Jetty, the Digest authentication server-side component uses ISO-8859-1 to encode the password as bytes.\n\n\n\nThis was done because the initial specification for HTTP did not specify explicitly a charset, and it was assumed to be ISO-8859-1 for historical reasons.\n\n\n\nIf the password contains characters that cannot be represented in ISO-8859-1, they are silently replaced by `?`. This happens with passwords that contain Chinese, Cyrillic or Greek characters, for example: `αβ123` converts to `??123`.\n\n\n\nAn attacker can send a request with a digest `Authorization` header crafted with a password made of only `?` characters; the server would match any password of the same length that contains non-ISO-8859-1 characters.\n\n\n\nRecent HTTP Digest [RFC-7616](https://datatracker.ietf.org/doc/html/rfc7616) supports a `charset` parameters that defaults to UTF-8 that allows for correct encoding/decoding of passwords.",
+    "id": "CVE-2026-10050",
+    "lastModified": "2026-08-08T00:38:56.660",
+    "metrics": [
+      {
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 8.7,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "version": "4.0"
+      }
+    ],
+    "published": "2026-08-04T11:22:43.883"
+  },
+  "CVE-2026-10697": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2025.1.5"
+      },
+      {
+        "criteria": "cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "2026.0.3",
+        "versionStartIncluding": "2026.0.0"
+      }
+    ],
+    "description": "Improper Authentication vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.5, from 2026.0.0 before 2026.0.3.",
+    "id": "CVE-2026-10697",
+    "lastModified": "2026-10-24T13:10:00.147",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-07-23T21:17:01.597"
+  },
+  "CVE-2026-111793": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:openwave:webtop_media_transcoder:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.1.22.0"
+      }
+    ],
+    "description": "Openwave Webtop Media Transcoder does not enforce administrator-defined file type restrictions to restrict the file-types to be converted. This may allow an authenticated user to process and convert unintended document types if bypassing the Webmail experience.",
+    "id": "CVE-2026-111793",
+    "lastModified": "2026-11-11T05:19:21.073",
+    "metrics": [
+      {
+        "baseScore": 4.3,
+        "baseSeverity": "MEDIUM",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-10-16T19:17:05.680"
+  },
+  "CVE-2026-125350": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "157.0.8103.50"
+      }
+    ],
+    "description": "Use after free in XML in Google Chrome prior to 157.0.8103.50 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+    "id": "CVE-2026-125350",
+    "lastModified": "2026-11-11T05:19:38.220",
+    "metrics": [
+      {
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-11-10T18:17:35.237"
+  },
+  "CVE-2026-19868": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sonicos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "7.3.4-7015"
+      },
+      {
+        "criteria": "cpe:2.3:o:sonicwall:sonicos:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "8.2.2-8015"
+      }
+    ],
+    "description": "An authentication enforcement vulnerability in SonicOS SSLVPN service may allow a user with valid credentials for an alternate authentication method to bypass SAML authentication controls. Successful exploitation may also bypass SAML-enforced multi-factor authentication (MFA).",
+    "id": "CVE-2026-19868",
+    "lastModified": "2026-11-09T19:42:13.887",
+    "metrics": [
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:L/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-11-06T19:17:48.437"
+  },
+  "CVE-2026-20320": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:cisco:broadworks_application_delivery_platform:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "ri.2026.07"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:broadworks_application_server:*:*:*:*:release_independent:*:*:*",
+        "versionEndExcluding": "2026.0"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:broadworks_profile_server:*:*:*:*:release_independent:*:*:*",
+        "versionEndExcluding": "2026.07"
+      },
+      {
+        "criteria": "cpe:2.3:a:cisco:broadworks_xtended_services_platform:*:*:*:*:release_independent:*:*:*",
+        "versionEndExcluding": "2026.07"
+      }
+    ],
+    "description": "A vulnerability in the Open Client Interface (OCI) XML Parser of Cisco BroadWorks could allow an unauthenticated, remote attacker to read sensitive configuration information on an affected system. \r\n\r This vulnerability exists because XML entries are improperly parsed due to external entity resolution being allowed by default. An attacker could exploit this vulnerability by sending a crafted XML message to the Open Client Interface &ndash; Provisioning (OCI-P) service. A successful exploit could allow the attacker to view sensitive files from the filesystem with the privileges of the Cisco BroadWorks user.",
+    "id": "CVE-2026-20320",
+    "lastModified": "2026-11-16T16:55:15.247",
+    "metrics": [
+      {
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-08-19T17:18:40.433"
+  },
+  "CVE-2026-21858": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:n8n:n8n:*:*:*:*:*:node.js:*:*",
+        "versionEndExcluding": "1.121.0",
+        "versionStartIncluding": "1.65.0"
+      }
+    ],
+    "description": "n8n is an open source workflow automation platform. Versions starting with 1.65.0 and below 1.121.0 enable an attacker to access files on the underlying server through execution of certain form-based workflows. A vulnerable workflow could grant access to an unauthenticated remote attacker, resulting in exposure of sensitive information stored on the system and may enable further compromise depending on deployment configuration and workflow usage. This issue is fixed in version 1.121.0.",
+    "id": "CVE-2026-21858",
+    "lastModified": "2026-06-17T10:19:02.517",
+    "metrics": [
+      {
+        "baseScore": 10.0,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-01-08T00:15:59.990"
+  },
+  "CVE-2026-23744": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:mcpjam:inspector:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "1.4.3"
+      }
+    ],
+    "description": "MCPJam inspector is the local-first development platform for MCP servers. Versions 1.4.2 and earlier are vulnerable to remote code execution (RCE) vulnerability, which allows an attacker to send a crafted HTTP request that triggers the installation of an MCP server, leading to RCE. Since MCPJam inspector by default listens on 0.0.0.0 instead of 127.0.0.1, an attacker can trigger the RCE remotely via a simple HTTP request. Version 1.4.3 contains a patch.",
+    "id": "CVE-2026-23744",
+    "lastModified": "2026-06-17T10:22:02.160",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-01-16T20:15:51.763"
+  },
+  "CVE-2026-2699": {
+    "cpe_matches": [
+      {
+        "criteria": "cpe:2.3:a:progress:sharefile_storage_zones_controller:*:*:*:*:*:*:*:*",
+        "versionEndExcluding": "5.12.4",
+        "versionStartIncluding": "5.0.0"
+      }
+    ],
+    "description": "Customer Managed ShareFile Storage Zones Controller (SZC) allows an unauthenticated attacker to access restricted configuration pages. This leads to changing system configuration and potential remote code execution.",
+    "id": "CVE-2026-2699",
+    "lastModified": "2026-10-26T21:10:00.170",
+    "metrics": [
+      {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      }
+    ],
+    "published": "2026-04-02T14:16:27.697"
+  }
+}

@@ -1,0 +1,4 @@
+# Arm ontology=schema: the Auto Ontology host is denied. Nothing to add: the base layer has no
+# network rule for it. RUN/ontology/semantic-model.json stays readable under the {RUN} grant.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+merge: {}

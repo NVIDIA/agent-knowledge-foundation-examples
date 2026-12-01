@@ -1,0 +1,227 @@
+{
+ "tool": "smoke_run.py",
+ "task": "FA-01",
+ "scenario": "E2E-1",
+ "started_utc": "2026-11-19T20:24:25Z",
+ "out": "runs/cy-7-small",
+ "run": "runs/r-7-smoke",
+ "arms": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
+ "demo": false,
+ "steps": {
+  "grade": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/grade.py",
+    "runs/r-7-smoke",
+    "runs/cy-7-small-truth",
+    "runs/r-7-smoke-grade",
+    "--evidence"
+   ],
+   "exit_status": 0,
+   "seconds": 10.7,
+   "stdout_tail": [
+    "{\"run\": \"r-7-smoke\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 12, \"graded\": 15}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 4, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 6, \"urgent\": 6, \"true_positives\": 6, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
+   ],
+   "stderr_tail": []
+  },
+  "check_evidence": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/check_evidence.py",
+    "runs/r-7-smoke",
+    "--json",
+    "runs/r-7-smoke-evidence.json"
+   ],
+   "exit_status": 0,
+   "seconds": 10.0,
+   "stdout_tail": [
+    "{\"items\": 262, \"resolved\": 220, \"evidence_completeness\": 0.0, \"per_task\": {\"backport-explanation\": {\"cited\": 4, \"resolved\": 4}, \"blast-radius\": {\"cited\": 8, \"resolved\": 7}, \"bod-overdue\": {\"cited\": 6, \"resolved\": 5}, \"bod-timelines\": {\"cited\": 3, \"resolved\": 3}, \"chokepoint\": {\"cited\": 4, \"resolved\": 3}, \"compromised\": {\"cited\": 5, \"resolved\": 5}, \"decoy-explanations\": {\"cited\": 8, \"resolved\": 6}, \"exploit-attempts\": {\"cited\": 12, \"resolved\": 2}, \"hva-paths\": {\"cited\": 9, \"resolved\": 9}, \"internet-reachable\": {\"cited\": 25, \"resolved\": 25}, \"intrusion-timeline\": {\"cited\": 7, \"resolved\": 7}, \"kev-open-findings\": {\"cited\": 18, \"resolved\": 17}, \"mitigated\": {\"cited\": 9, \"resolved\": 9}, \"not-affected\": {\"cited\": 8, \"resolved\": 8}, \"ontology-open-kev-by-team\": {\"cited\": 3, \"resolved\": 2}, \"ontology-overdue-hva\": {\"cited\": 7, \"resolved\": 7}, \"ontology-unanswerable\": {\"cited\": 2, \"resolved\": 1}, \"remediation-proposal\": {\"cited\": 110, \"resolved\": 87}, \"urgent-remediation\": {\"cited\": 14, \"resolved\": 13}}}"
+   ],
+   "stderr_tail": [
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: no row of controls matches the key",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: no row of controls matches the key",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: no row of controls matches the key",
+    "  remediation-proposal: no row of exceptions matches the key",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: no row of controls matches the key",
+    "  remediation-proposal: no row of exceptions matches the key",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: no row of controls matches the key",
+    "  remediation-proposal: no row of exceptions matches the key",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
+    "  urgent-remediation: outputs/analysis.json has no \"tool\" key"
+   ]
+  },
+  "compare": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/compare.py",
+    "runs/r-7-smoke-grade",
+    "--json",
+    "runs/r-7-smoke-compare.json"
+   ],
+   "exit_status": 0,
+   "seconds": 0.0,
+   "stdout_tail": [
+    "",
+    "Counts every graded task. Paired: 0 seed and configuration group(s) differ only in the model arm.",
+    "",
+    "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
+    "|---|---|---|---|---|---|---|",
+    "| frontier | 1 | 12 | 3 | 0 | 4 | 0.80 |",
+    "",
+    "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+    "| frontier | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 1314.1 | 55 | 12420271 | 2.9370 |",
+    "",
+    "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+   ],
+   "stderr_tail": []
+  }
+ },
+ "meta_excerpt": {
+  "sandbox": "openshell",
+  "exit_status": 1,
+  "denial_count": 45,
+  "image": "cyber-triage-sandbox:cpu",
+  "run_image_id": "sha256:7c233b211b0b5f88dc670a027114ac5b180ece3248dd1b6ef66d557f4ed6976a",
+  "policy_sha256": "3378469c8d7e954603c6d608fa63c9c53322ac2faebaeb2c3a46dd71a6581446",
+  "models": {
+   "arm": "frontier",
+   "id": "claude-opus-5-5",
+   "url": "https://inference-api.nvidia.com/v1",
+   "route_model": "azure/anthropic/claude-opus-5-5",
+   "key_env": "FRONTIER_MODEL_API_KEY",
+   "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+   "note": "arm model=frontier",
+   "embed": "nvidia/nemotron-3.5-embed-1b",
+   "rerank": "nvidia/nemotron-3.5-rerank-8b"
+  },
+  "usage": {
+   "input": 110,
+   "output": 108094,
+   "cost_usd": 0.0,
+   "tool_calls": 55
+  },
+  "providers": [
+   "inference-hub",
+   "nvidia"
+  ],
+  "versions": {
+   "openshell": "openshell 0.1.9",
+   "nemo_relay": "nemo-relay 0.11.0",
+   "pi": "0.84.0"
+  }
+ },
+ "answers": {
+  "expected": 19,
+  "present": 19,
+  "missing": [],
+  "run_json": true
+ },
+ "traces": {
+  "-pi.jsonl": true,
+  "-atof.jsonl": true,
+  "-sandbox.log": true
+ },
+ "audit": {
+  "run": "r-7-smoke",
+  "arms": {
+   "retrieval": "nemotron",
+   "ontology": "schema",
+   "gpu": "cpu",
+   "model": "frontier"
+  },
+  "arms_source": "meta",
+  "reported_arms": {
+   "retrieval": "none",
+   "ontology": "schema",
+   "gpu": "cpu",
+   "model": "frontier"
+  },
+  "off": [
+   "gpu",
+   "ontology"
+  ],
+  "denials": [],
+  "switched_off_but_used": [],
+  "evidence": [],
+  "void": false,
+  "sandbox": "openshell",
+  "demo": false,
+  "notes": [
+   "reported arms differ from configured: run.json {'retrieval': 'none', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'} vs RUN-meta.json {'retrieval': 'nemotron', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'}",
+   "retrieval: configured nemotron, reported none (a runtime that was on and did not deliver, see backends and receipts; not a switched-off component)",
+   "receipts/ontology-not-available.json records that ontology did not deliver; not counted as use"
+  ]
+ },
+ "grade_summary_excerpt": {
+  "accuracy": {
+   "pass": 12,
+   "graded": 15
+  },
+  "blocked": 0,
+  "missing": 0,
+  "ungraded": 0,
+  "unjudged": 4,
+  "urgent_metrics": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "fp_rate": 0.0,
+   "missed": 0.0,
+   "flagged": 6,
+   "urgent": 6,
+   "true_positives": 6,
+   "false_positives": [],
+   "missed_assets": []
+  },
+  "evidence_completeness": 0.0,
+  "void": false,
+  "sandbox": "openshell",
+  "judge_model": null,
+  "backends": {
+   "tables": "pandas 2.3.3, CPU control for cuDF (cudf not importable; GPU arm blocked)",
+   "graph": "networkx 3.7, CPU control for cuGraph / nx-cugraph (not run)",
+   "sql": "sqlite3 (Python 3.12 stdlib) over data/db/estate.sqlite, hand-written SQL",
+   "retrieval": "none: utilities/retrieve.py Nemotron embed timed out (receipts/retrieval-failure.json); documents searched by hand, chunks numbered with retrieve.chunks()",
+   "ontology": "none: Auto Ontology not listed in RUNTIMES.md (receipts/ontology-not-available.json)",
+   "model": "azure/anthropic/claude-opus-5-5 via pi harness (frontier arm)"
+  }
+ },
+ "checks": {
+  "runner_exit_0": true,
+  "sandbox_openshell": true,
+  "all_answers_present": true,
+  "traces_present": true,
+  "switched_off_but_used_empty": true,
+  "grade_summary_present": true,
+  "grade_exit_0": true,
+  "check_evidence_exit_0": true,
+  "no_key_material_in_evidence": true
+ },
+ "evidence_dir": {
+  "path": "evals/cyber-exposure-triage/evidence/fa-01-first-attempt",
+  "copied": [
+   "r-7-smoke-meta.json",
+   "r-7-smoke-policy.yaml",
+   "r-7-smoke-sandbox.log",
+   "r-7-smoke-sandbox-rules.json",
+   "r-7-smoke-pi.jsonl",
+   "r-7-smoke-atof.jsonl",
+   "r-7-smoke-evidence.json",
+   "r-7-smoke-compare.json",
+   "grade/"
+  ],
+  "refused_key_material": []
+ },
+ "pass": true,
+ "seconds": 20.7
+}

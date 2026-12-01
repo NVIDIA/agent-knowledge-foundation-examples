@@ -1,0 +1,94 @@
+{
+ "items": [],
+ "evidence_completeness": null,
+ "per_asset": {},
+ "tasks": {
+  "backport-explanation": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "blast-radius": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "bod-overdue": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "bod-timelines": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "chokepoint": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "compromised": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "decoy-explanations": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "exploit-attempts": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "hva-paths": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "internet-reachable": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "intrusion-timeline": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "kev-open-findings": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "mitigated": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "not-affected": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "ontology-open-kev-by-team": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "ontology-overdue-hva": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "ontology-unanswerable": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  },
+  "remediation-proposal": {
+   "cited": 0,
+   "resolved": 0
+  },
+  "urgent-remediation": {
+   "cited": 0,
+   "resolved": 0,
+   "note": "answer file is not an object"
+  }
+ }
+}

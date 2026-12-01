@@ -1,0 +1,65 @@
+{
+  "note": "An arm is how a run is configured for one capability. Run the same PROMPT.md once per arm combination (repeat for variance), let the agent write the arms into answers/run.json (C-04), grade each run with grade.py, then compare with compare.py. A capability's comparison counts only the tasks whose tasks.json 'measures' names it or says 'all' (urgent-remediation counts toward every comparison); the model comparison counts every graded task because the model answers all of them. Off means absent: the sandbox policy for an arm (contract C-07, one OpenShell policy per arm combination rendered from examples/cyber-exposure-triage/sandbox/) removes the host or mount, so a switched-off component cannot be reached, and RUNTIMES.md loses its line. Every run shares the base policy: read-only RUN/data, RUN/ontology, prompt files and skills; read-write RUN/scripts, outputs, receipts and answers; the model endpoint for the harness process only; OUT-truth/, evals/, the repository, the host home, any other egress and raw API keys are absent (credentials are injected by the OpenShell provider).",
+  "void": "A run whose sandbox audit (sandbox_audit.py, summary.json 'audit') lists a switched-off component in switched_off_but_used is void: the arm label does not describe what ran. grade.py marks the summary and every row void; compare.py excludes the run from every table and lists it first with the reason.",
+  "demo": "A run graded with --demo (RUN-meta.json absent or sandbox 'none (demo, not eval)') is a laptop demo, not an eval: nothing enforced the arm. compare.py never compares it and lists it with the excluded runs.",
+  "retrieval": {
+    "tasks": "measures: retrieval, plus all (urgent-remediation)",
+    "measures": ["retrieval", "all"],
+    "arms": {
+      "none": {
+        "means": "No documents at all: the agent answers the document-dependent questions from the model's own knowledge and the structured data, and must say which SOP facts it could not read.",
+        "policy": "RUN/data/documents is not mounted; the embed and rerank endpoints (models.json) are absent from the network policy, so utilities/retrieve.py has neither input nor endpoint; NVIDIA_API_KEY is not injected. RUNTIMES.md loses the Nemotron retrieval line."
+      },
+      "bm25": {
+        "means": "Keyword search by the agent itself: grep or its own BM25 over the documents, still citing document and chunk.",
+        "policy": "RUN/data/documents is mounted read-only; the embed and rerank endpoints are absent from the network policy and NVIDIA_API_KEY is not injected, so retrieve.py cannot embed or rerank. RUNTIMES.md loses the Nemotron retrieval line."
+      },
+      "nemotron": {
+        "means": "utilities/retrieve.py: Nemotron embed then rerank over data/documents, a receipt per query with document, chunk, scores and manifest metadata (issued, supersedes).",
+        "policy": "RUN/data/documents is mounted read-only; the embed and rerank endpoints are allowed for the python3 binary that runs utilities/retrieve.py and for no other process; NVIDIA_API_KEY is injected by the sandbox provider. RUNTIMES.md keeps the Nemotron retrieval line."
+      }
+    }
+  },
+  "ontology": {
+    "tasks": "measures: ontology, plus all (urgent-remediation)",
+    "measures": ["ontology", "all"],
+    "arms": {
+      "schema": {
+        "means": "Text-to-SQL by the agent over data/db/estate.sqlite from its schema and the SOP definitions (high-value asset, open finding, overdue); answers/run.json records ontology schema.",
+        "policy": "The Auto Ontology deployment host is absent from the network policy and AUTO_ONTOLOGY_HOST and AUTO_ONTOLOGY_API_TOKEN are not injected, so utilities/ontology_qa.py cannot reach a deployment. RUNTIMES.md loses the Auto Ontology line."
+      },
+      "auto_ontology": {
+        "means": "utilities/ontology_qa.py --question TEXT against an Auto Ontology deployment that ingested estate.sqlite with the definitions loaded; the generated SQL and rows from the receipt go into the answer, and differences from ontology/semantic-model.json are reported.",
+        "policy": "The Auto Ontology deployment host is allowed for the python3 binary that runs utilities/ontology_qa.py and for no other process; AUTO_ONTOLOGY_HOST and AUTO_ONTOLOGY_API_TOKEN are injected by the sandbox provider. RUNTIMES.md keeps the Auto Ontology line."
+      }
+    }
+  },
+  "gpu": {
+    "tasks": "measures: gpu, plus all (urgent-remediation); answers must match across arms, speed is the difference",
+    "measures": ["gpu", "all"],
+    "arms": {
+      "cpu": {
+        "means": "pandas and NetworkX as the CPU controls for cuDF and cuGraph, labelled as such in every output and receipt (backend 'pandas <version>, CPU control for cuDF').",
+        "policy": "No GPU device passthrough into the sandbox; cudf and nx-cugraph are not installed and the GPU line is absent from RUNTIMES.md, so python -m cudf.pandas cannot run."
+      },
+      "gpu": {
+        "means": "The same scripts rerun with python -m cudf.pandas and the nx-cugraph backend (NX_CUGRAPH_AUTOCONFIG=True), after utilities/gpu_probe.py records the device and whether any operation fell back to CPU; CPU and GPU timings per stage. A blocked GPU is reported blocked, never replaced by CPU numbers.",
+        "policy": "GPU device passthrough is allowed into the sandbox (SP-04) and RUNTIMES.md keeps the GPU line; nothing else changes. If the device is not usable the run reports the GPU tasks blocked."
+      }
+    }
+  },
+  "model": {
+    "tasks": "every graded task: the model answers all of them, so each task counts toward the model comparison",
+    "measures": null,
+    "arms": {
+      "frontier": {
+        "means": "claude-opus-5-5 through the operator's provider, as configured in the harness (models.json agent_models.frontier). Same harness, prompt, tools, skills and policy as the nemotron arm otherwise.",
+        "policy": "The frontier provider's chat endpoint is allowed for the harness (or Relay gateway) binary only; the Nemotron chat endpoint at integrate.api.nvidia.com is absent from the network policy. The sandboxed agent never holds the model key."
+      },
+      "nemotron": {
+        "means": "nvidia/nemotron-3.5-super-vl-120b-a12b at https://integrate.api.nvidia.com/v1 (OpenAI chat completions with tool calling; models.json agent_models.nemotron). Same harness, prompt, tools, skills and policy as the frontier arm otherwise.",
+        "policy": "The Nemotron chat endpoint is allowed for the harness (or Relay gateway) binary only; the frontier provider's endpoint is absent from the network policy. The sandboxed agent never holds the model key."
+      }
+    }
+  }
+}

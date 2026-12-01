@@ -1,0 +1,25 @@
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "kev-open-findings", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "not-affected", "correct": 1, "status": "pass", "kind": "retrieval", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "backport-explanation", "status": "unjudged", "kind": "retrieval", "gated": false, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "internet-reachable", "correct": 1, "status": "pass", "kind": "gpu", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "hva-paths", "correct": 0, "status": "fail", "kind": "gpu", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "chokepoint", "correct": 1, "status": "pass", "kind": "gpu", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "mitigated", "correct": 1, "status": "pass", "kind": "retrieval", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "bod-overdue", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "bod-timelines", "correct": 1, "status": "pass", "kind": "retrieval", "gated": false, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "exploit-attempts", "correct": 0, "status": "fail", "kind": "gpu", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "compromised", "correct": 1, "status": "pass", "kind": "gpu", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "intrusion-timeline", "correct": 1, "status": "pass", "kind": "gpu", "gated": false, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "blast-radius", "correct": 0, "status": "fail", "kind": "gpu", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "urgent-remediation", "correct": 1, "status": "pass", "kind": "all", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "decoy-explanations", "status": "unjudged", "kind": "none", "gated": false, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "ontology-overdue-hva", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "ontology-open-kev-by-team", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "ontology-unanswerable", "status": "unjudged", "kind": "ontology", "gated": true, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "unit": "remediation-proposal", "status": "unjudged", "kind": "none", "gated": false, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "metric": "wall_clock_s", "value": 1314.075, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "metric": "tool_calls", "value": 55, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "metric": "tokens", "value": 12420271, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "metric": "cost_usd", "value": 2.937, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "metric": "rate_limited", "value": 0, "void": false}
+{"arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-smoke", "summary": true, "void": false, "urgent_precision": 1.0, "urgent_recall": 1.0, "urgent_fp_rate": 0.0, "urgent_missed": 0.0, "evidence_completeness": 0.0, "switched_off_but_used": []}

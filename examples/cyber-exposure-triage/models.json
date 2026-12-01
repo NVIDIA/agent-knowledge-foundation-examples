@@ -1,0 +1,70 @@
+{
+  "note": "The one place this example names its models and endpoints. One key runs the example: NVIDIA_API_KEY, a build.nvidia.com (NVIDIA API Catalog) key, sent as a Bearer token to the embed and rerank endpoints below. Runs may override; record what actually ran. The embed and rerank entries are copied from the provider billing integrity example; this example first called them live on 2026-11-17 (I-RT-1: 200 chunks of a small seed-7 corpus embedded one per request and reranked in 60 s, receipt at receipts/retrieval-irt1.json). What a key may call depends on its account (some keys are recognized but refused inference, and some catalog models are not available to every account), so confirm access before a run. The agent brings its model from its harness; agent_models lists the two the eval kit compares. nemotron is the default and needs only NVIDIA_API_KEY; frontier is the comparison arm and runs through an OpenAI-compatible endpoint you provide (the URL below is the operator's).",
+  "key_env": "NVIDIA_API_KEY",
+  "embed": {
+    "model": "nvidia/nemotron-3.5-embed-1b",
+    "url": "https://integrate.api.nvidia.com/v1/embeddings",
+    "request": {
+      "input": [
+        "..."
+      ],
+      "input_type": "passage | query",
+      "encoding_format": "float",
+      "truncate": "END"
+    },
+    "uses": "passage and query vectors for retrieval over data/documents (utilities/retrieve.py)",
+    "note": "OpenAI-style /embeddings request. Inputs go one per request with retries because the hosted embedder answered some multi-input batches with HTTP 500 in provider billing runs."
+  },
+  "rerank": {
+    "model": "nvidia/nemotron-3.5-rerank-8b",
+    "url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "request": {
+      "query": {
+        "text": "..."
+      },
+      "passages": [
+        {
+          "text": "..."
+        }
+      ]
+    },
+    "response": {
+      "rankings": [
+        {
+          "index": 0,
+          "logit": 0.0
+        }
+      ]
+    },
+    "uses": "reordering of the nearest passages (utilities/retrieve.py)",
+    "note": "Retrieval NIM request shape from the model page on build.nvidia.com; the live answer in provider billing was {rankings: [{index, logit}], usage}. retrieve.py also accepts {results: [{index, relevance_score}]}."
+  },
+  "agent_models": {
+    "nemotron": {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "url": "https://integrate.api.nvidia.com/v1",
+      "api": "OpenAI chat completions; tool calling verified 2026-11-19 (SP-02 direct check: finish_reason tool_calls)",
+      "history": "decision D-14 (user, 2026-11-19): replaces nvidia/nemotron-3-super-120b-a12b, which the API catalog retired on 2026-10-03 (410 Gone, end of life)",
+      "note": "arm model=nemotron"
+    },
+    "frontier": {
+      "id": "claude-opus-5-5",
+      "url": "https://inference-api.nvidia.com/v1",
+      "route_model": "azure/anthropic/claude-opus-5-5",
+      "key_env": "FRONTIER_MODEL_API_KEY",
+      "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+      "note": "arm model=frontier"
+    }
+  },
+  "judge": {
+    "id": "nvidia/nemotron-3-ultra-550b-a55b",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "key_env": "NVIDIA_API_KEY",
+    "note": "decision OD-01 (user, 2026-11-16): the judge for rubric tasks is Nemotron 3 Ultra through the same build.nvidia.com key. It is not an arm under test (the arms are nvidia/nemotron-3.5-super-vl-120b-a12b and claude-opus-5-5). grade.py records the judge model actually used with --judge-model."
+  },
+  "auto_ontology": {
+    "key": "The REST client (utilities/ontology_qa.py) authenticates to the deployment with AUTO_ONTOLOGY_API_TOKEN, an API token minted in the deployment's UI. The deployment's own models read their key from its configuration, not from this file.",
+    "uses": "grounded text-to-SQL over estate.sqlite; the intended meaning to compare with is ontology/semantic-model.json",
+    "note": "First deployment (OD-02, 2026-11-17): Auto Ontology 1.2.0 under Docker Compose on the operator's laptop, web origin http://localhost:3000, reasoning model nvidia/nemotron-3-ultra-550b-a55b and non-reasoning model nvidia/nemotron-3.5-bolt-e4b through build.nvidia.com; it ingested estate.sqlite from a small seed-7 run (receipts/ontology-*.json). Record the host and models of any other deployment here when a run is made."
+  }
+}

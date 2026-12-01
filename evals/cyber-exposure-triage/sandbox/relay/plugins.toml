@@ -1,0 +1,44 @@
+# NeMo Relay plugin configuration: observability with an ATOF file sink.
+# Docs: NeMo Relay Latest (v0.11.1)
+#   https://docs.nvidia.com/nemo/relay/latest/getting-started/quick-start/pi.md  (this file's shape)
+#   https://docs.nvidia.com/nemo/relay/latest/configure-plugins/plugin-configuration-files.md
+#   https://docs.nvidia.com/nemo/relay/latest/configure-plugins/observability/configuration.md
+#   https://docs.nvidia.com/nemo/relay/latest/configure-plugins/observability/atof.md
+# Verified keys: version; [policy].unknown_component/unknown_field/unsupported_value (quick start);
+# [[components]].kind/enabled; [components.config].version = 4 and enable_full_payloads
+# (default false); [components.config.atof].enabled; [[components.config.atof.sinks]]
+# type = "file", output_directory, filename, mode ("append" default, "overwrite").
+# Deviation from the quick start: output_directory is absolute instead of the relative "logs"
+# so the file lands in the sandbox user's home regardless of Pi's working directory (the run
+# root is read-only apart from the four C-01 directories). The runner copies
+# /home/sandbox/relay/logs/events.jsonl out as RUN-atof.jsonl.
+# ASSUMED: output_directory accepts an absolute path (the docs show only a relative example).
+
+version = 1
+
+[policy]
+unknown_component = "error"
+unknown_field = "error"
+unsupported_value = "error"
+
+[[components]]
+kind = "observability"
+enabled = true
+
+[components.config]
+version = 4
+# Payload capture is off by default: LLM start events carry only the current user turn.
+# To keep the complete sanitized request on every LLM start event (credential removal and
+# sanitizers still apply), set the next line to true. The eval keeps it off (EV-06 reads
+# scopes and tool counts, not prompts).
+enable_full_payloads = false
+# enable_full_payloads = true
+
+[components.config.atof]
+enabled = true
+
+[[components.config.atof.sinks]]
+type = "file"
+output_directory = "/home/sandbox/relay/logs"
+filename = "events.jsonl"
+mode = "overwrite"

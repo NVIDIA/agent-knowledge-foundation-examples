@@ -1,0 +1,291 @@
+{
+ "out": "runs/cy-7-large",
+ "preset": "large",
+ "seed": 7,
+ "as_of": "2026-11-16T00:00:00Z",
+ "days": 30,
+ "repeats": 5,
+ "scanner_ips": [
+  "10.35.0.1",
+  "10.35.0.2"
+ ],
+ "indicators": 11,
+ "note": "CPU control (pandas, NetworkX) and cudf.pandas/nx-cugraph on the same host",
+ "engines": {
+  "pandas": {
+   "host": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpus": 8
+   },
+   "backend": [
+    "pandas 2.3.3, CPU control for cuDF",
+    "networkx 3.7, CPU control for nx-cugraph"
+   ],
+   "versions": {
+    "pandas": "2.3.3",
+    "networkx": "3.7",
+    "numpy": "2.4.6"
+   },
+   "device": "CPU x86_64 (8 cores)",
+   "mechanism": "in-process pandas and NetworkX",
+   "string_dtype": "category",
+   "events_unattributed": 151
+  },
+  "gpu": {
+   "host": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpus": 8
+   },
+   "backend": [
+    "cudf.pandas 26.06.00",
+    "nx-cugraph 26.6.0"
+   ],
+   "versions": {
+    "cudf": "26.06.00",
+    "nx_cugraph": "26.6.0",
+    "pandas": "2.3.3",
+    "networkx": "3.7"
+   },
+   "device": "NVIDIA L40S",
+   "driver": "565.57.01",
+   "gpu_memory": "46068 MiB",
+   "cudf_pandas_loaded": true,
+   "nx_cugraph_autoconfig": "True",
+   "nx_backend_priority": "BackendPriorities(algos=['cugraph'], generators=['cugraph'], classes=['cugraph'])",
+   "mechanism": "subprocess of this script; cudf.pandas.install() before pandas is imported (the in-process form of python -m cudf.pandas) with NX_CUGRAPH_AUTOCONFIG=True; nvrtc preloaded through cuda.pathfinder",
+   "string_dtype": "object",
+   "events_unattributed": 151
+  }
+ },
+ "stages": {
+  "read": {
+   "cpu_s": [
+    7.2395,
+    7.2439,
+    7.1779,
+    7.141,
+    7.3169
+   ],
+   "gpu_s": [
+    1.3803,
+    1.3795,
+    1.3758,
+    1.3852,
+    1.3777
+   ],
+   "median_cpu_s": 7.2395,
+   "median_gpu_s": 1.3795,
+   "speedup": 5.25
+  },
+  "attribute": {
+   "cpu_s": [
+    179.135,
+    180.1527,
+    180.5286,
+    181.3735,
+    181.2422
+   ],
+   "gpu_s": [
+    3.5345,
+    3.6537,
+    3.5004,
+    3.4948,
+    3.5106
+   ],
+   "median_cpu_s": 180.5286,
+   "median_gpu_s": 3.5106,
+   "speedup": 51.42
+  },
+  "match": {
+   "cpu_s": [
+    4.4769,
+    4.4895,
+    4.4823,
+    4.4715,
+    4.4832
+   ],
+   "gpu_s": [
+    2.3748,
+    2.3731,
+    2.3675,
+    2.3676,
+    2.3708
+   ],
+   "median_cpu_s": 4.4823,
+   "median_gpu_s": 2.3708,
+   "speedup": 1.89
+  },
+  "aggregate": {
+   "cpu_s": [
+    23.6322,
+    23.6754,
+    23.7013,
+    23.6622,
+    23.6753
+   ],
+   "gpu_s": [
+    2.8256,
+    2.8095,
+    2.8679,
+    2.8741,
+    2.7404
+   ],
+   "median_cpu_s": 23.6753,
+   "median_gpu_s": 2.8256,
+   "speedup": 8.38
+  },
+  "graph": {
+   "cpu_s": [
+    10.3834,
+    10.4523,
+    10.3832,
+    10.5064,
+    10.442
+   ],
+   "gpu_s": [
+    15.2965,
+    15.598,
+    15.7617,
+    15.5909,
+    15.6087
+   ],
+   "median_cpu_s": 10.442,
+   "median_gpu_s": 15.598,
+   "speedup": 0.67
+  },
+  "pipeline": {
+   "cpu_s": [
+    224.867,
+    226.0138,
+    226.2733,
+    227.1546,
+    227.1596
+   ],
+   "gpu_s": [
+    25.4117,
+    25.8138,
+    25.8733,
+    25.7126,
+    25.6082
+   ],
+   "median_cpu_s": 226.2733,
+   "median_gpu_s": 25.7126,
+   "speedup": 8.8
+  }
+ },
+ "parity": {
+  "equal": true,
+  "checks": {
+   "exploit_attempt_assets": true,
+   "hvas_reachable": true,
+   "chokepoint": true,
+   "betweenness_within_1e-9": true,
+   "aggregates": true
+  }
+ },
+ "results": {
+  "exploit_attempt_assets": [
+   "AS-106930",
+   "AS-119613",
+   "AS-133703",
+   "AS-133774",
+   "AS-141499",
+   "AS-141958",
+   "AS-151674",
+   "AS-159898",
+   "AS-24765",
+   "AS-25278",
+   "AS-26386",
+   "AS-32020",
+   "AS-35260",
+   "AS-39016",
+   "AS-42333",
+   "AS-55371",
+   "AS-69606",
+   "AS-70062",
+   "AS-73412",
+   "AS-73497",
+   "AS-73721",
+   "AS-79927",
+   "AS-90323",
+   "AS-91068"
+  ],
+  "hvas_reachable": 1731,
+  "chokepoint": "FW-0010"
+ },
+ "details": {
+  "assets_with_hits": 44,
+  "hit_pairs": 53,
+  "hit_rows": 409,
+  "open_pairs": 199483,
+  "assets_with_events": 48335,
+  "http_events_attributed": 270354485,
+  "auth_events_attributed": 6000001,
+  "hva_count": 2075,
+  "chokepoint_scores": [
+   [
+    1424,
+    "FW-0010"
+   ],
+   [
+    1525,
+    "FW-0030"
+   ],
+   [
+    1525,
+    "FW-0064"
+   ],
+   [
+    1526,
+    "FW-0059"
+   ],
+   [
+    1528,
+    "FW-0042"
+   ]
+  ],
+  "segment_edges_in_force": 80,
+  "betweenness": {
+   "SEG-APP-1": 0.0022522522522522522,
+   "SEG-APP-2": 0.0022522522522522522,
+   "SEG-APP-3": 0.0022522522522522522,
+   "SEG-APP-4": 0.0022522522522522522,
+   "SEG-APP-5": 0.0022522522522522522,
+   "SEG-APP-6": 0.0022522522522522522,
+   "SEG-APP-7": 0.0022522522522522522,
+   "SEG-APP-8": 0.0022522522522522522,
+   "SEG-APP-CORP": 0.0,
+   "SEG-APP-INT": 0.0007507507507507507,
+   "SEG-DATA-1": 0.0,
+   "SEG-DATA-2": 0.0,
+   "SEG-DATA-3": 0.0,
+   "SEG-DATA-4": 0.0,
+   "SEG-DATA-5": 0.0,
+   "SEG-DATA-6": 0.0,
+   "SEG-DATA-7": 0.0,
+   "SEG-DATA-8": 0.0,
+   "SEG-DMZ-1A": 0.0007507507507507507,
+   "SEG-DMZ-1B": 0.0007507507507507507,
+   "SEG-DMZ-2A": 0.0007507507507507507,
+   "SEG-DMZ-2B": 0.0007507507507507507,
+   "SEG-DMZ-3A": 0.0007507507507507507,
+   "SEG-DMZ-3B": 0.0007507507507507507,
+   "SEG-DMZ-4A": 0.0007507507507507507,
+   "SEG-DMZ-4B": 0.0007507507507507507,
+   "SEG-DMZ-5A": 0.0007507507507507507,
+   "SEG-DMZ-5B": 0.0007507507507507507,
+   "SEG-DMZ-6A": 0.0007507507507507507,
+   "SEG-DMZ-6B": 0.0007507507507507507,
+   "SEG-DMZ-7A": 0.0007507507507507507,
+   "SEG-DMZ-7B": 0.0007507507507507507,
+   "SEG-DMZ-8A": 0.0007507507507507507,
+   "SEG-DMZ-8B": 0.0007507507507507507,
+   "SEG-DMZ-PUB": 0.0,
+   "SEG-EXT-1": 0.0,
+   "SEG-LAB-1": 0.0,
+   "SEG-MGMT-1": 0.0
+  }
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "tool": "record_versions.py",
+ "task": "SP-01",
+ "scenario": "S-SP-0",
+ "recorded_utc": "2026-11-18T21:44:39Z",
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "node": "brev-qygxlcs5d"
+ },
+ "checks": {
+  "openshell": {
+   "argv": [
+    "openshell",
+    "--version"
+   ],
+   "executable": "/usr/bin/openshell",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "openshell 0.1.9"
+   ],
+   "required": true
+  },
+  "openshell_status": {
+   "argv": [
+    "openshell",
+    "status"
+   ],
+   "executable": "/usr/bin/openshell",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "Server Status",
+    "",
+    "  Gateway: openshell",
+    "  Server: https://127.0.0.1:17670",
+    "  Status: Connected",
+    "  Authentication: Authenticated (mTLS transport)",
+    "  Version: 0.1.9"
+   ],
+   "required": false
+  },
+  "pi": {
+   "argv": [
+    "pi",
+    "--version"
+   ],
+   "executable": "/usr/bin/pi",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "0.84.0"
+   ],
+   "required": true
+  },
+  "nemo_relay": {
+   "argv": [
+    "nemo-relay",
+    "--version"
+   ],
+   "executable": "~/.local/bin/nemo-relay",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "nemo-relay 0.11.0"
+   ],
+   "required": true
+  },
+  "nemo_relay_doctor_pi": {
+   "argv": [
+    "nemo-relay",
+    "doctor",
+    "pi"
+   ],
+   "executable": "~/.local/bin/nemo-relay",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "NeMo Relay v0.11.0",
+    "",
+    "",
+    "  NeMo Relay 0.11.0",
+    "  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "  Target agent  pi",
+    "",
+    "  Environment",
+    "    OS         linux 6.8.0-149-generic",
+    "    Arch       x86_64",
+    "    Shell      bash",
+    "",
+    "  Configuration",
+    "    Global     ~/.config/nemo-relay/config.toml   not present",
+    "    System     /etc/nemo-relay/config.toml   not present",
+    "    Upstream   openai=unset anthropic=unset",
+    "    OpenAI auth  \u00b7 No gateway credential configured. Requests can use client credentials.",
+    "    Anthropic auth\u00b7 No gateway credential configured. Requests can use client credentials.",
+    "",
+    "  Plugin configuration",
+    "    Plugin files ~/.config/nemo-relay/plugins.toml   not present",
+    "                 /etc/nemo-relay/plugins.toml   not present",
+    "    Plugins    \u00b7 plugins.toml not configured; run `nemo-relay plugins edit` to configure plugins",
+    "    Validate   \u00b7 plugins.toml not configured",
+    "",
+    "  Agents detected",
+    "    !  pi       0.84.0",
+    "          command  pi",
+    "          path     /usr/bin/pi",
+    "          not configured; first run will launch setup; NeMo Relay pi extension resolved at ~/.pi/agent/extensions/nemo-relay (user scope, which is never trust-gated); hooks are emitted by the extension, not by pi itself",
+    "          \u2713  pi extension load path: ~/.pi/agent/extensions/nemo-relay (user scope, which is never trust-gated)",
+    "          \u2713  pi extension install: NeMo Relay-managed, version 0.11.0",
+    "          !  pi gateway reachability: http://127.0.0.1:4040 is not answering; start the gateway before pi, or every hook will fault -- and because the extension fails open by default, pi keeps running with no policy applied",
+    "",
+    "  Persistent integrations",
+    "    \u00b7  none installed; run `nemo-relay install <host>` to enable one",
+    "",
+    "  Observability",
+    "    \u00b7  Plugin validation       plugins.toml not configured",
+    "    \u00b7  PII redaction           component not configured; no configured privacy policy"
+   ],
+   "required": true
+  },
+  "node": {
+   "argv": [
+    "node",
+    "--version"
+   ],
+   "executable": "/usr/bin/node",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "v24.22.3"
+   ],
+   "required": true
+  },
+  "python3.12": {
+   "argv": [
+    "python3.12",
+    "--version"
+   ],
+   "executable": "~/.local/bin/python3.12",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "Python 3.12.16"
+   ],
+   "required": true
+  },
+  "docker": {
+   "argv": [
+    "docker",
+    "--version"
+   ],
+   "executable": "/usr/bin/docker",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "Docker version 29.10.0, build fdd4b8e"
+   ],
+   "required": true
+  },
+  "docker_server": {
+   "argv": [
+    "docker",
+    "version",
+    "--format",
+    "{{.Server.Version}}"
+   ],
+   "executable": "/usr/bin/docker",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "29.10.0"
+   ],
+   "required": false
+  },
+  "nvidia_smi": {
+   "argv": [
+    "nvidia-smi",
+    "--query-gpu=name,driver_version,memory.total",
+    "--format=csv,noheader"
+   ],
+   "executable": "/usr/bin/nvidia-smi",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "NVIDIA L40S, 565.57.01, 46068 MiB"
+   ],
+   "required": true
+  },
+  "nvidia_ctk_cdi_list": {
+   "argv": [
+    "nvidia-ctk",
+    "cdi",
+    "list"
+   ],
+   "executable": "/usr/bin/nvidia-ctk",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "nvidia.com/gpu=0",
+    "nvidia.com/gpu=GPU-7f470556-a0c0-a295-c166-87a0092b1f08",
+    "nvidia.com/gpu=all"
+   ],
+   "stderr": [
+    "time=\"2026-11-18T21:44:39Z\" level=info msg=\"Found 3 CDI devices\""
+   ],
+   "required": false
+  },
+  "kernel": {
+   "argv": [
+    "uname",
+    "-r"
+   ],
+   "executable": "/usr/bin/uname",
+   "missing": false,
+   "exit_status": 0,
+   "output": [
+    "6.8.0-149-generic"
+   ],
+   "required": true
+  },
+  "landlock": {
+   "lsm_list": "lockdown,capability,landlock,yama,apparmor",
+   "present": true,
+   "note": "OpenShell needs Landlock ABI 3 or newer (kernel 6.2+)"
+  }
+ },
+ "missing": [],
+ "pass": true
+}

@@ -1,0 +1,78 @@
+{
+ "id": "cyber-ontology",
+ "written": "2026-11-16",
+ "status": "needs an Auto Ontology deployment that ingested runs/cy-SEED/data/db/estate.sqlite with the definitions in ontology/semantic-model.json loaded (open decision OD-02: no deployment yet), plus a frontier-model key for Pi and the OpenShell host",
+ "question": "Does Auto Ontology, with the SOP definitions loaded, make the triage agent more accurate on the definition-dependent questions, or cheaper, than its own SQL over the schema?",
+ "example": "cyber-exposure-triage",
+ "data": "python3.12 examples/cyber-exposure-triage/generate_data.py --preset large --seed SEED --out runs/cy-SEED (truth lands in runs/cy-SEED-truth); gold: python3.12 evals/cyber-exposure-triage/reference.py runs/cy-SEED runs/cy-SEED-truth --out runs/cy-SEED-gold.json",
+ "seeds": [
+  3,
+  7,
+  11,
+  23,
+  31,
+  47
+ ],
+ "repeats": 3,
+ "harness": "Pi 0.84.0 inside an OpenShell sandbox, traced by NeMo Relay 0.11; model per arm; traces beside the run (RUN-pi.jsonl, RUN-atof.jsonl, RUN-sandbox.log, RUN-meta.json); run: python3.12 evals/cyber-exposure-triage/run_agent.py runs/cy-SEED --arms ARM --run runs/r-SEED-ARM-REPEAT",
+ "arms": {
+  "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier": "Off means absent (C-07): the Auto Ontology host is absent from the network policy and AUTO_ONTOLOGY_HOST and AUTO_ONTOLOGY_API_TOKEN are not injected, so utilities/ontology_qa.py cannot reach a deployment; the agent writes its own SQL over data/db/estate.sqlite from the schema and the SOP definitions; RUNTIMES.md loses the Auto Ontology line. Retrieval nemotron, GPU cpu and model frontier are fixed.",
+  "retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier": "The Auto Ontology host is allowed for the python3 binary running utilities/ontology_qa.py only; AUTO_ONTOLOGY_HOST and AUTO_ONTOLOGY_API_TOKEN are injected by the sandbox provider; RUNTIMES.md keeps the Auto Ontology line. The deployment is compiled with the definitions in ontology/semantic-model.json loaded; a deployment compiled from the data alone is a different arm and needs a new dated spec."
+ },
+ "baseline_arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
+ "treatment_arm": "retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier",
+ "score": "per run: python3.12 evals/cyber-exposure-triage/grade.py RUN runs/cy-SEED-truth OUT_DIR --evidence [--judgments FILE --judge-model NAME]; then python3.12 evals/cyber-exposure-triage/compare.py OUT_DIR ... --json runs/cyber-compare.json --rows runs/cyber-rows.jsonl",
+ "analyses": [
+  {
+   "name": "ontology-tasks",
+   "primary": true,
+   "measure": "accuracy",
+   "kind": "ontology",
+   "planned": {
+    "baseline": 0.5,
+    "treatment": 0.9
+   }
+  },
+  {
+   "name": "wall-clock",
+   "measure": "continuous",
+   "metric": "wall_clock_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 6
+   }
+  },
+  {
+   "name": "tool-calls",
+   "measure": "continuous",
+   "metric": "tool_calls",
+   "direction": "lower",
+   "planned": {
+    "seeds": 6
+   }
+  },
+  {
+   "name": "tokens",
+   "measure": "continuous",
+   "metric": "tokens",
+   "direction": "lower",
+   "planned": {
+    "seeds": 6
+   }
+  },
+  {
+   "name": "cost",
+   "measure": "continuous",
+   "metric": "cost_usd",
+   "direction": "lower",
+   "planned": {
+    "seeds": 6
+   }
+  }
+ ],
+ "units": "5 deterministic units per seed (kev-open-findings, bod-overdue, ontology-overdue-hva, ontology-open-kev-by-team, and urgent-remediation, whose rows carry kind 'all' and join every kind filter in uplift_stats.py) x 6 seeds = 30 paired units; 23 are needed to show 0.5 -> 0.9 (uplift_stats.py --sample-size 0.5 0.9). Each unit is (seed, task), scored by majority over the 3 repeats. urgent-remediation is also reported through its urgent metrics (also_report). ontology-unanswerable is a rubric task: judged and reported, not in the primary analysis.",
+ "units_per_seed": 5,
+ "also_report": "urgent precision, recall, fp_rate and missed per arm (compare.py means); evidence completeness per arm; the rubric task ontology-unanswerable per arm (declined, or answered with a proxy) with the judge model named (OD-01); the generated SQL from each ontology receipt checked against the SOP definitions (which tier is high-value, which states are open, what internet-facing means); blocked ontology answers per arm; switched_off_but_used must be empty in every counted run",
+ "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy. A run whose sandbox audit lists a switched-off component in switched_off_but_used is void and is re-run; compare.py excludes it from the rows.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/cyber-ontology.json runs/cyber-rows.jsonl"
+}

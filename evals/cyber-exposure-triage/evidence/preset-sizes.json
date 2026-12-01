@@ -1,0 +1,211 @@
+{
+ "tool": "preset_sizes.py",
+ "task": "DG-08",
+ "scenario": "I-DG-2",
+ "recorded_utc": "2026-11-18T22:32:53Z",
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "cpus": 8,
+  "python": ".-venv/bin/python",
+  "memory_gb": 155.1
+ },
+ "band": 0.25,
+ "large_disk_limit_gb": 60,
+ "presets": [
+  {
+   "preset": "small",
+   "seed": 7,
+   "out": "runs/cy-7-small",
+   "truth": "runs/cy-7-small-truth",
+   "generator_version": "1.3",
+   "as_of": "2026-11-16T00:00:00Z",
+   "seconds": 1.4,
+   "peak_rss_gb": 0.18,
+   "disk_gb": 0.034,
+   "truth_disk_gb": 0.0,
+   "rows": {
+    "business_services": 24,
+    "cmdb_assets": 600,
+    "edr_hosts": 600,
+    "cloud_instances": 251,
+    "ip_leases": 606,
+    "software_inventory": 6331,
+    "scanner_findings": 4972,
+    "segments": 10,
+    "interfaces": 604,
+    "firewall_rules": 25,
+    "trust_edges": 172,
+    "controls": 9,
+    "exceptions": 10,
+    "change_tickets": 31,
+    "kev_catalog": 1781,
+    "epss_scores": 33,
+    "vulnrichment": 32,
+    "documents": 150,
+    "telemetry.http_activity": 1354447,
+    "telemetry.network_activity": 360010,
+    "telemetry.dns_activity": 213416,
+    "telemetry.process_activity": 75003,
+    "telemetry.authentication": 24004
+   },
+   "actual": {
+    "assets": 600,
+    "findings": 4972,
+    "documents": 150,
+    "telemetry_rows": 2026880
+   },
+   "target": {
+    "assets": 600,
+    "findings": 5000,
+    "documents": 150,
+    "telemetry_rows": 2000000
+   },
+   "open_findings": 2879,
+   "open_share": 0.579,
+   "ratio_to_target": {
+    "assets": 1.0,
+    "findings": 0.994,
+    "documents": 1.0,
+    "telemetry_rows": 1.013
+   },
+   "within_25pct": {
+    "assets": true,
+    "findings": true,
+    "documents": true,
+    "telemetry_rows": true
+   },
+   "note": "findings compares the scanner_findings table size (all states) to the target; open_findings counts states O and F (SOP-SEC-011)"
+  },
+  {
+   "preset": "medium",
+   "seed": 7,
+   "out": "runs/cy-7-medium",
+   "truth": "runs/cy-7-medium-truth",
+   "generator_version": "1.3",
+   "as_of": "2026-11-16T00:00:00Z",
+   "seconds": 15.7,
+   "peak_rss_gb": 0.54,
+   "disk_gb": 0.391,
+   "truth_disk_gb": 0.0,
+   "rows": {
+    "business_services": 192,
+    "cmdb_assets": 5001,
+    "edr_hosts": 5001,
+    "cloud_instances": 2099,
+    "ip_leases": 5045,
+    "software_inventory": 50362,
+    "scanner_findings": 38489,
+    "segments": 18,
+    "interfaces": 5043,
+    "firewall_rules": 51,
+    "trust_edges": 1384,
+    "controls": 9,
+    "exceptions": 10,
+    "change_tickets": 252,
+    "kev_catalog": 1781,
+    "epss_scores": 33,
+    "vulnrichment": 32,
+    "documents": 1500,
+    "telemetry.http_activity": 27035663,
+    "telemetry.network_activity": 7200010,
+    "telemetry.dns_activity": 4203414,
+    "telemetry.process_activity": 1200003,
+    "telemetry.authentication": 390004
+   },
+   "actual": {
+    "assets": 5001,
+    "findings": 38489,
+    "documents": 1500,
+    "telemetry_rows": 40029094
+   },
+   "target": {
+    "assets": 5000,
+    "findings": 40000,
+    "documents": 1500,
+    "telemetry_rows": 40000000
+   },
+   "open_findings": 21971,
+   "open_share": 0.571,
+   "ratio_to_target": {
+    "assets": 1.0,
+    "findings": 0.962,
+    "documents": 1.0,
+    "telemetry_rows": 1.001
+   },
+   "within_25pct": {
+    "assets": true,
+    "findings": true,
+    "documents": true,
+    "telemetry_rows": true
+   },
+   "note": "findings compares the scanner_findings table size (all states) to the target; open_findings counts states O and F (SOP-SEC-011)"
+  },
+  {
+   "preset": "large",
+   "seed": 7,
+   "out": "runs/cy-7-large",
+   "truth": "runs/cy-7-large-truth",
+   "generator_version": "1.3",
+   "as_of": "2026-11-16T00:00:00Z",
+   "seconds": 184.8,
+   "peak_rss_gb": 3.41,
+   "disk_gb": 4.018,
+   "truth_disk_gb": 0.001,
+   "rows": {
+    "business_services": 1992,
+    "cmdb_assets": 49988,
+    "edr_hosts": 49988,
+    "cloud_instances": 21013,
+    "ip_leases": 50373,
+    "software_inventory": 504406,
+    "scanner_findings": 386765,
+    "segments": 38,
+    "interfaces": 50371,
+    "firewall_rules": 116,
+    "trust_edges": 13797,
+    "controls": 9,
+    "exceptions": 10,
+    "change_tickets": 2503,
+    "kev_catalog": 1781,
+    "epss_scores": 33,
+    "vulnrichment": 32,
+    "documents": 8000,
+    "telemetry.http_activity": 270354633,
+    "telemetry.network_activity": 72000010,
+    "telemetry.dns_activity": 30003417,
+    "telemetry.process_activity": 12000003,
+    "telemetry.authentication": 6000004
+   },
+   "actual": {
+    "assets": 49988,
+    "findings": 386765,
+    "documents": 8000,
+    "telemetry_rows": 390358067
+   },
+   "target": {
+    "assets": 50000,
+    "findings": 400000,
+    "documents": 8000,
+    "telemetry_rows": 400000000
+   },
+   "open_findings": 222012,
+   "open_share": 0.574,
+   "ratio_to_target": {
+    "assets": 1.0,
+    "findings": 0.967,
+    "documents": 1.0,
+    "telemetry_rows": 0.976
+   },
+   "within_25pct": {
+    "assets": true,
+    "findings": true,
+    "documents": true,
+    "telemetry_rows": true
+   },
+   "note": "findings compares the scanner_findings table size (all states) to the target; open_findings counts states O and F (SOP-SEC-011)",
+   "under_60gb": true
+  }
+ ],
+ "failures": []
+}

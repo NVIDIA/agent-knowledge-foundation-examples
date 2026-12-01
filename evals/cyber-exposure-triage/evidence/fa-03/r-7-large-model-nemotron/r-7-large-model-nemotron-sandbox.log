@@ -1,0 +1,173 @@
+[1796097673.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097696.147] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097703.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097705.162] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097711.832] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097713.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796097714.347] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097718.321] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097721.958] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097723.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-mo-e0183c
+[1796097736.734] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097743.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097748.217] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097753.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097759.493] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097763.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097775.057] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097783.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097801.866] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097803.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097804.289] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097813.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097846.429] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097853.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097869.433] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097871.066] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097873.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796097874.140] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097876.883] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097883.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796097894.678] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097903.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097906.071] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097911.157] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097913.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796097926.573] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097932.787] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097933.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796097949.633] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097953.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097970.825] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097973.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796097992.995] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796097993.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098011.140] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098013.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098020.775] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098023.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098030.680] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098033.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098037.313] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098042.056] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098043.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098049.370] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098053.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098055.515] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098057.829] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098063.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098082.948] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098083.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098091.643] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098093.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098104.086] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098105.327] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098113.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098148.522] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098153.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098180.124] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098181.980] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098183.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098183.704] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098193.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098194.339] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098197.494] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098203.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098205.971] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098213.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098219.628] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098223.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098225.945] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098232.345] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098233.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098251.812] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098253.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098253.222] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098263.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098272.613] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098273.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098275.106] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098283.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098284.116] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098290.908] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098293.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098296.863] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098303.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098303.592] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098312.473] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098313.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098317.886] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098323.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098356.625] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098362.650] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098363.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098370.389] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098373.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098382.831] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098383.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098395.227] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098403.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098418.923] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098423.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098462.225] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098463.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098495.617] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098498.208] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098503.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098521.086] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098523.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098529.015] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098533.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098536.876] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098539.034] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098543.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098545.414] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098553.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098554.196] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098561.320] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098563.145] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098567.492] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098570.401] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098573.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-mo-e0183c
+[1796098578.220] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796098583.146] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-mo-e0183c
+[1796098589.853] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=06d72274-6e36-45f8-9ab1-48c8d1226346, target=unix:/run/openshell/ssh.sock)
+[1796098589.892] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d596183e-eb06-47fb-8e76-acf7ae93ee43, target=unix:/run/openshell/ssh.sock)
+[1796098589.892] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098590.543] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d596183e-eb06-47fb-8e76-acf7ae93ee43, target=unix:/run/openshell/ssh.sock)
+[1796098591.044] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=18362b05-6a7b-46ed-9391-d25b3694be48, target=unix:/run/openshell/ssh.sock)
+[1796098591.044] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.060] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=18362b05-6a7b-46ed-9391-d25b3694be48, target=unix:/run/openshell/ssh.sock)
+[1796098591.103] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=89db5ee6-144c-4703-9b84-5e9c0af514dc, target=unix:/run/openshell/ssh.sock)
+[1796098591.103] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.118] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=89db5ee6-144c-4703-9b84-5e9c0af514dc, target=unix:/run/openshell/ssh.sock)
+[1796098591.160] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=8b1fd803-58f3-4dcc-8c40-94ec87ab9194, target=unix:/run/openshell/ssh.sock)
+[1796098591.160] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.177] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=8b1fd803-58f3-4dcc-8c40-94ec87ab9194, target=unix:/run/openshell/ssh.sock)
+[1796098591.258] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b43bc35c-f8a7-42f8-806d-66a634b5e25b, target=unix:/run/openshell/ssh.sock)
+[1796098591.258] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.274] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b43bc35c-f8a7-42f8-806d-66a634b5e25b, target=unix:/run/openshell/ssh.sock)
+[1796098591.316] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=005823a7-99dc-4064-a2cf-3ebaf60672a8, target=unix:/run/openshell/ssh.sock)
+[1796098591.316] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.331] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=005823a7-99dc-4064-a2cf-3ebaf60672a8, target=unix:/run/openshell/ssh.sock)
+[1796098591.374] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=1ae1ab4a-b63b-4e3c-a064-b693496e6159, target=unix:/run/openshell/ssh.sock)
+[1796098591.375] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.507] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=1ae1ab4a-b63b-4e3c-a064-b693496e6159, target=unix:/run/openshell/ssh.sock)
+[1796098591.588] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=32344ddf-d83c-4bf0-bd54-d201cd27547b, target=unix:/run/openshell/ssh.sock)
+[1796098591.589] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.604] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=32344ddf-d83c-4bf0-bd54-d201cd27547b, target=unix:/run/openshell/ssh.sock)
+[1796098591.647] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=a1b9b7d9-96e5-4002-b5aa-179a12b5dd3f, target=unix:/run/openshell/ssh.sock)
+[1796098591.647] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.663] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=a1b9b7d9-96e5-4002-b5aa-179a12b5dd3f, target=unix:/run/openshell/ssh.sock)
+[1796098591.707] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=c7c09a8f-ea47-4467-845f-7cc07adc5875, target=unix:/run/openshell/ssh.sock)
+[1796098591.707] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.723] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=c7c09a8f-ea47-4467-845f-7cc07adc5875, target=unix:/run/openshell/ssh.sock)
+[1796098591.804] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e3771c71-039f-47d0-8242-4e18601cefc5, target=unix:/run/openshell/ssh.sock)
+[1796098591.804] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.819] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e3771c71-039f-47d0-8242-4e18601cefc5, target=unix:/run/openshell/ssh.sock)
+[1796098591.862] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=45a347bc-2b1a-44e1-a1a2-debfe67c098e, target=unix:/run/openshell/ssh.sock)
+[1796098591.863] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.878] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=45a347bc-2b1a-44e1-a1a2-debfe67c098e, target=unix:/run/openshell/ssh.sock)
+[1796098591.920] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=60083cf3-4fd5-466f-b038-4c37e16c64d7, target=unix:/run/openshell/ssh.sock)
+[1796098591.921] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796098591.944] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=60083cf3-4fd5-466f-b038-4c37e16c64d7, target=unix:/run/openshell/ssh.sock)

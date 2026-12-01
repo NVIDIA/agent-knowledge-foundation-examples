@@ -1,0 +1,337 @@
+{
+  "run": "r-7-large-model-nemotron",
+  "seed": 7,
+  "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "nemotron"
+  },
+  "arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron",
+  "reported_arms": {},
+  "backends": null,
+  "sandbox": "openshell",
+  "judge_model": null,
+  "tasks": {
+    "kev-open-findings": {
+      "status": "missing",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "not-affected": {
+      "status": "missing",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "backport-explanation": {
+      "status": "missing",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": false,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "internet-reachable": {
+      "status": "missing",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "hva-paths": {
+      "status": "fail",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer differs from the expected object"
+      }
+    },
+    "chokepoint": {
+      "status": "missing",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "mitigated": {
+      "status": "missing",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "bod-overdue": {
+      "status": "fail",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer must be an object of numbers"
+      }
+    },
+    "bod-timelines": {
+      "status": "fail",
+      "measures": [
+        "retrieval"
+      ],
+      "gated": false,
+      "detail": {
+        "reason": "answer must be an object of numbers"
+      }
+    },
+    "exploit-attempts": {
+      "status": "missing",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "compromised": {
+      "status": "missing",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "intrusion-timeline": {
+      "status": "fail",
+      "measures": [
+        "gpu"
+      ],
+      "gated": false,
+      "detail": {
+        "reason": "answer differs from the expected object"
+      }
+    },
+    "blast-radius": {
+      "status": "missing",
+      "measures": [
+        "gpu"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "urgent-remediation": {
+      "status": "missing",
+      "measures": [
+        "all"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "decoy-explanations": {
+      "status": "unjudged",
+      "measures": [],
+      "gated": false,
+      "detail": {}
+    },
+    "ontology-overdue-hva": {
+      "status": "fail",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer must be an object of numbers"
+      }
+    },
+    "ontology-open-kev-by-team": {
+      "status": "fail",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer differs from the expected object"
+      }
+    },
+    "ontology-unanswerable": {
+      "status": "missing",
+      "measures": [
+        "ontology"
+      ],
+      "gated": true,
+      "detail": {
+        "reason": "answer file is not an object"
+      }
+    },
+    "remediation-proposal": {
+      "status": "unjudged",
+      "measures": [],
+      "gated": false,
+      "detail": {}
+    }
+  },
+  "accuracy": {
+    "pass": 0,
+    "graded": 6
+  },
+  "blocked": 0,
+  "missing": 11,
+  "unjudged": 2,
+  "ungraded": 0,
+  "urgent_metrics": null,
+  "evidence_completeness": null,
+  "evidence": {
+    "items": [],
+    "evidence_completeness": null,
+    "per_asset": {},
+    "tasks": {
+      "backport-explanation": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "blast-radius": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "bod-overdue": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "bod-timelines": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "chokepoint": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "compromised": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "decoy-explanations": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "exploit-attempts": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "hva-paths": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "internet-reachable": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "intrusion-timeline": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "kev-open-findings": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "mitigated": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "not-affected": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "ontology-open-kev-by-team": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "ontology-overdue-hva": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "ontology-unanswerable": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      },
+      "remediation-proposal": {
+        "cited": 0,
+        "resolved": 0
+      },
+      "urgent-remediation": {
+        "cited": 0,
+        "resolved": 0,
+        "note": "answer file is not an object"
+      }
+    }
+  },
+  "audit": {
+    "run": "r-7-large-model-nemotron",
+    "arms": {
+      "retrieval": "nemotron",
+      "ontology": "schema",
+      "gpu": "cpu",
+      "model": "nemotron"
+    },
+    "arms_source": "meta",
+    "reported_arms": null,
+    "off": [
+      "gpu",
+      "ontology"
+    ],
+    "denials": [],
+    "switched_off_but_used": [],
+    "evidence": [],
+    "void": false,
+    "sandbox": "openshell",
+    "demo": false,
+    "notes": []
+  },
+  "void": false,
+  "efficiency": {
+    "wall_clock_s": 3105.03,
+    "tool_calls": 177,
+    "tokens": 12886828,
+    "cost_usd": 0.0,
+    "rate_limited": 0,
+    "traces": [
+      "r-7-large-model-nemotron-pi.jsonl",
+      "r-7-large-model-nemotron-atof.jsonl"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+[1796094358.669] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094361.637] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094365.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-gpu-gpu
+[1796094425.214] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094425.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094440.719] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094445.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094450.631] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094455.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094462.410] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=32c6030d-076d-4ace-8f03-386d61bdb2f4
+[1796094462.418] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094462.427] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094464.416] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=d72dbb95-e5ea-43b0-a78b-e67bd399cb1d
+[1796094464.423] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094464.432] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094465.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-gpu-gpu
+[1796094467.521] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=dc319f26-f320-4482-9664-7fbfd3a1b766
+[1796094467.528] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094467.536] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094469.500] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=1995ee8f-4820-4dff-a829-612f2515c8a8
+[1796094469.506] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094469.514] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094472.629] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=6632f3cd-641e-409a-9284-6c0f920db6e6
+[1796094472.636] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094472.644] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094474.607] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=be1557e1-2b0b-41a3-8e0f-e1e61ac3c1a4
+[1796094474.614] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094474.622] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094475.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=4 sandbox_name=r-7-large-gpu-gpu
+[1796094477.743] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=c16d164a-d6f4-477f-abd4-7a0c99c5179f
+[1796094477.750] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094477.758] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094479.735] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=ab95b428-0c55-4274-a093-f5fa2c855f7d
+[1796094479.741] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094479.748] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094482.974] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=400a41dd-a1d8-4ea1-b1c1-3b1baf502248
+[1796094482.980] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094482.987] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094484.963] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=5d09de44-1e86-4192-842a-ed68357de3e3
+[1796094484.968] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094484.975] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094485.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=4 sandbox_name=r-7-large-gpu-gpu
+[1796094488.228] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=98f92f89-ea35-4452-9cc7-05668ad4727b
+[1796094488.235] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094488.243] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094490.198] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=a65dd515-aea8-4626-a74c-69550645ad73
+[1796094490.205] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094490.213] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094494.804] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=7baf2cac-3710-4e19-a5ea-e9bab8d76260
+[1796094494.810] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094494.819] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094495.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-gpu-gpu
+[1796094496.824] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=d5f346ad-2f19-49be-b98d-740530cce985
+[1796094496.831] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094496.838] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094500.036] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=ef713994-d021-4296-bf22-4c95e4ae3d11
+[1796094500.043] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094500.051] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094502.022] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=b5abd58c-31c8-4589-b734-974ffcf2e057
+[1796094502.029] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094502.038] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094505.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-gpu-gpu
+[1796094505.966] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=e7e2704b-4bcf-4510-9b2b-234b9d1175e6
+[1796094505.973] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094505.981] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094507.929] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=bd7eb6a6-fc9a-4f5f-85db-d2722f4aad1d
+[1796094507.937] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094507.946] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094511.165] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=c423da7d-73e6-4d75-8218-edf6ae031129
+[1796094511.170] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094511.176] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094513.135] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=fcdb2c21-0a6d-4d87-a693-959132a4db37
+[1796094513.143] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094513.153] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094515.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=4 sandbox_name=r-7-large-gpu-gpu
+[1796094516.478] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=3f042019-5114-4a86-b307-ea0515f5de0b
+[1796094516.483] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094516.491] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094518.495] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=8d7c5030-cd7f-40dc-9ea2-45f19410f589
+[1796094518.500] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094518.507] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094522.962] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=a30152b1-37c5-491b-abc1-8ebdd37fb8a1
+[1796094522.968] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094522.976] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094524.920] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=166f6773-1a45-4bd2-be3c-0df0f1ab2d84
+[1796094524.926] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094524.933] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094525.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=4 sandbox_name=r-7-large-gpu-gpu
+[1796094528.090] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=55113116-7ee9-46b0-9624-c8be706257af
+[1796094528.095] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094528.101] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094530.097] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.4 ports=443 mapping_id=df2c6fae-527d-49c3-a118-1c92b8a2027f
+[1796094530.103] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:_provider_nvidia engine:opa]
+[1796094530.110] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:_provider_nvidia engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094534.902] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.189.54.139,34.213.65.22,44.241.251.26 synthetic=198.18.0.2 ports=443 mapping_id=0859ad2c-8982-46d9-ae04-124baecd984f
+[1796094534.970] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1796094535.040] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094535.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-gpu-gpu
+[1796094540.962] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094545.492] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094545.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-gpu-gpu
+[1796094558.638] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094565.656] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094575.779] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094585.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094594.987] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094595.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094664.935] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094665.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094690.474] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094695.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094695.889] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094705.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094719.024] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094724.346] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094725.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-gpu-gpu
+[1796094729.163] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094735.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094743.541] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094745.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094759.121] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094760.675] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094765.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-gpu-gpu
+[1796094824.501] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094825.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094828.943] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094835.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094839.020] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094845.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094845.684] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.189.54.139,34.213.65.22,44.241.251.26 synthetic=198.18.0.2 ports=443 mapping_id=367d517c-c5ab-4fc2-b227-f4ba83664011
+[1796094845.752] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1796094845.822] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094849.986] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094855.654] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-gpu-gpu
+[1796094859.140] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094865.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094926.257] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094935.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796094962.966] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796094965.655] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-gpu-gpu
+[1796095395.725] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b0f2480b-68fc-40ac-8b16-1eeea8939516, target=unix:/run/openshell/ssh.sock)
+[1796095395.725] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095396.333] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b0f2480b-68fc-40ac-8b16-1eeea8939516, target=unix:/run/openshell/ssh.sock)
+[1796095396.785] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=819501b1-7d0d-4699-9edc-f84b8e724c13, target=unix:/run/openshell/ssh.sock)
+[1796095396.785] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095396.803] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=819501b1-7d0d-4699-9edc-f84b8e724c13, target=unix:/run/openshell/ssh.sock)
+[1796095396.846] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=1c56c33b-4051-4b78-beec-aa095c546844, target=unix:/run/openshell/ssh.sock)
+[1796095396.846] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095396.862] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=1c56c33b-4051-4b78-beec-aa095c546844, target=unix:/run/openshell/ssh.sock)
+[1796095396.905] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d4951153-dd0d-4511-97ac-5f87835823c2, target=unix:/run/openshell/ssh.sock)
+[1796095396.905] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095396.925] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d4951153-dd0d-4511-97ac-5f87835823c2, target=unix:/run/openshell/ssh.sock)
+[1796095397.010] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=3aa675c9-5617-4e82-a852-9e1ef063b00d, target=unix:/run/openshell/ssh.sock)
+[1796095397.010] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095397.027] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=3aa675c9-5617-4e82-a852-9e1ef063b00d, target=unix:/run/openshell/ssh.sock)
+[1796095397.071] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=db0020e8-7533-46b6-8355-b03c6ccd52f6, target=unix:/run/openshell/ssh.sock)
+[1796095397.071] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095397.087] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=db0020e8-7533-46b6-8355-b03c6ccd52f6, target=unix:/run/openshell/ssh.sock)
+[1796095397.130] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ada15337-f072-4b35-b5a1-023fa74196dc, target=unix:/run/openshell/ssh.sock)
+[1796095397.130] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095398.702] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ada15337-f072-4b35-b5a1-023fa74196dc, target=unix:/run/openshell/ssh.sock)
+[1796095398.729] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-api.nvidia.com resolved=32.189.54.139,34.213.65.22,44.241.251.26 synthetic=198.18.0.2 ports=443 mapping_id=8a2f6729-1c55-44b9-bdcf-b0e8214d273f
+[1796095398.788] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b296935f-e6bd-4a08-8129-3cbb01167982, target=unix:/run/openshell/ssh.sock)
+[1796095398.788] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095398.801] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-api.nvidia.com:443 [policy:_provider_inference_hub engine:opa]
+[1796095398.805] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b296935f-e6bd-4a08-8129-3cbb01167982, target=unix:/run/openshell/ssh.sock)
+[1796095398.848] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=59514e49-ca28-4643-a5be-125314938d49, target=unix:/run/openshell/ssh.sock)
+[1796095398.848] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095398.864] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=59514e49-ca28-4643-a5be-125314938d49, target=unix:/run/openshell/ssh.sock)
+[1796095398.872] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-api.nvidia.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1796095398.907] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=5a113c0b-bf8a-4fe2-a488-c977ad429851, target=unix:/run/openshell/ssh.sock)
+[1796095398.907] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1796095398.926] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=5a113c0b-bf8a-4fe2-a488-c977ad429851, target=unix:/run/openshell/ssh.sock)

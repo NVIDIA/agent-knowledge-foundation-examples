@@ -1,0 +1,42 @@
+{
+ "turns": 1,
+ "wall_clock_s": 1582.212,
+ "assistant_messages": 91,
+ "tool_calls": 61,
+ "tool_errors": 3,
+ "tool_s": 188.614,
+ "cost_usd": 3.048,
+ "retries": 30,
+ "rate_limited": 30,
+ "retry_wait_s": 114.0,
+ "llm_calls": 91,
+ "tokens": {
+  "input": 169852,
+  "output": 120808,
+  "cacheRead": 5761273,
+  "cacheWrite": 0,
+  "total": 6051933
+ },
+ "tokens_source": "atof",
+ "per_turn": [
+  {
+   "file": "r-7-large-retrieval-none-pi.jsonl",
+   "format": "pi",
+   "wall_clock_s": 1564.463,
+   "tool_calls": 61,
+   "tokens": 6051933
+  },
+  {
+   "file": "r-7-large-retrieval-none-atof.jsonl",
+   "format": "atof",
+   "wall_clock_s": 1582.212,
+   "tool_calls": 61,
+   "tokens": 6051933
+  }
+ ],
+ "traces": [
+  "r-7-large-retrieval-none-pi.jsonl",
+  "r-7-large-retrieval-none-atof.jsonl"
+ ],
+ "note": "evals/shared/trace_metrics.py over the traces beside the run; the raw traces are not committed"
+}

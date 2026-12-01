@@ -1,0 +1,30 @@
+# NeMo Relay CLI configuration for the sandboxed Pi run, arm model=frontier.
+# Docs: NeMo Relay Latest (v0.11.1), CLI pinned to 0.11.0 in the image.
+#   https://docs.nvidia.com/nemo/relay/latest/getting-started/quick-start/pi.md  ([agents.pi] command)
+#   https://docs.nvidia.com/nemo/relay/latest/nemo-relay-cli/basic-usage.md       ([upstream] keys)
+#   https://docs.nvidia.com/nemo/relay/latest/nemo-relay-cli/pi.md               (redirect env vars)
+# Invocation inside the sandbox (run from the run root, which is Pi's working directory):
+#   nemo-relay --config /home/sandbox/relay/config-frontier.toml pi -- -p "<fixed instruction>"
+# One file per model arm because both arms are OpenAI-compatible at different hosts and
+# [upstream] holds a single openai_base_url; the runner picks the file from the model arm.
+# Plugins (observability, ATOF sink) are read from plugins.toml beside this file; the
+# plugin-configuration page says the runtime does not read plugin settings from config.toml.
+#
+# Verified keys: [agents.pi].command (Pi quick start); [upstream].openai_base_url,
+# [upstream].response_timeout_secs (Basic Usage).
+# Not set here, by design: openai_api_key. The Pi guide says the gateway forwards the provider
+# key that Pi sends, and inside OpenShell that value is an opaque placeholder resolved by the
+# OpenShell proxy at the bound endpoint, so no key lives in this file.
+# ASSUMED (SP-02 verifies): redirect mode "match" pairs Pi's custom OpenAI-compatible provider
+# for the inference hub with openai_base_url; NEMO_RELAY_PI_REDIRECT=force is the fallback.
+
+[agents.pi]
+command = "pi"
+
+[upstream]
+# Decision D-12 (2026-11-17): claude-opus-5-5 through the operator's inference hub, the route
+# the supply-chain example used (model azure/anthropic/claude-opus-5-5). Same host as
+# FRONTIER_CHAT_HOST in the policy and providers/inference-hub.yaml.
+openai_base_url = "https://inference-api.nvidia.com/v1"
+# 0 disables the response-header wait limit (long reasoning turns).
+response_timeout_secs = 0

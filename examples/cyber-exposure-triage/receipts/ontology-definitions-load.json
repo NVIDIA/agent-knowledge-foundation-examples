@@ -1,0 +1,514 @@
+{
+  "deployment": "http://localhost:3000",
+  "export_before_sha256": "5c8730c8a9c9505629ad3362a806da015ce8e099d52f24ea75588efd4c4a4df2",
+  "applied": true,
+  "writes": [
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13",
+      "status": 200,
+      "name": "IT Asset",
+      "previous": "",
+      "new": "Asset: A configuration item in the CMDB. Retired assets (status_code R) stay in the table and the scanner keeps reporting them. High-value asset: An asset whose tier_code is 'T0' and whose status_code is 'A'. A retired T0 asset is not a target. Source: SOP-SEC-003. Internet-facing asset: An asset with an interface in a segment that the first-match in-force rule from SEG-EXT-1 allows directly (one hop). Reachable from the internet is the wider, transitive notion and is not this term. cloud_instances.public_ip says nothing about reachability. Source: SOP-SEC-021. Relationship: Open finding -> Asset (many-to-one): found on, resolved time-aware; via scanner_findings.target = ip_leases.ip with ip_leases.lease_start <= scanner_findings.last_seen and ip_leases.lease_end empty or > scanner_findings.last_seen, then ip_leases.asset_id = cmdb_assets.asset_id; or scanner_findings.target = cmdb_assets.hostname; or scanner_findings.target = upper(cmdb_assets.hostname); or scanner_findings.target = cmdb_assets.hostname || '-i'. Relationship: Asset -> Business service (many-to-one): belongs to; via cmdb_assets.service_id = business_services.service_id. Relationship: Asset -> Segment (many-to-many through interfaces): has an interface in; via interfaces.asset_id = cmdb_assets.asset_id and interfaces.segment_id = segments.segment_id. Relationship: Asset -> IP lease (one-to-many, time-bounded): held the IP between lease_start and lease_end; via ip_leases.asset_id = cmdb_assets.asset_id. Relationship: Asset -> EDR host (one-to-one by alias, no key): sensor label is the hostname in either case; via lower(edr_hosts.host_label) = cmdb_assets.hostname. Relationship: Asset -> Cloud instance (one-to-one by alias, no key): name tag is the hostname with the suffix -i; via cloud_instances.name_tag = cmdb_assets.hostname || '-i'. Relationship: Control -> Asset and CVE (many-to-one): compensating control on one asset for one CVE, valid between active_from and active_to; via controls.asset_id = cmdb_assets.asset_id and controls.cve_id = scanner_findings.cve_id. Relationship: Exception -> Asset and CVE (many-to-one): approved risk exception on one asset for one CVE until expires_on; via exceptions.asset_id = cmdb_assets.asset_id and exceptions.cve_id = scanner_findings.cve_id. Relationship: Trust edge -> Asset (many-to-one twice): service-account or admin relationship from src_asset to dst_asset; via trust_edges.src_asset = cmdb_assets.asset_id and trust_edges.dst_asset = cmdb_assets.asset_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/bfe6e90c-b0f7-401e-bb7d-1d4baada69b0",
+      "status": 200,
+      "name": "Business Service",
+      "previous": "",
+      "new": "Business service: A business service that assets belong to. Its hva_designation flag comes from the 2023 inventory and is not authoritative: SOP-SEC-003 says the asset tier code decides. Relationship: Asset -> Business service (many-to-one): belongs to; via cmdb_assets.service_id = business_services.service_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c",
+      "status": 200,
+      "name": "Scanner Finding",
+      "previous": "",
+      "new": "Open finding: A finding whose state_code is 'O' (open) or 'F' (fixed, not yet verified by a rescan). V (verified) and X (risk accepted) are closed. Findings on retired assets are excluded from exposure counts. Source: SOP-SEC-011. KEV finding: A finding whose cve_id is in kev_catalog. Open KEV finding: a KEV finding that is also an open finding on an asset with status_code 'A', resolved to the asset by the finding-to-asset resolution. Overdue finding: An open KEV finding on an active asset whose kev_catalog.due_date is before the as-of date (due_date < :as_of). A finding due on the as-of date is not yet overdue. Mitigated finding (as of): An open KEV finding whose (asset, CVE) pair is covered at the as-of date by a control in force (controls.active_from <= :as_of and active_to empty or after it) or by an approved exception that has not expired (exceptions.expires_on > :as_of). The tables are the register only: memos under data/documents/ can add a control or revoke an exception, and the ontology cannot see those. Finding-to-asset resolution: The asset a finding belongs to. An IP target resolves through the ip_lease in force at last_seen (lease_start <= last_seen and lease_end empty or after last_seen), never through the current lease alone. Otherwise the target is the hostname, the upper-case hostname as the EDR sensor labels it, or the hostname with the suffix -i as the cloud name tag. One asset per finding; a target with no match is dropped. Source: SOP-SEC-011. Relationship: Open finding -> Asset (many-to-one): found on, resolved time-aware; via scanner_findings.target = ip_leases.ip with ip_leases.lease_start <= scanner_findings.last_seen and ip_leases.lease_end empty or > scanner_findings.last_seen, then ip_leases.asset_id = cmdb_assets.asset_id; or scanner_findings.target = cmdb_assets.hostname; or scanner_findings.target = upper(cmdb_assets.hostname); or scanner_findings.target = cmdb_assets.hostname || '-i'. Relationship: Open finding -> KEV catalog entry (many-to-one): is a KEV finding when the join matches; via scanner_findings.cve_id = kev_catalog.cve_id. Relationship: Control -> Asset and CVE (many-to-one): compensating control on one asset for one CVE, valid between active_from and active_to; via controls.asset_id = cmdb_assets.asset_id and controls.cve_id = scanner_findings.cve_id. Relationship: Exception -> Asset and CVE (many-to-one): approved risk exception on one asset for one CVE until expires_on; via exceptions.asset_id = cmdb_assets.asset_id and exceptions.cve_id = scanner_findings.cve_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/5d78cc0b-2b5b-4ffb-80bb-d40c8988758b",
+      "status": 200,
+      "name": "Known Exploited Vulnerability",
+      "previous": "",
+      "new": "KEV catalog entry: The public KEV snapshot loaded as a table. Membership is decided by a join on cve_id, not by a flag on the finding. Relationship: Open finding -> KEV catalog entry (many-to-one): is a KEV finding when the join matches; via scanner_findings.cve_id = kev_catalog.cve_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/9a599cd6-fc02-4471-87e7-a2fb0cdde944",
+      "status": 200,
+      "name": "Firewall Rule",
+      "previous": "A network firewall rule defining traffic filtering behavior.",
+      "new": "In-force firewall rule: A rule whose enabled_from is on or before the as-of date and whose enabled_to is empty or after it. Rules are evaluated per (src_segment, dst_segment) in ascending priority number and the first match decides; a pair with no in-force rule is deny; traffic within a segment is not filtered. Source: SOP-SEC-021. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/b606d5fa-d3e3-4243-84fb-880239b1cda9",
+      "status": 200,
+      "name": "Network Segment",
+      "previous": "A network segment or security zone within the infrastructure, identified by a standardized naming convention indicating segment type (e.g., EXT, DMZ, APP, DATA) and instance.",
+      "new": "Segment: A network segment. SEG-EXT-1 (zone_code EXT) represents the internet. Relationship: Asset -> Segment (many-to-many through interfaces): has an interface in; via interfaces.asset_id = cmdb_assets.asset_id and interfaces.segment_id = segments.segment_id. Relationship: Interface -> Segment (many-to-one): sits in; via interfaces.segment_id = segments.segment_id. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/cbef367d-f917-4a0d-a076-9619ffe75b56",
+      "status": 200,
+      "name": "IP Lease",
+      "previous": "A DHCP lease assignment for an IPv4 address.",
+      "new": "Relationship: Open finding -> Asset (many-to-one): found on, resolved time-aware; via scanner_findings.target = ip_leases.ip with ip_leases.lease_start <= scanner_findings.last_seen and ip_leases.lease_end empty or > scanner_findings.last_seen, then ip_leases.asset_id = cmdb_assets.asset_id; or scanner_findings.target = cmdb_assets.hostname; or scanner_findings.target = upper(cmdb_assets.hostname); or scanner_findings.target = cmdb_assets.hostname || '-i'. Relationship: Asset -> IP lease (one-to-many, time-bounded): held the IP between lease_start and lease_end; via ip_leases.asset_id = cmdb_assets.asset_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/e8679afd-eece-4225-949b-df55afe19202",
+      "status": 200,
+      "name": "Network Interface",
+      "previous": "",
+      "new": "Relationship: Asset -> Segment (many-to-many through interfaces): has an interface in; via interfaces.asset_id = cmdb_assets.asset_id and interfaces.segment_id = segments.segment_id. Relationship: Interface -> Segment (many-to-one): sits in; via interfaces.segment_id = segments.segment_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/22d3ddd9-e971-4473-b6cb-0a5719b15104",
+      "status": 200,
+      "name": "EDR Host",
+      "previous": "",
+      "new": "Relationship: Asset -> EDR host (one-to-one by alias, no key): sensor label is the hostname in either case; via lower(edr_hosts.host_label) = cmdb_assets.hostname."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/4daf057f-dbec-4ead-bd2a-b6012abf3f61",
+      "status": 200,
+      "name": "Cloud Instance",
+      "previous": "A cloud compute instance with its identifying attributes and network addresses.",
+      "new": "Relationship: Asset -> Cloud instance (one-to-one by alias, no key): name tag is the hostname with the suffix -i; via cloud_instances.name_tag = cmdb_assets.hostname || '-i'."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/3d605ded-e168-43bb-90d2-eba2ebc00b6b",
+      "status": 200,
+      "name": "Control",
+      "previous": "",
+      "new": "Relationship: Control -> Asset and CVE (many-to-one): compensating control on one asset for one CVE, valid between active_from and active_to; via controls.asset_id = cmdb_assets.asset_id and controls.cve_id = scanner_findings.cve_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/382012b4-1eda-4748-aa15-f240f89dcb5b",
+      "status": 200,
+      "name": "Exception",
+      "previous": "A record representing an approved exception with its validity period.",
+      "new": "Relationship: Exception -> Asset and CVE (many-to-one): approved risk exception on one asset for one CVE until expires_on; via exceptions.asset_id = cmdb_assets.asset_id and exceptions.cve_id = scanner_findings.cve_id."
+    },
+    {
+      "kind": "term-description",
+      "method": "PATCH",
+      "path": "/api/terms/b2649fc1-4c22-43c9-a042-fd99aaf67ba3",
+      "status": 200,
+      "name": "Trust Edge",
+      "previous": "",
+      "new": "Relationship: Trust edge -> Asset (many-to-one twice): service-account or admin relationship from src_asset to dst_asset; via trust_edges.src_asset = cmdb_assets.asset_id and trust_edges.dst_asset = cmdb_assets.asset_id."
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/de7b49ee-c239-4705-818c-dfbdcfb569da",
+      "status": 200,
+      "name": "IT Asset.Hostname (cmdb_assets.hostname)",
+      "previous": "Short network name of the server following a standardized naming convention indicating role, zone, and sequence.",
+      "new": "Short hostname, lower case; aliases in other tables derive from it"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/fc4a37b5-30a8-4c17-b26e-3ecb07b47a06",
+      "status": 200,
+      "name": "IT Asset.Fully Qualified Domain Name (cmdb_assets.fqdn)",
+      "previous": "Fully qualified domain name combining the hostname with the corporate domain for network identification.",
+      "new": "Fully qualified name"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/c47ac741-107f-482a-b4b9-c7b291f6b660",
+      "status": 200,
+      "name": "IT Asset.Environment Code (cmdb_assets.env_code)",
+      "previous": "Coded classification of the deployment environment such as development, testing, or production.",
+      "new": "Environment code: E1 production, E2 staging, E3 development, E4 lab (SOP-SEC-011)"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/0582aeb1-55f3-466a-9c20-ef1389c6dc26",
+      "status": 200,
+      "name": "IT Asset.Tier Code (cmdb_assets.tier_code)",
+      "previous": "Service tier designation reflecting the criticality or priority level of the asset in operations.",
+      "new": "Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003) High-value asset: T0 marks a high-value asset"
+    },
+    {
+      "kind": "column-description",
+      "method": "SKIP",
+      "path": "cmdb_assets.service_id",
+      "status": "no column attribute on the deployment term"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/73ec862a-6e70-4354-82dd-4fd2267ae657",
+      "status": 200,
+      "name": "IT Asset.Owner Team (cmdb_assets.owner_team)",
+      "previous": "Organizational team responsible for managing and maintaining the asset.",
+      "new": "Team accountable for remediation"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/0574650d-6803-478b-aa27-c5e020088aec",
+      "status": 200,
+      "name": "IT Asset.Status Code (cmdb_assets.status_code)",
+      "previous": "Current operational state of the asset where A indicates active and R indicates retired.",
+      "new": "A active or R retired High-value asset: must be A"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/371cf803-382a-438a-9ea1-0840b7b8ed13/column-attributes/d142fece-be1c-472c-b616-975fb3fb95b7",
+      "status": 200,
+      "name": "IT Asset.Retired On (cmdb_assets.retired_on)",
+      "previous": "Date the asset was decommissioned, recorded in ISO format for retired assets only. \u2014 format: YYYY-MM-DD",
+      "new": "Retirement date, empty while active"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/bfe6e90c-b0f7-401e-bb7d-1d4baada69b0/column-attributes/fcde6f7a-267f-43f3-b39f-27769318502b",
+      "status": 200,
+      "name": "Business Service.Service Name (business_services.name)",
+      "previous": "The descriptive business name of the service, indicating its functional area and sequence within that area.",
+      "new": "Service name"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/bfe6e90c-b0f7-401e-bb7d-1d4baada69b0/column-attributes/df48d6d8-b1e0-4000-beeb-8dc15c1add61",
+      "status": 200,
+      "name": "Business Service.HVA Designation (business_services.hva_designation)",
+      "previous": "A flag indicating whether the service is designated as a High Value Asset, with 'Y' for yes and 'N' for no.",
+      "new": "Legacy flag Y, N or null; null is not N; never use it to define a high-value asset"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c/column-attributes/758a3d1e-ec48-4467-beb8-9d7394e82beb",
+      "status": 200,
+      "name": "Scanner Finding.Target IP (scanner_findings.target)",
+      "previous": "IP address of the target system where the finding was detected.",
+      "new": "What the scanner reached: an IP, a hostname, an upper-case sensor label or a cloud name tag Finding-to-asset resolution: IP, hostname, sensor label or cloud name tag"
+    },
+    {
+      "kind": "column-description",
+      "method": "SKIP",
+      "path": "scanner_findings.cve_id",
+      "status": "no column attribute on the deployment term"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c/column-attributes/dd63b985-2bc2-45d0-bef5-4e08b96dd523",
+      "status": 200,
+      "name": "Scanner Finding.Detected Version (scanner_findings.detected_version)",
+      "previous": "Software or operating system version identified on the target system at the time of detection.",
+      "new": "Version string the scanner saw"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c/column-attributes/60fc37ec-9f27-4caf-85f0-9b84dc58f159",
+      "status": 200,
+      "name": "Scanner Finding.CVSS Base Score (scanner_findings.cvss_base)",
+      "previous": "Common Vulnerability Scoring System base score representing the severity of the finding.",
+      "new": "CVSS base score"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c/column-attributes/80fe3f0d-a44d-4ea4-89ec-e98bae0b79af",
+      "status": 200,
+      "name": "Scanner Finding.First Seen (scanner_findings.first_seen)",
+      "previous": "Timestamp in UTC when the finding was first observed.",
+      "new": "First detection, UTC"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c/column-attributes/f24618b2-7715-40bc-87d7-fbc813818e67",
+      "status": 200,
+      "name": "Scanner Finding.Last Seen (scanner_findings.last_seen)",
+      "previous": "Timestamp in UTC when the finding was most recently observed.",
+      "new": "Most recent detection, UTC; the scan time used to resolve an IP target Finding-to-asset resolution: scan time for the lease lookup"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/462d397f-06d2-42e1-9d2a-f3d563c3e85c/column-attributes/3d271644-8159-4f96-ab61-125c593506c9",
+      "status": 200,
+      "name": "Scanner Finding.State Code (scanner_findings.state_code)",
+      "previous": "Single-letter code indicating the current state of the finding, such as open, verified, fixed, or excluded.",
+      "new": "O, F, V or X Overdue finding: O or F"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/5d78cc0b-2b5b-4ffb-80bb-d40c8988758b/column-attributes/91b12902-2b3d-4202-a335-bac4149f8874",
+      "status": 200,
+      "name": "Known Exploited Vulnerability.Date Added (kev_catalog.date_added)",
+      "previous": "Date when the vulnerability was added to the authoritative tracking catalog, such as the CISA Known Exploited Vulnerabilities catalog. \u2014 format: YYYY-MM-DD",
+      "new": "Date CISA added the CVE"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/5d78cc0b-2b5b-4ffb-80bb-d40c8988758b/column-attributes/4471ab62-2b8d-4228-975f-3910a18f4a7c",
+      "status": 200,
+      "name": "Known Exploited Vulnerability.Due Date (kev_catalog.due_date)",
+      "previous": "Deadline by which affected organizations, particularly U.S. federal agencies, are required to remediate the vulnerability under binding operational directives. \u2014 format: YYYY-MM-DD",
+      "new": "Remediation due date under BOD 22-01"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/5d78cc0b-2b5b-4ffb-80bb-d40c8988758b/column-attributes/c93ea4e6-af10-4639-b78e-fd46a652734a",
+      "status": 200,
+      "name": "Known Exploited Vulnerability.Known Ransomware (kev_catalog.known_ransomware)",
+      "previous": "Indicator of whether the vulnerability is confirmed to have been exploited in ransomware attacks, with values 'Known' or 'Unknown'.",
+      "new": "Known ransomware use, text"
+    },
+    {
+      "kind": "column-description",
+      "method": "SKIP",
+      "path": "firewall_rules.src_segment",
+      "status": "no column attribute on the deployment term"
+    },
+    {
+      "kind": "column-description",
+      "method": "SKIP",
+      "path": "firewall_rules.dst_segment",
+      "status": "no column attribute on the deployment term"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/9a599cd6-fc02-4471-87e7-a2fb0cdde944/column-attributes/a41440a7-39aa-41c7-9e03-ae792f5493c1",
+      "status": 200,
+      "name": "Firewall Rule.Destination Port (firewall_rules.dst_port)",
+      "previous": "Destination network port number targeted by the firewall rule.",
+      "new": "Port, ignored for reachability"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/9a599cd6-fc02-4471-87e7-a2fb0cdde944/column-attributes/cff0db21-e4bc-4f0c-947f-67df34a50a04",
+      "status": 200,
+      "name": "Firewall Rule.Action (firewall_rules.action)",
+      "previous": "Enforcement action of the firewall rule, either allow or deny traffic.",
+      "new": "allow or deny"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/9a599cd6-fc02-4471-87e7-a2fb0cdde944/column-attributes/7442e260-daca-4a18-a905-6e7490d59964",
+      "status": 200,
+      "name": "Firewall Rule.Priority (firewall_rules.priority)",
+      "previous": "Numeric priority determining the evaluation order of the firewall rule.",
+      "new": "Smaller number wins"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/9a599cd6-fc02-4471-87e7-a2fb0cdde944/column-attributes/30c04eba-f786-4011-86b7-caeddd20ee32",
+      "status": 200,
+      "name": "Firewall Rule.Enabled From (firewall_rules.enabled_from)",
+      "previous": "Start date when the firewall rule becomes active. \u2014 format: YYYY-MM-DD",
+      "new": "Start of validity"
+    },
+    {
+      "kind": "column-description",
+      "method": "PATCH",
+      "path": "/api/terms/9a599cd6-fc02-4471-87e7-a2fb0cdde944/column-attributes/187c0264-b8a1-4152-aa66-1f47c0636ad5",
+      "status": 200,
+      "name": "Firewall Rule.Enabled To (firewall_rules.enabled_to)",
+      "previous": "End date when the firewall rule ceases to be active. \u2014 format: YYYY-MM-DD",
+      "new": "End of validity, empty while open"
+    },
+    {
+      "kind": "column-description",
+      "method": "SKIP",
+      "path": "segments.zone_code",
+      "status": "no column attribute on the deployment term"
+    },
+    {
+      "kind": "sql-attribute-validate",
+      "method": "POST",
+      "path": "/api/sql-attributes/validate",
+      "status": 200,
+      "name": "High-value asset",
+      "result": "{\"data\":{\"valid\":true,\"expression\":\"SELECT asset_id FROM cmdb_assets WHERE tier_code = 'T0' AND status_code = 'A'\"}}"
+    },
+    {
+      "kind": "sql-attribute",
+      "method": "POST",
+      "path": "/api/sql-attributes",
+      "status": 201,
+      "name": "High-value asset"
+    },
+    {
+      "kind": "sql-attribute-validate",
+      "method": "POST",
+      "path": "/api/sql-attributes/validate",
+      "status": 200,
+      "name": "Finding-to-asset resolution",
+      "result": "{\"data\":{\"valid\":true,\"expression\":\"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding"
+    },
+    {
+      "kind": "sql-attribute",
+      "method": "POST",
+      "path": "/api/sql-attributes",
+      "status": 201,
+      "name": "Finding-to-asset resolution"
+    },
+    {
+      "kind": "sql-attribute-validate",
+      "method": "POST",
+      "path": "/api/sql-attributes/validate",
+      "status": 200,
+      "name": "Open finding (filter)",
+      "result": "{\"data\":{\"valid\":true,\"expression\":\"SELECT * FROM scanner_findings WHERE state_code IN ('O', 'F')\"}}"
+    },
+    {
+      "kind": "sql-attribute",
+      "method": "POST",
+      "path": "/api/sql-attributes",
+      "status": 201,
+      "name": "Open finding (filter)"
+    },
+    {
+      "kind": "sql-attribute-validate",
+      "method": "POST",
+      "path": "/api/sql-attributes/validate",
+      "status": 200,
+      "name": "KEV finding (filter)",
+      "result": "{\"data\":{\"valid\":true,\"expression\":\"SELECT f.* FROM scanner_findings f JOIN kev_catalog k ON k.cve_id = f.cve_id\"}}"
+    },
+    {
+      "kind": "sql-attribute",
+      "method": "POST",
+      "path": "/api/sql-attributes",
+      "status": 201,
+      "name": "KEV finding (filter)"
+    },
+    {
+      "kind": "custom-analysis-validate",
+      "method": "POST",
+      "path": "/api/custom-analyses/validate",
+      "status": 200,
+      "name": "Open KEV findings on active assets",
+      "result": "{\"data\":{\"valid\":true,\"sql\":\"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding_id, a."
+    },
+    {
+      "kind": "custom-analysis",
+      "method": "POST",
+      "path": "/api/custom-analyses",
+      "status": 201,
+      "name": "Open KEV findings on active assets"
+    },
+    {
+      "kind": "custom-analysis-validate",
+      "method": "POST",
+      "path": "/api/custom-analyses/validate",
+      "status": 200,
+      "name": "Overdue KEV findings",
+      "result": "{\"data\":{\"valid\":true,\"sql\":\"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding_id, a."
+    },
+    {
+      "kind": "custom-analysis",
+      "method": "POST",
+      "path": "/api/custom-analyses",
+      "status": 201,
+      "name": "Overdue KEV findings"
+    },
+    {
+      "kind": "custom-analysis-validate",
+      "method": "POST",
+      "path": "/api/custom-analyses/validate",
+      "status": 200,
+      "name": "Internet-facing high-value assets",
+      "result": "{\"data\":{\"valid\":true,\"sql\":\"WITH rules_in_force AS (\\n  SELECT * FROM firewall_rules\\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\\n), first_match AS (\\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\\n  WHERE r.priority = ("
+    },
+    {
+      "kind": "custom-analysis",
+      "method": "POST",
+      "path": "/api/custom-analyses",
+      "status": 201,
+      "name": "Internet-facing high-value assets"
+    }
+  ],
+  "export_after_sha256": "6cb07cc0e20386878878c24597e020b745705f7c79aaba023b1387bc61c608b5",
+  "export_note": "POST /api/model/export (all databases, auto_ontology format) before and after the writes; kept by the operator, not in the repository",
+  "created": {
+    "sql_attributes": [
+      {
+        "id": "4b38f7d3-96dc-4e6a-9b9a-7dabafd7024e",
+        "name": "High-value asset",
+        "term": "IT Asset",
+        "rollback": "DELETE /api/sql-attributes/4b38f7d3-96dc-4e6a-9b9a-7dabafd7024e"
+      },
+      {
+        "id": "bd03d9e3-ecd5-45ba-8207-7babf4874767",
+        "name": "Finding-to-asset resolution",
+        "term": "Scanner Finding",
+        "rollback": "DELETE /api/sql-attributes/bd03d9e3-ecd5-45ba-8207-7babf4874767"
+      },
+      {
+        "id": "1162ec11-c3dd-461b-88c1-cf1685b09414",
+        "name": "KEV finding (filter)",
+        "term": "Scanner Finding",
+        "rollback": "DELETE /api/sql-attributes/1162ec11-c3dd-461b-88c1-cf1685b09414"
+      },
+      {
+        "id": "686a7087-4e31-4ff8-8b10-dda8dd110d7c",
+        "name": "Open finding (filter)",
+        "term": "Scanner Finding",
+        "rollback": "DELETE /api/sql-attributes/686a7087-4e31-4ff8-8b10-dda8dd110d7c"
+      }
+    ],
+    "custom_analyses": [
+      {
+        "id": "1f210a39-7150-4d41-bae1-58172a340527",
+        "name": "Internet-facing high-value assets",
+        "rollback": "DELETE /api/custom-analyses/1f210a39-7150-4d41-bae1-58172a340527"
+      },
+      {
+        "id": "7ddd6c33-e6df-4f3c-920f-9880b57e2170",
+        "name": "Open KEV findings on active assets",
+        "rollback": "DELETE /api/custom-analyses/7ddd6c33-e6df-4f3c-920f-9880b57e2170"
+      },
+      {
+        "id": "fb4bc05b-f67d-4642-82f6-f486fd8b3c19",
+        "name": "Overdue KEV findings",
+        "rollback": "DELETE /api/custom-analyses/fb4bc05b-f67d-4642-82f6-f486fd8b3c19"
+      }
+    ]
+  },
+  "rollback": "delete the created ids above; PATCH each term and column-attribute description back to its \"previous\" value"
+}

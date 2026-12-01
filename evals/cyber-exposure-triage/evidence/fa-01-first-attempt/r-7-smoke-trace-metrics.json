@@ -1,0 +1,42 @@
+{
+ "turns": 1,
+ "wall_clock_s": 1314.075,
+ "assistant_messages": 54,
+ "tool_calls": 55,
+ "tool_errors": 2,
+ "tool_s": 268.874,
+ "cost_usd": 2.937,
+ "retries": 0,
+ "rate_limited": 0,
+ "retry_wait_s": 0.0,
+ "llm_calls": 54,
+ "tokens": {
+  "input": 176313,
+  "output": 108094,
+  "cacheRead": 6067932,
+  "cacheWrite": 0,
+  "total": 6352339
+ },
+ "tokens_source": "atof",
+ "per_turn": [
+  {
+   "file": "r-7-smoke-atof.jsonl",
+   "format": "atof",
+   "wall_clock_s": 1314.075,
+   "tool_calls": 55,
+   "tokens": 6352339
+  },
+  {
+   "file": "r-7-smoke-pi.jsonl",
+   "format": "pi",
+   "wall_clock_s": 1299.157,
+   "tool_calls": 55,
+   "tokens": 6352339
+  }
+ ],
+ "traces": [
+  "r-7-smoke-atof.jsonl",
+  "r-7-smoke-pi.jsonl"
+ ],
+ "note": "evals/shared/trace_metrics.py over the raw traces, which were committed with this evidence until feat/cyber-exposure-triage bed8a3e and are no longer kept in the tree. Cached input is counted once here; the token totals in grade/summary.json and the comparisons, recorded before that fix, count it twice."
+}

@@ -1,0 +1,318 @@
+{
+ "tool": "load_definitions.py",
+ "deployment": "http://172.17.0.1:3000",
+ "model": "examples/cyber-exposure-triage/ontology/semantic-model.json",
+ "started_utc": "2026-11-20T17:08:17Z",
+ "export_before_sha256": "2da4931f76f277b3278eb643e22454a6ba1fb18a6c0dce64d75b60acce1c4488",
+ "export_before": "evals/cyber-exposure-triage/evidence/ontology-export-before.yaml",
+ "applied": true,
+ "summary": {
+  "term-description": {
+   "planned": 0,
+   "skipped": 7
+  },
+  "column-description": {
+   "planned": 0,
+   "skipped": 31
+  },
+  "sql-attribute": {
+   "planned": 0,
+   "skipped": 4
+  },
+  "custom-analysis": {
+   "planned": 0,
+   "skipped": 2
+  },
+  "custom-analysis-refresh": {
+   "planned": 1,
+   "skipped": 0
+  }
+ },
+ "retry_failed_from": "evals/cyber-exposure-triage/evidence/ontology-definitions-load.2026-11-20T170738Z.json",
+ "forced": 0,
+ "refreshed": [
+  "Overdue KEV findings"
+ ],
+ "rollback": "delete the created ids; PATCH each term and column-attribute description back to its \"previous\" value; the before export is the full state",
+ "writes": [
+  {
+   "kind": "term-description",
+   "name": "CMDB Asset",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Business Service",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Scanner Finding",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Known Exploited Vulnerability",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Firewall Rule",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Network Segment",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Vulnerability Enrichment",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Hostname (cmdb_assets.hostname)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.FQDN (cmdb_assets.fqdn)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Environment Code (cmdb_assets.env_code)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Tier Code (cmdb_assets.tier_code)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "cmdb_assets.service_id",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Owner Team (cmdb_assets.owner_team)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Status Code (cmdb_assets.status_code)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "CMDB Asset.Retired On (cmdb_assets.retired_on)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Business Service.Service Name (business_services.name)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Business Service.HVA Designation (business_services.hva_designation)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.Target IP (scanner_findings.target)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "scanner_findings.cve_id",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.Detected Version (scanner_findings.detected_version)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.CVSS Base Score (scanner_findings.cvss_base)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.First Seen (scanner_findings.first_seen)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.Last Seen (scanner_findings.last_seen)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Scanner Finding.State Code (scanner_findings.state_code)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Known Exploited Vulnerability.Date Added (kev_catalog.date_added)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Known Exploited Vulnerability.Due Date (kev_catalog.due_date)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Known Exploited Vulnerability.Known Ransomware (kev_catalog.known_ransomware)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "firewall_rules.src_segment",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "firewall_rules.dst_segment",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Destination Port (firewall_rules.dst_port)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Action (firewall_rules.action)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Priority (firewall_rules.priority)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Enabled From (firewall_rules.enabled_from)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Firewall Rule.Enabled To (firewall_rules.enabled_to)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "segments.zone_code",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "Vulnerability Enrichment.Exploitation Status (vulnrichment.exploitation)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Vulnerability Enrichment.Automatable (vulnrichment.automatable)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "column-description",
+   "name": "Vulnerability Enrichment.Technical Impact (vulnrichment.technical_impact)",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "High-value asset",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "Finding-to-asset resolution",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "Open finding (filter)",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "sql-attribute",
+   "name": "KEV finding (filter)",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "custom-analysis",
+   "name": "Open KEV findings on active assets",
+   "status": "skipped",
+   "reason": "already present"
+  },
+  {
+   "kind": "custom-analysis-refresh",
+   "method": "PUT",
+   "path": "/api/custom-analyses/82de494a-0e24-4fc3-b7e3-c670de0af344",
+   "status": 200,
+   "name": "Overdue KEV findings"
+  },
+  {
+   "kind": "custom-analysis",
+   "name": "Internet-facing high-value assets",
+   "status": "skipped",
+   "reason": "already present"
+  }
+ ],
+ "created": {
+  "sql_attributes": [],
+  "custom_analyses": []
+ },
+ "export_after_sha256": "2da4931f76f277b3278eb643e22454a6ba1fb18a6c0dce64d75b60acce1c4488",
+ "export_after": "evals/cyber-exposure-triage/evidence/ontology-export-after.yaml",
+ "failures": [],
+ "in_progress": false
+}

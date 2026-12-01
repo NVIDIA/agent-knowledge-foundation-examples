@@ -1,0 +1,11 @@
+{
+  "note": "SYNTHETIC RUN-meta.json for EV-06 fixtures (AG-06 writes the real one).",
+  "arms": {"retrieval": "none", "ontology": "schema", "gpu": "cpu", "model": "nemotron"},
+  "sandbox": "openshell",
+  "versions": {"openshell": "0.1.8", "nemo-relay": "0.11.0", "pi": "0.84.0"},
+  "policy_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "started_utc": "2026-11-16T10:00:00Z",
+  "ended_utc": "2026-11-16T10:00:12Z",
+  "exit_status": 0,
+  "denials": 2
+}

@@ -1,0 +1,2 @@
+# Optional dependency of fetch_public.py (maintainer tool), used only to extract text from the NIST SP 800-40r4 PDF.
+pypdf>=4,<8

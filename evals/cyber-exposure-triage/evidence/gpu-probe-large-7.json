@@ -1,0 +1,216 @@
+{
+ "tool": "gpu_probe",
+ "backend": "cudf.pandas 26.06.00",
+ "endpoint": null,
+ "started_utc": "2026-11-18T23:19:27Z",
+ "device": {
+  "name": "NVIDIA L40S",
+  "driver": "565.57.01",
+  "memory_total": "46068 MiB",
+  "compute_capability": "8.9",
+  "gpus": 1
+ },
+ "library": {
+  "cudf": "26.06.00",
+  "cupy": "14.2.0",
+  "nx_cugraph": "26.6.0",
+  "cudf_pandas_available": true,
+  "nx_cugraph_importable": true
+ },
+ "inputs": {
+  "script": "evals/cyber-exposure-triage/spike/gpu_sample.py",
+  "args": [
+   "runs/cy-7-large"
+  ]
+ },
+ "outputs": {
+  "mechanism": "cudf.pandas.install() before pandas import (the in-process form of python -m cudf.pandas), cudf.pandas.profiler.Profiler around runpy.run_path; NX_CUGRAPH_AUTOCONFIG=True",
+  "cudf_pandas_loaded": true,
+  "script_seconds": 1.881,
+  "script_error": null,
+  "fallback_calls": 4,
+  "functions_fell_back": [
+   "IndexOpsMixin.tolist"
+  ],
+  "gpu_calls": 124,
+  "per_function": {
+   "read_parquet": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.5007,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.5007399149999401]})"
+   },
+   "DataFrame.__len__": {
+    "gpu_calls": 3,
+    "gpu_seconds": 0.0002,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [8.709099893167149e-05, 7.073099914123304e-05, 6.4591000409564e-05]})"
+   },
+   "read_csv": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.01,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.010047900999779813]})"
+   },
+   "DataFrame.__getitem__": {
+    "gpu_calls": 28,
+    "gpu_seconds": 0.042,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0002836250005202601, 0.00022659300157101825, 0.00021698299860872794, 0.0002508939996914705, 0.00021038399972894695, 0.00023293300000659656, 0.00037818600139871705, 0.00023226399935083464, 0.000740501998734544, 0.00026217400045425165, 0.00021893300072406419, 0.0"
+   },
+   "Series": {
+    "gpu_calls": 17,
+    "gpu_seconds": 0.001,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [8.898099986254238e-05, 5.5101001635193825e-05, 5.726100062020123e-05, 5.1200999223510735e-05, 4.8470999900018796e-05, 5.26509993505897e-05, 5.07909990119515e-05, 4.9111000407719985e-05, 4.998099939257372e-05, 5.944099939370062e-05, 5.091099956189282e-05, 5.713100"
+   },
+   "StringMethods.rstrip": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0048,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.004123536000406602, 0.0006876610004837858]})"
+   },
+   "StringMethods.len": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0016,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0011671990014292533, 0.0003902469998138258]})"
+   },
+   "OpsMixin.__eq__": {
+    "gpu_calls": 13,
+    "gpu_seconds": 0.0154,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0045900539989816025, 0.0008284329996968154, 0.0016961380006250693, 0.0008403529991483083, 0.0008057930008362746, 0.0008252229999925476, 0.0008836240012897179, 0.0008229030008806149, 0.0008010130004549865, 0.0007884229999035597, 0.0008128330009640194, 0.00077453"
+   },
+   "NDFrame.__invert__": {
+    "gpu_calls": 3,
+    "gpu_seconds": 0.0169,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.015935886000079336, 0.0004342170013842406, 0.0005440889999590581]})"
+   },
+   "OpsMixin.__add__": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.004,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.002665951999006211, 0.0012881309994554613]})"
+   },
+   "NDFrame.where": {
+    "gpu_calls": 3,
+    "gpu_seconds": 0.0106,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.00773575400125992, 0.0018615700009831926, 0.0010164659997826675]})"
+   },
+   "to_datetime": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0273,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.02251203999912832, 0.004821177000849275]})"
+   },
+   "NDFrame.astype": {
+    "gpu_calls": 5,
+    "gpu_seconds": 0.0052,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0005784989989479072, 0.0004581079992931336, 0.0007632919987372588, 0.0015820349999557948, 0.0018153189994336572]})"
+   },
+   "OpsMixin.__ne__": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0017,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0016723469998396467]})"
+   },
+   "DataFrame": {
+    "gpu_calls": 3,
+    "gpu_seconds": 0.0012,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0010102359992743004, 5.543100087379571e-05, 0.00018010300118476152]})"
+   },
+   "CombinedDatetimelikeProperties": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [4.749000072479248e-05]})"
+   },
+   "DataFrame.assign": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0152,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.009382129999721656, 0.005785453000498819]})"
+   },
+   "DataFrame.merge": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0762,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0439957439994032, 0.032210565001150826]})"
+   },
+   "OpsMixin.__le__": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0035,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0034988560000783764]})"
+   },
+   "OpsMixin.__lt__": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0033,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.003271862000474357]})"
+   },
+   "DataFrame.sort_values": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0125,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.012450790000002598]})"
+   },
+   "DataFrame.drop_duplicates": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0243,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.02431613000044308]})"
+   },
+   "Series.isin": {
+    "gpu_calls": 1,
+    "gpu_seconds": 0.0207,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.020684212000560365]})"
+   },
+   "StringMethods.contains": {
+    "gpu_calls": 11,
+    "gpu_seconds": 0.1135,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.025263904999519582, 0.007212554999568965, 0.003940462998798466, 0.0034107150004274445, 0.020031071000630618, 0.016778458000771934, 0.00705336300052295, 0.005744841999330674, 0.01136583200059249, 0.0049259190000157105, 0.007820356000593165]})"
+   },
+   "OpsMixin.__or__": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0013,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0006904309993842617, 0.000626300001385971]})"
+   },
+   "Series.sum": {
+    "gpu_calls": 11,
+    "gpu_seconds": 0.0234,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.015402627001094515, 0.0008065729998634197, 0.0007990630001586396, 0.000807572998382966, 0.000809133000075235, 0.0008029629989323439, 0.0008020330005820142, 0.0007975620010256534, 0.0007922420008981135, 0.0007998620003490942, 0.0007845319996704347]})"
+   },
+   "_LocationIndexer.__getitem__": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0033,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.0016959869990387233, 0.0015604549989802763]})"
+   },
+   "IndexOpsMixin.value_counts": {
+    "gpu_calls": 2,
+    "gpu_seconds": 0.0407,
+    "cpu_calls": null,
+    "raw": "defaultdict(<class 'list'>, {'gpu': [0.03285863599921868, 0.007860626001274795]})"
+   },
+   "IndexOpsMixin.tolist": {
+    "gpu_calls": null,
+    "cpu_calls": 4,
+    "cpu_seconds": 0.0031,
+    "raw": "defaultdict(<class 'list'>, {'cpu': [0.0007347920000029262, 0.0009464049999223789, 0.0005667690002155723, 0.0008779639993008459]})"
+   }
+  },
+  "stdout_tail": "{\"script\": \"gpu_sample.py\", \"day\": \"day=2026-10-17\", \"http_rows\": 9000012, \"attributed_rows\": 9000012, \"after_scanner_filter\": 8999478, \"scanner_ips\": [\"10.35.0.1\", \"10.35.0.2\"], \"cves_with_hits\": 2, \"hits_per_cve\": {\"CVE-2021-26855\": 4, \"CVE-2021-41773\": 8}, \"assets_with_hits\": 3, \"top_assets\": {\"AS-73412\": 5, \"AS-159898\": 4, \"AS-91068\": 3}, \"pandas_module\": \"pandas.core.frame\", \"gpu_memory_used_mib\": 10611, \"gpu_memory_total_mib\": 46068}\n"
+ },
+ "fell_back": true,
+ "seconds": 4.172
+}

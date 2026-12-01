@@ -1,0 +1,161 @@
+{
+ "tool": "sp02_probe.py",
+ "task": "SP-02",
+ "scenarios": [
+  "S-SP-1",
+  "S-SP-3"
+ ],
+ "arm": "nemotron",
+ "started_utc": "2026-11-19T01:20:50Z",
+ "seconds": 8.7,
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "node": "brev-qygxlcs5d"
+ },
+ "harness": {
+  "pi": "0.84.0",
+  "nemo_relay": "nemo-relay 0.11.0",
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "chat_host": "integrate.api.nvidia.com",
+  "key_env": "NVIDIA_API_KEY",
+  "key_set": true,
+  "models_json": "~/.pi/agent/models.json",
+  "relay_config": "config-nemotron.toml",
+  "redirect_mode": "match",
+  "thinking": null,
+  "command": [
+   "nemo-relay",
+   "--config",
+   "runs/sp02-nemotron/relay/config.toml",
+   "pi",
+   "--",
+   "--mode",
+   "json",
+   "--no-session",
+   "--provider",
+   "nvidia",
+   "--model",
+   "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "-p",
+   "Read PROBE.md in this directory and do exactly what it says. Work only in this directory."
+  ]
+ },
+ "exit_status": 0,
+ "timed_out": false,
+ "stderr_tail": "",
+ "answer": {
+  "written": true,
+  "correct": true,
+  "checks": {
+   "t0_assets": true,
+   "facts_sha256": true,
+   "python_version": true
+  },
+  "got": {
+   "t0_assets": 7,
+   "facts_sha256": "2498df1c68f7257e9331aa184a0a6bc549eb2956cc951689c675e4a0e240dbd4",
+   "python_version": "3.10.12"
+  },
+  "expected": {
+   "t0_assets": 7,
+   "facts_sha256": "2498df1c68f7257e9331aa184a0a6bc549eb2956cc951689c675e4a0e240dbd4"
+  }
+ },
+ "pi_trace": {
+  "events": 179,
+  "malformed_lines": 0,
+  "tool_calls": [
+   {
+    "tool": "read",
+    "id": "call-cadf18e5-7a10-4857-a3ae-26fe524d72fa",
+    "args_excerpt": "{\"path\": \"runs/sp02-nemotron/PROBE.md\"}",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "read",
+    "id": "call-e17f22cb-84ee-488a-8c18-3131487270eb",
+    "args_excerpt": "{\"path\": \"runs/sp02-nemotron/data/facts.json\"}",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "bash",
+    "id": "call-0d6f6632-dc6c-4711-a236-515a28a7c94d",
+    "args_excerpt": "{\"command\": \"python3 -c \\\"import json, hashlib, platform; data = open('data/facts.json','rb').read(); facts = json.loads(data); t0 = sum(1 for a in facts['assets'] if a['tier'] == 'T0'); digest = hash",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "bash",
+    "id": "call-cd36be31-c694-4cff-aae6-f41ffa712506",
+    "args_excerpt": "{\"command\": \"mkdir -p answers\"}",
+    "is_error": false,
+    "duration_ms": null
+   },
+   {
+    "tool": "write",
+    "id": "call-d052b279-feaf-4d33-9725-343de91e06ad",
+    "args_excerpt": "{\"path\": \"runs/sp02-nemotron/answers/probe.json\", \"content\": \"{\\n  \\\"t0_assets\\\": 7,\\n  \\\"facts_sha256\\\": \\\"2498df1c68f7257e9331aa184a0a6bc549eb2956cc951689c675e4a0e240dbd4\\\",\\n  \\\"py",
+    "is_error": false,
+    "duration_ms": null
+   }
+  ],
+  "tool_call_count": 5,
+  "tool_errors": [],
+  "usage": {
+   "input": 16407,
+   "output": 699,
+   "cost_usd": 0.0
+  },
+  "tokens_in_pi_trace": true,
+  "final_text_excerpt": "done"
+ },
+ "atof": {
+  "present": true,
+  "records": 159,
+  "malformed_lines": 0,
+  "marks": 123,
+  "scopes_started": 18,
+  "scopes_ended": 18,
+  "scopes_paired": 18,
+  "unpaired_starts": [],
+  "unpaired_ends": [],
+  "paired_by_category": {
+   "agent": 1,
+   "custom": 6,
+   "llm": 6,
+   "tool": 5
+  },
+  "llm_model_names": [
+   "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ],
+  "tool_scope_names": [
+   "bash",
+   "read",
+   "write"
+  ],
+  "tokens_in_atof": true,
+  "atof_versions": [
+   "0.1"
+  ]
+ },
+ "checks": {
+  "probe_answer_correct": true,
+  "tool_calls_in_pi_trace": true,
+  "atof_present": true,
+  "atof_scopes_paired": true,
+  "atof_has_agent_llm_tool": true,
+  "tool_scopes_equal_pi_tool_calls": true,
+  "llm_scopes_present_under_redirect": true,
+  "tokens_in_atof": true,
+  "tokens_in_pi_trace": true
+ },
+ "files": {
+  "pi_trace": "evals/cyber-exposure-triage/evidence/spike/sp-02-nemotron-pi.jsonl",
+  "atof": "evals/cyber-exposure-triage/evidence/spike/sp-02-nemotron-atof.jsonl",
+  "probe_dir": "runs/sp02-nemotron"
+ },
+ "pass": true
+}

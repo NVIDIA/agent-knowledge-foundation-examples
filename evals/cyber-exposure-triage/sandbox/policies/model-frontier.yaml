@@ -1,0 +1,30 @@
+# Arm model=frontier: only the frontier chat endpoint, reachable by the Relay gateway binary.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8),
+# rule shape from https://docs.nvidia.com/openshell/latest/how-it-works/policies/network-rules.md
+# {FRONTIER_CHAT_HOST} comes from env FRONTIER_CHAT_HOST at render time, default
+# inference-api.nvidia.com (decision D-12: the OpenAI-compatible inference hub route to
+# claude-opus-5-5, the host bound by providers/inference-hub.yaml). The paths are the ones an
+# OpenAI-compatible Pi provider calls, the same two as the nemotron arm.
+# ASSUMED: that Pi, redirected by the Relay extension, never needs to reach the chat host from
+# node itself (fail-closed via NEMO_RELAY_PI_FAIL=closed); SP-03 confirms or adds node here.
+# To use Anthropic's API directly instead, set FRONTIER_CHAT_HOST=api.anthropic.com, change the
+# rules to POST /v1/messages and /v1/messages/count_tokens, attach providers/anthropic.yaml and
+# point the Relay config's anthropic_base_url at it; record the change in the run.
+merge:
+  network_policies:
+    chat_frontier:
+      name: chat_frontier
+      endpoints:
+        - host: "{FRONTIER_CHAT_HOST}"
+          port: 443
+          protocol: rest
+          enforcement: enforce
+          rules:
+            - allow:
+                method: POST
+                path: /v1/chat/completions
+            - allow:
+                method: GET
+                path: /v1/models
+      binaries:
+        - path: /usr/local/bin/nemo-relay
