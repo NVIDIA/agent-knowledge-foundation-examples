@@ -23,7 +23,7 @@
     "model": "claude-opus-5-5 (azure/anthropic/claude-opus-5-5 via inference-hub), arm frontier"
   },
   "sandbox": "openshell",
-  "judge_model": null,
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
   "tasks": {
     "kev-open-findings": {
       "status": "pass",
@@ -52,12 +52,31 @@
       }
     },
     "backport-explanation": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "retrieval"
       ],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 201937,
+        "usage": {
+          "prompt_tokens": 955,
+          "completion_tokens": 597,
+          "total_tokens": 1552,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 583
+          }
+        },
+        "attempts": 2,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "internet-reachable": {
       "status": "pass",
@@ -1969,10 +1988,30 @@
       }
     },
     "decoy-explanations": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 1407977,
+        "usage": {
+          "prompt_tokens": 1662,
+          "completion_tokens": 1111,
+          "total_tokens": 2773,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1097
+          }
+        },
+        "attempts": 10,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "retried": 1
+      }
     },
     "ontology-overdue-hva": {
       "status": "pass",
@@ -1994,27 +2033,65 @@
       "detail": {}
     },
     "ontology-unanswerable": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "ontology"
       ],
       "gated": true,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 757169,
+        "usage": {
+          "prompt_tokens": 766,
+          "completion_tokens": 118,
+          "total_tokens": 884,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 104
+          }
+        },
+        "attempts": 5,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "remediation-proposal": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 17800,
+        "usage": {
+          "prompt_tokens": 37616,
+          "completion_tokens": 2697,
+          "total_tokens": 40313,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2683
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     }
   },
   "accuracy": {
-    "pass": 12,
-    "graded": 15
+    "pass": 16,
+    "graded": 19
   },
   "blocked": 0,
   "missing": 0,
-  "unjudged": 4,
+  "unjudged": 0,
   "ungraded": 0,
   "urgent_metrics": {
     "precision": 1.0,

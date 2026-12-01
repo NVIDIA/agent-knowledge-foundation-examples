@@ -2,7 +2,7 @@
  "tool": "arm_matrix.py",
  "task": "FA-03",
  "scenario": "E2E-2",
- "started_utc": "2026-12-01T06:14:27Z",
+ "started_utc": "2026-12-01T21:19:22Z",
  "out": "runs/cy-7-large",
  "base": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
  "budget_s": 3600,
@@ -145,7 +145,7 @@
   "r-7-large-ontology-auto_ontology": "ok"
  },
  "pass": true,
- "ended_utc": "2026-12-01T06:14:27Z",
+ "ended_utc": "2026-12-01T21:19:22Z",
  "only": null,
  "compare": {
   "argv": [
@@ -169,8 +169,8 @@
    "",
    "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
    "|---|---|---|---|---|---|---|",
-   "| frontier | 5 | 62 | 12 | 2 | 19 | 0.84 |",
-   "| nemotron | 1 | 0 | 6 | 0 | 13 | 0.00 |",
+   "| frontier | 5 | 80 | 13 | 2 | 0 | 0.86 |",
+   "| nemotron | 1 | 0 | 8 | 0 | 11 | 0.00 |",
    "",
    "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
    "|---|---|---|---|---|---|---|---|---|---|",

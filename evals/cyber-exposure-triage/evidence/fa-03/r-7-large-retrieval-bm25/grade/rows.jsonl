@@ -1,6 +1,6 @@
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "kev-open-findings", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "not-affected", "correct": 1, "status": "pass", "kind": "retrieval", "gated": true, "void": false}
-{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "backport-explanation", "status": "unjudged", "kind": "retrieval", "gated": false, "void": false}
+{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "backport-explanation", "correct": 1, "status": "pass", "kind": "retrieval", "gated": false, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "internet-reachable", "correct": 1, "status": "pass", "kind": "gpu", "gated": true, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "hva-paths", "correct": 1, "status": "pass", "kind": "gpu", "gated": true, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "chokepoint", "correct": 1, "status": "pass", "kind": "gpu", "gated": true, "void": false}
@@ -12,11 +12,11 @@
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "intrusion-timeline", "correct": 1, "status": "pass", "kind": "gpu", "gated": false, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "blast-radius", "correct": 0, "status": "fail", "kind": "gpu", "gated": true, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "urgent-remediation", "correct": 1, "status": "pass", "kind": "all", "gated": true, "void": false}
-{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "decoy-explanations", "status": "unjudged", "kind": "none", "gated": false, "void": false}
+{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "decoy-explanations", "correct": 1, "status": "pass", "kind": "none", "gated": false, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "ontology-overdue-hva", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "ontology-open-kev-by-team", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
-{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "ontology-unanswerable", "status": "unjudged", "kind": "ontology", "gated": true, "void": false}
-{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "remediation-proposal", "status": "unjudged", "kind": "none", "gated": false, "void": false}
+{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "ontology-unanswerable", "correct": 1, "status": "pass", "kind": "ontology", "gated": true, "void": false}
+{"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "unit": "remediation-proposal", "correct": 1, "status": "pass", "kind": "none", "gated": false, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "metric": "wall_clock_s", "value": 1858.76, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "metric": "tool_calls", "value": 74, "void": false}
 {"arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier", "seed": 7, "run": "r-7-large-retrieval-bm25", "metric": "tokens", "value": 9392802, "void": false}

@@ -11,7 +11,7 @@
   "reported_arms": {},
   "backends": null,
   "sandbox": "openshell",
-  "judge_model": null,
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
   "tasks": {
     "kev-open-findings": {
       "status": "pass",
@@ -40,12 +40,31 @@
       }
     },
     "backport-explanation": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "retrieval"
       ],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 37477,
+        "usage": {
+          "prompt_tokens": 1552,
+          "completion_tokens": 634,
+          "total_tokens": 2186,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 620
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "internet-reachable": {
       "status": "pass",
@@ -1599,10 +1618,29 @@
       }
     },
     "decoy-explanations": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 21734,
+        "usage": {
+          "prompt_tokens": 1676,
+          "completion_tokens": 1313,
+          "total_tokens": 2989,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1299
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "ontology-overdue-hva": {
       "status": "pass",
@@ -1624,27 +1662,66 @@
       "detail": {}
     },
     "ontology-unanswerable": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "ontology"
       ],
       "gated": true,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 26156,
+        "usage": {
+          "prompt_tokens": 726,
+          "completion_tokens": 191,
+          "total_tokens": 917,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 177
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "remediation-proposal": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 148918,
+        "usage": {
+          "prompt_tokens": 33604,
+          "completion_tokens": 2773,
+          "total_tokens": 36377,
+          "prompt_tokens_details": {
+            "cached_tokens": 30688
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2759
+          }
+        },
+        "attempts": 2,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "retried": 1
+      }
     }
   },
   "accuracy": {
-    "pass": 13,
-    "graded": 15
+    "pass": 17,
+    "graded": 19
   },
   "blocked": 0,
   "missing": 0,
-  "unjudged": 4,
+  "unjudged": 0,
   "ungraded": 0,
   "urgent_metrics": {
     "precision": 1.0,

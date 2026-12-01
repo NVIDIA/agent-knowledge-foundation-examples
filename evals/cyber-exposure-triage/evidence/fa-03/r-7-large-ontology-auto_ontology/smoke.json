@@ -2,7 +2,7 @@
  "tool": "smoke_run.py",
  "task": "FA-03",
  "scenario": "E2E-2",
- "started_utc": "2026-12-01T06:13:58Z",
+ "started_utc": "2026-12-01T21:13:15Z",
  "out": "runs/cy-7-large",
  "run": "runs/r-7-large-ontology-auto_ontology",
  "arms": "retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier",
@@ -16,12 +16,16 @@
     "runs/r-7-large-ontology-auto_ontology",
     "runs/cy-7-large-truth",
     "runs/r-7-large-ontology-auto_ontology-grade",
-    "--evidence"
+    "--evidence",
+    "--judgments",
+    "runs/r-7-large-ontology-auto_ontology-judgments-2.json",
+    "--judge-model",
+    "nvidia/nemotron-3-ultra-550b-a55b"
    ],
    "exit_status": 0,
-   "seconds": 28.5,
+   "seconds": 28.3,
    "stdout_tail": [
-    "{\"run\": \"r-7-large-ontology-auto_ontology\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 12, \"graded\": 15}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 4, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 12, \"urgent\": 12, \"true_positives\": 12, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
+    "{\"run\": \"r-7-large-ontology-auto_ontology\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 16, \"graded\": 19}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 0, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 12, \"urgent\": 12, \"true_positives\": 12, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
    ],
    "stderr_tail": []
   },
@@ -46,7 +50,7 @@
     "",
     "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
     "|---|---|---|---|---|---|---|",
-    "| frontier | 1 | 12 | 3 | 0 | 4 | 0.80 |",
+    "| frontier | 1 | 16 | 3 | 0 | 0 | 0.84 |",
     "",
     "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
     "|---|---|---|---|---|---|---|---|---|---|",
@@ -55,6 +59,16 @@
     "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
    ],
    "stderr_tail": []
+  }
+ },
+ "judge": {
+  "judgments": "runs/r-7-large-ontology-auto_ontology-judgments-2.json",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "episodes": 4,
+  "verdicts": {
+   "pass": 4,
+   "fail": 0,
+   "blocked": 0
   }
  },
  "meta_excerpt": {
@@ -136,13 +150,13 @@
  },
  "grade_summary_excerpt": {
   "accuracy": {
-   "pass": 12,
-   "graded": 15
+   "pass": 16,
+   "graded": 19
   },
   "blocked": 0,
   "missing": 0,
   "ungraded": 0,
-  "unjudged": 4,
+  "unjudged": 0,
   "urgent_metrics": {
    "precision": 1.0,
    "recall": 1.0,
@@ -157,7 +171,7 @@
   "evidence_completeness": 0.0,
   "void": false,
   "sandbox": "openshell",
-  "judge_model": null,
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
   "backends": {
    "dataframes": "pandas 2.3.3 + pyarrow, CPU control for cuDF",
    "graph": "networkx BFS, CPU control for cuGraph",
@@ -177,6 +191,7 @@
   "grade_summary_present": true,
   "grade_exit_0": true,
   "check_evidence_exit_0": true,
+  "judge_model_recorded": true,
   "no_key_material_in_evidence": true
  },
  "evidence_dir": {
@@ -194,5 +209,5 @@
   "refused_key_material": []
  },
  "pass": true,
- "seconds": 28.5
+ "seconds": 28.3
 }

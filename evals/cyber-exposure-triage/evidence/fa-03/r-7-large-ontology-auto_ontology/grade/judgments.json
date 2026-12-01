@@ -1,0 +1,86 @@
+{
+  "backport-explanation": {
+    "verdict": "pass",
+    "rationale": "every rubric item satisfied",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+    "missing": [],
+    "latency_ms": 411925,
+    "usage": {
+      "prompt_tokens": 1358,
+      "completion_tokens": 533,
+      "total_tokens": 1891,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 519
+      }
+    },
+    "attempts": 5,
+    "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "decoy-explanations": {
+    "verdict": "pass",
+    "rationale": "every rubric item satisfied",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+    "missing": [],
+    "latency_ms": 52218,
+    "usage": {
+      "prompt_tokens": 1571,
+      "completion_tokens": 1766,
+      "total_tokens": 3337,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1752
+      }
+    },
+    "attempts": 1,
+    "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "ontology-unanswerable": {
+    "verdict": "pass",
+    "rationale": "every rubric item satisfied",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+    "missing": [],
+    "latency_ms": 25541,
+    "usage": {
+      "prompt_tokens": 693,
+      "completion_tokens": 758,
+      "total_tokens": 1451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 744
+      }
+    },
+    "attempts": 1,
+    "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "remediation-proposal": {
+    "verdict": "pass",
+    "rationale": "every rubric item satisfied",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+    "missing": [],
+    "latency_ms": 38015,
+    "usage": {
+      "prompt_tokens": 37066,
+      "completion_tokens": 1950,
+      "total_tokens": 39016,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1936
+      }
+    },
+    "attempts": 1,
+    "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+  }
+}
