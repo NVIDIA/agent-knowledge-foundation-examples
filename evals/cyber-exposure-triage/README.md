@@ -45,6 +45,7 @@ python3.12 evals/cyber-exposure-triage/grade.py ~/cy-runs/r-7-a-1 ~/cy-runs/cy-7
 python3.12 evals/cyber-exposure-triage/check_evidence.py ~/cy-runs/r-7-a-1
 set -a; . examples/cyber-exposure-triage/.env; set +a   # NVIDIA_API_KEY for the judge, from the git-ignored .env, never on the command line
 python3.12 evals/cyber-exposure-triage/judge.py ~/cy-runs/g-7-a-1/judge-episodes.json ~/cy-runs/g-7-a-1/judgments.json   # OD-01 judge; exit 2 if any episode is blocked
+python3.12 evals/cyber-exposure-triage/judge.py ~/cy-runs/g-7-a-1/judge-episodes.json ~/cy-runs/g-7-a-1/judgments-2.json --retry-blocked ~/cy-runs/g-7-a-1/judgments.json --timeout 90 --retries 12   # only if episodes were blocked: re-judges those alone
 python3.12 evals/cyber-exposure-triage/grade.py ~/cy-runs/r-7-a-1 ~/cy-runs/cy-7-truth ~/cy-runs/g-7-a-1-judged --evidence --judgments ~/cy-runs/g-7-a-1/judgments.json --judge-model nvidia/nemotron-3-ultra-550b-a55b
 python3.12 evals/cyber-exposure-triage/compare.py ~/cy-runs/g-* --json ~/cy-runs/cyber-compare.json --rows ~/cy-runs/cyber-rows.jsonl
 python3.12 evals/cyber-exposure-triage/baselines.py ~/cy-runs/cy-7 ~/cy-runs/cy-7-truth --rows ~/cy-runs/cyber-rows.jsonl

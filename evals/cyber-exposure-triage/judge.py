@@ -2,7 +2,7 @@
 """Judge the rubric tasks of one graded run: judge-episodes.json in, judgments.json out.
 
   python3.12 evals/cyber-exposure-triage/judge.py EPISODES OUT [--model ID] [--url URL] [--prompt FILE]
-                                                  [--retries N] [--timeout S] [--max-tokens N]
+                                                  [--retries N] [--timeout S] [--max-tokens N] [--retry-blocked PREVIOUS]
 
 EPISODES is the judge-episodes.json that grade.py writes (one episode per rubric task: id, question, rubric, reference,
 as_of, the agent's answer, its cited evidence and the rest of its answer file). Each episode goes to the judge model
@@ -14,7 +14,12 @@ is NVIDIA_API_KEY from the environment, sent as a bearer token and never printed
 OUT is judgments.json in the shape grade.py --judgments reads: {task_id: {"verdict": "pass|fail|blocked", "rationale",
 "judge_model", "raw_excerpt", "missing", "latency_ms", "usage", "attempts"}}. 5xx, 429 and timeouts are retried with
 backoff; any other failure, and a reply whose JSON cannot be parsed into a verdict, becomes verdict "blocked" with the
-raw excerpt, so a judge failure is counted apart from accuracy and is never a silent pass. Fold the verdicts in with
+raw excerpt, so a judge failure is counted apart from accuracy and is never a silent pass. A call that hangs costs the
+whole --timeout while one that gets through answers in well under a minute, so on a struggling endpoint a short timeout
+with more attempts (--timeout 90 --retries 12) does better than a long one. --retry-blocked PREVIOUS judges only the
+episodes that PREVIOUS (an earlier judgments.json for the same EPISODES) left blocked or never judged, and writes OUT as
+PREVIOUS with those records replaced; attempts and latency accumulate and `retried` counts the passes over the episode,
+so the record shows what the verdict cost. A pass or fail in PREVIOUS is never judged again. Fold the verdicts in with
   grade.py RUN GOLD OUT_DIR --judgments judgments.json --judge-model nvidia/nemotron-3-ultra-550b-a55b
 Standard library only (urllib), like the kit's other scripts.
 """
@@ -281,6 +286,23 @@ def write_judgments(path, judgments):
     return path
 
 
+def unsettled(episodes, previous):
+    """The episodes an earlier judgments file left without a pass or fail: blocked, or never judged."""
+    settled = {k for k, j in previous.items() if isinstance(j, dict) and j.get('verdict') in ('pass', 'fail')}
+    return [e for e in episodes if not (isinstance(e, dict) and e.get('id') in settled)]
+
+
+def merge_retry(previous, retried):
+    """PREVIOUS with each re-judged record replaced; attempts and latency accumulate and `retried` counts the extra passes."""
+    merged = dict(previous)
+    for key, record in retried.items():
+        before = previous.get(key) if isinstance(previous.get(key), dict) else {}
+        merged[key] = {**record, 'attempts': (record.get('attempts') or 0) + (before.get('attempts') or 0),
+                       'latency_ms': (record.get('latency_ms') or 0) + (before.get('latency_ms') or 0),
+                       'retried': (before.get('retried') or 0) + 1}
+    return merged
+
+
 def summarize(judgments):
     counts = {v: sum(j.get('verdict') == v for j in judgments.values()) for v in VERDICTS}
     usage = [j.get('usage') or {} for j in judgments.values()]
@@ -301,6 +323,8 @@ def main(argv=None):
     ap.add_argument('--backoff', type=float, default=2.0, help='first retry delay in seconds; doubles each attempt, capped at 60')
     ap.add_argument('--timeout', type=float, default=180.0, help='seconds per request')
     ap.add_argument('--max-tokens', type=int, default=4096, help='completion budget; a reasoning judge needs room to think')
+    ap.add_argument('--retry-blocked', type=Path, metavar='PREVIOUS', help='an earlier judgments.json for EPISODES: judge only what it left blocked '
+                    'or unjudged and write OUT as PREVIOUS with those records replaced')
     a = ap.parse_args(argv)
     if a.model in arms:
         ap.error(f'{a.model} is an arm model under test; the judge must be a different model (OD-01)')
@@ -312,6 +336,15 @@ def main(argv=None):
         ap.error(f'{a.episodes}: {exc}')
     if not isinstance(episodes, list):
         ap.error(f'{a.episodes} is not a list of episodes')
+    previous = None
+    if a.retry_blocked:
+        try:
+            previous = json.loads(a.retry_blocked.read_text())
+        except (OSError, ValueError) as exc:
+            ap.error(f'{a.retry_blocked}: {exc}')
+        if not isinstance(previous, dict):
+            ap.error(f'{a.retry_blocked} is not a judgments file')
+        episodes = unsettled(episodes, previous)
     try:
         system_prompt = a.prompt.read_text()
     except OSError as exc:
@@ -322,8 +355,10 @@ def main(argv=None):
         print(f'refused: {exc}', file=sys.stderr)
         return 1
     log = lambda msg: print(msg, file=sys.stderr)
-    log(f'judging {len(episodes)} episode(s) with {a.model} at {a.url}')
+    log(f'judging {len(episodes)} episode(s) with {a.model} at {a.url}' + (f' ({len(previous)} already in {a.retry_blocked.name})' if previous is not None else ''))
     judgments = judge_episodes(episodes, send, system_prompt, a.model, log=log, retries=a.retries, backoff=a.backoff, max_tokens=a.max_tokens)
+    if previous is not None:
+        judgments = merge_retry(previous, judgments)
     try:
         write_judgments(a.out, judgments)
     except (FileExistsError, ValueError, OSError) as exc:

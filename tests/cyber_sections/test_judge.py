@@ -183,6 +183,56 @@ def test_cli_refuses_an_arm_model_and_a_missing_key(judge, tmp_path, monkeypatch
     assert judge.judge_config()[0] == JUDGE_MODEL, 'the default judge is OD-01, read from the example models.json'
 
 
+def test_retry_blocked_judges_only_what_was_left_blocked_and_accumulates_the_cost(judge, tmp_path, monkeypatch, capsys):
+    """A struggling endpoint leaves blocked verdicts; --retry-blocked re-judges those (and episodes never judged) and
+    leaves every pass or fail alone, so a verdict is never shopped for; attempts and latency add up across passes."""
+    ids = ('backport-explanation', 'decoy-explanations', 'ontology-unanswerable', 'remediation-proposal')
+    episodes = tmp_path / 'judge-episodes.json'
+    episodes.write_text(json.dumps([{**EPISODE, 'id': i} for i in ids]))
+    previous = tmp_path / 'judgments.json'
+    previous.write_text(json.dumps({
+        'backport-explanation': {'verdict': 'pass', 'attempts': 2, 'latency_ms': 200},
+        'decoy-explanations': {'verdict': 'blocked', 'rationale': 'judge call failed after 5 attempt(s): timeout', 'attempts': 5, 'latency_ms': 1000},
+        'ontology-unanswerable': {'verdict': 'fail', 'missing': ['declines'], 'attempts': 1, 'latency_ms': 50}}))
+    sent, fail = [], []
+
+    class FakeTransport:
+        def __init__(self, url, key_env, timeout):
+            pass
+
+        def __call__(self, body):
+            sent.append(json.loads(body['messages'][1]['content'].split('```json\n', 1)[1].split('\n```', 1)[0])['id'])
+            if fail:
+                raise http_error(503)
+            return reply('{"verdict": "pass", "missing": []}')
+    monkeypatch.setattr(judge, 'Transport', FakeTransport)
+    monkeypatch.setattr(judge.time, 'sleep', lambda s: None)
+
+    out = tmp_path / 'judgments-2.json'
+    assert judge.main([str(episodes), str(out), '--retry-blocked', str(previous)]) == 0
+    assert sent == ['decoy-explanations', 'remediation-proposal'], 'a pass or a fail is never judged again'
+    merged = json.loads(out.read_text())
+    assert list(merged) == list(ids)
+    assert merged['backport-explanation'] == {'verdict': 'pass', 'attempts': 2, 'latency_ms': 200}
+    assert merged['ontology-unanswerable']['verdict'] == 'fail' and 'retried' not in merged['ontology-unanswerable']
+    assert merged['decoy-explanations']['verdict'] == 'pass' and merged['decoy-explanations']['attempts'] == 6
+    assert merged['decoy-explanations']['latency_ms'] >= 1000 and merged['decoy-explanations']['retried'] == 1
+    assert merged['remediation-proposal']['verdict'] == 'pass' and merged['remediation-proposal']['attempts'] == 1
+    assert json.loads(capsys.readouterr().out)['pass'] == 3, 'the summary is over the merged file'
+
+    sent.clear(), fail.append(1)
+    again = tmp_path / 'judgments-3.json'
+    assert judge.main([str(episodes), str(again), '--retry-blocked', str(previous), '--retries', '3']) == 2, 'still blocked is still exit 2'
+    still = json.loads(again.read_text())
+    assert still['decoy-explanations']['verdict'] == 'blocked' and still['decoy-explanations']['attempts'] == 8 and still['decoy-explanations']['retried'] == 1
+    assert still['backport-explanation']['verdict'] == 'pass'
+
+    sent.clear(), fail.clear()
+    settled = tmp_path / 'judgments-4.json'
+    assert judge.main([str(episodes), str(settled), '--retry-blocked', str(out)]) == 0 and sent == []
+    assert json.loads(settled.read_text()) == merged, 'nothing left to judge: OUT is PREVIOUS, so the next command can use it either way'
+
+
 # the judgments fold into grade.py
 
 def test_judgments_written_by_judge_fold_into_grade_summary_through_the_cli(judge, grading, tmp_path):
