@@ -90,8 +90,8 @@ One run per arm so far, so these are observations, not rates; [`evals/RESULTS.md
 examples. Token counts below are from the `*-trace-metrics.json` files, which count cached input once.
 
 - **Smoke run** ([`evidence/fa-01/`](evidence/fa-01/), small preset, frontier model, sandboxed): 19 of 19 answers, 13 of 15 deterministic
-  tasks pass, the 4 rubric tasks pass the judge ([`judgments.json`](evidence/fa-01/grade/judgments.json); that run's `summary.json`
-  predates the judge and still lists them unjudged), urgent precision and recall 1.00, audit clean. 22 minutes, 47 model calls, 4.7M tokens.
+  tasks pass, the 4 rubric tasks pass the judge (17/19 in `summary.json` with both counted), urgent precision and recall 1.00, audit
+  clean. 22 minutes, 47 model calls, 4.7M tokens.
   The embed endpoint returned 503s and timeouts inside the sandbox, so the agent read the documents itself.
 - **Arm pilot** ([`evidence/fa-03/`](evidence/fa-03/), large preset, base `retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier`,
   one run per arm, all six on the same kit and skill set, [`matrix.json`](evidence/fa-03/matrix.json) verdict pass):
