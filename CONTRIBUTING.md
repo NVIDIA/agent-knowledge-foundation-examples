@@ -1,9 +1,5 @@
 # Contributing
 
-> **Internal note (remove before this repository is made public):** an Auto Ontology refactor is landing soon that
-> moves its answer flow to ReAct tools. Run the examples' Auto Ontology steps (and the ontology studies) against that
-> version once it lands, and update the `nvidia-ontology-*` skills with `python3 scripts/install_skills.py --refresh`.
-
 Keep examples lightweight: a prompt, small or generated data, the utilities the agent may call, and an eval kit kept
 apart from what the agent sees.
 
