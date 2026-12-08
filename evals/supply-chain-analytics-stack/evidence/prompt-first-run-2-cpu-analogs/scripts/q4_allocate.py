@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4c: propose an allocation for the baseline case from firm orders (primary) with the
 advisory forecasts used only as a tie-break; repeat stage 3 under every forecast method to
 show whether the forecast choice changes the proposal. Also shows (sensitivity only) what a

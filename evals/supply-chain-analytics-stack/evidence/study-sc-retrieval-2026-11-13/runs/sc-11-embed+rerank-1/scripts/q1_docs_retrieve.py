@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: NVIDIA embed (dense recall) + NVIDIA rerank (precision) over data/docs.
 
 A lexical sweep (documents that are not boiler-plate 'Routine ...' notes) is kept as an independent control so we can

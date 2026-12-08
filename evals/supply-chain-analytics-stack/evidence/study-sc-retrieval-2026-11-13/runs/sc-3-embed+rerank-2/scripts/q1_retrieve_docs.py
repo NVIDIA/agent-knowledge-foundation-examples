@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: embed the whole corpus (NVIDIA embed model), retrieve per query by cosine,
 rerank the top candidates (NVIDIA rerank model). Outputs outputs/q1_retrieval.json.
 The embedding matrix is cached in outputs/doc_embeddings.npy (keyed by doc list) so reruns only call rerank.

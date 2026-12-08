@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 evidence retrieval over data/docs: NVIDIA embed (dense recall) -> NVIDIA rerank (precision).
 
 A keyword/title scan is kept as an independent CPU control so recall of the retriever can be checked.

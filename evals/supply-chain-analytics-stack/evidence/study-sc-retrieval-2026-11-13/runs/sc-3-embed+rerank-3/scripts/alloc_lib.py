@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation policies and evaluation shared by q4 and q5.
 
 Inputs at site x item: U usable stock (EA), D firm due units, D1 P1 firm due units, F forecast for week 2026-11-02.

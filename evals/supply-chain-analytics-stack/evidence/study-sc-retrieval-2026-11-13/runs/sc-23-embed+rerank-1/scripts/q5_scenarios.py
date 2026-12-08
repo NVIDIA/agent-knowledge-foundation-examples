@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: supply-downside and expedite scenarios; proposed rule vs current rule (REL plan pro rata) on identical inputs."""
 import json
 import numpy as np

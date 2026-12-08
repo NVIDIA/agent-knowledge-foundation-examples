@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: what might demand be? Site-item weekly forecasts from sales_hist_wk (2024-10-28 .. 2026-10-19, 104 weeks, 300,074 site-items).
 
 Origin = last observed week 2026-10-19 (context cutoff: sales known through week starting 2026-10-19).

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Aggregate uplift runs: one unit per (seed, question), scored by majority over its decided repeats.
 
 python3.12 aggregate.py RESULTS_DIR...   -> per study/arm/model: units correct, bootstrap 95% CI over units,

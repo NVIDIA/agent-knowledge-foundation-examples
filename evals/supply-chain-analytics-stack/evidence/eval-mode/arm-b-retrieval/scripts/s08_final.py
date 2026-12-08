@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6 package + checkpoint answers. Proposals only: nothing is approved, booked or released."""
 import json
 import numpy as np

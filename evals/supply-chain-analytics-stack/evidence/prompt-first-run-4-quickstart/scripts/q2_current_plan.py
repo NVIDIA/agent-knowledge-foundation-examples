@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what today's equal-share plan does at the need-by date (baseline supply 12).
 CPU control: pandas (cuDF analog). Output: outputs/q2_current_plan.json, outputs/q2_current_plan.csv
 """

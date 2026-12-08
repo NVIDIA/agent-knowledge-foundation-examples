@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q2-Q5.
 
 Coverage (scenario definition): single-period stock + allocated receipt available at need-by vs firm

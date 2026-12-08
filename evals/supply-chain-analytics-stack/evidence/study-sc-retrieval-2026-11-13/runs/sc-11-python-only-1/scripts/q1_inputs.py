@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: usable stock, firm due orders, expected supply (ASN + supplier notices), priority contracts, quotes."""
 import re
 import pandas as pd

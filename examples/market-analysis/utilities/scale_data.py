@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Generate a scaled copy of the example's tables for the GPU study: same schema and sessions, more issuers.
 
   python3.12 utilities/scale_data.py OUT_DIR --issuers 5000 [--peers 8] [--seed 7] [--source data]

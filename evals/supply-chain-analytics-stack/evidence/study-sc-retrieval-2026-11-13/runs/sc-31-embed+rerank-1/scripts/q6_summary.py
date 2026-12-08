@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: what to take forward. Validates the proposed allocation file and writes answers/q6.json (PROPOSED_FOR_REVIEW)."""
 import json
 

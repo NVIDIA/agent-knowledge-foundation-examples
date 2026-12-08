@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation helpers shared by Q2-Q5 (pandas/numpy; cudf.pandas-compatible)."""
 import numpy as np
 import pandas as pd

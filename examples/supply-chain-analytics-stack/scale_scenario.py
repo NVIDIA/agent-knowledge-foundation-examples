@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Optional: write a larger scenario with the same schema as scenario.json (e.g. for GPU demos).
 
 python3.12 scale_scenario.py --sites 5000 --periods 104 --hubs 40 > runs/big/scenario.json

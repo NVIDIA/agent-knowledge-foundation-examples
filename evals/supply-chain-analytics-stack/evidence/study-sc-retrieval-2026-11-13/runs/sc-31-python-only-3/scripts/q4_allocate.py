@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: Propose an allocation of what will actually arrive (effective quantities per KCL-2026-118 + R1, ETA <=
 2026-11-01). Tiered waterfall per hub-item, cross-checked by an LP (SciPy HiGHS, CPU control for cuOpt) whose
 arrays are saved for cuOpt."""

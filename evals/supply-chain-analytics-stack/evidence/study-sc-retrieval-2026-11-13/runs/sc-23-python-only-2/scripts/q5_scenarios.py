@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite? Current rule vs proposed LP on identical inputs per scenario.
 Only quotes valid on the as-of date are modeled (q1_quotes.csv)."""
 from alloc_lib import *

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal for review: integrity checks on the allocation file, by-hub-family totals,
 priority-contract status and pending confirmations. Nothing is approved, booked or released."""
 from common import *

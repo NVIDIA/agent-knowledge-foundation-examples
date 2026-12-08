@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """The shared study tools: verdicts from uplift_stats.py, efficiency from traces, benchmark rows, and the study specs."""
 import json
 import random

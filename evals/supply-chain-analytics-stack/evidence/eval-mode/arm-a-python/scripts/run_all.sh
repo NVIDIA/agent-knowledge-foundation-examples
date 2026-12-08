@@ -1,4 +1,7 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 # Runs the analysis in question order (each step consumes the previous outputs).
 set -e
 cd "$(dirname "$0")"; mkdir -p ../logs

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Retrieval uplift on the enterprise dataset's R-* questions.
 
 Same question, same database facts, same answer model; only the documents differ:

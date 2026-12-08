@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Compare graded runs arm by arm for each capability.
 
   python3 evals/provider-billing-integrity/compare.py OUT_DIR [OUT_DIR ...]

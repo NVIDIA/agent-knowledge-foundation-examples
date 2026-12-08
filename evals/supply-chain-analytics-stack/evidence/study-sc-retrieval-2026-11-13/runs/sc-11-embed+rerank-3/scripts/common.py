@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared paths, constants and helpers. Written with the pandas API so it runs unchanged under cudf.pandas."""
 import json
 import os

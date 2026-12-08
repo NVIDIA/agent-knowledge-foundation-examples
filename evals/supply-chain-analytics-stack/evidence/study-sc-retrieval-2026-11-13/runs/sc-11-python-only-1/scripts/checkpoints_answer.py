@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only: answer checkpoint questions from existing outputs (no changes to outputs/ or q-answers)."""
 import json, re
 import pandas as pd

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: gather inputs from the Auto-Ontology catalog (database supply_mvp) and reconcile with scenario.json.
 
 Run (Auto-Ontology native CPU runtime):

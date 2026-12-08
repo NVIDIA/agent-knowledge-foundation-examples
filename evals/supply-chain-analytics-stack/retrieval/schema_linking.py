@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Per-run: schema-linking retrieval on WideWorldImporters, old vs new Nemotron embed and rerank.
 
 Query = benchmark question; relevant = tables referenced by its gold SQL (evaluator-only).

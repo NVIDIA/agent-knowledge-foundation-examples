@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Load the generator's governed definitions into a running Auto Ontology as certified table and column descriptions.
 
   python3 evals/supply-chain-analytics-stack/ontology/load_definitions.py OUT [--database warehouse]

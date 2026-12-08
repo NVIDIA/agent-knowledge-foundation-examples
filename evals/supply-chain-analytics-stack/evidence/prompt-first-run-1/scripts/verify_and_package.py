@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent re-check (recomputes coverage from scenario.json without common.coverage) and writes
 answers/q5.json + answers/q6.json. Proposal only: no approval, booking or release."""
 import json, pathlib, hashlib

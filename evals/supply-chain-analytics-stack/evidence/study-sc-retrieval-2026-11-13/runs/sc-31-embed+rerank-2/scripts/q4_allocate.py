@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of what will actually arrive (base = notice-revised arrivals by 2026-11-01)."""
 import json
 import pandas as pd

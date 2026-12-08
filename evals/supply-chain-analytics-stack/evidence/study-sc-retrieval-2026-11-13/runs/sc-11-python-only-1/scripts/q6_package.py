@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal (q6.json), check allocation file, and size a cross-hub option for structural shortfall (proposal only)."""
 import numpy as np
 import pandas as pd

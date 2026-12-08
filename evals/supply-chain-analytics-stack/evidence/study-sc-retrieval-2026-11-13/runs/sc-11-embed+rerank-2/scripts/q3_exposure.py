@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: firm-due shortfall under today's rule on revised supply, by site / hub / family, with root cause and
 dependence on Kestrel (sup 1). Supplier->hub->site->customer reachability uses networkx (CPU control for cuGraph/nx-cugraph)."""
 import networkx as nx

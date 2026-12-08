@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Optional GPU path: cuDF prep and cuGraph entity links, checked against the CPU tools.
 
   python3 utilities/integrity_gpu.py scan [--as-of 2026-06-30] [--top 10]

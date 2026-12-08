@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 evidence: find the decision-relevant documents in data/docs with NVIDIA embed + rerank,
 then parse the retrieved documents into structured tables (supplier revisions, quotes, priority accounts).
 A lexical title sweep over all 8012 docs is run as an independent recall check (CPU control)."""

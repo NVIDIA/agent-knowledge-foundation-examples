@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Breakdown of Q4 proposal vs current rule by family and notice/non-notice hubs (forecast-week coverage with our
 forecast), plus an output manifest recording the backend behind every file in outputs/."""
 import json

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Compare Auto-Ontology rows with scenario.json (the approved source)."""
 import json
 from common import load, sites_frame, dump, OUT, BACKEND_DF

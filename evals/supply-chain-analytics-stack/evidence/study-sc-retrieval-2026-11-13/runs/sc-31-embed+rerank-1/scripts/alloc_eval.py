@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared allocation rules and coverage evaluation (pandas/numpy only, so cudf.pandas can run it unchanged)."""
 import numpy as np
 import pandas as pd

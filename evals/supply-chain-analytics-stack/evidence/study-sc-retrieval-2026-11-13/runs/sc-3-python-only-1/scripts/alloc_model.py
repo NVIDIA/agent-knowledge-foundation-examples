@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q4, Q5 and Q6.
 
 Decision: units x[s,i] of hub-item supply (h(s), i) sent to site s, for supply arriving by 2026-11-01.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation LP (HiGHS via SciPy, CPU control for cuOpt LP) with optional expedite purchases.
 
 Decision x[s,i] >= 0 units of hub-item (h,i) sent to site s (s served by hub h); e[h,i] >= 0 expedited units.

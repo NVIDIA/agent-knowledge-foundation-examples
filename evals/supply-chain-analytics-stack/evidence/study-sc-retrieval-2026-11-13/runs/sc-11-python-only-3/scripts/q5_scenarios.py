@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite? Proposed LP policy vs current rules on identical assumptions per
 scenario. Only quotes valid on the as-of date are used. LP: SciPy HiGHS (CPU control for cuOpt)."""
 from common import *

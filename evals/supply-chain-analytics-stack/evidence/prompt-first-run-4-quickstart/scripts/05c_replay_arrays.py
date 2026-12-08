@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5c - rebuild each saved final-phase MILP from outputs/milp/*_phase3.json alone, re-solve (HiGHS, CPU)
 and compare to the reported allocation. This is the array hand-off that a cuOpt run would consume; cuOpt
 itself did not run (not installed, no GPU).

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Deterministic coverage evaluator shared by Q2-Q5 (pandas; CPU analog of cuDF).
 
 coverage (approved definition): single-period stock + receipts available by need_by,

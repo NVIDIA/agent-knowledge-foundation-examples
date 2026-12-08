@@ -53,9 +53,7 @@ the plan for what's missing: [evals/PLAN.md](evals/PLAN.md).
 
 ## Run an example
 
-> **Internal note (remove before this repository is made public):** an Auto Ontology refactor is landing soon that
-> moves its answer flow to ReAct tools. Run the examples' Auto Ontology steps (and the ontology studies) against that
-> version once it lands, and update the `nvidia-ontology-*` skills with `python3 scripts/install_skills.py --refresh`.
+> **NOTICE AND DISCLAIMER:** This software automatically retrieves, accesses or interacts with external materials. Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses. You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
 
 Start with the example's README: it has the quickstart, the prompt and the runtimes it can use. Python 3.12 runs
 every example on CPU; an NVIDIA API key adds Kumo and Nemotron, an Auto Ontology deployment adds the ontology, and a
@@ -79,6 +77,8 @@ Each example runs in two modes:
 | `.agents/skills/`, `skills.lock.json`, `scripts/install_skills.py` | Agent skills from the libraries' own repositories (cuDF, cuML, cuOpt, Auto Ontology; Kumo and cuGraph maintained here), where harnesses find them; `install_skills.py RUN/.agents/skills` or `--global` installs them, `--refresh` updates them from each library's main |
 | `evals/studies/`, `evals/shared/` | Study specs written before the runs, and the shared tools: `uplift_stats.py` (verdicts), `trace_metrics.py` (efficiency), `benchmark_rows.py` |
 | `tests/` | Offline tests for all four examples: `pip install -r requirements-dev.txt && python3.12 -m pytest tests` |
+
+See the [dependency license manifest](DEPENDENCIES.md) for package licenses and source references.
 
 ## Provenance
 

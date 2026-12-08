@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short, and why? Exposure by site, hub, family; dependence on Kestrel (sup_id 1).
 Shortfall = firm due units not covered by usable stock + today's plan scaled to what actually arrives (Q2 realizable)."""
 import numpy as np

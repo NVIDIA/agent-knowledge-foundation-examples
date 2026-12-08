@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite? Proposed policy vs current rules on identical assumptions.
 
 Fixed in every case: usable stock (SOP-114), firm due orders and priority set (Q1), model forecast and needs (Q4),

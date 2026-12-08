@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: today's plan = highest-version REL plan (SOP-114). Allocation by site/item, inferred rule, and projected
 firm due-order coverage (a) as planned on original ASN quantities and (b) as it will actually land after the
 binding Kestrel revisions (plan quantities cut pro-rata to what arrives at each hub-item)."""

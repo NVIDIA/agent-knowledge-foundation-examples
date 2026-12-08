@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: what might demand be? Backtested history-based forecast vs the advisory BASE forecast (fcst_weekly).
 
 Grain: site_id x item_id x week. History: sales_hist_wk 2024-10-28 .. 2026-10-19 (104 weeks).

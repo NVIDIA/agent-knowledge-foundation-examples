@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4: declared-peer return-correlation network 2026-06-01..2026-08-31; PageRank (0.85) weighted by |corr|."""
 import json, os
 import pandas as pd

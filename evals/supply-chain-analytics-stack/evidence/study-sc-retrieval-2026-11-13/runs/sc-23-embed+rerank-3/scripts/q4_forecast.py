@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast site-item demand for week 2026-11-02 from sales history, with a held-out backtest.
 
 Context cutoff: last observed week 2026-10-19 (week of 2026-10-26 is in progress, not in history), so the

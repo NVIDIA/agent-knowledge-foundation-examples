@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """The two Auto-Ontology evaluators bound each in-process agent call. Their imports only resolve inside an Auto-Ontology
 environment and they run at import, so the helper is lifted out of each file's source and exercised on its own."""
 import ast

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Time a fixed supply-chain analysis on one engine, over generate_data.py output, so CPU and GPU can be compared.
 
   python3.12 evals/supply-chain-analytics-stack/gpu/benchmark.py OUT RESULT.json --engine cpu|gpu [--repeats 5] [--rows FILE]

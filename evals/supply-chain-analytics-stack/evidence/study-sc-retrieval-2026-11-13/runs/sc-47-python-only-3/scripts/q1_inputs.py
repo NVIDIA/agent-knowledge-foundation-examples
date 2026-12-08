@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Build clean, keyed input tables and a document register.
 
 Definitions follow SOP-114 (DOC-06788): usable = status 10 only; CS -> EA via dim_item.case_qty; WH- codes via

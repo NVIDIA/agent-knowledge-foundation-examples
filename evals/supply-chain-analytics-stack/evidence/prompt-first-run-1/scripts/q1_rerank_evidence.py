@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: hosted NeMo Retriever rerank (CPU client -> NVIDIA hosted endpoint) over scenario text passages.
 Run with the auto-ontology venv. Scores rank passage relevance only; they do not establish truth/authority."""
 import json, os, sys, time, hashlib, importlib.metadata

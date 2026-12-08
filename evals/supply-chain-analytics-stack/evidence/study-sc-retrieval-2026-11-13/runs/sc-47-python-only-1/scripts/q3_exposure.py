@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's plan, and why; exposure by site, hub, family; dependence on Kestrel.
 
 Graph step: supplier -> hub -> site flow network (networkx, CPU control for cuGraph) to measure each site's

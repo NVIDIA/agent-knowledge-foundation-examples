@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: gather stock, firm due orders, supply cases and supplier notes into keyed, validated tables.
 
 CPU control: pandas stands in for cuDF (same column/ groupby / merge operations; no cudf-only APIs).

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loaders. pandas is the CPU control for cuDF; code avoids pandas-only APIs so it runs under cudf.pandas."""
 import json, re, sqlite3
 from pathlib import Path

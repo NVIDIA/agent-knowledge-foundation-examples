@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's plan (realized on actual arrivals), and why.
 
 Exposure = firm due units (R/STD, req_dt <= 2026-11-02) not covered by usable stock + realized plan allocation.

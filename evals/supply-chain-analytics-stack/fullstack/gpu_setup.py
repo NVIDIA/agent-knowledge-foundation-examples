@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Install RAPIDS and cuOpt into a venv on a Linux GPU machine and prove that each one runs on the GPU.
 
   python3 evals/supply-chain-analytics-stack/fullstack/gpu_setup.py [--venv ~/rapids] [--rapids 26.10] [--cuda 12|13] [--json]

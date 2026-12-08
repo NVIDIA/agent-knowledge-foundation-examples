@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Deterministic verifier for supply-decision task rows (memory-transfer questions x context options).
 
 Reward 1 when the answer's final JSON release equals the evaluator-only expected release.

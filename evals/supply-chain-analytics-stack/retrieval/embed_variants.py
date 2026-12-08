@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Per-run: is the new embed model's poor schema-linking score a usage issue? Try request variants."""
 import json, math, os, re, sys
 sys.argv = ['x', '/dev/null']

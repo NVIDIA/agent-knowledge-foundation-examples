@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Generate the synthetic provider-billing dataset in data/ (deterministic, seed 7). Standard library only.
 
   python3 utilities/generate_data.py

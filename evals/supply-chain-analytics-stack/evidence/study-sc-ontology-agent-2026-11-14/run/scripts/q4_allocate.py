@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of what will actually arrive by 2026-11-01 (ASN revised by KCL-2026-118 + R1).
 Waterfall in alloc_lib.propose (fair share within tier). The tier totals are certified against a weighted LP
 solved with SciPy HiGHS (CPU control for cuOpt); LP arrays are saved for cuOpt in outputs/q4_lp_arrays.npz."""

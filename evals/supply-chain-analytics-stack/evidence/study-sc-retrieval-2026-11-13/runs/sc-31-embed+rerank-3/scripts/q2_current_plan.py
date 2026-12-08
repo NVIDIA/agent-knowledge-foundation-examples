@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: current allocation plan (highest-version REL per SOP-114) and projected firm-due coverage,
 on paper (plan qty) and realized (plan scaled pro rata to quantities that will actually arrive)."""
 import pandas as pd

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers. Every output written via these helpers records the backend that
 actually ran and wall-clock seconds. GPU libraries (cuDF/cuGraph/cuML/cuOpt) are NOT
 installed in this environment; pandas/networkx/scikit-learn/SciPy-HiGHS run as CPU

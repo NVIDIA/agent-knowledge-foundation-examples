@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: find the documents that matter in the 8,012-document corpus.
 
 Method: dense retrieval with NVIDIA Nemotron embed (hosted) over every document (title + first 1,500 chars),

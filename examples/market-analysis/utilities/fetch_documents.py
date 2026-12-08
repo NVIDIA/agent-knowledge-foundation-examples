@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Rebuild data/documents/ from public US-government sources (public domain). Standard library only.
 
   - eCFR Title 17, as of 2026-08-17: 17 CFR 229.106 (Regulation S-K Item 106) and 17 CFR 240.13a-11

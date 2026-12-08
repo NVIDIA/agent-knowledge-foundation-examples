@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Retrieve decision-relevant documents from data/docs with NVIDIA embed + rerank.
 
 Pipeline: chunk every document (title+header kept with each chunk), embed passages with the

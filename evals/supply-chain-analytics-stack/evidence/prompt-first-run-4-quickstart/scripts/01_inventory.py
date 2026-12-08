@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 - inventory of approved inputs (scenario.json) with validation.
 Backend: pandas 2.x on CPU (CPU analog of cuDF; same column ops would run under cudf.pandas).
 Also ranks scenario passages against Q1 sub-questions with the hosted NVIDIA rerank model (retrieval aid only).

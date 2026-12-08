@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast site x item demand for the need-by week (wk_start 2026-11-02) from sales_hist_wk.
 Origin: last complete history week 2026-10-19 (as-of 2026-10-26) -> horizon 2 weeks.
 Temporal backtest on held-out weeks with the same horizon; baselines: last week, 4-week mean, seasonal naive.

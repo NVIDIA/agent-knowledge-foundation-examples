@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Create a run directory for the agent: what it may see, with the switches that turn runtimes off.
 
   python3.12 utilities/prepare_run.py ~/sc-runs/demo                            # the simple scenario

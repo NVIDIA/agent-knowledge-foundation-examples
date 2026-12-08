@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build Gym task rows: memory-transfer decisions and the six analysis questions, one row per question x option.
 
 The questions are the evals; options change only what context the agent gets. Expected answers and

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Build the governed input tables (stock, firm due orders, expected supply)
 and the document register. Rules from SOP-114 (DOC-07120); supplier quantities from KCL-2026-118 (DOC-05691)
 as corrected by KCL-2026-118-R1 (DOC-01483)."""

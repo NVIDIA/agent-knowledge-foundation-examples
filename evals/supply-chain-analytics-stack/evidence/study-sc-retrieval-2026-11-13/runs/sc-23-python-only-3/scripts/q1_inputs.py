@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Usable stock, firm due orders, expected supply, supplier updates.
 Rules come from SOP-114 (DOC-03166). Supplier quantities from formal notice KCL-2026-118 (DOC-04067) and its
 correction KCL-2026-118-R1 (DOC-05188). Contract priority from Commercial Contracts amendments."""

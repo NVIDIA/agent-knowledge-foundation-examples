@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: gather stock, firm due orders, supply cases and supplier notes; validate; rank notes by relevance (NVIDIA rerank)."""
 import json, os, urllib.request
 import pandas as pd

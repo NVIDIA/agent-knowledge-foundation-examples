@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Builds the cleaned planning inputs (stock, firm due orders, expected supply,
 supplier revisions, priority customers, expedite quotes) and a document register with authority ranking."""
 import re

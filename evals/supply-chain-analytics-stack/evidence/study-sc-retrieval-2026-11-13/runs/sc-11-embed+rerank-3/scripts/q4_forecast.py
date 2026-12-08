@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for week 2026-11-02 (horizon 2 weeks from the last observed week 2026-10-19).
 Held-out backtest (temporal): train targets weeks idx 62..93, test idx 96..103, origin = target-2 (no leakage:
 features use only weeks <= origin, plus same-week-last-year values that precede the origin).

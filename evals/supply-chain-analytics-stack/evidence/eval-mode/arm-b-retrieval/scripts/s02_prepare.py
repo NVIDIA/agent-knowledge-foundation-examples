@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 inputs: usable stock, firm due orders, expected supply (ASN + supplier notices), priority accounts.
 Definitions follow SOP-114 (DOC-00708). Supplier quantities follow KCL-2026-118 (DOC-00847) and its
 correction R1 (DOC-00505), which supersede ASN rows (SOP-114: 'ASN are not updated for supplier revisions')."""

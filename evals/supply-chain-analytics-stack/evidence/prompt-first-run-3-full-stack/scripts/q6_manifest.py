@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: assemble the review package: artifact hashes, backend receipts, and the proposal (answers/q6.json).
 
 Reads only existing outputs; makes no approvals, bookings or releases. Run: python3.12 scripts/q6_manifest.py

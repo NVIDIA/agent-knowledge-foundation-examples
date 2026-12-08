@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: current plan (highest-version REL per SOP-114) and its projected firm-due coverage, on paper and on revised supply."""
 import pandas as pd
 from common import q, OUT, save_json, backend

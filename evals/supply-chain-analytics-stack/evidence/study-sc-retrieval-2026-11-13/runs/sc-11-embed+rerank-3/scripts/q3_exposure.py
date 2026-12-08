@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short of firm due orders (current rule on governing arrivals), why, and how dependent
 they are on the disrupted supplier (Kestrel Components Ltd, sup_id 1).
 Graph: supplier -> hub -> site flow network (networkx, CPU control for cuGraph); edge weights = governing in-window

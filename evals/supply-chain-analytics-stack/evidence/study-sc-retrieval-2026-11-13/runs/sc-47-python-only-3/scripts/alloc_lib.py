@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation library shared by q4/q5: inputs, current equal-split rule, proposed priority waterfall, LP certificate
 (SciPy HiGHS = CPU control for cuOpt), and coverage evaluation. All joins are by (hub_id, item_id) / (site_id, item_id)."""
 import numpy as np

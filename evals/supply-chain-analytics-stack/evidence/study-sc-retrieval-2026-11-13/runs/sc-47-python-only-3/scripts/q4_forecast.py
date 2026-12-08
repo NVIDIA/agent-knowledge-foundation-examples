@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast week-of-2026-11-02 demand per carried site-item from sales history (sales_hist_wk), with a
 leakage-safe temporal backtest against simple baselines. sklearn HistGradientBoosting = CPU control for cuML.
 

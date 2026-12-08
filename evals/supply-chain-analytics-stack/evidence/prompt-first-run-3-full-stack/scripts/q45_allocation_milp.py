@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4/Q5: candidate allocation by lexicographic MILP (SciPy HiGHS = cuOpt analog), every case, vs matched current rule.
 
 Decision: integer units x_i of pooled arriving supply to site i (north, south, west); all arriving supply allocated.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short of firm due orders, why, and dependence on the disrupted supplier (Kestrel, sup_id 1).
 
 Shortfall at site x item under the current rule on revised supply (q2): firm_due - min(firm_due, usable + alloc).

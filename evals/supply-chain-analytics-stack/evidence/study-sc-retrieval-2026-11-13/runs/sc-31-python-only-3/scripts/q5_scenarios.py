@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: What if it gets worse, or we pay to expedite? Proposed rule vs current rule (released plan pro-rata) on
 identical supply/needs per scenario. Only quotes valid on 2026-10-26 are used. Expedite placement is an LP
 (SciPy HiGHS, CPU control for cuOpt); arrays saved for cuOpt."""

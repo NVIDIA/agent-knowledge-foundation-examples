@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast site x item demand for the need-by week (wk_start 2026-11-02) from 52 weeks of sales history.
 Origin: as-of 2026-10-26, last observed week 2026-10-19 (idx 51); target 2026-11-02 is horizon h=2.
 Rolling-origin temporal backtest (frozen split: model fit on targets <= 2026-07-13, evaluated on targets 2026-07-20..2026-10-19).

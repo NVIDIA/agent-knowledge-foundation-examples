@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of the units that will actually arrive by 2026-11-02 (governing quantities, ETA <= 2026-11-01).
 LP (HiGHS, CPU control for cuOpt) -> integer allocation; compared with the current equal-split rule on identical inputs.
 Outputs: outputs/q4_allocation_proposed.csv (site_id,item_id,units), outputs/q4_allocation_detail.parquet,

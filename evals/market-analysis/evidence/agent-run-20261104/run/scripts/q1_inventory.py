@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: describe and reconcile the approved tables; 20-session median return by sector as of 2026-08-31."""
 import json, os
 import pandas as pd
