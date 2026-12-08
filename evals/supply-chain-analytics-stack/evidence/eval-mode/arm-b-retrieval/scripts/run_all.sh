@@ -1,4 +1,7 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 # Re-run the full pipeline (CPU controls; see outputs/runtime_receipt.json)
 set -e
 cd "$(dirname "$0")"
