@@ -7,6 +7,11 @@ metadata:
   client: kumo-relational-client 1.0.2
 ---
 
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Kumo relational prediction
 
 Kumo predicts a target for each entity from linked tables, with no feature engineering: you describe the tables,

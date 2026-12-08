@@ -1,5 +1,5 @@
 {
- "note": "Written by scripts/install_skills.py --refresh. Library skills are byte-for-byte copies of each repository's skills/<name> at the commit shown.",
+ "note": "Written by scripts/install_skills.py --refresh. Library skills come from each repository's skills/<name> at the commit shown. This checkout includes local SPDX header-only adjustments.",
  "skills": [
   {
    "name": "accelerated-computing-cudf",
