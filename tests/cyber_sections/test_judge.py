@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, judge slice (EV-04, OD-01): judge.py on fake episodes and fake model replies, and its judgments
 folded into grade.py's summary. No network: the transport is replaced by a function."""
 import importlib.util
