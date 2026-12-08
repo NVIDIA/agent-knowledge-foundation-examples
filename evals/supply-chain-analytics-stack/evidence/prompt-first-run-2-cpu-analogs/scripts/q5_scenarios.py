@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: re-run baseline, shortfall (supply 8) and expedite (supply 16, USD 40 hypothetical)
 cases. For each case: a matched equal-share reference ("current rules", recomputed for that
 case's supply) vs the candidate policy from Q4, evaluated on identical stock/order assumptions.

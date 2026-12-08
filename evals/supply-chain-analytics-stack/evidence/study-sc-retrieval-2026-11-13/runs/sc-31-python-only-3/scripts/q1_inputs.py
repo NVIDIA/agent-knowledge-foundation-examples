@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: What do we have to work with? Build the clean input tables per SOP-114 and the supplier notices."""
 import re
 from pathlib import Path

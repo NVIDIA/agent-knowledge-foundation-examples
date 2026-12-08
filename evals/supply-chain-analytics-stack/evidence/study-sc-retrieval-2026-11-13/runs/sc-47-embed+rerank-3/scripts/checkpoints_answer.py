@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only: answer checkpoints.json from existing outputs (q1 supply/stock/firm, REL plan, q1 quotes/contracts)."""
 import json, re
 from common import *

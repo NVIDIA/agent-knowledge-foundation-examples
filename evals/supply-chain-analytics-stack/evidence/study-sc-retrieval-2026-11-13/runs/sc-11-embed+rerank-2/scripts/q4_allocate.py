@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of revised arriving supply (base case) and comparison with today's rule."""
 import json
 import numpy as np

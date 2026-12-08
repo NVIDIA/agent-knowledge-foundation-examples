@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Turn the market-analysis and provider-billing GPU benchmark outputs into rows for uplift_stats.py.
 
   python3 evals/shared/benchmark_rows.py market CPU.json GPU.json --seed 7 >> rows.jsonl

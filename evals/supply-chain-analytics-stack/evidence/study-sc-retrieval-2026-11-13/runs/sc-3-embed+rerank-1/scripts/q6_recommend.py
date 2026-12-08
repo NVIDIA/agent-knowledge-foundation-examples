@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal for review (no approvals/bookings/releases). Base file = confirmed arrivals only;
 alternate file = if valid frame+drive expedite quotes are approved."""
 import json, pandas as pd

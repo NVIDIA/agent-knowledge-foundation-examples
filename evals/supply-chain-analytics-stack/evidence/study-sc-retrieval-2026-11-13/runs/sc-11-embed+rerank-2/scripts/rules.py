@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Current allocation rule (inferred from REL plan v3): per hub-item, equal split of the hub ASN quantity across the
 plan's sites, remainder by largest-remainder (+1 to the first sites). Reapplied to revised supply here."""
 import numpy as np

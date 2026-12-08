@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers: read-only source access, backend labels, constants."""
 import json, os, sqlite3, sys
 from pathlib import Path

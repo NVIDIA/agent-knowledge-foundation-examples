@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: assemble the review package -- proposed case/allocation, pending confirmations, and a
 manifest (sha256) of every script, output and backend receipt. Writes answers/q6.json and
 outputs/q6_manifest.json. Nothing here approves, books or releases anything."""

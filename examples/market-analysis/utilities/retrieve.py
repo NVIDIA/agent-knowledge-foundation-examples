@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Retrieve citation-ready passages for Question 6, by Nemotron embed + rerank or by BM25.
 
   python3 utilities/retrieve.py --query "..." --output receipts/q6-retrieval.json [--method nemotron|bm25]

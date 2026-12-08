@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Candidate allocation: lexicographic MILP solved with SciPy HiGHS (CPU analog of cuOpt).
 
 Policy (PROPOSED for review -- not an approved business rule; scenario supplies no

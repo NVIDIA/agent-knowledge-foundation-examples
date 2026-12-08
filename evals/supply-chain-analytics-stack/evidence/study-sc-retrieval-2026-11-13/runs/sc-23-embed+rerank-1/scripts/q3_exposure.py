@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: shortfall by site / hub / family under the current plan executed on revised arrivals, root cause, and
 dependence on the disrupted supplier (Kestrel, sup_id 1) via a supplier->hub->site sourcing graph (networkx = CPU control for cuGraph)."""
 import json

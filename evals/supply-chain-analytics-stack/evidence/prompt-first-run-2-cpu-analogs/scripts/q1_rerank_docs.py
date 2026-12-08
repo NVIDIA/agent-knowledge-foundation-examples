@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 (supporting): rank the two supplier notes by relevance to the decision questions
 using hosted NeMo Retriever rerank (CPU client calling a hosted NVIDIA endpoint).
 

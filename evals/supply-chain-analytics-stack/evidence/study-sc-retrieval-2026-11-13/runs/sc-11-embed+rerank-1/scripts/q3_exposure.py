@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's plan on revised arrivals, and why; exposure by site/hub/family and
 dependence on the disrupted supplier (Kestrel). Supply network built as a directed graph supplier -> hub -> site
 (networkx, CPU control for cuGraph); dependence = share of a site's net firm need (due - usable stock) on items

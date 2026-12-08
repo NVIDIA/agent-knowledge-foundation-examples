@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply and expedite scenarios; proposed LP vs current rule on identical inputs.
 
 Fixed in every case: usable stock (SOP-114), firm due lines, contract P1 customers, model forecast for week of

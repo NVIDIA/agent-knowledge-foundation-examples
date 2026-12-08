@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what today's plan does. Current plan = highest version with status REL (SOP-114). Coverage of firm due orders
 by usable stock + planned allocation, (a) as written (assumes original ASN quantities arrive) and (b) as it would
 execute on revised arrivals (each hub-item's planned split scaled pro-rata to the revised quantity, floored)."""

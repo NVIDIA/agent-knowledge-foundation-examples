@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Builds the cleaned, cited input tables used by every later question.
 
 Rules applied come from SOP-114 (DOC-00762, Planning Excellence, the data-definition authority):

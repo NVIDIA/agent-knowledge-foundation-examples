@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q4 (proposal) and Q5 (scenarios).
 
 Decision: integer units x[s,i] of each arriving hub-item sent to each site of that hub (no cross-hub moves).

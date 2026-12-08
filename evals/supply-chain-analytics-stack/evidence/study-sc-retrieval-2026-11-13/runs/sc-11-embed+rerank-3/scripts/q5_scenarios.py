@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: downside and expedite scenarios, each run under the current equal-split rule and the proposed LP on identical inputs.
 Catalog (declared before running):
   B0  base: governing quantities (DOC-07593 notice + DOC-07361 correction), ETA <= 2026-11-01

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build the large document set: every section of 17 CFR Part 229 (Regulation S-K) and Part 240 (Exchange Act rules).
 
   python3 utilities/build_corpus.py data/corpus

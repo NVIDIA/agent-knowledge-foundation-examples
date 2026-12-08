@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: what to take forward. Final proposal = base MILP allocation of formally revised arrivals (no expedite);
 expedite shown as an approval-gated add-on. Priority-one coverage at order-line level."""
 from common import *

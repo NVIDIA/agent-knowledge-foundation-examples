@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of the units that will actually arrive (revised receipts by 2026-11-01).
 
 Inputs: q1 (stock, firm lines, revised supply, priority customers), q4a forecast (advisory, wk 2026-11-02).

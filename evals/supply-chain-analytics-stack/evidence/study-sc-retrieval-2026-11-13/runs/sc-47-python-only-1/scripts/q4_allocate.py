@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of the units that will actually arrive by 2026-11-01 (formal-notice quantities).
 
 Requirement per site-item = firm due (priority-one contract customers separated) + model forecast for the week of

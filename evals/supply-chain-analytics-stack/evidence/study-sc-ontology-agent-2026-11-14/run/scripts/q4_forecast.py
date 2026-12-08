@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the week of 2026-11-02 (the week the arriving units serve), backtested on history.
 History (sales_hist_wk, 104 weeks to 2026-10-19) shows a 13-week sawtooth: every quarter the level drops ~13-15%
 (2025-01-27, 04-28, 07-28, 10-27, 2026-01-26, 04-27, 07-27) and then grows; the next reset is due 2026-10-26, so

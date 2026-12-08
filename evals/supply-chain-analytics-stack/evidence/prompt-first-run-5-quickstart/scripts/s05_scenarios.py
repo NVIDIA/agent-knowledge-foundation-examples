@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: re-run all cases with identical stock/order book/forecast; compare candidate rule vs matched equal-share reference."""
 import json
 from common import load, sites_frame, dump, OUT, BACKEND_DF, ROOT

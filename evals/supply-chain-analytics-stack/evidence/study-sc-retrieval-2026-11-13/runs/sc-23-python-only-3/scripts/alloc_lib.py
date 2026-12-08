@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation policies shared by Q4 (proposal) and Q5 (scenarios).
 proposed: tiered waterfall per hub x item of units that actually arrive:
   T1 contract-priority firm due net need -> T2 other firm due net need -> T3 forecast need for week 2026-11-02 (advisory)

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Ontology uplift on the qualified questions: the same model and data access, different knowledge.
 
   python3 evals/market-analysis/uplift/ontology_uplift.py DB.sqlite OUT_DIR --arms ARM,... [--repeats 3] [--token-file F]

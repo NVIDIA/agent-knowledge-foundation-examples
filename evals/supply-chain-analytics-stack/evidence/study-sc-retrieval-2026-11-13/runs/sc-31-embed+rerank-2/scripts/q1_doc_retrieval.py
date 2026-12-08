@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: NVIDIA embed (dense recall) + NVIDIA rerank (precision) over data/docs.
 
 Hosted models (models.json): nemotron-3.5-embed-1b-nvfp4 (/embeddings), nemotron-3.5-rerank-8b-bf16 (/rerank).

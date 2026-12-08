@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the need-by week (wk 2026-11-02) from sales history, with a held-out backtest against simple
 baselines. sklearn HistGradientBoosting/Ridge = CPU control for cuML. The BASE table forecast is advisory and kept separate."""
 import json

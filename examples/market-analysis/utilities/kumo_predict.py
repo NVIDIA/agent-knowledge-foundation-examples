@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Rank the 12 most liquid issuers by the probability of a positive five-session return, with NVIDIA Kumo (Question 5).
 
   python3 utilities/kumo_predict.py --output receipts/q5-kumo.json

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3 - which sites fall short, when, why; supplier dependency.
 Graph backend: networkx (CPU analog of cuGraph; cuGraph not installed, no GPU). Directed graph
 vendor -> hub -> site from scenario.json edges; complete vertex universe supplied; no weights.

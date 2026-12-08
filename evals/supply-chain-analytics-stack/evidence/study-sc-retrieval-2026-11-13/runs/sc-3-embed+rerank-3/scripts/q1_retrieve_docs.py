@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 evidence retrieval over data/docs with NVIDIA embed (dense recall) + NVIDIA rerank (precision).
 
 Dense stage: nemotron embed over every document (first 1500 chars), cosine top-K per query.

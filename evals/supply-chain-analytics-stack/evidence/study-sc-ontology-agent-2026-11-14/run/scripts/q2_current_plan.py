@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what today's plan does. Current plan = highest version with status REL (SOP-114) -> alloc_plan.plan_id 2 (v3).
 Projected firm-due coverage = min(firm_due, usable stock + allocation) per site-item, (a) as written on the
 stale ASN quantities and (b) with the same rule applied to what will actually arrive (Kestrel notice + R1)."""

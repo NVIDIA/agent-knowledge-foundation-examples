@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Names and shapes of the arrays in a NumPy .npz file, with the standard library only: no numpy, nothing unpickled.
 
 A .npz is a zip of .npy members; each .npy starts with a magic string, a version and a header dict that holds the

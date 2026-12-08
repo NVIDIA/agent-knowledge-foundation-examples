@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast week-of-2026-11-02 demand per site x item where history supports it.
 Global gradient-boosted model (scikit-learn HistGradientBoosting, CPU control for cuML) on lag features,
 horizon 2 weeks (last complete history week 2026-10-19 -> target week 2026-11-02). Backtested on held-out target weeks

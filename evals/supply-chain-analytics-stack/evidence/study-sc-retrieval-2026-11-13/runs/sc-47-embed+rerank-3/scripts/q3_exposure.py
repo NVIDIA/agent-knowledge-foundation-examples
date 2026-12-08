@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's plan (executable on revised supply), why, and Kestrel dependence.
 
 Short = firm due units not covered by usable stock + executable current-plan allocation (q2).

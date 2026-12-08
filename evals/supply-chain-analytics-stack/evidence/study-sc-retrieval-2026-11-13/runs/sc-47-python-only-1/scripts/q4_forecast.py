@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast site-item demand for the week of 2026-11-02 from sales history; backtest vs simple baselines.
 
 History (sales_hist_wk, last week 2026-10-19) shows a 13-week sawtooth: demand climbs ~1.5%/week then drops ~15%

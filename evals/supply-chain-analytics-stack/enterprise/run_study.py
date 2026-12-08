@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Run a supply-chain study spec with Pi: data per seed, two-turn agent runs per arm and repeat, then the verdicts.
 
   python3.12 evals/supply-chain-analytics-stack/enterprise/run_study.py evals/studies/supply-chain-retrieval.json WORK \

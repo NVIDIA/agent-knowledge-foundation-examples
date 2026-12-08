@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 # W: an ontology-sql-eval checkout with .env and .venv; R: where results go.
 W=${OSE:?set OSE to an ontology-sql-eval checkout}; R=${RESULTS_DIR:-$PWD/retrieval-eval}; HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p $R; cd $W

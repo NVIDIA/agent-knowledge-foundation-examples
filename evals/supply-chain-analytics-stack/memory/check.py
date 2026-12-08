@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluator-only: score each arm's first written proposals against a truth file.
 
 Usage: check.py [--truth=truth.json] RUN_DIR... (prints per-run scores plus an

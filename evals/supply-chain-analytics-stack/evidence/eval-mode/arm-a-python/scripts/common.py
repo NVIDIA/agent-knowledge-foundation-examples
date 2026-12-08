@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loaders and definitions (SOP-114, DOC-00708) for the supply-chain decision analysis.
 
 CPU control: pandas / numpy / networkx / scikit-learn / SciPy-HiGHS stand in for

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: per-issuer z-scores vs a 2026-01-02..2026-06-30 baseline on return, intraday range and log volume; score 2026-07-01..2026-08-31."""
 import json, os
 import numpy as np

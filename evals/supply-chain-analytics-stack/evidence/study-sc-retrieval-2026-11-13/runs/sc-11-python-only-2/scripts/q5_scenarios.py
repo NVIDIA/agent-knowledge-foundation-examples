@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: stress (worse supply) and expedite scenarios; proposed LP vs current rule on identical supply assumptions.
 Only quotes valid on the as-of date are used (DOC-03113 frames, DOC-04612 drives); DOC-01695 sensors expired 2026-10-25."""
 import pandas as pd

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: What might demand be? Weekly site-item forecast for the need-by week (wk 2026-11-02) from sales_hist_wk,
 with a time-ordered backtest against naive baselines. scikit-learn Ridge is the CPU control for cuML Ridge.
 The warehouse BASE forecast (fcst_weekly) is advisory and cannot be backtested (future weeks only); it is compared."""

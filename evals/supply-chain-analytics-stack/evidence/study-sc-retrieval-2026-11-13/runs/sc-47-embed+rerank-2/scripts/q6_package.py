@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal (answers/q6.json), verify the allocation file, and write a backend manifest for every output."""
 import hashlib, json
 import pandas as pd

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Optional semantic-layer cross-check: ask Auto-Ontology (catalog supply_mvp) for the Q1 facts,
 then compare its rows against scenario.json. Run from $AUTO_ONTOLOGY_DIR per RUNTIMES.md.
 Output: outputs/auto_ontology_receipt.json (SQL, answer text, comparison). Answers are proposals.

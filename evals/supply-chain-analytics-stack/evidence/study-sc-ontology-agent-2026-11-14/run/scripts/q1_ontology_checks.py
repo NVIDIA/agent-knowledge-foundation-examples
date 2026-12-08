@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 cross-check: ask Auto Ontology (database `warehouse`) the headline Q1 facts and compare with the pandas
 results in outputs/q1_summary.json. Receipts (question, SQL, rows, answer) go to outputs/q1_ontology_receipts.json.
 Credentials come from the environment and are never written."""

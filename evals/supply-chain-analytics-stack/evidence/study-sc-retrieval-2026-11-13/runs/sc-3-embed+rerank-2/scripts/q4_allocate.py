@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of what will actually arrive (Kestrel FRAME/SENSOR, binding revised quantities, ETA <= 2026-11-01).
 LP via scipy/HiGHS (CPU control for cuOpt); LP arrays saved in outputs/ for a cuOpt replay."""
 import json

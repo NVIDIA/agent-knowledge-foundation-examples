@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Create a run directory for one run of the six questions, with the switches that turn demo mode into eval mode.
 
   python3.12 examples/market-analysis/utilities/prepare_run.py RUN_DIR [--scale N] [--documents rules|corpus]

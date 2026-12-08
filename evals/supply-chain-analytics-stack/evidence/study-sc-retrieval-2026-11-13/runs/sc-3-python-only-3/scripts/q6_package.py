@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal for human review (no approvals, bookings or releases).
 
 Allocation file = base-case proposed allocation (Q4) of units expected to arrive by 2026-11-01. Expedite units are NOT in

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply and expedite scenarios; proposed tiered policy vs current rules (REL plan shares scaled to arrivals)
 on identical supply, stock, firm-order and forecast assumptions. Only quotes valid at as-of (2026-10-26) are used."""
 import json

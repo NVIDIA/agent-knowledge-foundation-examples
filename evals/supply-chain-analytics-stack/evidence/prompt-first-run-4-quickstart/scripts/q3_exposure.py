@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short, by how much, by when, and which depend on the disrupted supplier.
 Structural part: directed reachability from vendor-a over scenario edges (networkx = CPU control for
 cuGraph BFS). Quantitative part: firm-order gaps under the current plan and under zero new supply.

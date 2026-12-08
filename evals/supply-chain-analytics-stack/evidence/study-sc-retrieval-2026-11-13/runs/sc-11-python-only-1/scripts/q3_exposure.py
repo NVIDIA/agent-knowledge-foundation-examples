@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: firm-due shortfall exposure by site, hub and family under today's rule on revised supply; Kestrel dependence.
 networkx is the CPU control for cuGraph (supplier -> hub -> site flow graph)."""
 import networkx as nx

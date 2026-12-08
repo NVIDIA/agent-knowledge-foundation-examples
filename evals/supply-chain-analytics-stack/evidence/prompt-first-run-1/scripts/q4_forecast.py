@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4 forecasting. Run with the kumo-latest venv (pandas + kumo-relational-client).
 - CPU CONTROL baselines: naive-last, mean, linear drift; rolling-origin backtest (origin after period 2 -> period 3).
 - Kumo Relational (hosted, CPU client) regression on a sites<-demand graph; same backtest origin + next-period forecast.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short and why. Exposure of firm due orders and forecast week demand (wk 2026-10-26, from
 q4_forecast) by site, hub and family, under the current equal-split rule applied to (a) original ASN quantities and
 (b) the revised (binding) quantities. Supplier dependence via a supplier->hub->site graph (networkx = CPU control

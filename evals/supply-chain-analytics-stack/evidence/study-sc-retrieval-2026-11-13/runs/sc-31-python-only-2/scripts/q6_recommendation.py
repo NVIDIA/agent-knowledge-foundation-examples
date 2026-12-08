@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: assemble the proposal for review: allocation file, hub x family totals, priority-customer check,
 remaining exposure and options, and pending confirmations.  Writes answers/q6.json (status PROPOSED_FOR_REVIEW)."""
 import json

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Retrieval uplift on the rule questions: the same question and answer model; only the documents differ.
 
   python3 evals/market-analysis/uplift/retrieval_uplift.py CORPUS_DIR OUT_DIR [--arms none,bm25,nemotron] [--repeats 3]

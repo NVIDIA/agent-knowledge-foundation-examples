@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluator-only: prove check_run.py accepts answers built from the key, rejects corrupted, degenerate and malformed ones.
 
   python3 evals/market-analysis/selftest.py

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Rank providers by the probability of an audit finding in the next 90 days, with NVIDIA Kumo.
 
   python3 utilities/kumo_predict.py --output receipts/kumo-risk.json

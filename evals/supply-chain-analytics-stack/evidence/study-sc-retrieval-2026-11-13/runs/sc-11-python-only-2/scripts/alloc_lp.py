@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared allocation model (LP, SciPy HiGHS as CPU control for cuOpt) and the current rule, plus a common evaluator.
 
 Tiers per site-item (all in EA, need-by 2026-11-02):

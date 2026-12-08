@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation rules shared by Q4 (proposal) and Q5 (scenarios). Each hub-item's arriving units can only go to sites
 served by that hub, so the problem separates by hub-item. Proposed rule (lexicographic tiers, proportional within tier):
   T1 priority-customer firm due net of usable stock

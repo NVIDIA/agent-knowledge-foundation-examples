@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Judge a recorded prompt/result, alongside independently produced checks. Not NeMo Gym.
 
 Adapted from the supply-chain analytics stack example (formerly analytics-stack-mvp): the completion budget is larger so a reasoning judge model is not cut off."""

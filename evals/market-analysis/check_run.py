@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluator-only: check a run's answers/q1..q6.json against answer-key.json and write checks.json.
 
   python3 evals/market-analysis/check_run.py RUN_DIR [--key KEY.json] [--output checks.json]

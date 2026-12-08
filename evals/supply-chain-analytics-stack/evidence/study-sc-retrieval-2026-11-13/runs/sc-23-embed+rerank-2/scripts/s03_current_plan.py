@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: current allocation plan (highest-version REL per SOP-114) and its projected firm due-order coverage,
 (a) as written (it allocates ASN quantities, which SOP-114 says are not updated for supplier revisions) and
 (b) under the same rule applied to what will actually arrive (formal revisions)."""

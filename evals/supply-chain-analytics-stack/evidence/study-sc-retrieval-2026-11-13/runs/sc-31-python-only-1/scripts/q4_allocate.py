@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of the units that actually arrive by 2026-11-01 (revised per KCL-2026-118 / -R1).
 Tiered waterfall (P1 firm > other firm > forecast net need > p80 buffer > overflow by forecast share), pro rata within tier.
 Verified against an LP with the same tier weights solved by SciPy HiGHS (CPU control for cuOpt); LP arrays saved for cuOpt."""

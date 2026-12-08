@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: assemble the proposal for review: allocation file, hub x family totals, P1 contract customers, residual
 structural shortfalls and where same-hub usable stock could cover them (information only, not proposed moves)."""
 import hashlib

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only: answer checkpoints.json from the finished analysis outputs (no outputs/ files are written)."""
 import json, re
 import pandas as pd

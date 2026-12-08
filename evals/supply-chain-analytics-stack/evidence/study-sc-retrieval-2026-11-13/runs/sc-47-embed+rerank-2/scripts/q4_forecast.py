@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the need-by week (wk_start 2026-11-02 = 2 weeks after the last observed week 2026-10-19).
 Temporal backtest (8 holdout weeks, horizon 2) of simple baselines vs a global Ridge on lag/seasonal features
 (scikit-learn = CPU control for cuML Ridge). BASE fcst_weekly is advisory and cannot be backtested (no actuals)."""

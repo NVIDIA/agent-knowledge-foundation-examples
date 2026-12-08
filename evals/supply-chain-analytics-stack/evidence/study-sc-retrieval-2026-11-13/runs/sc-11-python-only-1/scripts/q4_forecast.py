@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast site-item demand for week 2026-11-02 from sales_hist_wk; backtest vs baselines.
 sklearn Ridge is the CPU control for cuML Ridge; pandas is the CPU control for cuDF."""
 import numpy as np

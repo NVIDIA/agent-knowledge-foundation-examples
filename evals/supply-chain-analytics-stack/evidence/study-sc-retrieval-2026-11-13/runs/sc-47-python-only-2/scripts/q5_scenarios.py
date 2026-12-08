@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: stress and expedite scenarios, each run under the current rule (equal split, plan v3) and the proposed
 tiered rule on identical supply, needs and forecast. Fresh supply vector and fresh LP per scenario."""
 import json

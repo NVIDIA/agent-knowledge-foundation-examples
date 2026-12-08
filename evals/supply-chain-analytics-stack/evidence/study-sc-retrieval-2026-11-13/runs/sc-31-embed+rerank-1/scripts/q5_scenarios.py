@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite?
 
 Every case uses identical stock (2026-10-26), firm orders (R/STD <= 2026-11-02), priority accounts, and the Q4

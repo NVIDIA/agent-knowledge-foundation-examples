@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation engine shared by Q4 (proposal) and Q5 (scenarios).
 
 Proposed policy (lexicographic, one LP per tier, all hub-items stacked; HiGHS via SciPy as CPU control for cuOpt LP):

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: stress and expedite scenarios; current rule vs proposed on identical inputs.
 
 Scenarios (supply only changes; stock, firm orders, P1 list and forecast are held fixed):

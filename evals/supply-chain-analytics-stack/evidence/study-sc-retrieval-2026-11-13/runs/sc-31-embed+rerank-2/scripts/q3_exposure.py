@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's plan (executed against expected arrivals), and why.
 
 Shortfall = firm due - min(due, usable + executed current-plan allocation), per site-item.

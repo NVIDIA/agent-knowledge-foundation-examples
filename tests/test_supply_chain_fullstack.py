@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """fullstack.py: config and .env handling, the command plans it would run (dry run), state, and the report."""
 import importlib.util
 import json

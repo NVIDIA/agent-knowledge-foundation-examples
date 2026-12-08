@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Decide whether a component's uplift is shown, from a study spec written before the runs and the scored rows.
 
   python3 evals/shared/uplift_stats.py SPEC ROWS [ROWS ...] [--json OUT]

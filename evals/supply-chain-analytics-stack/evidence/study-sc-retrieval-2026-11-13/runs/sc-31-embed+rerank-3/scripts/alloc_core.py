@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q4 and Q5. LP on SciPy/HiGHS = CPU control for cuOpt (arrays saved for cuOpt replay).
 Tiers (lexicographic, from contract/SOP authority, not tuned weights):
   1 priority firm net need (P1 tier + contract amendments effective by need-by), 2 other firm net need,

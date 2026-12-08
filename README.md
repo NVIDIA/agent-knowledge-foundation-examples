@@ -79,6 +79,8 @@ Each example runs in two modes:
 | `evals/studies/`, `evals/shared/` | Study specs written before the runs, and the shared tools: `uplift_stats.py` (verdicts), `trace_metrics.py` (efficiency), `benchmark_rows.py` |
 | `tests/` | Offline tests for all three examples: `pip install -r requirements-dev.txt && python3.12 -m pytest tests` |
 
+See the [dependency license manifest](DEPENDENCIES.md) for package licenses and source references.
+
 ## Provenance
 
 Copied from [`NVIDIA-dev/agentic-analytics-experiments`](https://github.com/NVIDIA-dev/agentic-analytics-experiments):

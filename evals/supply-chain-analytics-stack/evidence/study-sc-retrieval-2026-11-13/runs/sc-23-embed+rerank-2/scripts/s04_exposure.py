@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's rule on actual arrivals, why, and dependence on Kestrel (sup_id 1).
 Firm (observed orders) and advisory forecast exposure are reported separately."""
 import json

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation LP shared by Q4 (base) and Q5 (scenarios). HiGHS via SciPy = CPU control for cuOpt LP.
 
 Decision: units x[s,i,k] of hub arrivals of item i sent to site s (in that hub) against need tier k.

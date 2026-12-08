@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Builds clean, keyed input tables from the approved source.
 
 Definitions follow SOP-114 (DOC-00762, Planning Excellence): usable = inv status 10 only; CS -> EA via dim_item.case_qty;

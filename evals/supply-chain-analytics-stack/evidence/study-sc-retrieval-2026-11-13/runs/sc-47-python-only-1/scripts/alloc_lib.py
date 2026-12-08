@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q4 (proposal) and Q5 (scenarios).
 
 LP (HiGHS via scipy.optimize.linprog = CPU control for cuOpt LP). Arrays are saved as .npz for a cuOpt replay.

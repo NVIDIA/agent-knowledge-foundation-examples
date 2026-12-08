@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: what might demand be? Rolling-origin backtest of simple and ML forecasts on weekly sales history,
 then a forecast for the week of 2026-11-02 (h=2 from the last complete week 2026-10-19).
 

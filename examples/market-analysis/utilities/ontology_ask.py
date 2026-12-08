@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Ask Auto Ontology a question in business terms (text-to-SQL) over its REST gateway: Question 1's default route.
 
   python3 utilities/ontology_ask.py "How many issuers are in each sector?" --output receipts/q1-ontology.json

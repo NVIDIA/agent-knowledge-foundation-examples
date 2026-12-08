@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """solve_lp.py: the saved allocation LP through HiGHS (cuOpt when installed) and the comparison with the stored optimum."""
 import importlib.util
 import json
