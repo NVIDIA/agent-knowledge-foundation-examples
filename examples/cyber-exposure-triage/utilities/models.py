@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """One configured model API call. No agent loop, tool registry or fallback.
 
 Adapted from the provider billing integrity example: each kind's URL and model come from ../models.json, and the one

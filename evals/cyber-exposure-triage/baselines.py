@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Rule baselines for the urgent-remediation task: what a scoring rule flags, scored like an agent's answer.
 
   python3.12 evals/cyber-exposure-triage/baselines.py OUT OUT_TRUTH [--json OUT.json] [--rows ROWS.jsonl]

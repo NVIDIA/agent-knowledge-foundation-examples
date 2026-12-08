@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Write a GPU probe receipt: device, driver, RAPIDS versions, and the cudf.pandas fallbacks of a script run.
 
   python3 utilities/gpu_probe.py --output receipts/gpu-probe.json [--script scripts/analysis.py [-- ARG ...]]

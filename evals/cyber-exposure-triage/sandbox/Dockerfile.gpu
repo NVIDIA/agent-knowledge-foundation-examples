@@ -1,4 +1,7 @@
 # syntax=docker/dockerfile:1
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 # GPU variant of the sandbox image (task AG-04, gpu arm): the CPU image plus the RAPIDS stack the example pins in
 # utilities/requirements-gpu.txt, the same file the host venv installed from for I-RT-3 and FA-02 (cudf.pandas 26.06.00,
 # nx-cugraph 26.6.0 on the L40S, driver 565.57.01), so the sandbox and the host run one RAPIDS release line.

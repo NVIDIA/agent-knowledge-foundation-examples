@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, runner slice (AG-06, AG-07; scenario U-AG-3): run_agent.py --dry-run builds RUN per C-01
 with no truth path anywhere under it, filters RUNTIMES.md per arm, installs exactly the arm's skills, renders the
 arm policy beside the run and writes RUN-meta.json; bad arms and unsafe RUN paths are refused; grade.py does not score

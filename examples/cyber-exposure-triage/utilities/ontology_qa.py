@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Ask an Auto Ontology deployment a question over the estate database and record a receipt; grade a receipt offline.
 
   python3 utilities/ontology_qa.py --question "..." --output receipts/ontology-<name>.json

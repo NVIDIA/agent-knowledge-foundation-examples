@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Off means absent: did a run use a component its arm switched off, and was it sandboxed?
 
   python3.12 evals/cyber-exposure-triage/sandbox_audit.py RUN_DIR [--demo] [--sandbox-log FILE] [--meta FILE] [--rules FILE]

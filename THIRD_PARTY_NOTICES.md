@@ -48,3 +48,19 @@ the applicable [NVIDIA terms](https://docs.nvidia.com/cuda/eula/index.html).
 | requests | [2.34.2](https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl) | [licenses/LICENSE](licenses/requests/licenses/LICENSE) · [licenses/NOTICE](licenses/requests/licenses/NOTICE) |
 | scikit-learn | [1.9.1](https://files.pythonhosted.org/packages/9e/08/7a89bcdadd1fff0d464d01056417b646c9abcbc54f7297a0a1203bba5ebb/scikit_learn-1.9.1-cp313-cp313-win_arm64.whl) | [licenses/COPYING](licenses/scikit-learn/licenses/COPYING) |
 | scipy | [1.18.1](https://files.pythonhosted.org/packages/9a/d7/21d890274f75ea37a8209d5519e72da3da90302e3b9fb8397a0918386a62/scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl) | [LICENSE.txt](licenses/scipy/LICENSE.txt) |
+
+## Cyber exposure triage inputs and tools
+
+The example ships synthetic records alongside separately sourced public data. [SOURCES.json](examples/cyber-exposure-triage/data/public/SOURCES.json) records the retrieval dates, file hashes, and terms for the nine snapshots and derived files. The project license applies to the NVIDIA-authored example code. The public snapshots retain their source terms.
+
+| Material | Source and license |
+| --- | --- |
+| CISA KEV catalog snapshot | [CC0 1.0 dedication](licenses/cisa-kev/LICENSE) |
+| FIRST EPSS score snapshot | Attribution to [FIRST EPSS](https://www.first.org/epss/) and its score provider, Empirical Security. See the [EPSS attribution guidance](https://www.first.org/epss/faq) and the snapshot manifest. |
+| NVD records and derived excerpts | [NVD API terms](https://nvd.nist.gov/developers/terms-of-use). This product uses the NVD API but is not endorsed or certified by the NVD. |
+| CISA Vulnrichment fields from CVE records | [CVE Program terms](https://www.cve.org/Legal/TermsOfUse) and [CISA Vulnrichment](https://github.com/cisagov/vulnrichment). |
+| CISA directives and NIST guidance excerpts | U.S. government works as identified in the snapshot manifest. |
+| `pyarrow` 26.0.0 | [Apache 2.0 license](licenses/pyarrow/LICENSE.txt) and [publisher notice](licenses/pyarrow/NOTICE.txt). |
+| `pypdf` 7.3.1 | [BSD-3-Clause license](licenses/pypdf/LICENSE). |
+| `@earendil-works/pi-coding-agent` 0.84.0 | [MIT license](licenses/pi-coding-agent/LICENSE). |
+| NeMo Relay CLI 0.11.0 | [Apache 2.0 source license](licenses/nemo-relay/LICENSE). |

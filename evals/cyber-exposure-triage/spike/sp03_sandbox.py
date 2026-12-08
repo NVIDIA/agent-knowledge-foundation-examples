@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """SP-03: the sandbox image and the policy prototype, checked with the five denial and allow probes (scenario S-SP-2).
 
   set -a; . examples/cyber-exposure-triage/.env; set +a            # NVIDIA_API_KEY (and FRONTIER_MODEL_API_KEY) for the providers

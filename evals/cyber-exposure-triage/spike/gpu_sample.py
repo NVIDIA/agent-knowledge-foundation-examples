@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """A sample agent-style analysis over one telemetry day, written in plain pandas, for the GPU probe (RT-04, I-RT-3).
 
   python3 utilities/gpu_probe.py --output evidence/gpu-probe-large-7.json \\

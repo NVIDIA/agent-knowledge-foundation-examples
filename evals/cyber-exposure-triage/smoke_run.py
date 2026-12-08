@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """One sandboxed eval run end to end, with its evidence collected: run_agent -> grade -> check_evidence -> compare (E2E-1).
 
   set -a; . examples/cyber-exposure-triage/.env; set +a

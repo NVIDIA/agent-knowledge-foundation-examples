@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """The FA-03 arm pilot matrix: one graded, sandboxed run per arm value on one generator output, then the arm comparison (E2E-2).
 
   ~/akf-venv/bin/python evals/cyber-exposure-triage/arm_matrix.py runs/cy-7-large \\

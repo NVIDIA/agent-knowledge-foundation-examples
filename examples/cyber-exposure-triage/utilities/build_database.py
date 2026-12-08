@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build OUT/data/db/estate.sqlite from OUT/data/csv/*.csv with the keys and types declared in schema.py.
 
   python3.12 utilities/build_database.py --csv OUT/data/csv --out OUT/data/db/estate.sqlite

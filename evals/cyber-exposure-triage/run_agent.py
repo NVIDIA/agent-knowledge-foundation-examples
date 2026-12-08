@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Eval runner for the cyber exposure triage agent, one arm combination per run: build the run directory with the
 example's prepare_run.py, render its sandbox policy, run Pi under NeMo Relay inside an OpenShell sandbox, and copy the
 traces beside the run (tasks AG-06 and AG-07). Customers who only want to run the agent use prepare_run.py and their

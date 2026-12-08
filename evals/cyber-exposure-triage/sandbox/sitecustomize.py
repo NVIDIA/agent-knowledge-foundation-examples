@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Installed into the GPU sandbox image's site-packages (Dockerfile.gpu), so it runs at the start of every Python
 process in the sandbox, whatever environment the process was given: CUDA library preloads and cache paths.
 

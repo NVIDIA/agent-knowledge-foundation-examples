@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """The estate schema: every table and telemetry class the generator writes, with column order and storage types.
 
   python3.12 utilities/schema.py            # prints the data dictionary as Markdown

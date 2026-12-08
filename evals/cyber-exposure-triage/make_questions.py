@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Write the agent-visible questions file (ids and texts only) from this kit's tasks.json.
 
   python3.12 evals/cyber-exposure-triage/make_questions.py

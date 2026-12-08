@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Load the example's semantic model into a running Auto Ontology deployment, additively, with a receipt (evaluator tool).
 
   set -a; . examples/cyber-exposure-triage/.env; set +a       # AUTO_ONTOLOGY_HOST (web origin), AUTO_ONTOLOGY_API_TOKEN

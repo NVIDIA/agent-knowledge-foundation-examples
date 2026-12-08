@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Measure the generator's presets on the host (task DG-08, scenario I-DG-2).
 
   python3 evals/cyber-exposure-triage/preset_sizes.py --presets small medium large --seed 7 --runs runs \\

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage: generator determinism, schema, planted roles, shortcuts, content guards, hygiene, question files.
 
 The other slices (public data, retrieval, prompt, grading, traces, ontology, reference, compare, studies, sandbox,
