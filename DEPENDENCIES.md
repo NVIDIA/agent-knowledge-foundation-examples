@@ -1,6 +1,7 @@
 # Dependency license manifest
 
 The Python packages below are installed into the user's environment. The repository distributes source and examples. Its copied source is documented in [skills.lock.json](skills.lock.json) and the [market analytics notice](evals/market-analysis/gpu/market_analytics/NOTICE). Installation constraints live in the requirements files and setup code. The metadata versions cited below are evidence for the license entries and do not change those constraints.
+See [third-party notices and license texts](THIRD_PARTY_NOTICES.md) for the publisher's notices and upstream texts.
 
 ## CPU, evaluation, and development
 

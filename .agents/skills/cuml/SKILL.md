@@ -9,6 +9,11 @@ description: >-
   recipes, and exporting trained models. Not for cuDF-only dataframe work, PyTorch or XGBoost.
 ---
 
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # cuML
 
 cuML releases every two months and removes deprecated APIs, so your training data is likely
