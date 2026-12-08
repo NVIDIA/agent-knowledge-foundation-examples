@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """gpu_setup.py without a GPU: the driver rule, the cuml.accel log parser, the dry-run plan and the JSON receipt."""
 import importlib.util
 import json

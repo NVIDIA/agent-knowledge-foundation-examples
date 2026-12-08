@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Combine CPU and GPU benchmark files into one result: timings, speedups, and whether the two engines agree.
 
   python3 evals/market-analysis/gpu/compare.py OUT.json CPU.json GPU.json [CPU.json GPU.json ...]

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Aggregate uplift runs: one unit per question, scored by majority over its decided repeats.
 
   python3 evals/market-analysis/uplift/aggregate.py RESULT.json [RESULT.json ...] > results.json

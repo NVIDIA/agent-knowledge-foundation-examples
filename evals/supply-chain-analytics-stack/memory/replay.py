@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluator-side replay through the existing Pi harness; not an actor framework.
 
 Usage: replay.py ARM REP [MODEL] [HISTORY] [TURNS]

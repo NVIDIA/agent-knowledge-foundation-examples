@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Run an analysis script on the GPU when this machine can, unchanged, and record which engine ran it.
 
   python3.12 utilities/accelerate.py status [--out answers/environment.json]

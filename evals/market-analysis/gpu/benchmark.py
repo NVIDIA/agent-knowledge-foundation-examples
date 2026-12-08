@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Time the market analytics tools on one engine, warm and in-process, the way an agent session would reuse them.
 
   python3.12 evals/market-analysis/gpu/benchmark.py DATA_DIR OUT.json --engine cpu|gpu [--repeats 5]

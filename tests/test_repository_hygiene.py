@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evidence must be committed whole: no ignore rule may hide a file under evals/*/evidence."""
 import shutil
 import subprocess

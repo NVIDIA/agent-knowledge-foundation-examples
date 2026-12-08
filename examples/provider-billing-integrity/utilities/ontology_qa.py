@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Ask an Auto Ontology deployment the grounded questions in ontology/semantic-model.json and record a receipt.
 
   python3 utilities/ontology_qa.py --question-id cluster-paid --output receipts/ontology-cluster-paid.json

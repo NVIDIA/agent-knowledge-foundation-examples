@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Per-run comparison (local): schema-only control vs native Auto-Ontology agent on the example's questions.
 
 Same questions, same database, same execution-match scoring. Gold SQL is evaluator-only.

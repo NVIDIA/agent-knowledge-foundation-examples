@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Per-run: old hosted Nemotron Parse (NeMo Retriever SDK) vs nemotron-3.5-parse on synthetic documents with known text."""
 import base64
 import difflib

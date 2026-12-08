@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Run an example's agent headless in a run directory with live progress, and keep its event trace for the evals. Any
 harness that runs headless and streams JSON events works; pi, claude and codex are built in (--harness, default pi).
 From an example folder, e.g. examples/supply-chain-analytics-stack:

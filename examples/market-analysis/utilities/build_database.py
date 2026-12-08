@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build a SQLite database from data/*.csv, the structured source Auto Ontology ingests for Question 1.
 
   python3 utilities/build_database.py --out /path/to/market.sqlite

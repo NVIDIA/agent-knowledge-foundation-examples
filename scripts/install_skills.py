@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Install the examples' agent skills where an agent harness finds them, or refresh them from the libraries.
 
   python3 scripts/install_skills.py DEST                 # e.g. runs/demo/.agents/skills (project skills for that run)

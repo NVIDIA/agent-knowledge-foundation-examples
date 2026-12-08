@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Rebuild data/documents/ from the eCFR (US government work, public domain). Standard library only.
 
   python3 utilities/fetch_documents.py [--out DIR]

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Run one analysis script and append one line about it to outputs/timings.jsonl.
 
   python3.12 timed.py scripts/q4_allocate.py [args...]

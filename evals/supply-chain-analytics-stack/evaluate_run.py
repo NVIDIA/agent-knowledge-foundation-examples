@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluate one example run: independent checks, then a separate model judge, one summary.
 
 python3.12 evals/supply-chain-analytics-stack/evaluate_run.py RUN_DIR OUT_DIR --judge MODEL [--no-judge]

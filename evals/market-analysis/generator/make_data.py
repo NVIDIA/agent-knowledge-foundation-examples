@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build the synthetic market tables in ../../data/ from the roster, stories and headline templates beside this file.
 
 Evaluator-only: this folder holds the planted-story inputs and the price model, so keep it from the evaluated agent.

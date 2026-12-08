@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Solve the allocation LP that benchmark.py saved beside its result, with cuOpt or HiGHS, and check the optimum against HiGHS's.
 
   python3 evals/supply-chain-analytics-stack/gpu/solve_lp.py RESULT.lp.npz [--result RESULT.json] [--solver cuopt|highs] [--json OUT.json] [--time-limit S]

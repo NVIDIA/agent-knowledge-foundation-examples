@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Generate a larger synthetic enterprise dataset for the same decision: database + documents + ontology inputs.
 
 python3.12 generate_data.py --preset medium --out runs/enterprise   [--render-scans]

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build the SQLite source Auto-Ontology ingests: the example's scenario.json plus the memory sequence's orders."""
 import json
 import sqlite3

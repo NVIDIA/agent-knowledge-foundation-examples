@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """evals/shared/run_agent.py: the headless runner, against a fake harness on PATH that replays each harness's events."""
 import json
 import os

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluator check: recompute every gold answer from the database (governed SQL) and the documents.
 
 python3.12 evals/supply-chain-analytics-stack/enterprise/validate_truth.py OUT   (OUT from generate_data.py, generated without --render-scans)
