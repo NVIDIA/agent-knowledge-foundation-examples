@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, retrieval utility (RT-01): offline checks with a fake model call. No network."""
 import importlib.util
 import json

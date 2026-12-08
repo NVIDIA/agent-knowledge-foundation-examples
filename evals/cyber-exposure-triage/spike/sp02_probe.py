@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """SP-02: run the fixed probe task through Pi under NeMo Relay, outside the sandbox, one model arm at a time.
 
   set -a; . examples/cyber-exposure-triage/.env; set +a          # keys enter through the environment, never arguments

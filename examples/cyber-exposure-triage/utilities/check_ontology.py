@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Check ontology/semantic-model.json against a generated OUT directory, offline. Standard library only.
 
   python3.12 utilities/check_ontology.py OUT [--truth OUT-truth/truth.json] [--model ontology/semantic-model.json]

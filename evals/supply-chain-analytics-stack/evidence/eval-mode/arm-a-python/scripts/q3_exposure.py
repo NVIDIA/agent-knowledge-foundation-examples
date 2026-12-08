@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short and why? Exposure by site, hub, family; dependence on Kestrel (sup_id 1).
 Baseline = current rule (REL v3 equal split) applied to actual (formally revised) arrivals."""
 from common import *

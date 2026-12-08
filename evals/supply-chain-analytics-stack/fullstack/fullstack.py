@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Set up and run the supply-chain example with every optional runtime, from one config file.
 
   python3.12 fullstack.py init [--workspace DIR]           # config from the template, paths detected, manual steps listed

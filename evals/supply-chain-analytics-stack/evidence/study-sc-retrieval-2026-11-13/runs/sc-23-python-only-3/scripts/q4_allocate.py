@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of what will actually arrive (Q1 expected supply, ETA <= 2026-11-01)."""
 import numpy as np
 import pandas as pd

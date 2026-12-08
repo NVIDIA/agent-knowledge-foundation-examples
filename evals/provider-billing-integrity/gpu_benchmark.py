@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Time the example's CPU tools against its GPU tools on scaled synthetic data, with a result-equality check.
 
   python3 evals/provider-billing-integrity/gpu_benchmark.py --providers 10000 100000 --output receipt.json

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loaders. Written for pandas so it runs unchanged under `python -m cudf.pandas`."""
 import sys, json, os
 from pathlib import Path

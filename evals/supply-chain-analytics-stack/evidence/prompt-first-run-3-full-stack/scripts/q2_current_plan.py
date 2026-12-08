@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: current equal-share plan (scenario.current_plan) and its projected firm due-order coverage at need_by.
 
 Coverage definition (scenario.definitions.coverage): single-period stock + receipts available by due date,

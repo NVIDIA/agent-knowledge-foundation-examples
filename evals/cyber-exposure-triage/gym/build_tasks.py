@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build Gym task rows for the cyber exposure triage example: one single-shot row per deterministic question per OUT.
 
   python3.12 evals/cyber-exposure-triage/gym/build_tasks.py OUT [OUT ...] --out resources_servers/cyber_exposure/data/tasks.jsonl

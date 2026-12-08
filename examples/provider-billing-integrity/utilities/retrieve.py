@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Retrieve citation-ready passages from data/documents/ with Nemotron embed and rerank (the policy-evidence question).
 
   python3 utilities/retrieve.py --query "..." [--top 5] [--candidates 20] --output receipts/q6-retrieval.json

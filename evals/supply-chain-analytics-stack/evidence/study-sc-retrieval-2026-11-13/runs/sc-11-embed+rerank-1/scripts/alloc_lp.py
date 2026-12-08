@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation LP shared by Q4 and Q5 (SciPy HiGHS = CPU control for cuOpt LP; arrays saved for cuOpt).
 
 Decision: units of each arriving hub-item sent to each site of that hub (+ optional family-level expedite pools).

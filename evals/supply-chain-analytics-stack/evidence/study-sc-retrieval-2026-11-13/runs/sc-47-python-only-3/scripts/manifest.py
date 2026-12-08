@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Record, for every file in outputs/, the producing script, the backend that actually ran (CPU controls), and a sha256.
 CSV/parquet/npz outputs cannot carry a backend field inline (the allocation CSV has a fixed schema), so this manifest does."""
 import hashlib

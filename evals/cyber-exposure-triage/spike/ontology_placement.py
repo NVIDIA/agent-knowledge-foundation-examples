@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Prove the Auto Ontology placement of decision D-16: a Compose instance on the L40S host, reached from inside an OpenShell
 sandbox under the ontology=auto_ontology policy, with the API token resolving through the provider placeholder.
 

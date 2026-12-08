@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Tiered allocation model shared by Q4 and Q5.
 
 Decision: units x[s,i] of hub-item (h,i) arrivals sent to each carrying site s of hub h.

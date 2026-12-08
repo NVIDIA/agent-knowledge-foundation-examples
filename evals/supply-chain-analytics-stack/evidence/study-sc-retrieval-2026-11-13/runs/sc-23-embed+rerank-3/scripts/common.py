@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loaders, allocation policies and coverage metrics (pandas/numpy/SciPy HiGHS; CPU controls).
 
 Run under python3.12 (CPU) or `$GPU_PYTHON -m cudf.pandas` unchanged. The LP arrays are saved for cuOpt.

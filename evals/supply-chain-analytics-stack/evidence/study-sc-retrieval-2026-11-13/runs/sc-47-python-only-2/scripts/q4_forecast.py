@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the need-by week (wk_start 2026-11-02) per site-item, with leakage-safe backtest.
 
 History: sales_hist_wk, 104 weekly obs per site-item (2024-10-28 .. 2026-10-19). Last observed week is 2026-10-19,

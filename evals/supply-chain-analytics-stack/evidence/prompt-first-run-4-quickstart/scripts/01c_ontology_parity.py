@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1c - compare Auto-Ontology SQL result rows (outputs/auto_ontology_receipt.json) with scenario.json.
 Output: outputs/q1_ontology_parity.json
 """

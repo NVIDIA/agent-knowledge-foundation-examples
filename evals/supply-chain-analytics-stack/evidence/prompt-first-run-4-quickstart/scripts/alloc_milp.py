@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Candidate allocation MILP (lexicographic, sequential solves) - CPU control via SciPy milp (HiGHS).
 cuOpt is not installed and there is no GPU: this is a CPU analog. Arrays for every phase are saved to
 outputs/milp/<tag>_phase<N>.json in a solver-neutral form (c, A, lb/ub rows, var bounds, integrality,

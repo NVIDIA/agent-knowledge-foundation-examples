@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Loopback adapter for the hosted Kumo model on build.nvidia.com (nvidia/kumo-relational).
 
 kumo-relational-client posts to <url>/v1/predictions with no key; the hosted model takes the same request at

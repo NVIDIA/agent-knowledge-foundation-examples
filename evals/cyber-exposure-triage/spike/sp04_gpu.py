@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """SP-04: the GPU inside an OpenShell sandbox on the L40S (scenario S-SP-4; feeds OD-05).
 
   set -a; . examples/cyber-exposure-triage/.env; set +a

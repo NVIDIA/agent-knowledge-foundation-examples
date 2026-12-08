@@ -1,4 +1,7 @@
 # syntax=docker/dockerfile:1
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 # Sandbox image for the cyber-exposure-triage eval runs (task AG-04, CPU arm).
 # Build from the repository root with this directory as the context (relay/ is in it) and the example as the named
 # context "example" (for utilities/requirements.txt):

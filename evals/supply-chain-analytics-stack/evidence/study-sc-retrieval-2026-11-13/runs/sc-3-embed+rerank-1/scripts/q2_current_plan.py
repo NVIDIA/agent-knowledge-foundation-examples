@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: today's plan = highest-version REL plan (SOP-114). Projected firm-due coverage on paper (original ASN qty)
 and as it would actually land (same equal-split rule applied to revised arrivals). CPU control for cuDF."""
 import pandas as pd

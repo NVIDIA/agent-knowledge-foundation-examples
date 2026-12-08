@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's plan (applied to what will actually arrive), and why?
 Exposure by site, hub and item family; dependence on Kestrel Components Ltd (sup_id 1)."""
 import numpy as np

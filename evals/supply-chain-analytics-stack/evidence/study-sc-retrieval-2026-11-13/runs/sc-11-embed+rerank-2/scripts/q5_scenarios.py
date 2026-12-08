@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: downside and expedite scenarios; proposed LP vs today's equal-split rule on identical supply in each case."""
 import json, re
 import numpy as np

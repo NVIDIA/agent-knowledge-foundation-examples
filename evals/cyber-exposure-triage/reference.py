@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Reference solution: the gold answers for one generated seed, computed from the data and documents and checked against truth.
 
   python3.12 evals/cyber-exposure-triage/reference.py OUT OUT_TRUTH --out gold.json [--no-check]

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: embed the whole corpus (NVIDIA embed), shortlist by cosine per information need,
 rerank the shortlist (NVIDIA rerank), and keep a lexical completeness sweep as an independent cross-check.
 Output: outputs/q1_doc_retrieval.json (+ cached embeddings in outputs/doc_embeddings.npy)."""

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: rank the scenario's supplier notes and definitions against each analysis question using the
 hosted NVIDIA rerank model (plain HTTP). This is retrieval evidence only; numbers come from scenario.json.
 Credentials are read from the environment and never written.

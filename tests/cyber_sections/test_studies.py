@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, studies slice (EV-08, EV-09): the four study specs, the PLAN.md rows and the eval kit README.
 
 Offline: the specs are checked for shape and powering with uplift_stats.sample_size, then run through uplift_stats.analyze on

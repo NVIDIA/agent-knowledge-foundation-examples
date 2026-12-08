@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, traces slice (EV-06): sandbox_audit.py on hand-built runs and the fixture run.
 
 Runs are written by hand in tmp_path; the fixture under evals/cyber-exposure-triage/fixtures is synthetic (pending SP-02).

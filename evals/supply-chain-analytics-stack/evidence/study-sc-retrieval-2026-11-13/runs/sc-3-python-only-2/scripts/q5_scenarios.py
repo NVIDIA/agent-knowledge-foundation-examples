@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply scenarios and expedite options; proposed policy vs current rule on identical assumptions."""
 import json
 import numpy as np

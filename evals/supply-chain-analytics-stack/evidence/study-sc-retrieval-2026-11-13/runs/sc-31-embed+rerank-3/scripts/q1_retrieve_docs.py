@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: NVIDIA embed (nemotron-3.5-embed) dense recall + NVIDIA rerank (nemotron-3.5-rerank),
 cross-checked against an exhaustive lexical scan of all 8012 docs (CPU control)."""
 import os, json, re, time, urllib.request, concurrent.futures as cf

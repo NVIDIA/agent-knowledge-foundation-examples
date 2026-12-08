@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: parse the approved supplier-update images (documents/N1.png, N2.png) with
 NVIDIA Nemotron Parse via the NeMo Retriever SDK, then compare to scenario.json text.
 

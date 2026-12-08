@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast per site-item for weeks 2026-11-02 (h=2) and 2026-11-09 (h=3) from sales_hist_wk.
 
 Last observed week 2026-10-19 (as-of 2026-10-26; week 10-26 not yet closed) -> 11-02 is h=2.

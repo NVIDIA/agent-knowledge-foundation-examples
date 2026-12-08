@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: usable stock, firm due orders, expected supply (ASN revised by formal notices), advisory forecast.
 Definitions from SOP-114 (DOC-03166)."""
 import json

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: inventory of approved inputs with evidence class and integrity checks (python3.12 stdlib/pandas-free)."""
 from common import load, write
 

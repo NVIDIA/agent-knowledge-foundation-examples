@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Proposed allocation LP (SciPy HiGHS = CPU control for cuOpt LP). Per hub-item supply split to sites by tiered,
 segmented need. Arrays are saved for a cuOpt replay. Integral bounds + one supply row per hub-item (+ optional
 expedite pool rows) give integral vertex solutions; integrality is verified, not assumed."""

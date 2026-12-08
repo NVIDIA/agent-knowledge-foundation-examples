@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short and why; dependence on the disrupted supplier (Kestrel, sup_id 1).
 Graph part: supplier -> hub -> site -> customer reachability per item family (networkx CPU control for cuGraph)."""
 import json

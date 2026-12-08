@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Headline metrics for the urgent-remediation task: precision, recall, false-positive rate and missed share.
 
   python3.12 evals/cyber-exposure-triage/metrics.py FLAGGED.json URGENT.json     # two JSON lists of asset ids

@@ -1,7 +1,8 @@
 The files in this directory (models.py, data.py, tools/, engine.py) are adapted from the market-analytics service of the
 NVIDIA Knowledge Foundation market demo (github.com/pastorsj/market-analysis-claw-demo, tools/market-analytics),
 Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES, licensed under the Apache License 2.0 (LICENSE in this directory).
-Their SPDX headers are kept.
+The original SPDX license and copyright attribution are retained. Copyright-line punctuation
+was normalized to the NVIDIA header format.
 
 Changes for this example:
 - data.py: the data pack, Parquet and DuckDB loading are replaced by this example's CSV files; Pack holds fixed

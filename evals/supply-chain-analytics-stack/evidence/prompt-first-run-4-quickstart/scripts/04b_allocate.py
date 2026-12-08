@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b - candidate allocation for the baseline case (supply 12) on FIRM orders, plus an advisory
 forecast-sensitivity run (same MILP, demand = each forecast method). Forecast runs are sensitivity only.
 Outputs: outputs/q4_allocation.json, outputs/q4_allocation.csv, outputs/milp/q4_*.json

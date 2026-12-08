@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what today's plan does. Current plan = highest-version REL plan (plan_id 2, v3; SOP-114).
 Coverage of firm due orders (by 2026-11-02) from usable stock + plan allocation, evaluated two ways:
   as_written: plan quantities as released (they assume original ASN quantities, i.e. ignore the Kestrel cut);

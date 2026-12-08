@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply / worse-demand / expedite scenarios. Each scenario is solved fresh with the proposed LP and
 compared with the current equal-split rule on identical inputs. Only quotes valid on 2026-10-26 are used."""
 import json

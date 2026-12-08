@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation policies shared by Q2-Q6.
 
 current_rule: replicates the released plan (alloc_plan v3, REL): each hub's in-window ASN quantity of an

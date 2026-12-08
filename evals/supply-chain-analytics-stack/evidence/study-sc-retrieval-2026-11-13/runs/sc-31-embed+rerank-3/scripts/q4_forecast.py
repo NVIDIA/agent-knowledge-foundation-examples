@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: site-item demand forecast for the need-by week (wk 2026-11-02) from sales_hist_wk.
 Backtested at horizon 2 (last actual week 2026-10-19). sklearn HistGradientBoosting is a CPU control for cuML.
 fcst_weekly BASE is advisory and cannot be backtested (no archived vintages)."""

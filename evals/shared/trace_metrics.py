@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Efficiency of an agent run from its harness trace: wall clock, turns, tool calls, LLM calls, tokens and cost.
 
   python3 evals/shared/trace_metrics.py TRACE [TRACE ...]                  # one run's turns, e.g. run-turn1.jsonl run-turn2.jsonl

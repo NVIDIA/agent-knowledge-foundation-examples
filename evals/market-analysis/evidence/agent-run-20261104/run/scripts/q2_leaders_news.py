@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: top-12 liquidity universe; 20-session return and daily volatility ending 2026-08-31; news sentiment vs 5-session forward return."""
 import json, os
 import pandas as pd

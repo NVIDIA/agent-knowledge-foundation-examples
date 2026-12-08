@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build the ontology study's qualified questions from the example's CSVs: gold, the shortcut answer, and why they differ.
 
   python3 evals/market-analysis/uplift/ontology_questions.py [OUT.json]   -> uplift/ontology_questions.json (evaluator-only)

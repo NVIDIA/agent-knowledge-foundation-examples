@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite? Current rule vs proposed LP on identical supply, stock and demand.
 
 Scenarios (R0 is a counterfactual reference only: ASN quantities as if the cut had not happened;

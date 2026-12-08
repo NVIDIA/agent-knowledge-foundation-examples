@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only: answer checkpoints.json from existing outputs (q1/q2 artifacts + documents). pandas, CPU control for cuDF."""
 import json, re
 from pathlib import Path

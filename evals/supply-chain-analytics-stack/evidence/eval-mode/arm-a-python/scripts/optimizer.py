@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Proposed allocation model (lexicographic MILP), SciPy milp / HiGHS as CPU control for cuOpt.
 
 Decision: integer units x_k of in-window hub arrivals sent to site-item k=(site,item) in the arriving hub

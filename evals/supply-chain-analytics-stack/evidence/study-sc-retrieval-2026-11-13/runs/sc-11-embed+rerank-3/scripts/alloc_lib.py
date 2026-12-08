@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation LP (HiGHS via SciPy, CPU control for cuOpt LP) and the current equal-split rule.
 
 Decision grain: site x item. Each site draws only on its own hub's arriving units of that item.

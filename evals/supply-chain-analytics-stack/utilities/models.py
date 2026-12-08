@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """One configured model API call. No agent loop, tool registry or fallback.
 
 The endpoint comes from the environment: build.nvidia.com with NVIDIA_API_KEY, the one key the example uses, or another

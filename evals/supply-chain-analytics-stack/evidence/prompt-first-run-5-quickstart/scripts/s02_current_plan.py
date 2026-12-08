@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: current equal-share plan (proposal, not approved) and projected firm-order coverage at need_by."""
 import json
 from common import load, sites_frame, dump, BACKEND_DF

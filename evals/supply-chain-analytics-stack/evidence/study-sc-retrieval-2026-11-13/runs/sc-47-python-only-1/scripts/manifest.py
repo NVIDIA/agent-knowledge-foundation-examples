@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Record, for every file in outputs/, the script that produced it and the backend that actually ran.
 CSV/NPZ files cannot carry a field without changing their contract, so their backend is recorded here; each
 *_summary.json also carries its own `backend`."""

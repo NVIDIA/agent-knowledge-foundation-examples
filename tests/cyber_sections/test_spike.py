@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, runtime spike slice: the SP-02 probe's grading and trace parsing (the live run is host-only)."""
 import importlib.util
 import json

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Grade one run of the provider-billing-integrity example against the reference answers in this kit's tasks.json.
 
   python3 evals/provider-billing-integrity/grade.py RUN_DIR OUT_DIR [--judgments FILE]

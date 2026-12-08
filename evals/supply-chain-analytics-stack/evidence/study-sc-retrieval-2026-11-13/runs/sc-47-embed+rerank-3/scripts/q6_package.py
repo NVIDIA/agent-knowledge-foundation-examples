@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal for review: answers/q6.json + outputs/q6_priority_exceptions.csv.
 
 Also checks (read-only) whether priority firm shortfalls that arrivals cannot reach could be covered by

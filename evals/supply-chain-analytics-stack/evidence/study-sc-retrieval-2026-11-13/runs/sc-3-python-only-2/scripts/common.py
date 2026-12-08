@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loaders for the supply-chain decision. Plain pandas so the same code runs under `python -m cudf.pandas`."""
 import json, re, sqlite3, sys
 from pathlib import Path

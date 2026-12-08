@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers. Plain pandas/numpy so the same code runs under `python -m cudf.pandas` on a GPU."""
 import json, re, sqlite3, sys
 from pathlib import Path

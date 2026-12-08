@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Deterministic verifier for the six analysis questions (single-shot rows, approved source in the prompt).
 
 Each check recomputes from the source carried in evaluator-only row fields. Reward 1 only when every

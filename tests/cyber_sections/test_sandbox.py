@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Sandbox policies per arm (U-AG-2): every rendered policy allows and denies exactly C-07."""
 import importlib.util
 import subprocess

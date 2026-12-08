@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: validate the proposed allocation file and package answers/q6.json (proposal only, nothing released)."""
 import json
 import pandas as pd

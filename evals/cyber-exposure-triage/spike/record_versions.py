@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Record the toolchain versions on the sandbox host (runtime spike SP-01, scenario S-SP-0).
 
   python3 evals/cyber-exposure-triage/spike/record_versions.py --output evals/cyber-exposure-triage/evidence/spike/versions.json

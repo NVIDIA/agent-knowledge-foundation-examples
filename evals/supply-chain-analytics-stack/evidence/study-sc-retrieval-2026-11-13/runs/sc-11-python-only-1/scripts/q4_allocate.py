@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of revised arrivals (by 2026-11-01) to sites: tiered need-based water-filling,
 cross-checked against an LP (SciPy HiGHS = CPU control for cuOpt). LP arrays saved for cuOpt."""
 import numpy as np

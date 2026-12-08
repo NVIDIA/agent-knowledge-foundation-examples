@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of what will actually arrive (expected in-window receipts after Kestrel notices).
 Tiered fair-share waterfall per hub-item; verified against a continuous LP (SciPy HiGHS, CPU control for cuOpt)."""
 import numpy as np

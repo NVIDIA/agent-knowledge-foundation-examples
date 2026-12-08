@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under the current rule, and why? Exposure by site, hub, family; Kestrel dependence.
 networkx is the CPU control for cuGraph (supplier -> hub -> site inbound graph for the receipt window)."""
 import networkx as nx

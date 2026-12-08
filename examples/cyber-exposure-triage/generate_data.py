@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Generate a synthetic agency estate with planted truth: CMDB and scans, network, documents, 30 days of telemetry.
 
   python3.12 examples/cyber-exposure-triage/generate_data.py --preset small --seed 7 --out ~/cy-runs/cy-7

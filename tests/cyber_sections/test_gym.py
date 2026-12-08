@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Cyber exposure triage, Gym slice (EV-10): build_tasks.py writes one row per deterministic question with gold from the
 reference, and the resources server's verifier grades a final answer against it without an installed Gym.
 

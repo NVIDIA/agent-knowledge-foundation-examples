@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite? Proposed LP vs today's rule on identical supply/needs per scenario.
 
 S0 base     : revised arrivals (DOC-07593 + DOC-07361), eta <= 2026-11-01.

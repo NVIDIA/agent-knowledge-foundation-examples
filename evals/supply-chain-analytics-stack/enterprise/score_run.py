@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Score agent runs of the example on enterprise data: checkpoint answers, the q6 decision, and seconds per script.
 
 python3.12 evals/supply-chain-analytics-stack/enterprise/score_run.py OUT RUN_DIR [RUN_DIR ...] [--json FILE] [--rows FILE]

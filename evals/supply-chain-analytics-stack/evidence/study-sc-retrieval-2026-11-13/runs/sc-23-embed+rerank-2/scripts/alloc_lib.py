@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q4 (proposal) and Q5 (scenarios).
 
 LP (HiGHS via SciPy; CPU control for cuOpt LP). For each site-item i and need tier t (1 priority-contract firm net need,

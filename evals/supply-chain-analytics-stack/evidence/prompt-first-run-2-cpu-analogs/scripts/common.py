@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers: load the approved scenario.json and write receipts.
 
 Only reads ./scenario.json (the approved source). No credentials are read or written here.

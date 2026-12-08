@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for week 2026-11-02 (h=2 from last observed week 2026-10-19), backtested against baselines.
 pandas = CPU control for cuDF; scikit-learn Ridge = CPU control for cuML. BASE (fcst_weekly) is advisory and has no
 history of its own, so it cannot be backtested; it is used only as a labeled fallback."""

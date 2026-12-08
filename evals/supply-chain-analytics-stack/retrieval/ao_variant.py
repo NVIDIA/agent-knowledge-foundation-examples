@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Per-run: one Auto-Ontology catalog variant on WideWorldImporters, then native data-retriever schema linking.
 
 Usage: ao_variant.py VARIANT {ingest|eval} OUT.json

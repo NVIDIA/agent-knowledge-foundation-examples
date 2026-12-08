@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Record the backend that produced each file in outputs/ (CSV/NPZ files cannot carry it inline without changing their schema)."""
 import json
 from common import OUT, write_json, backend

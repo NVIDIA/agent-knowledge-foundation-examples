@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Independent lexical check of retrieval recall: titles that occur once in the corpus (non-template documents)
 versus the documents selected by q0_retrieve_docs.py. Pure Python, no model calls."""
 import json, re

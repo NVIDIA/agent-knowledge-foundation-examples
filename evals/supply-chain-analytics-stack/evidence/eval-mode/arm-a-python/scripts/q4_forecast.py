@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast per site-item for weeks 2026-10-26 (h=1) and 2026-11-02 (h=2).
 Origin: last complete history week 2026-10-19 (known as of 2026-10-26). Rolling-origin temporal backtest,
 model fitted only on weeks <= origin. CPU control for cuML (numpy lstsq / scikit-learn Ridge)."""

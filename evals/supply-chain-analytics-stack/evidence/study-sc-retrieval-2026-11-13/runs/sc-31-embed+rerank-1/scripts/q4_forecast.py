@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: what might demand be in the week of 2026-11-02 (the week the arriving units serve)?
 
 History: sales_hist_wk, 104 weeks 2024-10-28..2026-10-19, complete for all 300,113 site-items. Total weekly sales

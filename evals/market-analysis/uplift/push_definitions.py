@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Add (or remove) the governed definitions as Auto Ontology term and column descriptions, for the definitions arm.
 
   python3 evals/market-analysis/uplift/push_definitions.py TOKEN_FILE apply  BACKUP.json

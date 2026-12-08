@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short, by how much, by when, and which depend on the disrupted vendor.
 
 Graph: networkx DiGraph (CPU analog of cuGraph; dispatches to GPU via nx-cugraph backend

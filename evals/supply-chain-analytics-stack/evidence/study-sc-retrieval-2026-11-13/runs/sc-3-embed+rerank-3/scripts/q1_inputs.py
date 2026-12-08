@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: build the decision inputs (usable stock, firm due orders, expected supply after supplier revisions).
 
 Definitions follow SOP-114 (DOC-00762). Supplier revisions follow KCL-2026-118 (DOC-02102) and its

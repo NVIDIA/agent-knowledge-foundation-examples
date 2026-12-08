@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: build the decision inputs as of 2026-10-26 for need-by 2026-11-02.
 
 Sources: data/csv (same tables as warehouse.sqlite) and the documents retrieved by q0_retrieve_docs.py

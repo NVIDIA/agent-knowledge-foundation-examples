@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: evaluate today's equal-share plan (scenario.current_plan) under the baseline case.
 Backend: pandas (CPU analog of cuDF); run on GPU as `python -m cudf.pandas scripts/q2_current_plan.py`."""
 from __future__ import annotations

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3.12
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Render one OpenShell sandbox policy per arm combination (contract C-07).
 
     python3.12 sandbox/make_policy.py --arms retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier \

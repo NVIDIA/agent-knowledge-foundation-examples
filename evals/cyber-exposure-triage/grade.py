@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Grade one run of the cyber-exposure-triage example against the gold answers for its seed.
 
   python3.12 evals/cyber-exposure-triage/grade.py RUN OUT_TRUTH_OR_GOLD OUT_DIR [--judgments FILE] [--judge-model NAME]

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: forecast next-period demand per site from the three completed history periods.
 
 Backend: scikit-learn (CPU analog of cuML); run on GPU as

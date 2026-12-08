@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Ontology uplift on the enterprise dataset's O-* questions. Every arm sees the data (schema + value profile).
 
 Arms (same model, same single-query prompt for the first two; only the knowledge differs):

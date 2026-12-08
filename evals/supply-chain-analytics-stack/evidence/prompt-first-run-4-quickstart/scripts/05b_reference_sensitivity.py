@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5b - sensitivity of the matched equal-share reference to the (unstated) remainder rule.
 Enumerates every way to hand the integer remainder one unit each to distinct sites.
 Output: outputs/q5_reference_sensitivity.json

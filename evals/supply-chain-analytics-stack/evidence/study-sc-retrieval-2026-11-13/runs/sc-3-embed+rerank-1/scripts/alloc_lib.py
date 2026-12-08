@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by Q4/Q5. LP solved with SciPy HiGHS (CPU control for cuOpt LP); arrays saved for cuOpt.
 Decision grain: (site_id, item_id) among sites carrying the item; a site is supplied only by its own hub (dim_site.hub_id).
 Priority tiers (need net of usable stock, stock consumed in tier order):

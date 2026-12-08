@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loader. Backend labels are honest: everything here is CPU (no GPU on this host)."""
 import hashlib, json
 from pathlib import Path

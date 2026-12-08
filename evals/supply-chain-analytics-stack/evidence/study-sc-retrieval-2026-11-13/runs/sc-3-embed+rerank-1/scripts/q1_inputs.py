@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what we have to work with. Applies SOP-114 (DOC-00762) definitions and the Kestrel notices
 (DOC-02102 formal notice KCL-2026-118, DOC-02619 correction R1). CPU control for cuDF (pandas)."""
 import re

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Evaluator-only independent checks for a six-question run (not shown to the actor).
 Usage: python3.12 evals/supply-chain-analytics-stack/check_run.py RUN_DIR  (RUN_DIR has scenario.json, answers/, outputs/)
 v2: receipts found by content. v3: native parse/ontology receipts and the Gym verifier's optimality checks."""

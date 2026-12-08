@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 optional: ask the Auto-Ontology native text-to-SQL agent (supply_mvp catalog) for stock and
 firm due orders by site, then check its rows against scenario.json. Its answer is a proposal only.
 Run as:

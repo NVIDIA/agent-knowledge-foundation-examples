@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Deterministic verifier for the cyber exposure triage single-shot questions.
 
 Each row names one deterministic task (set_match, exact or numeric_tolerance in tasks.json), the OUT directory the

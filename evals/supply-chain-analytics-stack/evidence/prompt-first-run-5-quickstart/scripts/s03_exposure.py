@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short, by how much, by when, and supplier dependence (graph reachability)."""
 import json, networkx as nx
 from common import load, sites_frame, dump, OUT, BACKEND_DF

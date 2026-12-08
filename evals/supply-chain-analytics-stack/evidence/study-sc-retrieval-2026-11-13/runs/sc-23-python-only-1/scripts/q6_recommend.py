@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: package the proposal for review: allocation file (base case S0, confirmed arrivals only), hub x family totals,
 priority-customer status, lateral-transfer potential for gaps arrivals cannot reach, pending confirmations."""
 import json

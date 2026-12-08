@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's rules, and why? Exposure by site, hub and item family, and dependence on
 the disrupted supplier (Kestrel, sup_id 1). Graph part uses networkx (CPU control for cuGraph / nx-cugraph)."""
 import networkx as nx

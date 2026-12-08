@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for week 2026-11-02 (origin = last observed week 2026-10-19, horizon 2 weeks).
 Candidates: naive, MA4, seasonal-13 level-ratio, Ridge on lag features (scikit-learn = CPU control for cuML).
 Temporal holdout: targets in the last 13 observed weeks (one full 13-week cycle); training targets end before holdout origins."""
