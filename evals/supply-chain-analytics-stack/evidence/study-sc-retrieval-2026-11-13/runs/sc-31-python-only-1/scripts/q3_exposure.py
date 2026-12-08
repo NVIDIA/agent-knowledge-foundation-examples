@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under the current (REL) plan executed on revised arrivals, and why.
 Supplier -> hub -> site network built with networkx (CPU control for cuGraph) to measure Kestrel dependence."""
 import networkx as nx

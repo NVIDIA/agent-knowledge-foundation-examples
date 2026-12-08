@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation core shared by Q4/Q5. Integer waterfall per hub-item (separable):
 tier1 priority-contract firm net need -> tier2 other firm net need -> tier3 forecast need (equal fill ratio, i.e. pro-rata)
 -> tier4 remainder pro-rata to forecast. An LP of tiers 1-3 (HiGHS; arrays saved for cuOpt) is solved as a cross-check."""

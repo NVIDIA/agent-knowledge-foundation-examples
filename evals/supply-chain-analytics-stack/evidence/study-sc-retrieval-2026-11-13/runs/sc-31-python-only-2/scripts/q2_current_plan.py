@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what does today's plan do?  Current plan = highest-version REL plan (SOP-114) = plan_id 2 (v3, 2026-10-23).
 Reconstruct its rule, then project firm due-order coverage (a) on paper and (b) with what will actually arrive."""
 import pandas as pd

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply and expedite scenarios; proposal vs current rule on identical assumptions.
 Valid quotes only (as of 2026-10-26): DOC-02556 (frame, valid to 2026-11-05), DOC-05578 (drive, valid to 2026-11-05).
 DOC-00109 (sensor) expired 2026-10-25 -> excluded."""

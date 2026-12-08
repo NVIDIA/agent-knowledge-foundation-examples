@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Find decision-relevant documents and extract their facts.
 
 Retrieval: NVIDIA nemotron embed (cosine top-k) -> nemotron rerank, per query.

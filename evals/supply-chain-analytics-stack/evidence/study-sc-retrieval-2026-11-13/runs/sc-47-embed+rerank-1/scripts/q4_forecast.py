@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the week of 2026-11-02 (site x item), backtested against history.
 scikit-learn Ridge is the CPU control for cuML; per-series OLS is numpy. The supplied BASE forecast is advisory and
 has no past vintages, so it cannot be backtested; it is compared, not used."""

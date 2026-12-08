@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short and why; exposure by site/hub/family; dependence on the disrupted supplier.
 Graph part uses networkx as the CPU control for cuGraph (directed supplier->hub->site flow graph)."""
 import networkx as nx

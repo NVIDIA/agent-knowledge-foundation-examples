@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation engine shared by Q4/Q5.
 
 Decision: x[s,i] = units of the arriving supply of item i at hub h(s) sent to site s (integer, >= 0).

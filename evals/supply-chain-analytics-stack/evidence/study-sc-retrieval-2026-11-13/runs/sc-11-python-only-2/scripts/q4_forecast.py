@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for week 2026-11-02 per site and item from sales_hist_wk, backtested on held-out weeks.
 Methods: naive, MA4, 13-week-cycle seasonal with level adjustment, 52-week seasonal with YoY growth, pooled
 scikit-learn GBM (CPU control for cuML). BASE (fcst_weekly) cannot be backtested (future weeks only) and is

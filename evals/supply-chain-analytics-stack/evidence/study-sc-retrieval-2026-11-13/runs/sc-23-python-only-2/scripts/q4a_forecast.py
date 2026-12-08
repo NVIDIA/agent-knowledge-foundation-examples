@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast per site-item for the coverage week 2026-10-26..11-01 (h=1 from last observed week 2026-10-19)
 and 2026-11-02 (h=2, compared with the advisory BASE forecast). Temporal backtest on held-out weeks; simple baselines vs a
 scikit-learn model (CPU control for cuML). Selected method is used only as advisory demand in the allocation."""

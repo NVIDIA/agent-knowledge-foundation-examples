@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of what will actually arrive (revised ASN quantities, eta <= 2026-11-01), base case.
 Independent check: a per-hub-item sequential water-fill (no solver) must reproduce the LP's tier totals."""
 import json

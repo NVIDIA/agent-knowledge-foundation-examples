@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: stress scenarios and expedite, current rule vs proposed rule on identical inputs.
 Scenarios (assumptions, not supplier statements):
   S0 base          ASN revised by KCL-2026-118 and R1 (what Q4 used)

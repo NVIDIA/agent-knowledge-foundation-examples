@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Probe which runtimes listed in RUNTIMES.md are actually reachable. No credentials are printed or written."""
 import json, os, platform, shutil, subprocess, sys, urllib.request, time
 from pathlib import Path

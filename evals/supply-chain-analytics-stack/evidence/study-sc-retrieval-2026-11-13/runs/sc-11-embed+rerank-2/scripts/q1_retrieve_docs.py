@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: NVIDIA Nemotron embed (dense recall over all 8012 docs) + Nemotron rerank (precision).
 Hosted models run on NVIDIA inference API; the cosine search itself is NumPy (CPU)."""
 import json, os, re, urllib.request, urllib.error, time

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2 - current equal-share plan and projected due-order coverage at need_by (baseline supply 12).
 Backend: pure Python / pandas on CPU (deterministic arithmetic; cuDF analog not required at this size).
 Output: outputs/q2_current_plan_coverage.csv, outputs/q2_coverage.json

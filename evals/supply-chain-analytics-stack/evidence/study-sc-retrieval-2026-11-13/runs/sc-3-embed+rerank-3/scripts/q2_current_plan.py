@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: today's plan (highest-version REL plan per SOP-114) and its projected firm due-order coverage.
 
 Coverage at site x item = min(firm_due, usable_stock + allocation). Two supply views:

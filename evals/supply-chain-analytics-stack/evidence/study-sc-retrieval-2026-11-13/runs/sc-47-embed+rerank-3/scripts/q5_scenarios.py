@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply and expedite scenarios; current rule vs proposed LP on identical assumptions.
 
 Supply scenarios (each changes only supply; stock, firm lines, priority set, forecast held fixed):

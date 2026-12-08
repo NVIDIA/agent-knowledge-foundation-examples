@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Tiered, need-based allocation of hub-item arrivals to sites (proposed rule) and today's equal-split rule.
 Pure pandas/numpy so it runs unchanged under cudf.pandas."""
 import numpy as np

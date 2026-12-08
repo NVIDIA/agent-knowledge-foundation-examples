@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4: next-period (period 4) demand forecasts per site; method comparison on a one-step backtest.
 
 Explicit-feature methods via scikit-learn (cuML analog; GPU rerun: python -m cuml.accel scripts/q4_forecast_compare.py)

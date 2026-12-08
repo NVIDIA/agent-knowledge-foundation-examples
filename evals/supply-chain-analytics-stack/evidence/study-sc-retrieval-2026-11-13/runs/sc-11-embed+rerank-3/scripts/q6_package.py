@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: assemble the proposal for review (no approvals, bookings or releases).
 Reads prior outputs; writes answers/q6.json and outputs/q6_priority_lines.csv, outputs/q6_summary.json."""
 import json

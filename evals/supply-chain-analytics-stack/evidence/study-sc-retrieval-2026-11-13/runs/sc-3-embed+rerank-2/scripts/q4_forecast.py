@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the allocation window (week starting 2026-10-26, h=1) and the next week (2026-11-02, h=2)
 for every site-item in the Kestrel families (FRAME, SENSOR). scikit-learn = CPU control for cuML (cuml.accel can run it
 unchanged). Time-ordered backtest: train on targets before week index 91, hold out one full 13-week cycle (91..103).

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: evidence for what to take forward. Residual firm shortfall under the proposed allocation (base),
 what could still close it (later ASNs, surplus usable stock at sibling sites of the same hub, quotes),
 and a check of master-data tier codes against contract amendments. Writes answers/q6.json.

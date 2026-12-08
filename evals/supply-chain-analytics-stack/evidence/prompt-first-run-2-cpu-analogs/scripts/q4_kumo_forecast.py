@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: hosted Kumo relational regression of next-period site demand (comparison arm).
 
 Run with: /Users/cafzal/Documents/nvidia-libraries/.envs/kumo-latest/bin/python scripts/q4_kumo_forecast.py

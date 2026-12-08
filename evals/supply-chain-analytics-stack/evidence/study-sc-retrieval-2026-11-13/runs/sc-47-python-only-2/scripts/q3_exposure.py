@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's rule on binding supply, why, and dependence on Kestrel (sup 1)."""
 import numpy as np
 import pandas as pd

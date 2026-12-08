@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only lookups for checkpoints.json from existing outputs (no changes to outputs/ or answers q1-q6)."""
 import json
 import re

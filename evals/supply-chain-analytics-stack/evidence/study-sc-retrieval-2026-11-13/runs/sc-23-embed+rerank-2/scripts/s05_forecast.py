@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast per site-item from sales_hist_wk (104 complete weeks, last week 2026-10-19).
 Candidates (fit per series on a trailing 39-week window, vectorised over all series):
   OLS trend + 13-week phase dummies | OLS trend | 4-week mean | 13-week seasonal naive.

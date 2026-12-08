@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4/Q5 allocation. CPU CONTROL: exhaustive integer enumeration (exact for this size) + scipy HiGHS MILP
 cross-check of the primary objective. cuOpt is NOT installed; no cuOpt result is claimed.
 Decision: integer units x_s >= 0, sum x_s == supply (all pooled supply assigned; no transfers).

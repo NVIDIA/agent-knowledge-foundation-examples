@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of what will actually arrive (base supply = ASN + KCL-2026-118 + R1), firm orders first
 (P1 incl. in-force contract amendments), then the backtested need-by-week forecast, then weeks 2-4."""
 import hashlib

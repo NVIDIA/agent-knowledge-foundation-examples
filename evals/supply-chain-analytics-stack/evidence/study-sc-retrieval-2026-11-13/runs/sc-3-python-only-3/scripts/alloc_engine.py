@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation engine shared by Q4 (base) and Q5 (scenarios).
 
 Needs per site-item (units, EA), all computed on the same assumptions:

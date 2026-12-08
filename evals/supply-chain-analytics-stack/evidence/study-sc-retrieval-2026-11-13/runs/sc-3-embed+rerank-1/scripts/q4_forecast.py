@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for week 2026-11-02 (horizon 2 from last observed week 2026-10-19).
 Rolling-origin backtest of simple baselines vs a global gradient-boosting model (scikit-learn: CPU control for cuML),
 and a plausibility check of the advisory BASE forecast (fcst_weekly). pandas = CPU control for cuDF."""

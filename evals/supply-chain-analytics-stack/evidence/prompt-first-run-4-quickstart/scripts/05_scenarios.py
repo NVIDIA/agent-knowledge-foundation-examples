@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5 - re-run baseline / shortfall / expedite on identical assumptions (same stock, same firm orders,
 same MILP and tie-break rules). Current rules = matched equal-share reference recomputed per case.
 Fresh model built per case. Backend: SciPy HiGHS on CPU (cuOpt analog; cuOpt did not run).

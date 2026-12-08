@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse supply, demand upside, expedite (valid quotes only) and stock-rebalancing option.
 Every scenario evaluates the proposed policy and the current rule (equal split) on identical inputs."""
 import json

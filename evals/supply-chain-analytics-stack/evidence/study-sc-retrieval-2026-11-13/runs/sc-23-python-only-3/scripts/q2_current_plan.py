@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what does today's plan do? Current plan = highest version with status REL (SOP-114).
 Coverage of firm due orders (Q1) by usable stock + plan allocation, nominal and as-realizable after the supplier cut."""
 import numpy as np

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: proposed allocation of what will actually arrive by 2026-11-01 (formal notice + R1 quantities).
 Tiers: (1) contract-priority firm orders, (2) other firm due orders, (3) forecast week 2026-10-26 net of stock,
 then (4) remaining units pre-positioned pro-rata to forecast week 2026-11-02. LP via SciPy HiGHS (CPU control for cuOpt)."""

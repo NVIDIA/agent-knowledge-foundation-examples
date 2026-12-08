@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite?  Every scenario is run through BOTH the current REL rule and the
 proposed rule on identical inputs (same usable stock, firm due orders, history forecast; only the named parameter changes).
 Only quotations valid on the as-of date (2026-10-26) are used."""

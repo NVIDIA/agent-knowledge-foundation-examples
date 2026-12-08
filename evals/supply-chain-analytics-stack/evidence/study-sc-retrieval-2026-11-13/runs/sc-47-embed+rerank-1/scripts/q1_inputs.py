@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: what do we have to work with? Usable stock, firm due orders, expected supply (ASN + supplier notices),
 priority contracts. Definitions follow SOP-114 (DOC-06788)."""
 import re

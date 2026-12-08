@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of what will actually arrive by 2026-11-02 (receipts by 2026-11-01, formal-notice
 quantities). Rule (proposed): per hub-item, (1) contract-priority firm net need, (2) other firm net need,
 (3) next-week forecast net need, (4) remainder pro-rata to forecast; pro-rata within a tier. Certified against a

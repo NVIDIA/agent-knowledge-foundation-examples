@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers: load the approved scenario.json into a keyed pandas frame (cuDF analog).
 
 GPU rerun: python -m cudf.pandas scripts/<script>.py  (pandas calls dispatch to cuDF where supported).

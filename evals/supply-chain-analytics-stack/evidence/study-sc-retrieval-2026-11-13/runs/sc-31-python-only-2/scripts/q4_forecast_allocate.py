@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4: forecast demand for the week of 2026-11-02 where sales history supports it, then propose an allocation of the
 units that will actually arrive (KCL-2026-118 + R1, receipts by 2026-11-01).
 

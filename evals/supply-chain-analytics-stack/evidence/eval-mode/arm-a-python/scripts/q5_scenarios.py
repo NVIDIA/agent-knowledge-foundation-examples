@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse supply and paid expedite, proposed policy vs current rule on identical assumptions.
 Scenarios (all inputs fixed except the named change): stock 2026-10-26, firm due by 2026-11-02, forecast q4.
   base                         KCL-2026-118 + R1; hubs 6-8 Kestrel ASNs at ASN qty (no notice covers them)

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Allocation model shared by q4b (proposal) and q5 (scenarios). CPU control for cuOpt: SciPy HiGHS LP.
 
 Per hub (independent blocks), for each hub x item h with arrivals S_h and each site s served by the hub:

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short, and why? Exposure by site, hub and family under the current rule applied to the
 revised (formal-notice) supply; decomposition of each short unit into a cause; dependence on the disrupted
 supplier via a supplier -> hub -> site -> customer graph (networkx, CPU control for cuGraph)."""

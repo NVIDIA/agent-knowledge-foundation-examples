@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Optional cross-check of Q1 facts via the Auto-Ontology text-to-SQL catalog (supply_mvp).
 Answers are proposals; they are compared to scenario.json in s01c_crosscheck.py."""
 import json, time, traceback

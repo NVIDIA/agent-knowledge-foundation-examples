@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared loaders and business rules for the supply-chain decision (as of 2026-10-26, need-by 2026-11-02).
 
 Plain pandas so the scripts run unchanged under `python -m cudf.pandas`. Every output records the backend

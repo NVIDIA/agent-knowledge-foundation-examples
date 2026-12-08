@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: inventory of stock, firm due orders, history, supply cases and supplier notes.
 
 Backend: pandas (CPU analog of cuDF). Runs unchanged on GPU as

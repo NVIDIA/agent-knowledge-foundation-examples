@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Backend manifest for every file in outputs/ (CSV/NPZ files cannot carry a backend field without changing their schema)."""
 import hashlib
 import json

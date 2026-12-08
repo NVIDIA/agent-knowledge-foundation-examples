@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers. pandas/scikit-learn/SciPy-HiGHS/networkx are CPU controls for cuDF/cuML/cuOpt/cuGraph.
 Written with plain pandas API so `python -m cudf.pandas timed.py scripts/<x>.py` runs unchanged."""
 import json, hashlib, os, re

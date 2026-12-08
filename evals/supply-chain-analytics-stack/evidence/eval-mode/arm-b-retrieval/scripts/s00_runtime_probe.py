@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Record which runtimes actually exist. No credentials are printed or written."""
 import importlib, os, platform, shutil, sys
 from common import Timer, write_json, sha256, DB

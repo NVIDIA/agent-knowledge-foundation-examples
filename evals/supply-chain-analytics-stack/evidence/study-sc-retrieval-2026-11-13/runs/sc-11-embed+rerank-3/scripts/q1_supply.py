@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: build the governed planning base (stock, firm due orders, expected supply after supplier notices).
 Definitions follow SOP-114 (DOC-05444). Outputs:
   outputs/q1_site_item.parquet   site x item: usable stock (EA), firm due orders (all / priority-contract), forecast wk 11-02

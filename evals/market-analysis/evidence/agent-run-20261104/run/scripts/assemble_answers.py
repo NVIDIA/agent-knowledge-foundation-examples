@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Assemble answers/q1..q6.json from outputs/ and receipts/ (no new analysis except the Q5 realized-outcome observation)."""
 import json
 from pathlib import Path

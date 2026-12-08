@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1 document retrieval: NVIDIA embed (dense recall) + NVIDIA rerank (precision) over data/docs.
 Embedding calls use input_type (the endpoint rejected prefix-only requests with HTTP 400 'input_type required')."""
 import json, re

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4b: propose an allocation of what will actually arrive (expected in-time ASN units after supplier notices).
 
 Policy (proposal, for review): within each hub-item, fill (1) priority-account firm orders, (2) all other firm

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse supply and paid expedite, comparing the current rule (equal split) and the proposed waterfall on
 identical inputs. Only valid quotes are used (as-of 2026-10-26): frame (DOC-07509, valid to 11-05) and drive
 (DOC-05942, valid to 11-05). The sensor quote (DOC-01889) expired 2026-10-25 and is excluded."""

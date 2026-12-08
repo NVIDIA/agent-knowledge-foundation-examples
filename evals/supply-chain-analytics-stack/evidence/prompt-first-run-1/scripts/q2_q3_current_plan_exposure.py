@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2+Q3: current equal-share plan coverage at need_by, per-site exposure, and vendor dependency.
 CPU CONTROL: pandas-free arithmetic + networkx reachability (cuGraph not installed; no GPU)."""
 import networkx as nx

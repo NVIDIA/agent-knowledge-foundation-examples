@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: firm-due shortfall under today's rule on revised arrivals, by site/hub/family, with cause attribution and
 Kestrel (sup_id 1) dependence. One-hop joins only (supplier->hub->site is a fixed tree), so no graph algorithm is
 used. CPU control for cuDF."""

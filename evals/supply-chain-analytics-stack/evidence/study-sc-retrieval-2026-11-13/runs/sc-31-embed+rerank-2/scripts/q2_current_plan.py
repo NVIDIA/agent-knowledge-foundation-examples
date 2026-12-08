@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q2: what does today's plan do? Current plan = highest-version REL plan (SOP-114) -> plan_id 2, v3.
 
 Coverage of firm due orders per site-item = min(due, usable stock + allocation) / due.

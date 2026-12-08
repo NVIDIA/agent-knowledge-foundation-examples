@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Embed + rerank retrieval over data/docs (NVIDIA hosted models), then parse the retrieved governing documents."""
 import json, os, re, time, urllib.request
 import numpy as np

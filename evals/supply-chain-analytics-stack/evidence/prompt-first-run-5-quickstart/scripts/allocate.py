@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Lexicographic allocation MILP. SciPy milp (HiGHS) is a CPU control for cuOpt; arrays are saved for a cuOpt rerun.
 
 Decision: x_i = integer units of pooled supply to site i (i in sorted site order).

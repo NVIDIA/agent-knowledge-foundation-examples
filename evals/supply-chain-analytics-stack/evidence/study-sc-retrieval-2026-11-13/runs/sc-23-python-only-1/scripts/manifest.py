@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Record, for every file in outputs/, the producing script, the backend that actually ran, and a sha256."""
 import hashlib, json
 from common import OUT, backend

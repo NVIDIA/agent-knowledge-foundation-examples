@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a: demand forecast for the as-of -> need-by week (wk 2026-10-26, h=1) and the following week (2026-11-02, h=2).
 Global explicit-feature models (scikit-learn as CPU control for cuML) vs naive baselines, time-based holdout.
 The advisory fcst_weekly BASE (starts 2026-11-02) is compared, not used as truth."""

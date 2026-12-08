@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q3: which sites fall short under today's rule on what will actually arrive, and why.
 Shortfall = firm due - min(firm due, usable stock + current-rule allocation of revised arrivals) per site-item.
 Root cause per short site-item (first that applies):

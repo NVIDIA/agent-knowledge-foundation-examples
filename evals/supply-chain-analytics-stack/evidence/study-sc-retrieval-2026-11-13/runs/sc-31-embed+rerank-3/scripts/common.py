@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers. CPU control path: pandas/sqlite3 (CPU control for cuDF); runs unchanged under cudf.pandas."""
 import json, sqlite3, os
 from pathlib import Path

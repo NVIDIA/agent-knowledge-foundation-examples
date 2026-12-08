@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared helpers: paths, constants from data/SOURCE.md and SOP-114 (DOC-06788), backend labels."""
 import json
 import re

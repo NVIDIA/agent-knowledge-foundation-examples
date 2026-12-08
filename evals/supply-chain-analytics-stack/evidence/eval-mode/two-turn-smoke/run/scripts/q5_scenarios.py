@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: what if it gets worse, or we pay to expedite? Every case is solved fresh and evaluated for BOTH the
 proposed LP policy and the current rule (REL v3 shares scaled to arriving units) under identical supply,
 stock, firm orders and forecast. Only quotes valid on 2026-10-26 are used."""

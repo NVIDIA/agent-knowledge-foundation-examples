@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q1: usable stock, firm due orders, expected supply (ASN with binding supplier revisions), quotes, priority contracts.
 Documents used are the ones surfaced by scripts/q1_retrieve_docs.py (outputs/q1_retrieval.json); this script parses them.
 """

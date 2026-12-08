@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: downside supply scenarios and expediting, current rule vs proposed rule on identical inputs.
 Only quotes valid on the as-of date (2026-10-26) are used."""
 import json

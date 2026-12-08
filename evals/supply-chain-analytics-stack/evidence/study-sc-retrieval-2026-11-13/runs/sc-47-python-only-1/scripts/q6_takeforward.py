@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q6: assemble the recommendation package (proposal only) and quantify one lever outside the arrival allocation:
 within-hub stock transfers to firm-order shortfalls that no arrival can reach."""
 import json

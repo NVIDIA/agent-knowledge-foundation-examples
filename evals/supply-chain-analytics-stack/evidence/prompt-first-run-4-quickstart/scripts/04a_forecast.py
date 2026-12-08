@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4a - advisory next-period demand forecasts per site from 3 completed periods.
 Backend: scikit-learn LinearRegression on CPU (CPU analog of cuML LinearRegression; cuML not installed,
 no GPU) + numpy baselines. Kumo not run: 9 rows in one table with no relational context beyond the

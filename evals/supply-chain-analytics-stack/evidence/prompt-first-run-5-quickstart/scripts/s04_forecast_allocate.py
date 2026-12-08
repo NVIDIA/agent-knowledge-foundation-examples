@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q4: advisory next-period demand forecasts (3 methods, one-origin backtest) and the candidate allocation.
 
 Forecasts are ADVISORY model estimates; firm orders_due remain the allocation basis.

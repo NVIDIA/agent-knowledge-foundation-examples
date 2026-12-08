@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 """Q5: worse-supply and expedite scenarios; proposed LP vs today's equal-split rule on identical supply.
 Valid quotes only (as of 2026-10-26): DOC-02167 drive 660 @ USD 24 (valid to 2026-11-05), DOC-01531 frame 517 @ USD 40
 (valid to 2026-11-05). DOC-04007 sensor 641 @ USD 24 expired 2026-10-25 -> excluded."""
