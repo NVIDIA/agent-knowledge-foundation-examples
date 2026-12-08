@@ -554,6 +554,10 @@ def main(argv=None):
         if host:
             os.environ['AUTO_ONTOLOGY_HOST'] = host  # make_policy renders the deployment endpoint from the environment
             meta['ontology_host'] = host
+        if arms.get('model') == 'frontier' and not (args.dry_run or args.no_sandbox_demo or args.docker_sandbox) \
+                and not os.environ.get('FRONTIER_CHAT_HOST', '').strip():
+            raise RunnerError('FRONTIER_CHAT_HOST is not set: model=frontier is blocked, not run against the policy placeholder '
+                              '(no chat endpoint is built in; set FRONTIER_CHAT_HOST and FRONTIER_MODEL_API_KEY, see sandbox/README.md)')
         mp = load_make_policy()
         policy_path, sha, _ = render_policy(mp, arms, run)
         meta.update(policy_sha256=sha, policy_path=str(policy_path))

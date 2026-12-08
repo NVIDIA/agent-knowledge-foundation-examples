@@ -25,6 +25,6 @@ command = "pi"
 # Decision D-12 (2026-11-17): claude-opus-5-5 through the operator's inference hub, the route
 # the supply-chain example used (model azure/anthropic/claude-opus-5-5). Same host as
 # FRONTIER_CHAT_HOST in the policy and providers/inference-hub.yaml.
-openai_base_url = "https://inference-api.nvidia.com/v1"
+openai_base_url = "https://inference-hub.example.com/v1"
 # 0 disables the response-header wait limit (long reasoning turns).
 response_timeout_secs = 0

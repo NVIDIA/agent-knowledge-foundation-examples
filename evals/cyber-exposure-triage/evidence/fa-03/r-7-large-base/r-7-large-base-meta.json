@@ -10,7 +10,7 @@
   "models": {
     "arm": "frontier",
     "id": "claude-opus-5-5",
-    "url": "https://inference-api.nvidia.com/v1",
+    "url": "https://inference-hub.example.com/v1",
     "route_model": "azure/anthropic/claude-opus-5-5",
     "key_env": "FRONTIER_MODEL_API_KEY",
     "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",

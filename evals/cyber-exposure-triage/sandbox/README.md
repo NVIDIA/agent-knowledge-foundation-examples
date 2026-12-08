@@ -81,7 +81,7 @@ confirm or replace them.
 6. Under `landlock.compatibility: hard_requirement`, every listed path must exist in the image at start. The image creates `/sandbox`, `/sandbox-documents`, `/home/sandbox/relay/logs`; the gpu delta lists `/dev/nvidia*` nodes that exist only when `--gpu` injects them.
 7. ~~`openshell sandbox upload` into `/sandbox`~~ SETTLED by SP-03 (2026-11-19, decision D-15): uploads run under the sandbox's Landlock policy, are filtered by git-ignore, and extract under the source's basename, and filesystem grants cannot be removed after start; a read-only run root therefore cannot be filled by upload. The run enters as a per-run image layer (`make_policy.image_plan`: FROM the sandbox image, COPY the staged run to `/sandbox` and the documents to `/sandbox-documents` when mounted), built on the host by the runner and removed after the run.
 8. The ATOF sink accepts an absolute `output_directory` (`/home/sandbox/relay/logs`); the docs show a relative example only.
-9. Pi's NVIDIA NIM provider and its custom OpenAI-compatible provider for the inference hub call only `/v1/chat/completions` and `/v1/models` (D-12: the frontier arm reaches `claude-opus-5-5` at `inference-api.nvidia.com`, as the supply-chain runs did). Any other path appears as an `HTTP:` denial and the rule gains a path. Pi's custom provider definition (base URL, model id `azure/anthropic/claude-opus-5-5`, key variable `FRONTIER_MODEL_API_KEY`) is written in SP-02.
+9. Pi's NVIDIA NIM provider and its custom OpenAI-compatible provider for the inference hub call only `/v1/chat/completions` and `/v1/models` (D-12: the frontier arm reaches `claude-opus-5-5` at `inference-hub.example.com`, as the supply-chain runs did). Any other path appears as an `HTTP:` denial and the rule gains a path. Pi's custom provider definition (base URL, model id `azure/anthropic/claude-opus-5-5`, key variable `FRONTIER_MODEL_API_KEY`) is written in SP-02.
 12. SETTLED by SP-04 (2026-11-19): `openshell sandbox exec` runs its command with its own environment, not the image's ENV: inside the session HOME is the run root `/sandbox` and the image variables are absent. The runner therefore exports `HOME`, `PI_CODING_AGENT_DIR`, `NEMO_RELAY_PI_FAIL`, `NX_CUGRAPH_AUTOCONFIG` and the CUDA cache paths in its exec string (`run_agent.SANDBOX_ENV`), and the GPU image installs `sitecustomize.py` so every Python process defaults the cupy, numba and CUDA caches to `/home/sandbox` even when started by the agent's own shell.
 10. GPU: the policy schema has no GPU key; `--gpu` is the mechanism and the device nodes are runtime-only grants (Default Policy page: added only when present, not saved in the policy). `gpu-gpu.yaml` keeps `/dev/nvidiactl` and `/dev/nvidia0` as the arm's policy marker. Whether cuDF and nx-cugraph work inside an OpenShell sandbox on the L40S is SP-04's question (`spike/sp04_gpu.py`).
 11. The Auto Ontology endpoint is granted with `access: read-write` because its API paths are deployment-specific; SP-03 may replace it with path rules. D-16 (2026-11-19): the deployment is a Compose instance on the L40S host, reached at the Docker bridge address on port 3000 over plain HTTP; `spike/ontology_placement.py` renders `providers/auto-ontology.yaml` with that endpoint and imports it, and checks the private address, the plain-HTTP endpoint and the `x-api-key` credential (auth_style `header`) from inside a sandbox. The first profile draft said `bearer`, which the client never sends.
@@ -120,8 +120,15 @@ python3.12 evals/cyber-exposure-triage/sandbox/make_policy.py \
   --arms retrieval=none,ontology=auto_ontology,gpu=gpu,model=nemotron --summary
 ```
 
-Environment at render time: `FRONTIER_CHAT_HOST` (default `inference-api.nvidia.com`) and `AUTO_ONTOLOGY_HOST`
+Environment at render time: `FRONTIER_CHAT_HOST` (required for `model=frontier`, which `run_agent.py` refuses without it; otherwise the placeholder `inference-hub.example.com`) and `AUTO_ONTOLOGY_HOST`
 (host, `host:port` or `https://host[:port]`; placeholder `auto-ontology.example.internal` otherwise).
+
+**Using `model=frontier`.** No chat endpoint is built in. Set `FRONTIER_CHAT_HOST` and `FRONTIER_MODEL_API_KEY`, and replace the
+placeholder host `inference-hub.example.com` with the same host in the four files that are baked into the image or the profile
+before building: `pi/models.json` (`baseUrl`), `relay/config-frontier.toml` (`openai_base_url`),
+`policies/providers/inference-hub.yaml` (the endpoint host) and the example's `models.json` (`agent_models.frontier.url`).
+The recorded pilot evidence used a frontier endpoint that is not named in this repository; its host is redacted to the placeholder, so
+a policy file's sha256 in the run meta is that of the original, unredacted policy.
 
 Importable API (`importlib` the file, no package needed):
 

@@ -48,7 +48,7 @@ ARMS = {
     'nemotron': {'provider': 'nvidia', 'model': 'nvidia/nemotron-3.5-super-vl-120b-a12b', 'key_env': 'NVIDIA_API_KEY',
                  'relay_config': 'config-nemotron.toml', 'chat_host': 'integrate.api.nvidia.com'},
     'frontier': {'provider': 'inference-hub', 'model': 'azure/anthropic/claude-opus-5-5', 'key_env': 'FRONTIER_MODEL_API_KEY',
-                 'relay_config': 'config-frontier.toml', 'chat_host': 'inference-api.nvidia.com'},
+                 'relay_config': 'config-frontier.toml', 'chat_host': 'inference-hub.example.com'},
 }
 
 

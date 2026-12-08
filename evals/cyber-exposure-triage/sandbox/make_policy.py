@@ -17,8 +17,8 @@ The base policy (policies/base.yaml) is deep-merged with one delta file per arm
 
 Placeholders in string values: {RUN} (run root inside the sandbox, default /sandbox),
 {DOCUMENTS} (documents root, /sandbox-documents), {FRONTIER_CHAT_HOST} (env
-FRONTIER_CHAT_HOST, default inference-api.nvidia.com: the OpenAI-compatible inference hub
-route to claude-opus-5-5, decision D-12), {AUTO_ONTOLOGY_HOST} and
+FRONTIER_CHAT_HOST: the host of the OpenAI-compatible chat endpoint for the model=frontier
+arm; no real endpoint is built in, the example.com placeholder only keeps other arms rendering), {AUTO_ONTOLOGY_HOST} and
 {AUTO_ONTOLOGY_PORT} (env AUTO_ONTOLOGY_HOST as host, host:port or https://host[:port];
 placeholder host otherwise). A value that is exactly one placeholder takes the variable's
 native type, so "{AUTO_ONTOLOGY_PORT}" renders as an integer.
@@ -69,7 +69,7 @@ EMBED_PATH = "/v1/embeddings"
 RERANK_PATH = "/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
 CHAT_NEMOTRON_PATH = "/v1/chat/completions"
 CHAT_FRONTIER_PATH = "/v1/chat/completions"  # OpenAI-compatible route on the inference hub (D-12)
-FRONTIER_CHAT_HOST_DEFAULT = "inference-api.nvidia.com"
+FRONTIER_CHAT_HOST_DEFAULT = "inference-hub.example.com"  # placeholder: set FRONTIER_CHAT_HOST for model=frontier
 FRONTIER_PROVIDER_ID = "inference-hub"  # policies/providers/inference-hub.yaml holds FRONTIER_MODEL_API_KEY
 AUTO_ONTOLOGY_HOST_PLACEHOLDER = "auto-ontology.example.internal"
 

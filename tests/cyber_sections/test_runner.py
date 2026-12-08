@@ -139,7 +139,7 @@ elif args[0] == 'logs':
     print('NET:OPEN [MED] DENIED /usr/local/bin/python3.12(64) -> ai.api.nvidia.com:443 [policy_denied]')
     print('[sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1')
     print('[sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=2 network_activity_count=1')
-    print('NET:OPEN [LOW] ALLOWED /usr/local/bin/nemo-relay(12) -> inference-api.nvidia.com:443')
+    print('NET:OPEN [LOW] ALLOWED /usr/local/bin/nemo-relay(12) -> inference-hub.example.com:443')
 elif args[:2] == ['rule', 'get']:
     print(json.dumps([{'host': 'ai.api.nvidia.com', 'port': 443, 'binary': '/usr/local/bin/python3.12', 'status': 'pending'}]))
 elif args == ['--version']:
@@ -182,9 +182,21 @@ def fake_bin(tmp_path_factory):
 
 
 def run_agent_with(fake_bin, log, out, run, arms, *extra):
-    env = {**os.environ, 'PATH': f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', 'FAKE_LOG': str(log)}
+    env = {**os.environ, 'PATH': f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', 'FAKE_LOG': str(log),
+           'FRONTIER_CHAT_HOST': 'inference-hub.example.com'}  # no frontier endpoint is built in
     cmd = [sys.executable, str(RUNNER), str(out), '--arms', arms, '--run', str(run), *extra]
     return subprocess.run(cmd, capture_output=True, text=True, env=env)
+
+
+def test_frontier_arm_is_blocked_without_a_chat_host(small, fake_bin, tmp_path):
+    out, _ = small
+    log = tmp_path / 'log'
+    env = {k: v for k, v in os.environ.items() if k != 'FRONTIER_CHAT_HOST'}
+    env.update(PATH=f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', FAKE_LOG=str(log))
+    result = subprocess.run([sys.executable, str(RUNNER), str(out), '--arms', ARMS, '--run', str(tmp_path / 'r-nohost')],
+                            capture_output=True, text=True, env=env)
+    assert result.returncode != 0 and 'FRONTIER_CHAT_HOST is not set' in result.stderr + result.stdout
+    assert not log.exists() or 'sandbox create' not in log.read_text()
 
 
 def test_demo_runs_harness_in_run_and_is_never_an_eval(small, fake_bin, tmp_path):
@@ -557,7 +569,8 @@ def test_relay_cleanup_failure_after_agent_end_is_recorded_not_fatal(small, fake
     the agent's leftover processes; the run counts as completed and Relay's exit is kept beside it."""
     out, _ = small
     run, log = tmp_path / 'r-relay', tmp_path / 'log'
-    env = {**os.environ, 'PATH': f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', 'FAKE_LOG': str(log), 'FAKE_RELAY_CLEANUP_FAILS': '1'}
+    env = {**os.environ, 'PATH': f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', 'FAKE_LOG': str(log), 'FAKE_RELAY_CLEANUP_FAILS': '1',
+           'FRONTIER_CHAT_HOST': 'inference-hub.example.com'}
     result = subprocess.run([sys.executable, str(RUNNER), str(out), '--arms', ARMS, '--run', str(run)], capture_output=True, text=True, env=env)
     assert result.returncode == 0, result.stdout + result.stderr
     meta = meta_of(run)
@@ -570,7 +583,8 @@ def test_sandbox_run_that_hits_its_budget_is_recorded_timed_out_and_still_collec
     is downloaded for the grader, never re-run with more time."""
     out, _ = small
     run, log = tmp_path / 'r-budget', tmp_path / 'log'
-    env = {**os.environ, 'PATH': f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', 'FAKE_LOG': str(log), 'FAKE_EXEC_SLEEP': '20'}
+    env = {**os.environ, 'PATH': f'{fake_bin}{os.pathsep}{os.environ.get("PATH", "")}', 'FAKE_LOG': str(log), 'FAKE_EXEC_SLEEP': '20',
+           'FRONTIER_CHAT_HOST': 'inference-hub.example.com'}
     cmd = [sys.executable, str(RUNNER), str(out), '--arms', ARMS, '--run', str(run), '--budget', '2']
     result = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
     assert result.returncode == 1, result.stdout + result.stderr

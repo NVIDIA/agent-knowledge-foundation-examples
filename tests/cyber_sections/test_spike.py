@@ -75,7 +75,7 @@ def test_prepare_probe_rewrites_the_atof_sink(sp02, tmp_path):
     assert 'output_directory = "/home/sandbox' not in plugins and f'output_directory = "{logs}"' in plugins
     assert 'integrate.api.nvidia.com' in (relay / 'config.toml').read_text()
     probe2, relay2, _ = sp02.prepare_probe(tmp_path, 'frontier', 'force')
-    assert 'inference-api.nvidia.com' in (relay2 / 'config.toml').read_text()
+    assert 'inference-hub.example.com' in (relay2 / 'config.toml').read_text()
 
 
 # ------------------------------------------------------------------ SP-03 (the live run is host-only)

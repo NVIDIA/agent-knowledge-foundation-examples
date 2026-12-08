@@ -17,7 +17,7 @@
   "nemo_relay": "nemo-relay 0.11.0",
   "provider": "inference-hub",
   "model": "azure/anthropic/claude-opus-5-5",
-  "chat_host": "inference-api.nvidia.com",
+  "chat_host": "inference-hub.example.com",
   "key_env": "FRONTIER_MODEL_API_KEY",
   "key_set": true,
   "models_json": "~/.pi/agent/models.json",

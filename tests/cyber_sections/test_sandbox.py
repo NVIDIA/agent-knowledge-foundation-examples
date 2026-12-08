@@ -28,7 +28,7 @@ mp = _load() if MAKE_POLICY.exists() else None
 
 EMBED = "integrate.api.nvidia.com/v1/embeddings"
 RERANK = "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
-CHAT = {"frontier": "inference-api.nvidia.com", "nemotron": "integrate.api.nvidia.com"}
+CHAT = {"frontier": "inference-hub.example.com", "nemotron": "integrate.api.nvidia.com"}
 CHAT_PATH = "/v1/chat/completions"  # both model arms are OpenAI-compatible (D-12)
 PYTHON = "/usr/local/bin/python3.12"
 RELAY = "/usr/local/bin/nemo-relay"

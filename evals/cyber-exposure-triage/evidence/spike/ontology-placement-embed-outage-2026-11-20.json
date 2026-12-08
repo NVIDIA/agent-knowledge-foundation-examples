@@ -158,7 +158,7 @@
    },
    "denied_hosts": [
     "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
-    "inference-api.nvidia.com/v1/chat/completions",
+    "inference-hub.example.com/v1/chat/completions",
     "integrate.api.nvidia.com/v1/embeddings"
    ],
    "gpu": false,

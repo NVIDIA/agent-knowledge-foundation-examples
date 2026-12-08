@@ -34,7 +34,7 @@ network_policies:
     - path: /usr/local/bin/nemo-relay
     endpoints:
     - enforcement: enforce
-      host: inference-api.nvidia.com
+      host: inference-hub.example.com
       port: 443
       protocol: rest
       rules:
