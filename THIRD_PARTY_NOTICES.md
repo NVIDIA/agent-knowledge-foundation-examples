@@ -1,6 +1,6 @@
 # Third-party license and source notices
 
-The root [Apache 2.0 license](LICENSE.md) applies to NVIDIA-authored source unless a component declares its own license.
+The root [Apache 2.0 license](LICENSE.md) applies to the NVIDIA-authored source released in this repository.
 Copied components retain their upstream attribution and notices. The [dependency manifest](DEPENDENCIES.md)
 identifies licenses and versions for packages that users install.
 
@@ -8,10 +8,6 @@ identifies licenses and versions for packages that users install.
 
 - The [skill lockfile](skills.lock.json) records the origins and pinned source revisions for cuDF, cuML,
   cuOpt, and Auto Ontology. See their upstream texts below and the notices retained alongside copied files.
-- The `accelerated-computing-cudf` skill is copyright © 2026 NVIDIA CORPORATION & AFFILIATES.
-  The [pinned upstream skill](https://github.com/NVIDIA/cudf/blob/26d20b66654c3594c553d99a9efddbfb94c1c7ee/skills/accelerated-computing-cudf/SKILL.md)
-  declares `CC-BY-4.0 AND Apache-2.0`. This release changes the skill's license declaration to
-  [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
 - The cuGraph skill was first proposed in [rapidsai/cugraph#5674](https://github.com/rapidsai/cugraph/pull/5674)
   and is maintained here. The NVIDIA-authored snapshot uses Apache 2.0.
 - The NVIDIA-authored market analytics files are adapted from the market demo. Their
@@ -29,8 +25,7 @@ the applicable [NVIDIA terms](https://docs.nvidia.com/cuda/eula/index.html).
 | --- | --- | --- |
 | auto-ontology | [8ff3060a29bb8cb7c301ecf3945fc0a5fab009eb](https://raw.githubusercontent.com/NVIDIA/auto-ontology/8ff3060a29bb8cb7c301ecf3945fc0a5fab009eb/LICENSE) — Copied skills at the lockfile revision and optional evaluator source | [LICENSE](licenses/auto-ontology/LICENSE) |
 | cuda-pathfinder | [1.9.1](https://files.pythonhosted.org/packages/62/8e/e6101ff068e7e78b362879ffc0c7cbfe68c9742943c9b034f009fe19f88f/cuda_pathfinder-1.9.1-py3-none-any.whl) | [licenses/LICENSE](licenses/cuda-pathfinder/licenses/LICENSE) |
-| `accelerated-computing-cudf` skill | [Pinned cuDF skill source](https://github.com/NVIDIA/cudf/blob/26d20b66654c3594c553d99a9efddbfb94c1c7ee/skills/accelerated-computing-cudf/SKILL.md) | [CC-BY-4.0 legal text](licenses/cudf/CC-BY-4.0.txt) |
-| cuDF project and GPU package source | [Upstream Apache-2.0 license](https://raw.githubusercontent.com/NVIDIA/cudf/26d20b66654c3594c553d99a9efddbfb94c1c7ee/LICENSE) | [Apache-2.0 license](licenses/cudf/LICENSE) |
+| cudf | [26d20b66654c3594c553d99a9efddbfb94c1c7ee](https://raw.githubusercontent.com/NVIDIA/cudf/26d20b66654c3594c553d99a9efddbfb94c1c7ee/LICENSE) — Copied skill at the lockfile revision and cuDF project source | [LICENSE](licenses/cudf/LICENSE) |
 | cugraph | [main](https://raw.githubusercontent.com/rapidsai/cugraph/main/LICENSE) — cuGraph project source for the graph wheels | [LICENSE](licenses/cugraph/LICENSE) |
 | cuml | [8c48fcb8929bb564bd7286c06ec9ba130e821d3c](https://raw.githubusercontent.com/NVIDIA/cuml/8c48fcb8929bb564bd7286c06ec9ba130e821d3c/LICENSE) — Copied skill at the lockfile revision and cuML project source | [LICENSE](licenses/cuml/LICENSE) |
 | cuopt | [d9c73c82fcd58276b8a5842bf227f4548c63aa53](https://raw.githubusercontent.com/NVIDIA/cuopt/d9c73c82fcd58276b8a5842bf227f4548c63aa53/LICENSE) — Copied skills at the lockfile revision and cuOpt project source | [LICENSE](licenses/cuopt/LICENSE) |
