@@ -79,11 +79,15 @@ Each example runs in two modes:
 
 See the [dependency license manifest](DEPENDENCIES.md) for package licenses and source references.
 
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party attributions and the
+[`licenses/` directory](licenses/) for bundled license texts. The adapted `market_analytics`
+component includes its own [LICENSE](evals/market-analysis/gpu/market_analytics/LICENSE)
+and [NOTICE](evals/market-analysis/gpu/market_analytics/NOTICE).
+
 ## Provenance
 
-Copied from [`NVIDIA-dev/agentic-analytics-experiments`](https://github.com/NVIDIA-dev/agentic-analytics-experiments):
-supply-chain allocation and market analysis at `568185e` (main), provider billing integrity at `8db8694`
-([PR #17](https://github.com/NVIDIA-dev/agentic-analytics-experiments/pull/17)). Changes in this copy: links to
-files that stayed behind point to the source repository, four study scripts take paths from the environment instead
+Copied from an internal NVIDIA research repository (`agentic-analytics-experiments`, not publicly accessible):
+supply-chain allocation and market analysis at commit `568185e` (main), provider billing integrity at `8db8694`
+(PR #17). Changes in this copy: files that stayed behind are not linked, four study scripts take paths from the environment instead
 of a local machine, and archived skills are left out. The cuDF, cuML and cuGraph skills are snapshots of upstream
 skill proposals that were not merged upstream; the cuOpt and ontology skills come from merged upstream sources.

@@ -177,8 +177,7 @@ config file, with only the steps that need a person left manual, see the kit's
 [full-stack tooling](../../evals/supply-chain-analytics-stack/fullstack/README.md).
 
 For a quick GPU demo on the small scenario's schema, `scale_scenario.py --sites 5000 --periods 104 --hubs 40` writes a
-larger `scenario.json` for `PROMPT.md`. For production-scale GPU receipts, see
-[supply-chain-forecast-to-commit](https://github.com/NVIDIA-dev/agentic-analytics-experiments/tree/568185e502585d3487a85b534a85ffd476859d86/examples/supply-chain-forecast-to-commit).
+larger `scenario.json` for `PROMPT.md`. Production-scale GPU receipts (the `supply-chain-forecast-to-commit` example) are in the internal source repository and are not included here.
 
 ## Recorded runs
 
