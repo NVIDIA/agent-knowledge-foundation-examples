@@ -87,7 +87,7 @@ from the evaluated agent: it discusses the evaluator's design and the planted st
   (5 to 9 s each), hosted Kumo (6 s) and Nemotron retrieval (15 s). The checker passed 67 of 67 checks and the judge passed all
   six criteria. A script chose each step, so this shows the components and evaluation work together, not how hard the
   questions are for a model. The driver calls the tools that version shipped, so it does not run against the current example.
-  Report: [`user-testing/RUN-20261103-MARKET-ANALYSIS-LIVE-ALL-COMPONENTS.md`](https://github.com/NVIDIA-dev/agentic-analytics-experiments/blob/568185e502585d3487a85b534a85ffd476859d86/user-testing/RUN-20261103-MARKET-ANALYSIS-LIVE-ALL-COMPONENTS.md).
+  The full report (`RUN-20261103-MARKET-ANALYSIS-LIVE-ALL-COMPONENTS.md`) is in the internal source repository and is not included here.
 
 - **Auto Ontology over MCP (2026-11-03).** An MCP client (MCP Python SDK 1.30) signed in with OAuth through a browser over
   an SSH tunnel and called the server's tools; every call was authorized by that sign-in and validated through Auto
