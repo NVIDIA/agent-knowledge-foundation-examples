@@ -20,7 +20,7 @@
     "nemo_gym_executed": false,
     "weights_or_checkpoints_updated": false,
     "answer": "accepted-decision-workflow.md",
-    "standalone_report": "https://github.com/NVIDIA-dev/agentic-analytics-experiments/blob/bab7da4/examples/analytics-stack-mvp/evidence/accepted-decision-workflow.html"
+    "standalone_report": "accepted-decision-workflow.html (internal source repository, bab7da4; not included here)"
   },
   "native_boundary": "Real Nemotron actor and embedding service; real separate model judge. Analytical library targets, plain-text parsing, lexical search and seed ontology remain reference/scaffold unless explicitly bound. Embedding vectors are stored for a future cuVS consumer; the lexical reference does not consume them. No operational writes or approvals.",
   "retained_development_outcomes": [
