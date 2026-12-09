@@ -1,7 +1,7 @@
 ---
 name: accelerated-computing-cudf
 description: Official NVIDIA-authored guidance for NVIDIA cuDF GPU DataFrames, pandas acceleration, dask-cuDF, ETL, joins, groupby, CSV/Parquet I/O, nullable semantics, and multi-GPU DataFrame workloads.
-license: CC-BY-4.0
+license: CC-BY-4.0 AND Apache-2.0
 metadata:
   author: NVIDIA
   tags:
@@ -14,7 +14,7 @@ metadata:
 
 <!--
 SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-SPDX-License-Identifier: CC-BY-4.0
+SPDX-License-Identifier: CC-BY-4.0 AND Apache-2.0
 -->
 
 # cuDF & dask-cuDF Implementer's Guide
