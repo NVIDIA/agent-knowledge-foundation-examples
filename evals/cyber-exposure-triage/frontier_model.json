@@ -1,0 +1,13 @@
+{
+  "note": "The model=frontier comparison arm of the eval kit (evals/cyber-exposure-triage/run_agent.py reads it next to the example's models.json agent_models). It lives with the evals, not the example: the example's models.json names only NVIDIA-hosted services, and the agent brings its own model from its harness. The endpoint is an OpenAI-compatible chat route you provide (the URL is a placeholder, set FRONTIER_CHAT_HOST and FRONTIER_MODEL_API_KEY, see sandbox/README.md).",
+  "agent_models": {
+    "frontier": {
+      "id": "claude-opus-5-5",
+      "url": "https://inference-hub.example.com/v1",
+      "route_model": "azure/anthropic/claude-opus-5-5",
+      "key_env": "FRONTIER_MODEL_API_KEY",
+      "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+      "note": "arm model=frontier"
+    }
+  }
+}

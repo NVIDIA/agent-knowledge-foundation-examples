@@ -23,7 +23,7 @@ runner refuses a RUN that would contain it. Steps (contract C-01 for the layout,
      filled after start); create from that image with --policy and --provider;
      exec `nemo-relay --config /home/sandbox/relay/config-<model arm>.toml pi -- --mode json --provider <pi provider>
      --model <model id> -p "<instruction>"` from /sandbox (SP-02: Pi has no default model, so the arm selects it; the
-     provider names come from sandbox/pi/models.json, the model id from the example's models.json);
+     provider names come from sandbox/pi/models.json, the model id from the example's models.json or, for model=frontier, frontier_model.json);
      copy out the ATOF file, answers/, scripts/, outputs/, receipts/, the sandbox log and the pending rules; delete).
      Traces land beside the run: RUN-pi.jsonl (Pi JSON events), RUN-atof.jsonl (Relay ATOF sink), RUN-sandbox.log
      (`openshell logs NAME --source sandbox`), RUN-sandbox-rules.json (`openshell rule get NAME --status pending`).
@@ -77,7 +77,8 @@ filter_runtimes, INSTRUCTION, WRITABLE, DOCUMENTS = prepare.filter_runtimes, pre
 ARMS = {**prepare.ARMS, 'model': ('nemotron', 'frontier')}
 HARNESS = 'pi'  # the one harness of eval runs: arm comparisons hold the harness fixed
 # Pi provider per model arm, as defined in sandbox/pi/models.json (installed into Pi's agent directory by the image).
-# The model id is the example's models.json entry: `route_model` when the provider routes under its own name, else `id`.
+# The model id is the example's models.json entry (model=frontier: this kit's frontier_model.json): `route_model` when the
+# provider routes under its own name, else `id`.
 PI_PROVIDERS = {'nemotron': 'nvidia', 'frontier': 'inference-hub'}
 DRY_RUN_SANDBOX = 'dry-run (not executed)'
 DEMO_SANDBOX = 'none (demo, not eval)'
@@ -492,13 +493,14 @@ def pi_model_args(arms):
     agent = models_for({**arms, 'retrieval': 'none'})
     model = agent.get('route_model') or agent.get('id')
     if not model:
-        raise RunnerError(f"models.json has no agent model for arm model={arms['model']}")
+        raise RunnerError(f"no agent model for arm model={arms['model']} (example models.json or evals frontier_model.json)")
     return ['--provider', PI_PROVIDERS[arms['model']], '--model', model]
 
 
 def models_for(arms):
     data = json.loads((EXAMPLE / 'models.json').read_text())
-    agent = (data.get('agent_models') or {}).get(arms['model']) or {}
+    kit = json.loads((KIT / 'frontier_model.json').read_text())  # the frontier arm lives with the evals, not the example
+    agent = {**(kit.get('agent_models') or {}), **(data.get('agent_models') or {})}.get(arms['model']) or {}
     models = {'arm': arms['model'], **agent}
     if arms['retrieval'] == 'nemotron':
         models['embed'] = (data.get('embed') or {}).get('model')

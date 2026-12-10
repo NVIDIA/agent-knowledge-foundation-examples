@@ -8,7 +8,7 @@
     "Arm model=nemotron: --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b (D-14, 2026-11-19: the catalog retired",
     "nvidia/nemotron-3-super-120b-a12b on 2026-10-03 with 410 Gone; the 3.5 Super VL is the same 120B/12B-active class and returned a",
     "correct tool call on a direct check). contextWindow 131072 is conservative until the model card is checked.",
-    "Arm model=frontier: --provider inference-hub --model azure/anthropic/claude-opus-5-5 (D-12, agent_models.frontier).",
+    "Arm model=frontier: --provider inference-hub --model azure/anthropic/claude-opus-5-5 (D-12, frontier_model.json agent_models.frontier).",
     "The nvidia compat flags copy Pi's own catalog entry for the provider (packages/ai/catalog/providers/nvidia.ts);",
     "the inference-hub entry starts with Pi's defaults and SP-02 records anything that had to change."
   ],

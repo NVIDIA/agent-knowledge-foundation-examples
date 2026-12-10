@@ -92,7 +92,7 @@ def test_env_example_names_only():
         assert re.fullmatch(r'[A-Z][A-Z0-9_]+', name), line
         assert rest.strip() == '' or rest.lstrip().startswith('#'), line
     text = read('.env.example')
-    for name in ('NVIDIA_API_KEY', 'AUTO_ONTOLOGY_API_TOKEN', 'AUTO_ONTOLOGY_HOST', 'FRONTIER_MODEL_API_KEY', 'NX_CUGRAPH_AUTOCONFIG'):
+    for name in ('NVIDIA_API_KEY', 'AUTO_ONTOLOGY_API_TOKEN', 'AUTO_ONTOLOGY_HOST', 'NX_CUGRAPH_AUTOCONFIG'):
         assert f'{name}=' in text, name
 
 
