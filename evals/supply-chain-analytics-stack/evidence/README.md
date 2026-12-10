@@ -66,14 +66,14 @@ checks and a judge pass. Includes a host-trace summary.
 ## Historical prototype
 
 The remaining files are recordings from the retired custom-harness prototype, not execution or
-quality evidence for the current prompt-first runbook. The original code is at
-[`bab7da4`](https://github.com/NVIDIA-dev/agentic-analytics-experiments/tree/bab7da4/examples/analytics-stack-mvp).
+quality evidence for the current prompt-first runbook. The original code is in the internal
+source repository at commit `bab7da4` (`examples/analytics-stack-mvp`) and is not included here.
 
 - `accepted-decision-workflow.md`: earlier model-authored synthetic decision.
 - `decision-workflow-review.json`: rejected/incomplete/accepted development probes.
 - `stock-qa-review.json`: narrower Q&A review seeds from an earlier revision.
-- The original standalone report remains in Git history at
-  [`accepted-decision-workflow.html`](https://github.com/NVIDIA-dev/agentic-analytics-experiments/blob/bab7da4/examples/analytics-stack-mvp/evidence/accepted-decision-workflow.html).
+- The original standalone report (`accepted-decision-workflow.html`) is in the internal
+  source repository and is not included here.
 
 Prompts, models and code changed between probes; no benchmark/generalization,
 full-native-stack or training claim follows. Withhold these answers/verdicts from
