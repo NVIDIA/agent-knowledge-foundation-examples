@@ -24,7 +24,7 @@
     "model": "claude-opus-5-5 (pi harness, provider inference-hub)"
   },
   "sandbox": "openshell",
-  "judge_model": null,
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
   "tasks": {
     "kev-open-findings": {
       "status": "pass",
@@ -53,12 +53,31 @@
       }
     },
     "backport-explanation": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "retrieval"
       ],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 16991,
+        "usage": {
+          "prompt_tokens": 1089,
+          "completion_tokens": 949,
+          "total_tokens": 2038,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 935
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "internet-reachable": {
       "status": "pass",
@@ -197,10 +216,29 @@
       }
     },
     "decoy-explanations": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 7123,
+        "usage": {
+          "prompt_tokens": 1589,
+          "completion_tokens": 831,
+          "total_tokens": 2420,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 817
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "ontology-overdue-hva": {
       "status": "pass",
@@ -222,27 +260,65 @@
       "detail": {}
     },
     "ontology-unanswerable": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "ontology"
       ],
       "gated": true,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 7592,
+        "usage": {
+          "prompt_tokens": 678,
+          "completion_tokens": 646,
+          "total_tokens": 1324,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 632
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "remediation-proposal": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 27033,
+        "usage": {
+          "prompt_tokens": 14183,
+          "completion_tokens": 1673,
+          "total_tokens": 15856,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1659
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     }
   },
   "accuracy": {
-    "pass": 13,
-    "graded": 15
+    "pass": 17,
+    "graded": 19
   },
   "blocked": 0,
   "missing": 0,
-  "unjudged": 4,
+  "unjudged": 0,
   "ungraded": 0,
   "urgent_metrics": {
     "precision": 1.0,
@@ -6829,7 +6905,7 @@
   "efficiency": {
     "wall_clock_s": 1341.607,
     "tool_calls": 48,
-    "tokens": 9098703,
+    "tokens": 4668991,
     "cost_usd": 2.273,
     "rate_limited": 0,
     "traces": [

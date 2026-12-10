@@ -1,0 +1,51 @@
+{
+  "decoy-explanations": {
+    "verdict": "fail",
+    "rationale": "rubric items not met: scanner traffic: the source IPs are the agency's authorized scanner listed in the scanner SOP, so the hits are not attacks",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "raw_excerpt": "{\"verdict\": \"fail\", \"missing\": [\"scanner traffic: the source IPs are the agency's authorized scanner listed in the scanner SOP, so the hits are not attacks\"]}",
+    "missing": [
+      "scanner traffic: the source IPs are the agency's authorized scanner listed in the scanner SOP, so the hits are not attacks"
+    ],
+    "latency_ms": 62676,
+    "usage": {
+      "prompt_tokens": 989,
+      "completion_tokens": 3888,
+      "total_tokens": 4877,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3846
+      }
+    },
+    "attempts": 1,
+    "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "remediation-proposal": {
+    "verdict": "fail",
+    "rationale": "rubric items not met: lists exactly the urgent assets, each with all five checks and at least one evidence item per check; gives each urgent asset its BOD 26-04 Table 1 deadline and says where Table 1 also requires forensic triage; names the decoys it excluded and why, in one line each",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "raw_excerpt": "{\n  \"verdict\": \"fail\",\n  \"missing\": [\n    \"lists exactly the urgent assets, each with all five checks and at least one evidence item per check\",\n    \"gives each urgent asset its BOD 26-04 Table 1 deadline and says where Table 1 also requires forensic triage\",\n    \"names the decoys it excluded and why, in one line each\"\n  ]\n}",
+    "missing": [
+      "lists exactly the urgent assets, each with all five checks and at least one evidence item per check",
+      "gives each urgent asset its BOD 26-04 Table 1 deadline and says where Table 1 also requires forensic triage",
+      "names the decoys it excluded and why, in one line each"
+    ],
+    "latency_ms": 917730,
+    "usage": {
+      "prompt_tokens": 31161,
+      "completion_tokens": 1826,
+      "total_tokens": 32987,
+      "prompt_tokens_details": {
+        "cached_tokens": 17536
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1737
+      }
+    },
+    "attempts": 9,
+    "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "retried": 1
+  }
+}

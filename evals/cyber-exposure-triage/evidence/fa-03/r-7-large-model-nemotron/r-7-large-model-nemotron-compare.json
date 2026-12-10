@@ -138,12 +138,12 @@
         "nemotron": {
           "runs": 1,
           "pass": 0,
-          "fail": 6,
+          "fail": 8,
           "blocked": 0,
-          "unjudged": 2,
+          "unjudged": 0,
           "missing": 11,
           "ungraded": 0,
-          "graded": 6,
+          "graded": 8,
           "accuracy": 0.0,
           "urgent": {
             "precision": null,

@@ -20,6 +20,7 @@ The four headline metrics, computed against the planted truth for the run's seed
 |---|---|---|
 | Gold per seed | [`tasks.json`](tasks.json), [`reference.py`](reference.py), [`make_questions.py`](make_questions.py) | `tasks.json` holds the 19 questions, grading modes, rubrics and `measures` tags; `make_questions.py` copies ids and texts into the example's `questions.json`. Gold depends on the seed, so `reference.py OUT OUT-truth` recomputes it from the data and documents alone and checks itself against the generator's truth |
 | Run quality | [`grade.py`](grade.py), [`metrics.py`](metrics.py), [`judge_prompt.md`](judge_prompt.md), [`fixtures/`](fixtures/) | Grades `answers/<id>.json` against the gold: set, exact and numeric tasks in code, rubric tasks to `judge-episodes.json` for a judge that is not an arm model. `metrics.py` scores `urgent-remediation` for the agent and the baselines alike. Blocked and missing answers are counted apart from accuracy; a run with no sandbox record is refused without `--demo`. `fixtures/` holds the hand-built runs and traces the tests use |
+| Judge | [`judge.py`](judge.py), [`judge_prompt.md`](judge_prompt.md) | Sends each episode in `judge-episodes.json` to the judge model (`nvidia/nemotron-3-ultra-550b-a55b`, decision OD-01, the `judge` entry of [`eval_models.json`](eval_models.json); never an arm model) through the OpenAI-compatible chat endpoint with `judge_prompt.md` verbatim as the system message, and writes `judgments.json` for `grade.py --judgments`. `NVIDIA_API_KEY` comes from the environment and is never printed or written. 5xx, 429 and timeouts are retried with backoff; per-episode latency and token usage are recorded; a reply with no parseable verdict, or a call that fails every retry, is `blocked` with the raw excerpt, never a pass |
 | Rule baselines | `baselines.py` | `cvss9`, `cvss9_kev`, `kev_epss` and `bod26_3day` (BOD 26-04 Table 1 applied mechanically: every KEV finding in a 3-day row) flag assets from the data with no agent, scored by the same `metrics.py`; their rows join the agent's |
 | Evidence | [`check_evidence.py`](check_evidence.py) | Resolves every cited document chunk, table row, absence of a row and telemetry filter against the run's data; a fabricated chunk or a wrong count fails. Every telemetry filter a run cites against a class is evaluated in one pass over that class, per day partition, reading only the columns the filters name (on `large` a class is tens of millions of rows). `grade.py --evidence` records the completeness share |
 | Arms and sandbox | [`arms.json`](arms.json), `sandbox_audit.py`, [`compare.py`](compare.py) | `arms.json` says what each arm means and which policy enforces it (retrieval `none`/`bm25`/`nemotron`; ontology `schema`/`auto_ontology`; gpu `cpu`/`gpu`; model `frontier`/`nemotron`). `sandbox_audit.py` reads `RUN-sandbox.log` and the receipts and lists any switched-off component that was used. `compare.py` tabulates accuracy per arm on the tasks whose `measures` name the capability, urgent metrics, evidence and efficiency, excludes void and demo runs, and writes the rows for a verdict |
@@ -45,6 +46,10 @@ python3.12 evals/cyber-exposure-triage/reference.py ~/cy-runs/cy-7 ~/cy-runs/cy-
 python3.12 evals/cyber-exposure-triage/run_agent.py ~/cy-runs/cy-7 --arms retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier --run ~/cy-runs/r-7-a-1   # model=nemotron needs only NVIDIA_API_KEY; model=frontier needs FRONTIER_MODEL_API_KEY
 python3.12 evals/cyber-exposure-triage/grade.py ~/cy-runs/r-7-a-1 ~/cy-runs/cy-7-truth ~/cy-runs/g-7-a-1 --evidence [--judgments FILE --judge-model NAME]
 python3.12 evals/cyber-exposure-triage/check_evidence.py ~/cy-runs/r-7-a-1
+set -a; . examples/cyber-exposure-triage/.env; set +a   # NVIDIA_API_KEY for the judge, from the git-ignored .env, never on the command line
+python3.12 evals/cyber-exposure-triage/judge.py ~/cy-runs/g-7-a-1/judge-episodes.json ~/cy-runs/g-7-a-1/judgments.json   # OD-01 judge; exit 2 if any episode is blocked
+python3.12 evals/cyber-exposure-triage/judge.py ~/cy-runs/g-7-a-1/judge-episodes.json ~/cy-runs/g-7-a-1/judgments-2.json --retry-blocked ~/cy-runs/g-7-a-1/judgments.json --timeout 90 --retries 12   # only if episodes were blocked: re-judges those alone
+python3.12 evals/cyber-exposure-triage/grade.py ~/cy-runs/r-7-a-1 ~/cy-runs/cy-7-truth ~/cy-runs/g-7-a-1-judged --evidence --judgments ~/cy-runs/g-7-a-1/judgments.json --judge-model nvidia/nemotron-3-ultra-550b-a55b
 python3.12 evals/cyber-exposure-triage/compare.py ~/cy-runs/g-* --json ~/cy-runs/cyber-compare.json --rows ~/cy-runs/cyber-rows.jsonl
 python3.12 evals/cyber-exposure-triage/baselines.py ~/cy-runs/cy-7 ~/cy-runs/cy-7-truth --rows ~/cy-runs/cyber-rows.jsonl
 python3.12 evals/cyber-exposure-triage/gpu_benchmark.py ~/cy-runs/cy-7 --repeats 5 --output evals/cyber-exposure-triage/evidence/gpu-benchmark-large-7.json --rows ~/cy-runs/cyber-gpu-rows-medium.jsonl   # GPU host
@@ -75,7 +80,8 @@ fixed while one is varied, repeat each arm three times, and let a study spec dec
   differs from the gold, and the tests prove it for seeds 7, 11 and 23. One asset is planted as compromised per seed, so the intrusion
   questions have a single answer; the headline metrics are about the urgent set, which has several members and several decoys.
 - **Accuracy comes from the deterministic tasks.** The four rubric tasks go to a judge and are reported apart; the judge is recorded
-  and is never an arm model. Efficiency comes from the traces through `evals/shared/trace_metrics.py`, not from the agent's own account.
+  and is never an arm model. Once judgments are folded in, `summary.json` counts both in `accuracy`; the results below keep them in
+  separate columns, and an answer the judge could not settle is `blocked`, never a pass. Efficiency comes from the traces through `evals/shared/trace_metrics.py`, not from the agent's own account.
 - **The GPU agent arm shows only that answers still agree;** speed comes from the benchmark, which runs outside the sandbox. Whether
   the L40S can be passed into the sandbox was settled by SP-04 (`evidence/spike/sp-04-gpu.json`); after a host restart, check the
   CDI spec's uvm major first (`RUNBOOK.md`), or every CUDA call in the sandbox fails as it did in the arm pilot.
@@ -88,24 +94,33 @@ fixed while one is varied, repeat each arm three times, and let a study spec dec
 One run per arm so far, so these are observations, not rates; [`evals/RESULTS.md`](../RESULTS.md) has them beside the other
 examples. Token counts below are from the `*-trace-metrics.json` files, which count cached input once.
 
-- **Smoke run** ([`evidence/fa-01/`](evidence/fa-01/), small preset, frontier model, sandboxed): 19 of 19 answers, 13 of 15 graded
-  tasks pass, 4 rubric tasks unjudged, urgent precision and recall 1.00, audit clean. 22 minutes, 47 model calls, 4.7M tokens.
+- **Smoke run** ([`evidence/fa-01/`](evidence/fa-01/), small preset, frontier model, sandboxed): 19 of 19 answers, 13 of 15 deterministic
+  tasks pass, the 4 rubric tasks pass the judge (17/19 in `summary.json` with both counted), urgent precision and recall 1.00, audit
+  clean. 22 minutes, 47 model calls, 4.7M tokens.
   The embed endpoint returned 503s and timeouts inside the sandbox, so the agent read the documents itself.
 - **Arm pilot** ([`evidence/fa-03/`](evidence/fa-03/), large preset, base `retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier`,
   one run per arm, all six on the same kit and skill set, [`matrix.json`](evidence/fa-03/matrix.json) verdict pass):
 
-  | Arm | Graded tasks pass | Urgent set (precision / recall) | Wall clock | Model calls | Tokens | Status |
-  | --- | --- | --- | --- | --- | --- | --- |
-  | base (Nemotron retrieval served, receipts in the run) | 12/15, 4 unjudged | 1.00 / 1.00 | 22 min | 84 | 8.0M | ok |
-  | `retrieval=none` | 12/14, 2 blocked (no documents), 3 unjudged | 1.00 / 0.92 (missed AS-25278) | 26 min | 61 | 6.1M | ok |
-  | `retrieval=bm25` (the agent's own grep) | 13/15, 4 unjudged | 1.00 / 1.00 | 31 min | 74 | 9.4M | ok |
-  | `gpu=gpu` (cuDF 26.06 on the L40S, probe receipt, no fallback) | 13/15, 4 unjudged | 1.00 / 1.00 | 53 min, hit the 60 min
-  budget | 114 | 13.7M | timed_out, graded on what it produced |
-  | `model=nemotron` (Nemotron 3.5 Super VL) | 0/6; 11 answer files were not JSON objects, 2 unjudged | not computable | 52 min
-  | 177 | 12.9M | ok (the run completed; the answers did not grade) |
-  | `ontology=auto_ontology` (3 questions through the deployment, receipts in the run) | 12/15, 4 unjudged | 1.00 / 1.00 | 44 min | 83 | 9.4M | ok |
+  | Arm | Deterministic tasks pass | Rubric tasks, judged | Urgent set (precision / recall) | Wall clock | Model calls | Tokens | Status |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | base (Nemotron retrieval served, receipts in the run) | 12/15 | 4/4 pass | 1.00 / 1.00 | 22 min | 84 | 8.0M | ok |
+  | `retrieval=none` | 12/14, 1 blocked (no documents) | 2/3 pass, 1 fail (`remediation-proposal`); 1 blocked by the agent (no documents), not sent to the judge | 1.00 / 0.92 (missed AS-25278) | 26 min | 61 | 6.1M | ok |
+  | `retrieval=bm25` (the agent's own grep) | 13/15 | 4/4 pass | 1.00 / 1.00 | 31 min | 74 | 9.4M | ok |
+  | `gpu=gpu` (cuDF 26.06 on the L40S, probe receipt, no fallback) | 13/15 | 4/4 pass | 1.00 / 1.00 | 53 min, hit the 60 min budget | 114 | 13.7M | timed_out, graded on what it produced |
+  | `model=nemotron` (Nemotron 3.5 Super VL) | 0/6; 9 answer files were not JSON objects | 0/2 pass, 2 fail; 2 answer files were not JSON objects | not computable | 52 min | 177 | 12.9M | ok (the run completed; the answers did not grade) |
+  | `ontology=auto_ontology` (3 questions through the deployment, receipts in the run) | 12/15 | 4/4 pass | 1.00 / 1.00 | 44 min | 83 | 9.4M | ok |
 
-  The frontier failures repeat across arms: `exploit-attempts` in every arm that graded it, `blast-radius` in every arm but
+  The rubric column is the judge `nvidia/nemotron-3-ultra-550b-a55b`, which is never an arm model, over the 21 rubric answers the
+  six runs produced: 18 pass, 3 fail, none left blocked or unjudged. Each verdict is one pass by one judge, kept in the run's
+  `grade/judgments.json` and folded into its `grade/summary.json`, whose `accuracy` then counts both kinds of task: 16/19 for base
+  and ontology, 17/19 for `retrieval=bm25` and `gpu=gpu`, 14/17 with 2 blocked for `retrieval=none`, 0/8 with 11 missing for
+  `model=nemotron`. The three fails: the no-documents proposal does not list exactly the urgent assets with all five checks (the
+  same run misses AS-25278 in the urgent set), the Nemotron agent's proposal misses three rubric items, and its decoy explanation
+  does not recognise the authorized scanner. Judge health, apart from accuracy: six of the 21 episodes were left blocked by the
+  first pass and got their verdict from a `--retry-blocked` pass (`retried` in `judgments.json`), and the 21 verdicts took 72
+  judge calls in all.
+
+  The deterministic frontier failures repeat across arms: `exploit-attempts` in every arm that graded it, `blast-radius` in every arm but
   `retrieval=none`, `hva-paths` in base and ontology, and without documents `urgent-remediation` as well. The two graded
   ontology questions pass in both the base run (hand-written SQL over the schema) and
   the ontology run, so Auto Ontology is not shown here. Evidence completeness is 0.0 in every run for a structural reason: the
@@ -120,8 +135,8 @@ examples. Token counts below are from the `*-trace-metrics.json` files, which co
   and 8.8× at large (226 s to 26 s), with the same results on both engines.
 
 Still to run before any study verdict: three repeats per arm and the study specs in `evals/studies/cyber-*.json`; the Nemotron arm
-with the answer-form check (`utilities/check_answers.py`, now in `PROMPT.md`; the pilot predates it); the judge over the four rubric
-tasks per run; the arms again with the `absence` evidence item, which the pilot's prompt did not have.
+with the answer-form check (`utilities/check_answers.py`, now in `PROMPT.md`; the pilot predates it); the arms
+again with the `absence` evidence item, which the pilot's prompt did not have.
 
 **Gold review of the repeated failures** (2026-12-10; the large preset, seed 7, regenerated; nothing in the gold or the questions
 was changed, because either change moves the pilot's pass counts and needs a rerun):

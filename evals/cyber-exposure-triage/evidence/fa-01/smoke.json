@@ -2,11 +2,12 @@
  "tool": "smoke_run.py",
  "task": "FA-01",
  "scenario": "E2E-1",
- "started_utc": "2026-11-19T20:20:07Z",
+ "started_utc": "2026-12-01T22:07:41Z",
  "out": "runs/cy-7-small",
  "run": "runs/r-7-smoke-2",
  "arms": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
  "demo": false,
+ "budget_s": null,
  "steps": {
   "grade": {
    "argv": [
@@ -15,55 +16,23 @@
     "runs/r-7-smoke-2",
     "runs/cy-7-small-truth",
     "runs/r-7-smoke-2-grade",
-    "--evidence"
+    "--evidence",
+    "--judgments",
+    "runs/r-7-smoke-2-judgments.json",
+    "--judge-model",
+    "nvidia/nemotron-3-ultra-550b-a55b"
    ],
    "exit_status": 0,
-   "seconds": 14.4,
+   "seconds": 2.2,
    "stdout_tail": [
-    "{\"run\": \"r-7-smoke-2\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 13, \"graded\": 15}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 4, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 6, \"urgent\": 6, \"true_positives\": 6, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
+    "{\"run\": \"r-7-smoke-2\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 17, \"graded\": 19}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 0, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 6, \"urgent\": 6, \"true_positives\": 6, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
    ],
-   "stderr_tail": [
-    "evals/cyber-exposure-triage/check_evidence.py:185: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.",
-    "  matched = len(frame.query(query, engine='python'))",
-    "evals/cyber-exposure-triage/check_evidence.py:185: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.",
-    "  matched = len(frame.query(query, engine='python'))"
-   ]
+   "stderr_tail": []
   },
   "check_evidence": {
-   "argv": [
-    ".-venv/bin/python",
-    "evals/cyber-exposure-triage/check_evidence.py",
-    "runs/r-7-smoke-2",
-    "--json",
-    "runs/r-7-smoke-2-evidence.json"
-   ],
+   "from": "grade.py --evidence (summary.json \"evidence\")",
    "exit_status": 0,
-   "seconds": 14.2,
-   "stdout_tail": [
-    "{\"items\": 541, \"resolved\": 504, \"evidence_completeness\": 0.0, \"per_task\": {\"backport-explanation\": {\"cited\": 5, \"resolved\": 5}, \"blast-radius\": {\"cited\": 8, \"resolved\": 7}, \"bod-overdue\": {\"cited\": 7, \"resolved\": 6}, \"bod-timelines\": {\"cited\": 3, \"resolved\": 3}, \"chokepoint\": {\"cited\": 4, \"resolved\": 3}, \"compromised\": {\"cited\": 5, \"resolved\": 5}, \"decoy-explanations\": {\"cited\": 11, \"resolved\": 9}, \"exploit-attempts\": {\"cited\": 19, \"resolved\": 16}, \"hva-paths\": {\"cited\": 10, \"resolved\": 9}, \"internet-reachable\": {\"cited\": 23, \"resolved\": 22}, \"intrusion-timeline\": {\"cited\": 7, \"resolved\": 7}, \"kev-open-findings\": {\"cited\": 295, \"resolved\": 294}, \"mitigated\": {\"cited\": 11, \"resolved\": 10}, \"not-affected\": {\"cited\": 8, \"resolved\": 8}, \"ontology-open-kev-by-team\": {\"cited\": 2, \"resolved\": 1}, \"ontology-overdue-hva\": {\"cited\": 5, \"resolved\": 4}, \"ontology-unanswerable\": {\"cited\": 2, \"resolved\": 0}, \"remediation-proposal\": {\"cited\": 104, \"resolved\": 84}, \"urgent-remediation\": {\"cited\": 12, \"resolved\": 11}}}"
-   ],
-   "stderr_tail": [
-    "  remediation-proposal: receipts/sql-cpu.json has no \"tool\" key",
-    "  remediation-proposal: no row of controls matches the key",
-    "  remediation-proposal: no row of exceptions matches the key",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: no row of controls matches the key",
-    "  remediation-proposal: no row of exceptions matches the key",
-    "  remediation-proposal: no row of controls matches the key",
-    "  remediation-proposal: no row of exceptions matches the key",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: no row of controls matches the key",
-    "  remediation-proposal: no row of exceptions matches the key",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  remediation-proposal: filter raised SyntaxError: Python keyword not valid identifier in numexpr query (<unknown>, line 1)",
-    "  urgent-remediation: receipts/analysis-cpu.json has no \"tool\" key"
-   ]
+   "seconds": 0.0
   },
   "compare": {
    "argv": [
@@ -81,15 +50,25 @@
     "",
     "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
     "|---|---|---|---|---|---|---|",
-    "| frontier | 1 | 13 | 2 | 0 | 4 | 0.87 |",
+    "| frontier | 1 | 17 | 2 | 0 | 0 | 0.89 |",
     "",
     "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
     "|---|---|---|---|---|---|---|---|---|---|",
-    "| frontier | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 1341.6 | 48 | 9098703 | 2.2730 |",
+    "| frontier | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 1341.6 | 48 | 4668991 | 2.2730 |",
     "",
     "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
    ],
    "stderr_tail": []
+  }
+ },
+ "judge": {
+  "judgments": "runs/r-7-smoke-2-judgments.json",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "episodes": 4,
+  "verdicts": {
+   "pass": 4,
+   "fail": 0,
+   "blocked": 0
   }
  },
  "meta_excerpt": {
@@ -125,7 +104,11 @@
    "openshell": "openshell 0.1.9",
    "nemo_relay": "nemo-relay 0.11.0",
    "pi": "0.84.0"
-  }
+  },
+  "budget_s": null,
+  "timed_out": null,
+  "started_utc": "2026-11-19T19:48:07Z",
+  "ended_utc": "2026-11-19T20:10:42Z"
  },
  "answers": {
   "expected": 19,
@@ -170,13 +153,13 @@
  },
  "grade_summary_excerpt": {
   "accuracy": {
-   "pass": 13,
-   "graded": 15
+   "pass": 17,
+   "graded": 19
   },
   "blocked": 0,
   "missing": 0,
   "ungraded": 0,
-  "unjudged": 4,
+  "unjudged": 0,
   "urgent_metrics": {
    "precision": 1.0,
    "recall": 1.0,
@@ -191,7 +174,7 @@
   "evidence_completeness": 0.0,
   "void": false,
   "sandbox": "openshell",
-  "judge_model": null,
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
   "backends": {
    "tabular": "pandas 2.3.3, CPU control for cuDF",
    "graph": "networkx 3.7, CPU control for cuGraph",
@@ -211,6 +194,7 @@
   "grade_summary_present": true,
   "grade_exit_0": true,
   "check_evidence_exit_0": true,
+  "judge_model_recorded": true,
   "no_key_material_in_evidence": true
  },
  "evidence_dir": {
@@ -220,14 +204,13 @@
    "r-7-smoke-2-policy.yaml",
    "r-7-smoke-2-sandbox.log",
    "r-7-smoke-2-sandbox-rules.json",
-   "r-7-smoke-2-pi.jsonl",
-   "r-7-smoke-2-atof.jsonl",
    "r-7-smoke-2-evidence.json",
    "r-7-smoke-2-compare.json",
+   "r-7-smoke-2-trace-metrics.json",
    "grade/"
   ],
   "refused_key_material": []
  },
  "pass": true,
- "seconds": 28.6
+ "seconds": 2.2
 }

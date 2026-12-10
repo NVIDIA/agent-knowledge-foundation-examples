@@ -579,6 +579,52 @@ def test_smoke_run_grade_only_on_a_dry_run_records_every_check(small, tmp_path):
     assert str(ROOT) not in (evidence / 'smoke.json').read_text(), 'smoke.json carries no host path (its argv and run paths are repository-relative)'
 
 
+def test_smoke_run_passes_judgments_through_to_grade_and_keeps_them_with_the_evidence(tmp_path):
+    """FA-03 regrade: --judgments FILE reaches grade.py as --judgments FILE --judge-model MODEL (the OD-01 judge by default),
+    the verdicts land in the summary (a blocked verdict stays blocked, never a pass), the file travels into the evidence's
+    grade directory, and an arm model is refused as the judge."""
+    grading = load_module('cyber_grading_helpers_for_smoke', Path(__file__).with_name('test_grading.py'))
+    run, _truth = grading.make_run(tmp_path, name='r-judged')  # the truth sibling is r-judged-truth, so OUT is RUN here
+    grading.perfect_answers(run)
+    grading.write_answer(run, 'backport-explanation', 'The fix is backported into build gi3.', [{'kind': 'doc', 'document': grading.DOC_A[0], 'chunk': 0}])
+    grading.write_answer(run, 'decoy-explanations', 'The isolated host has no in-force allow path.', [{'kind': 'doc', 'document': grading.DOC_B[0], 'chunk': 0}])
+    grading.write_answer(run, 'ontology-unanswerable', 'Declined: no table records compromise.')
+    grading.write_answer(run, 'remediation-proposal', [{'asset_id': 'AS-00001'}], status='PROPOSED_FOR_REVIEW')
+    judge_model = 'nvidia/nemotron-3-ultra-550b-a55b'
+    judgments = tmp_path / 'judgments.json'
+    judgments.write_text(json.dumps({
+        'backport-explanation': {'verdict': 'pass', 'rationale': 'every rubric item satisfied', 'judge_model': judge_model, 'attempts': 1},
+        'decoy-explanations': {'verdict': 'fail', 'rationale': 'rubric items not met: names the scanner IPs', 'missing': ['names the scanner IPs'], 'judge_model': judge_model},
+        'remediation-proposal': {'verdict': 'blocked', 'rationale': 'judge reply not parseable', 'raw_excerpt': 'I cannot decide.', 'judge_model': judge_model}}))
+    evidence = tmp_path / 'evidence'
+    cmd = [sys.executable, str(SMOKE), str(run), '--arms', ARMS, '--run', str(run), '--evidence-dir', str(evidence), '--grade-only', '--judgments', str(judgments)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    smoke = json.loads((evidence / 'smoke.json').read_text())
+    assert smoke['steps']['grade']['exit_status'] == 0, proc.stdout + proc.stderr
+    argv = smoke['steps']['grade']['argv']
+    assert argv[argv.index('--judgments') + 1].endswith('judgments.json') and argv[argv.index('--judge-model') + 1] == judge_model
+    assert smoke['judge'] == {'judgments': smoke['judge']['judgments'], 'model': judge_model, 'episodes': 3, 'verdicts': {'pass': 1, 'fail': 1, 'blocked': 1}}
+    assert smoke['checks']['judge_model_recorded'] and smoke['checks']['grade_summary_present']
+    summary = json.loads((evidence / 'grade' / 'summary.json').read_text())
+    assert summary['judge_model'] == judge_model
+    statuses = {t: summary['tasks'][t]['status'] for t in ('backport-explanation', 'decoy-explanations', 'ontology-unanswerable', 'remediation-proposal')}
+    assert statuses == {'backport-explanation': 'pass', 'decoy-explanations': 'fail', 'ontology-unanswerable': 'unjudged', 'remediation-proposal': 'blocked'}
+    assert summary['unjudged'] == 1 and summary['blocked'] == 1
+    assert smoke['grade_summary_excerpt']['unjudged'] == 1 and smoke['grade_summary_excerpt']['judge_model'] == judge_model
+    assert json.loads((evidence / 'grade' / 'judgments.json').read_text()) == json.loads(judgments.read_text()), 'the verdicts travel with the grade'
+    assert str(ROOT) not in (evidence / 'smoke.json').read_text(), 'no host path in the record'
+    assert proc.returncode == 1, 'the fixture run has no traces, so the FA-01 checks still fail; the judge pass-through is not what fails it'
+
+    refused = subprocess.run(cmd + ['--judge-model', 'claude-opus-5-5'], capture_output=True, text=True)
+    assert refused.returncode != 0 and 'arm model' in refused.stderr
+    absent = subprocess.run(cmd[:-1] + [str(tmp_path / 'nowhere.json')], capture_output=True, text=True)
+    assert absent.returncode != 0 and 'not found' in absent.stderr
+    leaky = tmp_path / 'leaky.json'
+    leaky.write_text(json.dumps({'x': {'verdict': 'pass', 'raw_excerpt': 'Bearer nvapi-ABCDEFGHIJKLMNOPQRSTUVWXYZ012345'}}))
+    leak = subprocess.run(cmd[:-1] + [str(leaky)], capture_output=True, text=True)
+    assert leak.returncode != 0 and 'key material' in leak.stderr
+
+
 def test_relay_cleanup_failure_after_agent_end_is_recorded_not_fatal(small, fake_bin, tmp_path):
     """FA-01's first run: Pi finished (agent_end in the trace) but nemo-relay exited 1 because the sandbox refused to kill
     the agent's leftover processes; the run counts as completed and Relay's exit is kept beside it."""

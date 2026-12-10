@@ -107,12 +107,14 @@ switched-off arms, so an arm that is off is unreachable, not merely unlisted. Yo
 `grade.py --demo`; it is then reported as a demo, not a sandboxed eval.
 
 What has run, one run per arm, so these are observations, not rates: on the large preset all six arms completed. With the frontier
-model, 12 or 13 of 15 graded tasks pass in every configuration that could read the documents (12 of 14 without them, 2 blocked) and the
-urgent set is exact (precision and recall 1.00) in every run that could read them; without documents one urgent asset is missed.
-Nemotron retrieval, the agent's own keyword search and
+model, 12 or 13 of 15 deterministic tasks pass in every configuration that could read the documents (12 of 14 without
+them, 1 blocked), and in every run that could read them the urgent set is exact (precision and recall 1.00) and all four
+rubric tasks pass a separate judge model; without documents one urgent asset is missed and the remediation proposal fails
+the judge. Nemotron retrieval, the agent's own keyword search and
 no documents at all land within one task of each other; Auto Ontology answers the two graded ontology questions correctly, as does
 hand-written SQL over the schema; the GPU arm ran cuDF on the L40S and graded 13 of 15 (the base run 12 of 15) but hit the one-hour budget; the
-Nemotron 3.5 Super VL agent completed but wrote eleven answer files that were not JSON objects, so nothing of its graded. The GPU
+Nemotron 3.5 Super VL agent completed but wrote eleven answer files that were not JSON objects, and none of the eight that
+could be graded or judged passes. The GPU
 benchmark, outside the agent, runs the analysis 8.8× faster at the large preset with the same results. Details and the per-arm table:
 [`evals/RESULTS.md`](../../evals/RESULTS.md) and the [eval kit's results](../../evals/cyber-exposure-triage/README.md#results).
 

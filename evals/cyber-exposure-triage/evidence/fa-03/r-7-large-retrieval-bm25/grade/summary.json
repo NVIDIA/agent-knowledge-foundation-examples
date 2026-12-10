@@ -23,7 +23,7 @@
     "model": "claude-opus-5-5 via pi (PI_MODEL azure/anthropic/claude-opus-5-5)"
   },
   "sandbox": "openshell",
-  "judge_model": null,
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
   "tasks": {
     "kev-open-findings": {
       "status": "pass",
@@ -52,12 +52,32 @@
       }
     },
     "backport-explanation": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "retrieval"
       ],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 1021360,
+        "usage": {
+          "prompt_tokens": 1005,
+          "completion_tokens": 859,
+          "total_tokens": 1864,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 845
+          }
+        },
+        "attempts": 10,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "retried": 1
+      }
     },
     "internet-reachable": {
       "status": "pass",
@@ -1954,10 +1974,29 @@
       }
     },
     "decoy-explanations": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 116348,
+        "usage": {
+          "prompt_tokens": 1592,
+          "completion_tokens": 1262,
+          "total_tokens": 2854,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1248
+          }
+        },
+        "attempts": 2,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "ontology-overdue-hva": {
       "status": "pass",
@@ -1979,27 +2018,65 @@
       "detail": {}
     },
     "ontology-unanswerable": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [
         "ontology"
       ],
       "gated": true,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 31975,
+        "usage": {
+          "prompt_tokens": 704,
+          "completion_tokens": 233,
+          "total_tokens": 937,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 219
+          }
+        },
+        "attempts": 1,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     },
     "remediation-proposal": {
-      "status": "unjudged",
+      "status": "pass",
       "measures": [],
       "gated": false,
-      "detail": {}
+      "detail": {
+        "rationale": "every rubric item satisfied",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "raw_excerpt": "{\"verdict\": \"pass\", \"missing\": []}",
+        "missing": [],
+        "latency_ms": 59374,
+        "usage": {
+          "prompt_tokens": 38140,
+          "completion_tokens": 1281,
+          "total_tokens": 39421,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1267
+          }
+        },
+        "attempts": 2,
+        "returned_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
     }
   },
   "accuracy": {
-    "pass": 13,
-    "graded": 15
+    "pass": 17,
+    "graded": 19
   },
   "blocked": 0,
   "missing": 0,
-  "unjudged": 4,
+  "unjudged": 0,
   "ungraded": 0,
   "urgent_metrics": {
     "precision": 1.0,
