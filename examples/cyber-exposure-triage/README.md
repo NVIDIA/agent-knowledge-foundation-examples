@@ -90,8 +90,8 @@ The harness brings the agent model. In a harness that accepts an OpenAI-compatib
 A run is long: on the small preset the recorded run took 22 minutes, 47 model calls and 4.7M tokens, most of them cached context.
 Shared endpoints rate-limit runs like that (HTTP 429), so give your harness a patient retry policy; the eval kit's Pi retries 12 times
 from a 5 s base up to 120 s (`evals/cyber-exposure-triage/sandbox/pi/settings.json`). The Nemotron arm finished a large-preset
-run (52 minutes, 177 calls) but its answers did
-not grade (see below).
+run (52 minutes, 177 calls), but 11 of its 19 answer
+files were not JSON objects and none of the other eight passed (see below).
 
 The generator also writes an evaluator-only sibling directory beside `~/cy-runs/cy-7`; `prepare_run.py` never copies it, and the
 agent must never see it. Auto Ontology and the GPU are optional: `--arms retrieval=nemotron,ontology=auto_ontology,gpu=gpu` lists them
