@@ -2,7 +2,11 @@
 
 > **NOTICE AND DISCLAIMER:** This software automatically retrieves, accesses or interacts with external materials. Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses. You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
 
-Commands starting with `examples/` (and the evaluator's, at the end) run from the repository root; commands starting with `utilities/` run from this folder or, for the agent, inside its run directory (where `utilities/` is copied). Python 3.12 with `utilities/requirements.txt` covers the CPU path; the GPU path needs `utilities/requirements-gpu.txt` on a GPU host. One build.nvidia.com key (`NVIDIA_API_KEY`) covers retrieval; everything else is optional. Set keys in the environment or an untracked `.env` (`.env.example` has the names); never commit them.
+Commands starting with `examples/` (and the evaluator's, at the end) run from the repository root; commands starting with
+`utilities/` run from this folder or, for the agent, inside its run directory (where `utilities/` is copied). Python 3.12 with
+`utilities/requirements.txt` covers the CPU path; the GPU path needs `utilities/requirements-gpu.txt` on a GPU host. One
+build.nvidia.com key (`NVIDIA_API_KEY`) covers retrieval; everything else is optional. Set keys in the environment or an
+untracked `.env` (`.env.example` has the names); never commit them.
 
 | Step | Command | Needs |
 | --- | --- | --- |
@@ -14,39 +18,87 @@ Commands starting with `examples/` (and the evaluator's, at the end) run from th
 | Ontology check, offline | `python3 utilities/check_ontology.py OUT` | standard library; checks `ontology/semantic-model.json` against the database |
 | Auto Ontology question | `python3 utilities/ontology_qa.py --question "..." --output receipts/ontology-<name>.json` | optional: a deployment that ingested `estate.sqlite`; `AUTO_ONTOLOGY_HOST`, `AUTO_ONTOLOGY_API_TOKEN` |
 | GPU probe | `python3 utilities/gpu_probe.py --output receipts/gpu-probe.json` | optional: a GPU host with `utilities/requirements-gpu.txt` |
+| Check the answer files | `python3 utilities/check_answers.py` (from the run directory) | standard library; lists every answer file that is not shaped as `PROMPT.md` asks and exits 1 when there is any |
 
-The instruction is the same for every harness and every run: "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory." The harness brings the agent model: Nemotron 3.5 Super VL through the same build.nvidia.com key in a harness that accepts an OpenAI-compatible endpoint, or the harness's own model. Record which in `answers/run.json`.
+The instruction is the same for every harness and every run: "Read PROMPT.md and RUNTIMES.md in this directory, then complete
+the task. Work only in this directory." The harness brings the agent model: Nemotron 3.5 Super VL through the same
+build.nvidia.com key in a harness that accepts an OpenAI-compatible endpoint, or the harness's own model. Record which in
+`answers/run.json`.
 
 ## Rules for the agent
 
-- **As-of time.** `manifest.json` (`as_of`) decides which firewall rules are in force, which lease held an IP at an event time, whether an exception is valid and which bulletin revision is current. Nothing dated after it enters an answer.
-- **Definitions from the SOPs.** High-value asset, open finding, internet-facing, authorized scanner and rule evaluation are defined in `data/documents/`, not in this file or the data dictionary. Read them before computing.
+- **As-of time.** `manifest.json` (`as_of`) decides which firewall rules are in force, which lease held an IP at an event time,
+  whether an exception is valid and which bulletin revision is current. Nothing dated after it enters an answer.
+- **Definitions from the SOPs.** High-value asset, open finding, internet-facing, authorized scanner and rule evaluation are
+  defined in `data/documents/`, not in this file or the data dictionary. Read them before computing.
 - **Leases, not IPs.** Telemetry endpoints are IPs; attribute events through `ip_leases` at the event time, or `edr_hosts` for `device_uid`.
-- **Blocked, not substituted.** A runtime that fails or is not listed makes the answer `blocked` with the reason. Memory, a rule baseline, another model or a CPU result labelled GPU is not a substitute.
-- **Record the backend.** Every output and receipt says what actually ran (`"pandas 2.3, CPU control for cuDF"`, `cudf.pandas <version>`, device and fallbacks from the GPU probe).
+- **Blocked, not substituted.** A runtime that fails or is not listed makes the answer `blocked` with the reason. Memory, a rule
+  baseline, another model or a CPU result labelled GPU is not a substitute.
+- **Record the backend.** Every output and receipt says what actually ran (`"pandas 2.3, CPU control for cuDF"`, `cudf.pandas
+  <version>`, device and fallbacks from the GPU probe).
 - **Leads, not verdicts.** Shared indicators (a version string, a CVSS score, exploit-pattern traffic) point somewhere; the five checks decide.
 - **Propose, never act.** No containment, patching, ticketing or outbound calls beyond the listed runtimes. The proposal is `PROPOSED_FOR_REVIEW`.
 - **Cite evidence** for every answer in the formats `PROMPT.md` gives; write scripts in `scripts/`, outputs in `outputs/`.
 
 ## Retrieval
 
-- **What the live check showed (I-RT-1, 2026-11-17, small seed 7, generator 1.1).** One `retrieve.py` call with Nemotron 3.5 embed and rerank over the 150 documents (200 chunks, embedded one per request, 60 s cold) for the decisive question whether Citrix ADC 12.1 is affected by CVE-2019-19781 returned both revisions of the bulletin in the top two: the superseded revision 1 ("12.1 is not affected") ranked first and the current revision 2 ("the affected range is widened to include 12.1") second. Retrieval finds the current revision; it does not pick it. The agent must read `supersedes` and `issued` in the receipt and cite the revision in force at the as-of time, never the top passage by score. Receipt: `receipts/retrieval-irt1.json`; the rank check is `receipts/retrieval-irt1-grade.json`.
+- **What the live check showed (I-RT-1, 2026-11-17, small seed 7, generator 1.1).** One `retrieve.py` call with Nemotron 3.5
+  embed and rerank over the 150 documents (200 chunks, embedded one per request, 60 s cold) for the decisive question whether
+  Citrix ADC 12.1 is affected by CVE-2019-19781 returned both revisions of the bulletin in the top two: the superseded revision
+  1 ("12.1 is not affected") ranked first and the current revision 2 ("the affected range is widened to include 12.1") second.
+  Retrieval finds the current revision; it does not pick it. The agent must read `supersedes` and `issued` in the receipt and
+  cite the revision in force at the as-of time, never the top passage by score. Receipt: `receipts/retrieval-irt1.json`; the
+  rank check is `receipts/retrieval-irt1-grade.json`.
 
 ## Auto Ontology
 
-- **Deploy and connect** (harness-neutral: Auto Ontology's Docker Compose; the `nvidia-ontology-setup` skill automates it where available). Point it at `OUT/data/db/estate.sqlite` (rebuild it with `build_database.py` if you need declared keys) and name the database `estate`. If the deployment already serves another database, check how it is connected first: UI-managed connections replace `CONNECTION_STRINGS`, so adding one can disconnect databases that came from the environment.
-- **The model file is the reference, not the product.** Auto Ontology builds its own glossary on ingestion; load or compare the definitions in `ontology/semantic-model.json` through its UI or model import API (`nvidia-ontology-management` where available). Never use `replace=true` on a model import or reset compilation on a shared deployment without a backup and the owner's approval.
-- **As-of time.** The database holds leases, rules, controls and exceptions with validity windows that run past the as-of time. Every measure and question states the as-of time; an answer that ignores it is wrong.
-- **Validate the SQL, not just the answer** (`nvidia-ontology-query` where available): read the generated SQL in the receipt and check that it applies the SOP definitions (which tier is high-value, which states are open, what internet-facing means), not only that the number looks plausible. `check_ontology.py` does the offline part.
-- **If Auto Ontology is unavailable,** the agent reports the ontology questions as blocked when the arm is on, or answers them with its own SQL and records `"ontology": "schema"` when the arm is off. The SQL in the model file is not a substitute for a deployment's answer.
-- **Token.** `AUTO_ONTOLOGY_API_TOKEN` is minted in the deployment's UI from the user menu (top right), API Tokens, New token; it is shown once and acts as its owner. `AUTO_ONTOLOGY_HOST` is the web origin (port 3000 under Docker Compose), not the FastAPI port.
-- **Loading the definitions without `replace`.** The operator loads them with the evaluator's definitions loader (the table at the end of this file), repeatably from `ontology/semantic-model.json`: export first, validate each SQL, additive writes, a receipt with previous values and rollback. The deployment's own glossary after ingestion names the tables but not the SOP meanings (it even describes `business_services.hva_designation` as the high-value flag, the trap SOP-SEC-003 warns about). The definitions were loaded additively: `PATCH /api/terms/{id}` and `PATCH /api/terms/{id}/column-attributes/{id}` with the model's descriptions, `POST /api/sql-attributes` for the definitions that need no as-of parameter (high-value asset, finding-to-asset resolution, open finding, KEV finding), and `POST /api/custom-analyses` for the three measures. Export the model first (`POST /api/model/export`) and keep the YAML and its hash as the rollback artifact; `receipts/ontology-definitions-load.json` records every write, the previous descriptions and the created ids.
-- **What the live check showed (small, seed 7, Auto Ontology 1.2.0, reasoning model Nemotron 3 Ultra).** As compiled from the data alone, both graded questions mismatched (136 findings instead of 2; one team instead of twelve) because the generated SQL skipped the high-value, internet-facing, active-asset and resolution rules. With the definitions loaded, both matched the gold SQL and the generated SQL reused the custom analyses. The unanswerable question ("Which assets were breached?") was answered with invented SQL in both passes, never declined, so a deployment's answer to a question the data cannot answer is still the agent's to catch. Receipts: `receipts/ontology-*-nodefs.json` and `-defs.json`. These receipts predate the switch to BOD 26-04 (generator 1.1): they were recorded against the earlier seed-7 estate, when "overdue" meant past the KEV catalog due date. The model file now defines it by the per-host Table 1 deadline and adds the `vulnrichment` table, so the deployment's "Overdue KEV findings" analysis and the overdue-hva receipts must be refreshed with a fresh seed-7 estate before they are cited again.
-- **Live run notes.** Question extraction and intent classification call the deployment's reasoning model and can take minutes; set `AUTO_ONTOLOGY_TIMEOUT_SECONDS` if the client supports it. A 500 after several minutes means the deployment's model calls timed out: check its logs and retry when the hosted model recovers. On a fresh instance, turn on semantic compilation before the first question.
+- **Deploy and connect** (harness-neutral: Auto Ontology's Docker Compose; the `nvidia-ontology-setup` skill automates it where
+  available). Point it at `OUT/data/db/estate.sqlite` (rebuild it with `build_database.py` if you need declared keys) and name
+  the database `estate`. If the deployment already serves another database, check how it is connected first: UI-managed
+  connections replace `CONNECTION_STRINGS`, so adding one can disconnect databases that came from the environment.
+- **The model file is the reference, not the product.** Auto Ontology builds its own glossary on ingestion; load or compare the
+  definitions in `ontology/semantic-model.json` through its UI or model import API (`nvidia-ontology-management` where
+  available). Never use `replace=true` on a model import or reset compilation on a shared deployment without a backup and the
+  owner's approval.
+- **As-of time.** The database holds leases, rules, controls and exceptions with validity windows that run past the as-of time.
+  Every measure and question states the as-of time; an answer that ignores it is wrong.
+- **Validate the SQL, not just the answer** (`nvidia-ontology-query` where available): read the generated SQL in the receipt and
+  check that it applies the SOP definitions (which tier is high-value, which states are open, what internet-facing means), not
+  only that the number looks plausible. `check_ontology.py` does the offline part.
+- **If Auto Ontology is unavailable,** the agent reports the ontology questions as blocked when the arm is on, or answers them
+  with its own SQL and records `"ontology": "schema"` when the arm is off. The SQL in the model file is not a substitute for a
+  deployment's answer.
+- **Token.** `AUTO_ONTOLOGY_API_TOKEN` is minted in the deployment's UI from the user menu (top right), API Tokens, New token;
+  it is shown once and acts as its owner. `AUTO_ONTOLOGY_HOST` is the web origin (port 3000 under Docker Compose), not the
+  FastAPI port.
+- **Loading the definitions without `replace`.** The operator loads them with the evaluator's definitions loader (the table at
+  the end of this file), repeatably from `ontology/semantic-model.json`: export first, validate each SQL, additive writes, a
+  receipt with previous values and rollback. The deployment's own glossary after ingestion names the tables but not the SOP
+  meanings (it even describes `business_services.hva_designation` as the high-value flag, the trap SOP-SEC-003 warns about). The
+  definitions were loaded additively: `PATCH /api/terms/{id}` and `PATCH /api/terms/{id}/column-attributes/{id}` with the
+  model's descriptions, `POST /api/sql-attributes` for the definitions that need no as-of parameter (high-value asset,
+  finding-to-asset resolution, open finding, KEV finding), and `POST /api/custom-analyses` for the three measures. Export the
+  model first (`POST /api/model/export`) and keep the YAML and its hash as the rollback artifact;
+  `receipts/ontology-definitions-load.json` records every write, the previous descriptions and the created ids.
+- **What the live check showed (small, seed 7, Auto Ontology 1.2.0, reasoning model Nemotron 3 Ultra).** As compiled from the
+  data alone, both graded questions mismatched (136 findings instead of 2; one team instead of twelve) because the generated SQL
+  skipped the high-value, internet-facing, active-asset and resolution rules. With the definitions loaded, both matched the gold
+  SQL and the generated SQL reused the custom analyses. The unanswerable question ("Which assets were breached?") was answered
+  with invented SQL in both passes, never declined, so a deployment's answer to a question the data cannot answer is still the
+  agent's to catch. Receipts: `receipts/ontology-*-nodefs.json` and `-defs.json`. These receipts predate the switch to BOD 26-04
+  (generator 1.1): they were recorded against the earlier seed-7 estate, when "overdue" meant past the KEV catalog due date. The
+  model file now defines it by the per-host Table 1 deadline and adds the `vulnrichment` table, so the deployment's "Overdue KEV
+  findings" analysis and the overdue-hva receipts must be refreshed with a fresh seed-7 estate before they are cited again.
+- **Live run notes.** Question extraction and intent classification call the deployment's reasoning model and can take minutes;
+  set `AUTO_ONTOLOGY_TIMEOUT_SECONDS` if the client supports it. A 500 after several minutes means the deployment's model calls
+  timed out: check its logs and retry when the hosted model recovers. On a fresh instance, turn on semantic compilation before
+  the first question.
 
 ## Evaluator only (never inside a run)
 
-These read the generator's evaluator-only sibling directory and the eval kit in `evals/cyber-exposure-triage/`, or maintain the public snapshots; none of it is ever mounted into a run or sandbox. Eval runs hold the harness fixed: Pi under NeMo Relay inside an OpenShell sandbox, with the network policy rendered per arm combination (`evals/cyber-exposure-triage/sandbox/README.md`).
+These read the generator's evaluator-only sibling directory and the eval kit in `evals/cyber-exposure-triage/`, or maintain the
+public snapshots; none of it is ever mounted into a run or sandbox. Eval runs hold the harness fixed: Pi under NeMo Relay inside
+an OpenShell sandbox, with the network policy rendered per arm combination (`evals/cyber-exposure-triage/sandbox/README.md`).
 
 | Step | Command | Needs |
 | --- | --- | --- |

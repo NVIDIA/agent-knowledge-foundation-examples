@@ -595,3 +595,36 @@ def test_demo_run_is_a_demo_not_void(tmp_path, grade_mod):
     assert summary['void'] is False and summary['audit']['demo'] is True
     compare = load_module('cyber_compare_for_demo', KIT / 'compare.py')
     assert compare.exclusion_reason(summary).startswith('demo run')
+
+
+def test_absence_evidence_resolves_only_when_no_row_matches_and_the_asset_is_real(tmp_path, evidence_mod):
+    run, _ = make_run(tmp_path)
+    con = sqlite3.connect(run / 'data' / 'db' / 'estate.sqlite')
+    con.execute('CREATE TABLE cmdb_assets (asset_id TEXT PRIMARY KEY)')
+    con.execute("INSERT INTO cmdb_assets VALUES ('AS-00001')")
+    con.commit()
+    con.close()
+    resolver = evidence_mod.Resolver(run)
+    absent = {'kind': 'absence', 'table': 'scanner_findings', 'key': {'finding_id': 'FND-9999999'}}
+    assert resolver.resolve(absent)[0] is True
+    assert resolver.resolve({**absent, 'key': {'finding_id': 'FND-0000001'}}) == (False, 'a row of scanner_findings matches the key, so the absence claim is false')
+    assert resolver.resolve({**absent, 'table': 'nope'})[0] is False and resolver.resolve({**absent, 'key': {'nope': 1}})[0] is False
+    assert resolver.resolve({**absent, 'key': {}})[0] is False
+    assert resolver.resolve({'kind': 'absence', 'table': 'scanner_findings', 'key': {'target': 'nothing'}})[0] is True
+    ok, reason = resolver.resolve({'kind': 'absence', 'table': 'cmdb_assets', 'key': {'asset_id': 'AS-77777'}})
+    assert ok is False and 'unknown asset' in reason, 'an invented asset proves nothing'
+    assert resolver.resolve({'kind': 'rows', 'table': 'scanner_findings', 'key': {'finding_id': 'FND-0000001'}})[0] is True
+
+
+def test_an_absence_item_completes_the_mitigated_check(tmp_path, evidence_mod):
+    run, _ = make_run(tmp_path)
+    con = sqlite3.connect(run / 'data' / 'db' / 'estate.sqlite')
+    con.execute('CREATE TABLE cmdb_assets (asset_id TEXT PRIMARY KEY)')
+    con.execute('CREATE TABLE controls (control_id TEXT, asset_id TEXT, cve_id TEXT)')
+    con.execute("INSERT INTO cmdb_assets VALUES ('AS-00001')")
+    con.commit()
+    con.close()
+    no_control = [{'kind': 'absence', 'table': 'controls', 'key': {'asset_id': 'AS-00001', 'cve_id': KEV_CVE}}]
+    (run / 'answers' / 'remediation-proposal.json').write_text(json.dumps(proposal([{'asset_id': 'AS-00001', 'checks': checks(mitigated=no_control)}])))
+    result = evidence_mod.check(run)
+    assert result['per_asset']['AS-00001']['mitigated'] is True and result['evidence_completeness'] == 1.0

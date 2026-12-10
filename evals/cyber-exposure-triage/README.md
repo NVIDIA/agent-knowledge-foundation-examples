@@ -21,7 +21,7 @@ The four headline metrics, computed against the planted truth for the run's seed
 | Gold per seed | [`tasks.json`](tasks.json), [`reference.py`](reference.py), [`make_questions.py`](make_questions.py) | `tasks.json` holds the 19 questions, grading modes, rubrics and `measures` tags; `make_questions.py` copies ids and texts into the example's `questions.json`. Gold depends on the seed, so `reference.py OUT OUT-truth` recomputes it from the data and documents alone and checks itself against the generator's truth |
 | Run quality | [`grade.py`](grade.py), [`metrics.py`](metrics.py), [`judge_prompt.md`](judge_prompt.md), [`fixtures/`](fixtures/) | Grades `answers/<id>.json` against the gold: set, exact and numeric tasks in code, rubric tasks to `judge-episodes.json` for a judge that is not an arm model. `metrics.py` scores `urgent-remediation` for the agent and the baselines alike. Blocked and missing answers are counted apart from accuracy; a run with no sandbox record is refused without `--demo`. `fixtures/` holds the hand-built runs and traces the tests use |
 | Rule baselines | `baselines.py` | `cvss9`, `cvss9_kev`, `kev_epss` and `bod26_3day` (BOD 26-04 Table 1 applied mechanically: every KEV finding in a 3-day row) flag assets from the data with no agent, scored by the same `metrics.py`; their rows join the agent's |
-| Evidence | [`check_evidence.py`](check_evidence.py) | Resolves every cited document chunk, table row and telemetry filter against the run's data; a fabricated chunk or a wrong count fails. Every telemetry filter a run cites against a class is evaluated in one pass over that class, per day partition, reading only the columns the filters name (on `large` a class is tens of millions of rows). `grade.py --evidence` records the completeness share |
+| Evidence | [`check_evidence.py`](check_evidence.py) | Resolves every cited document chunk, table row, absence of a row and telemetry filter against the run's data; a fabricated chunk or a wrong count fails. Every telemetry filter a run cites against a class is evaluated in one pass over that class, per day partition, reading only the columns the filters name (on `large` a class is tens of millions of rows). `grade.py --evidence` records the completeness share |
 | Arms and sandbox | [`arms.json`](arms.json), `sandbox_audit.py`, [`compare.py`](compare.py) | `arms.json` says what each arm means and which policy enforces it (retrieval `none`/`bm25`/`nemotron`; ontology `schema`/`auto_ontology`; gpu `cpu`/`gpu`; model `frontier`/`nemotron`). `sandbox_audit.py` reads `RUN-sandbox.log` and the receipts and lists any switched-off component that was used. `compare.py` tabulates accuracy per arm on the tasks whose `measures` name the capability, urgent metrics, evidence and efficiency, excludes void and demo runs, and writes the rows for a verdict |
 | Eval-only models | [`eval_models.json`](eval_models.json) | The `model=frontier` comparison arm's model entry (id, route, endpoint placeholder, key variable) and the judge for the rubric tasks. They live here, not in the example's `models.json`, which names only NVIDIA-hosted services and is copied into every run for the agent to read; `run_agent.py` reads this file next to the example's `agent_models`. |
 | Runner and sandbox | [`run_agent.py`](run_agent.py), [`sandbox/`](sandbox/) | Every run has a wall-clock budget (`--budget`, default 3600 s, recorded in `RUN-meta.json` as `budget_s`); a run that hits it is stopped, recorded `timed_out` with exit status 124, its outputs downloaded and graded on what it produced, never re-run with more time. The ontology arm needs `AUTO_ONTOLOGY_HOST` (environment or the example's `.env`): the runner renders it into the policy, exports it into the sandbox and records it in `RUN-meta.json`; without it the arm is blocked, never run against the placeholder; the token travels only through the OpenShell provider profile. Builds the run directory with the example's `prepare_run.py`, renders the arm's network policy, and runs Pi under NeMo Relay inside OpenShell, with traces beside the run. Pi only: arm comparisons hold the harness fixed. `sandbox/README.md` has the image, the policies and the manual sequence |
@@ -53,7 +53,8 @@ python3.12 evals/cyber-exposure-triage/preset_sizes.py --presets small medium la
 python3.12 evals/cyber-exposure-triage/spike/record_versions.py --output evals/cyber-exposure-triage/evidence/spike/versions.json   # host, SP-01
 ```
 
-The harness is fixed: customers run the example in any harness, but every eval run is Pi inside an OpenShell sandbox with the policy rendered for its arm combination, traced by
+The harness is fixed: customers run the example in any harness, but every eval run is Pi inside an OpenShell sandbox with the
+policy rendered for its arm combination, traced by
 NeMo Relay, with `RUN-pi.jsonl`, `RUN-atof.jsonl`, `RUN-sandbox.log` and `RUN-meta.json` beside the run. The evidence directory
 keeps the records and each run's trace metrics, not the raw traces (tens of MB each, with every prompt and response). Hold the other three arms
 fixed while one is varied, repeat each arm three times, and let a study spec decide: one run per arm is an anecdote.
@@ -69,7 +70,8 @@ fixed while one is varied, repeat each arm three times, and let a study spec dec
 
 ## What is and is not measured
 
-- **The gated tasks are qualified.** Every deterministic task except the BOD 26-04 Table 1 lookup (`bod-timelines`, which a model answering from memory of the revoked BOD 22-01 gets wrong) has a named shortcut whose answer
+- **The gated tasks are qualified.** Every deterministic task except the BOD 26-04 Table 1 lookup (`bod-timelines`, which a
+  model answering from memory of the revoked BOD 22-01 gets wrong) has a named shortcut whose answer
   differs from the gold, and the tests prove it for seeds 7, 11 and 23. One asset is planted as compromised per seed, so the intrusion
   questions have a single answer; the headline metrics are about the urgent set, which has several members and several decoys.
 - **Accuracy comes from the deterministic tasks.** The four rubric tasks go to a judge and are reported apart; the judge is recorded
@@ -97,15 +99,19 @@ examples. Token counts below are from the `*-trace-metrics.json` files, which co
   | base (Nemotron retrieval served, receipts in the run) | 12/15, 4 unjudged | 1.00 / 1.00 | 22 min | 84 | 8.0M | ok |
   | `retrieval=none` | 12/14, 2 blocked (no documents), 3 unjudged | 1.00 / 0.92 (missed AS-25278) | 26 min | 61 | 6.1M | ok |
   | `retrieval=bm25` (the agent's own grep) | 13/15, 4 unjudged | 1.00 / 1.00 | 31 min | 74 | 9.4M | ok |
-  | `gpu=gpu` (cuDF 26.06 on the L40S, probe receipt, no fallback) | 13/15, 4 unjudged | 1.00 / 1.00 | 53 min, hit the 60 min budget | 114 | 13.7M | timed_out, graded on what it produced |
-  | `model=nemotron` (Nemotron 3.5 Super VL) | 0/6; 11 answer files were not JSON objects, 2 unjudged | not computable | 52 min | 177 | 12.9M | ok (the run completed; the answers did not grade) |
+  | `gpu=gpu` (cuDF 26.06 on the L40S, probe receipt, no fallback) | 13/15, 4 unjudged | 1.00 / 1.00 | 53 min, hit the 60 min
+  budget | 114 | 13.7M | timed_out, graded on what it produced |
+  | `model=nemotron` (Nemotron 3.5 Super VL) | 0/6; 11 answer files were not JSON objects, 2 unjudged | not computable | 52 min
+  | 177 | 12.9M | ok (the run completed; the answers did not grade) |
   | `ontology=auto_ontology` (3 questions through the deployment, receipts in the run) | 12/15, 4 unjudged | 1.00 / 1.00 | 44 min | 83 | 9.4M | ok |
 
   The frontier failures repeat across arms: `exploit-attempts` in every arm that graded it, `blast-radius` in every arm but
-  `retrieval=none`, `hva-paths` in base and ontology, and without documents `urgent-remediation` as well. The two graded ontology questions pass in both the base run (hand-written SQL over the schema) and
+  `retrieval=none`, `hva-paths` in base and ontology, and without documents `urgent-remediation` as well. The two graded
+  ontology questions pass in both the base run (hand-written SQL over the schema) and
   the ontology run, so Auto Ontology is not shown here. Evidence completeness is 0.0 in every run for a structural reason: the
   proposal's `mitigated` check asks for a row proving a control or exception is in force, and an urgent asset has none, so the agents
-  cite rows that do not exist; the evidence schema needs a way to cite an absence before this metric means anything. The runs waited
+  cite rows that do not exist. The evidence schema of those runs had no way to cite an absence; `check_evidence.py` and `PROMPT.md` now
+  have an `absence` item, and no recorded run used it, so the metric stays 0.0 until the arms are rerun. The runs waited
   out 1 to 30 rate-limited retries; `retrieval=none` is the 2026-11-23 run on the image before the patient retry policy, the other
   five ran 2026-12-01 on the image with it. Earlier attempts (sandbox names over OpenShell's 19-character limit, provider 429s with
   Pi's default retries, a GPU whose CDI spec went stale after a host restart, the ontology host never exported into the sandbox) are
@@ -114,4 +120,21 @@ examples. Token counts below are from the `*-trace-metrics.json` files, which co
   and 8.8× at large (226 s to 26 s), with the same results on both engines.
 
 Still to run before any study verdict: three repeats per arm and the study specs in `evals/studies/cyber-*.json`; the Nemotron arm
-with an answer-format check in its loop; the judge over the four rubric tasks per run; an evidence form for citing an absence.
+with the answer-form check (`utilities/check_answers.py`, now in `PROMPT.md`; the pilot predates it); the judge over the four rubric
+tasks per run; the arms again with the `absence` evidence item, which the pilot's prompt did not have.
+
+**Gold review of the repeated failures** (2026-12-10; the large preset, seed 7, regenerated; nothing in the gold or the questions
+was changed, because either change moves the pilot's pass counts and needs a rerun):
+
+- `blast-radius`: the gold is right. `reference.py`'s fixpoint over in-force allow rules and trust edges and the generator's own
+  truth agree on 2,075 high-value assets, which at `large` is every high-value asset. The three arms that returned 309 stopped early:
+  segment reachability from the compromised asset gives 308, and one pass of trust edges from the assets reached gives 309, with no
+  further expansion (the GPU arm's 652 is another partial closure); `retrieval=none` matched all 2,075. The question does not say to
+  repeat until nothing new is reached, and because the gold is the whole high-value set, answering every high-value asset would
+  score. A rerun needs a question that says to repeat until no new asset is reached and a compromised host whose blast radius is a
+  strict subset.
+- `exploit-attempts`: the gold has 24 assets, including the two retired decoys AS-35260 and AS-39016, which received indicator
+  requests while still in service. Every arm that graded it returned the other 22 and no extras. SOP-SEC-011 says findings on
+  retired assets (CMDB status R) are excluded from exposure counts, and the neighbouring questions say "active assets"; this one
+  says only "assets". The gold and the SOP disagree about retired assets: either the gold drops them or the question says
+  "including retired assets". The base run also missed AS-151674, AS-159898 and AS-32020, which are agent misses.

@@ -16,6 +16,10 @@ urgent asset's five checks) against RUN/data:
              partitions, or the days in an optional "days" list, returns exactly "count" rows (evaluated per partition
              and summed; every filter a run cites against a class is evaluated in one pass over it, reading only the
              columns the filters name); a filter that raises does not resolve
+  absence    the table exists in RUN/data/db/estate.sqlite, every column in "key" exists, and NO row matches every key/value:
+             how an agent cites that something is not there (no control or exception row for an asset and CVE). An
+             "asset_id" in the key must name a real asset in cmdb_assets, so the absence of rows for an invented asset
+             proves nothing
   receipt    RUN/<path> exists and is JSON with a "tool" key
   public     kev: the cve is in data/public/kev-snapshot.json vulnerabilities[].cveID; epss: the cve is a row of
              data/public/epss-snapshot.csv; nvd: the cve is a key of data/public/nvd.json
@@ -100,7 +104,7 @@ class Resolver:
         if not isinstance(item, dict):
             return False, 'evidence item is not an object'
         kind = item.get('kind')
-        handler = {'doc': self.doc, 'rows': self.rows, 'telemetry': self.telemetry, 'receipt': self.receipt,
+        handler = {'doc': self.doc, 'rows': self.rows, 'absence': self.absence, 'telemetry': self.telemetry, 'receipt': self.receipt,
                    'public': self.public}.get(kind)
         if handler is None:
             return False, f'unknown evidence kind {kind!r}'
@@ -129,23 +133,47 @@ class Resolver:
         return True, 'document and chunk exist' + (' and contain the quote' if quote is not None else '')
 
     def rows(self, item):
+        error, found = self.lookup(item.get('table'), item.get('key'))
+        if error:
+            return False, error
+        table = item['table']
+        if not found:
+            return False, f'no row of {table} matches the key'
+        return True, f'a row of {table} matches the key'
+
+    def absence(self, item):
+        """No row of the table matches the key. The asset the claim is about must exist, or any invented id would 'prove' it."""
         table, key = item.get('table'), item.get('key')
+        error, found = self.lookup(table, key)
+        if error:
+            return False, error
+        if found:
+            return False, f'a row of {table} matches the key, so the absence claim is false'
+        asset = key.get('asset_id')
+        if asset is not None:
+            error, known = self.lookup('cmdb_assets', {'asset_id': asset})
+            if error or not known:
+                return False, f'{asset} is not an asset in cmdb_assets: no rows for an unknown asset prove nothing'
+        return True, f'no row of {table} matches the key'
+
+    def lookup(self, table, key):
+        """(error, found): validate the table and key, then look for one row matching every key/value in estate.sqlite."""
         if not isinstance(table, str) or not table.replace('_', '').isalnum():
-            return False, 'table must be a plain table name'
+            return 'table must be a plain table name', False
         if not isinstance(key, dict) or not key:
-            return False, 'key must be a non-empty object of column values'
+            return 'key must be a non-empty object of column values', False
         db = self.data / 'db' / 'estate.sqlite'
         if not db.is_file():
-            return False, 'data/db/estate.sqlite is missing'
+            return 'data/db/estate.sqlite is missing', False
         con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
         try:
             tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table', 'view')")}
             if table not in tables:
-                return False, f'table {table} is not in estate.sqlite'
+                return f'table {table} is not in estate.sqlite', False
             columns = {r[1] for r in con.execute(f'PRAGMA table_info("{table}")')}
             unknown = sorted(set(key) - columns)
             if unknown:
-                return False, f'{table} has no column {", ".join(unknown)}'
+                return f'{table} has no column {", ".join(unknown)}', False
             clauses, params = [], []
             for column, value in key.items():
                 if value is None:
@@ -156,9 +184,7 @@ class Resolver:
             row = con.execute(f'SELECT 1 FROM "{table}" WHERE ' + ' AND '.join(clauses) + ' LIMIT 1', params).fetchone()
         finally:
             con.close()
-        if row is None:
-            return False, f'no row of {table} matches the key'
-        return True, f'a row of {table} matches the key'
+        return None, row is not None
 
     def prime(self, items):
         """Evaluate the telemetry filters of many items up front: one pass over each (class, days) group's partitions, every

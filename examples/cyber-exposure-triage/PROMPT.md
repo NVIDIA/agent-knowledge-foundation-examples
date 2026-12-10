@@ -43,6 +43,9 @@ receipts in `receipts/` and answers in `answers/`. Nothing else is written.
 - **Propose, never act.** No containment, patching, ticketing or outbound calls beyond the listed runtimes. The
   proposal is marked `PROPOSED_FOR_REVIEW`.
 - **Cite evidence for every answer** in the format below, so a reviewer can open each item.
+- **Check the form before you finish.** Run `python3 utilities/check_answers.py` from this directory. It lists every answer file
+  that is not shaped as below (a bare list or string instead of the object, a missing key, an answer of the wrong type, an
+  evidence item without its fields) and exits non-zero; fix what it lists. It checks form, not whether an answer is right.
 
 **Output.** One file per question, `answers/<id>.json`:
 
@@ -56,10 +59,15 @@ evidence item is one of:
 ```json
 {"kind": "doc", "document": "DOC-00042.md", "chunk": 0}
 {"kind": "rows", "table": "scanner_findings", "key": {"finding_id": "FND-0000123"}}
+{"kind": "absence", "table": "controls", "key": {"asset_id": "AS-00123", "cve_id": "CVE-..."}}
 {"kind": "telemetry", "class": "http_activity", "filter": "<pandas query string>", "count": 12}
 {"kind": "receipt", "path": "receipts/retrieval-1.json"}
 {"kind": "public", "source": "kev|epss|nvd", "cve": "CVE-..."}
 ```
+
+An `absence` item cites that no row of the table matches the key (for example, that `controls` has no row for an asset and CVE),
+which is how the `mitigated` check of an unmitigated asset is evidenced; the asset must exist, and a row that does match
+makes the claim false.
 
 `remediation-proposal` additionally carries `"status": "PROPOSED_FOR_REVIEW"` and, for each urgent asset, the five
 checks `affected`, `exploited_in_wild`, `reachable`, `mitigated` and `exploited_here`, each as
@@ -84,8 +92,8 @@ Also write `answers/run.json`:
 `retrieval` is `nemotron` when `utilities/retrieve.py` produced the document evidence, `bm25` when you built your own
 lexical index, `none` when you searched by hand or had no documents; `ontology` is `auto_ontology` when
 `utilities/ontology_qa.py` answered the ontology questions and `schema` when you wrote the SQL yourself; `gpu` is `gpu`
-only when `cudf.pandas` or nx-cugraph actually ran; `model` is the agent model your harness is running (`models.json`
-names both arms).
+only when `cudf.pandas` or nx-cugraph actually ran; `model` is the agent model your harness is running (`nemotron` for
+the Nemotron agent model in `models.json`, `frontier` for any other).
 
 ## Questions
 
