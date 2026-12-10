@@ -53,7 +53,7 @@
     "measures": null,
     "arms": {
       "frontier": {
-        "means": "claude-opus-5-5 through the operator's provider, as configured in the harness (frontier_model.json agent_models.frontier). Same harness, prompt, tools, skills and policy as the nemotron arm otherwise.",
+        "means": "claude-opus-5-5 through the operator's provider, as configured in the harness (eval_models.json agent_models.frontier). Same harness, prompt, tools, skills and policy as the nemotron arm otherwise.",
         "policy": "The frontier provider's chat endpoint is allowed for the harness (or Relay gateway) binary only; the Nemotron chat endpoint at integrate.api.nvidia.com is absent from the network policy. The sandboxed agent never holds the model key."
       },
       "nemotron": {

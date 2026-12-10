@@ -156,7 +156,7 @@ def main():
     if isinstance(summary.get('evidence'), dict):
         # grade.py --evidence resolved every cited item already; a second pass over the large preset's telemetry costs as much again
         evidence_json.write_text(json.dumps(summary['evidence'], indent=1) + '\n')
-        record['steps']['check_evidence'] = {'from': 'grade.py --evidence (summary.json "evidence")', 'exit_status': 0, 'seconds': 0.0}
+        record['steps']['check_evidence'] = {'from': 'grade.py --evidence (summary.json "evidence")', 'exit_status': 0 if all(i.get('resolves') for i in summary['evidence'].get('items', [])) else 1, 'seconds': 0.0}
     else:
         record['steps']['check_evidence'] = step([py, KIT / 'check_evidence.py', run, '--json', evidence_json])
     compare_json = beside(run, '-compare.json')

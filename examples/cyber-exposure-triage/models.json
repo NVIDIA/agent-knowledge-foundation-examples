@@ -1,5 +1,5 @@
 {
-  "note": "The one place this example names its models and endpoints. One key runs the example: NVIDIA_API_KEY, a build.nvidia.com (NVIDIA API Catalog) key, sent as a Bearer token to the embed and rerank endpoints below. Runs may override; record what actually ran. The embed and rerank entries are copied from the provider billing integrity example; this example first called them live on 2026-11-17 (I-RT-1: 200 chunks of a small seed-7 corpus embedded one per request and reranked in 60 s, receipt at receipts/retrieval-irt1.json). What a key may call depends on its account (some keys are recognized but refused inference, and some catalog models are not available to every account), so confirm access before a run. The agent brings its model from its harness; agent_models lists the Nemotron agent model, which needs only NVIDIA_API_KEY. The eval kit's frontier comparison arm is configured in evals/cyber-exposure-triage/frontier_model.json, not here.",
+  "note": "The one place this example names its models and endpoints. One key runs the example: NVIDIA_API_KEY, a build.nvidia.com (NVIDIA API Catalog) key, sent as a Bearer token to the embed and rerank endpoints below. Runs may override; record what actually ran. The embed and rerank entries are copied from the provider billing integrity example; this example first called them live on 2026-11-17 (I-RT-1: 200 chunks of a small seed-7 corpus embedded one per request and reranked in 60 s, receipt at receipts/retrieval-irt1.json). What a key may call depends on its account (some keys are recognized but refused inference, and some catalog models are not available to every account), so confirm access before a run. The agent brings its model from its harness; agent_models lists the Nemotron agent model, which needs only NVIDIA_API_KEY.",
   "key_env": "NVIDIA_API_KEY",
   "embed": {
     "model": "nvidia/nemotron-3.5-embed-1b",
@@ -47,12 +47,6 @@
       "history": "decision D-14 (user, 2026-11-19): replaces nvidia/nemotron-3-super-120b-a12b, which the API catalog retired on 2026-10-03 (410 Gone, end of life)",
       "note": "arm model=nemotron"
     }
-  },
-  "judge": {
-    "id": "nvidia/nemotron-3-ultra-550b-a55b",
-    "url": "https://integrate.api.nvidia.com/v1/chat/completions",
-    "key_env": "NVIDIA_API_KEY",
-    "note": "decision OD-01 (user, 2026-11-16): the judge for rubric tasks is Nemotron 3 Ultra through the same build.nvidia.com key. It is not an arm under test (the arms are the agent models). grade.py records the judge model actually used with --judge-model."
   },
   "auto_ontology": {
     "key": "The REST client (utilities/ontology_qa.py) authenticates to the deployment with AUTO_ONTOLOGY_API_TOKEN, an API token minted in the deployment's UI. The deployment's own models read their key from its configuration, not from this file.",

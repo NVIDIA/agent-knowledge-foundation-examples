@@ -68,8 +68,8 @@ variants) within a fixed time, not time one pass.
 The four cyber studies slot in as their blockers clear. The keys, the sandbox and an Auto Ontology deployment exist and
 one pilot run per arm is recorded ([RESULTS.md](RESULTS.md)); what blocks the studies now is the providers. cyber-retrieval
 needs an embed endpoint that holds for a large run (it timed out in three of four sandboxed runs), then bm25 as its second
-treatment; cyber-model needs Nemotron to finish a run under build.nvidia.com rate limits (its one attempt stopped within a
-minute); cyber-ontology needs the runner failure of its pilot fixed; cyber-gpu-runtime has its benchmark (8.8× at large) and
+treatment; cyber-model needs Nemotron's answers to grade (its pilot run finished in 52 minutes but 11 of its 19 answer files were not JSON
+objects, so it needs an answer-format check in the agent's loop); cyber-ontology needs the runner failure of its pilot fixed; cyber-gpu-runtime has its benchmark (8.8× at large) and
 needs the GPU arm rerun after the host's CDI check.
 
 ## Not built yet

@@ -267,7 +267,7 @@ def grade(run, gold, judged=None, judge_model=None, evidence=False, demo=False):
     audit = None
     if (KIT / 'sandbox_audit.py').is_file():
         try:
-            audit = load_module('cyber_sandbox_audit', KIT / 'sandbox_audit.py').audit(run)
+            audit = load_module('cyber_sandbox_audit', KIT / 'sandbox_audit.py').audit(run, demo=demo)
         except Exception as exc:  # the audit module is still being written; its failure must not hide the grades
             audit = {'error': f'{type(exc).__name__}: {exc}'}
             print(f'sandbox audit failed: {audit["error"]}', file=sys.stderr)

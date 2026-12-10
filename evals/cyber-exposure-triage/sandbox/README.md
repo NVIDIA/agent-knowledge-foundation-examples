@@ -126,7 +126,7 @@ Environment at render time: `FRONTIER_CHAT_HOST` (required for `model=frontier`,
 **Using `model=frontier`.** No chat endpoint is built in. Set `FRONTIER_CHAT_HOST` and `FRONTIER_MODEL_API_KEY`, and replace the
 placeholder host `inference-hub.example.com` with the same host in the four files that are baked into the image or the profile
 before building: `pi/models.json` (`baseUrl`), `relay/config-frontier.toml` (`openai_base_url`),
-`policies/providers/inference-hub.yaml` (the endpoint host) and the eval kit's `frontier_model.json` (`agent_models.frontier.url`).
+`policies/providers/inference-hub.yaml` (the endpoint host) and the eval kit's `eval_models.json` (`agent_models.frontier.url`).
 The recorded pilot evidence used a frontier endpoint that is not named in this repository; its host is redacted to the placeholder, so
 a policy file's sha256 in the run meta is that of the original, unredacted policy.
 

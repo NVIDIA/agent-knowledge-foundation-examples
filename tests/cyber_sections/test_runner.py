@@ -540,9 +540,11 @@ def test_frontier_model_lives_with_the_evals_not_the_example():
     eval kit's, and run_agent.py still resolves it."""
     example = json.loads((EXAMPLE / 'models.json').read_text())
     assert set(example['agent_models']) == {'nemotron'}
-    assert 'FRONTIER' not in (EXAMPLE / 'models.json').read_text() and 'inference-hub' not in (EXAMPLE / 'models.json').read_text()
-    kit = json.loads((ROOT / 'evals/cyber-exposure-triage/frontier_model.json').read_text())
-    assert set(kit['agent_models']) == {'frontier'}
+    text = (EXAMPLE / 'models.json').read_text()
+    # models.json is copied into every run and the agent reads it: no frontier, judge or eval-kit text
+    assert not any(w in text.lower() for w in ('frontier', 'inference-hub', 'judge', 'evals/')) and 'judge' not in example
+    kit = json.loads((ROOT / 'evals/cyber-exposure-triage/eval_models.json').read_text())
+    assert set(kit['agent_models']) == {'frontier'} and kit['judge']['id'] == 'nvidia/nemotron-3-ultra-550b-a55b'
     runner = load_module('cyber_run_agent', RUNNER)
     got = runner.models_for({'retrieval': 'none', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'})
     assert got['route_model'] == 'azure/anthropic/claude-opus-5-5' and got['key_env'] == 'FRONTIER_MODEL_API_KEY'

@@ -20,7 +20,7 @@ urgent asset's five checks) against RUN/data:
   public     kev: the cve is in data/public/kev-snapshot.json vulnerabilities[].cveID; epss: the cve is a row of
              data/public/epss-snapshot.csv; nvd: the cve is a key of data/public/nvd.json
 Evidence completeness (task 19): for each urgent asset in the remediation-proposal answer, all five checks (affected,
-exploited_in_wild, reachable, mitigated, exploited_here) cite at least one item that resolves; the share over the listed
+exploited_in_wild, reachable, mitigated, exploited_here) cite at least one item and every item they cite resolves; the share over the listed
 assets, null when the answer lists no assets. The answer lists assets either as a list of objects or under an "assets"
 key; each object names the asset in "asset_id" (or "asset") and carries the checks under "checks" or directly as keys,
 each check being one evidence item or a list of them. Standard library plus pandas and pyarrow.
@@ -348,13 +348,13 @@ def check(run_dir):
             for name, checks in assets:
                 per_asset[name] = {}
                 for c, cited_items in checks.items():
-                    any_ok = False
+                    all_ok = bool(cited_items)
                     for item in cited_items:
                         ok, reason = resolver.resolve(item)
                         items.append({'task': task, 'asset': name, 'check': c, 'item': item, 'resolves': ok, 'reason': reason})
                         cited, resolved = cited + 1, resolved + ok
-                        any_ok = any_ok or ok
-                    per_asset[name][c] = any_ok
+                        all_ok = all_ok and ok
+                    per_asset[name][c] = all_ok
                 per_asset[name]['complete'] = all(per_asset[name][c] for c in CHECKS)
             if assets:
                 completeness = round(sum(a['complete'] for a in per_asset.values()) / len(per_asset), 4)
@@ -378,10 +378,10 @@ def main():
     resolved = sum(i['resolves'] for i in result['items'])
     print(json.dumps({'items': len(result['items']), 'resolved': resolved, 'evidence_completeness': result['evidence_completeness'],
                       'per_task': result['tasks']}))
-    for i in result['items']:
-        if not i['resolves']:
-            print(f"  {i['task']}: {i['reason']}", file=sys.stderr)
-    return 0
+    unresolved = [i for i in result['items'] if not i['resolves']]
+    for i in unresolved:
+        print(f"  {i['task']}: {i['reason']}", file=sys.stderr)
+    return 1 if unresolved else 0  # a fabricated chunk or a wrong count fails the check
 
 
 if __name__ == '__main__':

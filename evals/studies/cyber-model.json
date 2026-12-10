@@ -16,7 +16,7 @@
  "harness": "Pi 0.84.0 inside an OpenShell sandbox, traced by NeMo Relay 0.11; model per arm; traces beside the run (RUN-pi.jsonl, RUN-atof.jsonl, RUN-sandbox.log, RUN-meta.json); run: python3.12 evals/cyber-exposure-triage/run_agent.py runs/cy-SEED --arms ARM --run runs/r-SEED-ARM-REPEAT",
  "arms": {
   "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron": "nvidia/nemotron-3.5-super-vl-120b-a12b through the OpenAI-compatible chat endpoint at https://integrate.api.nvidia.com/v1 (models.json agent_models.nemotron), allowed for the harness or Relay gateway binary only; the frontier provider's endpoint is absent from the network policy (C-07). Retrieval nemotron, ontology schema and GPU cpu are fixed; the sandboxed agent never holds the model key.",
-  "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier": "claude-opus-5-5 through the operator's provider (evals/cyber-exposure-triage/frontier_model.json agent_models.frontier), allowed for the harness or Relay gateway binary only; the Nemotron chat endpoint is absent from the network policy. Everything else identical to the nemotron arm."
+  "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier": "claude-opus-5-5 through the operator's provider (evals/cyber-exposure-triage/eval_models.json agent_models.frontier), allowed for the harness or Relay gateway binary only; the Nemotron chat endpoint is absent from the network policy. Everything else identical to the nemotron arm."
  },
  "baseline_arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron",
  "treatment_arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",

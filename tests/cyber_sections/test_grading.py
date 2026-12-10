@@ -567,3 +567,31 @@ def test_telemetry_filters_are_evaluated_in_one_pass_per_class_reading_only_the_
     reads.clear()
     result = evidence_mod.check(run)
     assert sorted(day for day, _ in reads) == ['day=2026-11-01', 'day=2026-11-02'] and all(i['resolves'] for i in result['items'])
+
+
+def test_check_evidence_exits_nonzero_on_a_fabricated_chunk(tmp_path):
+    run, _ = make_run(tmp_path)
+    write_answer(run, 'kev-open-findings', ['AS-00001'], [{'kind': 'doc', 'document': 'DOC-99999.md', 'chunk': 3}])
+    result = subprocess.run([sys.executable, str(KIT / 'check_evidence.py'), str(run)], capture_output=True, text=True)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert json.loads(result.stdout)['per_task']['kev-open-findings'] == {'cited': 1, 'resolved': 0}
+    assert 'kev-open-findings' in result.stderr
+
+
+def test_one_resolving_item_does_not_mask_a_fabricated_one_in_a_check(tmp_path, evidence_mod):
+    run, _ = make_run(tmp_path)
+    padded = checks(mitigated=[{'kind': 'doc', 'document': DOC_A[0], 'chunk': 0}, {'kind': 'doc', 'document': 'DOC-99999.md', 'chunk': 3}])
+    (run / 'answers' / 'remediation-proposal.json').write_text(json.dumps(proposal([{'asset_id': 'AS-00001', 'checks': padded}])))
+    result = evidence_mod.check(run)
+    assert result['per_asset']['AS-00001']['mitigated'] is False and result['per_asset']['AS-00001']['complete'] is False
+    assert result['evidence_completeness'] == 0.0
+
+
+def test_demo_run_is_a_demo_not_void(tmp_path, grade_mod):
+    """grade.py --demo passes the demo flag to the audit: the run is excluded from comparisons as a demo, not as void."""
+    run, truth_dir = make_run(tmp_path, sandbox='none (demo, not eval)')
+    perfect_answers(run)
+    summary, _, _ = grade_mod.grade(run, grade_mod.load_gold(truth_dir), demo=True)
+    assert summary['void'] is False and summary['audit']['demo'] is True
+    compare = load_module('cyber_compare_for_demo', KIT / 'compare.py')
+    assert compare.exclusion_reason(summary).startswith('demo run')

@@ -65,8 +65,8 @@ The harness brings the agent model. In a harness that accepts an OpenAI-compatib
 
 A run is long: on the small preset the recorded run took 22 minutes, 47 model calls and 4.7M tokens, most of them cached context.
 Shared endpoints rate-limit runs like that (HTTP 429), so give your harness a patient retry policy; the eval kit's Pi retries 12 times
-from a 5 s base up to 120 s (`evals/cyber-exposure-triage/sandbox/pi/settings.json`). The Nemotron arm has not finished a run yet: its
-one attempt stopped on rate limits within a minute.
+from a 5 s base up to 120 s (`evals/cyber-exposure-triage/sandbox/pi/settings.json`). The Nemotron arm finished a large-preset run (52 minutes, 177 calls) but its answers did
+not grade (see below).
 
 The generator also writes an evaluator-only sibling directory beside `~/cy-runs/cy-7`; `prepare_run.py` never copies it, and the
 agent must never see it. Auto Ontology and the GPU are optional: `--arms retrieval=nemotron,ontology=auto_ontology,gpu=gpu` lists them
@@ -82,10 +82,10 @@ switched-off arms, so an arm that is off is unreachable, not merely unlisted. Yo
 `grade.py --demo`; it is then reported as a demo, not a sandboxed eval.
 
 What has run, one run per arm, so these are observations, not rates: on the large preset all six arms completed. With the frontier
-model, 12 or 13 of 15 graded tasks pass in every configuration and the urgent set is exact (precision and recall 1.00) in every run
-that could read the documents; without documents one urgent asset is missed. Nemotron retrieval, the agent's own keyword search and
+model, 12 or 13 of 15 graded tasks pass in every configuration that could read the documents (12 of 14 without them, 2 blocked) and the
+urgent set is exact (precision and recall 1.00) in every run that could read them; without documents one urgent asset is missed. Nemotron retrieval, the agent's own keyword search and
 no documents at all land within one task of each other; Auto Ontology answers the two graded ontology questions correctly, as does
-hand-written SQL over the schema; the GPU arm ran cuDF on the L40S and reached the same accuracy but hit the one-hour budget; the
+hand-written SQL over the schema; the GPU arm ran cuDF on the L40S and graded 13 of 15 (the base run 12 of 15) but hit the one-hour budget; the
 Nemotron 3.5 Super VL agent completed but wrote eleven answer files that were not JSON objects, so nothing of its graded. The GPU
 benchmark, outside the agent, runs the analysis 8.8× faster at the large preset with the same results. Details and the per-arm table:
 [`evals/RESULTS.md`](../../evals/RESULTS.md) and the [eval kit's results](../../evals/cyber-exposure-triage/README.md#results).
