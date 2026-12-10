@@ -181,7 +181,7 @@ ATOF_SAMPLE, PI_SAMPLE = CYBER_FIXTURES / 'atof-sample.jsonl', CYBER_FIXTURES / 
 
 def test_atof_fixture_parses_and_matches_the_pi_fixture():
     first = json.loads(ATOF_SAMPLE.read_text().splitlines()[0])
-    assert first['kind'] == 'mark' and 'SYNTHETIC' in first['data']['note']  # the sample says it is synthetic, pending SP-02
+    assert first['kind'] == 'mark' and 'SYNTHETIC' in first['data']['note']  # the sample says it is synthetic
     a = tm.atof_turn(ATOF_SAMPLE)
     assert a['wall_clock_s'] == pytest.approx(12.0) and a['tool_calls'] == 3 and a['tool_errors'] == 1 and a['tool_s'] == pytest.approx(2.4)
     assert a['llm_calls'] == 3 and a['assistant_messages'] == 3 and a['retries'] == 0 and a['rate_limited'] == 0

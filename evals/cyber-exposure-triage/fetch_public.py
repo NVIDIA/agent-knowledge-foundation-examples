@@ -137,7 +137,7 @@ FORBIDDEN_SAMPLE_TEXT = ['/bin/sh', '/bin/bash', 'cmd.exe', 'powershell', 'wget 
 
 CISA_AA = 'https://www.cisa.gov/news-events/cybersecurity-advisories/'
 
-# KEV candidates named in the PRD. cpe: vendor:product prefixes that select the NVD CPE matches for the product;
+# The KEV candidates the scenario uses. cpe: vendor:product prefixes that select the NVD CPE matches for the product;
 # fixed: first fixed version per the vendor advisory when NVD gives no versionEndExcluding for it. Indicator regexes
 # and samples are URL paths, header fragments or ports only, cut at the traversal marker or endpoint name.
 KEV_CANDIDATES = [

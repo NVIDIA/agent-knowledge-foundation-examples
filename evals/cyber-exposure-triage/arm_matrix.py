@@ -21,7 +21,7 @@ The ontology arm depends on a deployment and on the catalog's embedding endpoint
 before that run a preflight asks the deployment for its compilation status and the embedding endpoint for three quick answers,
 with AUTO_ONTOLOGY_HOST, AUTO_ONTOLOGY_API_TOKEN and NVIDIA_API_KEY from the environment or else the example's .env file
 (examples/cyber-exposure-triage/.env, the file the RUNBOOK has the operator fill; values are never printed or recorded).
-A failed preflight records the arm as blocked with the reason (the PRD's rule: blocked is recorded, never substituted) and the
+A failed preflight records the arm as blocked with the reason (blocked is recorded, never substituted) and the
 matrix goes on; --skip-preflight runs it regardless. Nothing is ever re-run with more time: a run that hits the budget is
 timed_out and graded on what it produced (run_agent.py).
 

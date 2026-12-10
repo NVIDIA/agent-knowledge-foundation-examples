@@ -1,6 +1,6 @@
 # Fixtures for the trace reader and the sandbox audit
 
-Every file here is synthetic: written by hand from the NeMo Relay v0.11.1 docs and the PRD contracts, not produced by a
+Every file here is synthetic: written by hand from the NeMo Relay v0.11.1 docs and the kit's run-record shapes, not produced by a
 run, because the harness probe (spike/sp02_probe.py) that would record real traces had no host when these were built. When it lands,
 its real samples replace these files under the same names, and the tests in `tests/test_shared_uplift_tools.py` and
 `tests/cyber_sections/test_traces.py` must still pass (update the expected counts in the tests to the real sample's).

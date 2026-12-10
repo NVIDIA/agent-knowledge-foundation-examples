@@ -6,7 +6,7 @@
 
   python3.12 evals/cyber-exposure-triage/gpu_benchmark.py OUT --repeats 5 --output result.json [--rows rows.jsonl] [--cpu-only] [--days N]
 
-OUT is a generated directory of any preset (the PRD's `--preset` is the preset OUT was generated with; it is read from
+OUT is a generated directory of any preset (the preset is the one OUT was generated with; it is read from
 OUT/manifest.json). The workload is independent of any agent and written once in plain pandas and NetworkX, so the same
 functions run on both engines:
 

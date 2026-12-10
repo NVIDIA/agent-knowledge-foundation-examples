@@ -12,7 +12,7 @@ sibling lands beside it as the generator always does) and records, per preset: w
 peak RSS (measured by a wrapper around the child so each preset is measured alone), rows per table from the run's
 manifest, disk use of the run and of its truth sibling, the open share of the scanner findings (states O and F under
 SOP-SEC-011), and the ratio of assets, scanner findings (all states), documents and telemetry rows to the targets in the
-PRD's preset table (within 25% is the acceptance band; outside it is recorded, not hidden).
+preset table below (within 25% is the acceptance band; outside it is recorded, not hidden).
 `large` must stay under 60 GB on disk; that check is recorded as a boolean. An existing output directory is reused only
 with --reuse (the measurement is then disk and rows only, with wall clock and RSS null). Standard library only in this
 file; the generator needs numpy and pyarrow in the interpreter named by --python (default: this one).
@@ -31,7 +31,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GENERATOR = HERE.parent.parent / 'examples' / 'cyber-exposure-triage' / 'generate_data.py'
 
-# Targets from prd features/data.md (preset table). Findings are scanner_findings rows of every state; telemetry is the
+# Target sizes per preset (the example's data README lists them). Findings are scanner_findings rows of every state; telemetry is the
 # sum of the telemetry.* rows.
 TARGETS = {
     'small': {'assets': 600, 'findings': 5_000, 'documents': 150, 'telemetry_rows': 2_000_000},
