@@ -25,5 +25,7 @@ def questions():
 
 
 if __name__ == '__main__':
+    import argparse
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
     QUESTIONS.write_text(json.dumps(questions(), indent=2) + '\n')
     print(QUESTIONS, len(questions()['questions']), 'questions')

@@ -3,8 +3,6 @@ runs/
 outputs/
 receipts/*.json
 !receipts/.gitkeep
-# sample receipts from the live Auto Ontology check (I-RT-2); they carry the endpoint host, never a token
-!receipts/ontology-*.json
 __pycache__/
 *.sqlite
 *.parquet

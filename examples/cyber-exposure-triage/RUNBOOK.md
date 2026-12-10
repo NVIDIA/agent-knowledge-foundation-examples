@@ -11,7 +11,7 @@ untracked `.env` (`.env.example` has the names); never commit them.
 | Step | Command | Needs |
 | --- | --- | --- |
 | Generate data | `python3.12 examples/cyber-exposure-triage/generate_data.py --preset small --seed 7 --out ~/cy-runs/cy-7` | numpy, pyarrow; writes `~/cy-runs/cy-7/` and an evaluator-only sibling beside it |
-| Prepare a run | `python3.12 examples/cyber-exposure-triage/prepare_run.py ~/cy-runs/cy-7 --run ~/cy-runs/r1` | standard library; `--arms retrieval=nemotron,ontology=schema,gpu=cpu` (the default) says which runtimes `RUNTIMES.md` keeps |
+| Prepare a run | `python3.12 examples/cyber-exposure-triage/prepare_run.py ~/cy-runs/cy-7 --run ~/cy-runs/r1` | standard library; `--arms retrieval=nemotron,ontology=schema,gpu=cpu` (the default) says which runtimes `RUNTIMES.md` keeps; an arm left out keeps its default, and `retrieval=none` leaves out every document |
 | Start the agent | from `~/cy-runs/r1`, in any coding harness: `claude "<instruction>"`, `codex "<instruction>"`, `pi "<instruction>"`, or open the folder and paste it | the harness and the model it brings; `NVIDIA_API_KEY` in the environment for retrieval |
 | Rebuild the database | `python3.12 utilities/build_database.py --csv OUT/data/csv --out OUT/data/db/estate.sqlite` | standard library |
 | Retrieval | `python3 utilities/retrieve.py --query "..." --top 5 --output receipts/retrieval-1.json` | `NVIDIA_API_KEY` |
@@ -79,16 +79,17 @@ build.nvidia.com key in a harness that accepts an OpenAI-compatible endpoint, or
   model's descriptions, `POST /api/sql-attributes` for the definitions that need no as-of parameter (high-value asset,
   finding-to-asset resolution, open finding, KEV finding), and `POST /api/custom-analyses` for the three measures. Export the
   model first (`POST /api/model/export`) and keep the YAML and its hash as the rollback artifact;
-  `receipts/ontology-definitions-load.json` records every write, the previous descriptions and the created ids.
+  the loader's receipt records every write, the previous descriptions and the created ids.
 - **What the live check showed (small, seed 7, Auto Ontology 1.2.0, reasoning model Nemotron 3 Ultra).** As compiled from the
   data alone, both graded questions mismatched (136 findings instead of 2; one team instead of twelve) because the generated SQL
   skipped the high-value, internet-facing, active-asset and resolution rules. With the definitions loaded, both matched the gold
   SQL and the generated SQL reused the custom analyses. The unanswerable question ("Which assets were breached?") was answered
   with invented SQL in both passes, never declined, so a deployment's answer to a question the data cannot answer is still the
-  agent's to catch. Receipts: `receipts/ontology-*-nodefs.json` and `-defs.json`. These receipts predate the switch to BOD 26-04
-  (generator 1.1): they were recorded against the earlier seed-7 estate, when "overdue" meant past the KEV catalog due date. The
-  model file now defines it by the per-host Table 1 deadline and adds the `vulnrichment` table, so the deployment's "Overdue KEV
-  findings" analysis and the overdue-hva receipts must be refreshed with a fresh seed-7 estate before they are cited again.
+  agent's to catch. This check ran against the earlier seed-7 estate (generator 1.0, before the switch to BOD 26-04, when "overdue" meant
+  past the KEV catalog due date), so its receipts are kept with the eval kit's evidence as a dated
+  record, not shipped as current results. The model file now defines
+  "overdue" by the per-host Table 1 deadline and adds the `vulnrichment` table; rerun the check on a fresh estate before citing
+  its numbers.
 - **Live run notes.** Question extraction and intent classification call the deployment's reasoning model and can take minutes;
   set `AUTO_ONTOLOGY_TIMEOUT_SECONDS` if the client supports it. A 500 after several minutes means the deployment's model calls
   timed out: check its logs and retry when the hosted model recovers. On a fresh instance, turn on semantic compilation before

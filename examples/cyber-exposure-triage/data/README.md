@@ -66,4 +66,5 @@ payloads; `public/cve-catalog.json` lists the indicator patterns per CVE with th
 | `medium` | about 5,000 | about 40,000 | 1,500 | about 40M |
 | `large` | about 50,000 | about 400,000 | 8,000 | about 400M |
 
-Measured sizes for the large preset are recorded by the eval kit once generated on the GPU host.
+Measured sizes, time and memory per preset are in
+[`evals/cyber-exposure-triage/evidence/preset-sizes.json`](../../../evals/cyber-exposure-triage/evidence/preset-sizes.json).

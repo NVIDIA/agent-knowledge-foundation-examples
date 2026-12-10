@@ -131,6 +131,10 @@ examples. Token counts below are from the `*-trace-metrics.json` files, which co
   five ran 2026-12-01 on the image with it. Earlier attempts (sandbox names over OpenShell's 19-character limit, provider 429s with
   Pi's default retries, a GPU whose CDI spec went stale after a host restart, the ontology host never exported into the sandbox) are
   recorded in the dated `smoke.*.json` files beside each run and in the kit's history, not in these numbers.
+- **Auto Ontology live check** ([`evidence/ontology-live-check/`](evidence/ontology-live-check/), small preset, seed 7,
+  generator 1.0, before the switch to BOD 26-04): the definitions load and the three questions with and without the
+  definitions, described in the example's `RUNBOOK.md`. A dated record: the estate has changed since, so rerun it before
+  citing the numbers.
 - **GPU benchmark** ([`evidence/`](evidence/), L40S, 5 repeats, outside the sandbox): the pipeline runs 0.3× at small, 2.7× at medium
   and 8.8× at large (226 s to 26 s), with the same results on both engines.
 

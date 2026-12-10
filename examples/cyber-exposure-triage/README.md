@@ -94,8 +94,10 @@ run (52 minutes, 177 calls), but 11 of its 19 answer
 files were not JSON objects and none of the other eight passed (see below).
 
 The generator also writes an evaluator-only sibling directory beside `~/cy-runs/cy-7`; `prepare_run.py` never copies it, and the
-agent must never see it. Auto Ontology and the GPU are optional: `--arms retrieval=nemotron,ontology=auto_ontology,gpu=gpu` lists them
-in `RUNTIMES.md` when you have a deployment or a GPU host, and `retrieval=bm25` or `none` runs without the key's retrieval.
+agent must never see it. Auto Ontology and the GPU are optional: `--arms ontology=auto_ontology,gpu=gpu` lists them in `RUNTIMES.md`
+when you have a deployment or a GPU host (an arm you leave out keeps its default, `retrieval=nemotron,ontology=schema,gpu=cpu`).
+`retrieval=bm25` runs without the key's retrieval, and the agent searches the documents itself; `retrieval=none` leaves every
+document out of the run, SOPs and BOD text included, so the questions that need them cannot be answered.
 `RUNBOOK.md` has every command.
 
 ## Measure it
@@ -133,8 +135,8 @@ pattern; their published numbers are theirs and are not repeated here. Telemetry
 `PROMPT.md` (the 19 questions, rules, answer format), `RUNTIMES.md` (template: which runtimes the run may use), `RUNBOOK.md`
 (every command), `.env.example` (variable names), `models.json` (models and endpoints), `questions.json` (ids and texts),
 `generate_data.py`, `prepare_run.py`, `utilities/` (schema, database build, retrieval, ontology and GPU clients, and
-`check_answers.py`, the answer-form check), `ontology/` (the intended semantic model), `receipts/` (live checks of retrieval and
-Auto Ontology), `data/` (dictionary and public snapshots).
+`check_answers.py`, the answer-form check), `ontology/` (the intended semantic model), `receipts/` (the live retrieval
+check), `data/` (dictionary and public snapshots).
 
 The data is synthetic. Results are proposals for human review, marked `PROPOSED_FOR_REVIEW`; no containment, patching or
 ticketing happens. No analyst-time savings are claimed: that needs a partner study, and none exists.

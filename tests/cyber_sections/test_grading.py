@@ -306,7 +306,7 @@ def test_run_without_meta_file_is_refused_without_demo_flag(tmp_path):
     assert result.returncode != 0 and 'absent' in result.stderr
     result = run_cli(run, truth_dir, tmp_path / 'out-b', '--demo')
     assert result.returncode == 0, result.stderr
-    assert json.loads((tmp_path / 'out-b' / 'summary.json').read_text())['sandbox'] is None
+    assert json.loads((tmp_path / 'out-b' / 'summary.json').read_text())['sandbox'] == 'none (demo, not eval)'
 
 
 def test_sandboxed_run_is_accepted_and_the_sandbox_recorded(tmp_path):

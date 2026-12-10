@@ -1,8 +1,8 @@
 # Available runtimes
 
-Copy this file into the run directory and **delete the lines for anything you don't have**.
-(`prepare_run.py --arms` removes the lines for the runtimes you switch off. Outside a sandbox, also remove the key
-or host from the agent's environment; a deleted line alone leaves it callable.)
+This file lists the runtimes this run may use. `prepare_run.py --arms` writes it into the run directory without the
+runtimes switched off; with your own harness, copy it and **delete the lines for anything you don't have**. Outside a
+sandbox, also remove the key or host from the agent's environment; a deleted line alone leaves it callable.
 Use only what is listed. Unlisted runtimes are simply not used: mention that once where it matters; never invent
 a result for them. Without the retrieval line, search `data/documents/` yourself (grep or your own BM25) and still
 cite document and chunk. Without the Auto Ontology line, answer the three ontology questions with your own SQL
@@ -23,7 +23,7 @@ the environment; never print or write them.
   timings per stage.
 - **Nemotron retrieval (optional):** `python3 utilities/retrieve.py --query "..." --top 5 --output receipts/<fresh-name>.json`
   over `data/documents/` with Nemotron embed and rerank (models and endpoints in `models.json`; needs
-  `NVIDIA_API_KEY`, injected by the sandbox). Each passage in the receipt carries its document, chunk and
+  `NVIDIA_API_KEY` from the environment; an eval sandbox injects it). Each passage in the receipt carries its document, chunk and
   manifest metadata (`issued`, `supersedes`): cite them and prefer the current revision.
 - **Auto Ontology (optional):** `python3 utilities/ontology_qa.py --question "..." --output receipts/ontology-<name>.json`
   asks a deployment that ingested `data/db/estate.sqlite` (needs `AUTO_ONTOLOGY_API_TOKEN` and

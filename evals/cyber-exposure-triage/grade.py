@@ -8,7 +8,7 @@
                                                   [--demo] [--evidence]
 
 RUN/answers/<task_id>.json and answers/run.json are written by the agent (C-04). OUT_TRUTH_OR_GOLD is the gold.json that
-reference.py writes for the seed, or (until it exists, and for tests) the generator's evaluator-only truth directory or
+reference.py writes for the seed, or (for tests and quick checks) the generator's evaluator-only truth directory or
 truth.json, whose "derived" answers are normalized to the gold shape (bod-timelines comes from tasks.json). OUT_DIR must
 not exist. Deterministic tasks (set_match, exact, numeric_tolerance) are graded here. Rubric tasks are written to
 judge-episodes.json for a model judge using judge_prompt.md; pass its output as --judgments ({task_id: {"verdict":
@@ -204,6 +204,8 @@ def grade(run, gold, judged=None, judge_model=None, evidence=False, demo=False):
         except ValueError as exc:
             raise ValueError(f'{meta_path} is not JSON: {exc}')
     sandbox = (meta or {}).get('sandbox') if isinstance(meta, dict) else None
+    if demo and sandbox is None:
+        sandbox = DEMO_SANDBOX
     if not demo:
         if meta is None:
             raise PermissionError(f'{meta_path.name} is absent beside the run: a run without a sandbox record is not an eval; pass --demo to score it as a demo')

@@ -52,8 +52,9 @@ class RunnerError(Exception):
     """A condition that stops before anything is built or started."""
 
 
-def parse_arms(text, known=ARMS):
-    """'retrieval=none,ontology=schema,...' -> dict with every arm in known once, each with a known value."""
+def parse_arms(text, known=ARMS, defaults=None):
+    """'retrieval=none,ontology=schema,...' -> dict with every arm in known once, each with a known value. An arm not
+    given takes its value from defaults (a dict) when one is passed; otherwise every arm must be given."""
     arms = {}
     for part in filter(None, (p.strip() for p in str(text).split(','))):
         if '=' not in part:
@@ -66,6 +67,9 @@ def parse_arms(text, known=ARMS):
         if name in arms:
             raise RunnerError(f'arm {name!r} given twice')
         arms[name] = value
+    for a in known:
+        if a not in arms and defaults and a in defaults:
+            arms[a] = defaults[a]
     missing = [a for a in known if a not in arms]
     if missing:
         raise RunnerError(f'missing arm(s): {", ".join(missing)}')
@@ -195,13 +199,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('out', type=Path, help='generator output (OUT)')
     ap.add_argument('--run', required=True, type=Path, help='run directory to create (RUN)')
-    ap.add_argument('--arms', default=DEFAULT_ARMS, help=f'which runtimes RUN lists (default {DEFAULT_ARMS})')
+    ap.add_argument('--arms', default=DEFAULT_ARMS,
+                    help=f'which runtimes RUN lists; an arm left out keeps its default ({DEFAULT_ARMS})')
     args = ap.parse_args(argv)
     if REPO in args.run.resolve().parents:  # the agent would work in place and could read the eval kit
         print(f'warning: {args.run} is inside the repository; the agent can reach evals/ from it. Use a directory outside '
               f'it, e.g. ~/cy-runs/r1.', file=sys.stderr)
     try:
-        built = build_run(args.out, args.run, parse_arms(args.arms))
+        built = build_run(args.out, args.run, parse_arms(args.arms, defaults=parse_arms(DEFAULT_ARMS)))
     except RunnerError as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2

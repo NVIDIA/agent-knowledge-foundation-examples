@@ -729,3 +729,11 @@ def test_ontology_arm_exports_the_deployment_host_into_the_sandbox_and_the_polic
     assert runner.ontology_host({'ontology': 'auto_ontology'}, env={}, env_file=tmp_path / 'example.env') == '10.0.0.5:3000'
     with pytest.raises(runner.RunnerError, match='blocked'):
         runner.ontology_host({'ontology': 'auto_ontology'}, env={}, env_file=tmp_path / 'absent.env')
+
+
+def test_prepare_run_fills_arms_left_out_from_the_default():
+    prepare = load_module('cyber_prepare_run_arms', EXAMPLE / 'prepare_run.py')
+    defaults = prepare.parse_arms(prepare.DEFAULT_ARMS)
+    assert prepare.parse_arms('gpu=gpu', defaults=defaults) == {'retrieval': 'nemotron', 'ontology': 'schema', 'gpu': 'gpu'}
+    with pytest.raises(prepare.RunnerError, match='missing arm'):
+        prepare.parse_arms('gpu=gpu')
