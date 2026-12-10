@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-# Sandbox image for the cyber-exposure-triage eval runs (task AG-04, CPU arm).
+# Sandbox image for the cyber-exposure-triage eval runs (CPU arm).
 # Build from the repository root with this directory as the context (relay/ is in it) and the example as the named
 # context "example" (for utilities/requirements.txt):
 #   docker build -f evals/cyber-exposure-triage/sandbox/Dockerfile --build-context example=examples/cyber-exposure-triage \
@@ -11,7 +11,7 @@
 # on Docker Hub; @earendil-works/pi-coding-agent 0.84.0 exists on npm (engines node >= 22.19.0);
 # NeMo Relay docs pin NEMO_RELAY_VERSION=0.11.0 and list `pip install nemo-relay-cli-bin` as a
 # CLI install path (https://docs.nvidia.com/nemo/relay/latest/getting-started/installation.md).
-# ASSUMED until the spike (SP-01/SP-03): that nemo-relay-cli-bin==0.11.0 is on PyPI and installs
+# ASSUMED until the spike: that nemo-relay-cli-bin==0.11.0 is on PyPI and installs
 # the `nemo-relay` executable at /usr/local/bin/nemo-relay (fallback: the documented
 # curl | NEMO_RELAY_VERSION=0.11.0 sh installer with --install-dir /usr/local/bin); that
 # `nemo-relay install pi` needs no network at build time.
@@ -59,7 +59,7 @@ RUN npm install --global --ignore-scripts "@earendil-works/pi-coding-agent@${PI_
     && pi --version
 
 # NeMo Relay CLI, pinned: the PyPI package first, else the documented installer into /usr/local/bin
-# (the host spike SP-01 used the installer; SP-03 records which path the build took).
+# (the host spike used the installer; spike/sp03_sandbox.py records which path the build took).
 RUN (pip install "nemo-relay-cli-bin==${NEMO_RELAY_VERSION}" \
      || (curl -fsSL https://raw.githubusercontent.com/NVIDIA/NeMo-Relay/main/install.sh -o /tmp/nemo-relay-install.sh \
          && NEMO_RELAY_VERSION="${NEMO_RELAY_VERSION}" sh /tmp/nemo-relay-install.sh --install-dir /usr/local/bin \
@@ -92,7 +92,7 @@ ENV HOME=/home/sandbox \
 COPY --chown=sandbox:sandbox pi/models.json /home/sandbox/.pi/agent/models.json
 # Pi's retry policy (sandbox/pi/settings.json): 12 agent-level retries from a 5 s base delay capped at 120 s, about 16 minutes
 # of patience per error streak inside the run's wall-clock budget. Pi's defaults (3 retries from 2 s) gave up on the frontier
-# provider's priority-quota 429s and on a Nemotron catalog 429 within seconds, and three FA-03 runs ended with no answer written
+# provider's priority-quota 429s and on a Nemotron catalog 429 within seconds, and three arm pilot runs ended with no answer written
 # (2026-11-23/24). A run that still hits the budget is recorded timed_out, never re-run with more time.
 COPY --chown=sandbox:sandbox pi/settings.json /home/sandbox/.pi/agent/settings.json
 

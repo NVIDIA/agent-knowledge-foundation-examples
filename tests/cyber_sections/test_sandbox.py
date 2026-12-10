@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Sandbox policies per arm (U-AG-2): every rendered policy allows and denies exactly C-07."""
+"""Sandbox policies per arm: every rendered policy allows and denies exactly what its arms say."""
 import importlib.util
 import subprocess
 import sys
@@ -29,7 +29,7 @@ mp = _load() if MAKE_POLICY.exists() else None
 EMBED = "integrate.api.nvidia.com/v1/embeddings"
 RERANK = "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
 CHAT = {"frontier": "inference-hub.example.com", "nemotron": "integrate.api.nvidia.com"}
-CHAT_PATH = "/v1/chat/completions"  # both model arms are OpenAI-compatible (D-12)
+CHAT_PATH = "/v1/chat/completions"  # both model arms are OpenAI-compatible
 PYTHON = "/usr/local/bin/python3.12"
 RELAY = "/usr/local/bin/nemo-relay"
 

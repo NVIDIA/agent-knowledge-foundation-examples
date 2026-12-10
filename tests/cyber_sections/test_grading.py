@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, grading slice (EV-04, EV-05): grade.py on hand-built fixture runs and check_evidence.py on their evidence.
+"""Cyber exposure triage, grading slice: grade.py on hand-built fixture runs and check_evidence.py on their evidence.
 
 Fixture runs are written by hand in tmp_path; the generator is never run here.
 """

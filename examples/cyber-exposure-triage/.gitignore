@@ -6,5 +6,5 @@ receipts/*.json
 __pycache__/
 *.sqlite
 *.parquet
-# the live retrieval check (I-RT-1) on a fresh small seed-7 estate; endpoints and models only, never a key
+# the live retrieval check on a fresh small seed-7 estate; endpoints and models only, never a key
 !receipts/retrieval-irt1*.json

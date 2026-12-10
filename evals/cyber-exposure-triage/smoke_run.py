@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""One sandboxed eval run end to end, with its evidence collected: run_agent -> grade -> check_evidence -> compare (E2E-1).
+"""One sandboxed eval run end to end, with its evidence collected: run_agent -> grade -> check_evidence -> compare.
 
   set -a; . examples/cyber-exposure-triage/.env; set +a
   ~/akf-venv/bin/python evals/cyber-exposure-triage/smoke_run.py runs/cy-7-small \\
@@ -18,14 +18,14 @@ OUT is a generate_data.py output; its truth sibling OUT-truth is read only by gr
                                                       with --judgments FILE (judge.py's output over an earlier grade's
                                                       judge-episodes.json) the verdicts are folded in through grade.py
                                                       --judgments FILE --judge-model MODEL, the file is copied into the
-                                                      grade directory as judgments.json, and the judge must be the OD-01
+                                                      grade directory as judgments.json, and the judge must be the default
                                                       judge, never an arm model (judge.py refuses the same)
   3. check_evidence.py RUN --json RUN-evidence.json   every cited item resolved against the run's own data
   4. compare.py RUN-grade --json RUN-compare.json     the arm table for this one run (void and demo runs are listed, not scored)
   5. copies into EVIDENCE_DIR: RUN-meta.json, RUN-policy.yaml, RUN-sandbox.log, RUN-sandbox-rules.json, the grade
      directory, the evidence and compare JSON, and RUN-trace-metrics.json (evals/shared/trace_metrics.py over the Pi and
      ATOF traces; the raw traces, tens of MB with every prompt and response, stay beside the run outside the repository),
-     and writes smoke.json with the acceptance checks of FA-01: runner exit 0; every task in questions.json answered
+     and writes smoke.json with the acceptance checks of the smoke run: runner exit 0; every task in questions.json answered
      (answers/<task_id>.json present) plus answers/run.json; Pi trace, ATOF trace and sandbox log present and non-empty;
      audit.switched_off_but_used empty; grade summary present. The copied files are scanned for key material (nvapi-,
      sk-) and the copy is refused if any is found; host paths in them become repository-relative or start with ~.
@@ -46,7 +46,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 REPO = KIT.parents[1]
 EXAMPLE = REPO / 'examples' / 'cyber-exposure-triage'
-JUDGE_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b'  # decision OD-01; judge.py reads the same from eval_models.json
+JUDGE_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b'  # the judge; judge.py reads the same from eval_models.json
 COPIED_SUFFIXES = ('-meta.json', '-policy.yaml', '-sandbox.log', '-sandbox-rules.json')
 TRACE_SUFFIXES = ('-pi.jsonl', '-atof.jsonl')  # summarized into RUN-trace-metrics.json, not copied
 SECRET = re.compile(r'nvapi-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{16,}|Bearer [A-Za-z0-9._-]{20,}')
@@ -84,7 +84,7 @@ def local(text):
 
 
 def judge_defaults():
-    """(OD-01 judge model, arm model ids) from judge.py's reading of eval_models.json and the example's models.json; the constant when judge.py is absent."""
+    """(judge model, arm model ids) from judge.py's reading of eval_models.json and the example's models.json; the constant when judge.py is absent."""
     try:
         spec = importlib.util.spec_from_file_location('cyber_smoke_judge', KIT / 'judge.py')
         module = importlib.util.module_from_spec(spec)
@@ -146,13 +146,11 @@ def main(argv=None):
     ap.add_argument('--evidence-dir', required=True, type=Path)
     ap.add_argument('--image', help='passed to run_agent.py')
     ap.add_argument('--grade-only', action='store_true', help='RUN exists with its traces; skip run_agent.py')
-    ap.add_argument('--demo', action='store_true', help='pass --demo to grade.py (laptop exercise of the pipeline; never FA-01 evidence)')
+    ap.add_argument('--demo', action='store_true', help='pass --demo to grade.py (laptop exercise of the pipeline; never eval evidence)')
     ap.add_argument('--python', default=sys.executable, help='interpreter for the kit scripts (default: this one)')
-    ap.add_argument('--task', default='FA-01', help='the PRD task this run is evidence for (recorded in smoke.json)')
-    ap.add_argument('--scenario', default='E2E-1', help='the acceptance scenario (recorded in smoke.json)')
     ap.add_argument('--budget', type=int, metavar='SECONDS', help='wall-clock budget passed to run_agent.py --budget (its default otherwise)')
     ap.add_argument('--judgments', type=Path, metavar='FILE', help='judge.py output over this run\'s judge-episodes.json; passed to grade.py --judgments and copied into the grade directory')
-    ap.add_argument('--judge-model', metavar='MODEL', help=f'the judge recorded with --judgments (default the OD-01 judge, {JUDGE_MODEL}); never an arm model')
+    ap.add_argument('--judge-model', metavar='MODEL', help=f'the judge recorded with --judgments (default {JUDGE_MODEL}); never an arm model')
     a = ap.parse_args(argv)
     py, run, out = a.python, a.run, a.out
     truth = out.parent / f'{out.name}-truth'
@@ -163,7 +161,7 @@ def main(argv=None):
         default_model, arm_models = judge_defaults()
         judge_model = a.judge_model or default_model
         if judge_model in arm_models:
-            sys.exit(f'--judge-model {judge_model} is an arm model; the judge is {default_model} (decision OD-01)')
+            sys.exit(f'--judge-model {judge_model} is an arm model; the judge is {default_model}')
         if not a.judgments.is_file():
             sys.exit(f'{a.judgments} not found: run judge.py over the grade\'s judge-episodes.json first')
         try:
@@ -175,7 +173,7 @@ def main(argv=None):
         if SECRET.search(a.judgments.read_text()):
             sys.exit(f'{a.judgments} holds key material; refusing to copy it into the evidence')
     started_utc = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    record = {'tool': 'smoke_run.py', 'task': a.task, 'scenario': a.scenario, 'started_utc': started_utc, 'out': str(out), 'run': str(run),
+    record = {'tool': 'smoke_run.py', 'started_utc': started_utc, 'out': str(out), 'run': str(run),
               'arms': a.arms, 'demo': a.demo, 'budget_s': a.budget, 'steps': {}}
     if a.judgments:
         verdicts = [v.get('verdict') for v in judgments.values()]

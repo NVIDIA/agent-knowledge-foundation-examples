@@ -15,14 +15,14 @@
 # Not set here, by design: openai_api_key. The Pi guide says the gateway forwards the provider
 # key that Pi sends, and inside OpenShell that value is an opaque placeholder resolved by the
 # OpenShell proxy at the bound endpoint, so no key lives in this file.
-# ASSUMED (SP-02 verifies): redirect mode "match" pairs Pi's NVIDIA NIM provider with
+# ASSUMED (the harness probe verifies): redirect mode "match" pairs Pi's NVIDIA NIM provider with
 # openai_base_url; NEMO_RELAY_PI_REDIRECT=force is the fallback.
 
 [agents.pi]
 command = "pi"
 
 [upstream]
-# Pi's NVIDIA NIM provider is OpenAI-compatible at this base URL (EX-04), model
+# Pi's NVIDIA NIM provider is OpenAI-compatible at this base URL, model
 # nvidia/nemotron-3.5-super-vl-120b-a12b with NVIDIA_API_KEY.
 openai_base_url = "https://integrate.api.nvidia.com/v1"
 # 0 disables the response-header wait limit (long reasoning turns).

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, runner slice (AG-06, AG-07; scenario U-AG-3): run_agent.py --dry-run builds RUN per C-01
+"""Cyber exposure triage, runner slice: run_agent.py --dry-run builds RUN in the run layout
 with no truth path anywhere under it, filters RUNTIMES.md per arm, installs exactly the arm's skills, renders the
 arm policy beside the run and writes RUN-meta.json; bad arms and unsafe RUN paths are refused; grade.py does not score
 a dry run as an eval.
@@ -32,7 +32,7 @@ ARMS_NONE = 'retrieval=none,ontology=schema,gpu=cpu,model=frontier'
 ARMS_ONTOLOGY = 'retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=nemotron'
 SKILLS = ['accelerated-computing-cudf', 'cugraph-graph-analysis']
 DRY_RUN_SANDBOX = 'dry-run (not executed)'
-# Contract C-01: the run directory, relative paths.
+# The run directory, relative paths.
 LAYOUT = ['data/db/estate.sqlite', 'data/csv', 'data/documents', 'data/public', 'data/telemetry', 'ontology/semantic-model.json',
           'questions.json', 'manifest.json', 'PROMPT.md', 'RUNTIMES.md', 'models.json', 'utilities/retrieve.py',
           '.agents/skills/accelerated-computing-cudf/SKILL.md', 'scripts', 'outputs', 'receipts', 'answers']
@@ -254,7 +254,7 @@ def test_sandbox_path_emits_documented_openshell_sequence(small, fake_bin, tmp_p
     create = next(c for c in calls if c[:2] == ['sandbox', 'create'])
     assert create[2:] == ['--name', 'r-sb', '--from', 'cyber-triage-run:r-sb', '--policy', str(beside(run, '-policy.yaml')),
                           '--provider', 'inference-hub', '--provider', 'nvidia', '--detach']
-    assert not any(c[:2] == ['sandbox', 'upload'] for c in calls), 'the run enters as an image layer, never an upload (D-15)'
+    assert not any(c[:2] == ['sandbox', 'upload'] for c in calls), 'the run enters as an image layer, never an upload'
     agent = [c for c in calls if c[:2] == ['sandbox', 'exec']][0]
     assert agent[2:8] == ['-n', 'r-sb', '--', 'sh', '-c', agent[7]]
     assert agent[7].startswith('cd /sandbox && export HOME=/home/sandbox PI_CODING_AGENT_DIR=/home/sandbox/.pi/agent NEMO_RELAY_PI_FAIL=closed ')
@@ -263,7 +263,7 @@ def test_sandbox_path_emits_documented_openshell_sequence(small, fake_bin, tmp_p
     assert [c for c in calls if c[:2] == ['sandbox', 'exec']][1][-2:] == ['cat', '/home/sandbox/relay/logs/events.jsonl']
     assert [c[3] for c in calls if c[:2] == ['sandbox', 'download']] == ['scripts', 'outputs', 'receipts', 'answers']
     assert [c[4] for c in calls if c[:2] == ['sandbox', 'download']] == [f'{run}/{d}/' for d in ('scripts', 'outputs', 'receipts', 'answers')], \
-        'download writes the source contents into DEST, so DEST is the run subdirectory (FA-01 first run)'
+        'download writes the source contents into DEST, so DEST is the run subdirectory (first smoke run)'
     assert calls[-1] == ['sandbox', 'delete', 'r-sb']
     assert not beside(run, '-staged').exists(), 'the build context is removed'
     for suffix in ('-pi.jsonl', '-atof.jsonl', '-sandbox.log', '-sandbox-rules.json', '-policy.yaml', '-meta.json'):
@@ -294,7 +294,7 @@ def test_sandbox_path_retrieval_none_uploads_no_documents(small, fake_bin, tmp_p
     assert meta_of(run)['image'] == 'my-image:1'
 
 
-# ------------------------------------------------------------------ layout (C-01)
+# ------------------------------------------------------------------ layout
 
 
 def test_dry_run_builds_c01_layout(dry):
@@ -341,7 +341,7 @@ def test_example_files_copied(dry):
         assert (dry / 'utilities' / name).is_file(), name
 
 
-# ------------------------------------------------------------------ skills (AG-07)
+# ------------------------------------------------------------------ skills
 
 
 def skill_dirs(run):
@@ -525,7 +525,7 @@ def test_eval_runner_is_pi_only(small, tmp_path):
 
 def test_pi_model_args_per_arm():
     runner = load_module('cyber_run_agent', RUNNER)
-    """SP-02: Pi runs nothing without --provider/--model; the runner derives them from the arm (provider from
+    """Pi runs nothing without --provider/--model; the runner derives them from the arm (provider from
     sandbox/pi/models.json's names, model id from the example's models.json) and the two files agree."""
     pi_models = json.loads((ROOT / 'evals/cyber-exposure-triage/sandbox/pi/models.json').read_text())['providers']
     for arm, expected in (('nemotron', ['--provider', 'nvidia', '--model', 'nvidia/nemotron-3.5-super-vl-120b-a12b']),
@@ -556,7 +556,7 @@ SMOKE = ROOT / 'evals/cyber-exposure-triage/smoke_run.py'
 
 
 def test_smoke_run_grade_only_on_a_dry_run_records_every_check(small, tmp_path):
-    """The driver's grade, evidence and compare steps run on a dry-run RUN (--demo lets grade.py score it); the FA-01
+    """The driver's grade, evidence and compare steps run on a dry-run RUN (--demo lets grade.py score it); the smoke
     checks come out false where a dry run cannot satisfy them, and the evidence folder holds what was copied."""
     out, _ = small
     run = tmp_path / 'r-smoke'
@@ -580,7 +580,7 @@ def test_smoke_run_grade_only_on_a_dry_run_records_every_check(small, tmp_path):
 
 
 def test_smoke_run_passes_judgments_through_to_grade_and_keeps_them_with_the_evidence(tmp_path):
-    """FA-03 regrade: --judgments FILE reaches grade.py as --judgments FILE --judge-model MODEL (the OD-01 judge by default),
+    """Arm pilot regrade: --judgments FILE reaches grade.py as --judgments FILE --judge-model MODEL (the eval_models.json judge by default),
     the verdicts land in the summary (a blocked verdict stays blocked, never a pass), the file travels into the evidence's
     grade directory, and an arm model is refused as the judge."""
     grading = load_module('cyber_grading_helpers_for_smoke', Path(__file__).with_name('test_grading.py'))
@@ -613,7 +613,7 @@ def test_smoke_run_passes_judgments_through_to_grade_and_keeps_them_with_the_evi
     assert smoke['grade_summary_excerpt']['unjudged'] == 1 and smoke['grade_summary_excerpt']['judge_model'] == judge_model
     assert json.loads((evidence / 'grade' / 'judgments.json').read_text()) == json.loads(judgments.read_text()), 'the verdicts travel with the grade'
     assert str(ROOT) not in (evidence / 'smoke.json').read_text(), 'no host path in the record'
-    assert proc.returncode == 1, 'the fixture run has no traces, so the FA-01 checks still fail; the judge pass-through is not what fails it'
+    assert proc.returncode == 1, 'the fixture run has no traces, so the smoke checks still fail; the judge pass-through is not what fails it'
 
     refused = subprocess.run(cmd + ['--judge-model', 'claude-opus-5-5'], capture_output=True, text=True)
     assert refused.returncode != 0 and 'arm model' in refused.stderr
@@ -626,7 +626,7 @@ def test_smoke_run_passes_judgments_through_to_grade_and_keeps_them_with_the_evi
 
 
 def test_relay_cleanup_failure_after_agent_end_is_recorded_not_fatal(small, fake_bin, tmp_path):
-    """FA-01's first run: Pi finished (agent_end in the trace) but nemo-relay exited 1 because the sandbox refused to kill
+    """The first smoke run: Pi finished (agent_end in the trace) but nemo-relay exited 1 because the sandbox refused to kill
     the agent's leftover processes; the run counts as completed and Relay's exit is kept beside it."""
     out, _ = small
     run, log = tmp_path / 'r-relay', tmp_path / 'log'
@@ -640,7 +640,7 @@ def test_relay_cleanup_failure_after_agent_end_is_recorded_not_fatal(small, fake
 
 
 def test_sandbox_run_that_hits_its_budget_is_recorded_timed_out_and_still_collected(small, fake_bin, tmp_path):
-    """FA-03: every run records its wall-clock budget; one that hits it is stopped, recorded timed_out, and what it produced
+    """Every run records its wall-clock budget; one that hits it is stopped, recorded timed_out, and what it produced
     is downloaded for the grader, never re-run with more time."""
     out, _ = small
     run, log = tmp_path / 'r-budget', tmp_path / 'log'
@@ -693,7 +693,7 @@ def test_collect_summarizes_the_traces_and_keeps_host_paths_out(tmp_path):
 
 
 def test_sandbox_name_fits_openshells_limit_and_stays_distinct():
-    """OpenShell refused the FA-03 arms whose run names were 24 characters ("name exceeds maximum length (24 > 19)"); a long
+    """OpenShell refused the arm pilot's arms whose run names were 24 characters ("name exceeds maximum length (24 > 19)"); a long
     run name is shortened deterministically and the arms stay distinct."""
     runner = load_module('cyber_runner_for_names', RUNNER)
     assert runner.sandbox_name('runs/r-7-large-base') == 'r-7-large-base' and runner.sandbox_name('runs/r-7-large-gpu-gpu') == 'r-7-large-gpu-gpu'
@@ -705,7 +705,7 @@ def test_sandbox_name_fits_openshells_limit_and_stays_distinct():
 
 
 def test_ontology_arm_exports_the_deployment_host_into_the_sandbox_and_the_policy(small, fake_bin, tmp_path):
-    """FA-03's first ontology attempt (2026-11-30) ran with the policy's placeholder host and nothing exported into the sandbox,
+    """The arm pilot's first ontology attempt (2026-11-30) ran with the policy's placeholder host and nothing exported into the sandbox,
     and the agent reported Auto Ontology 'not configured'. The runner now resolves AUTO_ONTOLOGY_HOST, renders it into the
     policy, exports it in the exec string and records it; the token still travels only through the OpenShell provider."""
     out, _ = small

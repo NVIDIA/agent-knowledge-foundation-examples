@@ -7,12 +7,12 @@
   python3.12 evals/cyber-exposure-triage/grade.py RUN OUT_TRUTH_OR_GOLD OUT_DIR [--judgments FILE] [--judge-model NAME]
                                                   [--demo] [--evidence]
 
-RUN/answers/<task_id>.json and answers/run.json are written by the agent (C-04). OUT_TRUTH_OR_GOLD is the gold.json that
+RUN/answers/<task_id>.json and answers/run.json are written by the agent. OUT_TRUTH_OR_GOLD is the gold.json that
 reference.py writes for the seed, or (for tests and quick checks) the generator's evaluator-only truth directory or
 truth.json, whose "derived" answers are normalized to the gold shape (bod-timelines comes from tasks.json). OUT_DIR must
 not exist. Deterministic tasks (set_match, exact, numeric_tolerance) are graded here. Rubric tasks are written to
 judge-episodes.json for a model judge using judge_prompt.md; pass its output as --judgments ({task_id: {"verdict":
-"pass|fail|blocked"}}) to fold them in, and name the judge with --judge-model (OD-01: it is recorded, and it must not
+"pass|fail|blocked"}}) to fold them in, and name the judge with --judge-model (it is recorded, and it must not
 be one of the arm models). Blocked answers and missing or malformed answer files are counted apart from accuracy.
 
 A run is refused when RUN-meta.json (beside the run directory) is absent or says the sandbox was "none (demo, not
@@ -21,7 +21,7 @@ gets precision, recall, FP rate and missed share (metrics.py). --evidence runs c
 evidence completeness. If sandbox_audit.py is present its audit is recorded; a void run (a switched-off component was
 used) is marked void in the summary and in every row. Traces beside the run (RUN-pi.jsonl, RUN-atof.jsonl) give the
 efficiency metrics through evals/shared/trace_metrics.py. Writes summary.json, judge-episodes.json (when there are
-rubric tasks) and rows.jsonl (C-06: one line per task, one per efficiency metric, one summary line) into OUT_DIR.
+rubric tasks) and rows.jsonl (one line per task, one per efficiency metric, one summary line) into OUT_DIR.
 """
 import argparse
 import importlib.util
@@ -194,7 +194,7 @@ def efficiency(run):
 
 
 def grade(run, gold, judged=None, judge_model=None, evidence=False, demo=False):
-    """The summary, the judge episodes and the C-06 rows for one run. Raises PermissionError when the run is refused."""
+    """The summary, the judge episodes and the rows.jsonl rows for one run. Raises PermissionError when the run is refused."""
     run = Path(run).resolve()
     meta_path = run.with_name(run.name + '-meta.json')
     meta = None
@@ -308,7 +308,7 @@ def main():
     ap.add_argument('gold', type=Path, help='gold.json from reference.py, or the OUT-truth directory / truth.json')
     ap.add_argument('out', type=Path)
     ap.add_argument('--judgments', type=Path, help='{task_id: {"verdict": "pass|fail|blocked", ...}} from the judge')
-    ap.add_argument('--judge-model', help='the judge model identity, recorded in the summary (OD-01: not an arm model)')
+    ap.add_argument('--judge-model', help='the judge model identity, recorded in the summary (not an arm model)')
     ap.add_argument('--demo', action='store_true', help='score a run without a sandbox record, or with sandbox none, as a demo')
     ap.add_argument('--evidence', action='store_true', help='run check_evidence.py on the run and record evidence completeness')
     a = ap.parse_args()

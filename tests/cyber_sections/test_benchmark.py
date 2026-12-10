@@ -153,7 +153,7 @@ SAMPLE = ROOT / 'evals/cyber-exposure-triage/spike/gpu_sample.py'
 
 
 def test_gpu_sample_script_agrees_with_benchmark_stages(small, bench):
-    """The agent-style sample the probe profiles (I-RT-3) computes, in plain pandas, what the benchmark's read, attribute,
+    """The agent-style sample the probe profiles computes, in plain pandas, what the benchmark's read, attribute,
     match and aggregate stages compute for one day: attributed rows, hits per CVE without scanner traffic, assets hit."""
     out, _ = small
     day = 'day=2026-10-27'

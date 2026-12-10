@@ -1,5 +1,5 @@
 {
-  "note": "The one place this example names its models and endpoints. One key runs the example: NVIDIA_API_KEY, a build.nvidia.com (NVIDIA API Catalog) key, sent as a Bearer token to the embed and rerank endpoints below. Runs may override; record what actually ran. The embed and rerank entries are copied from the provider billing integrity example; this example first called them live on 2026-11-17 (I-RT-1: 200 chunks of a small seed-7 corpus embedded one per request and reranked in 60 s, receipt at receipts/retrieval-irt1.json). What a key may call depends on its account (some keys are recognized but refused inference, and some catalog models are not available to every account), so confirm access before a run. The agent brings its model from its harness; agent_models lists the Nemotron agent model, which needs only NVIDIA_API_KEY.",
+  "note": "The one place this example names its models and endpoints. One key runs the example: NVIDIA_API_KEY, a build.nvidia.com (NVIDIA API Catalog) key, sent as a Bearer token to the embed and rerank endpoints below. Runs may override; record what actually ran. The embed and rerank entries are copied from the provider billing integrity example; this example first called them live on 2026-11-17 (200 chunks of a small seed-7 corpus embedded one per request and reranked in 60 s, receipt at receipts/retrieval-irt1.json). What a key may call depends on its account (some keys are recognized but refused inference, and some catalog models are not available to every account), so confirm access before a run. The agent brings its model from its harness; agent_models lists the Nemotron agent model, which needs only NVIDIA_API_KEY.",
   "key_env": "NVIDIA_API_KEY",
   "embed": {
     "model": "nvidia/nemotron-3.5-embed-1b",
@@ -43,14 +43,14 @@
     "nemotron": {
       "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "url": "https://integrate.api.nvidia.com/v1",
-      "api": "OpenAI chat completions; tool calling verified 2026-11-19 (SP-02 direct check: finish_reason tool_calls)",
-      "history": "decision D-14 (user, 2026-11-19): replaces nvidia/nemotron-3-super-120b-a12b, which the API catalog retired on 2026-10-03 (410 Gone, end of life)",
+      "api": "OpenAI chat completions; tool calling verified 2026-11-19 (direct check: finish_reason tool_calls)",
+      "history": "2026-11-19: replaces nvidia/nemotron-3-super-120b-a12b, which the API catalog retired on 2026-10-03 (410 Gone, end of life)",
       "note": "arm model=nemotron"
     }
   },
   "auto_ontology": {
     "key": "The REST client (utilities/ontology_qa.py) authenticates to the deployment with AUTO_ONTOLOGY_API_TOKEN, an API token minted in the deployment's UI. The deployment's own models read their key from its configuration, not from this file.",
     "uses": "grounded text-to-SQL over estate.sqlite; the intended meaning to compare with is ontology/semantic-model.json",
-    "note": "First deployment (OD-02, 2026-11-17): Auto Ontology 1.2.0 under Docker Compose on the operator's laptop, web origin http://localhost:3000, reasoning model nvidia/nemotron-3-ultra-550b-a55b and non-reasoning model nvidia/nemotron-3.5-bolt-e4b through build.nvidia.com; it ingested estate.sqlite from a small seed-7 run of generator 1.0. Record the host and models of any other deployment here when a run is made."
+    "note": "First deployment (2026-11-17): Auto Ontology 1.2.0 under Docker Compose on the operator's laptop, web origin http://localhost:3000, reasoning model nvidia/nemotron-3-ultra-550b-a55b and non-reasoning model nvidia/nemotron-3.5-bolt-e4b through build.nvidia.com; it ingested estate.sqlite from a small seed-7 run of generator 1.0. Record the host and models of any other deployment here when a run is made."
   }
 }

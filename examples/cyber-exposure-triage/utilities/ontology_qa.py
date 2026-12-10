@@ -11,7 +11,7 @@
 
 Asking: checks the semantic layer is compiled (GET /api/semantic-compilation/status), asks how well the layer covers the
 question (POST /api/question-entity-coverage), then asks it (POST /api/chat/completions, a Server-Sent Events stream)
-against the `estate` database and stores every event. The receipt (contract C-05) carries tool, endpoint (host without
+against the `estate` database and stores every event. The receipt carries tool, endpoint (host without
 the token), database, question, the generated SQL, the rows, started_utc, seconds, and definitions_loaded, which the
 operator states with --definitions-loaded yes|no|unknown after loading ontology/semantic-model.json into the deployment
 (default unknown). --question-id takes a question from the semantic model; its text names the as-of date through the

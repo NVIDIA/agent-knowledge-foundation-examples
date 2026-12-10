@@ -1,5 +1,5 @@
 {
-  "note": "SYNTHETIC receipt in the shape of utilities/retrieve.py (C-05), trimmed to one passage.",
+  "note": "SYNTHETIC receipt in the shape of utilities/retrieve.py, trimmed to one passage.",
   "tool": "nemotron_embed_rerank",
   "embed_model": "nvidia/nemotron-3.5-embed-1b",
   "rerank_model": "nvidia/nemotron-3.5-rerank-8b",

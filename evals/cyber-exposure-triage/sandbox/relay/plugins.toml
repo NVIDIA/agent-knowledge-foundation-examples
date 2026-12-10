@@ -10,7 +10,7 @@
 # type = "file", output_directory, filename, mode ("append" default, "overwrite").
 # Deviation from the quick start: output_directory is absolute instead of the relative "logs"
 # so the file lands in the sandbox user's home regardless of Pi's working directory (the run
-# root is read-only apart from the four C-01 directories). The runner copies
+# root is read-only apart from the four writable run directories). The runner copies
 # /home/sandbox/relay/logs/events.jsonl out as RUN-atof.jsonl.
 # ASSUMED: output_directory accepts an absolute path (the docs show only a relative example).
 
@@ -29,7 +29,7 @@ enabled = true
 version = 4
 # Payload capture is off by default: LLM start events carry only the current user turn.
 # To keep the complete sanitized request on every LLM start event (credential removal and
-# sanitizers still apply), set the next line to true. The eval keeps it off (EV-06 reads
+# sanitizers still apply), set the next line to true. The eval keeps it off (the trace reader reads
 # scopes and tool counts, not prompts).
 enable_full_payloads = false
 # enable_full_payloads = true

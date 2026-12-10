@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, studies slice (EV-08, EV-09): the four study specs, the PLAN.md rows and the eval kit README.
+"""Cyber exposure triage, studies slice: the four study specs, the PLAN.md rows and the eval kit README.
 
 Offline: the specs are checked for shape and powering with uplift_stats.sample_size, then run through uplift_stats.analyze on
 synthetic rows in the grade.py and gpu_benchmark.py shapes so every spec is known to load and analyse.
@@ -87,14 +87,14 @@ def test_agent_study_arms_are_full_joined_strings_from_arms_json(study_id):
     for cap in CAPABILITIES:
         if cap != varied:  # the other three arms are held at the fixed configuration
             assert base[cap] == treat[cap] == fixed[cap], (cap, base[cap], treat[cap])
-    assert 'C-07' in ' '.join(s['arms'].values())  # what the policy removes when the component is off
+    assert 'network policy' in ' '.join(s['arms'].values())  # what the policy removes when the component is off
     assert 'Pi 0.84.0' in s['harness'] and 'OpenShell' in s['harness'] and 'NeMo Relay 0.11' in s['harness']
 
 
 def test_gpu_study_arms_and_gate():
     s = spec('cyber-gpu-runtime')
     assert (s['baseline_arm'], s['treatment_arm']) == ('cpu', 'gpu') and set(s['arms']) == {'cpu', 'gpu'}
-    assert s['repeats'] >= 5 and 'parity' in s['gate'] and 'OD-05' in s['status']
+    assert s['repeats'] >= 5 and 'parity' in s['gate'] and 'GPU agent arm' in s['status']
     assert all(x['measure'] == 'continuous' for x in s['analyses'])
     metrics = {x['metric'] for x in s['analyses']}
     assert 'pipeline_s' in metrics and all(m.endswith('_s') for m in metrics)

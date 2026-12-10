@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, Auto Ontology slice (RT-02, RT-03 client): semantic model, offline check, receipt grading. No network."""
+"""Cyber exposure triage, Auto Ontology slice (and its client): semantic model, offline check, receipt grading. No network."""
 import importlib.util
 import json
 import os

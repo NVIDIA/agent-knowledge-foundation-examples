@@ -14,7 +14,7 @@ of the BOD 26-04 implementation guidance), bod-22-01.md (the revoked BOD 22-01, 
 vulnrichment.csv (CISA's SSVC decision points per catalog CVE), nist-sp-800-40r4-excerpts.md (section excerpts of NIST
 SP 800-40 Rev. 4), cve-catalog.json and SOURCES.json (URL, retrieval date, sha256 and license per file, the as-of time and the telemetry window).
 
-The date is the pull date (default: today, UTC). Per decision D-09 the as-of time is that date at 00:00:00Z and the
+The date is the pull date (default: today, UTC). The as-of time is that date at 00:00:00Z and the
 telemetry window is the 30 days ending there. Outputs carry dates, not timestamps, and keys are sorted, so a rerun with
 the same --date rewrites the same bytes unless an upstream source changed. NVD allows about 5 requests per 30 s without
 a key; the script sleeps accordingly and uses NVD_API_KEY from the environment when set (the key is never written).

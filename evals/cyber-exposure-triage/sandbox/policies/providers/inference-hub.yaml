@@ -1,5 +1,5 @@
 # OpenShell provider profile draft for the frontier model key (FRONTIER_MODEL_API_KEY) on the
-# operator's inference hub, decision D-12 (2026-11-17): the frontier arm reaches
+# operator's inference hub (since 2026-11-17): the frontier arm reaches
 # claude-opus-5-5 the way the supply-chain example did, through the OpenAI-compatible endpoint
 # https://inference-hub.example.com/v1 (model route azure/anthropic/claude-opus-5-5, bearer auth).
 # Custom profile written from the Profiles page schema; the OpenShell repository has no example
@@ -7,7 +7,7 @@
 # Profile schema: https://docs.nvidia.com/openshell/latest/how-it-works/providers/profiles.md
 # Import: openshell profile lint -f inference-hub.yaml && openshell profile import -f inference-hub.yaml
 # Create: FRONTIER_MODEL_API_KEY=... openshell provider create --name inference-hub --type inference-hub --from-existing
-# ASSUMED (SP-02 verifies): Pi's custom OpenAI-compatible provider sends the key as a bearer
+# ASSUMED (the harness probe verifies): Pi's custom OpenAI-compatible provider sends the key as a bearer
 # token and calls only /v1/chat/completions and /v1/models; the OpenShell proxy resolves the
 # placeholder at this host because the profile endpoint binds it.
 id: inference-hub
@@ -29,7 +29,7 @@ discovery:
   credentials:
     - api_key
 
-# Narrowed to the two chat paths after SP-03 (2026-11-19): a profile's endpoints become a `_provider_<name>`
+# Narrowed to the two chat paths after the policy prototype (2026-11-19): a profile's endpoints become a `_provider_<name>`
 # rule for its binaries, so `access: read-write` would have granted the Relay gateway the whole host.
 endpoints:
   - host: inference-hub.example.com

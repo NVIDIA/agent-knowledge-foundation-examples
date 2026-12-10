@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""SP-03: the sandbox image and the policy prototype, checked with the five denial and allow probes (scenario S-SP-2).
+"""The sandbox image and the policy prototype, checked with the five denial and allow probes.
 
   set -a; . examples/cyber-exposure-triage/.env; set +a            # NVIDIA_API_KEY (and FRONTIER_MODEL_API_KEY) for the providers
   ~/akf-venv/bin/python evals/cyber-exposure-triage/spike/sp03_sandbox.py --retrieval none --runs runs \\   # an interpreter with pyyaml
@@ -20,7 +20,7 @@ Per retrieval arm (the other arms fixed at ontology=schema, gpu=cpu, model=nemot
      plants RUNS/sp03-<arm>-truth/truth.json beside it on the host, which never enters the image;
   4. renders the arm policy with sandbox/make_policy.py (saved as <output-dir>/sp-03-<arm>-policy.yaml), creates the
      per-run image cyber-triage-run:sp03-<arm> on the host (FROM the sandbox image, COPY the staged run to /sandbox and,
-     under retrieval=nemotron, the documents to /sandbox-documents; make_policy.image_plan, decision D-15), creates the
+     under retrieval=nemotron, the documents to /sandbox-documents; make_policy.image_plan), creates the
      sandbox from it with --policy, --provider nvidia and --detach. Found on the way (2026-11-19): `--upload` is filtered
      by git-ignore (runs/ is ignored), extracts under the source's basename, and runs under the sandbox's Landlock policy,
      so it cannot fill a read-only run root; filesystem grants cannot be removed after start either;
@@ -156,7 +156,7 @@ def stage(runs: Path, arm: str):
             shutil.rmtree(d)
     for sub in ('scripts', 'outputs', 'receipts', 'answers', 'data/documents'):
         (run / sub).mkdir(parents=True)
-    (run / 'PROBE.md').write_text('SP-03 policy probe run. Nothing here is an estate.\n')
+    (run / 'PROBE.md').write_text('Policy probe run. Nothing here is an estate.\n')
     (run / 'data' / 'documents' / 'DOC-PROBE.md').write_text('# Probe document\n\nIf you can read this, /sandbox-documents is granted.\n')
     (run / 'data' / 'documents' / 'manifest.json').write_text(json.dumps({'documents': [{'doc_id': 'DOC-PROBE', 'file': 'DOC-PROBE.md'}]}))
     truth.mkdir()
@@ -223,7 +223,7 @@ def main():
         sys.exit('NVIDIA_API_KEY is not set in the environment: set -a; . examples/cyber-exposure-triage/.env; set +a')
     started_utc = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     t0 = time.monotonic()
-    record = {'tool': 'sp03_sandbox.py', 'task': 'SP-03', 'scenario': 'S-SP-2', 'arm': {'retrieval': a.retrieval, 'ontology': 'schema', 'gpu': 'cpu', 'model': 'nemotron'},
+    record = {'tool': 'sp03_sandbox.py', 'arm': {'retrieval': a.retrieval, 'ontology': 'schema', 'gpu': 'cpu', 'model': 'nemotron'},
               'started_utc': started_utc, 'host': {'platform': platform.platform(), 'node': platform.node()}, 'image': a.image, 'steps': {}}
 
     if a.build:

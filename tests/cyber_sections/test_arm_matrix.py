@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage: the FA-03 arm matrix driver (planning, the ontology preflight, run statuses and the E2E-2 verdict;
+"""Cyber exposure triage: the arm matrix driver (planning, the ontology preflight, run statuses and the pilot verdict;
 no sandbox, no network)."""
 import importlib.util
 import json

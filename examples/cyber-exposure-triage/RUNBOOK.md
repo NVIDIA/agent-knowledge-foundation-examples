@@ -42,7 +42,7 @@ build.nvidia.com key in a harness that accepts an OpenAI-compatible endpoint, or
 
 ## Retrieval
 
-- **What the live check showed (I-RT-1, 2026-11-17, small seed 7, generator 1.1).** One `retrieve.py` call with Nemotron 3.5
+- **What the live check showed (2026-11-17, small seed 7, generator 1.1).** One `retrieve.py` call with Nemotron 3.5
   embed and rerank over the 150 documents (200 chunks, embedded one per request, 60 s cold) for the decisive question whether
   Citrix ADC 12.1 is affected by CVE-2019-19781 returned both revisions of the bulletin in the top two: the superseded revision
   1 ("12.1 is not affected") ranked first and the current revision 2 ("the affected range is widened to include 12.1") second.
@@ -113,7 +113,7 @@ an OpenShell sandbox, with the network policy rendered per arm combination (`eva
 | Build the sandbox image | `docker build -f evals/cyber-exposure-triage/sandbox/Dockerfile --build-context example=examples/cyber-exposure-triage -t cyber-triage-sandbox:cpu evals/cyber-exposure-triage/sandbox` | Docker with BuildKit on the host; the gpu image builds from it (`Dockerfile.gpu`, tag `cyber-triage-sandbox:gpu`); rebuild both after a change to `sandbox/pi/` |
 | After a host restart, before a GPU run | `ls -l /dev/nvidia-uvm; grep -n -A1 nvidia-uvm /etc/cdi/nvidia.yaml` | the uvm major number is assigned at module load and the CDI spec hard-codes it; if they differ, correct the two `major:` lines (or regenerate the spec), then `docker run --rm --device nvidia.com/gpu=all cyber-triage-sandbox:gpu python3.12 -c 'import cupy; print(cupy.cuda.runtime.getDeviceCount())'` must print 1 |
 | Grade a run | `python3.12 evals/cyber-exposure-triage/grade.py RUN OUT-truth OUT_DIR` | the run's `answers/`, the sibling directory the generator wrote |
-| Judge the rubric tasks | `python3.12 evals/cyber-exposure-triage/judge.py OUT_DIR/judge-episodes.json OUT_DIR/judgments.json`, then grade again into a fresh directory with `--judgments OUT_DIR/judgments.json --judge-model nvidia/nemotron-3-ultra-550b-a55b` | `NVIDIA_API_KEY` in the environment (load the untracked `.env`); the judge is Nemotron 3 Ultra (OD-01), never one of the arm models; a judge failure is recorded as blocked, not as a pass |
+| Judge the rubric tasks | `python3.12 evals/cyber-exposure-triage/judge.py OUT_DIR/judge-episodes.json OUT_DIR/judgments.json`, then grade again into a fresh directory with `--judgments OUT_DIR/judgments.json --judge-model nvidia/nemotron-3-ultra-550b-a55b` | `NVIDIA_API_KEY` in the environment (load the untracked `.env`); the judge is Nemotron 3 Ultra, never one of the arm models; a judge failure is recorded as blocked, not as a pass |
 | Check evidence | `python3.12 evals/cyber-exposure-triage/check_evidence.py RUN` | the run directory (resolves every cited item) |
 | Compare arms | `python3.12 evals/cyber-exposure-triage/compare.py OUT_DIR...` | graded runs |
 | Rule baselines | `python3.12 evals/cyber-exposure-triage/baselines.py OUT OUT-truth` | generator output and its sibling |

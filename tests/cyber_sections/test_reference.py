@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, reference slice (EV-02, EV-03): reference.py agrees with truth and beats every shortcut; the
+"""Cyber exposure triage, reference slice: reference.py agrees with truth and beats every shortcut; the
 rule baselines are scored and flag decoys.
 
 The section generates the small preset for seeds 7, 11 and 23 into its own session fixture, independent of the data

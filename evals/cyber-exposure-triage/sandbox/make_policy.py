@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Render one OpenShell sandbox policy per arm combination (contract C-07).
+"""Render one OpenShell sandbox policy per arm combination.
 
     python3.12 sandbox/make_policy.py --arms retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier \
         --run RUN_DIR --out policy.yaml
@@ -23,7 +23,7 @@ arm; no real endpoint is built in, the example.com placeholder only keeps other 
 placeholder host otherwise). A value that is exactly one placeholder takes the variable's
 native type, so "{AUTO_ONTOLOGY_PORT}" renders as an integer.
 
-Importable API for the runner (AG-06) and the tests: parse_arms, render, summarize,
+Importable API for the runner and the tests: parse_arms, render, summarize,
 policy_sha256, create_args, providers_needed, image_plan, combinations.
 
 Schema reference: OpenShell docs Latest (v0.1.8),
@@ -68,7 +68,7 @@ RERANK_HOST = "ai.api.nvidia.com"
 EMBED_PATH = "/v1/embeddings"
 RERANK_PATH = "/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
 CHAT_NEMOTRON_PATH = "/v1/chat/completions"
-CHAT_FRONTIER_PATH = "/v1/chat/completions"  # OpenAI-compatible route on the inference hub (D-12)
+CHAT_FRONTIER_PATH = "/v1/chat/completions"  # OpenAI-compatible route on the inference hub
 FRONTIER_CHAT_HOST_DEFAULT = "inference-hub.example.com"  # placeholder: set FRONTIER_CHAT_HOST for model=frontier
 FRONTIER_PROVIDER_ID = "inference-hub"  # policies/providers/inference-hub.yaml holds FRONTIER_MODEL_API_KEY
 AUTO_ONTOLOGY_HOST_PLACEHOLDER = "auto-ontology.example.internal"
@@ -287,7 +287,7 @@ def summarize(policy: dict, sandbox_root: str = DEFAULT_SANDBOX_ROOT) -> dict:
         binaries = [b.get("path") if isinstance(b, dict) else str(b) for b in rule.get("binaries") or []]
         for endpoint in rule.get("endpoints") or []:
             host = str(endpoint.get("host", ""))
-            # REST allow rules are `- allow: {method, path}` (OpenShell 0.1.9 schema; bare method/path was rejected in SP-03)
+            # REST allow rules are `- allow: {method, path}` (OpenShell 0.1.9 schema; bare method/path was rejected on the host)
             matchers = [r.get("allow", r) for r in endpoint.get("rules") or [] if isinstance(r, dict)]
             targets = [f"{host}{m['path']}" for m in matchers if isinstance(m, dict) and "path" in m] or [host]
             for binary in binaries:
@@ -331,7 +331,7 @@ def create_args(arms: dict[str, str]) -> list[str]:
 def providers_needed(arms: dict[str, str]) -> list[str]:
     """Provider profile ids the sandbox must have attached (see policies/providers/). One profile per credential:
     OpenShell composes a profile into a `_provider_<name>` rule granting its endpoints to its binaries, and accepts one
-    provider per credential env name per sandbox (SP-03, 2026-11-19), so `nvidia` carries NVIDIA_API_KEY for both the
+    provider per credential env name per sandbox (found on the host, 2026-11-19), so `nvidia` carries NVIDIA_API_KEY for both the
     gateway's chat and the interpreter's embed and rerank, with path rules and the gateway as its only binary; the
     interpreter's access comes from the retrieval delta alone. `inference-hub` carries FRONTIER_MODEL_API_KEY."""
     arms = parse_arms(arms_text(arms))
@@ -348,10 +348,10 @@ RUN_IMAGE_PREFIX = "cyber-triage-run"
 
 def image_plan(arms: dict[str, str], run_dir: str | os.PathLike[str],
                sandbox_root: str = DEFAULT_SANDBOX_ROOT) -> dict[str, object]:
-    """How the run enters the sandbox (decision D-15, 2026-11-19): as an image layer built on the host, FROM the
+    """How the run enters the sandbox (decided 2026-11-19): as an image layer built on the host, FROM the
     sandbox image with the staged run copied to the run root and, only when the policy mounts them, the documents
     copied to the documents root. OpenShell uploads run under the sandbox's Landlock policy and filesystem grants cannot
-    be removed after start, so a read-only run root (C-07) cannot be filled by `--upload`; a layer is present before
+    be removed after start, so a read-only run root cannot be filled by `--upload`; a layer is present before
     the sandbox starts and its image id is the run's content hash. Returns the build-context layout and the
     Dockerfile text (the base image arrives as --build-arg BASE)."""
     arms = parse_arms(arms_text(arms))
@@ -371,7 +371,7 @@ def image_plan(arms: dict[str, str], run_dir: str | os.PathLike[str],
 
 def header(arms: dict[str, str], run_dir: str | None, sha: str) -> str:
     lines = [
-        "# Rendered by evals/cyber-exposure-triage/sandbox/make_policy.py (contract C-07).",
+        "# Rendered by evals/cyber-exposure-triage/sandbox/make_policy.py.",
         f"# arms: {arms_text(arms)}",
         f"# run: {run_dir or '-'}",
         f"# policy_sha256: {sha}",

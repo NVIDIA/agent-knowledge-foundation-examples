@@ -1,8 +1,8 @@
 {
  "id": "cyber-gpu-runtime",
  "written": "2026-11-16",
- "status": "needs the L40S host with utilities/requirements-gpu.txt (cudf.pandas, nx-cugraph); the CPU side runs anywhere. Open decision OD-05: the GPU agent arm (gpu=gpu in agent runs) is a separate comparison and stays blocked unless OpenShell passes the L40S into the sandbox; this spec covers only the fixed benchmark, which runs outside the sandbox",
- "question": "How much faster does the fixed telemetry-and-graph workload run with cudf.pandas and nx-cugraph than with pandas and NetworkX on the same host at the small, medium and large presets (a scaling curve; decision D-10 expects the GPU slower at small and reports it as measured), with identical results?",
+ "status": "needs the L40S host with utilities/requirements-gpu.txt (cudf.pandas, nx-cugraph); the CPU side runs anywhere. The GPU agent arm (gpu=gpu in agent runs) is a separate comparison and stays blocked unless OpenShell passes the L40S into the sandbox; this spec covers only the fixed benchmark, which runs outside the sandbox",
+ "question": "How much faster does the fixed telemetry-and-graph workload run with cudf.pandas and nx-cugraph than with pandas and NetworkX on the same host at the small, medium and large presets (a scaling curve; the GPU is expected slower at small and reports it as measured), with identical results?",
  "example": "cyber-exposure-triage",
  "data": "python3.12 examples/cyber-exposure-triage/generate_data.py --preset PRESET --seed SEED --out runs/cy-PRESET-SEED, for PRESET in small, medium and large (truth lands in runs/cy-PRESET-SEED-truth and is not used)",
  "seeds": [
@@ -11,7 +11,7 @@
   23
  ],
  "repeats": 5,
- "harness": "evals/cyber-exposure-triage/gpu_benchmark.py on the L40S host, outside the sandbox (OD-05 default): no agent; both engines in one process, warm, on the same data; parity of every stage result asserted before any timing is kept",
+ "harness": "evals/cyber-exposure-triage/gpu_benchmark.py on the L40S host, outside the sandbox: no agent; both engines in one process, warm, on the same data; parity of every stage result asserted before any timing is kept",
  "arms": {
   "cpu": "gpu_benchmark.py engine cpu: pandas and NetworkX, labelled as the CPU control for cuDF and cuGraph",
   "gpu": "gpu_benchmark.py engine gpu on the same host: python -m cudf.pandas and nx-cugraph (NX_CUGRAPH_AUTOCONFIG=True), after utilities/gpu_probe.py records the device and any CPU fallbacks"

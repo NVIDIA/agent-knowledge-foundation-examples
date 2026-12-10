@@ -1,5 +1,5 @@
 {
- "check": "I-RT-1",
+ "check": "live retrieval check",
  "query": "Is Citrix ADC version 12.1 affected by CVE-2019-19781, or can scanner matches on 12.1 be closed as false positives?",
  "cve": "CVE-2019-19781",
  "latest_revision": {

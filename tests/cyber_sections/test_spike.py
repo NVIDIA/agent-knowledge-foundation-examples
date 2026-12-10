@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, runtime spike slice: the SP-02 probe's grading and trace parsing (the live run is host-only)."""
+"""Cyber exposure triage, runtime spike slice: the harness probe's grading and trace parsing (the live run is host-only)."""
 import importlib.util
 import json
 import re
@@ -78,7 +78,7 @@ def test_prepare_probe_rewrites_the_atof_sink(sp02, tmp_path):
     assert 'inference-hub.example.com' in (relay2 / 'config.toml').read_text()
 
 
-# ------------------------------------------------------------------ SP-03 (the live run is host-only)
+# ------------------------------------------------------------------ sandbox probes (the live run is host-only)
 
 SP03 = KIT / 'spike/sp03_sandbox.py'
 
@@ -158,7 +158,7 @@ def test_sp03_policies_differ_only_in_the_documents_root(sp03):
     assert 'integrate.api.nvidia.com/v1/chat/completions' in str(nem['allowed_network']) and 'nemo-relay' in str(nem['allowed_network'])
 
 
-# ------------------------------------------------------------------ SP-04 (the live run is host-only)
+# ------------------------------------------------------------------ GPU in the sandbox (the live run is host-only)
 
 SP04 = KIT / 'spike/sp04_gpu.py'
 
@@ -205,7 +205,7 @@ def test_sp04_gpu_policy_marks_the_arm(sp03):
     assert mp.create_args(arms) == ['--gpu'] and mp.summarize(policy)['gpu'] is True
 
 
-# ------------------------------------------------------------------ D-16 placement probe (the live run is host-only)
+# ------------------------------------------------------------------ ontology placement probe (the live run is host-only)
 
 PLACEMENT = KIT / 'spike/ontology_placement.py'
 
@@ -255,7 +255,7 @@ def test_placement_verdicts(placement):
 
 
 def test_pi_settings_make_retries_patient_and_the_image_copies_them():
-    """Pi's default retry (3 from 2 s) gave up on provider 429s within seconds (FA-03, 2026-11-23); the image bakes a policy that
+    """Pi's default retry (3 from 2 s) gave up on provider 429s within seconds (arm pilot, 2026-11-23); the image bakes a policy that
     waits out a saturation streak inside the run's budget."""
     settings = json.loads((KIT / 'sandbox/pi/settings.json').read_text())
     retry = settings['retry']

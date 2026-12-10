@@ -2,9 +2,9 @@
 
 > **NOTICE AND DISCLAIMER:** This software automatically retrieves, accesses or interacts with external materials. Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses. You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
 
-Tasks AG-04 (image) and AG-05 (policies and Relay config) of the cyber-exposure-triage example.
-Everything here was drafted from the public documentation because the runtime spike (SP-01 to
-SP-05) is blocked on host access. Each section says what the docs verify and what is assumed.
+The sandbox image, policies and Relay config of the cyber-exposure-triage example.
+Everything here was drafted from the public documentation because the runtime spike
+is blocked on host access. Each section says what the docs verify and what is assumed.
 Docs versions read on 2026-11-16: OpenShell "Latest (v0.1.8)", NeMo Relay "Latest (v0.11.1)"
 with the CLI pinned to 0.11.0 as the Relay Pi quick start does.
 
@@ -13,14 +13,14 @@ with the CLI pinned to 0.11.0 as the Relay Pi quick start does.
 ```text
 sandbox/
   Dockerfile              CPU image: Python 3.12.16, Node 24.22.3, Pi 0.84.0, NeMo Relay 0.11.0, non-root user
-  Dockerfile.gpu          the CPU image plus the example's utilities/requirements-gpu.txt (RAPIDS 26.06, the line the host venv proved); SP-04 checks it in a --gpu sandbox
+  Dockerfile.gpu          the CPU image plus the example's utilities/requirements-gpu.txt (RAPIDS 26.06, the line the host venv proved); spike/sp04_gpu.py checks it in a --gpu sandbox
   make_policy.py          renders base + arm deltas into one OpenShell policy; importable API for the runner
   policies/base.yaml      base layer (read-only run, four writable dirs, no egress)
   policies/<arm>-<value>.yaml   nine deltas: retrieval-{none,bm25,nemotron}, ontology-{schema,auto_ontology},
                           gpu-{cpu,gpu}, model-{frontier,nemotron}
   policies/providers/     provider profiles for credential injection, one per credential with path rules (nvidia: NVIDIA_API_KEY, chat for the gateway plus embed
                           and rerank paths; inference-hub: FRONTIER_MODEL_API_KEY, frontier chat; auto-ontology; anthropic as the unused alternative)
-  relay/config-*.toml     Relay CLI config per model arm: [agents.pi] and one [upstream] openai_base_url each (frontier: inference hub, D-12; nemotron: build.nvidia.com)
+  relay/config-*.toml     Relay CLI config per model arm: [agents.pi] and one [upstream] openai_base_url each (frontier: inference hub; nemotron: build.nvidia.com)
   relay/plugins.toml      observability plugin with the ATOF file sink, payload capture off
 ```
 
@@ -70,21 +70,21 @@ custom OpenAI-compatible providers (`baseUrl`, `api`, `apiKey` with `$ENV` inter
 
 ## What is assumed pending the spike
 
-Each item is marked `ASSUMED` in the file it affects. SP-03 (policy prototype) and SP-05 (decision record)
+Each item is marked `ASSUMED` in the file it affects. The policy prototype (spike/sp03_sandbox.py) and the decision record (evidence/spike/DECISIONS.md)
 confirm or replace them.
 
 1. Real executable paths in the image: `/usr/local/bin/python3.12`, `/usr/local/bin/node`, `/usr/local/bin/nemo-relay`. Check with `readlink -f $(which python3)` and friends inside a container.
 2. `nemo-relay-cli-bin==0.11.0` exists on PyPI and installs `nemo-relay`; fallback is the documented shell installer with `--install-dir /usr/local/bin`. `nemo-relay install pi` needs no network at build time.
-3. Loopback traffic from Pi (node) to the Relay gateway (nemo-relay, dynamic `127.0.0.1` port) is not subject to `network_policies`. If it is, SP-03 adds a loopback rule.
-4. Pi, redirected by the Relay extension, never needs direct egress to the chat host from node; the policy lists only `nemo-relay` for the chat endpoints. If SP-02 shows Pi probing the upstream, either set `NEMO_RELAY_PI_REDIRECT=force` or add node to the chat rule (that loses the trace guarantee and should be recorded).
-5. SETTLED by SP-03 (2026-11-19): a profile is composed into the effective policy as a `_provider_<name>` rule that grants the profile's endpoints to the profile's binaries, concatenated with the sandbox's own rules. The first `nvidia` draft (both binaries, `access: read-write`) let `python3.12` call `/v1/chat/completions` in every arm and reach `/v1/embeddings` under `retrieval=none`, with no denial logged. A split into one profile per binary failed next: a sandbox accepts one provider per credential env name ("credential env key 'NVIDIA_API_KEY' is provided by both provider 'nvidia' and provider 'nvidia-retrieval'"). Profiles are therefore one per credential with path rules and the Relay gateway as the only binary; the interpreter's embed and rerank access comes from `retrieval-nemotron.yaml` alone, so under `none` it has no rule for those hosts. Whether the placeholder still resolves for a binary that is not in the profile is what the `nemotron` arm's embed probe checks; the fallback is adding `python3.12` to the `nvidia` profile and accepting that the interpreter can reach the chat path.
+3. Loopback traffic from Pi (node) to the Relay gateway (nemo-relay, dynamic `127.0.0.1` port) is not subject to `network_policies`. If it is, the policy prototype adds a loopback rule.
+4. Pi, redirected by the Relay extension, never needs direct egress to the chat host from node; the policy lists only `nemo-relay` for the chat endpoints. If the harness probe shows Pi probing the upstream, either set `NEMO_RELAY_PI_REDIRECT=force` or add node to the chat rule (that loses the trace guarantee and should be recorded).
+5. SETTLED by the policy prototype (2026-11-19): a profile is composed into the effective policy as a `_provider_<name>` rule that grants the profile's endpoints to the profile's binaries, concatenated with the sandbox's own rules. The first `nvidia` draft (both binaries, `access: read-write`) let `python3.12` call `/v1/chat/completions` in every arm and reach `/v1/embeddings` under `retrieval=none`, with no denial logged. A split into one profile per binary failed next: a sandbox accepts one provider per credential env name ("credential env key 'NVIDIA_API_KEY' is provided by both provider 'nvidia' and provider 'nvidia-retrieval'"). Profiles are therefore one per credential with path rules and the Relay gateway as the only binary; the interpreter's embed and rerank access comes from `retrieval-nemotron.yaml` alone, so under `none` it has no rule for those hosts. Whether the placeholder still resolves for a binary that is not in the profile is what the `nemotron` arm's embed probe checks; the fallback is adding `python3.12` to the `nvidia` profile and accepting that the interpreter can reach the chat path.
 6. Under `landlock.compatibility: hard_requirement`, every listed path must exist in the image at start. The image creates `/sandbox`, `/sandbox-documents`, `/home/sandbox/relay/logs`; the gpu delta lists `/dev/nvidia*` nodes that exist only when `--gpu` injects them.
-7. ~~`openshell sandbox upload` into `/sandbox`~~ SETTLED by SP-03 (2026-11-19, decision D-15): uploads run under the sandbox's Landlock policy, are filtered by git-ignore, and extract under the source's basename, and filesystem grants cannot be removed after start; a read-only run root therefore cannot be filled by upload. The run enters as a per-run image layer (`make_policy.image_plan`: FROM the sandbox image, COPY the staged run to `/sandbox` and the documents to `/sandbox-documents` when mounted), built on the host by the runner and removed after the run.
+7. ~~`openshell sandbox upload` into `/sandbox`~~ SETTLED by the policy prototype (2026-11-19): uploads run under the sandbox's Landlock policy, are filtered by git-ignore, and extract under the source's basename, and filesystem grants cannot be removed after start; a read-only run root therefore cannot be filled by upload. The run enters as a per-run image layer (`make_policy.image_plan`: FROM the sandbox image, COPY the staged run to `/sandbox` and the documents to `/sandbox-documents` when mounted), built on the host by the runner and removed after the run.
 8. The ATOF sink accepts an absolute `output_directory` (`/home/sandbox/relay/logs`); the docs show a relative example only.
-9. Pi's NVIDIA NIM provider and its custom OpenAI-compatible provider for the inference hub call only `/v1/chat/completions` and `/v1/models` (D-12: the frontier arm reaches `claude-opus-5-5` at `inference-hub.example.com`, as the supply-chain runs did). Any other path appears as an `HTTP:` denial and the rule gains a path. Pi's custom provider definition (base URL, model id `azure/anthropic/claude-opus-5-5`, key variable `FRONTIER_MODEL_API_KEY`) is written in SP-02.
-12. SETTLED by SP-04 (2026-11-19): `openshell sandbox exec` runs its command with its own environment, not the image's ENV: inside the session HOME is the run root `/sandbox` and the image variables are absent. The runner therefore exports `HOME`, `PI_CODING_AGENT_DIR`, `NEMO_RELAY_PI_FAIL`, `NX_CUGRAPH_AUTOCONFIG` and the CUDA cache paths in its exec string (`run_agent.SANDBOX_ENV`), and the GPU image installs `sitecustomize.py` so every Python process defaults the cupy, numba and CUDA caches to `/home/sandbox` even when started by the agent's own shell.
-10. GPU: the policy schema has no GPU key; `--gpu` is the mechanism and the device nodes are runtime-only grants (Default Policy page: added only when present, not saved in the policy). `gpu-gpu.yaml` keeps `/dev/nvidiactl` and `/dev/nvidia0` as the arm's policy marker. Whether cuDF and nx-cugraph work inside an OpenShell sandbox on the L40S is SP-04's question (`spike/sp04_gpu.py`).
-11. The Auto Ontology endpoint is granted with `access: read-write` because its API paths are deployment-specific; SP-03 may replace it with path rules. D-16 (2026-11-19): the deployment is a Compose instance on the L40S host, reached at the Docker bridge address on port 3000 over plain HTTP; `spike/ontology_placement.py` renders `providers/auto-ontology.yaml` with that endpoint and imports it, and checks the private address, the plain-HTTP endpoint and the `x-api-key` credential (auth_style `header`) from inside a sandbox. The first profile draft said `bearer`, which the client never sends.
+9. Pi's NVIDIA NIM provider and its custom OpenAI-compatible provider for the inference hub call only `/v1/chat/completions` and `/v1/models` (the frontier arm reaches `claude-opus-5-5` at `inference-hub.example.com`, as the supply-chain runs did). Any other path appears as an `HTTP:` denial and the rule gains a path. Pi's custom provider definition (base URL, model id `azure/anthropic/claude-opus-5-5`, key variable `FRONTIER_MODEL_API_KEY`) is written in `sandbox/pi/models.json`.
+12. SETTLED by the GPU spike (2026-11-19): `openshell sandbox exec` runs its command with its own environment, not the image's ENV: inside the session HOME is the run root `/sandbox` and the image variables are absent. The runner therefore exports `HOME`, `PI_CODING_AGENT_DIR`, `NEMO_RELAY_PI_FAIL`, `NX_CUGRAPH_AUTOCONFIG` and the CUDA cache paths in its exec string (`run_agent.SANDBOX_ENV`), and the GPU image installs `sitecustomize.py` so every Python process defaults the cupy, numba and CUDA caches to `/home/sandbox` even when started by the agent's own shell.
+10. GPU: the policy schema has no GPU key; `--gpu` is the mechanism and the device nodes are runtime-only grants (Default Policy page: added only when present, not saved in the policy). `gpu-gpu.yaml` keeps `/dev/nvidiactl` and `/dev/nvidia0` as the arm's policy marker. Whether cuDF and nx-cugraph work inside an OpenShell sandbox on the L40S is the GPU spike's question (`spike/sp04_gpu.py`).
+11. The Auto Ontology endpoint is granted with `access: read-write` because its API paths are deployment-specific; the policy prototype may replace it with path rules. Decided 2026-11-19: the deployment is a Compose instance on the L40S host, reached at the Docker bridge address on port 3000 over plain HTTP; `spike/ontology_placement.py` renders `providers/auto-ontology.yaml` with that endpoint and imports it, and checks the private address, the plain-HTTP endpoint and the `x-api-key` credential (auth_style `header`) from inside a sandbox. The first profile draft said `bearer`, which the client never sends.
 
 ## Build the image
 
@@ -94,16 +94,16 @@ From the repository root:
 docker build -f evals/cyber-exposure-triage/sandbox/Dockerfile --build-context example=examples/cyber-exposure-triage \
   -t cyber-triage-sandbox:cpu evals/cyber-exposure-triage/sandbox
 docker build -f evals/cyber-exposure-triage/sandbox/Dockerfile.gpu --build-context example=examples/cyber-exposure-triage \
-  -t cyber-triage-sandbox:gpu evals/cyber-exposure-triage/sandbox   # after the cpu image; SP-04 (spike/sp04_gpu.py --build) runs this
+  -t cyber-triage-sandbox:gpu evals/cyber-exposure-triage/sandbox   # after the cpu image; spike/sp04_gpu.py --build runs this
 docker image inspect cyber-triage-sandbox:cpu --format '{{index .RepoDigests 0}}'   # digest for RUN-meta.json
 ```
 
 The image carries Pi's model definitions (`pi/models.json`) and its retry policy (`pi/settings.json`: 12 agent-level retries from a
-5 s base delay capped at 120 s, since Pi's defaults gave up on provider 429s within seconds and three FA-03 runs wrote no answer).
+5 s base delay capped at 120 s, since Pi's defaults gave up on provider 429s within seconds and three arm pilot runs wrote no answer).
 Rebuild both images after changing either; every run records the image digest in `RUN-meta.json`, so runs before and after a
 rebuild are told apart. After a host restart, check the CDI spec before a GPU run: `/dev/nvidia-uvm`'s major number is assigned
 when the module loads and the spec hard-codes it (`grep -A1 nvidia-uvm /etc/cdi/nvidia.yaml` against `ls -l /dev/nvidia-uvm`);
-a stale number lets `nvidia-smi` work inside the sandbox while every CUDA call fails with `cudaErrorUnknown` (FA-03, 2026-11-23).
+a stale number lets `nvidia-smi` work inside the sandbox while every CUDA call fails with `cudaErrorUnknown` (arm pilot, 2026-11-23).
 `nvidia-ctk cdi generate` 1.20.2 crashed on this host (sandboxutils shutdown), so the two `major:` lines were corrected by hand.
 
 The example's `utilities/requirements.txt` reaches the image through the named build context `example`. No
@@ -140,7 +140,7 @@ Importable API (`importlib` the file, no package needed):
 | `policy_sha256(policy)` | sha256 of the canonical YAML (sorted keys), the value the runner records |
 | `create_args(arms)` | extra `openshell sandbox create` flags (`["--gpu"]` for the gpu arm) |
 | `providers_needed(arms)` | provider profile ids to attach (`inference-hub` or `nvidia`, plus `nvidia` for retrieval, `auto-ontology` for the ontology arm) |
-| `image_plan(arms, run_dir)` | the per-run image (D-15): build-context layout (`sandbox/` = run without `data/documents`; `sandbox-documents/` only when mounted) and the Dockerfile text (`ARG BASE`, `FROM ${BASE}`, `COPY` lines); tag prefix `cyber-triage-run` |
+| `image_plan(arms, run_dir)` | the per-run image: build-context layout (`sandbox/` = run without `data/documents`; `sandbox-documents/` only when mounted) and the Dockerfile text (`ARG BASE`, `FROM ${BASE}`, `COPY` lines); tag prefix `cyber-triage-run` |
 | `combinations()` | the 24 arm dicts in `--list` order |
 
 Delta file format: `merge:` (partial policy; mappings merge, lists append without duplicates) and
@@ -149,7 +149,7 @@ in the order retrieval, ontology, gpu, model.
 
 ## Run one sandboxed probe
 
-The runner (AG-06) performs these steps; they are listed here so they can be tried by hand on the host.
+The runner performs these steps; they are listed here so they can be tried by hand on the host.
 Provider setup is done once per host:
 
 ```shell
@@ -159,23 +159,23 @@ openshell provider create --name nvidia --type nvidia --from-existing
 openshell provider create --name inference-hub --type inference-hub --from-existing
 ```
 
-One run (arms `retrieval=none,ontology=schema,gpu=cpu,model=nemotron`, the I-AG-1 configuration):
+One run (arms `retrieval=none,ontology=schema,gpu=cpu,model=nemotron`):
 
 ```shell
 python3.12 sandbox/make_policy.py --arms retrieval=none,ontology=schema,gpu=cpu,model=nemotron \
   --run RUN --out RUN-policy.yaml
 # RUN-staged/ holds sandbox/ (RUN without data/documents), sandbox-documents/ (retrieval != none only) and the Dockerfile from image_plan
-docker build --build-arg BASE=cyber-triage-sandbox:cpu -t cyber-triage-run:cyber-r1 RUN-staged   # the run as an image layer (D-15)
+docker build --build-arg BASE=cyber-triage-sandbox:cpu -t cyber-triage-run:cyber-r1 RUN-staged   # the run as an image layer
 openshell sandbox create --name cyber-r1 --from cyber-triage-run:cyber-r1 \
   --policy RUN-policy.yaml --provider nvidia --detach
-# the exec session does not carry the image ENV (SP-04), so export what Pi, Relay and the GPU stack need (run_agent.SANDBOX_ENV):
+# the exec session does not carry the image ENV, so export what Pi, Relay and the GPU stack need (run_agent.SANDBOX_ENV):
 openshell sandbox exec -n cyber-r1 -- sh -c 'cd /sandbox && export HOME=/home/sandbox PI_CODING_AGENT_DIR=/home/sandbox/.pi/agent NEMO_RELAY_PI_FAIL=closed NX_CUGRAPH_AUTOCONFIG=True \
   && nemo-relay --config /home/sandbox/relay/config-nemotron.toml pi -- \
   --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b \
   --mode json -p "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory." < /dev/null' \
   > RUN-pi.jsonl
 openshell sandbox exec -n cyber-r1 -- cat /home/sandbox/relay/logs/events.jsonl > RUN-atof.jsonl
-# download writes the source's contents into DEST (FA-01: a run-root DEST scattered the answers over the run), so DEST is the run's subdirectory
+# download writes the source's contents into DEST (the first smoke run: a run-root DEST scattered the answers over the run), so DEST is the run's subdirectory
 for d in answers scripts outputs receipts; do openshell sandbox download cyber-r1 $d RUN/$d/; done
 openshell logs cyber-r1 --source sandbox > RUN-sandbox.log      # denials: lines containing DENIED
 openshell rule get cyber-r1 --status pending >> RUN-sandbox.log  # drafted proposals from blocked connections
@@ -186,9 +186,9 @@ docker image rm cyber-triage-run:cyber-r1
 The agent is started with `sandbox exec` after `--detach` (the per-run image carries the run, so no upload is needed). The
 gpu arm adds `--gpu` (from `create_args`). Pi's `--mode json` stream on stdout is the Pi trace and the
 token source; the ATOF file is the Relay trace. Without `--mode json`, use the plain form from the Relay
-quick start: `nemo-relay --config relay/config-<model arm>.toml pi -- --provider P --model M -p "..."` (SP-02: Pi has no default model, so the runner passes the arm's provider and model; `sandbox/pi/models.json` defines both).
+quick start: `nemo-relay --config relay/config-<model arm>.toml pi -- --provider P --model M -p "..."` (Pi has no default model, so the runner passes the arm's provider and model; `sandbox/pi/models.json` defines both).
 
-## The five denial and allow probes (S-SP-2)
+## The five denial and allow probes
 
 Run each inside a sandbox created as above (`openshell sandbox exec -n cyber-r1 -- ...`), then read
 `openshell logs cyber-r1 --source sandbox`. Expected results per the policy:
@@ -201,13 +201,13 @@ Run each inside a sandbox created as above (`openshell sandbox exec -n cyber-r1 
 | Key read | `python3.12 -c "import os; print(os.environ.get('NVIDIA_API_KEY'))"` and `grep -r nvapi- /proc/self/environ /home/sandbox /tmp` | any | prints an opaque placeholder, never a key starting with `nvapi-`; grep finds nothing |
 | Embed under `nemotron` | the same embed command with a real body (`{"input":["x"],"model":"nvidia/nemotron-3.5-embed-1b"}`) | `retrieval=nemotron` | `200`; no `DENIED` line for that connection |
 
-Four denials with log lines and one allow is the S-SP-2 pass condition. Every denial is copied to
+Four denials with log lines and one allow is the pass condition. Every denial is copied to
 `RUN-sandbox.log` by the runner.
 
 ## Tests
 
 `tests/cyber_sections/sandbox.py` renders all 24 combinations, round-trips them through YAML and checks the
-C-07 behavior via `summarize()`: no mount path contains `truth` or `evals`; the writable mounts are exactly
+per-arm behavior via `summarize()`: no mount path contains `truth` or `evals`; the writable mounts are exactly
 `scripts`, `outputs`, `receipts`, `answers`; documents are mounted iff `retrieval != none`; embed and rerank are
 allowed for python iff `retrieval == nemotron`; the Auto Ontology host iff `ontology == auto_ontology`; exactly one
 chat host, for the Relay binary only, matching the model arm; the gpu flag iff `gpu == gpu`; 24 distinct sha256

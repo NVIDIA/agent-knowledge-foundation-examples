@@ -1,4 +1,4 @@
-# OpenShell sandbox policy, base layer for every arm combination (contract C-07).
+# OpenShell sandbox policy, base layer for every arm combination.
 # Schema: OpenShell docs "Latest (v0.1.8)", Policy Schema Reference
 #   https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md
 #   https://docs.nvidia.com/openshell/latest/how-it-works/policies/default-policy.md
@@ -9,7 +9,7 @@
 # Placeholders: {RUN} is the run root inside the sandbox (default /sandbox, the OpenShell
 # workspace); {DOCUMENTS} is the separate documents root (/sandbox-documents) that the image
 # symlinks from {RUN}/data/documents, so a Landlock grant can be withheld per arm.
-# ASSUMED (not verifiable from docs, fixed by SP-03): that a listed path must exist in the
+# ASSUMED (not verifiable from docs, fixed by the policy prototype): that a listed path must exist in the
 # image at start under landlock.compatibility=hard_requirement; that loopback traffic between
 # Pi (node) and the Relay gateway (nemo-relay) is not subject to network_policies; that the
 # real executable paths are /usr/local/bin/python3.12, /usr/local/bin/node and
@@ -40,7 +40,7 @@ filesystem_policy:
     - /dev/null
     # Home of the non-root sandbox user: Pi agent dir (sessions, extension), Relay logs.
     - /home/sandbox
-    # The four writable run directories of contract C-01.
+    # The four writable run directories.
     - "{RUN}/scripts"
     - "{RUN}/outputs"
     - "{RUN}/receipts"

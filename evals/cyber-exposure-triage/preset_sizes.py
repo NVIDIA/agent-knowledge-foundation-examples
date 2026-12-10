@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Measure the generator's presets on the host (task DG-08, scenario I-DG-2).
+"""Measure the generator's presets on the host.
 
   python3 evals/cyber-exposure-triage/preset_sizes.py --presets small medium large --seed 7 --runs runs \\
       --output evals/cyber-exposure-triage/evidence/preset-sizes.json
@@ -152,7 +152,7 @@ def main():
               f"ratios {rec['ratio_to_target']}", flush=True)
 
     record = {
-        'tool': 'preset_sizes.py', 'task': 'DG-08', 'scenario': 'I-DG-2',
+        'tool': 'preset_sizes.py',
         'recorded_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'host': host, 'band': BAND, 'large_disk_limit_gb': LARGE_DISK_LIMIT_GB,
         'presets': results, 'failures': failures,

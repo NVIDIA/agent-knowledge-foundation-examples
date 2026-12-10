@@ -2,13 +2,13 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""The FA-03 arm pilot matrix: one graded, sandboxed run per arm value on one generator output, then the arm comparison (E2E-2).
+"""The arm pilot matrix: one graded, sandboxed run per arm value on one generator output, then the arm comparison.
 
   ~/akf-venv/bin/python evals/cyber-exposure-triage/arm_matrix.py runs/cy-7-large \\
       --evidence-dir evals/cyber-exposure-triage/evidence/fa-03 [--budget 3600] [--only retrieval=none --only base] [--redo]
       [--skip-preflight] [--plan-only]
 
-Starting from the base configuration (FA-01's: retrieval=nemotron, ontology=schema, gpu=cpu, model=frontier) one arm is varied
+Starting from the base configuration (the smoke run's: retrieval=nemotron, ontology=schema, gpu=cpu, model=frontier) one arm is varied
 at a time over every value arms.json lists, so the matrix is the base run plus one run per other arm value: retrieval none and
 bm25, gpu gpu, model nemotron, and ontology auto_ontology last. Each run goes through smoke_run.py (run_agent.py under the
 wall-clock budget, grade.py --evidence, check_evidence.py, compare.py; traces and grade copied into EVIDENCE_DIR/<run>/).
@@ -27,7 +27,7 @@ timed_out and graded on what it produced (run_agent.py).
 
 Afterwards compare.py runs over every grade directory present and writes EVIDENCE_DIR/arm-comparison.json and rows.jsonl, and
 matrix.json records each arm's status (ok, timed_out, void, failed, blocked, incomplete; a run that wrote no answer is failed,
-whatever its exit status) with the E2E-2 verdict: pass when every
+whatever its exit status) with the pilot verdict: pass when every
 arm that was not blocked produced a graded run with its traces and none is void. Standard library only; the steps need the kit's
 requirements in the interpreter that runs this file.
 """
@@ -180,12 +180,12 @@ def status_of(smoke, meta, summary):
         return 'failed'
     answers = smoke.get('answers') or {}
     if answers.get('expected') and not answers.get('present'):
-        return 'failed'  # the agent ended without writing one answer (provider 429s, FA-03 2026-11-23): not a result of the arm
+        return 'failed'  # the agent ended without writing one answer (provider 429s, arm pilot 2026-11-23): not a result of the arm
     return 'ok'
 
 
 def verdict(entries):
-    """E2E-2: every arm that was not blocked produced a graded run with its traces, and none is void."""
+    """The pilot verdict: every arm that was not blocked produced a graded run with its traces, and none is void."""
     considered = [e for e in entries if e['status'] != 'blocked']
     return bool(considered) and all(e['status'] in ('ok', 'timed_out') for e in considered)
 
@@ -282,7 +282,7 @@ def main(argv=None):
         return 0
     a.evidence_dir.mkdir(parents=True, exist_ok=True)
     started_utc = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    matrix = {'tool': 'arm_matrix.py', 'task': 'FA-03', 'scenario': 'E2E-2', 'started_utc': started_utc, 'out': str(a.out), 'base': a.base,
+    matrix = {'tool': 'arm_matrix.py', 'started_utc': started_utc, 'out': str(a.out), 'base': a.base,
               'budget_s': a.budget, 'only': a.only, 'entries': entries, 'preflight': None}
     matrix_path = a.evidence_dir / 'matrix.json'
 
@@ -322,7 +322,7 @@ def main(argv=None):
                 flush()
                 continue
         cmd = [a.python, KIT / 'smoke_run.py', a.out, '--arms', e['arm_string'], '--run', run, '--evidence-dir', evidence,
-               '--task', 'FA-03', '--scenario', 'E2E-2', '--budget', str(a.budget)]
+               '--budget', str(a.budget)]
         if a.image and e['arms']['gpu'] != 'gpu':
             cmd += ['--image', a.image]
         e['step'] = step(cmd, timeout=a.budget + 3600)

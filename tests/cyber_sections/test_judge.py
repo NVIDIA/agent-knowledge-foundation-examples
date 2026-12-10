@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, judge slice (EV-04, OD-01): judge.py on fake episodes and fake model replies, and its judgments
+"""Cyber exposure triage, judge slice: judge.py on fake episodes and fake model replies, and its judgments
 folded into grade.py's summary. No network: the transport is replaced by a function."""
 import importlib.util
 import io
@@ -184,7 +184,7 @@ def test_cli_refuses_an_arm_model_and_a_missing_key(judge, tmp_path, monkeypatch
     err = capsys.readouterr().err
     assert 'NVIDIA_API_KEY' in err and not (tmp_path / 'out.json').exists()
     model, _, _, arms = judge.judge_config()
-    assert model == JUDGE_MODEL, 'the judge is OD-01, read from the kit eval_models.json'
+    assert model == JUDGE_MODEL, 'the judge is read from the kit eval_models.json'
     assert {'claude-opus-5-5', 'azure/anthropic/claude-opus-5-5'} <= arms, 'the frontier arm, kept in eval_models.json, is refused as a judge'
 
 

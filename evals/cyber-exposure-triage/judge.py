@@ -10,7 +10,7 @@
 EPISODES is the judge-episodes.json that grade.py writes (one episode per rubric task: id, question, rubric, reference,
 as_of, the agent's answer, its cited evidence and the rest of its answer file). Each episode goes to the judge model
 through the OpenAI-compatible chat completions endpoint with judge_prompt.md, verbatim, as the system message and the
-episode as the user message. The judge is nvidia/nemotron-3-ultra-550b-a55b (decision OD-01, the `judge` entry of the
+episode as the user message. The judge is nvidia/nemotron-3-ultra-550b-a55b (the `judge` entry of the
 kit's eval_models.json); it is never one of the arm models under test, and the script refuses to run with one. The key
 is NVIDIA_API_KEY from the environment, sent as a bearer token and never printed, logged or written.
 
@@ -55,7 +55,7 @@ FENCE = re.compile(r'```(?:json)?\s*(.*?)```', re.DOTALL)
 
 def judge_config():
     """(model, url, key_env, arm model ids) from the kit's eval_models.json (the judge, the frontier arm) and the example's
-    models.json (the Nemotron arm), with the OD-01 defaults when they are absent."""
+    models.json (the Nemotron arm), with the built-in defaults when they are absent."""
     model, url, key_env, arms = DEFAULT_MODEL, DEFAULT_URL, DEFAULT_KEY_ENV, set()
     for path in (EXAMPLE_MODELS, EVAL_MODELS):
         try:
@@ -322,7 +322,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('episodes', type=Path, help='judge-episodes.json from grade.py')
     ap.add_argument('out', type=Path, help='judgments.json to write (must not exist)')
-    ap.add_argument('--model', default=model, help=f'judge model id (default {model}, OD-01); never an arm model')
+    ap.add_argument('--model', default=model, help=f'judge model id (default {model}); never an arm model')
     ap.add_argument('--url', default=url, help='OpenAI-compatible chat completions URL')
     ap.add_argument('--prompt', type=Path, default=PROMPT, help='the judge prompt, sent verbatim as the system message')
     ap.add_argument('--retries', type=int, default=5, help='attempts per episode on 5xx, 429 and timeouts')
@@ -333,7 +333,7 @@ def main(argv=None):
                     'or unjudged and write OUT as PREVIOUS with those records replaced')
     a = ap.parse_args(argv)
     if a.model in arms:
-        ap.error(f'{a.model} is an arm model under test; the judge must be a different model (OD-01)')
+        ap.error(f'{a.model} is an arm model under test; the judge must be a different model')
     if a.out.exists():
         ap.error(f'{a.out} exists; choose a fresh output path')
     try:

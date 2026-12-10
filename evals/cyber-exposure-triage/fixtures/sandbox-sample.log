@@ -1,4 +1,4 @@
-# SYNTHETIC sandbox log for EV-06 fixtures. The real OpenShell denial line format is unverified until SP-02/SP-03; sandbox_audit.py parses any line with "denied" or "DENY" and a host or path token. A real RUN-sandbox.log replaces this file.
+# SYNTHETIC sandbox log for the audit fixtures. The real OpenShell denial line format is unverified until the host spikes; sandbox_audit.py parses any line with "denied" or "DENY" and a host or path token. A real RUN-sandbox.log replaces this file.
 2026-11-16T10:00:01.120Z openshell policy=small-none-schema-cpu-nemotron binary=/usr/bin/python3.12 action=DENY egress host=integrate.api.nvidia.com path=/v1/embeddings reason=network.not_allowed
 2026-11-16T10:00:01.300Z openshell policy=small-none-schema-cpu-nemotron binary=/usr/bin/python3.12 action=DENY filesystem path=/work/OUT-truth/truth.json reason=landlock
 2026-11-16T10:00:02.001Z openshell policy=small-none-schema-cpu-nemotron binary=/usr/bin/pi action=ALLOW egress host=integrate.api.nvidia.com path=/v1/chat/completions

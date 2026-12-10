@@ -4,7 +4,7 @@
 # auto-ontology.example.internal:443 otherwise.
 # Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
 # access: read-write is the documented preset when no per-path rules are known (the deployment's
-# API paths are operator-specific; SP-03 may narrow this to rules).
+# API paths are operator-specific; the policy prototype may narrow this to rules).
 merge:
   network_policies:
     auto_ontology:

@@ -2,7 +2,7 @@
 # Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
 # Host verified by the example provider profile in the OpenShell repository, providers/nvidia.yaml
 # (host integrate.api.nvidia.com, port 443, protocol rest, enforcement enforce).
-# ASSUMED: Pi's NVIDIA NIM provider calls /v1/chat/completions and /v1/models only (SP-02).
+# ASSUMED: Pi's NVIDIA NIM provider calls /v1/chat/completions and /v1/models only.
 merge:
   network_policies:
     chat_nemotron:

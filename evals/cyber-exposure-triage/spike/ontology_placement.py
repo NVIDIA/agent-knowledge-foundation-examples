@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Prove the Auto Ontology placement of decision D-16: a Compose instance on the L40S host, reached from inside an OpenShell
+"""Prove the Auto Ontology placement: a Compose instance on the L40S host, reached from inside an OpenShell
 sandbox under the ontology=auto_ontology policy, with the API token resolving through the provider placeholder.
 
   set -a; . examples/cyber-exposure-triage/.env; set +a      # NVIDIA_API_KEY, AUTO_ONTOLOGY_HOST (host:port), AUTO_ONTOLOGY_API_TOKEN
@@ -17,8 +17,8 @@ AUTO_ONTOLOGY_HOST is the deployment's web origin as the sandbox must reach it: 
   2. the provider: renders sandbox/policies/providers/auto-ontology.yaml with the real host and port, lints and imports it
      (replacing an earlier `auto-ontology` profile and provider), creates the provider from AUTO_ONTOLOGY_API_TOKEN in this
      process's environment (never an argument);
-  3. a probe run staged from OUT's prompt files, utilities/ and ontology/ (no data, no documents) as a per-run image layer
-     (D-15), the policy rendered for arms retrieval=none, ontology=auto_ontology, gpu=cpu, model=nemotron with
+  3. a probe run staged from OUT's prompt files, utilities/ and ontology/ (no data, no documents) as a per-run image layer,
+     the policy rendered for arms retrieval=none, ontology=auto_ontology, gpu=cpu, model=nemotron with
      AUTO_ONTOLOGY_HOST in the environment (make_policy substitutes it), a sandbox created with --provider nvidia and
      --provider auto-ontology;
   4. inside the sandbox, with python3.12: the unauthenticated discovery endpoint (reachability of a private address and
@@ -164,7 +164,7 @@ def main():
         if not os.environ.get(var):
             sys.exit(f'{var} is not set in the environment')
     t0 = time.monotonic()
-    record = {'tool': 'ontology_placement.py', 'decision': 'D-16', 'arm': dict(ARMS), 'started_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    record = {'tool': 'ontology_placement.py', 'arm': dict(ARMS), 'started_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               'host': {'platform': platform.platform(), 'node': platform.node()}, 'deployment': {'origin': base, 'host': host, 'port': port}, 'steps': {}}
     record['host_facts'] = {'bridge_address': bridge_address(sh, log), 'discovery': host_get(base, DISCOVERY),
                             'status': host_get(base, STATUS, token), 'databases': host_get(base, DATABASES, token)}

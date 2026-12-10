@@ -10,7 +10,7 @@
  "started_utc": "2026-11-20T21:32:56Z",
  "host": {
   "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
-  "node": "brev-qygxlcs5d"
+  "node": "gpu-host"
  },
  "deployment": {
   "origin": "http://172.17.0.1:3000",

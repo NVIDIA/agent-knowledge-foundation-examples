@@ -1,5 +1,5 @@
 # OpenShell provider profile draft for a direct Anthropic API key (ANTHROPIC_API_KEY).
-# NOT the default: decision D-12 (2026-11-17) routes the frontier arm through the operator's
+# NOT the default: since 2026-11-17 the frontier arm goes through the operator's
 # inference hub (providers/inference-hub.yaml, attached by make_policy.providers_needed). Kept
 # as the alternative: to use it, set FRONTIER_CHAT_HOST=api.anthropic.com, change the rules in
 # policies/model-frontier.yaml to the Messages API paths, and point the Relay config at

@@ -1,5 +1,5 @@
-# OpenShell provider profile draft for the Auto Ontology deployment token (AUTO_ONTOLOGY_API_TOKEN,
-# resource EX-07). Custom profile written from the Profiles page schema; there is no example
+# OpenShell provider profile draft for the Auto Ontology deployment token (AUTO_ONTOLOGY_API_TOKEN).
+# Custom profile written from the Profiles page schema; there is no example
 # profile for this service in the OpenShell repository.
 # Profile schema: https://docs.nvidia.com/openshell/latest/how-it-works/providers/profiles.md
 # Before import, replace the host with the deployment host (the same value as AUTO_ONTOLOGY_HOST
@@ -30,7 +30,7 @@ discovery:
   credentials:
     - api_token
 
-# The deployment's web origin (the host and port the policy delta ontology-auto_ontology.yaml also names). Under D-16
+# The deployment's web origin (the host and port the policy delta ontology-auto_ontology.yaml also names). Currently
 # this is the L40S host's bridge address and port 3000, plain HTTP; spike/ontology_placement.py renders this file
 # with the real host and port from AUTO_ONTOLOGY_HOST before importing it (import is create-only).
 endpoints:

@@ -6,10 +6,10 @@
 # numbered /dev/nvidia<N>, plus read-only /run/nvidia-persistenced and /usr/lib/wsl; these grants
 # are not saved in the policy and `openshell policy get` does not show them.
 # The two nodes below are therefore not what grants the GPU: they are the policy-visible marker of
-# the arm (each arm combination has its own policy hash, C-07) and a belt-and-braces grant for the
+# the arm (each arm combination has its own policy hash) and a belt-and-braces grant for the
 # two nodes every CDI-injected NVIDIA GPU has. The earlier draft also listed /dev/nvidia-uvm and
 # /dev/nvidia-uvm-tools; under landlock.compatibility: hard_requirement every listed path must exist
-# at start, and uvm-tools is not always present, so SP-04 runs with this minimal set first.
+# at start, and uvm-tools is not always present, so the GPU spike runs with this minimal set first.
 # Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md
 # GPU flag and runtime grants: sandboxes/runtimes.md, policies/default-policy.md
 merge:

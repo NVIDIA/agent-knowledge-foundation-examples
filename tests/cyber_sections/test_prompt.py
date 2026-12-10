@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, agent surface (AG-01..AG-03): prompt, runtimes and docs consistency. Offline, no network.
+"""Cyber exposure triage, agent surface: prompt, runtimes and docs consistency. Offline, no network.
 
-U-AG-1: PROMPT.md carries every id and question text from questions.json exactly once and leaks nothing about the
+PROMPT.md carries every id and question text from questions.json exactly once and leaks nothing about the
 evaluation. The runtimes file keeps the bullet shape the runner filters on. README and RUNBOOK keep evaluator-only
 material out of the text the agent would act on.
 """

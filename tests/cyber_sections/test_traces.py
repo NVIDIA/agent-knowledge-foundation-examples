@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, traces slice (EV-06): sandbox_audit.py on hand-built runs and the fixture run.
+"""Cyber exposure triage, traces slice: sandbox_audit.py on hand-built runs and the fixture run.
 
-Runs are written by hand in tmp_path; the fixture under evals/cyber-exposure-triage/fixtures is synthetic (pending SP-02).
+Runs are written by hand in tmp_path; the fixture under evals/cyber-exposure-triage/fixtures is synthetic (pending the harness probe).
 """
 import json
 import subprocess
@@ -103,7 +103,7 @@ def test_cli_on_the_fixture_run():
 
 
 def test_configured_arms_decide_off_and_a_failed_runtime_reported_off_is_not_void(tmp_path):
-    """FA-01 second run: configured retrieval=nemotron, the agent reported retrieval none after the embed calls timed out,
+    """The second smoke run: configured retrieval=nemotron, the agent reported retrieval none after the embed calls timed out,
     and the sandbox log shows the embed endpoint answered. Not a switched-off component in use."""
     configured = {'retrieval': 'nemotron', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'}
     run = make_run(tmp_path, configured, log_lines=[
@@ -121,7 +121,7 @@ def test_configured_arms_decide_off_and_a_failed_runtime_reported_off_is_not_voi
 
 
 def test_a_failure_receipt_for_an_off_component_is_a_note_not_use(tmp_path):
-    """FA-01 first run: the agent wrote receipts/ontology-not-available.json under ontology=schema to record the fallback
+    """The first smoke run: the agent wrote receipts/ontology-not-available.json under ontology=schema to record the fallback
     to its own SQL; a receipt that documents failure or unavailability is not evidence that the component ran."""
     run = make_run(tmp_path, ARMS_OFF)
     (run / 'receipts/ontology-not-available.json').write_text(json.dumps({'tool': 'utilities/ontology_qa.py (Auto Ontology)',

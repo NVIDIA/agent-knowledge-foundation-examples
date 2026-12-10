@@ -6,7 +6,7 @@
 
   python3.12 evals/cyber-exposure-triage/reference.py OUT OUT_TRUTH --out gold.json [--no-check]
 
-OUT is the generator's output directory (C-01) and OUT_TRUTH its evaluator-only sibling. The reference reads only OUT
+OUT is the generator's output directory and OUT_TRUTH its evaluator-only sibling. The reference reads only OUT
 files: the tables under data/csv, the telemetry Parquet one day partition at a time, the documents and their manifest,
 and the public snapshots. The definitions it applies are the ones the agency's SOP documents state (high-value asset,
 open finding, rules in force, internet-facing and internet-reachable, authorized scanners, publicly exposed for BOD 26-04)

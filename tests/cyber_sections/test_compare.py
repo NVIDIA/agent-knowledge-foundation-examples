@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, compare slice (EV-07): arms.json and compare.py on hand-built grade.py outputs.
+"""Cyber exposure triage, compare slice: arms.json and compare.py on hand-built grade.py outputs.
 
 Fixture summary.json and rows.jsonl files are written by hand in tmp_path in the exact grade.py shape; grade.py itself is not run.
 """

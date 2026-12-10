@@ -6,7 +6,7 @@ changed the PRD are D-14 and D-15; open decisions OD-03 and OD-05 are resolved h
 
 ## Versions on record
 
-From [versions.json](versions.json) (`spike/record_versions.py`, host `brev-qygxlcs5d`, 2026-11-18) and the SP-04 image
+From [versions.json](versions.json) (`spike/record_versions.py`, host `gpu-host`, 2026-11-18) and the SP-04 image
 checks ([sp-04-gpu.json](sp-04-gpu.json)):
 
 | Component | Version | Where |

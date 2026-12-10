@@ -3,7 +3,7 @@
 # below need a CUDA 12 capable driver (525.60.13 or newer; check `nvidia-smi`). One RAPIDS release line, pinned to
 # the one provider billing installed, so cuDF, cuGraph and the nx-cugraph backend agree on their shared libraries:
 #   uv pip install -r utilities/requirements-gpu.txt --index-strategy unsafe-best-match
-# UNVERIFIED ON THE HOST UNTIL RT-04 RUNS: adjust the release line to what the host's driver supports and record the
+# UNVERIFIED ON THE HOST UNTIL THE GPU PROBE RUNS: adjust the release line to what the host's driver supports and record the
 # versions that installed in receipts/gpu-probe.json. The agent runs its scripts with `python -m cudf.pandas script.py`
 # and NX_CUGRAPH_AUTOCONFIG=True; gpu_probe.py and the benchmark preload nvrtc through cuda-pathfinder first.
 --extra-index-url https://pypi.nvidia.com

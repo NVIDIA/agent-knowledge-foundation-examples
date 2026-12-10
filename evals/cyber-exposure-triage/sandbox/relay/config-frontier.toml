@@ -15,14 +15,14 @@
 # Not set here, by design: openai_api_key. The Pi guide says the gateway forwards the provider
 # key that Pi sends, and inside OpenShell that value is an opaque placeholder resolved by the
 # OpenShell proxy at the bound endpoint, so no key lives in this file.
-# ASSUMED (SP-02 verifies): redirect mode "match" pairs Pi's custom OpenAI-compatible provider
+# ASSUMED (the harness probe verifies): redirect mode "match" pairs Pi's custom OpenAI-compatible provider
 # for the inference hub with openai_base_url; NEMO_RELAY_PI_REDIRECT=force is the fallback.
 
 [agents.pi]
 command = "pi"
 
 [upstream]
-# Decision D-12 (2026-11-17): claude-opus-5-5 through the operator's inference hub, the route
+# Since 2026-11-17: claude-opus-5-5 through the operator's inference hub, the route
 # the supply-chain example used (model azure/anthropic/claude-opus-5-5). Same host as
 # FRONTIER_CHAT_HOST in the policy and providers/inference-hub.yaml.
 openai_base_url = "https://inference-hub.example.com/v1"

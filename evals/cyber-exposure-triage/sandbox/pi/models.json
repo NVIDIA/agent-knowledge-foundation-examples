@@ -5,12 +5,12 @@
     "generated catalog. Install as $PI_CODING_AGENT_DIR/models.json (host spike: ~/.pi/agent/models.json; image:",
     "/home/sandbox/.pi/agent/models.json). Keys are read from the environment at run time ($NVIDIA_API_KEY,",
     "$FRONTIER_MODEL_API_KEY); inside OpenShell those values are opaque placeholders resolved by the proxy.",
-    "Arm model=nemotron: --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b (D-14, 2026-11-19: the catalog retired",
+    "Arm model=nemotron: --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b (2026-11-19: the catalog retired",
     "nvidia/nemotron-3-super-120b-a12b on 2026-10-03 with 410 Gone; the 3.5 Super VL is the same 120B/12B-active class and returned a",
     "correct tool call on a direct check). contextWindow 131072 is conservative until the model card is checked.",
-    "Arm model=frontier: --provider inference-hub --model azure/anthropic/claude-opus-5-5 (D-12, eval_models.json agent_models.frontier).",
+    "Arm model=frontier: --provider inference-hub --model azure/anthropic/claude-opus-5-5 (eval_models.json agent_models.frontier).",
     "The nvidia compat flags copy Pi's own catalog entry for the provider (packages/ai/catalog/providers/nvidia.ts);",
-    "the inference-hub entry starts with Pi's defaults and SP-02 records anything that had to change."
+    "the inference-hub entry starts with Pi's defaults and the harness probe records anything that had to change."
   ],
   "providers": {
     "nvidia": {

@@ -4,14 +4,14 @@
 
 """Eval runner for the cyber exposure triage agent, one arm combination per run: build the run directory with the
 example's prepare_run.py, render its sandbox policy, run Pi under NeMo Relay inside an OpenShell sandbox, and copy the
-traces beside the run (tasks AG-06 and AG-07). Customers who only want to run the agent use prepare_run.py and their
+traces beside the run. Customers who only want to run the agent use prepare_run.py and their
 own harness; this runner exists so arm comparisons hold the harness fixed, and it runs Pi only.
 
   python3.12 evals/cyber-exposure-triage/run_agent.py OUT --arms retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron \\
       --run RUN [--dry-run] [--no-sandbox-demo] [--docker-sandbox NAME] [--image IMAGE] [--instruction TEXT] [--provider NAME ...]
 
 OUT is what generate_data.py wrote; its evaluator-only sibling OUT-truth is never read, copied or mounted, and the
-runner refuses a RUN that would contain it. Steps (contract C-01 for the layout, C-07 for the policy):
+runner refuses a RUN that would contain it. Steps:
 
   1. RUN as examples/cyber-exposure-triage/prepare_run.py builds it (its docstring lists the contents; the skills in
      RUN/.agents/skills are accelerated-computing-cudf and cugraph-graph-analysis, plus nvidia-ontology-query when
@@ -19,10 +19,10 @@ runner refuses a RUN that would contain it. Steps (contract C-01 for the layout,
   2. sandbox/make_policy.py renders the arm policy to RUN-policy.yaml beside the run; its sha256 goes into the meta.
   3. OpenShell: the sequence documented in sandbox/README.md (build a per-run image on the host, FROM the sandbox
      image with the staged RUN copied to /sandbox and the documents to /sandbox-documents unless retrieval=none, per
-     make_policy.image_plan (D-15: uploads run under the sandbox's Landlock policy, so a read-only run root cannot be
+     make_policy.image_plan (uploads run under the sandbox's Landlock policy, so a read-only run root cannot be
      filled after start); create from that image with --policy and --provider;
      exec `nemo-relay --config /home/sandbox/relay/config-<model arm>.toml pi -- --mode json --provider <pi provider>
-     --model <model id> -p "<instruction>"` from /sandbox (SP-02: Pi has no default model, so the arm selects it; the
+     --model <model id> -p "<instruction>"` from /sandbox (Pi has no default model, so the arm selects it; the
      provider names come from sandbox/pi/models.json, the model id from the example's models.json or, for model=frontier, eval_models.json);
      copy out the ATOF file, answers/, scripts/, outputs/, receipts/, the sandbox log and the pending rules; delete).
      Traces land beside the run: RUN-pi.jsonl (Pi JSON events), RUN-atof.jsonl (Relay ATOF sink), RUN-sandbox.log
@@ -33,7 +33,7 @@ runner refuses a RUN that would contain it. Steps (contract C-01 for the layout,
   5. --dry-run: steps 1 and 2 only, "sandbox": "dry-run (not executed)", exit 0, nothing started.
 
 RUN-meta.json records: run, out, arms, models (models.json entries for the chosen model arm), image, image_digest, run_image
-and run_image_id (the per-run layer, D-15),
+and run_image_id (the per-run layer),
 policy_sha256, policy_path, versions {openshell, nemo_relay, pi}, started_utc, ended_utc, exit_status, denial_count,
 sandbox, instruction, skills, runtimes_kept, plus harness ("pi"), providers, excluded (source paths left out of the
 copy: anything named truth, __pycache__, and data/documents under retrieval=none) and the command lines that ran. The
@@ -86,14 +86,14 @@ DOCKER_SBX_SANDBOX = 'docker-sbx (demo, not eval)'
 OPENSHELL_SANDBOX = 'openshell'
 DEFAULT_IMAGE = 'cyber-triage-sandbox:cpu'
 DEFAULT_IMAGE_GPU = 'cyber-triage-sandbox:gpu'
-DEFAULT_BUDGET = 3600  # seconds of wall clock per run (FA-03); FA-01's small run took 22 minutes
+DEFAULT_BUDGET = 3600  # seconds of wall clock per run; the small smoke run took 22 minutes
 TIMED_OUT_STATUS = 124  # the exit status recorded for a run that hit its budget (the convention of timeout(1))
 # Paths inside the sandbox, from sandbox/README.md, sandbox/Dockerfile and sandbox/relay/plugins.toml.
 SANDBOX_ROOT = '/sandbox'
 SANDBOX_DOCUMENTS = '/sandbox-documents'
 RELAY_CONFIG = '/home/sandbox/relay/config-{model}.toml'  # one Relay upstream per model arm (sandbox/relay/)
 ATOF_FILE = '/home/sandbox/relay/logs/events.jsonl'
-# `openshell sandbox exec` runs the command with its own environment, not the image's ENV (SP-04 on the host: HOME was
+# `openshell sandbox exec` runs the command with its own environment, not the image's ENV (the GPU spike on the host: HOME was
 # the read-only run root and the image variables were absent), so the exec string exports what Pi, Relay and the GPU
 # stack need. Values mirror sandbox/Dockerfile and Dockerfile.gpu.
 SANDBOX_ENV = {'HOME': '/home/sandbox', 'PI_CODING_AGENT_DIR': '/home/sandbox/.pi/agent', 'NEMO_RELAY_PI_FAIL': 'closed',
@@ -134,7 +134,7 @@ def ontology_host(arms, env=None, env_file=None, required=True):
     """For the ontology arm, the deployment origin as the sandbox must reach it (host:port or http(s)://host[:port], e.g. the
     Docker bridge address 172.17.0.1:3000; an address, never a token), from AUTO_ONTOLOGY_HOST in the environment or else the
     example's .env. None for the other arms. The arm with no host is blocked, never run against the policy's placeholder:
-    FA-03's first ontology attempt (2026-11-30) ran with the placeholder in the policy and nothing exported into the sandbox,
+    The arm pilot's first ontology attempt (2026-11-30) ran with the placeholder in the policy and nothing exported into the sandbox,
     and the agent reported Auto Ontology 'not configured'. The token travels separately, through the OpenShell provider."""
     if arms.get('ontology') != 'auto_ontology':
         return None
@@ -167,7 +167,7 @@ def arms_text(arms):
 def load_make_policy():
     """sandbox/make_policy.py as a module (lazy: the sandbox task may land after this file)."""
     if not MAKE_POLICY.is_file():
-        raise RunnerError(f'{MAKE_POLICY} is missing: the arm policy cannot be rendered (task AG-05)')
+        raise RunnerError(f'{MAKE_POLICY} is missing: the arm policy cannot be rendered')
     spec = importlib.util.spec_from_file_location('cyber_make_policy', MAKE_POLICY)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -281,7 +281,7 @@ def stream_pi(proc, trace_path, log=print):
 def run_streamed(cmd, trace_path, cwd=None, log=print, budget=None):
     """Run the harness command, streaming its Pi events into trace_path. `budget` (seconds) is the run's wall-clock
     budget: when it elapses the process is killed and the third return value is True; what the agent wrote until then
-    stays in place for the grader (FA-03: a run that hits its budget is recorded as timed_out, never re-run with more time)."""
+    stays in place for the grader (a run that hits its budget is recorded as timed_out, never re-run with more time)."""
     log('$ ' + ' '.join(shlex.quote(c) for c in cmd))
     proc = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=sys.stderr,
                             text=True, bufsize=1)
@@ -318,7 +318,7 @@ def run_capture(cmd, log=print, check=False):
 # ------------------------------------------------------------------ OpenShell
 
 
-SANDBOX_NAME_MAX = 19  # OpenShell 0.1.x refuses a longer sandbox name: "name exceeds maximum length (24 > 19)" (FA-03, 2026-11-23)
+SANDBOX_NAME_MAX = 19  # OpenShell 0.1.x refuses a longer sandbox name: "name exceeds maximum length (24 > 19)" (arm pilot, 2026-11-23)
 
 
 def sandbox_name(run):
@@ -333,7 +333,7 @@ def sandbox_name(run):
 
 
 def stage_context(run, excluded, arms, mp):
-    """The build context of the per-run image beside the run (make_policy.image_plan, D-15): sandbox/ is RUN without
+    """The build context of the per-run image beside the run (make_policy.image_plan): sandbox/ is RUN without
     data/documents, sandbox-documents/ the documents when the arm mounts them, plus the Dockerfile."""
     staged = beside(run, '-staged')
     if staged.exists():
@@ -355,7 +355,7 @@ DENIED_COUNT = re.compile(r'denied_action_count=(\d+)')
 def count_denials(log_path, rules_path):
     """DENIED decision lines in the sandbox log plus the supervisor's denied_action_count=N sums, plus pending rule
     proposals. The lowercase word is not matched: the supervisor's heartbeat line says denied_action_count=0 every few
-    seconds (FA-01's first run counted 45 of them as denials)."""
+    seconds (the first smoke run counted 45 of them as denials)."""
     count = 0
     try:
         for line in Path(log_path).read_text(errors='replace').splitlines():
@@ -422,10 +422,10 @@ def run_sandboxed(run, arms, image, policy_path, instruction, providers, mp, log
         relay_exit_status = exit_status
         if timed_out:
             # the sandbox is deleted in `finally`, which ends whatever the agent left running; the downloads below keep
-            # what it produced inside the budget, and the grader scores that (FA-03)
+            # what it produced inside the budget, and the grader scores that
             exit_status = TIMED_OUT_STATUS
         elif exit_status != 0 and totals.get('agent_end'):
-            # Relay exits non-zero when its cleanup cannot kill processes the agent left behind (FA-01's first run:
+            # Relay exits non-zero when its cleanup cannot kill processes the agent left behind (the first smoke run:
             # 'terminate remaining coding-agent descendants: Operation not permitted' after Pi had finished); the run's
             # status follows the agent's own completion, and Relay's exit is kept beside it
             log(f'nemo-relay exited {exit_status} after the agent finished; recording the run as completed')
@@ -434,7 +434,7 @@ def run_sandboxed(run, arms, image, policy_path, instruction, providers, mp, log
         commands.append(cat)
         atof_trace.write_text(run_capture(cat, log).stdout)
         for directory in WRITABLE:
-            # `sandbox download NAME SRC DEST` writes SRC's contents into DEST (FA-01's first run put every answer,
+            # `sandbox download NAME SRC DEST` writes SRC's contents into DEST (the first smoke run put every answer,
             # script and receipt flat into the run root), so DEST is the matching directory of the run
             download = ['openshell', 'sandbox', 'download', name, directory, str(Path(run) / directory) + '/']
             commands.append(download)
@@ -472,7 +472,7 @@ def run_demo(run, instruction, arms, log=print):
 def run_docker_sandbox(run, instruction, sandbox_name, arms, log=print):
     """Step 4 (demo variant): Pi inside an existing Docker Sandbox (`sbx`) container that mounts the project at
     the same absolute path. Docker Sandbox isolates the file system but its network policy is whatever the machine or
-    organization configures, not the per-arm OpenShell policy of C-07, so this is a demo, never an eval: a model or
+    organization configures, not the per-arm OpenShell policy, so this is a demo, never an eval: a model or
     embedding host the sandbox policy denies shows up as a blocked component and must be reported as blocked."""
     if shutil.which('sbx') is None:
         raise RunnerError('sbx is not installed; the Docker Sandbox demo needs the sbx CLI (docs.docker.com, Docker Sandbox)')
@@ -489,7 +489,7 @@ def run_docker_sandbox(run, instruction, sandbox_name, arms, log=print):
 
 
 def pi_model_args(arms):
-    """`--provider P --model M` for Pi, from the model arm (SP-02 showed Pi runs nothing without them)."""
+    """`--provider P --model M` for Pi, from the model arm (Pi runs nothing without them, spike/sp02_probe.py)."""
     agent = models_for({**arms, 'retrieval': 'none'})
     model = agent.get('route_model') or agent.get('id')
     if not model:

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Cyber exposure triage, Gym slice (EV-10): build_tasks.py writes one row per deterministic question with gold from the
+"""Cyber exposure triage, Gym slice: build_tasks.py writes one row per deterministic question with gold from the
 reference, and the resources server's verifier grades a final answer against it without an installed Gym.
 
 Offline: the section generates the small preset for seed 7 into its own session fixture and never starts a server.
@@ -231,5 +231,5 @@ def test_config_names_the_server_and_dataset():
     data = GYM / 'resources_servers/cyber_exposure/data'
     assert sorted(p.name for p in data.iterdir()) == ['.gitkeep'], 'rows are built locally, never committed'
     readme = (GYM / 'README.md').read_text()
-    for text in ('--search-dir', '--resources-server cyber_exposure', 'build_tasks.py', 'I-EV-1', 'not installed'):
+    for text in ('--search-dir', '--resources-server cyber_exposure', 'build_tasks.py', 'one validation pass', 'not installed'):
         assert text in readme

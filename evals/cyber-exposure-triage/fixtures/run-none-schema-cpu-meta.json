@@ -1,5 +1,5 @@
 {
-  "note": "SYNTHETIC RUN-meta.json for EV-06 fixtures (AG-06 writes the real one).",
+  "note": "SYNTHETIC RUN-meta.json for the audit fixtures (the runner writes the real one).",
   "arms": {"retrieval": "none", "ontology": "schema", "gpu": "cpu", "model": "nemotron"},
   "sandbox": "openshell",
   "versions": {"openshell": "0.1.8", "nemo-relay": "0.11.0", "pi": "0.84.0"},

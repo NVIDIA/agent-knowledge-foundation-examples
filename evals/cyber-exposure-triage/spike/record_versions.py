@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Record the toolchain versions on the sandbox host (runtime spike SP-01, scenario S-SP-0).
+"""Record the toolchain versions on the sandbox host (runtime spike).
 
   python3 evals/cyber-exposure-triage/spike/record_versions.py --output evals/cyber-exposure-triage/evidence/spike/versions.json
 
@@ -80,8 +80,6 @@ def main():
 
     record = {
         'tool': 'record_versions.py',
-        'task': 'SP-01',
-        'scenario': 'S-SP-0',
         'recorded_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'host': {'platform': platform.platform(), 'machine': platform.machine(), 'node': platform.node()},
         'checks': results,

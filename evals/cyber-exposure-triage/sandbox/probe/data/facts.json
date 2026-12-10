@@ -1,5 +1,5 @@
 {
-  "note": "Fixed input for the SP-02 harness probe (sandbox/probe/PROBE.md). Synthetic; not part of any estate.",
+  "note": "Fixed input for the harness probe (sandbox/probe/PROBE.md). Synthetic; not part of any estate.",
   "as_of": "2026-11-16T00:00:00Z",
   "assets": [
     {"asset_id": "AS-00001", "hostname": "db-core-001", "tier": "T0", "segment": "SEG-DATA-1"},

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""SP-04: the GPU inside an OpenShell sandbox on the L40S (scenario S-SP-4; feeds OD-05).
+"""The GPU inside an OpenShell sandbox on the L40S.
 
   set -a; . examples/cyber-exposure-triage/.env; set +a
   ~/akf-venv/bin/python evals/cyber-exposure-triage/spike/sp04_gpu.py --runs runs \\
@@ -13,7 +13,7 @@ Arms: retrieval=none, ontology=schema, gpu=gpu, model=nemotron (the gpu delta pl
      `docker info` lines about CDI, the gateway's `openshell status`;
   2. the GPU image: --build runs the documented docker build of sandbox/Dockerfile.gpu on top of the CPU image, else the
      image must exist; records the RAPIDS versions baked in;
-  3. a probe run staged as in SP-03 (no documents), a per-run image layer (D-15), `openshell sandbox create --gpu ...` with
+  3. a probe run staged as in sp03_sandbox.py (no documents), a per-run image layer, `openshell sandbox create --gpu ...` with
      the rendered gpu=gpu policy; a create failure is recorded with its message as the "not supported" outcome;
   4. inside the sandbox: `nvidia-smi -L` (if the CDI spec mounts it), the device nodes present, a cuDF groupby on the
      device with cudf and cupy versions and the device name cupy sees, an nx-cugraph BFS with the cugraph backend, and
@@ -22,7 +22,7 @@ Arms: retrieval=none, ontology=schema, gpu=gpu, model=nemotron (the gpu delta pl
      <output-dir>/sp-04-gpu.json with the verdicts: gpu_sandbox_created, device_nodes_present, nvidia_smi,
      cudf_groupby_on_device, nx_cugraph_bfs, cudf_pandas_accelerator, and `outcome` = "supported" when the cuDF and
      cuGraph checks pass, else "not supported" with the attempted flags and messages. Exit 1 only on an error of the
-     script itself: a "not supported" outcome is a valid, recorded result (OD-05).
+     script itself: a "not supported" outcome is a valid, recorded result.
 Reuses sp03_sandbox.py's helpers. Prints no secrets. Standard library plus pyyaml through make_policy.py.
 """
 import argparse
@@ -191,7 +191,7 @@ def main():
     if not os.environ.get('NVIDIA_API_KEY'):
         sys.exit('NVIDIA_API_KEY is not set in the environment (the nemotron model arm attaches the nvidia provider)')
     t0 = time.monotonic()
-    record = {'tool': 'sp04_gpu.py', 'task': 'SP-04', 'scenario': 'S-SP-4', 'arm': dict(ARMS),
+    record = {'tool': 'sp04_gpu.py', 'arm': dict(ARMS),
               'started_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               'host': {'platform': platform.platform(), 'node': platform.node()}, 'image': a.image, 'steps': {}}
     record['host_facts'] = host_facts(sh, log)
@@ -201,7 +201,7 @@ def main():
         record['steps']['build'] = sh(build, log, check=True, timeout=5400)
     inspect = sh(['docker', 'image', 'inspect', a.image, '--format', '{{.Id}} {{json .Config.Labels}}'], log)
     if inspect['exit_status'] != 0:
-        sys.exit(f'image {a.image} not found: pass --build (needs {a.cpu_image} from SP-03)')
+        sys.exit(f'image {a.image} not found: pass --build (needs {a.cpu_image} from sp03_sandbox.py)')
     record['image_id'] = inspect['stdout'].split()[0]
     record['steps']['providers'] = sp03.ensure_providers(log)
     record['versions'] = {'openshell': sh(['openshell', '--version'], log)['stdout'].strip(), 'docker': sh(['docker', '--version'], log)['stdout'].strip()}

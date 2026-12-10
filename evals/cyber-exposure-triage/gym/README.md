@@ -31,7 +31,7 @@ changing `tasks.json`.
 ## Run
 
 Tested elsewhere with an installed Gym (0.7.0). The Gym was not installed or run in this checkout, so the
-integration check I-EV-1 (one validation pass with any model, rewards matching gold) is blocked until someone
+integration check (one validation pass with any model, rewards matching gold) is blocked until someone
 runs the command below under an installed Gym.
 
 Run in place, so the verifier finds the kit's `grade.py` and `reference.py` three directories up:

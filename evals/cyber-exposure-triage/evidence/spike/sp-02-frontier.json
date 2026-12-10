@@ -10,7 +10,7 @@
  "seconds": 9.1,
  "host": {
   "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
-  "node": "brev-qygxlcs5d"
+  "node": "gpu-host"
  },
  "harness": {
   "pi": "0.84.0",

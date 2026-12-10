@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Offline checks of the committed public snapshots of the cyber-exposure-triage example (DG-01, tests U-DG-5 and U-DG-6).
+"""Offline checks of the committed public snapshots of the cyber-exposure-triage example.
 
 No network: every assertion reads examples/cyber-exposure-triage/data/public and evals/cyber-exposure-triage/tasks.json.
 """

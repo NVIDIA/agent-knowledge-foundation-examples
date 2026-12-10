@@ -6,9 +6,9 @@
 
   python3.12 evals/cyber-exposure-triage/sandbox_audit.py RUN_DIR [--demo] [--sandbox-log FILE] [--meta FILE] [--rules FILE]
 
-Reads RUN_DIR/answers/run.json (arms, C-04), RUN_DIR-meta.json (arms and the sandbox field, written by run_agent.py),
-RUN_DIR-sandbox.log (OpenShell denial lines copied beside the run, C-07), RUN_DIR-sandbox-rules.json if present (JSON
-lines from `openshell rule get NAME --status pending`) and RUN_DIR/receipts/*.json (C-05: the `tool` field, `backend`
+Reads RUN_DIR/answers/run.json (arms), RUN_DIR-meta.json (arms and the sandbox field, written by run_agent.py),
+RUN_DIR-sandbox.log (OpenShell denial lines copied beside the run), RUN_DIR-sandbox-rules.json if present (JSON
+lines from `openshell rule get NAME --status pending`) and RUN_DIR/receipts/*.json (the `tool` field, `backend`
 for GPU receipts, and endpoint URLs). Prints one JSON object:
 
   {"arms": {...}, "denials": [{"source", "line", "target", "component", "status": "probe_denied"}, ...],
@@ -97,7 +97,7 @@ def parse_log(path, models=None):
             continue
         heartbeat = re.search(r'denied_action_count=(\d+)', text)
         if heartbeat:
-            # the supervisor's activity summary, whose timestamp looks like a target (FA-01's first run: 45 lines of
+            # the supervisor's activity summary, whose timestamp looks like a target (the first smoke run: 45 lines of
             # denied_action_count=0 read as denials); its own count is the only denial information on the line
             if int(heartbeat.group(1)) > 0:
                 denials.append({'source': 'log', 'line': n, 'target': None, 'component': None, 'status': 'supervisor_count',
@@ -172,7 +172,7 @@ def receipt_records_failure(receipt, path=None):
     """True when a receipt documents that the runtime did not deliver: a status or error field saying so, or a file name
     such as retrieval-failed.json or ontology-not-available.json. An honest agent writes exactly such a receipt when a
     listed runtime is unavailable (RUNBOOK: blocked, not substituted), so it is not evidence that the component ran
-    (FA-01 first run: receipts/ontology-not-available.json under ontology=schema voided the run)."""
+    (the first smoke run: receipts/ontology-not-available.json under ontology=schema voided the run)."""
     if not isinstance(receipt, dict):
         return False
     status = str(receipt.get('status') or receipt.get('outcome') or receipt.get('result') or '').lower()
@@ -198,10 +198,10 @@ def audit(run_dir, demo=False, sandbox_log=None, meta_path=None, rules_path=None
     notes = []
     reported = run_json.get('arms') if isinstance(run_json.get('arms'), dict) else None
     meta_arms = (meta or {}).get('arms') if isinstance((meta or {}).get('arms'), dict) else None
-    # The configured arms (RUN-meta.json, written by the runner from --arms) decide what is switched off: C-07 enforces
+    # The configured arms (RUN-meta.json, written by the runner from --arms) decide what is switched off: the arm policy enforces
     # them. The agent's answers/run.json is its report of what produced evidence (PROMPT.md: retrieval "none" when it
     # searched by hand), so a runtime that was on, was attempted and failed is reported off by an honest agent. That is a
-    # blocked runtime, recorded here as a note, never "switched off but used" (FA-01's second run, 2026-11-19).
+    # blocked runtime, recorded here as a note, never "switched off but used" (the second smoke run, 2026-11-19).
     if meta_arms is not None:
         arms, src = meta_arms, 'meta'
         if reported is not None and reported != meta_arms:

@@ -2,13 +2,13 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""SP-02: run the fixed probe task through Pi under NeMo Relay, outside the sandbox, one model arm at a time.
+"""Run the fixed probe task through Pi under NeMo Relay, outside the sandbox, one model arm at a time.
 
   set -a; . examples/cyber-exposure-triage/.env; set +a          # keys enter through the environment, never arguments
   python3.12 evals/cyber-exposure-triage/spike/sp02_probe.py --arm nemotron --runs runs \\
       --output-dir evals/cyber-exposure-triage/evidence/spike [--redirect match|force] [--thinking off]
 
-Scenario S-SP-1: Pi reads a file, runs a Python command and writes answers/probe.json, with each model; S-SP-3: Relay's
+Checks: Pi reads a file, runs a Python command and writes answers/probe.json, with each model; Relay's
 ATOF file parses, agent/llm/tool scopes pair by uuid, and the tool-scope count equals the tool calls in Pi's trace.
 What this script does, per arm:
   1. copies sandbox/probe/ (PROBE.md, data/facts.json) into RUNS/sp02-<arm>/ with an empty answers/;
@@ -180,7 +180,7 @@ def main():
     arm = ARMS[a.arm]
     missing = [b for b in ('nemo-relay', 'pi') if shutil.which(b) is None]
     if missing:
-        sys.exit(f'{", ".join(missing)} not on PATH (SP-01 installs them)')
+        sys.exit(f'{", ".join(missing)} not on PATH (install them on the host first)')
     if not os.environ.get(arm['key_env']):
         sys.exit(f"{arm['key_env']} is not set in the environment: set -a; . examples/cyber-exposure-triage/.env; set +a")
     agent_dir = Path(os.environ.get('PI_CODING_AGENT_DIR') or Path.home() / '.pi' / 'agent')
@@ -218,7 +218,7 @@ def main():
     atof = read_atof(atof_copy)
     tool_scopes = (atof.get('paired_by_category') or {}).get('tool', 0)
     record = {
-        'tool': 'sp02_probe.py', 'task': 'SP-02', 'scenarios': ['S-SP-1', 'S-SP-3'], 'arm': a.arm, 'started_utc': started_utc,
+        'tool': 'sp02_probe.py', 'arm': a.arm, 'started_utc': started_utc,
         'seconds': seconds, 'host': {'platform': platform.platform(), 'node': platform.node()},
         'harness': {'pi': version_of('pi'), 'nemo_relay': version_of('nemo-relay'), 'provider': arm['provider'], 'model': arm['model'],
                     'chat_host': arm['chat_host'], 'key_env': arm['key_env'], 'key_set': True, 'models_json': str(models_json),

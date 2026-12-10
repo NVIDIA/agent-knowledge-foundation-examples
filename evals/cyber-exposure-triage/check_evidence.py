@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Resolve every evidence item an agent cited in a run against the run's own data (C-04), and score the proposal's evidence.
+"""Resolve every evidence item an agent cited in a run against the run's own data, and score the proposal's evidence.
 
   python3.12 evals/cyber-exposure-triage/check_evidence.py RUN [--json OUT]
 

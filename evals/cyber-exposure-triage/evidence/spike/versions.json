@@ -6,7 +6,7 @@
  "host": {
   "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
   "machine": "x86_64",
-  "node": "brev-qygxlcs5d"
+  "node": "gpu-host"
  },
  "checks": {
   "openshell": {

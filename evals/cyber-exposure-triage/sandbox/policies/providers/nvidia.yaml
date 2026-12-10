@@ -3,7 +3,7 @@
 # (id, display_name, category, inference_capable, credentials[].{name,env_vars,required,
 # auth_style,header_name}, discovery.credentials, endpoints[] in the sandbox endpoint shape, binaries[]).
 #
-# SETTLED by SP-03 on the host (2026-11-19), in two steps:
+# SETTLED by the policy prototype on the host (2026-11-19), in two steps:
 # 1. A profile is composed into the effective policy as a `_provider_<name>` rule granting its
 #    endpoints to its binaries. The first draft (nemo-relay and python3.12, `access: read-write`)
 #    let python call /v1/chat/completions in every arm and reach /v1/embeddings under
@@ -16,7 +16,7 @@
 # interpreter's embed and rerank access comes from retrieval-nemotron.yaml alone, so under
 # retrieval=none python has no rule for these hosts. Whether the NVIDIA_API_KEY placeholder still
 # resolves for the interpreter when it is not a profile binary is what the nemotron arm's embed
-# probe checks (S-SP-2); if it does not, the fallback is to add python3.12 here and accept that the
+# probe checks; if it does not, the fallback is to add python3.12 here and accept that the
 # interpreter can reach the chat path.
 # Import: openshell profile lint -f nvidia.yaml && openshell profile import -f nvidia.yaml
 # Create: with NVIDIA_API_KEY in the environment: openshell provider create --name nvidia --type nvidia --from-existing

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""A sample agent-style analysis over one telemetry day, written in plain pandas, for the GPU probe (RT-04, I-RT-3).
+"""A sample agent-style analysis over one telemetry day, written in plain pandas, for the GPU probe.
 
   python3 utilities/gpu_probe.py --output evidence/gpu-probe-large-7.json \\
       --script evals/cyber-exposure-triage/spike/gpu_sample.py -- runs/cy-7-large [--day day=2026-10-17]
@@ -14,7 +14,7 @@ It imports pandas and numpy only, so `python -m cudf.pandas` or the probe's in-p
 unchanged. The two known cudf.pandas traps are avoided the way the benchmark avoids them: no merge_asof (not
 implemented by cuDF, so it would fall back), and no (?i) regex flag (libcudf has no case-insensitive flag, so the
 pattern is rewritten into letter classes). Prints one JSON line with the counts and, when nvidia-smi is present, the
-device memory in use at the end, which the probe keeps in the receipt's stdout tail (the RT-04 48 GB check).
+device memory in use at the end, which the probe keeps in the receipt's stdout tail (the 48 GB check).
 """
 import argparse
 import json

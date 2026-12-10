@@ -18,7 +18,7 @@ Findings are attributed to assets with the reference solution's resolution (the 
 tables), so the baselines differ from the gold only in the rule, not in the join. Each flagged set is scored with
 metrics.urgent_metrics against truth roles.urgent, the same function grade.py applies to an agent's answer. The table
 prints flagged, precision, recall, fp_rate and missed per baseline and the planted decoy roles each baseline flags
-(truth roles.decoys). --json writes everything; --rows appends one C-06 summary line per baseline
+(truth roles.decoys). --json writes everything; --rows appends one summary line per baseline
 ({"arm": "baseline:<name>", "seed", "run": "baseline", "summary": true, "urgent_precision", "urgent_recall",
 "urgent_fp_rate", "urgent_missed"}) so compare.py can show the baselines beside the arms.
 """
@@ -93,7 +93,7 @@ def main(argv=None):
     ap.add_argument('out', type=Path, help='the generator output directory')
     ap.add_argument('truth', type=Path, help='the evaluator-only truth directory (or truth.json)')
     ap.add_argument('--json', dest='json_path', type=Path, help='write the full result as JSON')
-    ap.add_argument('--rows', type=Path, help='append one C-06 summary line per baseline to this JSONL file')
+    ap.add_argument('--rows', type=Path, help='append one summary line per baseline to this JSONL file')
     a = ap.parse_args(argv)
     truth_path = a.truth / 'truth.json' if a.truth.is_dir() else a.truth
     truth = json.loads(truth_path.read_text())

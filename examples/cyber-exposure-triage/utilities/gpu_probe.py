@@ -6,7 +6,7 @@
 
   python3 utilities/gpu_probe.py --output receipts/gpu-probe.json [--script scripts/analysis.py [-- ARG ...]]
 
-The receipt follows C-05 (tool, library identity and versions, inputs, outputs, started_utc, seconds): the device name,
+The receipt follows the receipt contract (tool, library identity and versions, inputs, outputs, started_utc, seconds): the device name,
 driver and memory from nvidia-smi, the cudf, cupy and nx-cugraph versions, whether cudf.pandas can be imported, and
 `backend` as "cudf.pandas <version>". With --script the script runs in a subprocess of this file that installs
 cudf.pandas before pandas is imported (the in-process form of `python -m cudf.pandas script.py`) with
@@ -16,7 +16,7 @@ fallback count, the functions that fell back, and `fell_back` as a plain yes or 
 claims a GPU ran. Without cudf the probe exits 1 with a message that the GPU arm is blocked and writes nothing, so a CPU
 run can never carry a GPU receipt. Untested on a GPU host so far (this machine has no NVIDIA GPU): the Profiler's
 per-function structure is read defensively (lists of call times or plain counts) and the raw structure is kept in the
-receipt for RT-04 to confirm on the L40S.
+receipt to confirm on the L40S.
 """
 import argparse
 import importlib.util
