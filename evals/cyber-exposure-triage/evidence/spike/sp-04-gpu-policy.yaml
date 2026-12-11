@@ -1,0 +1,45 @@
+filesystem_policy:
+  include_workdir: false
+  read_only:
+  - /bin
+  - /usr
+  - /lib
+  - /lib64
+  - /etc
+  - /proc
+  - /var/log
+  - /dev/urandom
+  - /sandbox
+  read_write:
+  - /tmp
+  - /dev/null
+  - /home/sandbox
+  - /sandbox/scripts
+  - /sandbox/outputs
+  - /sandbox/receipts
+  - /sandbox/answers
+  - /dev/nvidiactl
+  - /dev/nvidia0
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  chat_nemotron:
+    binaries:
+    - path: /usr/local/bin/nemo-relay
+    endpoints:
+    - enforcement: enforce
+      host: integrate.api.nvidia.com
+      port: 443
+      protocol: rest
+      rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+      - allow:
+          method: GET
+          path: /v1/models
+    name: chat_nemotron
+process:
+  run_as_group: '1000'
+  run_as_user: '1000'
+version: 1

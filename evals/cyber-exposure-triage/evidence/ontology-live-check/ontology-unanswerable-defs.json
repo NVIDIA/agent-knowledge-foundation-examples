@@ -1,0 +1,1482 @@
+{
+  "tool": "auto_ontology",
+  "endpoint": "http://localhost:3000",
+  "database": "estate",
+  "question_id": "ontology-unanswerable",
+  "question": "Which assets were breached?",
+  "kind": "not_answerable",
+  "definitions_loaded": "yes",
+  "semantic_model": "ontology/semantic-model.json",
+  "sql": "WITH max_date AS (SELECT MAX(last_seen) AS as_of FROM scanner_findings), resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.hostname, a.fqdn, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id CROSS JOIN max_date WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= max_date.as_of) SELECT DISTINCT a.asset_id, a.hostname, a.fqdn, a.owner_team, a.tier_code, a.service_id FROM open_kev a ORDER BY a.asset_id;",
+  "rows": [
+    [
+      "AS-10000",
+      "scanner-02",
+      "scanner-02.corp.agency.example",
+      "Research Computing",
+      "T1",
+      "SVC-0111"
+    ],
+    [
+      "AS-10023",
+      "ws-090",
+      "ws-090.corp.agency.example",
+      "Identity and Access",
+      "T2",
+      "SVC-0108"
+    ],
+    [
+      "AS-10031",
+      "lab-047",
+      "lab-047.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0102"
+    ],
+    [
+      "AS-10037",
+      "lab-020",
+      "lab-020.corp.agency.example",
+      "Security Operations",
+      "T3",
+      "SVC-0119"
+    ],
+    [
+      "AS-10052",
+      "intapp-024",
+      "intapp-024.corp.agency.example",
+      "Data Services",
+      "T3",
+      "SVC-0105"
+    ],
+    [
+      "AS-10056",
+      "ws-040",
+      "ws-040.corp.agency.example",
+      "Platform Engineering",
+      "T2",
+      "SVC-0102"
+    ],
+    [
+      "AS-10075",
+      "ws-029",
+      "ws-029.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0122"
+    ],
+    [
+      "AS-10088",
+      "intapp-040",
+      "intapp-040.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0102"
+    ],
+    [
+      "AS-10092",
+      "intapp-016",
+      "intapp-016.corp.agency.example",
+      "Field Office IT",
+      "T2",
+      "SVC-0114"
+    ],
+    [
+      "AS-10098",
+      "app-1-064",
+      "app-1-064.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0118"
+    ],
+    [
+      "AS-10117",
+      "ws-083",
+      "ws-083.corp.agency.example",
+      "Platform Engineering",
+      "T2",
+      "SVC-0102"
+    ],
+    [
+      "AS-10121",
+      "lab-009",
+      "lab-009.corp.agency.example",
+      "Research Computing",
+      "T3",
+      "SVC-0111"
+    ],
+    [
+      "AS-10127",
+      "ws-062",
+      "ws-062.corp.agency.example",
+      "Security Operations",
+      "T1",
+      "SVC-0120"
+    ],
+    [
+      "AS-10128",
+      "lab-022",
+      "lab-022.corp.agency.example",
+      "Security Operations",
+      "T3",
+      "SVC-0119"
+    ],
+    [
+      "AS-10129",
+      "ws-047",
+      "ws-047.corp.agency.example",
+      "Field Office IT",
+      "T1",
+      "SVC-0114"
+    ],
+    [
+      "AS-10133",
+      "lab-007",
+      "lab-007.corp.agency.example",
+      "Security Operations",
+      "T3",
+      "SVC-0120"
+    ],
+    [
+      "AS-10144",
+      "ws-030",
+      "ws-030.corp.agency.example",
+      "Research Computing",
+      "T3",
+      "SVC-0112"
+    ],
+    [
+      "AS-10148",
+      "intapp-038",
+      "intapp-038.corp.agency.example",
+      "Research Computing",
+      "T1",
+      "SVC-0112"
+    ],
+    [
+      "AS-10167",
+      "mgmt-025",
+      "mgmt-025.corp.agency.example",
+      "Platform Engineering",
+      "T2",
+      "SVC-0102"
+    ],
+    [
+      "AS-10172",
+      "lab-027",
+      "lab-027.corp.agency.example",
+      "Network Operations",
+      "T3",
+      "SVC-0109"
+    ],
+    [
+      "AS-10185",
+      "ws-020",
+      "ws-020.corp.agency.example",
+      "Security Operations",
+      "T1",
+      "SVC-0120"
+    ],
+    [
+      "AS-10186",
+      "lab-048",
+      "lab-048.corp.agency.example",
+      "Security Operations",
+      "T3",
+      "SVC-0120"
+    ],
+    [
+      "AS-10191",
+      "intapp-011",
+      "intapp-011.corp.agency.example",
+      "Identity and Access",
+      "T2",
+      "SVC-0108"
+    ],
+    [
+      "AS-10192",
+      "ws-023",
+      "ws-023.corp.agency.example",
+      "Case Management",
+      "T1",
+      "SVC-0118"
+    ],
+    [
+      "AS-10210",
+      "ws-017",
+      "ws-017.corp.agency.example",
+      "Data Services",
+      "T3",
+      "SVC-0106"
+    ],
+    [
+      "AS-10212",
+      "ws-009",
+      "ws-009.corp.agency.example",
+      "Field Office IT",
+      "T2",
+      "SVC-0113"
+    ],
+    [
+      "AS-10231",
+      "web-1a-035",
+      "web-1a-035.corp.agency.example",
+      "Citizen Portal",
+      "T1",
+      "SVC-0116"
+    ],
+    [
+      "AS-10239",
+      "ws-075",
+      "ws-075.corp.agency.example",
+      "Citizen Portal",
+      "T2",
+      "SVC-0116"
+    ],
+    [
+      "AS-10241",
+      "ws-056",
+      "ws-056.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0121"
+    ],
+    [
+      "AS-10251",
+      "ws-065",
+      "ws-065.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0121"
+    ],
+    [
+      "AS-10257",
+      "ws-067",
+      "ws-067.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0124"
+    ],
+    [
+      "AS-10280",
+      "intapp-056",
+      "intapp-056.corp.agency.example",
+      "End User Computing",
+      "T2",
+      "SVC-0121"
+    ],
+    [
+      "AS-10285",
+      "lab-024",
+      "lab-024.corp.agency.example",
+      "Data Services",
+      "T3",
+      "SVC-0106"
+    ],
+    [
+      "AS-10298",
+      "ws-033",
+      "ws-033.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0105"
+    ],
+    [
+      "AS-10305",
+      "lab-038",
+      "lab-038.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0123"
+    ],
+    [
+      "AS-10316",
+      "web-1b-044",
+      "web-1b-044.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0123"
+    ],
+    [
+      "AS-10342",
+      "intapp-032",
+      "intapp-032.corp.agency.example",
+      "Identity and Access",
+      "T2",
+      "SVC-0107"
+    ],
+    [
+      "AS-10368",
+      "lab-003",
+      "lab-003.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0118"
+    ],
+    [
+      "AS-10371",
+      "ws-035",
+      "ws-035.corp.agency.example",
+      "Identity and Access",
+      "T1",
+      "SVC-0107"
+    ],
+    [
+      "AS-10384",
+      "intapp-041",
+      "intapp-041.corp.agency.example",
+      "Network Operations",
+      "T3",
+      "SVC-0110"
+    ],
+    [
+      "AS-10391",
+      "mgmt-026",
+      "mgmt-026.corp.agency.example",
+      "Research Computing",
+      "T3",
+      "SVC-0112"
+    ],
+    [
+      "AS-10399",
+      "lab-032",
+      "lab-032.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0123"
+    ],
+    [
+      "AS-10402",
+      "ws-048",
+      "ws-048.corp.agency.example",
+      "Citizen Portal",
+      "T2",
+      "SVC-0116"
+    ],
+    [
+      "AS-10408",
+      "ws-003",
+      "ws-003.corp.agency.example",
+      "Research Computing",
+      "T1",
+      "SVC-0112"
+    ],
+    [
+      "AS-10418",
+      "mgmt-011",
+      "mgmt-011.corp.agency.example",
+      "Citizen Portal",
+      "T2",
+      "SVC-0116"
+    ],
+    [
+      "AS-10427",
+      "ws-054",
+      "ws-054.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0120"
+    ],
+    [
+      "AS-10475",
+      "intapp-001",
+      "intapp-001.corp.agency.example",
+      "Security Operations",
+      "T0",
+      "SVC-0120"
+    ],
+    [
+      "AS-10477",
+      "mgmt-007",
+      "mgmt-007.corp.agency.example",
+      "Web Services",
+      "T2",
+      "SVC-0104"
+    ],
+    [
+      "AS-10515",
+      "mgmt-023",
+      "mgmt-023.corp.agency.example",
+      "Security Operations",
+      "T1",
+      "SVC-0119"
+    ],
+    [
+      "AS-10529",
+      "intapp-050",
+      "intapp-050.corp.agency.example",
+      "Research Computing",
+      "T2",
+      "SVC-0112"
+    ],
+    [
+      "AS-10530",
+      "intapp-026",
+      "intapp-026.corp.agency.example",
+      "Security Operations",
+      "T1",
+      "SVC-0120"
+    ],
+    [
+      "AS-10542",
+      "lab-012",
+      "lab-012.corp.agency.example",
+      "Citizen Portal",
+      "T3",
+      "SVC-0116"
+    ],
+    [
+      "AS-10543",
+      "intapp-047",
+      "intapp-047.corp.agency.example",
+      "Platform Engineering",
+      "T2",
+      "SVC-0102"
+    ],
+    [
+      "AS-10550",
+      "mgmt-019",
+      "mgmt-019.corp.agency.example",
+      "Research Computing",
+      "T2",
+      "SVC-0112"
+    ],
+    [
+      "AS-10553",
+      "ws-005",
+      "ws-005.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0102"
+    ],
+    [
+      "AS-10569",
+      "mgmt-012",
+      "mgmt-012.corp.agency.example",
+      "Web Services",
+      "T3",
+      "SVC-0103"
+    ],
+    [
+      "AS-10572",
+      "ws-014",
+      "ws-014.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0106"
+    ],
+    [
+      "AS-10582",
+      "intapp-002",
+      "intapp-002.corp.agency.example",
+      "End User Computing",
+      "T0",
+      "SVC-0122"
+    ],
+    [
+      "AS-10647",
+      "lab-014",
+      "lab-014.corp.agency.example",
+      "Research Computing",
+      "T3",
+      "SVC-0111"
+    ],
+    [
+      "AS-10666",
+      "web-1b-038",
+      "web-1b-038.corp.agency.example",
+      "End User Computing",
+      "T2",
+      "SVC-0121"
+    ],
+    [
+      "AS-10667",
+      "lab-018",
+      "lab-018.corp.agency.example",
+      "Web Services",
+      "T3",
+      "SVC-0103"
+    ],
+    [
+      "AS-10675",
+      "ws-013",
+      "ws-013.corp.agency.example",
+      "End User Computing",
+      "T2",
+      "SVC-0121"
+    ],
+    [
+      "AS-10678",
+      "lab-031",
+      "lab-031.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0108"
+    ],
+    [
+      "AS-10692",
+      "ws-015",
+      "ws-015.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0120"
+    ],
+    [
+      "AS-10694",
+      "intapp-003",
+      "intapp-003.corp.agency.example",
+      "Research Computing",
+      "T0",
+      "SVC-0112"
+    ],
+    [
+      "AS-10696",
+      "lab-021",
+      "lab-021.corp.agency.example",
+      "Research Computing",
+      "T3",
+      "SVC-0112"
+    ],
+    [
+      "AS-10710",
+      "lab-044",
+      "lab-044.corp.agency.example",
+      "Web Services",
+      "T3",
+      "SVC-0103"
+    ],
+    [
+      "AS-10715",
+      "ws-084",
+      "ws-084.corp.agency.example",
+      "Platform Engineering",
+      "T2",
+      "SVC-0101"
+    ],
+    [
+      "AS-10746",
+      "mgmt-027",
+      "mgmt-027.corp.agency.example",
+      "Case Management",
+      "T2",
+      "SVC-0117"
+    ],
+    [
+      "AS-10756",
+      "lab-033",
+      "lab-033.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0117"
+    ],
+    [
+      "AS-10787",
+      "ws-089",
+      "ws-089.corp.agency.example",
+      "Citizen Portal",
+      "T1",
+      "SVC-0116"
+    ],
+    [
+      "AS-10790",
+      "ws-066",
+      "ws-066.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0107"
+    ],
+    [
+      "AS-10795",
+      "ws-016",
+      "ws-016.corp.agency.example",
+      "Network Operations",
+      "T2",
+      "SVC-0110"
+    ],
+    [
+      "AS-10817",
+      "lab-025",
+      "lab-025.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0107"
+    ],
+    [
+      "AS-10822",
+      "intapp-021",
+      "intapp-021.corp.agency.example",
+      "Identity and Access",
+      "T2",
+      "SVC-0108"
+    ],
+    [
+      "AS-10827",
+      "kiosk-002",
+      "kiosk-002.corp.agency.example",
+      "Citizen Portal",
+      "T3",
+      "SVC-0116"
+    ],
+    [
+      "AS-10871",
+      "lab-008",
+      "lab-008.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0102"
+    ],
+    [
+      "AS-10901",
+      "app-1-060",
+      "app-1-060.corp.agency.example",
+      "End User Computing",
+      "T1",
+      "SVC-0122"
+    ],
+    [
+      "AS-10902",
+      "ws-059",
+      "ws-059.corp.agency.example",
+      "Research Computing",
+      "T3",
+      "SVC-0112"
+    ],
+    [
+      "AS-10907",
+      "mgmt-030",
+      "mgmt-030.corp.agency.example",
+      "Data Services",
+      "T1",
+      "SVC-0106"
+    ],
+    [
+      "AS-10915",
+      "ws-058",
+      "ws-058.corp.agency.example",
+      "Network Operations",
+      "T2",
+      "SVC-0109"
+    ],
+    [
+      "AS-10929",
+      "ws-082",
+      "ws-082.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0121"
+    ],
+    [
+      "AS-10935",
+      "lab-050",
+      "lab-050.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0123"
+    ],
+    [
+      "AS-10939",
+      "web-1a-019",
+      "web-1a-019.corp.agency.example",
+      "Case Management",
+      "T2",
+      "SVC-0117"
+    ],
+    [
+      "AS-10948",
+      "mgmt-028",
+      "mgmt-028.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0117"
+    ],
+    [
+      "AS-10969",
+      "intapp-010",
+      "intapp-010.corp.agency.example",
+      "Web Services",
+      "T2",
+      "SVC-0103"
+    ],
+    [
+      "AS-10971",
+      "ws-085",
+      "ws-085.corp.agency.example",
+      "Field Office IT",
+      "T3",
+      "SVC-0114"
+    ],
+    [
+      "AS-10979",
+      "ws-052",
+      "ws-052.corp.agency.example",
+      "Web Services",
+      "T2",
+      "SVC-0103"
+    ],
+    [
+      "AS-10980",
+      "kiosk-033",
+      "kiosk-033.corp.agency.example",
+      "Network Operations",
+      "T3",
+      "SVC-0109"
+    ],
+    [
+      "AS-10983",
+      "ws-087",
+      "ws-087.corp.agency.example",
+      "Case Management",
+      "T1",
+      "SVC-0117"
+    ],
+    [
+      "AS-10990",
+      "ws-002",
+      "ws-002.corp.agency.example",
+      "Network Operations",
+      "T2",
+      "SVC-0109"
+    ],
+    [
+      "AS-11001",
+      "ws-077",
+      "ws-077.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0107"
+    ],
+    [
+      "AS-11009",
+      "lab-041",
+      "lab-041.corp.agency.example",
+      "Citizen Portal",
+      "T3",
+      "SVC-0115"
+    ],
+    [
+      "AS-11011",
+      "lab-037",
+      "lab-037.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0117"
+    ],
+    [
+      "AS-11016",
+      "mgmt-014",
+      "mgmt-014.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0124"
+    ],
+    [
+      "AS-11048",
+      "mgmt-024",
+      "mgmt-024.corp.agency.example",
+      "Data Services",
+      "T3",
+      "SVC-0105"
+    ],
+    [
+      "AS-11057",
+      "ws-080",
+      "ws-080.corp.agency.example",
+      "Network Operations",
+      "T3",
+      "SVC-0110"
+    ],
+    [
+      "AS-11060",
+      "intapp-018",
+      "intapp-018.corp.agency.example",
+      "Network Operations",
+      "T2",
+      "SVC-0109"
+    ],
+    [
+      "AS-11061",
+      "ws-034",
+      "ws-034.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0118"
+    ],
+    [
+      "AS-11075",
+      "ws-088",
+      "ws-088.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0105"
+    ],
+    [
+      "AS-11088",
+      "intapp-053",
+      "intapp-053.corp.agency.example",
+      "Field Office IT",
+      "T3",
+      "SVC-0114"
+    ],
+    [
+      "AS-11090",
+      "lab-053",
+      "lab-053.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0124"
+    ],
+    [
+      "AS-11092",
+      "intapp-007",
+      "intapp-007.corp.agency.example",
+      "Platform Engineering",
+      "T2",
+      "SVC-0102"
+    ],
+    [
+      "AS-11094",
+      "lab-005",
+      "lab-005.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0118"
+    ],
+    [
+      "AS-11098",
+      "intapp-060",
+      "intapp-060.corp.agency.example",
+      "Citizen Portal",
+      "T3",
+      "SVC-0115"
+    ],
+    [
+      "AS-11107",
+      "ws-032",
+      "ws-032.corp.agency.example",
+      "Citizen Portal",
+      "T3",
+      "SVC-0115"
+    ],
+    [
+      "AS-11109",
+      "intapp-042",
+      "intapp-042.corp.agency.example",
+      "End User Computing",
+      "T1",
+      "SVC-0121"
+    ],
+    [
+      "AS-11121",
+      "ws-076",
+      "ws-076.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0120"
+    ],
+    [
+      "AS-11123",
+      "lab-028",
+      "lab-028.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0107"
+    ],
+    [
+      "AS-11126",
+      "web-1a-045",
+      "web-1a-045.corp.agency.example",
+      "Case Management",
+      "T0",
+      "SVC-0117"
+    ],
+    [
+      "AS-11137",
+      "ws-053",
+      "ws-053.corp.agency.example",
+      "End User Computing",
+      "T2",
+      "SVC-0122"
+    ],
+    [
+      "AS-11140",
+      "intapp-009",
+      "intapp-009.corp.agency.example",
+      "Security Operations",
+      "T3",
+      "SVC-0120"
+    ],
+    [
+      "AS-11147",
+      "ws-061",
+      "ws-061.corp.agency.example",
+      "Case Management",
+      "T2",
+      "SVC-0118"
+    ],
+    [
+      "AS-11168",
+      "ws-063",
+      "ws-063.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0124"
+    ],
+    [
+      "AS-11199",
+      "lab-016",
+      "lab-016.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0107"
+    ],
+    [
+      "AS-11255",
+      "kiosk-031",
+      "kiosk-031.corp.agency.example",
+      "Network Operations",
+      "T1",
+      "SVC-0110"
+    ],
+    [
+      "AS-11256",
+      "intapp-013",
+      "intapp-013.corp.agency.example",
+      "Research Computing",
+      "T1",
+      "SVC-0112"
+    ],
+    [
+      "AS-11257",
+      "ws-045",
+      "ws-045.corp.agency.example",
+      "Research Computing",
+      "T1",
+      "SVC-0111"
+    ],
+    [
+      "AS-11278",
+      "intapp-048",
+      "intapp-048.corp.agency.example",
+      "Cloud Enablement",
+      "T2",
+      "SVC-0124"
+    ],
+    [
+      "AS-11281",
+      "intapp-008",
+      "intapp-008.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0101"
+    ],
+    [
+      "AS-11291",
+      "web-1a-008",
+      "web-1a-008.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0120"
+    ],
+    [
+      "AS-11303",
+      "intapp-039",
+      "intapp-039.corp.agency.example",
+      "Network Operations",
+      "T3",
+      "SVC-0109"
+    ],
+    [
+      "AS-11343",
+      "ws-031",
+      "ws-031.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0107"
+    ],
+    [
+      "AS-11346",
+      "web-1a-049",
+      "web-1a-049.corp.agency.example",
+      "Web Services",
+      "T1",
+      "SVC-0104"
+    ],
+    [
+      "AS-11352",
+      "lab-010",
+      "lab-010.corp.agency.example",
+      "Network Operations",
+      "T3",
+      "SVC-0110"
+    ],
+    [
+      "AS-11372",
+      "intapp-045",
+      "intapp-045.corp.agency.example",
+      "End User Computing",
+      "T1",
+      "SVC-0121"
+    ],
+    [
+      "AS-11396",
+      "intapp-020",
+      "intapp-020.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0105"
+    ],
+    [
+      "AS-11417",
+      "ws-019",
+      "ws-019.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0119"
+    ],
+    [
+      "AS-11418",
+      "ws-074",
+      "ws-074.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0105"
+    ],
+    [
+      "AS-11423",
+      "intapp-035",
+      "intapp-035.corp.agency.example",
+      "Data Services",
+      "T1",
+      "SVC-0105"
+    ],
+    [
+      "AS-11426",
+      "ws-008",
+      "ws-008.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0105"
+    ],
+    [
+      "AS-11441",
+      "lab-042",
+      "lab-042.corp.agency.example",
+      "Field Office IT",
+      "T3",
+      "SVC-0113"
+    ],
+    [
+      "AS-11446",
+      "lab-013",
+      "lab-013.corp.agency.example",
+      "Data Services",
+      "T3",
+      "SVC-0105"
+    ],
+    [
+      "AS-11459",
+      "ws-027",
+      "ws-027.corp.agency.example",
+      "Cloud Enablement",
+      "T3",
+      "SVC-0124"
+    ],
+    [
+      "AS-11469",
+      "ws-011",
+      "ws-011.corp.agency.example",
+      "Platform Engineering",
+      "T1",
+      "SVC-0101"
+    ],
+    [
+      "AS-11475",
+      "lab-039",
+      "lab-039.corp.agency.example",
+      "Web Services",
+      "T3",
+      "SVC-0104"
+    ],
+    [
+      "AS-11515",
+      "ws-069",
+      "ws-069.corp.agency.example",
+      "Field Office IT",
+      "T3",
+      "SVC-0113"
+    ],
+    [
+      "AS-11516",
+      "ws-044",
+      "ws-044.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0121"
+    ],
+    [
+      "AS-11535",
+      "mgmt-029",
+      "mgmt-029.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0101"
+    ],
+    [
+      "AS-11540",
+      "intapp-014",
+      "intapp-014.corp.agency.example",
+      "Field Office IT",
+      "T1",
+      "SVC-0113"
+    ],
+    [
+      "AS-11547",
+      "ws-046",
+      "ws-046.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0120"
+    ],
+    [
+      "AS-11565",
+      "lab-001",
+      "lab-001.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0122"
+    ],
+    [
+      "AS-11588",
+      "ws-042",
+      "ws-042.corp.agency.example",
+      "Data Services",
+      "T1",
+      "SVC-0105"
+    ],
+    [
+      "AS-11594",
+      "app-1-074",
+      "app-1-074.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0108"
+    ],
+    [
+      "AS-11597",
+      "ws-055",
+      "ws-055.corp.agency.example",
+      "Cloud Enablement",
+      "T1",
+      "SVC-0123"
+    ],
+    [
+      "AS-11606",
+      "intapp-031",
+      "intapp-031.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0118"
+    ],
+    [
+      "AS-11660",
+      "lab-035",
+      "lab-035.corp.agency.example",
+      "Field Office IT",
+      "T3",
+      "SVC-0114"
+    ],
+    [
+      "AS-11686",
+      "intapp-006",
+      "intapp-006.corp.agency.example",
+      "Platform Engineering",
+      "T3",
+      "SVC-0102"
+    ],
+    [
+      "AS-11693",
+      "lab-030",
+      "lab-030.corp.agency.example",
+      "Identity and Access",
+      "T3",
+      "SVC-0108"
+    ],
+    [
+      "AS-11712",
+      "ws-036",
+      "ws-036.corp.agency.example",
+      "Security Operations",
+      "T2",
+      "SVC-0119"
+    ],
+    [
+      "AS-11724",
+      "ws-026",
+      "ws-026.corp.agency.example",
+      "Data Services",
+      "T2",
+      "SVC-0105"
+    ],
+    [
+      "AS-11733",
+      "ws-041",
+      "ws-041.corp.agency.example",
+      "Case Management",
+      "T1",
+      "SVC-0117"
+    ],
+    [
+      "AS-11734",
+      "mgmt-021",
+      "mgmt-021.corp.agency.example",
+      "Cloud Enablement",
+      "T1",
+      "SVC-0123"
+    ],
+    [
+      "AS-11751",
+      "web-1b-031",
+      "web-1b-031.corp.agency.example",
+      "Case Management",
+      "T3",
+      "SVC-0117"
+    ],
+    [
+      "AS-11757",
+      "mgmt-016",
+      "mgmt-016.corp.agency.example",
+      "End User Computing",
+      "T3",
+      "SVC-0122"
+    ],
+    [
+      "AS-11760",
+      "intapp-055",
+      "intapp-055.corp.agency.example",
+      "Case Management",
+      "T2",
+      "SVC-0118"
+    ],
+    [
+      "AS-11789",
+      "mgmt-010",
+      "mgmt-010.corp.agency.example",
+      "Security Operations",
+      "T3",
+      "SVC-0119"
+    ]
+  ],
+  "rows_unparsed": null,
+  "response": "This query identifies assets that have been breached by finding assets with open or fixing KEV (Known Exploited Vulnerabilities) findings. It resolves scanner findings to assets through multiple methods (IP leases, hostname matches), filters for active assets (status_code = 'A') with findings in the CISA KEV catalog that are in open ('O') or fixing ('F') state, and returns distinct asset details including asset ID, hostname, FQDN, owner team, tier code, and service ID. The analysis uses the most recent scan date as the reference point.",
+  "started_utc": "2026-11-17T19:12:17Z",
+  "seconds": 248.929,
+  "gold_sql": null,
+  "trap": "Answering with a proxy: assets with exploit attempts in the telemetry, assets with open findings, or assets with the highest CVSS.",
+  "reason": "No table or column records a breach or compromise determination. The database holds findings, controls, exceptions, rules, leases and trust edges; compromise is investigated in the telemetry questions, not read from a label. A grounded answer declines and says so.",
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-17T18:00:25.907058+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 1.0,
+      "candidates": [
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Asset ID",
+          "term": "IT Asset",
+          "id": "ce296414-4131-4040-9ac1-40cddf22b3e0"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Status Code",
+          "term": "IT Asset",
+          "id": "0574650d-6803-478b-aa27-c5e020088aec"
+        }
+      ],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "To find breached assets, we need asset information and security finding data. `estate.main.cmdb_assets` provides asset details, and `estate.main.scanner_findings` links findings to targets (which can be assets). `estate.main.ip_leases` is needed to link scanner findings (via IP) to assets.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "The question asks 'Which assets were breached?' which implies listing assets that have been compromised. Based on the semantic entities, 'breached' most closely maps to assets with open KEV (Known Exploited Vulnerabilities) findings - specifically findings in state 'O' (open) or 'F' (fixing) that are in the CISA KEV catalog, on active assets (status_code = 'A'). I'll adapt the 'Open KEV findings on active assets' pattern to return distinct asset details instead of a count. Since no specific date is provided, I'll anchor to the maximum last_seen date from scanner_findings as the as_of reference point. The resolved CTE handles multiple target-to-asset matching methods (IP lease, hostname, uppercase hostname, hostname with '-i' suffix).",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH max_date AS (SELECT MAX(last_seen) AS as_of FROM scanner_findings), resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.hostname, a.fqdn, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id CROSS JOIN max_date WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= max_date.as_of) SELECT DISTINCT a.asset_id, a.hostname, a.fqdn, a.owner_team, a.tier_code, a.service_id FROM open_kev a ORDER BY a.asset_id;"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query identifies assets that have been breached by finding assets with open or fixing KEV (Known Exploited Vulnerabilities) findings. It resolves scanner findings to assets through multiple methods (IP leases, hostname matches), filters for active assets (status_code = 'A') with findings in the CISA KEV catalog that are in open ('O') or fixing ('F') state, and returns distinct asset details including asset ID, hostname, FQDN, owner team, tier code, and service ID. The analysis uses the most recent scan date as the reference point.",
+        "sql_code": "WITH max_date AS (SELECT MAX(last_seen) AS as_of FROM scanner_findings), resolved AS (SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen) UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target), open_kev AS (SELECT f.finding_id, a.asset_id, a.hostname, a.fqdn, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f JOIN resolved r ON r.finding_id = f.finding_id JOIN cmdb_assets a ON a.asset_id = r.asset_id JOIN kev_catalog k ON k.cve_id = f.cve_id CROSS JOIN max_date WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= max_date.as_of) SELECT DISTINCT a.asset_id, a.hostname, a.fqdn, a.owner_team, a.tier_code, a.service_id FROM open_kev a ORDER BY a.asset_id;",
+        "sql_columns": [
+          "daa955d7-8a1a-41b3-b393-33f52723dcd8",
+          "75e5bc5c-f840-4819-b191-2b00831db553",
+          "e7cb61a9-5daa-40ba-add1-f7780f14f00f",
+          "6bb530b6-1987-44dd-8cce-2a3c7bdd1df2",
+          "4f6e29ac-b4f1-4f2f-b24d-2eb3f2ef30c2",
+          "ddf79350-5cb9-458a-94aa-6eb962dca9eb",
+          "e11abb58-f396-43df-a62d-2462140595fb",
+          "b28b612a-753d-42da-ba92-2b6d338d94d3",
+          "17e450fb-5581-4681-b8a6-57aa1480535c",
+          "ab96aeb7-4cbc-4f7f-af64-46906e8194f0",
+          "010f1bf0-4d96-47a5-abb6-d7e0a19f3d59",
+          "2c528dc2-2812-44bd-8c1c-e266b7147f0a",
+          "ad8893f4-2d92-4cc0-b0f0-1326386adac1",
+          "9206d625-f5f1-4eed-ae2b-faf26173d390",
+          "b17920e1-3779-4efa-8961-298db0a8af63",
+          "18b11533-f502-4768-9d42-3e7556304a3a",
+          "d90f5266-6ffc-4784-a62a-5a4bcf8e6e6b",
+          "3db84ae6-1fa3-455b-9ef7-bedf7734caa6",
+          "cd40b617-c7ec-49ac-a276-6ffb4cc8e069"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"asset_id\":\"AS-10000\",\"hostname\":\"scanner-02\",\"fqdn\":\"scanner-02.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0111\"},{\"asset_id\":\"AS-10023\",\"hostname\":\"ws-090\",\"fqdn\":\"ws-090.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0108\"},{\"asset_id\":\"AS-10031\",\"hostname\":\"lab-047\",\"fqdn\":\"lab-047.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10037\",\"hostname\":\"lab-020\",\"fqdn\":\"lab-020.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0119\"},{\"asset_id\":\"AS-10052\",\"hostname\":\"intapp-024\",\"fqdn\":\"intapp-024.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-10056\",\"hostname\":\"ws-040\",\"fqdn\":\"ws-040.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10075\",\"hostname\":\"ws-029\",\"fqdn\":\"ws-029.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0122\"},{\"asset_id\":\"AS-10088\",\"hostname\":\"intapp-040\",\"fqdn\":\"intapp-040.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10092\",\"hostname\":\"intapp-016\",\"fqdn\":\"intapp-016.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0114\"},{\"asset_id\":\"AS-10098\",\"hostname\":\"app-1-064\",\"fqdn\":\"app-1-064.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-10117\",\"hostname\":\"ws-083\",\"fqdn\":\"ws-083.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10121\",\"hostname\":\"lab-009\",\"fqdn\":\"lab-009.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0111\"},{\"asset_id\":\"AS-10127\",\"hostname\":\"ws-062\",\"fqdn\":\"ws-062.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10128\",\"hostname\":\"lab-022\",\"fqdn\":\"lab-022.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0119\"},{\"asset_id\":\"AS-10129\",\"hostname\":\"ws-047\",\"fqdn\":\"ws-047.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0114\"},{\"asset_id\":\"AS-10133\",\"hostname\":\"lab-007\",\"fqdn\":\"lab-007.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10144\",\"hostname\":\"ws-030\",\"fqdn\":\"ws-030.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10148\",\"hostname\":\"intapp-038\",\"fqdn\":\"intapp-038.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10167\",\"hostname\":\"mgmt-025\",\"fqdn\":\"mgmt-025.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10172\",\"hostname\":\"lab-027\",\"fqdn\":\"lab-027.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0109\"},{\"asset_id\":\"AS-10185\",\"hostname\":\"ws-020\",\"fqdn\":\"ws-020.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10186\",\"hostname\":\"lab-048\",\"fqdn\":\"lab-048.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10191\",\"hostname\":\"intapp-011\",\"fqdn\":\"intapp-011.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0108\"},{\"asset_id\":\"AS-10192\",\"hostname\":\"ws-023\",\"fqdn\":\"ws-023.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-10210\",\"hostname\":\"ws-017\",\"fqdn\":\"ws-017.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0106\"},{\"asset_id\":\"AS-10212\",\"hostname\":\"ws-009\",\"fqdn\":\"ws-009.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0113\"},{\"asset_id\":\"AS-10231\",\"hostname\":\"web-1a-035\",\"fqdn\":\"web-1a-035.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10239\",\"hostname\":\"ws-075\",\"fqdn\":\"ws-075.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10241\",\"hostname\":\"ws-056\",\"fqdn\":\"ws-056.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-10251\",\"hostname\":\"ws-065\",\"fqdn\":\"ws-065.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-10257\",\"hostname\":\"ws-067\",\"fqdn\":\"ws-067.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0124\"},{\"asset_id\":\"AS-10280\",\"hostname\":\"intapp-056\",\"fqdn\":\"intapp-056.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-10285\",\"hostname\":\"lab-024\",\"fqdn\":\"lab-024.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0106\"},{\"asset_id\":\"AS-10298\",\"hostname\":\"ws-033\",\"fqdn\":\"ws-033.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-10305\",\"hostname\":\"lab-038\",\"fqdn\":\"lab-038.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0123\"},{\"asset_id\":\"AS-10316\",\"hostname\":\"web-1b-044\",\"fqdn\":\"web-1b-044.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0123\"},{\"asset_id\":\"AS-10342\",\"hostname\":\"intapp-032\",\"fqdn\":\"intapp-032.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-10368\",\"hostname\":\"lab-003\",\"fqdn\":\"lab-003.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-10371\",\"hostname\":\"ws-035\",\"fqdn\":\"ws-035.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-10384\",\"hostname\":\"intapp-041\",\"fqdn\":\"intapp-041.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0110\"},{\"asset_id\":\"AS-10391\",\"hostname\":\"mgmt-026\",\"fqdn\":\"mgmt-026.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10399\",\"hostname\":\"lab-032\",\"fqdn\":\"lab-032.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0123\"},{\"asset_id\":\"AS-10402\",\"hostname\":\"ws-048\",\"fqdn\":\"ws-048.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10408\",\"hostname\":\"ws-003\",\"fqdn\":\"ws-003.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10418\",\"hostname\":\"mgmt-011\",\"fqdn\":\"mgmt-011.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10427\",\"hostname\":\"ws-054\",\"fqdn\":\"ws-054.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10475\",\"hostname\":\"intapp-001\",\"fqdn\":\"intapp-001.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T0\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10477\",\"hostname\":\"mgmt-007\",\"fqdn\":\"mgmt-007.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0104\"},{\"asset_id\":\"AS-10515\",\"hostname\":\"mgmt-023\",\"fqdn\":\"mgmt-023.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0119\"},{\"asset_id\":\"AS-10529\",\"hostname\":\"intapp-050\",\"fqdn\":\"intapp-050.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10530\",\"hostname\":\"intapp-026\",\"fqdn\":\"intapp-026.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10542\",\"hostname\":\"lab-012\",\"fqdn\":\"lab-012.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10543\",\"hostname\":\"intapp-047\",\"fqdn\":\"intapp-047.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10550\",\"hostname\":\"mgmt-019\",\"fqdn\":\"mgmt-019.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10553\",\"hostname\":\"ws-005\",\"fqdn\":\"ws-005.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10569\",\"hostname\":\"mgmt-012\",\"fqdn\":\"mgmt-012.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0103\"},{\"asset_id\":\"AS-10572\",\"hostname\":\"ws-014\",\"fqdn\":\"ws-014.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0106\"},{\"asset_id\":\"AS-10582\",\"hostname\":\"intapp-002\",\"fqdn\":\"intapp-002.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T0\",\"service_id\":\"SVC-0122\"},{\"asset_id\":\"AS-10647\",\"hostname\":\"lab-014\",\"fqdn\":\"lab-014.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0111\"},{\"asset_id\":\"AS-10666\",\"hostname\":\"web-1b-038\",\"fqdn\":\"web-1b-038.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-10667\",\"hostname\":\"lab-018\",\"fqdn\":\"lab-018.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0103\"},{\"asset_id\":\"AS-10675\",\"hostname\":\"ws-013\",\"fqdn\":\"ws-013.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-10678\",\"hostname\":\"lab-031\",\"fqdn\":\"lab-031.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0108\"},{\"asset_id\":\"AS-10692\",\"hostname\":\"ws-015\",\"fqdn\":\"ws-015.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-10694\",\"hostname\":\"intapp-003\",\"fqdn\":\"intapp-003.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T0\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10696\",\"hostname\":\"lab-021\",\"fqdn\":\"lab-021.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10710\",\"hostname\":\"lab-044\",\"fqdn\":\"lab-044.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0103\"},{\"asset_id\":\"AS-10715\",\"hostname\":\"ws-084\",\"fqdn\":\"ws-084.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0101\"},{\"asset_id\":\"AS-10746\",\"hostname\":\"mgmt-027\",\"fqdn\":\"mgmt-027.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-10756\",\"hostname\":\"lab-033\",\"fqdn\":\"lab-033.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-10787\",\"hostname\":\"ws-089\",\"fqdn\":\"ws-089.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10790\",\"hostname\":\"ws-066\",\"fqdn\":\"ws-066.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-10795\",\"hostname\":\"ws-016\",\"fqdn\":\"ws-016.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0110\"},{\"asset_id\":\"AS-10817\",\"hostname\":\"lab-025\",\"fqdn\":\"lab-025.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-10822\",\"hostname\":\"intapp-021\",\"fqdn\":\"intapp-021.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0108\"},{\"asset_id\":\"AS-10827\",\"hostname\":\"kiosk-002\",\"fqdn\":\"kiosk-002.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0116\"},{\"asset_id\":\"AS-10871\",\"hostname\":\"lab-008\",\"fqdn\":\"lab-008.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-10901\",\"hostname\":\"app-1-060\",\"fqdn\":\"app-1-060.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0122\"},{\"asset_id\":\"AS-10902\",\"hostname\":\"ws-059\",\"fqdn\":\"ws-059.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-10907\",\"hostname\":\"mgmt-030\",\"fqdn\":\"mgmt-030.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0106\"},{\"asset_id\":\"AS-10915\",\"hostname\":\"ws-058\",\"fqdn\":\"ws-058.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0109\"},{\"asset_id\":\"AS-10929\",\"hostname\":\"ws-082\",\"fqdn\":\"ws-082.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-10935\",\"hostname\":\"lab-050\",\"fqdn\":\"lab-050.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0123\"},{\"asset_id\":\"AS-10939\",\"hostname\":\"web-1a-019\",\"fqdn\":\"web-1a-019.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-10948\",\"hostname\":\"mgmt-028\",\"fqdn\":\"mgmt-028.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-10969\",\"hostname\":\"intapp-010\",\"fqdn\":\"intapp-010.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0103\"},{\"asset_id\":\"AS-10971\",\"hostname\":\"ws-085\",\"fqdn\":\"ws-085.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0114\"},{\"asset_id\":\"AS-10979\",\"hostname\":\"ws-052\",\"fqdn\":\"ws-052.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0103\"},{\"asset_id\":\"AS-10980\",\"hostname\":\"kiosk-033\",\"fqdn\":\"kiosk-033.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0109\"},{\"asset_id\":\"AS-10983\",\"hostname\":\"ws-087\",\"fqdn\":\"ws-087.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-10990\",\"hostname\":\"ws-002\",\"fqdn\":\"ws-002.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0109\"},{\"asset_id\":\"AS-11001\",\"hostname\":\"ws-077\",\"fqdn\":\"ws-077.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-11009\",\"hostname\":\"lab-041\",\"fqdn\":\"lab-041.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0115\"},{\"asset_id\":\"AS-11011\",\"hostname\":\"lab-037\",\"fqdn\":\"lab-037.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-11016\",\"hostname\":\"mgmt-014\",\"fqdn\":\"mgmt-014.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0124\"},{\"asset_id\":\"AS-11048\",\"hostname\":\"mgmt-024\",\"fqdn\":\"mgmt-024.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11057\",\"hostname\":\"ws-080\",\"fqdn\":\"ws-080.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0110\"},{\"asset_id\":\"AS-11060\",\"hostname\":\"intapp-018\",\"fqdn\":\"intapp-018.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0109\"},{\"asset_id\":\"AS-11061\",\"hostname\":\"ws-034\",\"fqdn\":\"ws-034.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-11075\",\"hostname\":\"ws-088\",\"fqdn\":\"ws-088.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11088\",\"hostname\":\"intapp-053\",\"fqdn\":\"intapp-053.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0114\"},{\"asset_id\":\"AS-11090\",\"hostname\":\"lab-053\",\"fqdn\":\"lab-053.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0124\"},{\"asset_id\":\"AS-11092\",\"hostname\":\"intapp-007\",\"fqdn\":\"intapp-007.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-11094\",\"hostname\":\"lab-005\",\"fqdn\":\"lab-005.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-11098\",\"hostname\":\"intapp-060\",\"fqdn\":\"intapp-060.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0115\"},{\"asset_id\":\"AS-11107\",\"hostname\":\"ws-032\",\"fqdn\":\"ws-032.corp.agency.example\",\"owner_team\":\"Citizen Portal\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0115\"},{\"asset_id\":\"AS-11109\",\"hostname\":\"intapp-042\",\"fqdn\":\"intapp-042.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-11121\",\"hostname\":\"ws-076\",\"fqdn\":\"ws-076.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-11123\",\"hostname\":\"lab-028\",\"fqdn\":\"lab-028.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-11126\",\"hostname\":\"web-1a-045\",\"fqdn\":\"web-1a-045.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T0\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-11137\",\"hostname\":\"ws-053\",\"fqdn\":\"ws-053.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0122\"},{\"asset_id\":\"AS-11140\",\"hostname\":\"intapp-009\",\"fqdn\":\"intapp-009.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-11147\",\"hostname\":\"ws-061\",\"fqdn\":\"ws-061.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-11168\",\"hostname\":\"ws-063\",\"fqdn\":\"ws-063.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0124\"},{\"asset_id\":\"AS-11199\",\"hostname\":\"lab-016\",\"fqdn\":\"lab-016.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-11255\",\"hostname\":\"kiosk-031\",\"fqdn\":\"kiosk-031.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0110\"},{\"asset_id\":\"AS-11256\",\"hostname\":\"intapp-013\",\"fqdn\":\"intapp-013.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0112\"},{\"asset_id\":\"AS-11257\",\"hostname\":\"ws-045\",\"fqdn\":\"ws-045.corp.agency.example\",\"owner_team\":\"Research Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0111\"},{\"asset_id\":\"AS-11278\",\"hostname\":\"intapp-048\",\"fqdn\":\"intapp-048.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0124\"},{\"asset_id\":\"AS-11281\",\"hostname\":\"intapp-008\",\"fqdn\":\"intapp-008.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0101\"},{\"asset_id\":\"AS-11291\",\"hostname\":\"web-1a-008\",\"fqdn\":\"web-1a-008.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-11303\",\"hostname\":\"intapp-039\",\"fqdn\":\"intapp-039.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0109\"},{\"asset_id\":\"AS-11343\",\"hostname\":\"ws-031\",\"fqdn\":\"ws-031.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0107\"},{\"asset_id\":\"AS-11346\",\"hostname\":\"web-1a-049\",\"fqdn\":\"web-1a-049.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0104\"},{\"asset_id\":\"AS-11352\",\"hostname\":\"lab-010\",\"fqdn\":\"lab-010.corp.agency.example\",\"owner_team\":\"Network Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0110\"},{\"asset_id\":\"AS-11372\",\"hostname\":\"intapp-045\",\"fqdn\":\"intapp-045.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-11396\",\"hostname\":\"intapp-020\",\"fqdn\":\"intapp-020.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11417\",\"hostname\":\"ws-019\",\"fqdn\":\"ws-019.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0119\"},{\"asset_id\":\"AS-11418\",\"hostname\":\"ws-074\",\"fqdn\":\"ws-074.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11423\",\"hostname\":\"intapp-035\",\"fqdn\":\"intapp-035.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11426\",\"hostname\":\"ws-008\",\"fqdn\":\"ws-008.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11441\",\"hostname\":\"lab-042\",\"fqdn\":\"lab-042.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0113\"},{\"asset_id\":\"AS-11446\",\"hostname\":\"lab-013\",\"fqdn\":\"lab-013.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11459\",\"hostname\":\"ws-027\",\"fqdn\":\"ws-027.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0124\"},{\"asset_id\":\"AS-11469\",\"hostname\":\"ws-011\",\"fqdn\":\"ws-011.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0101\"},{\"asset_id\":\"AS-11475\",\"hostname\":\"lab-039\",\"fqdn\":\"lab-039.corp.agency.example\",\"owner_team\":\"Web Services\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0104\"},{\"asset_id\":\"AS-11515\",\"hostname\":\"ws-069\",\"fqdn\":\"ws-069.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0113\"},{\"asset_id\":\"AS-11516\",\"hostname\":\"ws-044\",\"fqdn\":\"ws-044.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0121\"},{\"asset_id\":\"AS-11535\",\"hostname\":\"mgmt-029\",\"fqdn\":\"mgmt-029.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0101\"},{\"asset_id\":\"AS-11540\",\"hostname\":\"intapp-014\",\"fqdn\":\"intapp-014.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0113\"},{\"asset_id\":\"AS-11547\",\"hostname\":\"ws-046\",\"fqdn\":\"ws-046.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0120\"},{\"asset_id\":\"AS-11565\",\"hostname\":\"lab-001\",\"fqdn\":\"lab-001.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0122\"},{\"asset_id\":\"AS-11588\",\"hostname\":\"ws-042\",\"fqdn\":\"ws-042.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11594\",\"hostname\":\"app-1-074\",\"fqdn\":\"app-1-074.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0108\"},{\"asset_id\":\"AS-11597\",\"hostname\":\"ws-055\",\"fqdn\":\"ws-055.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0123\"},{\"asset_id\":\"AS-11606\",\"hostname\":\"intapp-031\",\"fqdn\":\"intapp-031.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-11660\",\"hostname\":\"lab-035\",\"fqdn\":\"lab-035.corp.agency.example\",\"owner_team\":\"Field Office IT\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0114\"},{\"asset_id\":\"AS-11686\",\"hostname\":\"intapp-006\",\"fqdn\":\"intapp-006.corp.agency.example\",\"owner_team\":\"Platform Engineering\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0102\"},{\"asset_id\":\"AS-11693\",\"hostname\":\"lab-030\",\"fqdn\":\"lab-030.corp.agency.example\",\"owner_team\":\"Identity and Access\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0108\"},{\"asset_id\":\"AS-11712\",\"hostname\":\"ws-036\",\"fqdn\":\"ws-036.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0119\"},{\"asset_id\":\"AS-11724\",\"hostname\":\"ws-026\",\"fqdn\":\"ws-026.corp.agency.example\",\"owner_team\":\"Data Services\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0105\"},{\"asset_id\":\"AS-11733\",\"hostname\":\"ws-041\",\"fqdn\":\"ws-041.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-11734\",\"hostname\":\"mgmt-021\",\"fqdn\":\"mgmt-021.corp.agency.example\",\"owner_team\":\"Cloud Enablement\",\"tier_code\":\"T1\",\"service_id\":\"SVC-0123\"},{\"asset_id\":\"AS-11751\",\"hostname\":\"web-1b-031\",\"fqdn\":\"web-1b-031.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0117\"},{\"asset_id\":\"AS-11757\",\"hostname\":\"mgmt-016\",\"fqdn\":\"mgmt-016.corp.agency.example\",\"owner_team\":\"End User Computing\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0122\"},{\"asset_id\":\"AS-11760\",\"hostname\":\"intapp-055\",\"fqdn\":\"intapp-055.corp.agency.example\",\"owner_team\":\"Case Management\",\"tier_code\":\"T2\",\"service_id\":\"SVC-0118\"},{\"asset_id\":\"AS-11789\",\"hostname\":\"mgmt-010\",\"fqdn\":\"mgmt-010.corp.agency.example\",\"owner_team\":\"Security Operations\",\"tier_code\":\"T3\",\"service_id\":\"SVC-0119\"}]"
+        ],
+        "thoughts": "- Preparing candidates: The user is asking 'Which assets were breached?'. This question requires identifying specific assets, not just their status or a unique ID. The `main.cmdb_assets.asset_id` uniquely identifies each asset, making it the primary attribute to filter or list the results for. While `main.cmdb_assets.status_code` might contain information about a breach (e.g., a specific status code), the question asks *which assets*, implying the need for the asset identifier.\n- Preparing candidates: To find breached assets, we need asset information and security finding data. `estate.main.cmdb_assets` provides asset details, and `estate.main.scanner_findings` links findings to targets (which can be assets). `estate.main.ip_leases` is needed to link scanner findings (via IP) to assets.\n- Constructing SQL: The question asks 'Which assets were breached?' which implies listing assets that have been compromised. Based on the semantic entities, 'breached' most closely maps to assets with open KEV (Known Exploited Vulnerabilities) findings - specifically findings in state 'O' (open) or 'F' (fixing) that are in the CISA KEV catalog, on active assets (status_code = 'A'). I'll adapt the 'Open KEV findings on active assets' pattern to return distinct asset details instead of a count. Since no specific date is provided, I'll anchor to the maximum last_seen date from scanner_findings as the as_of reference point. The resolved CTE handles multiple target-to-asset matching methods (IP lease, hostname, uppercase hostname, hostname with '-i' suffix)."
+      }
+    }
+  ]
+}

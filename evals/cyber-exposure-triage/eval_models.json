@@ -1,0 +1,19 @@
+{
+  "note": "Models the eval kit uses that the example's own models.json does not name, because that file is copied into every run and the agent reads it: the model=frontier comparison arm (run_agent.py reads it next to the example's agent_models) and the judge for the rubric tasks. The frontier endpoint is an OpenAI-compatible chat route you provide (the URL is a placeholder, set FRONTIER_CHAT_HOST and FRONTIER_MODEL_API_KEY, see sandbox/README.md).",
+  "agent_models": {
+    "frontier": {
+      "id": "claude-opus-5-5",
+      "url": "https://inference-hub.example.com/v1",
+      "route_model": "azure/anthropic/claude-opus-5-5",
+      "key_env": "FRONTIER_MODEL_API_KEY",
+      "access": "the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (sandbox/pi/models.json) behind the NeMo Relay gateway",
+      "note": "arm model=frontier"
+    }
+  },
+  "judge": {
+    "id": "nvidia/nemotron-3-ultra-550b-a55b",
+    "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "key_env": "NVIDIA_API_KEY",
+    "note": "The judge for rubric tasks is Nemotron 3 Ultra through the same build.nvidia.com key. It is not an arm under test (the arms are the agent models). grade.py records the judge model actually used with --judge-model."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "note": "Fixed input for the harness probe (sandbox/probe/PROBE.md). Synthetic; not part of any estate.",
+  "as_of": "2026-11-16T00:00:00Z",
+  "assets": [
+    {"asset_id": "AS-00001", "hostname": "db-core-001", "tier": "T0", "segment": "SEG-DATA-1"},
+    {"asset_id": "AS-00002", "hostname": "db-core-002", "tier": "T0", "segment": "SEG-DATA-1"},
+    {"asset_id": "AS-00003", "hostname": "app-int-001", "tier": "T1", "segment": "SEG-APP-INT"},
+    {"asset_id": "AS-00004", "hostname": "app-int-002", "tier": "T0", "segment": "SEG-APP-INT"},
+    {"asset_id": "AS-00005", "hostname": "web-dmz-001", "tier": "T2", "segment": "SEG-DMZ-PUB"},
+    {"asset_id": "AS-00006", "hostname": "web-dmz-002", "tier": "T2", "segment": "SEG-DMZ-PUB"},
+    {"asset_id": "AS-00007", "hostname": "ws-fo-001", "tier": "T3", "segment": "SEG-USER-1"},
+    {"asset_id": "AS-00008", "hostname": "db-core-003", "tier": "T0", "segment": "SEG-DATA-2"},
+    {"asset_id": "AS-00009", "hostname": "lab-001", "tier": "T3", "segment": "SEG-LAB-1"},
+    {"asset_id": "AS-00010", "hostname": "app-int-003", "tier": "T1", "segment": "SEG-APP-INT"},
+    {"asset_id": "AS-00011", "hostname": "db-core-004", "tier": "T0", "segment": "SEG-DATA-2"},
+    {"asset_id": "AS-00012", "hostname": "mgmt-001", "tier": "T2", "segment": "SEG-MGMT-1"},
+    {"asset_id": "AS-00013", "hostname": "web-dmz-003", "tier": "T1", "segment": "SEG-DMZ-PUB"},
+    {"asset_id": "AS-00014", "hostname": "db-core-005", "tier": "T0", "segment": "SEG-DATA-1"},
+    {"asset_id": "AS-00015", "hostname": "ws-fo-002", "tier": "T3", "segment": "SEG-USER-1"},
+    {"asset_id": "AS-00016", "hostname": "app-core-001", "tier": "T1", "segment": "SEG-APP-CORP"},
+    {"asset_id": "AS-00017", "hostname": "db-core-006", "tier": "T0", "segment": "SEG-DATA-3"}
+  ]
+}

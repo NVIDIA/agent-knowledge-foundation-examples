@@ -1,0 +1,83 @@
+{
+  "run": "runs/r-7-large-gpu-gpu",
+  "out": "runs/cy-7-large",
+  "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "gpu",
+    "model": "frontier"
+  },
+  "models": {
+    "arm": "frontier",
+    "id": "claude-opus-5-5",
+    "url": "https://inference-hub.example.com/v1",
+    "route_model": "azure/anthropic/claude-opus-5-5",
+    "key_env": "FRONTIER_MODEL_API_KEY",
+    "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+    "note": "arm model=frontier",
+    "embed": "nvidia/nemotron-3.5-embed-1b",
+    "rerank": "nvidia/nemotron-3.5-rerank-8b"
+  },
+  "image": "cyber-triage-sandbox:gpu",
+  "image_digest": "sha256:29b4399d6a3205f2904b7cea0235c10b4bd49b74f32a11b40babe5735c367229",
+  "policy_sha256": "efb2f6c8356dbd4424c65b1f2ea7b046ad01866492527f76ee58964b950d550d",
+  "policy_path": "runs/r-7-large-gpu-gpu-policy.yaml",
+  "versions": {
+    "openshell": "openshell 0.1.9",
+    "nemo_relay": "nemo-relay 0.11.0",
+    "pi": "0.84.0"
+  },
+  "started_utc": "2026-12-01T02:22:31Z",
+  "ended_utc": "2026-12-01T03:23:24Z",
+  "exit_status": 124,
+  "denial_count": 0,
+  "sandbox": "openshell",
+  "instruction": "Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.",
+  "skills": [
+    "analytics-problem-discovery",
+    "cudf-data-preparation",
+    "cugraph-graph-analysis"
+  ],
+  "runtimes_kept": [
+    "Python (always)",
+    "GPU (optional)",
+    "Nemotron retrieval (optional)",
+    "Skills"
+  ],
+  "harness": "pi",
+  "providers": [
+    "inference-hub",
+    "nvidia"
+  ],
+  "excluded": [
+    "examples/cyber-exposure-triage/utilities/__pycache__"
+  ],
+  "commands": [
+    "docker build --build-arg BASE=cyber-triage-sandbox:gpu -t cyber-triage-run:r-7-large-gpu-gpu runs/r-7-large-gpu-gpu-staged",
+    "openshell sandbox create --name r-7-large-gpu-gpu --from cyber-triage-run:r-7-large-gpu-gpu --policy runs/r-7-large-gpu-gpu-policy.yaml --provider inference-hub --provider nvidia --gpu --detach",
+    "openshell sandbox exec -n r-7-large-gpu-gpu -- sh -c 'cd /sandbox && export HOME=/home/sandbox PI_CODING_AGENT_DIR=/home/sandbox/.pi/agent NEMO_RELAY_PI_FAIL=closed NX_CUGRAPH_AUTOCONFIG=True CUPY_CACHE_DIR=/home/sandbox/.cupy NUMBA_CACHE_DIR=/home/sandbox/.numba CUDA_CACHE_PATH=/home/sandbox/.nv/ComputeCache XDG_CACHE_HOME=/home/sandbox/.cache && nemo-relay --config /home/sandbox/relay/config-frontier.toml pi -- --mode json --provider inference-hub --model azure/anthropic/claude-opus-5-5 -p '\"'\"'Read PROMPT.md and RUNTIMES.md in this directory, then complete the task. Work only in this directory.'\"'\"' < /dev/null'",
+    "openshell sandbox exec -n r-7-large-gpu-gpu -- cat /home/sandbox/relay/logs/events.jsonl",
+    "openshell sandbox download r-7-large-gpu-gpu scripts runs/r-7-large-gpu-gpu/scripts/",
+    "openshell sandbox download r-7-large-gpu-gpu outputs runs/r-7-large-gpu-gpu/outputs/",
+    "openshell sandbox download r-7-large-gpu-gpu receipts runs/r-7-large-gpu-gpu/receipts/",
+    "openshell sandbox download r-7-large-gpu-gpu answers runs/r-7-large-gpu-gpu/answers/",
+    "openshell logs r-7-large-gpu-gpu --source sandbox",
+    "openshell rule get r-7-large-gpu-gpu --status pending",
+    "openshell sandbox delete r-7-large-gpu-gpu",
+    "docker image rm cyber-triage-run:r-7-large-gpu-gpu"
+  ],
+  "budget_s": 3600,
+  "timed_out": true,
+  "ontology_host": null,
+  "usage": {
+    "input": 242,
+    "output": 130229,
+    "cost_usd": 0.0,
+    "tool_calls": 120,
+    "agent_end": true
+  },
+  "sandbox_name": "r-7-large-gpu-gpu",
+  "run_image": "cyber-triage-run:r-7-large-gpu-gpu",
+  "run_image_id": "sha256:e0aba7bac6d163bf6b6d28e469c4cf772d4b548de325ce1dc609e1459de2fded",
+  "relay_exit_status": -9
+}

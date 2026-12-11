@@ -1,0 +1,24 @@
+id: auto-ontology
+display_name: Auto Ontology
+description: Auto Ontology deployment used by utilities/ontology_qa.py
+category: knowledge
+inference_capable: false
+credentials:
+- name: api_token
+  description: Auto Ontology API token
+  env_vars:
+  - AUTO_ONTOLOGY_API_TOKEN
+  required: true
+  auth_style: header
+  header_name: x-api-key
+discovery:
+  credentials:
+  - api_token
+endpoints:
+- host: 172.17.0.1
+  port: 3000
+  protocol: rest
+  access: read-write
+  enforcement: enforce
+binaries:
+- /usr/local/bin/python3.12

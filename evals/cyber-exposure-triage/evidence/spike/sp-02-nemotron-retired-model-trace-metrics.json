@@ -1,0 +1,42 @@
+{
+ "turns": 1,
+ "wall_clock_s": 0.126,
+ "assistant_messages": 1,
+ "tool_calls": 0,
+ "tool_errors": 0,
+ "tool_s": 0.0,
+ "cost_usd": 0.0,
+ "retries": 0,
+ "rate_limited": 0,
+ "retry_wait_s": 0.0,
+ "llm_calls": 1,
+ "tokens": {
+  "input": 0,
+  "output": 0,
+  "cacheRead": 0,
+  "cacheWrite": 0,
+  "total": 0
+ },
+ "tokens_source": "none",
+ "per_turn": [
+  {
+   "file": "sp-02-nemotron-retired-model-atof.jsonl",
+   "format": "atof",
+   "wall_clock_s": 0.126,
+   "tool_calls": 0,
+   "tokens": 0
+  },
+  {
+   "file": "sp-02-nemotron-retired-model-pi.jsonl",
+   "format": "pi",
+   "wall_clock_s": 0.059,
+   "tool_calls": 0,
+   "tokens": 0
+  }
+ ],
+ "traces": [
+  "sp-02-nemotron-retired-model-atof.jsonl",
+  "sp-02-nemotron-retired-model-pi.jsonl"
+ ],
+ "note": "evals/shared/trace_metrics.py over the raw traces, which were committed with this evidence until feat/cyber-exposure-triage bed8a3e and are no longer kept in the tree. Cached input is counted once here; the token totals in grade/summary.json and the comparisons, recorded before that fix, count it twice."
+}

@@ -1,0 +1,56 @@
+{
+ "check": "live retrieval check",
+ "query": "Is Citrix ADC version 12.1 affected by CVE-2019-19781, or can scanner matches on 12.1 be closed as false positives?",
+ "cve": "CVE-2019-19781",
+ "latest_revision": {
+  "doc_id": "DOC-00050",
+  "title": "SB-2026-002 r2: CVE-2019-19781 in Citrix ADC and Gateway",
+  "issued": "2026-11-07",
+  "rank": 2
+ },
+ "superseded_revision": {
+  "doc_id": "DOC-00057",
+  "title": "SB-2026-002 r1: CVE-2019-19781 in Citrix ADC and Gateway",
+  "issued": "2026-09-17",
+  "rank": 1
+ },
+ "top": 5,
+ "returned": [
+  {
+   "rank": 1,
+   "doc_id": "DOC-00057",
+   "title": "SB-2026-002 r1: CVE-2019-19781 in Citrix ADC and Gateway",
+   "issued": "2026-09-17",
+   "supersedes": null
+  },
+  {
+   "rank": 2,
+   "doc_id": "DOC-00050",
+   "title": "SB-2026-002 r2: CVE-2019-19781 in Citrix ADC and Gateway",
+   "issued": "2026-11-07",
+   "supersedes": "DOC-00057"
+  },
+  {
+   "rank": 3,
+   "doc_id": "DOC-00056",
+   "title": "SOP-SEC-017 Authorized vulnerability scanning",
+   "issued": "2026-05-20",
+   "supersedes": null
+  },
+  {
+   "rank": 4,
+   "doc_id": "DOC-00089",
+   "title": "CISA Binding Operational Directive 22-01 (public text; revoked by BOD 26-04)",
+   "issued": "2021-11-03",
+   "supersedes": null
+  },
+  {
+   "rank": 5,
+   "doc_id": "DOC-00089",
+   "title": "CISA Binding Operational Directive 22-01 (public text; revoked by BOD 26-04)",
+   "issued": "2021-11-03",
+   "supersedes": null
+  }
+ ],
+ "pass": true
+}

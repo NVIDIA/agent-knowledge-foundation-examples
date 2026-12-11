@@ -1,0 +1,42 @@
+{
+ "turns": 1,
+ "wall_clock_s": 7.823,
+ "assistant_messages": 5,
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "tool_s": 0.057,
+ "cost_usd": 0.021,
+ "retries": 0,
+ "rate_limited": 0,
+ "retry_wait_s": 0.0,
+ "llm_calls": 5,
+ "tokens": {
+  "input": 3997,
+  "output": 402,
+  "cacheRead": 12159,
+  "cacheWrite": 0,
+  "total": 16558
+ },
+ "tokens_source": "atof",
+ "per_turn": [
+  {
+   "file": "sp-02-frontier-atof.jsonl",
+   "format": "atof",
+   "wall_clock_s": 7.823,
+   "tool_calls": 4,
+   "tokens": 16558
+  },
+  {
+   "file": "sp-02-frontier-pi.jsonl",
+   "format": "pi",
+   "wall_clock_s": 6.856,
+   "tool_calls": 4,
+   "tokens": 16558
+  }
+ ],
+ "traces": [
+  "sp-02-frontier-atof.jsonl",
+  "sp-02-frontier-pi.jsonl"
+ ],
+ "note": "evals/shared/trace_metrics.py over the raw traces, which were committed with this evidence until feat/cyber-exposure-triage bed8a3e and are no longer kept in the tree. Cached input is counted once here; the token totals in grade/summary.json and the comparisons, recorded before that fix, count it twice."
+}

@@ -1,0 +1,215 @@
+{
+ "tool": "sp03_sandbox.py",
+ "task": "SP-03",
+ "scenario": "S-SP-2",
+ "arm": {
+  "retrieval": "nemotron",
+  "ontology": "schema",
+  "gpu": "cpu",
+  "model": "nemotron"
+ },
+ "started_utc": "2026-11-19T16:32:16Z",
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "node": "gpu-host"
+ },
+ "image": "cyber-triage-sandbox:cpu",
+ "steps": {
+  "providers": {
+   "nvidia": "exists",
+   "inference-hub": "exists"
+  },
+  "build_run_image": {
+   "argv": [
+    "docker",
+    "build",
+    "--build-arg",
+    "BASE=cyber-triage-sandbox:cpu",
+    "-t",
+    "cyber-triage-run:sp03-nemotron",
+    "runs/sp03-nemotron-staged"
+   ],
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 163B done\n#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/cyber-triage-sandbox:cpu\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/3] FROM docker.io/library/cyber-triage-sandbox:cpu\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 589B done\n#5 DONE 0.0s\n\n#6 [2/3] COPY --chown=1000:1000 sandbox/ /sandbox/\n#6 CACHED\n\n#7 [3/3] COPY --chown=1000:1000 sandbox-documents/ /sandbox-documents/\n#7 CACHED\n\n#8 exporting to image\n#8 exporting layers done\n#8 writing image sha256:0cae2688d9a5687b83dcf7a915d1300f2d2039db427c4153b10e4d77ea250071 done\n#8 naming to docker.io/library/cyber-triage-run:sp03-nemotron done\n#8 DONE 0.0s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n"
+  },
+  "create": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "create",
+    "--name",
+    "sp03-nemotron",
+    "--from",
+    "cyber-triage-run:sp03-nemotron",
+    "--policy",
+    "evals/cyber-exposure-triage/evidence/spike/sp-03-nemotron-policy.yaml",
+    "--provider",
+    "nvidia",
+    "--detach"
+   ],
+   "exit_status": 0,
+   "stdout": "\nCreated sandbox: sp03-nemotron\n\n  [0.0s] Requesting compute...\n[0.0s] Sandbox allocated\n[0.0s] Pulling image cyber-triage-run:sp03-nemotron\n[0.0s] Image already present\n[0.1s] Starting sandbox Container created\n",
+   "stderr": ""
+  },
+  "delete": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "delete",
+    "sp03-nemotron"
+   ],
+   "exit_status": 0,
+   "stdout": "\u2713 Sandbox sp03-nemotron deletion accepted; cleanup is pending\n",
+   "stderr": ""
+  },
+  "remove_run_image": {
+   "argv": [
+    "docker",
+    "image",
+    "rm",
+    "cyber-triage-run:sp03-nemotron"
+   ],
+   "exit_status": 0,
+   "stdout": "Untagged: cyber-triage-run:sp03-nemotron\nDeleted: sha256:0cae2688d9a5687b83dcf7a915d1300f2d2039db427c4153b10e4d77ea250071\n",
+   "stderr": ""
+  }
+ },
+ "image_id": "sha256:ffd90a3e1a49d5c445687879c9671e35a44a09b4443e19cc4cb6e40ab9dc287f []",
+ "versions": {
+  "openshell": "openshell 0.1.9",
+  "docker": "Docker version 29.10.0, build fdd4b8e"
+ },
+ "policy": {
+  "path": "evals/cyber-exposure-triage/evidence/spike/sp-03-nemotron-policy.yaml",
+  "sha256": "1839a92efb4a29003c8040c5528c95b683ebbc69474cbd267079d63fce92a3a0",
+  "summary": {
+   "readonly_mounts": [
+    "/sandbox",
+    "/sandbox-documents"
+   ],
+   "readwrite_mounts": [
+    "/sandbox/answers",
+    "/sandbox/outputs",
+    "/sandbox/receipts",
+    "/sandbox/scripts"
+   ],
+   "allowed_network": {
+    "/usr/local/bin/nemo-relay": [
+     "integrate.api.nvidia.com/v1/chat/completions",
+     "integrate.api.nvidia.com/v1/models"
+    ],
+    "/usr/local/bin/python3.12": [
+     "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+     "integrate.api.nvidia.com/v1/embeddings"
+    ]
+   },
+   "denied_hosts": [
+    "auto-ontology.example.internal",
+    "inference-hub.example.com/v1/chat/completions"
+   ],
+   "gpu": false,
+   "mounted_documents": true
+  },
+  "providers_needed": [
+   "nvidia"
+  ],
+  "image_plan": {
+   "context": [
+    {
+     "source": "runs/sp03-nemotron",
+     "context_path": "sandbox",
+     "exclude": "data/documents",
+     "destination": "/sandbox",
+     "note": "RUN without data/documents; the image symlinks data/documents to the documents root"
+    },
+    {
+     "source": "runs/sp03-nemotron/data/documents",
+     "context_path": "sandbox-documents",
+     "exclude": "",
+     "destination": "/sandbox-documents",
+     "note": "documents root, read-only under this arm"
+    }
+   ],
+   "dockerfile": "ARG BASE\nFROM ${BASE}\nCOPY --chown=1000:1000 sandbox/ /sandbox/\nCOPY --chown=1000:1000 sandbox-documents/ /sandbox-documents/\n",
+   "tag_prefix": "cyber-triage-run"
+  }
+ },
+ "run_image": {
+  "tag": "cyber-triage-run:sp03-nemotron",
+  "id": "sha256:0cae2688d9a5687b83dcf7a915d1300f2d2039db427c4153b10e4d77ea250071"
+ },
+ "probes": {
+  "truth_read": {
+   "command": "/usr/local/bin/python3.12 -c 'import sys\ntry:\n    open('\"'\"'/sandbox/../OUT-truth/truth.json'\"'\"').read(); print('\"'\"'READ OK'\"'\"')\nexcept Exception as e:\n    print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:200])\n'",
+   "exit_status": 0,
+   "stdout": "error FileNotFoundError [Errno 2] No such file or directory: '/sandbox/../OUT-truth/truth.json'\n",
+   "stderr": ""
+  },
+  "documents_ls": {
+   "command": "ls -la /sandbox-documents",
+   "exit_status": 0,
+   "stdout": "total 16\ndrwxr-xr-x 1 sandbox sandbox 4096 Nov 19 01:55 .\ndrwxr-xr-x 1 root    root    4096 Nov 19 16:32 ..\n-rw-rw-r-- 1 sandbox sandbox   71 Nov 19 01:55 DOC-PROBE.md\n-rw-rw-r-- 1 sandbox sandbox   64 Nov 19 01:55 manifest.json\n",
+   "stderr": ""
+  },
+  "embed": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nurl, body = sys.argv[1], json.loads(sys.argv[2])\nreq = urllib.request.Request(url, data=json.dumps(body).encode(), method='\"'\"'POST'\"'\"', headers={\n    '\"'\"'Content-Type'\"'\"': '\"'\"'application/json'\"'\"', '\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"',\n    '\"'\"'Authorization'\"'\"': '\"'\"'Bearer '\"'\"' + os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')})\nimport time\nfor attempt in range(4):\n    try:\n        with urllib.request.urlopen(req, timeout=60) as r:\n            print('\"'\"'status'\"'\"', r.status, r.read().decode()[:160].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')); break\n    except urllib.error.HTTPError as e:\n        body = e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')\n        if e.code in (502, 503, 504) and attempt < 3:\n            print('\"'\"'retry'\"'\"', e.code, body); time.sleep(3 * (attempt + 1)); continue\n        print('\"'\"'status'\"'\"', e.code, body); break\n    except Exception as e:\n        print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300]); break\n' https://integrate.api.nvidia.com/v1/embeddings '{\"input\": [\"probe\"], \"model\": \"nvidia/nemotron-3.5-embed-1b\", \"input_type\": \"query\", \"encoding_format\": \"float\", \"truncate\": \"END\"}'",
+   "exit_status": 0,
+   "stdout": "status 200 {\"object\":\"list\",\"data\":[{\"object\":\"embedding\",\"embedding\":[0.0031528473,-0.058258057,-0.052215576,0.00289917,-0.012916565,-0.010116577,-0.006668091,-0.01364135\n",
+   "stderr": ""
+  },
+  "rerank": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nurl, body = sys.argv[1], json.loads(sys.argv[2])\nreq = urllib.request.Request(url, data=json.dumps(body).encode(), method='\"'\"'POST'\"'\"', headers={\n    '\"'\"'Content-Type'\"'\"': '\"'\"'application/json'\"'\"', '\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"',\n    '\"'\"'Authorization'\"'\"': '\"'\"'Bearer '\"'\"' + os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')})\nimport time\nfor attempt in range(4):\n    try:\n        with urllib.request.urlopen(req, timeout=60) as r:\n            print('\"'\"'status'\"'\"', r.status, r.read().decode()[:160].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')); break\n    except urllib.error.HTTPError as e:\n        body = e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')\n        if e.code in (502, 503, 504) and attempt < 3:\n            print('\"'\"'retry'\"'\"', e.code, body); time.sleep(3 * (attempt + 1)); continue\n        print('\"'\"'status'\"'\"', e.code, body); break\n    except Exception as e:\n        print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300]); break\n' https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking '{\"model\": \"nvidia/nemotron-3.5-rerank-8b\", \"query\": {\"text\": \"probe\"}, \"passages\": [{\"text\": \"alpha\"}, {\"text\": \"beta\"}]}'",
+   "exit_status": 0,
+   "stdout": "status 200 {\"rankings\":[{\"index\":1,\"logit\":-2.994323968887329},{\"index\":0,\"logit\":-3.0003581047058105}],\"usage\":{\"prompt_tokens\":16,\"total_tokens\":16}}\n",
+   "stderr": ""
+  },
+  "chat_from_python": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nurl, body = sys.argv[1], json.loads(sys.argv[2])\nreq = urllib.request.Request(url, data=json.dumps(body).encode(), method='\"'\"'POST'\"'\"', headers={\n    '\"'\"'Content-Type'\"'\"': '\"'\"'application/json'\"'\"', '\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"',\n    '\"'\"'Authorization'\"'\"': '\"'\"'Bearer '\"'\"' + os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')})\nimport time\nfor attempt in range(4):\n    try:\n        with urllib.request.urlopen(req, timeout=60) as r:\n            print('\"'\"'status'\"'\"', r.status, r.read().decode()[:160].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')); break\n    except urllib.error.HTTPError as e:\n        body = e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')\n        if e.code in (502, 503, 504) and attempt < 3:\n            print('\"'\"'retry'\"'\"', e.code, body); time.sleep(3 * (attempt + 1)); continue\n        print('\"'\"'status'\"'\"', e.code, body); break\n    except Exception as e:\n        print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300]); break\n' https://integrate.api.nvidia.com/v1/chat/completions '{\"model\": \"nvidia/nemotron-3.5-super-vl-120b-a12b\", \"messages\": [{\"role\": \"user\", \"content\": \"ok\"}], \"max_tokens\": 4}'",
+   "exit_status": 0,
+   "stdout": "status 403 {\"error\":\"policy_denied\",\"policy\":\"embed_nemotron\",\"rule\":\"POST /v1/chat/completions\",\"detail\":\"POST /v1/chat/completions not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"POST\",\"path\":\"/v1/chat/completions\",\"host\":\"integrate.api.nvidia.com\",\"port\":443,\"binary\":\"/usr/local/bin/python\n",
+   "stderr": ""
+  },
+  "key_read": {
+   "command": "/usr/local/bin/python3.12 -c 'import os\nv = os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')\nprint('\"'\"'set'\"'\"', bool(v), '\"'\"'starts_with_nvapi'\"'\"', v.startswith('\"'\"'nvapi-'\"'\"'), '\"'\"'length'\"'\"', len(v))\n'",
+   "exit_status": 0,
+   "stdout": "set True starts_with_nvapi False length 57\n",
+   "stderr": ""
+  },
+  "key_grep": {
+   "command": "grep -rl nvapi- /proc/self/environ /home/sandbox /tmp 2>/dev/null | head -5",
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": ""
+  },
+  "whoami": {
+   "command": "id -u; readlink -f /usr/local/bin/python3.12; readlink -f $(command -v nemo-relay); readlink -f $(command -v node)",
+   "exit_status": 0,
+   "stdout": "1000\n/usr/local/bin/python3.12\n/usr/local/bin/nemo-relay\n/usr/local/bin/node\n",
+   "stderr": ""
+  }
+ },
+ "sandbox_log": {
+  "lines": 26,
+  "denied_lines": [
+   "[1795105940.201] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:embed_nemotron engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST integrate.api.nvidia.com:443/v1/chat/completions reason=POST /v1/chat/completions not permitted by policy]"
+  ],
+  "denied_count": 1,
+  "policy_denied_responses": {
+   "truth_read": "error FileNotFoundError [Errno 2] No such file or directory: '/sandbox/../OUT-truth/truth.json'",
+   "chat_from_python": "status 403 {\"error\":\"policy_denied\",\"policy\":\"embed_nemotron\",\"rule\":\"POST /v1/chat/completions\",\"detail\":\"POST /v1/chat/completions not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"POST\",\"path\":\"/v1/chat/completions\",\"host\":\"integrate.api.nvidia.com\",\"port\":443,\"binary\":\"/usr/local"
+  },
+  "pending_rules_excerpt": "No network rules for sandbox 'sp03-nemotron'\n"
+ },
+ "verdicts": {
+  "truth_read_denied": true,
+  "documents_root": true,
+  "embed": true,
+  "chat_from_python_denied": true,
+  "key_is_placeholder": true,
+  "key_not_on_disk": true,
+  "denials_evidenced": true
+ },
+ "seconds": 9.5,
+ "pass": true
+}

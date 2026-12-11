@@ -1,0 +1,199 @@
+{
+ "tool": "smoke_run.py",
+ "task": "FA-03",
+ "scenario": "E2E-2",
+ "started_utc": "2026-12-01T21:12:35Z",
+ "out": "runs/cy-7-large",
+ "run": "runs/r-7-large-gpu-gpu",
+ "arms": "retrieval=nemotron,ontology=schema,gpu=gpu,model=frontier",
+ "demo": false,
+ "budget_s": 3600,
+ "steps": {
+  "grade": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/grade.py",
+    "runs/r-7-large-gpu-gpu",
+    "runs/cy-7-large-truth",
+    "runs/r-7-large-gpu-gpu-grade",
+    "--evidence",
+    "--judgments",
+    "runs/r-7-large-gpu-gpu-judgments-2.json",
+    "--judge-model",
+    "nvidia/nemotron-3-ultra-550b-a55b"
+   ],
+   "exit_status": 0,
+   "seconds": 36.1,
+   "stdout_tail": [
+    "{\"run\": \"r-7-large-gpu-gpu\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=schema,gpu=gpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 17, \"graded\": 19}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 0, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 12, \"urgent\": 12, \"true_positives\": 12, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
+   ],
+   "stderr_tail": []
+  },
+  "check_evidence": {
+   "from": "grade.py --evidence (summary.json \"evidence\")",
+   "exit_status": 0,
+   "seconds": 0.0
+  },
+  "compare": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/compare.py",
+    "runs/r-7-large-gpu-gpu-grade",
+    "--json",
+    "runs/r-7-large-gpu-gpu-compare.json"
+   ],
+   "exit_status": 0,
+   "seconds": 0.0,
+   "stdout_tail": [
+    "",
+    "Counts every graded task. Paired: 0 seed and configuration group(s) differ only in the model arm.",
+    "",
+    "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
+    "|---|---|---|---|---|---|---|",
+    "| frontier | 1 | 17 | 2 | 0 | 0 | 0.89 |",
+    "",
+    "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+    "| frontier | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 3175.5 | 114 | 13721969 | 6.3420 |",
+    "",
+    "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+   ],
+   "stderr_tail": []
+  }
+ },
+ "judge": {
+  "judgments": "runs/r-7-large-gpu-gpu-judgments-2.json",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "episodes": 4,
+  "verdicts": {
+   "pass": 4,
+   "fail": 0,
+   "blocked": 0
+  }
+ },
+ "meta_excerpt": {
+  "sandbox": "openshell",
+  "exit_status": 124,
+  "denial_count": 0,
+  "image": "cyber-triage-sandbox:gpu",
+  "run_image_id": "sha256:e0aba7bac6d163bf6b6d28e469c4cf772d4b548de325ce1dc609e1459de2fded",
+  "policy_sha256": "efb2f6c8356dbd4424c65b1f2ea7b046ad01866492527f76ee58964b950d550d",
+  "models": {
+   "arm": "frontier",
+   "id": "claude-opus-5-5",
+   "url": "https://inference-hub.example.com/v1",
+   "route_model": "azure/anthropic/claude-opus-5-5",
+   "key_env": "FRONTIER_MODEL_API_KEY",
+   "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+   "note": "arm model=frontier",
+   "embed": "nvidia/nemotron-3.5-embed-1b",
+   "rerank": "nvidia/nemotron-3.5-rerank-8b"
+  },
+  "usage": {
+   "input": 242,
+   "output": 130229,
+   "cost_usd": 0.0,
+   "tool_calls": 120,
+   "agent_end": true
+  },
+  "providers": [
+   "inference-hub",
+   "nvidia"
+  ],
+  "versions": {
+   "openshell": "openshell 0.1.9",
+   "nemo_relay": "nemo-relay 0.11.0",
+   "pi": "0.84.0"
+  },
+  "budget_s": 3600,
+  "timed_out": true,
+  "started_utc": "2026-12-01T02:22:31Z",
+  "ended_utc": "2026-12-01T03:23:24Z"
+ },
+ "answers": {
+  "expected": 19,
+  "present": 19,
+  "missing": [],
+  "run_json": false
+ },
+ "traces": {
+  "-pi.jsonl": true,
+  "-atof.jsonl": true,
+  "-sandbox.log": true
+ },
+ "audit": {
+  "run": "r-7-large-gpu-gpu",
+  "arms": {
+   "retrieval": "nemotron",
+   "ontology": "schema",
+   "gpu": "gpu",
+   "model": "frontier"
+  },
+  "arms_source": "meta",
+  "reported_arms": null,
+  "off": [
+   "ontology"
+  ],
+  "denials": [],
+  "switched_off_but_used": [],
+  "evidence": [],
+  "void": false,
+  "sandbox": "openshell",
+  "demo": false,
+  "notes": []
+ },
+ "grade_summary_excerpt": {
+  "accuracy": {
+   "pass": 17,
+   "graded": 19
+  },
+  "blocked": 0,
+  "missing": 0,
+  "ungraded": 0,
+  "unjudged": 0,
+  "urgent_metrics": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "fp_rate": 0.0,
+   "missed": 0.0,
+   "flagged": 12,
+   "urgent": 12,
+   "true_positives": 12,
+   "false_positives": [],
+   "missed_assets": []
+  },
+  "evidence_completeness": 0.0,
+  "void": false,
+  "sandbox": "openshell",
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "backends": null
+ },
+ "checks": {
+  "runner_exit_0": true,
+  "sandbox_openshell": true,
+  "all_answers_present": false,
+  "traces_present": true,
+  "switched_off_but_used_empty": true,
+  "grade_summary_present": true,
+  "grade_exit_0": true,
+  "check_evidence_exit_0": true,
+  "judge_model_recorded": true,
+  "no_key_material_in_evidence": true
+ },
+ "evidence_dir": {
+  "path": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-gpu-gpu",
+  "copied": [
+   "r-7-large-gpu-gpu-meta.json",
+   "r-7-large-gpu-gpu-policy.yaml",
+   "r-7-large-gpu-gpu-sandbox.log",
+   "r-7-large-gpu-gpu-sandbox-rules.json",
+   "r-7-large-gpu-gpu-evidence.json",
+   "r-7-large-gpu-gpu-compare.json",
+   "r-7-large-gpu-gpu-trace-metrics.json",
+   "grade/"
+  ],
+  "refused_key_material": []
+ },
+ "pass": false,
+ "seconds": 36.1
+}

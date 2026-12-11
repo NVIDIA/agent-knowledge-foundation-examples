@@ -1,0 +1,188 @@
+{
+ "tool": "smoke_run.py",
+ "task": "FA-03",
+ "scenario": "E2E-2",
+ "started_utc": "2026-12-01T21:13:13Z",
+ "out": "runs/cy-7-large",
+ "run": "runs/r-7-large-model-nemotron",
+ "arms": "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron",
+ "demo": false,
+ "budget_s": 3600,
+ "steps": {
+  "grade": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/grade.py",
+    "runs/r-7-large-model-nemotron",
+    "runs/cy-7-large-truth",
+    "runs/r-7-large-model-nemotron-grade",
+    "--evidence",
+    "--judgments",
+    "runs/r-7-large-model-nemotron-judgments-2.json",
+    "--judge-model",
+    "nvidia/nemotron-3-ultra-550b-a55b"
+   ],
+   "exit_status": 0,
+   "seconds": 1.4,
+   "stdout_tail": [
+    "{\"run\": \"r-7-large-model-nemotron\", \"seed\": 7, \"arm\": \"retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 0, \"graded\": 8}, \"blocked\": 0, \"missing\": 11, \"unjudged\": 0, \"urgent_metrics\": null, \"evidence_completeness\": null, \"void\": false}"
+   ],
+   "stderr_tail": []
+  },
+  "check_evidence": {
+   "from": "grade.py --evidence (summary.json \"evidence\")",
+   "exit_status": 0,
+   "seconds": 0.0
+  },
+  "compare": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/compare.py",
+    "runs/r-7-large-model-nemotron-grade",
+    "--json",
+    "runs/r-7-large-model-nemotron-compare.json"
+   ],
+   "exit_status": 0,
+   "seconds": 0.0,
+   "stdout_tail": [
+    "",
+    "Counts every graded task. Paired: 0 seed and configuration group(s) differ only in the model arm.",
+    "",
+    "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
+    "|---|---|---|---|---|---|---|",
+    "| nemotron | 1 | 0 | 8 | 0 | 11 | 0.00 |",
+    "",
+    "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+    "| nemotron | n/a | n/a | n/a | n/a | n/a | 3105.0 | 177 | 12886828 | 0.0000 |",
+    "",
+    "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+   ],
+   "stderr_tail": []
+  }
+ },
+ "judge": {
+  "judgments": "runs/r-7-large-model-nemotron-judgments-2.json",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "episodes": 2,
+  "verdicts": {
+   "pass": 0,
+   "fail": 2,
+   "blocked": 0
+  }
+ },
+ "meta_excerpt": {
+  "sandbox": "openshell",
+  "exit_status": 0,
+  "denial_count": 0,
+  "image": "cyber-triage-sandbox:cpu",
+  "run_image_id": "sha256:d9a01bb16e6e73e19fc1fbdb5cf6fe1dae3d03b39e1ea580b8854043ad6c9101",
+  "policy_sha256": "1839a92efb4a29003c8040c5528c95b683ebbc69474cbd267079d63fce92a3a0",
+  "models": {
+   "arm": "nemotron",
+   "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "url": "https://integrate.api.nvidia.com/v1",
+   "api": "OpenAI chat completions; tool calling verified 2026-11-19 (SP-02 direct check: finish_reason tool_calls)",
+   "history": "decision D-14 (user, 2026-11-19): replaces nvidia/nemotron-3-super-120b-a12b, which the API catalog retired on 2026-10-03 (410 Gone, end of life)",
+   "note": "arm model=nemotron",
+   "embed": "nvidia/nemotron-3.5-embed-1b",
+   "rerank": "nvidia/nemotron-3.5-rerank-8b"
+  },
+  "usage": {
+   "input": 775109,
+   "output": 179033,
+   "cost_usd": 0.0,
+   "tool_calls": 177,
+   "agent_end": true
+  },
+  "providers": [
+   "nvidia"
+  ],
+  "versions": {
+   "openshell": "openshell 0.1.9",
+   "nemo_relay": "nemo-relay 0.11.0",
+   "pi": "0.84.0"
+  },
+  "budget_s": 3600,
+  "timed_out": false,
+  "started_utc": "2026-12-01T03:24:03Z",
+  "ended_utc": "2026-12-01T04:16:37Z"
+ },
+ "answers": {
+  "expected": 19,
+  "present": 19,
+  "missing": [],
+  "run_json": true
+ },
+ "traces": {
+  "-pi.jsonl": true,
+  "-atof.jsonl": true,
+  "-sandbox.log": true
+ },
+ "audit": {
+  "run": "r-7-large-model-nemotron",
+  "arms": {
+   "retrieval": "nemotron",
+   "ontology": "schema",
+   "gpu": "cpu",
+   "model": "nemotron"
+  },
+  "arms_source": "meta",
+  "reported_arms": null,
+  "off": [
+   "gpu",
+   "ontology"
+  ],
+  "denials": [],
+  "switched_off_but_used": [],
+  "evidence": [],
+  "void": false,
+  "sandbox": "openshell",
+  "demo": false,
+  "notes": []
+ },
+ "grade_summary_excerpt": {
+  "accuracy": {
+   "pass": 0,
+   "graded": 8
+  },
+  "blocked": 0,
+  "missing": 11,
+  "ungraded": 0,
+  "unjudged": 0,
+  "urgent_metrics": null,
+  "evidence_completeness": null,
+  "void": false,
+  "sandbox": "openshell",
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "backends": null
+ },
+ "checks": {
+  "runner_exit_0": true,
+  "sandbox_openshell": true,
+  "all_answers_present": true,
+  "traces_present": true,
+  "switched_off_but_used_empty": true,
+  "grade_summary_present": true,
+  "grade_exit_0": true,
+  "check_evidence_exit_0": true,
+  "judge_model_recorded": true,
+  "no_key_material_in_evidence": true
+ },
+ "evidence_dir": {
+  "path": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-model-nemotron",
+  "copied": [
+   "r-7-large-model-nemotron-meta.json",
+   "r-7-large-model-nemotron-policy.yaml",
+   "r-7-large-model-nemotron-sandbox.log",
+   "r-7-large-model-nemotron-sandbox-rules.json",
+   "r-7-large-model-nemotron-evidence.json",
+   "r-7-large-model-nemotron-compare.json",
+   "r-7-large-model-nemotron-trace-metrics.json",
+   "grade/"
+  ],
+  "refused_key_material": []
+ },
+ "pass": true,
+ "seconds": 1.4
+}

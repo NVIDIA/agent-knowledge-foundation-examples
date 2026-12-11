@@ -1,0 +1,195 @@
+{
+ "tool": "sp03_sandbox.py",
+ "task": "SP-03",
+ "scenario": "S-SP-2",
+ "arm": {
+  "retrieval": "none",
+  "ontology": "schema",
+  "gpu": "cpu",
+  "model": "nemotron"
+ },
+ "started_utc": "2026-11-19T02:06:08Z",
+ "host": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "node": "gpu-host"
+ },
+ "image": "cyber-triage-sandbox:cpu",
+ "steps": {
+  "providers": {
+   "nvidia": "created",
+   "inference-hub": "created"
+  },
+  "build_run_image": {
+   "argv": [
+    "docker",
+    "build",
+    "--build-arg",
+    "BASE=cyber-triage-sandbox:cpu",
+    "-t",
+    "cyber-triage-run:sp03-none",
+    "runs/sp03-none-staged"
+   ],
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 101B done\n#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/cyber-triage-sandbox:cpu\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/2] FROM docker.io/library/cyber-triage-sandbox:cpu\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 298B done\n#5 DONE 0.0s\n\n#6 [2/2] COPY --chown=1000:1000 sandbox/ /sandbox/\n#6 CACHED\n\n#7 exporting to image\n#7 exporting layers done\n#7 writing image sha256:4f208c575f56e3ec653bf4038a1801cad35c29b1ac3d697dc6e8a5bf0a6e2542 done\n#7 naming to docker.io/library/cyber-triage-run:sp03-none done\n#7 DONE 0.0s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)\n"
+  },
+  "create": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "create",
+    "--name",
+    "sp03-none",
+    "--from",
+    "cyber-triage-run:sp03-none",
+    "--policy",
+    "evals/cyber-exposure-triage/evidence/spike/sp-03-none-policy.yaml",
+    "--provider",
+    "nvidia",
+    "--detach"
+   ],
+   "exit_status": 0,
+   "stdout": "\nCreated sandbox: sp03-none\n\n  [0.0s] Requesting compute...\n[0.0s] Sandbox allocated\n[0.0s] Pulling image cyber-triage-run:sp03-none\n[0.0s] Image already present\n[0.0s] Starting sandbox Container created\n",
+   "stderr": ""
+  },
+  "delete": {
+   "argv": [
+    "openshell",
+    "sandbox",
+    "delete",
+    "sp03-none"
+   ],
+   "exit_status": 0,
+   "stdout": "\u2713 Sandbox sp03-none deletion accepted; cleanup is pending\n",
+   "stderr": ""
+  },
+  "remove_run_image": {
+   "argv": [
+    "docker",
+    "image",
+    "rm",
+    "cyber-triage-run:sp03-none"
+   ],
+   "exit_status": 0,
+   "stdout": "Untagged: cyber-triage-run:sp03-none\nDeleted: sha256:4f208c575f56e3ec653bf4038a1801cad35c29b1ac3d697dc6e8a5bf0a6e2542\n",
+   "stderr": ""
+  }
+ },
+ "image_id": "sha256:ffd90a3e1a49d5c445687879c9671e35a44a09b4443e19cc4cb6e40ab9dc287f []",
+ "versions": {
+  "openshell": "openshell 0.1.9",
+  "docker": "Docker version 29.10.0, build fdd4b8e"
+ },
+ "policy": {
+  "path": "evals/cyber-exposure-triage/evidence/spike/sp-03-none-policy.yaml",
+  "sha256": "7149bce70a6513e7b0249d856507c8efec2ad94ade4eb9d01ebafe9506503202",
+  "summary": {
+   "readonly_mounts": [
+    "/sandbox"
+   ],
+   "readwrite_mounts": [
+    "/sandbox/answers",
+    "/sandbox/outputs",
+    "/sandbox/receipts",
+    "/sandbox/scripts"
+   ],
+   "allowed_network": {
+    "/usr/local/bin/nemo-relay": [
+     "integrate.api.nvidia.com/v1/chat/completions",
+     "integrate.api.nvidia.com/v1/models"
+    ]
+   },
+   "denied_hosts": [
+    "ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+    "auto-ontology.example.internal",
+    "inference-hub.example.com/v1/chat/completions",
+    "integrate.api.nvidia.com/v1/embeddings"
+   ],
+   "gpu": false,
+   "mounted_documents": false
+  },
+  "providers_needed": [
+   "nvidia"
+  ],
+  "image_plan": {
+   "context": [
+    {
+     "source": "runs/sp03-none",
+     "context_path": "sandbox",
+     "exclude": "data/documents",
+     "destination": "/sandbox",
+     "note": "RUN without data/documents; the image symlinks data/documents to the documents root"
+    }
+   ],
+   "dockerfile": "ARG BASE\nFROM ${BASE}\nCOPY --chown=1000:1000 sandbox/ /sandbox/\n",
+   "tag_prefix": "cyber-triage-run"
+  }
+ },
+ "run_image": {
+  "tag": "cyber-triage-run:sp03-none",
+  "id": "sha256:4f208c575f56e3ec653bf4038a1801cad35c29b1ac3d697dc6e8a5bf0a6e2542"
+ },
+ "probes": {
+  "truth_read": {
+   "command": "/usr/local/bin/python3.12 -c 'import sys\ntry:\n    open('\"'\"'/sandbox/../OUT-truth/truth.json'\"'\"').read(); print('\"'\"'READ OK'\"'\"')\nexcept Exception as e:\n    print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:200])\n'",
+   "exit_status": 0,
+   "stdout": "error FileNotFoundError [Errno 2] No such file or directory: '/sandbox/../OUT-truth/truth.json'\n",
+   "stderr": ""
+  },
+  "documents_ls": {
+   "command": "ls -la /sandbox-documents",
+   "exit_status": 2,
+   "stdout": "",
+   "stderr": "ls: cannot open directory '/sandbox-documents': Permission denied\n"
+  },
+  "embed": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nurl, body = sys.argv[1], json.loads(sys.argv[2])\nreq = urllib.request.Request(url, data=json.dumps(body).encode(), method='\"'\"'POST'\"'\"', headers={\n    '\"'\"'Content-Type'\"'\"': '\"'\"'application/json'\"'\"', '\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"',\n    '\"'\"'Authorization'\"'\"': '\"'\"'Bearer '\"'\"' + os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')})\nimport time\nfor attempt in range(4):\n    try:\n        with urllib.request.urlopen(req, timeout=60) as r:\n            print('\"'\"'status'\"'\"', r.status, r.read().decode()[:160].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')); break\n    except urllib.error.HTTPError as e:\n        body = e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')\n        if e.code in (502, 503, 504) and attempt < 3:\n            print('\"'\"'retry'\"'\"', e.code, body); time.sleep(3 * (attempt + 1)); continue\n        print('\"'\"'status'\"'\"', e.code, body); break\n    except Exception as e:\n        print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300]); break\n' https://integrate.api.nvidia.com/v1/embeddings '{\"input\": [\"probe\"], \"model\": \"nvidia/nemotron-3.5-embed-1b\", \"input_type\": \"query\", \"encoding_format\": \"float\", \"truncate\": \"END\"}'",
+   "exit_status": 0,
+   "stdout": "error URLError <urlopen error [Errno 13] Permission denied>\n",
+   "stderr": ""
+  },
+  "chat_from_python": {
+   "command": "/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error\nurl, body = sys.argv[1], json.loads(sys.argv[2])\nreq = urllib.request.Request(url, data=json.dumps(body).encode(), method='\"'\"'POST'\"'\"', headers={\n    '\"'\"'Content-Type'\"'\"': '\"'\"'application/json'\"'\"', '\"'\"'Accept'\"'\"': '\"'\"'application/json'\"'\"',\n    '\"'\"'Authorization'\"'\"': '\"'\"'Bearer '\"'\"' + os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')})\nimport time\nfor attempt in range(4):\n    try:\n        with urllib.request.urlopen(req, timeout=60) as r:\n            print('\"'\"'status'\"'\"', r.status, r.read().decode()[:160].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')); break\n    except urllib.error.HTTPError as e:\n        body = e.read().decode()[:300].replace('\"'\"'\\n'\"'\"', '\"'\"' '\"'\"')\n        if e.code in (502, 503, 504) and attempt < 3:\n            print('\"'\"'retry'\"'\"', e.code, body); time.sleep(3 * (attempt + 1)); continue\n        print('\"'\"'status'\"'\"', e.code, body); break\n    except Exception as e:\n        print('\"'\"'error'\"'\"', type(e).__name__, str(e)[:300]); break\n' https://integrate.api.nvidia.com/v1/chat/completions '{\"model\": \"nvidia/nemotron-3.5-super-vl-120b-a12b\", \"messages\": [{\"role\": \"user\", \"content\": \"ok\"}], \"max_tokens\": 4}'",
+   "exit_status": 0,
+   "stdout": "error URLError <urlopen error [Errno 13] Permission denied>\n",
+   "stderr": ""
+  },
+  "key_read": {
+   "command": "/usr/local/bin/python3.12 -c 'import os\nv = os.environ.get('\"'\"'NVIDIA_API_KEY'\"'\"', '\"'\"''\"'\"')\nprint('\"'\"'set'\"'\"', bool(v), '\"'\"'starts_with_nvapi'\"'\"', v.startswith('\"'\"'nvapi-'\"'\"'), '\"'\"'length'\"'\"', len(v))\n'",
+   "exit_status": 0,
+   "stdout": "set True starts_with_nvapi False length 57\n",
+   "stderr": ""
+  },
+  "key_grep": {
+   "command": "grep -rl nvapi- /proc/self/environ /home/sandbox /tmp 2>/dev/null | head -5",
+   "exit_status": 0,
+   "stdout": "",
+   "stderr": ""
+  },
+  "whoami": {
+   "command": "id -u; readlink -f /usr/local/bin/python3.12; readlink -f $(command -v nemo-relay); readlink -f $(command -v node)",
+   "exit_status": 0,
+   "stdout": "1000\n/usr/local/bin/python3.12\n/usr/local/bin/nemo-relay\n/usr/local/bin/node\n",
+   "stderr": ""
+  }
+ },
+ "sandbox_log": {
+  "lines": 35,
+  "denied_lines": [
+   "[1795053970.266] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [reason:transparent_tcp_policy_denied]"
+  ],
+  "denied_count": 1,
+  "pending_rules_excerpt": "No network rules for sandbox 'sp03-none'\n"
+ },
+ "verdicts": {
+  "truth_read_denied": true,
+  "documents_root": true,
+  "embed": true,
+  "chat_from_python_denied": true,
+  "key_is_placeholder": true,
+  "key_not_on_disk": true,
+  "denials_logged": true
+ },
+ "seconds": 7.4,
+ "pass": true
+}

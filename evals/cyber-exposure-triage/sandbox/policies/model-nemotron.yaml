@@ -1,0 +1,23 @@
+# Arm model=nemotron: only https://integrate.api.nvidia.com chat completions, Relay gateway only.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+# Host verified by the example provider profile in the OpenShell repository, providers/nvidia.yaml
+# (host integrate.api.nvidia.com, port 443, protocol rest, enforcement enforce).
+# ASSUMED: Pi's NVIDIA NIM provider calls /v1/chat/completions and /v1/models only.
+merge:
+  network_policies:
+    chat_nemotron:
+      name: chat_nemotron
+      endpoints:
+        - host: integrate.api.nvidia.com
+          port: 443
+          protocol: rest
+          enforcement: enforce
+          rules:
+            - allow:
+                method: POST
+                path: /v1/chat/completions
+            - allow:
+                method: GET
+                path: /v1/models
+      binaries:
+        - path: /usr/local/bin/nemo-relay

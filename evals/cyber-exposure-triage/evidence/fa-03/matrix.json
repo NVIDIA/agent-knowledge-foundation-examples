@@ -1,0 +1,186 @@
+{
+ "tool": "arm_matrix.py",
+ "task": "FA-03",
+ "scenario": "E2E-2",
+ "started_utc": "2026-12-01T21:19:22Z",
+ "out": "runs/cy-7-large",
+ "base": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
+ "budget_s": 3600,
+ "entries": [
+  {
+   "name": "r-7-large-base",
+   "varies": null,
+   "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "frontier"
+   },
+   "arm_string": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
+   "status": "ok",
+   "kept": "existing evidence",
+   "smoke": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-base/smoke.json"
+  },
+  {
+   "name": "r-7-large-retrieval-none",
+   "varies": [
+    "retrieval",
+    "none"
+   ],
+   "arms": {
+    "retrieval": "none",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "frontier"
+   },
+   "arm_string": "retrieval=none,ontology=schema,gpu=cpu,model=frontier",
+   "status": "ok",
+   "kept": "existing evidence",
+   "smoke": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-none/smoke.json"
+  },
+  {
+   "name": "r-7-large-retrieval-bm25",
+   "varies": [
+    "retrieval",
+    "bm25"
+   ],
+   "arms": {
+    "retrieval": "bm25",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "frontier"
+   },
+   "arm_string": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier",
+   "status": "ok",
+   "kept": "existing evidence",
+   "smoke": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-bm25/smoke.json"
+  },
+  {
+   "name": "r-7-large-gpu-gpu",
+   "varies": [
+    "gpu",
+    "gpu"
+   ],
+   "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "gpu",
+    "model": "frontier"
+   },
+   "arm_string": "retrieval=nemotron,ontology=schema,gpu=gpu,model=frontier",
+   "status": "timed_out",
+   "kept": "existing evidence",
+   "smoke": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-gpu-gpu/smoke.json"
+  },
+  {
+   "name": "r-7-large-model-nemotron",
+   "varies": [
+    "model",
+    "nemotron"
+   ],
+   "arms": {
+    "retrieval": "nemotron",
+    "ontology": "schema",
+    "gpu": "cpu",
+    "model": "nemotron"
+   },
+   "arm_string": "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron",
+   "status": "ok",
+   "kept": "existing evidence",
+   "smoke": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-model-nemotron/smoke.json"
+  },
+  {
+   "name": "r-7-large-ontology-auto_ontology",
+   "varies": [
+    "ontology",
+    "auto_ontology"
+   ],
+   "arms": {
+    "retrieval": "nemotron",
+    "ontology": "auto_ontology",
+    "gpu": "cpu",
+    "model": "frontier"
+   },
+   "arm_string": "retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier",
+   "status": "ok",
+   "kept": "existing evidence",
+   "smoke": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-ontology-auto_ontology/smoke.json"
+  }
+ ],
+ "preflight": {
+  "utc": "2026-11-24T00:09:32Z",
+  "env_file": "examples/cyber-exposure-triage/.env",
+  "ready": true,
+  "reasons": [],
+  "embed": [
+   {
+    "status": 200,
+    "seconds": 0.1
+   },
+   {
+    "status": 200,
+    "seconds": 0.1
+   },
+   {
+    "status": 200,
+    "seconds": 0.1
+   }
+  ],
+  "deployment": {
+   "status": 200,
+   "body": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-23T21:32:13.126154+00:00",
+    "last_failure_at": null
+   }
+  }
+ },
+ "statuses": {
+  "r-7-large-base": "ok",
+  "r-7-large-retrieval-none": "ok",
+  "r-7-large-retrieval-bm25": "ok",
+  "r-7-large-gpu-gpu": "timed_out",
+  "r-7-large-model-nemotron": "ok",
+  "r-7-large-ontology-auto_ontology": "ok"
+ },
+ "pass": true,
+ "ended_utc": "2026-12-01T21:19:22Z",
+ "only": null,
+ "compare": {
+  "argv": [
+   ".-venv/bin/python",
+   "evals/cyber-exposure-triage/compare.py",
+   "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-base/grade",
+   "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-gpu-gpu/grade",
+   "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-model-nemotron/grade",
+   "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-ontology-auto_ontology/grade",
+   "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-bm25/grade",
+   "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-none/grade",
+   "--json",
+   "evals/cyber-exposure-triage/evidence/fa-03/arm-comparison.json",
+   "--rows",
+   "evals/cyber-exposure-triage/evidence/fa-03/rows.jsonl"
+  ],
+  "exit_status": 0,
+  "seconds": 0.0,
+  "stdout_tail": [
+   "Counts every graded task. Paired: 1 seed and configuration group(s) differ only in the model arm.",
+   "",
+   "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
+   "|---|---|---|---|---|---|---|",
+   "| frontier | 5 | 80 | 13 | 2 | 0 | 0.86 |",
+   "| nemotron | 1 | 0 | 8 | 0 | 11 | 0.00 |",
+   "",
+   "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
+   "|---|---|---|---|---|---|---|---|---|---|",
+   "| frontier | 1.00 | 0.98 | 0.00 | 0.02 | 0.00 | 2120.2 | 83 | 9306223 | 4.4350 |",
+   "| nemotron | n/a | n/a | n/a | n/a | n/a | 3105.0 | 177 | 12886828 | 0.0000 |",
+   "",
+   "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file.",
+   "",
+   "150 row(s) from 6 run(s) written to evals/cyber-exposure-triage/evidence/fa-03/rows.jsonl"
+  ],
+  "stderr_tail": []
+ }
+}

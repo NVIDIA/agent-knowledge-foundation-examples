@@ -1,0 +1,42 @@
+{
+ "turns": 1,
+ "wall_clock_s": 3105.03,
+ "assistant_messages": 173,
+ "tool_calls": 177,
+ "tool_errors": 21,
+ "tool_s": 1197.794,
+ "cost_usd": 0.0,
+ "retries": 0,
+ "rate_limited": 0,
+ "retry_wait_s": 0.0,
+ "llm_calls": 173,
+ "tokens": {
+  "input": 978368,
+  "output": 192588,
+  "cacheRead": 11715872,
+  "cacheWrite": 0,
+  "total": 12886828
+ },
+ "tokens_source": "atof",
+ "per_turn": [
+  {
+   "file": "r-7-large-model-nemotron-pi.jsonl",
+   "format": "pi",
+   "wall_clock_s": 3093.431,
+   "tool_calls": 177,
+   "tokens": 12670014
+  },
+  {
+   "file": "r-7-large-model-nemotron-atof.jsonl",
+   "format": "atof",
+   "wall_clock_s": 3105.03,
+   "tool_calls": 177,
+   "tokens": 12886828
+  }
+ ],
+ "traces": [
+  "r-7-large-model-nemotron-pi.jsonl",
+  "r-7-large-model-nemotron-atof.jsonl"
+ ],
+ "note": "evals/shared/trace_metrics.py over the traces beside the run; the raw traces are not committed"
+}

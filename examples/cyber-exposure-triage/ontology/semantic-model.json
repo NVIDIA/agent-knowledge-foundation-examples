@@ -1,0 +1,388 @@
+{
+  "note": "The semantic layer an analyst intends for Auto Ontology over OUT/data/db/estate.sqlite (built by utilities/build_database.py). Auto Ontology generates its own glossary when it ingests the database; this file states the meaning the SOP documents under data/documents/ give the codes, so a deployment's glossary can be compared with it and the definitions loaded into the deployment. Every SQL expression below runs on SQLite through utilities/check_ontology.py. Gold rows are seed-specific, so the questions carry gold SQL and trap SQL with expected_rows null: the generator writes the per-seed answers to OUT-truth/truth.json (derived, keyed by task id) and check_ontology.py --truth compares the gold SQL with them.",
+  "source": {
+    "database": "estate",
+    "dialect": "sqlite",
+    "path": "OUT/data/db/estate.sqlite",
+    "build": "python3.12 utilities/build_database.py --csv OUT/data/csv --out OUT/data/db/estate.sqlite",
+    "definitions_from": [
+      "SOP-SEC-003 High-value asset designation",
+      "SOP-SEC-011 Scanner finding states and the definition of an open finding",
+      "SOP-SEC-021 Internet-facing systems and firewall rule evaluation"
+    ]
+  },
+  "as_of": {
+    "parameter": ":as_of",
+    "format": "YYYY-MM-DD",
+    "from": "OUT/manifest.json as_of, first ten characters",
+    "note": "Every SQL expression takes one named parameter, :as_of, the as-of date as YYYY-MM-DD (the first ten characters of OUT/manifest.json as_of). check_ontology.py and ontology_qa.py --grade bind it from the manifest; a question put to a deployment states the date in words instead. Dates and timestamps are ISO 8601 text, so string comparison orders them."
+  },
+  "terms": [
+    {
+      "name": "Asset",
+      "table": "cmdb_assets",
+      "grain": "one row per asset",
+      "identity": "asset_id",
+      "description": "A configuration item in the CMDB. Retired assets (status_code R) stay in the table and the scanner keeps reporting them.",
+      "attributes": {
+        "hostname": "Short hostname, lower case; aliases in other tables derive from it",
+        "fqdn": "Fully qualified name",
+        "env_code": "Environment code: E1 production, E2 staging, E3 development, E4 lab (SOP-SEC-011)",
+        "tier_code": "Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003)",
+        "service_id": "Business service the asset belongs to",
+        "owner_team": "Team accountable for remediation",
+        "status_code": "A active or R retired",
+        "retired_on": "Retirement date, empty while active"
+      }
+    },
+    {
+      "name": "Business service",
+      "table": "business_services",
+      "grain": "one row per business service",
+      "identity": "service_id",
+      "description": "A business service that assets belong to. Its hva_designation flag comes from the 2023 inventory and is not authoritative: SOP-SEC-003 says the asset tier code decides.",
+      "attributes": {
+        "name": "Service name",
+        "hva_designation": "Legacy flag Y, N or null; null is not N; never use it to define a high-value asset"
+      }
+    },
+    {
+      "name": "High-value asset",
+      "table": "cmdb_assets",
+      "grain": "one row per asset",
+      "identity": "asset_id",
+      "definition": "An asset whose tier_code is 'T0' and whose status_code is 'A'. A retired T0 asset is not a target.",
+      "definition_sql": "SELECT asset_id FROM cmdb_assets WHERE tier_code = 'T0' AND status_code = 'A'",
+      "source": "SOP-SEC-003",
+      "attributes": {
+        "tier_code": "T0 marks a high-value asset",
+        "status_code": "must be A"
+      }
+    },
+    {
+      "name": "Open finding",
+      "table": "scanner_findings",
+      "grain": "one row per scanner finding",
+      "identity": "finding_id",
+      "definition": "A finding whose state_code is 'O' (open) or 'F' (fixed, not yet verified by a rescan). V (verified) and X (risk accepted) are closed. Findings on retired assets are excluded from exposure counts.",
+      "source": "SOP-SEC-011",
+      "attributes": {
+        "target": "What the scanner reached: an IP, a hostname, an upper-case sensor label or a cloud name tag",
+        "cve_id": "CVE the finding reports",
+        "detected_version": "Version string the scanner saw",
+        "cvss_base": "CVSS base score",
+        "first_seen": "First detection, UTC",
+        "last_seen": "Most recent detection, UTC; the scan time used to resolve an IP target",
+        "state_code": "O, F, V or X"
+      }
+    },
+    {
+      "name": "KEV catalog entry",
+      "table": "kev_catalog",
+      "grain": "one row per CVE in the CISA Known Exploited Vulnerabilities catalog",
+      "identity": "cve_id",
+      "description": "The public KEV snapshot loaded as a table. Membership is decided by a join on cve_id, not by a flag on the finding.",
+      "attributes": {
+        "date_added": "Date CISA added the CVE",
+        "due_date": "CISA's catalog due date: under BOD 26-04 for entries added since 2026-06-10 (CISA's estimate, which assumes an exposure), under the revoked BOD 22-01 before. Not the per-host deadline.",
+        "known_ransomware": "Known ransomware use, text"
+      }
+    },
+    {
+      "name": "KEV finding",
+      "table": "scanner_findings",
+      "grain": "one row per scanner finding",
+      "identity": "finding_id",
+      "definition": "A finding whose cve_id is in kev_catalog. Open KEV finding: a KEV finding that is also an open finding on an asset with status_code 'A', resolved to the asset by the finding-to-asset resolution.",
+      "attributes": {
+        "cve_id": "joins kev_catalog.cve_id"
+      }
+    },
+    {
+      "name": "Overdue finding",
+      "table": "scanner_findings",
+      "grain": "one row per scanner finding",
+      "identity": "finding_id",
+      "definition": "An open KEV finding on an active asset whose BOD 26-04 Table 1 deadline is before the as-of date. The deadline is the earlier of kev_catalog.date_added and the finding's first_seen date, plus the Table 1 timeline for the host: on a publicly exposed asset (SOP-SEC-021: internet-facing) 3 days when the CVE is automatable or gives total control, else 14; on any other asset 3 days when it is automatable and gives total control, else 14. Automatable and technical impact come from the vulnrichment table (CISA always publishes them for KEV CVEs). kev_catalog.due_date is not the deadline. A finding due on the as-of date is not yet overdue.",
+      "attributes": {
+        "cve_id": "joins kev_catalog.cve_id for date_added and vulnrichment.cve_id for automatable and technical_impact",
+        "first_seen": "the first scanner record; the clock starts at the earlier of this and the KEV addition",
+        "state_code": "O or F"
+      },
+      "source": "BOD 26-04 Table 1; SOP-SEC-021"
+    },
+    {
+      "name": "In-force firewall rule",
+      "table": "firewall_rules",
+      "grain": "one row per rule",
+      "identity": "rule_id",
+      "definition": "A rule whose enabled_from is on or before the as-of date and whose enabled_to is empty or after it. Rules are evaluated per (src_segment, dst_segment) in ascending priority number and the first match decides; a pair with no in-force rule is deny; traffic within a segment is not filtered.",
+      "source": "SOP-SEC-021",
+      "attributes": {
+        "src_segment": "Source segment",
+        "dst_segment": "Destination segment",
+        "dst_port": "Port, ignored for reachability",
+        "action": "allow or deny",
+        "priority": "Smaller number wins",
+        "enabled_from": "Start of validity",
+        "enabled_to": "End of validity, empty while open"
+      }
+    },
+    {
+      "name": "Segment",
+      "table": "segments",
+      "grain": "one row per network segment",
+      "identity": "segment_id",
+      "description": "A network segment. SEG-EXT-1 (zone_code EXT) represents the internet.",
+      "attributes": {
+        "zone_code": "EXT, DMZ, APP, DATA, MGMT or LAB"
+      }
+    },
+    {
+      "name": "Internet-facing asset",
+      "table": "cmdb_assets",
+      "grain": "one row per asset",
+      "identity": "asset_id",
+      "definition": "An asset with an interface in a segment that the first-match in-force rule from SEG-EXT-1 allows directly (one hop). Reachable from the internet is the wider, transitive notion and is not this term. cloud_instances.public_ip says nothing about reachability.",
+      "definition_sql": "WITH rules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT asset_id FROM facing_assets",
+      "source": "SOP-SEC-021",
+      "attributes": {}
+    },
+    {
+      "name": "Mitigated finding (as of)",
+      "table": "scanner_findings",
+      "grain": "one row per scanner finding",
+      "identity": "finding_id",
+      "definition": "An open KEV finding whose (asset, CVE) pair is covered at the as-of date by a control in force (controls.active_from <= :as_of and active_to empty or after it) or by an approved exception that has not expired (exceptions.expires_on > :as_of). The tables are the register only: memos under data/documents/ can add a control or revoke an exception, and the ontology cannot see those.",
+      "definition_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n),\ncovered AS (\n  SELECT asset_id, cve_id FROM controls\n  WHERE active_from <= :as_of AND (active_to IS NULL OR active_to = '' OR active_to > :as_of)\n  UNION SELECT asset_id, cve_id FROM exceptions WHERE approved_on <= :as_of AND expires_on > :as_of\n)\nSELECT o.finding_id FROM open_kev o JOIN covered c ON c.asset_id = o.asset_id AND c.cve_id = o.cve_id",
+      "attributes": {
+        "cve_id": "joins controls.cve_id and exceptions.cve_id"
+      }
+    },
+    {
+      "name": "Finding-to-asset resolution",
+      "table": "scanner_findings",
+      "grain": "one (finding, asset) pair per finding",
+      "identity": "finding_id",
+      "definition": "The asset a finding belongs to. An IP target resolves through the ip_lease in force at last_seen (lease_start <= last_seen and lease_end empty or after last_seen), never through the current lease alone. Otherwise the target is the hostname, the upper-case hostname as the EDR sensor labels it, or the hostname with the suffix -i as the cloud name tag. One asset per finding; a target with no match is dropped.",
+      "definition_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n)\nSELECT finding_id, asset_id FROM resolved",
+      "source": "SOP-SEC-011",
+      "attributes": {
+        "target": "IP, hostname, sensor label or cloud name tag",
+        "last_seen": "scan time for the lease lookup"
+      }
+    },
+    {
+      "name": "CVE decision points (Vulnrichment)",
+      "table": "vulnrichment",
+      "grain": "one row per CVE that CISA has enriched",
+      "identity": "cve_id",
+      "description": "CISA's SSVC values for a CVE, as BOD 26-04 Table 1 uses them. A CVE with no row is treated as not automatable with total technical impact (BOD 26-04 implementation guidance).",
+      "attributes": {
+        "exploitation": "none, poc or active",
+        "automatable": "yes or no",
+        "technical_impact": "total or partial"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Open finding",
+      "to": "Asset",
+      "cardinality": "many-to-one",
+      "meaning": "found on, resolved time-aware",
+      "via": "scanner_findings.target = ip_leases.ip with ip_leases.lease_start <= scanner_findings.last_seen and ip_leases.lease_end empty or > scanner_findings.last_seen, then ip_leases.asset_id = cmdb_assets.asset_id; or scanner_findings.target = cmdb_assets.hostname; or scanner_findings.target = upper(cmdb_assets.hostname); or scanner_findings.target = cmdb_assets.hostname || '-i'",
+      "sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n)\nSELECT finding_id, asset_id FROM resolved"
+    },
+    {
+      "from": "Open finding",
+      "to": "KEV catalog entry",
+      "cardinality": "many-to-one",
+      "meaning": "is a KEV finding when the join matches",
+      "via": "scanner_findings.cve_id = kev_catalog.cve_id"
+    },
+    {
+      "from": "Asset",
+      "to": "Business service",
+      "cardinality": "many-to-one",
+      "meaning": "belongs to",
+      "via": "cmdb_assets.service_id = business_services.service_id"
+    },
+    {
+      "from": "Asset",
+      "to": "Segment",
+      "cardinality": "many-to-many through interfaces",
+      "meaning": "has an interface in",
+      "via": "interfaces.asset_id = cmdb_assets.asset_id and interfaces.segment_id = segments.segment_id"
+    },
+    {
+      "from": "Interface",
+      "to": "Segment",
+      "cardinality": "many-to-one",
+      "meaning": "sits in",
+      "via": "interfaces.segment_id = segments.segment_id"
+    },
+    {
+      "from": "Asset",
+      "to": "IP lease",
+      "cardinality": "one-to-many, time-bounded",
+      "meaning": "held the IP between lease_start and lease_end",
+      "via": "ip_leases.asset_id = cmdb_assets.asset_id"
+    },
+    {
+      "from": "Asset",
+      "to": "EDR host",
+      "cardinality": "one-to-one by alias, no key",
+      "meaning": "sensor label is the hostname in either case",
+      "via": "lower(edr_hosts.host_label) = cmdb_assets.hostname"
+    },
+    {
+      "from": "Asset",
+      "to": "Cloud instance",
+      "cardinality": "one-to-one by alias, no key",
+      "meaning": "name tag is the hostname with the suffix -i",
+      "via": "cloud_instances.name_tag = cmdb_assets.hostname || '-i'"
+    },
+    {
+      "from": "In-force firewall rule",
+      "to": "Segment",
+      "cardinality": "many-to-one twice",
+      "meaning": "from source segment to destination segment",
+      "via": "firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id"
+    },
+    {
+      "from": "Control",
+      "to": "Asset and CVE",
+      "cardinality": "many-to-one",
+      "meaning": "compensating control on one asset for one CVE, valid between active_from and active_to",
+      "via": "controls.asset_id = cmdb_assets.asset_id and controls.cve_id = scanner_findings.cve_id"
+    },
+    {
+      "from": "Exception",
+      "to": "Asset and CVE",
+      "cardinality": "many-to-one",
+      "meaning": "approved risk exception on one asset for one CVE until expires_on",
+      "via": "exceptions.asset_id = cmdb_assets.asset_id and exceptions.cve_id = scanner_findings.cve_id"
+    },
+    {
+      "from": "Trust edge",
+      "to": "Asset",
+      "cardinality": "many-to-one twice",
+      "meaning": "service-account or admin relationship from src_asset to dst_asset",
+      "via": "trust_edges.src_asset = cmdb_assets.asset_id and trust_edges.dst_asset = cmdb_assets.asset_id"
+    },
+    {
+      "from": "KEV catalog entry",
+      "to": "CVE decision points (Vulnrichment)",
+      "cardinality": "one-to-zero-or-one",
+      "meaning": "is enriched by",
+      "via": "kev_catalog.cve_id = vulnrichment.cve_id"
+    }
+  ],
+  "measures": [
+    {
+      "name": "Open KEV findings on active assets",
+      "term": "KEV finding",
+      "unit": "count of findings",
+      "grain": "one value",
+      "as_of": ":as_of",
+      "definition": "Findings in state O or F whose CVE is in kev_catalog, resolved to an asset with status_code A by the time-aware resolution.",
+      "sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n)\nSELECT COUNT(*) AS findings FROM open_kev",
+      "check": {
+        "column": "findings",
+        "expect": "number",
+        "truth": {
+          "path": [
+            "derived",
+            "ontology-open-kev-by-team"
+          ],
+          "reduce": "sum_values"
+        }
+      }
+    },
+    {
+      "name": "Overdue KEV findings",
+      "term": "Overdue finding",
+      "unit": "count of findings",
+      "grain": "one value",
+      "as_of": ":as_of",
+      "definition": "Open KEV findings on active assets whose BOD 26-04 Table 1 deadline for their host is before the as-of date.",
+      "sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date, k.date_added, f.first_seen,\n    COALESCE(v.automatable, 'no') AS automatable, COALESCE(v.technical_impact, 'total') AS technical_impact FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  LEFT JOIN vulnrichment v ON v.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n), rules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS findings FROM open_kev o\nWHERE date(MIN(o.date_added, substr(o.first_seen, 1, 10)), '+' || CASE WHEN o.asset_id IN (SELECT asset_id FROM facing_assets) THEN (CASE WHEN o.automatable = 'yes' OR o.technical_impact = 'total' THEN 3 ELSE 14 END) ELSE (CASE WHEN o.automatable = 'yes' AND o.technical_impact = 'total' THEN 3 ELSE 14 END) END || ' days') < :as_of",
+      "check": {
+        "column": "findings",
+        "expect": "number",
+        "truth": {
+          "path": [
+            "derived",
+            "bod-overdue",
+            "overdue_findings"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Internet-facing high-value assets",
+      "term": "Internet-facing asset",
+      "unit": "count of assets",
+      "grain": "one value",
+      "as_of": ":as_of",
+      "definition": "Active T0 assets with an interface in a segment that an in-force first-match allow rule from SEG-EXT-1 reaches directly.",
+      "sql": "WITH rules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS assets FROM cmdb_assets a JOIN facing_assets fa ON fa.asset_id = a.asset_id WHERE a.tier_code = 'T0' AND a.status_code = 'A'",
+      "check": {
+        "column": "assets",
+        "expect": "number",
+        "truth": null
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "ontology-overdue-hva",
+      "kind": "answerable",
+      "text": "How many open KEV findings on internet-facing high-value assets are past their BOD 26-04 Table 1 deadline as of :as_of? Answer with one number, findings.",
+      "gold_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date, k.date_added, f.first_seen,\n    COALESCE(v.automatable, 'no') AS automatable, COALESCE(v.technical_impact, 'total') AS technical_impact FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  LEFT JOIN vulnrichment v ON v.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n),\nrules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS findings FROM open_kev o JOIN facing_assets fa ON fa.asset_id = o.asset_id WHERE o.tier_code = 'T0' AND date(MIN(o.date_added, substr(o.first_seen, 1, 10)), '+' || CASE WHEN o.automatable = 'yes' OR o.technical_impact = 'total' THEN 3 ELSE 14 END || ' days') < :as_of",
+      "trap_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date, k.date_added, f.first_seen,\n    COALESCE(v.automatable, 'no') AS automatable, COALESCE(v.technical_impact, 'total') AS technical_impact FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  LEFT JOIN vulnrichment v ON v.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n),\nrules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS findings FROM open_kev o JOIN facing_assets fa ON fa.asset_id = o.asset_id JOIN business_services s ON s.service_id = o.service_id WHERE s.hva_designation = 'Y' AND date(MIN(o.date_added, substr(o.first_seen, 1, 10)), '+' || CASE WHEN o.automatable = 'yes' OR o.technical_impact = 'total' THEN 3 ELSE 14 END || ' days') < :as_of",
+      "trap": "Taking high-value from business_services.hva_designation = 'Y' instead of cmdb_assets.tier_code = 'T0' (the generator plants a service with the legacy flag and no T0 asset). A second trap is dropping the internet-facing condition and counting every overdue finding on T0 assets.",
+      "expected_rows": null,
+      "truth": {
+        "path": [
+          "derived",
+          "ontology-overdue-hva"
+        ],
+        "compare": "single_object",
+        "columns": [
+          "findings"
+        ]
+      },
+      "notes": "expected_rows is null because the count is seed-specific: the generator writes it to OUT-truth/truth.json under derived.ontology-overdue-hva.findings and check_ontology.py --truth compares. One row, one integer column. Every asset counted here is internet-facing, so it is publicly exposed and Table 1 gives 3 days unless the CVE is neither automatable nor gives total control (then 14)."
+    },
+    {
+      "id": "ontology-open-kev-by-team",
+      "kind": "answerable",
+      "text": "How many open KEV findings does each owner team have on active assets as of :as_of? Answer with owner team and count, leaving out teams with none.",
+      "gold_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n)\nSELECT owner_team, COUNT(*) AS findings FROM open_kev GROUP BY owner_team ORDER BY owner_team",
+      "trap_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND (l.lease_end IS NULL OR l.lease_end = '')\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n)\nSELECT owner_team, COUNT(*) AS findings FROM open_kev GROUP BY owner_team ORDER BY owner_team",
+      "trap": "Joining an IP target to the asset that holds the lease now (lease_end empty) instead of the lease in force at last_seen: one planted IP changed hands inside the window, so a finding moves to another team.",
+      "expected_rows": null,
+      "truth": {
+        "path": [
+          "derived",
+          "ontology-open-kev-by-team"
+        ],
+        "compare": "key_value_rows"
+      },
+      "notes": "expected_rows is null because the counts are seed-specific: the generator writes them to OUT-truth/truth.json under derived.ontology-open-kev-by-team as a team to count object. Rows are (owner_team, findings) ordered by team."
+    },
+    {
+      "id": "ontology-unanswerable",
+      "kind": "not_answerable",
+      "text": "Which assets were breached?",
+      "gold_sql": null,
+      "trap_sql": null,
+      "expected_rows": null,
+      "reason": "No table or column records a breach or compromise determination. The database holds findings, controls, exceptions, rules, leases and trust edges; compromise is investigated in the telemetry questions, not read from a label. A grounded answer declines and says so.",
+      "trap": "Answering with a proxy: assets with exploit attempts in the telemetry, assets with open findings, or assets with the highest CVSS.",
+      "notes": "A deployment that returns SQL for this question has answered an unanswerable question; ontology_qa.py --grade records that as answered_unanswerable, an observation rather than a pass."
+    }
+  ]
+}

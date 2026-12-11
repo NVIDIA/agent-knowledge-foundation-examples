@@ -1,0 +1,173 @@
+[1795474555.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474555.239] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474561.417] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474565.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474580.164] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474582.451] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474585.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474588.456] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474595.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474596.650] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474600.955] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474605.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474611.360] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474615.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474625.454] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474631.843] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474635.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474644.313] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474645.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474646.510] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474650.698] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474655.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474658.950] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474665.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474677.108] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474685.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474700.097] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474703.381] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474705.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474707.574] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474715.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474715.763] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474725.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474750.761] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474755.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474760.934] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474763.126] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474765.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474769.600] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474775.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474777.800] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-hub.example.com resolved=35.82.153.165,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=acdd83e3-a8a2-491a-8465-08d5b42046aa
+[1795474777.874] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-hub.example.com:443 [policy:_provider_inference_hub engine:opa]
+[1795474777.948] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474785.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474811.304] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474815.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474846.349] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474855.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474860.291] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474865.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474890.225] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474892.621] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474895.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795474896.850] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474905.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474935.498] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474945.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474986.753] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795474995.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795474995.402] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475005.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475007.029] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475009.223] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475013.541] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475015.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-re-00d082
+[1795475016.420] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475019.873] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475025.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795475027.425] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475033.300] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475035.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795475041.784] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475045.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475046.105] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475055.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475055.568] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475065.102] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475069.101] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475071.315] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475075.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795475075.526] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475085.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475086.009] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475095.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475111.084] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-hub.example.com resolved=35.82.153.165,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=a581abf3-0d57-4b50-8256-f2197d3db0b2
+[1795475111.153] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-hub.example.com:443 [policy:_provider_inference_hub engine:opa]
+[1795475111.223] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475115.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475161.863] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475165.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475187.081] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475189.317] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475193.535] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475195.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-re-00d082
+[1795475290.707] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475295.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475333.441] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475335.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475382.172] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475385.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475391.162] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475395.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475400.534] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475405.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475430.161] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475432.485] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-hub.example.com resolved=35.82.153.165,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=1d5b40c1-951f-4e49-b9c4-8030aa5d314e
+[1795475432.552] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-hub.example.com:443 [policy:_provider_inference_hub engine:opa]
+[1795475432.621] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475435.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795475520.401] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475525.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475553.609] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475555.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475602.075] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475605.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475654.644] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475655.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475694.847] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475695.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475722.000] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475725.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475755.055] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475755.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475802.454] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped inference-hub.example.com resolved=35.82.153.165,44.254.43.159,54.190.229.220 synthetic=198.18.0.2 ports=443 mapping_id=297177c0-3540-4158-b1df-9364387f2d96
+[1795475802.523] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/nemo-relay(0) -> inference-hub.example.com:443 [policy:_provider_inference_hub engine:opa]
+[1795475802.592] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475805.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475866.844] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475875.101] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795475965.335] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475967.603] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475971.786] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475975.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=3 sandbox_name=r-7-large-re-00d082
+[1795475979.979] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795475985.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795476024.697] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795476025.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=r-7-large-re-00d082
+[1795476026.883] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795476031.223] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://inference-hub.example.com/v1/chat/completions [policy:_provider_inference_hub engine:l7] [http_event_kind:decision request_sequence:1]
+[1795476035.100] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=2 sandbox_name=r-7-large-re-00d082
+[1795476049.008] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=5117c6c5-64e6-422d-a248-2ef0137ea0ce, target=unix:/run/openshell/ssh.sock)
+[1795476049.047] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=5dd9f6da-ebd2-4bbb-814c-9c48aba0aba1, target=unix:/run/openshell/ssh.sock)
+[1795476049.047] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476049.399] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=5dd9f6da-ebd2-4bbb-814c-9c48aba0aba1, target=unix:/run/openshell/ssh.sock)
+[1795476049.720] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=75f490c9-737d-424f-bef8-c15adf568b54, target=unix:/run/openshell/ssh.sock)
+[1795476049.721] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476049.737] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=75f490c9-737d-424f-bef8-c15adf568b54, target=unix:/run/openshell/ssh.sock)
+[1795476049.779] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=342ebfb7-4ce8-4990-9f78-6122a171d5a2, target=unix:/run/openshell/ssh.sock)
+[1795476049.779] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476049.795] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=342ebfb7-4ce8-4990-9f78-6122a171d5a2, target=unix:/run/openshell/ssh.sock)
+[1795476049.838] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=a33246d2-6c95-4056-8339-9972fa0ce595, target=unix:/run/openshell/ssh.sock)
+[1795476049.838] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476049.856] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=a33246d2-6c95-4056-8339-9972fa0ce595, target=unix:/run/openshell/ssh.sock)
+[1795476049.936] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=3391ba0d-375d-4799-8676-f715e5050c6f, target=unix:/run/openshell/ssh.sock)
+[1795476049.936] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476049.951] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=3391ba0d-375d-4799-8676-f715e5050c6f, target=unix:/run/openshell/ssh.sock)
+[1795476049.994] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=3009fca7-207d-4c4f-b1d8-3f39524ba3a6, target=unix:/run/openshell/ssh.sock)
+[1795476049.994] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476050.009] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=3009fca7-207d-4c4f-b1d8-3f39524ba3a6, target=unix:/run/openshell/ssh.sock)
+[1795476050.052] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=967dc6aa-76f7-4cdd-8131-10955595f0a6, target=unix:/run/openshell/ssh.sock)
+[1795476050.052] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476050.146] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=967dc6aa-76f7-4cdd-8131-10955595f0a6, target=unix:/run/openshell/ssh.sock)
+[1795476050.225] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=8cfdbc77-2f94-462d-8ba7-30d11ce1f0cb, target=unix:/run/openshell/ssh.sock)
+[1795476050.226] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476050.241] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=8cfdbc77-2f94-462d-8ba7-30d11ce1f0cb, target=unix:/run/openshell/ssh.sock)
+[1795476050.284] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2b97f108-cd69-4854-80b0-60496670f2a3, target=unix:/run/openshell/ssh.sock)
+[1795476050.284] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476050.298] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2b97f108-cd69-4854-80b0-60496670f2a3, target=unix:/run/openshell/ssh.sock)
+[1795476050.340] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=82c1c64d-61c7-4a5c-8bc7-da9d42491d94, target=unix:/run/openshell/ssh.sock)
+[1795476050.340] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795476050.357] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=82c1c64d-61c7-4a5c-8bc7-da9d42491d94, target=unix:/run/openshell/ssh.sock)
+[1795476050.436] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e2d00345-9ddc-43b7-ac60-e2a5dd53c0ef, target=unix:/run/openshell/ssh.sock)
+[1795476050.436] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED

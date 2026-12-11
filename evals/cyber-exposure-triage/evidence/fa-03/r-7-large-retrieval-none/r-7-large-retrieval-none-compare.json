@@ -1,0 +1,169 @@
+{
+  "runs": [
+    {
+      "dir": "runs/r-7-large-retrieval-none-grade",
+      "run": "r-7-large-retrieval-none",
+      "seed": 7,
+      "arm": "retrieval=none,ontology=schema,gpu=cpu,model=frontier",
+      "arms": {
+        "retrieval": "none",
+        "ontology": "schema",
+        "gpu": "cpu",
+        "model": "frontier"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    }
+  ],
+  "excluded": [],
+  "included": 1,
+  "seeds": [
+    "7"
+  ],
+  "capabilities": {
+    "retrieval": {
+      "measures": [
+        "retrieval",
+        "all"
+      ],
+      "paired": 0,
+      "arms": {
+        "none": {
+          "runs": 1,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 2,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 3,
+          "accuracy": 0.6667,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "fp_rate": 0.0,
+            "missed": 0.0833,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 1582.212,
+            "tool_calls": 61.0,
+            "tokens": 6051933.0,
+            "cost_usd": 3.048,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "ontology": {
+      "measures": [
+        "ontology",
+        "all"
+      ],
+      "paired": 0,
+      "arms": {
+        "schema": {
+          "runs": 1,
+          "pass": 5,
+          "fail": 1,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 6,
+          "accuracy": 0.8333,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "fp_rate": 0.0,
+            "missed": 0.0833,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 1582.212,
+            "tool_calls": 61.0,
+            "tokens": 6051933.0,
+            "cost_usd": 3.048,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "gpu": {
+      "measures": [
+        "gpu",
+        "all"
+      ],
+      "paired": 0,
+      "arms": {
+        "cpu": {
+          "runs": 1,
+          "pass": 6,
+          "fail": 2,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 8,
+          "accuracy": 0.75,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "fp_rate": 0.0,
+            "missed": 0.0833,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 1582.212,
+            "tool_calls": 61.0,
+            "tokens": 6051933.0,
+            "cost_usd": 3.048,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "model": {
+      "measures": "every graded task",
+      "paired": 0,
+      "arms": {
+        "frontier": {
+          "runs": 1,
+          "pass": 14,
+          "fail": 3,
+          "blocked": 2,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 17,
+          "accuracy": 0.8235,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "fp_rate": 0.0,
+            "missed": 0.0833,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 1582.212,
+            "tool_calls": 61.0,
+            "tokens": 6051933.0,
+            "cost_usd": 3.048,
+            "runs": 1
+          }
+        }
+      }
+    }
+  },
+  "note": "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+}

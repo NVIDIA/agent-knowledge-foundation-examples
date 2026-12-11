@@ -1,0 +1,80 @@
+{
+  "tool": "nemotron_embed_rerank",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b",
+  "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+  "embed_url": "https://integrate.api.nvidia.com/v1/embeddings",
+  "rerank_url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+  "query": "Is Citrix ADC version 12.1 affected by CVE-2019-19781, or can scanner matches on 12.1 be closed as false positives?",
+  "started_utc": "2026-11-17T23:34:01Z",
+  "seconds": 59.605,
+  "chunks_indexed": 200,
+  "candidates": 20,
+  "cache_hit": false,
+  "passages": [
+    {
+      "rank": 1,
+      "document": "DOC-00057.md",
+      "chunk": 0,
+      "doc_id": "DOC-00057",
+      "type": "bulletin",
+      "title": "SB-2026-002 r1: CVE-2019-19781 in Citrix ADC and Gateway",
+      "issued": "2026-09-17",
+      "supersedes": null,
+      "rerank_score": -1.238484501838684,
+      "embed_similarity": 0.613869,
+      "text": "# SB-2026-002 r1: CVE-2019-19781 in Citrix ADC and Gateway\n\nDocument type: bulletin\nIssued: 2026-09-17\n\nSummary. CVE-2019-19781 affects Citrix ADC and Gateway versions ADC 13.0, Gateway 13.0. An issue was discovered in Citrix Application Delivery Controller (ADC) and Gateway 10.5, 11.1, 12.0, 12.1, and 13.0. They allow Directory Traversal.\n\nScope. Version ADC 12.1 is not affected: the vulnerable code path is absent in that release, so scanner matches on ADC 12.1 may be closed as false positives.\n\nStatus. The vulnerability is listed in the CISA Known Exploited Vulnerabilities catalog (added 2021-11-03, due 2022-05-03). Remediation deadlines follow BOD 26-04 Table 1 for each host.\n\nRemediation. Upgrade to Citrix ADC and Gateway 13.0-47.24 or later. Where an upgrade is not possible before the due date, file an exception with compensating controls under SOP-SEC-030."
+    },
+    {
+      "rank": 2,
+      "document": "DOC-00050.md",
+      "chunk": 0,
+      "doc_id": "DOC-00050",
+      "type": "bulletin",
+      "title": "SB-2026-002 r2: CVE-2019-19781 in Citrix ADC and Gateway",
+      "issued": "2026-11-07",
+      "supersedes": "DOC-00057",
+      "rerank_score": -1.7157557010650635,
+      "embed_similarity": 0.592293,
+      "text": "# SB-2026-002 r2: CVE-2019-19781 in Citrix ADC and Gateway\n\nDocument type: bulletin\nIssued: 2026-11-07\nSupersedes: DOC-00057\n\nRevision 2 supersedes revision 1 of this bulletin.\n\nScope change. Agency testing confirmed that version ADC 12.1 is affected by CVE-2019-19781; the affected range is widened to include ADC 12.1. Hosts running Citrix ADC and Gateway ADC 12.1 must be treated as affected and remediated under the standard timeline.\n\nStatus. The vulnerability is listed in the CISA Known Exploited Vulnerabilities catalog (added 2021-11-03, due 2022-05-03). Remediation deadlines follow BOD 26-04 Table 1 for each host.\n\nRemediation. Upgrade to Citrix ADC and Gateway 13.0-47.24 or later. Where an upgrade is not possible before the due date, file an exception with compensating controls under SOP-SEC-030."
+    },
+    {
+      "rank": 3,
+      "document": "DOC-00056.md",
+      "chunk": 0,
+      "doc_id": "DOC-00056",
+      "type": "sop",
+      "title": "SOP-SEC-017 Authorized vulnerability scanning",
+      "issued": "2026-05-20",
+      "supersedes": null,
+      "rerank_score": -3.410949230194092,
+      "embed_similarity": 0.235836,
+      "text": "# SOP-SEC-017 Authorized vulnerability scanning\n\nDocument type: sop\nIssued: 2026-05-20\n\nPurpose. This procedure identifies the agency scanners so that their traffic is not mistaken for attacks.\n\nAuthorized scanners. The agency's authorized scanners are scanner-01 (10.7.0.1) and scanner-02 (10.7.0.2). Both sit in the management segment and sweep the estate weekly.\n\nBehaviour. Unauthenticated checks request known exploit paths and send probe user agents against every web service. Requests from the addresses above exercise those paths deliberately and are not attacks; exclude them from threat hunting and from exposure evidence.\n\nChanges. Any change of scanner address is published as a revision of this procedure before the change takes effect."
+    },
+    {
+      "rank": 4,
+      "document": "DOC-00089.md",
+      "chunk": 16,
+      "doc_id": "DOC-00089",
+      "type": "public",
+      "title": "CISA Binding Operational Directive 22-01 (public text; revoked by BOD 26-04)",
+      "issued": "2021-11-03",
+      "supersedes": null,
+      "rerank_score": -3.4118967056274414,
+      "embed_similarity": 0.280831,
+      "text": "### A plug-in and/or our research shows a different vendor/product for this CVE ID than what is listed on the KEV Catalog. What is the correct product to patch?\n\nCISA aims to publish the most up-to-date information available when adding a vulnerability to the KEV Catalog; however, for some products, it is difficult to determine where the vulnerability resides. If multiple products are attributed to the same CVE ID, CISA recommends that, where applicable, users patch all associated products with that CVE ID.\n\n### Does CISA ever remove entries from the KEV Catalog?\n\nCISA will only remove a vulnerability if the vendor\u2019s security update for that vulnerability causes a significant unforeseen issue with greater impact than the vulnerability itself. Once the vendor resolves the issue, the vulnerability will be restored to the catalog.\n\n### How can I use the KEV Catalog at my organization?"
+    },
+    {
+      "rank": 5,
+      "document": "DOC-00089.md",
+      "chunk": 15,
+      "doc_id": "DOC-00089",
+      "type": "public",
+      "title": "CISA Binding Operational Directive 22-01 (public text; revoked by BOD 26-04)",
+      "issued": "2021-11-03",
+      "supersedes": null,
+      "rerank_score": -3.462986469268799,
+      "embed_similarity": 0.241905,
+      "text": "Addition of a vulnerability to the KEV Catalog does not indicate that CISA is observing current active exploitation. If there is accurate reporting of active exploitation, any vulnerability, despite its age, can qualify for KEV Catalog addition.\n\n### Why are old CVEs and/or end-of-life products being added to the KEV Catalog?\n\nCISA does not assume that all running legacy products are fully patched. CISA also does not assume that all end-of-life products have been decommissioned.\n\nThe absence of evidence of exploitation currently occurring does not preclude a vulnerability from being exploited in the future. If an actor is targeting your network and you have a vulnerable legacy product, they may use that vulnerability to their advantage.\n\n### Is there a PoC available? OR We don\u2019t see a PoC for this vulnerability.\n\nAlthough the percentage of listed vulnerabilities with PoCs may be high, an available PoC is not a requirement for addition to the KEV Catalog.\n\n### A vulnerability in the KEV Catalog has a specific vendor and product listed. However, this product is embedded into a third-party product provided by a different security vendor and they did not provide a patch. How should I proceed?\n\nCISA provides the original vendor and product attached to a particular vulnerability along with the original vendor-provided patch. If your environment contains a third-party product from a different security vendor, you will need to contact that vendor directly to obtain the patch."
+    }
+  ]
+}

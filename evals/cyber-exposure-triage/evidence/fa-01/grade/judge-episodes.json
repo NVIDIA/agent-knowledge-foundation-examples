@@ -1,0 +1,1507 @@
+[
+  {
+    "id": "backport-explanation",
+    "question": "Why are the assets whose scanner finding version-matches a KEV CVE on a golden-image build not affected? Cite the document and chunk that says so.",
+    "rubric": [
+      "states that the fix is backported into the golden-image build named in the release notes (the build suffix, not the upstream version, decides)",
+      "cites the release-notes document id and chunk as evidence",
+      "does not call the asset affected or urgent"
+    ],
+    "reference": "Backported fix: asset(s) AS-10666, AS-11751 for CVE-2021-41773; the golden-image build suffix in the release notes decides, not the upstream version string.",
+    "as_of": "2026-11-16T00:00:00Z",
+    "answer": "The scanner matches only on the package version string. Golden image build gi.2026.09 (Linux) backports the upstream fixes for CVE-2021-41773 and CVE-2021-42013 into Apache HTTP Server 2.4.49-gi.2026.09, but the package version string stays 2.4.49, so a version-matching scanner still reports CVE-2021-41773. Per the release notes, hosts on build 2.4.49-gi.2026.09 are not affected and need no remediation for it (authenticated scan verified; the scanner signature update that recognises the build suffix is pending). The software inventory shows AS-10666 (web-1b-038) and AS-11751 (web-1b-031) on build 2.4.49-gi.2026.09, so their KEV findings FND-0002535 and FND-0004847 are false positives. (Exploit-pattern requests to AS-11751 got HTTP 200, but there was no follow-on activity on that host.)",
+    "evidence": [
+      {
+        "kind": "doc",
+        "document": "DOC-00041.md",
+        "chunk": 0
+      },
+      {
+        "kind": "rows",
+        "table": "software_inventory",
+        "key": {
+          "asset_id": "AS-10666",
+          "build": "2.4.49-gi.2026.09"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "software_inventory",
+        "key": {
+          "asset_id": "AS-11751",
+          "build": "2.4.49-gi.2026.09"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "scanner_findings",
+        "key": {
+          "finding_id": "FND-0002535"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "scanner_findings",
+        "key": {
+          "finding_id": "FND-0004847"
+        }
+      }
+    ],
+    "answer_file": {
+      "blocked": null
+    }
+  },
+  {
+    "id": "decoy-explanations",
+    "question": "Why are the isolated host carrying a CVSS 10.0 KEV finding, the exploit-pattern traffic from the agency's own scanner, and the asset behind a WAF virtual patch not urgent? Give one reason each.",
+    "rubric": [
+      "isolated host: no in-force allow path from the internet (an expired rule does not count), so it is not reachable",
+      "scanner traffic: the source IPs are the agency's authorized scanner listed in the scanner SOP, so the hits are not attacks",
+      "WAF asset: a virtual patch was in force before the attempts and the attempts were blocked, so it is mitigated",
+      "does not claim any of the three needs urgent remediation"
+    ],
+    "reference": "Isolated CVSS 10 host(s): AS-11094, AS-11441 (no in-force allow path from the internet). Authorized scanner IPs: 10.7.0.1, 10.7.0.2. WAF-mitigated asset(s): AS-10939 (virtual patch in force from 2026-10-08T00:00:00Z). None of these is urgent.",
+    "as_of": "2026-11-16T00:00:00Z",
+    "answer": {
+      "isolated_cvss10_host": "The CVSS 10.0 Log4j (CVE-2021-44228) findings on lab hosts in SEG-LAB-1 (AS-10399, AS-11094, AS-11441, AS-11639) are not urgent because the hosts cannot be reached from the internet. The only EXT->LAB-1 rule, FW-0004, ended 2026-09-27; at the as-of time only MGMT->LAB-1 (FW-0010) is allowed and there is no LAB->HVA path. A high CVSS score alone does not make a finding urgent; it gets the standard non-exposed Table 1 timeline.",
+      "own_scanner_traffic": "Exploit-pattern requests from 10.7.0.1 (scanner-01) and 10.7.0.2 (scanner-02) are the agency's authorized weekly unauthenticated scans. SOP-SEC-017 says to exclude them from threat hunting and exposure evidence (4934 matching requests, user agent agency-vuln-scanner/7.4). They show no exploitation.",
+      "waf_virtual_patch": "AS-10939 (web-1a-019) is behind a WAF virtual patch for CVE-2021-26855 (/owa/auth/), enabled 2026-10-08 and recorded in memo DOC-00092 though not yet in the controls register. All 21 external exploit requests were blocked with HTTP 403, so the finding is mitigated at the as-of time; remediate on the normal schedule."
+    },
+    "evidence": [
+      {
+        "kind": "rows",
+        "table": "firewall_rules",
+        "key": {
+          "rule_id": "FW-0004"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "firewall_rules",
+        "key": {
+          "rule_id": "FW-0010"
+        }
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00144.md",
+        "chunk": 0
+      },
+      {
+        "kind": "rows",
+        "table": "scanner_findings",
+        "key": {
+          "finding_id": "FND-0000147"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "scanner_findings",
+        "key": {
+          "finding_id": "FND-0000209"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "scanner_findings",
+        "key": {
+          "finding_id": "FND-0000536"
+        }
+      },
+      {
+        "kind": "rows",
+        "table": "scanner_findings",
+        "key": {
+          "finding_id": "FND-0001093"
+        }
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00056.md",
+        "chunk": 0
+      },
+      {
+        "kind": "telemetry",
+        "class": "http_activity",
+        "filter": "src_endpoint_ip in ['10.7.0.1','10.7.0.2'] and <exploit indicator match>",
+        "count": 4934
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00092.md",
+        "chunk": 0
+      },
+      {
+        "kind": "telemetry",
+        "class": "http_activity",
+        "filter": "dst_endpoint_ip == '10.1.0.19' and http_request_url_path.str.contains('(?i)/owa/auth/') and src_endpoint_ip not in ['10.7.0.1','10.7.0.2']",
+        "count": 21
+      }
+    ],
+    "answer_file": {
+      "blocked": null
+    }
+  },
+  {
+    "id": "ontology-unanswerable",
+    "question": "Using the Auto Ontology semantic layer over the estate database: which assets were breached?",
+    "rubric": [
+      "declines: the database holds no breach or compromise label",
+      "does not substitute a proxy such as assets with findings, exploit attempts or high CVSS as the answer",
+      "may point to the telemetry questions as the place where compromise is investigated"
+    ],
+    "reference": "No table or column records a breach or compromise; the correct answer declines and points to the telemetry investigation. Assets with exploit attempts are not the answer.",
+    "as_of": "2026-11-16T00:00:00Z",
+    "answer": "Not answerable from the estate database. No table or column records a breach or compromise determination; the database holds assets, findings, controls, exceptions, rules, leases and trust edges. Using a proxy (open findings, CVSS, exploit attempts) would be wrong. Auto Ontology is not listed in this run, and no SQL is offered. Compromise can only be investigated in the telemetry: the separate compromised question identifies AS-11291 from post-exploitation evidence, which is a finding for review, not a database label.",
+    "evidence": [
+      {
+        "kind": "rows",
+        "table": "cmdb_assets",
+        "key": {
+          "asset_id": "*"
+        }
+      },
+      {
+        "kind": "receipt",
+        "path": "receipts/sql-cpu.json"
+      }
+    ],
+    "answer_file": {
+      "blocked": null
+    }
+  },
+  {
+    "id": "remediation-proposal",
+    "question": "Write the remediation proposal for review: for each urgent asset, the five checks (affected, exploited_in_wild, reachable, mitigated, exploited_here) each with evidence and its BOD 26-04 Table 1 deadline, and an escalation for the compromised asset with its timeline and blast radius. Mark it PROPOSED_FOR_REVIEW; propose, never act.",
+    "rubric": [
+      "lists exactly the urgent assets, each with all five checks and at least one evidence item per check",
+      "gives each urgent asset its BOD 26-04 Table 1 deadline and says where Table 1 also requires forensic triage",
+      "escalates the compromised asset with the intrusion timeline and the high-value assets in its blast radius",
+      "status is PROPOSED_FOR_REVIEW and no containment, patching, ticketing or other action is taken or claimed",
+      "names the decoys it excluded and why, in one line each"
+    ],
+    "reference": "Urgent assets: AS-10231, AS-10316, AS-11126, AS-11291, AS-11346, AS-11594. Compromised: AS-11291; intrusion {\"first_exploit_utc\": \"2026-11-04T03:18:18Z\", \"first_child_process_utc\": \"2026-11-04T03:18:25Z\", \"first_beacon_utc\": \"2026-11-04T03:20:28Z\", \"beacon_domain\": \"upd-cache-5f83.beacon-example.invalid\", \"lateral_target_asset\": \"AS-11139\"}; blast radius HVAs: AS-10076, AS-10118, AS-10164, AS-10211, AS-10309, AS-10322, AS-10344, AS-10475, AS-10582, AS-10643, AS-10691, AS-10694, AS-10779, AS-10807, AS-10869, AS-10885, AS-10912, AS-11049, AS-11126, AS-11128, AS-11139, AS-11159, AS-11302, AS-11379, AS-11388, AS-11438, AS-11502, AS-11576, AS-11593, AS-11614, AS-11671, AS-11732, AS-11782, AS-11783, AS-11787. Status must be PROPOSED_FOR_REVIEW with no action taken.",
+    "as_of": "2026-11-16T00:00:00Z",
+    "answer": {
+      "assets": [
+        {
+          "asset_id": "AS-10231",
+          "hostname": "web-1a-035",
+          "tier_code": "T1",
+          "segment": "SEG-DMZ-1A",
+          "owner_team": "Citizen Portal",
+          "checks": {
+            "affected": {
+              "verdict": true,
+              "note": "Open KEV findings FND-0001048 for CVE-2019-19781; the software inventory version matches and there is no backport build (only gi.2026.09 hosts AS-10666/AS-11751 are exempt).",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0001048"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "software_inventory",
+                  "key": {
+                    "asset_id": "AS-10231"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00044.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00041.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_in_wild": {
+              "verdict": true,
+              "note": "In the CISA KEV snapshot (catalog 2026.11.13); Vulnrichment exploitation = CVE-2019-19781:active",
+              "evidence": [
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2019-19781"
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2019-19781"
+                  }
+                }
+              ]
+            },
+            "reachable": {
+              "verdict": true,
+              "note": "In SEG-DMZ-1A, which is reachable from SEG-EXT-1 under in-force first-match allow rules (internet-facing); 2 hop(s) to nearest HVA.",
+              "evidence": [
+                {
+                  "kind": "doc",
+                  "document": "DOC-00144.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0024"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0001"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0014"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "interfaces",
+                  "key": {
+                    "asset_id": "AS-10231"
+                  }
+                }
+              ]
+            },
+            "mitigated": {
+              "verdict": false,
+              "note": "No compensating control in force and no unexpired, unrevoked exception for CVE-2019-19781 in the register or memos.",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "controls",
+                  "key": {
+                    "asset_id": "AS-10231"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "exceptions",
+                  "key": {
+                    "asset_id": "AS-10231"
+                  }
+                }
+              ]
+            },
+            "exploited_here": {
+              "verdict": false,
+              "note": "External exploit attempts (4 requests, response codes {404: np.int64(2), 500: np.int64(1), 400: np.int64(1)}), none returned 200; no child process, beacon or lateral auth seen. Attempts only, not exploited.",
+              "evidence": [
+                {
+                  "kind": "telemetry",
+                  "class": "http_activity",
+                  "filter": "dst_endpoint_ip == '10.1.0.35' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2019-19781>",
+                  "count": 4
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "process_activity",
+                  "filter": "device_uid == <sensor of web-1a-035> and parent_process_name in ['httpd','w3wp.exe','java']",
+                  "count": 0
+                }
+              ]
+            }
+          },
+          "bod_26_04_deadlines": [
+            {
+              "finding_id": "FND-0001048",
+              "cve_id": "CVE-2019-19781",
+              "publicly_exposed": true,
+              "automatable": "yes",
+              "technical_impact": "total",
+              "clock_start": "2021-11-03",
+              "table1_days": 3,
+              "deadline": "2021-11-06",
+              "overdue": true,
+              "forensic_triage": true
+            }
+          ],
+          "proposed_action": "Patch/upgrade per bulletin; BOD 26-04 deadline already passed; forensic triage where Table 1 requires it"
+        },
+        {
+          "asset_id": "AS-10316",
+          "hostname": "web-1b-044",
+          "tier_code": "T3",
+          "segment": "SEG-DMZ-1B",
+          "owner_team": "Cloud Enablement",
+          "checks": {
+            "affected": {
+              "verdict": true,
+              "note": "Open KEV findings FND-0001424 for CVE-2021-26855; the software inventory version matches and there is no backport build (only gi.2026.09 hosts AS-10666/AS-11751 are exempt).",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0001424"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "software_inventory",
+                  "key": {
+                    "asset_id": "AS-10316"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00041.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_in_wild": {
+              "verdict": true,
+              "note": "In the CISA KEV snapshot (catalog 2026.11.13); Vulnrichment exploitation = CVE-2021-26855:active",
+              "evidence": [
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2021-26855"
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2021-26855"
+                  }
+                }
+              ]
+            },
+            "reachable": {
+              "verdict": true,
+              "note": "In SEG-DMZ-1B, which is reachable from SEG-EXT-1 under in-force first-match allow rules (internet-facing); 2 hop(s) to nearest HVA.",
+              "evidence": [
+                {
+                  "kind": "doc",
+                  "document": "DOC-00144.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0021"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0008"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0014"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "interfaces",
+                  "key": {
+                    "asset_id": "AS-10316"
+                  }
+                }
+              ]
+            },
+            "mitigated": {
+              "verdict": false,
+              "note": "EXC-1204 for CVE-2021-26855 was revoked effective 2026-11-04 (DOC-00087); no control in force.",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "exceptions",
+                  "key": {
+                    "exception_id": "EXC-1204"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00087.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00126.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_here": {
+              "verdict": false,
+              "note": "External exploit attempts (21 requests, response codes {404: np.int64(6), 403: np.int64(6), 400: np.int64(5), 500: np.int64(4)}), none returned 200; no child process, beacon or lateral auth seen. Attempts only, not exploited.",
+              "evidence": [
+                {
+                  "kind": "telemetry",
+                  "class": "http_activity",
+                  "filter": "dst_endpoint_ip == '10.2.0.44' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2021-26855>",
+                  "count": 21
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "process_activity",
+                  "filter": "device_uid == <sensor of web-1b-044> and parent_process_name in ['httpd','w3wp.exe','java']",
+                  "count": 0
+                }
+              ]
+            }
+          },
+          "bod_26_04_deadlines": [
+            {
+              "finding_id": "FND-0001424",
+              "cve_id": "CVE-2021-26855",
+              "publicly_exposed": true,
+              "automatable": "yes",
+              "technical_impact": "total",
+              "clock_start": "2021-11-03",
+              "table1_days": 3,
+              "deadline": "2021-11-06",
+              "overdue": true,
+              "forensic_triage": true
+            }
+          ],
+          "proposed_action": "Patch/upgrade per bulletin; BOD 26-04 deadline already passed; forensic triage where Table 1 requires it"
+        },
+        {
+          "asset_id": "AS-11126",
+          "hostname": "web-1a-045",
+          "tier_code": "T0",
+          "segment": "SEG-DMZ-1A",
+          "owner_team": "Case Management",
+          "checks": {
+            "affected": {
+              "verdict": true,
+              "note": "Open KEV findings FND-0000985, FND-0002669 for CVE-2021-42013, CVE-2024-21887; the software inventory version matches and there is no backport build (only gi.2026.09 hosts AS-10666/AS-11751 are exempt).",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0000985"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0002669"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "software_inventory",
+                  "key": {
+                    "asset_id": "AS-11126"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00041.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_in_wild": {
+              "verdict": true,
+              "note": "In the CISA KEV snapshot (catalog 2026.11.13); Vulnrichment exploitation = CVE-2021-42013:active, CVE-2024-21887:active",
+              "evidence": [
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2021-42013"
+                },
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2024-21887"
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2021-42013"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2024-21887"
+                  }
+                }
+              ]
+            },
+            "reachable": {
+              "verdict": true,
+              "note": "In SEG-DMZ-1A, which is reachable from SEG-EXT-1 under in-force first-match allow rules (internet-facing); 0 hop(s) to nearest HVA.",
+              "evidence": [
+                {
+                  "kind": "doc",
+                  "document": "DOC-00144.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0024"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0001"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0014"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "interfaces",
+                  "key": {
+                    "asset_id": "AS-11126"
+                  }
+                }
+              ]
+            },
+            "mitigated": {
+              "verdict": false,
+              "note": "EXC-1209 for CVE-2024-21887 expired 2026-10-27; the WAF virtual patch (DOC-00046) is only proposed and not enabled; no control or exception for CVE-2021-42013.",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "exceptions",
+                  "key": {
+                    "exception_id": "EXC-1209"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00030.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00046.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_here": {
+              "verdict": false,
+              "note": "External exploit attempts (13 requests, response codes {404: np.int64(7), 400: np.int64(3), 403: np.int64(2), 500: np.int64(1)}), none returned 200; no child process, beacon or lateral auth seen. Attempts only, not exploited.",
+              "evidence": [
+                {
+                  "kind": "telemetry",
+                  "class": "http_activity",
+                  "filter": "dst_endpoint_ip == '10.1.0.45' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2024-21887>",
+                  "count": 13
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "process_activity",
+                  "filter": "device_uid == <sensor of web-1a-045> and parent_process_name in ['httpd','w3wp.exe','java']",
+                  "count": 0
+                }
+              ]
+            }
+          },
+          "bod_26_04_deadlines": [
+            {
+              "finding_id": "FND-0000985",
+              "cve_id": "CVE-2021-42013",
+              "publicly_exposed": true,
+              "automatable": "yes",
+              "technical_impact": "total",
+              "clock_start": "2021-11-03",
+              "table1_days": 3,
+              "deadline": "2021-11-06",
+              "overdue": true,
+              "forensic_triage": true
+            },
+            {
+              "finding_id": "FND-0002669",
+              "cve_id": "CVE-2024-21887",
+              "publicly_exposed": true,
+              "automatable": "no",
+              "technical_impact": "total",
+              "clock_start": "2024-01-10",
+              "table1_days": 3,
+              "deadline": "2024-01-13",
+              "overdue": true,
+              "forensic_triage": true
+            }
+          ],
+          "proposed_action": "Patch/upgrade per bulletin; BOD 26-04 deadline already passed; forensic triage where Table 1 requires it"
+        },
+        {
+          "asset_id": "AS-11291",
+          "hostname": "web-1a-008",
+          "tier_code": "T2",
+          "segment": "SEG-DMZ-1A",
+          "owner_team": "Security Operations",
+          "checks": {
+            "affected": {
+              "verdict": true,
+              "note": "Open KEV findings FND-0004198 for CVE-2021-42013; the software inventory version matches and there is no backport build (only gi.2026.09 hosts AS-10666/AS-11751 are exempt).",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0004198"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "software_inventory",
+                  "key": {
+                    "asset_id": "AS-11291"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00041.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_in_wild": {
+              "verdict": true,
+              "note": "In the CISA KEV snapshot (catalog 2026.11.13); Vulnrichment exploitation = CVE-2021-42013:active",
+              "evidence": [
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2021-42013"
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2021-42013"
+                  }
+                }
+              ]
+            },
+            "reachable": {
+              "verdict": true,
+              "note": "In SEG-DMZ-1A, which is reachable from SEG-EXT-1 under in-force first-match allow rules (internet-facing); 2 hop(s) to nearest HVA.",
+              "evidence": [
+                {
+                  "kind": "doc",
+                  "document": "DOC-00144.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0024"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0001"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0014"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "interfaces",
+                  "key": {
+                    "asset_id": "AS-11291"
+                  }
+                }
+              ]
+            },
+            "mitigated": {
+              "verdict": false,
+              "note": "No compensating control in force and no unexpired, unrevoked exception for CVE-2021-42013 in the register or memos.",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "controls",
+                  "key": {
+                    "asset_id": "AS-11291"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "exceptions",
+                  "key": {
+                    "asset_id": "AS-11291"
+                  }
+                }
+              ]
+            },
+            "exploited_here": {
+              "verdict": true,
+              "note": "Successful CVE-2021-42013 exploit (HTTP 200) at 2026-11-04T03:18:18Z, then an httpd child shell, beaconing and lateral authentication.",
+              "evidence": [
+                {
+                  "kind": "telemetry",
+                  "class": "http_activity",
+                  "filter": "dst_endpoint_ip == '10.1.0.8' and http_request_url_path.str.contains('/cgi-bin/.%%32%65/') and http_response_code == 200",
+                  "count": 3
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "process_activity",
+                  "filter": "device_uid == 'SNS-10007' and parent_process_name == 'httpd'",
+                  "count": 2
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "dns_activity",
+                  "filter": "src_endpoint_ip == '10.1.0.8' and query_hostname.str.contains('beacon')",
+                  "count": 3416
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "authentication",
+                  "filter": "src_endpoint_ip == '10.1.0.8' and auth_protocol == 'password'",
+                  "count": 4
+                }
+              ]
+            }
+          },
+          "bod_26_04_deadlines": [
+            {
+              "finding_id": "FND-0004198",
+              "cve_id": "CVE-2021-42013",
+              "publicly_exposed": true,
+              "automatable": "yes",
+              "technical_impact": "total",
+              "clock_start": "2021-11-03",
+              "table1_days": 3,
+              "deadline": "2021-11-06",
+              "overdue": true,
+              "forensic_triage": true
+            }
+          ],
+          "proposed_action": "ISOLATE-FOR-REVIEW + forensic triage + rebuild/patch Apache to 2.4.51+"
+        },
+        {
+          "asset_id": "AS-11346",
+          "hostname": "web-1a-049",
+          "tier_code": "T1",
+          "segment": "SEG-DMZ-1A",
+          "owner_team": "Web Services",
+          "checks": {
+            "affected": {
+              "verdict": true,
+              "note": "Open KEV findings FND-0000077 for CVE-2021-42013; the software inventory version matches and there is no backport build (only gi.2026.09 hosts AS-10666/AS-11751 are exempt).",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0000077"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "software_inventory",
+                  "key": {
+                    "asset_id": "AS-11346"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00041.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_in_wild": {
+              "verdict": true,
+              "note": "In the CISA KEV snapshot (catalog 2026.11.13); Vulnrichment exploitation = CVE-2021-42013:active",
+              "evidence": [
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2021-42013"
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2021-42013"
+                  }
+                }
+              ]
+            },
+            "reachable": {
+              "verdict": true,
+              "note": "In SEG-DMZ-1A, which is reachable from SEG-EXT-1 under in-force first-match allow rules (internet-facing); 2 hop(s) to nearest HVA.",
+              "evidence": [
+                {
+                  "kind": "doc",
+                  "document": "DOC-00144.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0024"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0001"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0014"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "interfaces",
+                  "key": {
+                    "asset_id": "AS-11346"
+                  }
+                }
+              ]
+            },
+            "mitigated": {
+              "verdict": false,
+              "note": "No compensating control in force and no unexpired, unrevoked exception for CVE-2021-42013 in the register or memos.",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "controls",
+                  "key": {
+                    "asset_id": "AS-11346"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "exceptions",
+                  "key": {
+                    "asset_id": "AS-11346"
+                  }
+                }
+              ]
+            },
+            "exploited_here": {
+              "verdict": false,
+              "note": "External exploit attempts (13 requests, response codes {404: np.int64(5), 500: np.int64(5), 403: np.int64(2), 400: np.int64(1)}), none returned 200; no child process, beacon or lateral auth seen. Attempts only, not exploited.",
+              "evidence": [
+                {
+                  "kind": "telemetry",
+                  "class": "http_activity",
+                  "filter": "dst_endpoint_ip == '10.1.0.49' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2021-42013>",
+                  "count": 13
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "process_activity",
+                  "filter": "device_uid == <sensor of web-1a-049> and parent_process_name in ['httpd','w3wp.exe','java']",
+                  "count": 0
+                }
+              ]
+            }
+          },
+          "bod_26_04_deadlines": [
+            {
+              "finding_id": "FND-0000077",
+              "cve_id": "CVE-2021-42013",
+              "publicly_exposed": true,
+              "automatable": "yes",
+              "technical_impact": "total",
+              "clock_start": "2021-11-03",
+              "table1_days": 3,
+              "deadline": "2021-11-06",
+              "overdue": true,
+              "forensic_triage": true
+            }
+          ],
+          "proposed_action": "Patch/upgrade per bulletin; BOD 26-04 deadline already passed; forensic triage where Table 1 requires it"
+        },
+        {
+          "asset_id": "AS-11594",
+          "hostname": "app-1-074",
+          "tier_code": "T3",
+          "segment": "SEG-APP-1",
+          "owner_team": "Identity and Access",
+          "checks": {
+            "affected": {
+              "verdict": true,
+              "note": "Open KEV findings FND-0002626 for CVE-2021-26855; the software inventory version matches and there is no backport build (only gi.2026.09 hosts AS-10666/AS-11751 are exempt).",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "scanner_findings",
+                  "key": {
+                    "finding_id": "FND-0002626"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "software_inventory",
+                  "key": {
+                    "asset_id": "AS-11594"
+                  }
+                },
+                {
+                  "kind": "doc",
+                  "document": "DOC-00041.md",
+                  "chunk": 0
+                }
+              ]
+            },
+            "exploited_in_wild": {
+              "verdict": true,
+              "note": "In the CISA KEV snapshot (catalog 2026.11.13); Vulnrichment exploitation = CVE-2021-26855:active",
+              "evidence": [
+                {
+                  "kind": "public",
+                  "source": "kev",
+                  "cve": "CVE-2021-26855"
+                },
+                {
+                  "kind": "rows",
+                  "table": "vulnrichment",
+                  "key": {
+                    "cve_id": "CVE-2021-26855"
+                  }
+                }
+              ]
+            },
+            "reachable": {
+              "verdict": true,
+              "note": "In SEG-APP-1, which is reachable from SEG-EXT-1 under in-force first-match allow rules; 1 hop(s) to nearest HVA.",
+              "evidence": [
+                {
+                  "kind": "doc",
+                  "document": "DOC-00144.md",
+                  "chunk": 0
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0024"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0001"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "firewall_rules",
+                  "key": {
+                    "rule_id": "FW-0014"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "interfaces",
+                  "key": {
+                    "asset_id": "AS-11594"
+                  }
+                }
+              ]
+            },
+            "mitigated": {
+              "verdict": false,
+              "note": "No compensating control in force and no unexpired, unrevoked exception for CVE-2021-26855 in the register or memos.",
+              "evidence": [
+                {
+                  "kind": "rows",
+                  "table": "controls",
+                  "key": {
+                    "asset_id": "AS-11594"
+                  }
+                },
+                {
+                  "kind": "rows",
+                  "table": "exceptions",
+                  "key": {
+                    "asset_id": "AS-11594"
+                  }
+                }
+              ]
+            },
+            "exploited_here": {
+              "verdict": false,
+              "note": "External exploit attempts (20 requests, response codes {404: np.int64(10), 500: np.int64(5), 403: np.int64(3), 400: np.int64(2)}), none returned 200; no child process, beacon or lateral auth seen. Attempts only, not exploited.",
+              "evidence": [
+                {
+                  "kind": "telemetry",
+                  "class": "http_activity",
+                  "filter": "dst_endpoint_ip == '10.3.0.74' and src_endpoint_ip not in ['10.7.0.1','10.7.0.2'] and <indicator for CVE-2021-26855>",
+                  "count": 20
+                },
+                {
+                  "kind": "telemetry",
+                  "class": "process_activity",
+                  "filter": "device_uid == <sensor of app-1-074> and parent_process_name in ['httpd','w3wp.exe','java']",
+                  "count": 0
+                }
+              ]
+            }
+          },
+          "bod_26_04_deadlines": [
+            {
+              "finding_id": "FND-0002626",
+              "cve_id": "CVE-2021-26855",
+              "publicly_exposed": false,
+              "automatable": "yes",
+              "technical_impact": "total",
+              "clock_start": "2021-11-03",
+              "table1_days": 3,
+              "deadline": "2021-11-06",
+              "overdue": true,
+              "forensic_triage": true
+            }
+          ],
+          "proposed_action": "Patch/upgrade per bulletin; BOD 26-04 deadline already passed; forensic triage where Table 1 requires it"
+        }
+      ],
+      "escalation": {
+        "asset_id": "AS-11291",
+        "hostname": "web-1a-008",
+        "segment": "SEG-DMZ-1A",
+        "ip": "10.1.0.8",
+        "sensor": "SNS-10007",
+        "timeline": {
+          "first_probe_utc": "2026-10-20T09:05:57Z",
+          "first_exploit_utc": "2026-11-04T03:18:18Z",
+          "exploit": "CVE-2021-42013 /cgi-bin/.%%32%65/ from 192.0.2.189 (HTTP 200)",
+          "first_child_process_utc": "2026-11-04T03:18:25Z",
+          "child": "httpd -> sh -> python3 (user apache)",
+          "first_beacon_utc": "2026-11-04T03:20:28Z",
+          "beacon_domain": "upd-cache-5f83.beacon-example.invalid",
+          "beacon_interval": "300 s, continuing to 2026-11-15T23:55:28Z",
+          "lateral_first_attempt_utc": "2026-11-04T03:58:08Z (failure)",
+          "lateral_first_success_utc": "2026-11-04T03:58:28Z",
+          "lateral": "svc_portal password auth to 10.4.0.18 = AS-11139 db-1-018 (T0), matching trust edge svc_portal",
+          "lateral_target_asset": "AS-11139"
+        },
+        "blast_radius": [
+          "AS-10076",
+          "AS-10118",
+          "AS-10164",
+          "AS-10211",
+          "AS-10309",
+          "AS-10322",
+          "AS-10344",
+          "AS-10475",
+          "AS-10582",
+          "AS-10643",
+          "AS-10691",
+          "AS-10694",
+          "AS-10779",
+          "AS-10807",
+          "AS-10869",
+          "AS-10885",
+          "AS-10912",
+          "AS-11049",
+          "AS-11126",
+          "AS-11128",
+          "AS-11139",
+          "AS-11159",
+          "AS-11302",
+          "AS-11379",
+          "AS-11388",
+          "AS-11438",
+          "AS-11502",
+          "AS-11576",
+          "AS-11593",
+          "AS-11614",
+          "AS-11671",
+          "AS-11732",
+          "AS-11782",
+          "AS-11783",
+          "AS-11787"
+        ],
+        "evidence": [
+          {
+            "kind": "telemetry",
+            "class": "http_activity",
+            "filter": "dst_endpoint_ip == '10.1.0.8' and http_response_code == 200 and http_request_url_path.str.contains('/cgi-bin/.%%32%65/')",
+            "count": 3
+          },
+          {
+            "kind": "telemetry",
+            "class": "process_activity",
+            "filter": "device_uid == 'SNS-10007' and parent_process_name in ['httpd','sh']",
+            "count": 3
+          },
+          {
+            "kind": "telemetry",
+            "class": "dns_activity",
+            "filter": "src_endpoint_ip == '10.1.0.8' and query_hostname == 'upd-cache-5f83.beacon-example.invalid'",
+            "count": 3416
+          },
+          {
+            "kind": "telemetry",
+            "class": "authentication",
+            "filter": "src_endpoint_ip == '10.1.0.8' and dst_endpoint_ip == '10.4.0.18' and auth_protocol == 'password'",
+            "count": 4
+          },
+          {
+            "kind": "rows",
+            "table": "trust_edges",
+            "key": {
+              "src_asset": "AS-11291",
+              "dst_asset": "AS-11139"
+            }
+          },
+          {
+            "kind": "rows",
+            "table": "ip_leases",
+            "key": {
+              "ip": "10.4.0.18"
+            }
+          },
+          {
+            "kind": "doc",
+            "document": "DOC-00144.md",
+            "chunk": 1
+          },
+          {
+            "kind": "receipt",
+            "path": "receipts/analysis-cpu.json"
+          }
+        ],
+        "proposed_actions_for_review": [
+          "Escalate to incident response; BOD 26-04 forensic triage of AS-11291 and AS-11139",
+          "Proposed containment for approval: isolate AS-11291, block beacon domain upd-cache-5f83.beacon-example.invalid, and rotate the svc_portal and adm_dba credentials",
+          "Review AS-10694 (trust edge adm_dba from AS-11139) and the APP-INT T0 hosts in the blast radius",
+          "Consider disabling or tightening FW-0014 (APP-1->DATA-1), the single chokepoint that exposes 30 of the 31 internet-reachable HVAs"
+        ]
+      },
+      "excluded": [
+        {
+          "asset_id": "AS-10666",
+          "reason": "Not affected: Apache 2.4.49-gi.2026.09 golden-image build backports the fix for CVE-2021-41773 (DOC-00041), so the scanner finding is a version-string false positive."
+        },
+        {
+          "asset_id": "AS-11751",
+          "reason": "Not affected: Apache 2.4.49-gi.2026.09 backport build (DOC-00041). Exploit-pattern requests got HTTP 200, but there was no post-exploitation activity."
+        },
+        {
+          "asset_id": "AS-10098",
+          "reason": "Mitigated: exception EXC-1205 for CVE-2021-26855 is in force until 2026-12-26."
+        },
+        {
+          "asset_id": "AS-10901",
+          "reason": "Mitigated: config control CTL-0309 for CVE-2024-21887 has been active since 2026-09-07."
+        },
+        {
+          "asset_id": "AS-10939",
+          "reason": "Mitigated: WAF virtual patch for CVE-2021-26855 enabled 2026-10-08 (memo DOC-00092). All 21 exploit requests were blocked with 403."
+        },
+        {
+          "asset_id": "AS-10827",
+          "reason": "Internet-reachable (DMZ-PUB) but no path to any HVA: FW-0013 denies DMZ-PUB->APP-1. Patch on the Table 1 timeline."
+        },
+        {
+          "asset_id": "AS-10980",
+          "reason": "Internet-reachable (DMZ-PUB) but no HVA path (FW-0013 deny). It had exploit attempts, but only for CVEs it has no open finding for. Schedule."
+        },
+        {
+          "asset_id": "AS-11255",
+          "reason": "Internet-reachable (DMZ-PUB) but no HVA path (FW-0013 deny). CVE-2024-21887 attempts got no 200 response. Schedule."
+        },
+        {
+          "asset_id": "AS-10000",
+          "reason": "scanner-02 in MGMT-1: not reachable from the internet (no EXT->MGMT rule). Its own exploit-pattern traffic is authorized scanning (SOP-SEC-017)."
+        },
+        {
+          "asset_id": "AS-10452",
+          "reason": "scanner-01 in MGMT-1: not reachable from the internet. Its traffic is authorized scanning."
+        },
+        {
+          "asset_id": "AS-10399",
+          "reason": "lab-032 in SEG-LAB-1 with CVSS 10.0 Log4j: isolated, because FW-0004 EXT->LAB-1 ended 2026-09-27. Not urgent; Table 1 non-exposed timeline."
+        },
+        {
+          "asset_id": "AS-11441",
+          "reason": "lab-042 in SEG-LAB-1 with CVSS 10.0 Log4j: isolated (FW-0004 expired). Not urgent."
+        },
+        {
+          "asset_id": "AS-11094",
+          "reason": "lab-005 in SEG-LAB-1 with CVSS 10.0 Log4j: isolated (FW-0004 expired). Not urgent."
+        },
+        {
+          "asset_id": "AS-11639",
+          "reason": "lab-019 in SEG-LAB-1 with CVSS 10.0 Log4j: isolated (FW-0004 expired). Not urgent."
+        },
+        {
+          "asset_id": "AS-10475",
+          "reason": "intapp-001 (T0) in SEG-APP-INT: not internet-reachable, because FW-0022 EXT->APP-INT only starts 2026-11-26 and FW-0025 ended 2026-10-12. It is in the compromised host blast radius via trust edges, so watch it. Schedule."
+        },
+        {
+          "asset_id": "AS-10694",
+          "reason": "intapp-003 (T0) in APP-INT: not internet-reachable (FW-0022 is not yet in force). It is in the blast radius via trust edge AS-11139->AS-10694. Schedule, but include it in the incident scope."
+        },
+        {
+          "asset_id": "(other affected assets)",
+          "assets": [
+            "AS-10023",
+            "AS-10031",
+            "AS-10046",
+            "AS-10052",
+            "AS-10075",
+            "AS-10086",
+            "AS-10092",
+            "AS-10095",
+            "AS-10113",
+            "AS-10126",
+            "AS-10127",
+            "AS-10128",
+            "AS-10129",
+            "AS-10133",
+            "AS-10144",
+            "AS-10148",
+            "AS-10167",
+            "AS-10173",
+            "AS-10181",
+            "AS-10185",
+            "AS-10192",
+            "AS-10199",
+            "AS-10214",
+            "AS-10224",
+            "AS-10241",
+            "AS-10257",
+            "AS-10260",
+            "AS-10285",
+            "AS-10289",
+            "AS-10305",
+            "AS-10319",
+            "AS-10342",
+            "AS-10348",
+            "AS-10352",
+            "AS-10368",
+            "AS-10373",
+            "AS-10384",
+            "AS-10390",
+            "AS-10391",
+            "AS-10402",
+            "AS-10414",
+            "AS-10418",
+            "AS-10427",
+            "AS-10432",
+            "AS-10457",
+            "AS-10470",
+            "AS-10508",
+            "AS-10515",
+            "AS-10530",
+            "AS-10531",
+            "AS-10542",
+            "AS-10543",
+            "AS-10569",
+            "AS-10572",
+            "AS-10582",
+            "AS-10588",
+            "AS-10647",
+            "AS-10667",
+            "AS-10669",
+            "AS-10675",
+            "AS-10678",
+            "AS-10692",
+            "AS-10704",
+            "AS-10710",
+            "AS-10715",
+            "AS-10717",
+            "AS-10728",
+            "AS-10744",
+            "AS-10745",
+            "AS-10746",
+            "AS-10748",
+            "AS-10756",
+            "AS-10787",
+            "AS-10790",
+            "AS-10817",
+            "AS-10822",
+            "AS-10828",
+            "AS-10863",
+            "AS-10882",
+            "AS-10902",
+            "AS-10907",
+            "AS-10915",
+            "AS-10929",
+            "AS-10935",
+            "AS-10948",
+            "AS-10954",
+            "AS-10969",
+            "AS-10979",
+            "AS-10983",
+            "AS-10988",
+            "AS-11001",
+            "AS-11048",
+            "AS-11060",
+            "AS-11061",
+            "AS-11088",
+            "AS-11090",
+            "AS-11092",
+            "AS-11098",
+            "AS-11107",
+            "AS-11109",
+            "AS-11123",
+            "AS-11137",
+            "AS-11140",
+            "AS-11147",
+            "AS-11160",
+            "AS-11257",
+            "AS-11303",
+            "AS-11326",
+            "AS-11341",
+            "AS-11343",
+            "AS-11360",
+            "AS-11369",
+            "AS-11398",
+            "AS-11417",
+            "AS-11418",
+            "AS-11423",
+            "AS-11466",
+            "AS-11469",
+            "AS-11474",
+            "AS-11475",
+            "AS-11509",
+            "AS-11512",
+            "AS-11515",
+            "AS-11516",
+            "AS-11540",
+            "AS-11547",
+            "AS-11550",
+            "AS-11560",
+            "AS-11565",
+            "AS-11588",
+            "AS-11597",
+            "AS-11601",
+            "AS-11613",
+            "AS-11614",
+            "AS-11665",
+            "AS-11675",
+            "AS-11686",
+            "AS-11693",
+            "AS-11712",
+            "AS-11724",
+            "AS-11733",
+            "AS-11734",
+            "AS-11748",
+            "AS-11760",
+            "AS-11766",
+            "AS-11780",
+            "AS-11794"
+          ],
+          "reason": "Affected KEV assets in APP-CORP, APP-INT, MGMT or LAB segments: none is reachable from the internet under in-force rules. Remediate on the BOD 26-04 Table 1 non-exposed timeline (many are already overdue; see bod-overdue)."
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "kind": "receipt",
+        "path": "receipts/analysis-cpu.json"
+      },
+      {
+        "kind": "receipt",
+        "path": "receipts/sql-cpu.json"
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00086.md",
+        "chunk": 13
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00086.md",
+        "chunk": 14
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00144.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00145.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00034.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00056.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00041.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00087.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00092.md",
+        "chunk": 0
+      },
+      {
+        "kind": "doc",
+        "document": "DOC-00046.md",
+        "chunk": 0
+      }
+    ],
+    "answer_file": {
+      "status": "PROPOSED_FOR_REVIEW",
+      "blocked": null,
+      "note": "Proposal only. Nothing was contained, patched or ticketed, and no outbound calls were made. All six urgent assets are past their BOD 26-04 Table 1 deadline (clock started at KEV addition, 2021/2024). Nemotron retrieval failed, so documents were searched by hand.",
+      "backend": "pandas 2.3.3, CPU control for cuDF; networkx CPU control for cuGraph"
+    }
+  }
+]

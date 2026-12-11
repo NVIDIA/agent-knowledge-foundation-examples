@@ -79,7 +79,8 @@ def accuracy(spec, rows, rng):
     base, treat = spec['baseline_arm'], spec['treatment_arm']
     votes = defaultdict(list)  # (arm, seed, unit) -> correct per run
     for r in rows:
-        if r.get('arm') in (base, treat) and 'correct' in r and (not spec.get('kind') or r.get('kind') == spec['kind']):
+        # a row of kind "all" (a task every component comparison counts, such as the cyber urgent set) joins any kind filter
+        if r.get('arm') in (base, treat) and 'correct' in r and (not spec.get('kind') or r.get('kind') in (spec['kind'], 'all')):
             votes[(r['arm'], str(r['seed']), str(r['unit']))].append(int(bool(r['correct'])))
     majority = {k: int(sum(v) * 2 > len(v)) for k, v in votes.items()}
     units = sorted({(s, u) for (a, s, u) in majority if (base, s, u) in majority and (treat, s, u) in majority})

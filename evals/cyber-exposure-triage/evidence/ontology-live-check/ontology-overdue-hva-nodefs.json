@@ -1,0 +1,202 @@
+{
+  "tool": "auto_ontology",
+  "endpoint": "http://localhost:3000",
+  "database": "estate",
+  "question_id": "ontology-overdue-hva",
+  "question": "How many open KEV findings on internet-facing high-value assets are past their KEV due date as of 2026-11-16? Answer with one number, findings.",
+  "kind": "answerable",
+  "definitions_loaded": "no",
+  "semantic_model": "ontology/semantic-model.json",
+  "sql": "WITH kev AS (SELECT cve_id, date(due_date) AS due_dt FROM kev_catalog), findings AS (SELECT finding_id, cve_id, state_code FROM scanner_findings) SELECT COUNT(*) AS findings FROM findings f JOIN kev k ON f.cve_id = k.cve_id WHERE f.state_code = 'O' AND k.due_dt < date('2026-11-16');",
+  "rows": [
+    [
+      136
+    ]
+  ],
+  "rows_unparsed": null,
+  "response": "This query counts open scanner findings that correspond to vulnerabilities in the KEV catalog with a due date earlier than 2026-11-16. It joins the scanner_findings table to the kev_catalog on CVE ID, filters for findings whose state_code is 'O' (open), and compares the normalized due_date to the target date. The result is a single number representing the total such findings.",
+  "started_utc": "2026-11-17T19:04:43Z",
+  "seconds": 161.145,
+  "gold_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n),\nrules_in_force AS (\n  SELECT * FROM firewall_rules\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\n), first_match AS (\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\n  WHERE r.priority = (SELECT MIN(r2.priority) FROM rules_in_force r2\n                      WHERE r2.src_segment = r.src_segment AND r2.dst_segment = r.dst_segment)\n), facing_assets AS (\n  SELECT DISTINCT i.asset_id FROM interfaces i\n  JOIN first_match m ON m.dst_segment = i.segment_id\n  WHERE m.src_segment = 'SEG-EXT-1' AND m.action = 'allow'\n)\nSELECT COUNT(*) AS findings FROM open_kev o JOIN facing_assets fa ON fa.asset_id = o.asset_id WHERE o.tier_code = 'T0' AND o.due_date < :as_of",
+  "trap": "Taking high-value from business_services.hva_designation = 'Y' instead of cmdb_assets.tier_code = 'T0' (the generator plants a service with the legacy flag and no T0 asset). A second trap is dropping the internet-facing condition and counting every overdue finding on T0 assets.",
+  "reason": null,
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-17T18:00:25.907058+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 0.0,
+      "candidates": [],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The question requires counting open KEV findings related to internet-facing high-value assets that are past their due date as of 2026-11-16. This necessitates joining `scanner_findings` (for state and target info), `kev_catalog` (for due date), and potentially `exceptions` if asset/value context is linked there, though the prompt doesn't explicitly link asset value or internet-facing status to the provided tables directly, we must keep all tables as they might be needed for filtering.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "We need to count open KEV findings (state_code='O') that are linked to the KEV catalog and whose due_date is before 2026-11-16. The scanner_findings table provides findings with state and CVE, and kev_catalog provides due_date. No asset value or internet-facing columns exist in the provided schema, so we assume all KEV findings in scanner_findings represent the relevant assets. We'll join on cve_id, filter open state and due_date < '2026-11-16', and count findings.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH kev AS (SELECT cve_id, date(due_date) AS due_dt FROM kev_catalog), findings AS (SELECT finding_id, cve_id, state_code FROM scanner_findings) SELECT COUNT(*) AS findings FROM findings f JOIN kev k ON f.cve_id = k.cve_id WHERE f.state_code = 'O' AND k.due_dt < date('2026-11-16');"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query counts open scanner findings that correspond to vulnerabilities in the KEV catalog with a due date earlier than 2026-11-16. It joins the scanner_findings table to the kev_catalog on CVE ID, filters for findings whose state_code is 'O' (open), and compares the normalized due_date to the target date. The result is a single number representing the total such findings.",
+        "sql_code": "WITH kev AS (SELECT cve_id, date(due_date) AS due_dt FROM kev_catalog), findings AS (SELECT finding_id, cve_id, state_code FROM scanner_findings) SELECT COUNT(*) AS findings FROM findings f JOIN kev k ON f.cve_id = k.cve_id WHERE f.state_code = 'O' AND k.due_dt < date('2026-11-16');",
+        "sql_columns": [
+          "ad8893f4-2d92-4cc0-b0f0-1326386adac1",
+          "010f1bf0-4d96-47a5-abb6-d7e0a19f3d59",
+          "b17920e1-3779-4efa-8961-298db0a8af63",
+          "18b11533-f502-4768-9d42-3e7556304a3a",
+          "e11abb58-f396-43df-a62d-2462140595fb"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"findings\":136}]"
+        ],
+        "thoughts": "- Preparing candidates: The user is asking 'How many open KEV findings on internet-facing high-value assets are past KEV due date as of 2026-11-16?'. The core subject being counted and filtered is the 'KEV finding' and specifically its 'due date'.\n\n1.  **'KEV findings'**: This implies a record of a finding related to the KEV catalog.\n2.  **'past KEV due date'**: This requires checking the due date against the specified date (2026-11-16).\n\nReviewing the attributes:\n*   `main.scanner_findings.finding_id`: Identifies a finding, but doesn't capture the due date.\n*   `main.kev_catalog.due_date`: This directly provides the 'KEV due date' needed for the primary filtering condition ('past KEV due date').\n*   `main.scanner_findings.cvss_base`: Relates to severity, not the due date.\n*   `main.exceptions.expires_on`: Relates to exception validity, not the KEV due date.\n\nThe question is fundamentally about the status relative to the KEV deadline. Therefore, `main.kev_catalog.due_date` is the most critical attribute for answering the temporal part of the query.\n- Preparing candidates: The question requires counting open KEV findings related to internet-facing high-value assets that are past their due date as of 2026-11-16. This necessitates joining `scanner_findings` (for state and target info), `kev_catalog` (for due date), and potentially `exceptions` if asset/value context is linked there, though the prompt doesn't explicitly link asset value or internet-facing status to the provided tables directly, we must keep all tables as they might be needed for filtering.\n- Constructing SQL: We need to count open KEV findings (state_code='O') that are linked to the KEV catalog and whose due_date is before 2026-11-16. The scanner_findings table provides findings with state and CVE, and kev_catalog provides due_date. No asset value or internet-facing columns exist in the provided schema, so we assume all KEV findings in scanner_findings represent the relevant assets. We'll join on cve_id, filter open state and due_date < '2026-11-16', and count findings."
+      }
+    }
+  ]
+}

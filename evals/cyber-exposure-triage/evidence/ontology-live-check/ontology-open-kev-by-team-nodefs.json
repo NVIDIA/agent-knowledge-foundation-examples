@@ -1,0 +1,303 @@
+{
+  "tool": "auto_ontology",
+  "endpoint": "http://localhost:3000",
+  "database": "estate",
+  "question_id": "ontology-open-kev-by-team",
+  "question": "How many open KEV findings does each owner team have on active assets as of 2026-11-16? Answer with owner team and count, leaving out teams with none.",
+  "kind": "answerable",
+  "definitions_loaded": "no",
+  "semantic_model": "ontology/semantic-model.json",
+  "sql": "SELECT cmdb_assets.owner_team, COUNT(scanner_findings.finding_id) AS finding_count FROM cmdb_assets INNER JOIN controls ON cmdb_assets.asset_id = controls.asset_id INNER JOIN kev_catalog ON controls.cve_id = kev_catalog.cve_id INNER JOIN scanner_findings ON kev_catalog.cve_id = scanner_findings.cve_id WHERE cmdb_assets.status_code = 'A' AND (cmdb_assets.retired_on IS NULL OR cmdb_assets.retired_on > '2026-11-16') AND scanner_findings.state_code = 'O' AND scanner_findings.first_seen <= '2026-11-16T23:59:59Z' GROUP BY cmdb_assets.owner_team HAVING COUNT(scanner_findings.finding_id) > 0",
+  "rows": [
+    [
+      "End User Computing",
+      16
+    ]
+  ],
+  "rows_unparsed": null,
+  "response": "This query counts the number of open KEV findings for each owner team. It joins cmdb_assets, controls, kev_catalog, and scanner_findings, filtering for assets that are active as of November 16, 2026, and findings that are open and first seen on or before that date. The results are grouped by owner team, showing only those teams with at least one finding.",
+  "started_utc": "2026-11-17T19:04:43Z",
+  "seconds": 388.55,
+  "gold_sql": "WITH resolved AS (\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON upper(a.hostname) = f.target\n  UNION SELECT f.finding_id, a.asset_id FROM scanner_findings f JOIN cmdb_assets a ON a.hostname || '-i' = f.target\n),\nopen_kev AS (\n  SELECT f.finding_id, a.asset_id, a.owner_team, a.tier_code, a.service_id, f.cve_id, k.due_date FROM scanner_findings f\n  JOIN resolved r ON r.finding_id = f.finding_id\n  JOIN cmdb_assets a ON a.asset_id = r.asset_id\n  JOIN kev_catalog k ON k.cve_id = f.cve_id\n  WHERE f.state_code IN ('O', 'F') AND a.status_code = 'A' AND f.first_seen <= :as_of\n)\nSELECT owner_team, COUNT(*) AS findings FROM open_kev GROUP BY owner_team ORDER BY owner_team",
+  "trap": "Joining an IP target to the asset that holds the lease now (lease_end empty) instead of the lease in force at last_seen: one planted IP changed hands inside the window, so a finding moves to another team.",
+  "reason": null,
+  "compilation_status": {
+    "calculated": true,
+    "running": false,
+    "last_success_at": "2026-11-17T18:00:25.907058+00:00",
+    "last_failure_at": null
+  },
+  "coverage": {
+    "data": {
+      "coverage": 0.75,
+      "candidates": [
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Owner Team",
+          "term": "IT Asset",
+          "id": "73ec862a-6e70-4354-82dd-4fd2267ae657"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Status Code",
+          "term": "IT Asset",
+          "id": "0574650d-6803-478b-aa27-c5e020088aec"
+        },
+        {
+          "label": "ColumnAttribute",
+          "attribute": "Opened Date",
+          "term": "Change Ticket",
+          "id": "361b160f-1d5f-4a84-af48-851541ceb4f3"
+        }
+      ],
+      "uncovered_entities": null
+    }
+  },
+  "events": [
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_intent",
+      "thought": null,
+      "label": "Classifying the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "question_extraction",
+      "thought": null,
+      "label": "Understanding the question"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "retrieve_candidates",
+      "thought": null,
+      "label": "Retrieving candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "prepare_candidates",
+      "thought": null,
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "prepare_candidates",
+      "thought": "The query requires counting open KEV findings, filtering by active assets as of a specific date, and grouping by the asset owner team. This necessitates joining scanner_findings, kev_catalog, cmdb_assets, and controls.",
+      "label": "Preparing candidates"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "construct_sql_from_candidates",
+      "thought": null,
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "construct_sql_from_candidates",
+      "thought": "We need to count open KEV findings per owner team on active assets as of 2026-11-16. The path from assets to findings goes through controls (asset_id -> cve_id) and kev_catalog (cve_id) to scanner_findings (cve_id). We'll filter assets with status_code='A' and not retired before the date, controls active on that date, KEV catalog entries, and scanner findings with state_code='O' and first_seen on or before the date. We'll count distinct finding_ids per owner_team, excluding teams with zero counts.",
+      "label": "Constructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "WITH active_assets AS (SELECT asset_id, owner_team FROM estate.main.cmdb_assets WHERE status_code = 'A' AND (retired_on IS NULL OR date(REPLACE(retired_on, '/', '-')) > '2026-11-16')), active_controls AS (SELECT asset_id, cve_id FROM estate.main.controls WHERE date(REPLACE(active_from, '/', '-')) <= '2026-11-16' AND (active_to IS NULL OR date(REPLACE(active_to, '/', '-')) >= '2026-11-16')), kev_cves AS (SELECT cve_id FROM estate.main.kev_catalog), open_findings AS (SELECT finding_id, cve_id FROM estate.main.scanner_findings WHERE state_code = 'O' AND date(REPLACE(first_seen, '/', '-')) <= '2026-11-16') SELECT a.owner_team, COUNT(DISTINCT f.finding_id) AS open_kev_findings_count FROM active_assets a JOIN active_controls c ON a.asset_id = c.asset_id JOIN kev_cves k ON c.cve_id = k.cve_id JOIN open_findings f ON k.cve_id = f.cve_id GROUP BY a.owner_team HAVING COUNT(DISTINCT f.finding_id) > 0 ORDER BY open_kev_findings_count DESC;"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": "Query failed, rewriting it: near \".\": syntax error",
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "reconstruct_sql",
+      "thought": null,
+      "label": "Reconstructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "reconstruct_sql",
+      "thought": "The user wants to count open KEV findings per owner team on active assets as of 2026-11-16, excluding teams with zero findings. \nAssumptions: 1. 'Open' finding means state_code = 'O' in scanner_findings. 2. 'Active assets' means status_code = 'A' in cmdb_assets AND retired_on is NULL or retired_on > '2026-11-16'. 3. The finding must relate to a KEV vulnerability, which implies a link through kev_catalog. 4. The date filtering for findings should use the relevant timestamp column, which is 'first_seen' in scanner_findings, and it should be on or before '2026-11-16'. 5. The original query used date functions like REPLACE and date() which are not standard SQLite date functions for ISO format strings (like '2026-08-30T21:52:46Z'). Since the schema shows ISO format for timestamps, direct string comparison against '2026-11-16' (or '2026-11-16T23:59:59Z') should suffice for 'on or before'. For retired_on, the schema specifies 'YYYY-MM-DD' format, so direct comparison is fine. 6. The original query incorrectly tried to filter controls based on active_from/active_to dates, but the question only asks about findings on *active assets*, not controls being active on that date. I will remove the control activity date filters. 7. The join path must connect cmdb_assets (for owner_team and status_code) to scanner_findings (for state_code and finding_id) via controls and kev_catalog, as per the provided join paths.\n\nCorrection: The syntax error 'near ",
+      "label": "Reconstructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "reconstruct_sql",
+      "thought": null,
+      "label": "Reconstructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "reconstruct_sql",
+      "thought": "I need to count the number of open KEV findings for each owner team, restricted to active assets as of 2026-11-16. \nAssumptions: 1. 'Open' finding means scanner_findings.state_code = 'O'. 2. 'Active assets' means cmdb_assets.status_code = 'A' AND (cmdb_assets.retired_on IS NULL OR cmdb_assets.retired_on > '2026-11-16'). 3. The finding must be associated with a KEV vulnerability, which is implicitly handled by joining through kev_catalog. 4. The date filter 'as of 2026-11-16' applies to the finding's observation time, so scanner_findings.first_seen <= '2026-11-16T23:59:59Z' (or just string comparison since the format is ISO 8601). 5. The join path must link cmdb_assets to scanner_findings via controls and kev_catalog, as per the provided join paths: cmdb_assets -> controls -> kev_catalog -> scanner_findings. 6. I must exclude owner teams with a count of zero, which is achieved by using INNER JOINs and filtering in HAVING (or relying on GROUP BY/HAVING if using LEFT JOINs, but INNER JOINs suffice here). \nAssumption Change: The previous attempt incorrectly filtered controls based on active_from/active_to dates; this is removed as the question only constrains the *asset* status, not the *control* activity window.",
+      "label": "Reconstructing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "validate_sql_query",
+      "thought": null,
+      "label": "Validating SQL and intent"
+    },
+    {
+      "type": "sql",
+      "node": "validate_sql_query",
+      "sql": "SELECT cmdb_assets.owner_team, COUNT(scanner_findings.finding_id) AS finding_count FROM cmdb_assets INNER JOIN controls ON cmdb_assets.asset_id = controls.asset_id INNER JOIN kev_catalog ON controls.cve_id = kev_catalog.cve_id INNER JOIN scanner_findings ON kev_catalog.cve_id = scanner_findings.cve_id WHERE cmdb_assets.status_code = 'A' AND (cmdb_assets.retired_on IS NULL OR cmdb_assets.retired_on > '2026-11-16') AND scanner_findings.state_code = 'O' AND scanner_findings.first_seen <= '2026-11-16T23:59:59Z' GROUP BY cmdb_assets.owner_team HAVING COUNT(scanner_findings.finding_id) > 0"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "execute_sql_query",
+      "thought": null,
+      "label": "Executing SQL"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_empty_like_result",
+      "thought": null,
+      "label": "Checking results"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "check_value_repair",
+      "thought": null,
+      "label": "Checking values"
+    },
+    {
+      "type": "step",
+      "phase": "start",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "step",
+      "phase": "end",
+      "node": "format_and_respond",
+      "thought": null,
+      "label": "Formatting response"
+    },
+    {
+      "type": "result",
+      "answer": {
+        "response": "This query counts the number of open KEV findings for each owner team. It joins cmdb_assets, controls, kev_catalog, and scanner_findings, filtering for assets that are active as of November 16, 2026, and findings that are open and first seen on or before that date. The results are grouped by owner team, showing only those teams with at least one finding.",
+        "sql_code": "SELECT cmdb_assets.owner_team, COUNT(scanner_findings.finding_id) AS finding_count FROM cmdb_assets INNER JOIN controls ON cmdb_assets.asset_id = controls.asset_id INNER JOIN kev_catalog ON controls.cve_id = kev_catalog.cve_id INNER JOIN scanner_findings ON kev_catalog.cve_id = scanner_findings.cve_id WHERE cmdb_assets.status_code = 'A' AND (cmdb_assets.retired_on IS NULL OR cmdb_assets.retired_on > '2026-11-16') AND scanner_findings.state_code = 'O' AND scanner_findings.first_seen <= '2026-11-16T23:59:59Z' GROUP BY cmdb_assets.owner_team HAVING COUNT(scanner_findings.finding_id) > 0",
+        "sql_columns": [
+          "6bb530b6-1987-44dd-8cce-2a3c7bdd1df2",
+          "1e110189-227b-4906-acdd-17d182eec1ab",
+          "010f1bf0-4d96-47a5-abb6-d7e0a19f3d59",
+          "18b11533-f502-4768-9d42-3e7556304a3a",
+          "b17920e1-3779-4efa-8961-298db0a8af63",
+          "ddf79350-5cb9-458a-94aa-6eb962dca9eb",
+          "b28b612a-753d-42da-ba92-2b6d338d94d3",
+          "e11abb58-f396-43df-a62d-2462140595fb",
+          "25858789-cb95-4fab-ac98-05d8409db4aa",
+          "63726db6-6c5f-40f3-abab-0352059038b4",
+          "ab96aeb7-4cbc-4f7f-af64-46906e8194f0"
+        ],
+        "custom_analyses_used": [],
+        "sql_response_from_db": [
+          "[{\"owner_team\":\"End User Computing\",\"finding_count\":16}]"
+        ],
+        "thoughts": "- Preparing candidates: The user wants to 'Count open KEV findings for each owner team on active assets'. The core entities being counted and grouped are 'KEV findings' and 'owner team'. The question requires filtering by 'active assets' and implicitly by 'open' findings (though 'open' status isn't explicitly mapped to a column, the counting is on findings). The grouping is by 'owner team'. Therefore, the column representing the grouping dimension, 'owner team', is the primary focus for the aggregation requested.\n- Preparing candidates: The query requires counting open KEV findings, filtering by active assets as of a specific date, and grouping by the asset owner team. This necessitates joining scanner_findings, kev_catalog, cmdb_assets, and controls.\n- Constructing SQL: We need to count open KEV findings per owner team on active assets as of 2026-11-16. The path from assets to findings goes through controls (asset_id -> cve_id) and kev_catalog (cve_id) to scanner_findings (cve_id). We'll filter assets with status_code='A' and not retired before the date, controls active on that date, KEV catalog entries, and scanner findings with state_code='O' and first_seen on or before the date. We'll count distinct finding_ids per owner_team, excluding teams with zero counts.\n- Executing SQL: Query failed, rewriting it: near \".\": syntax error\n- Reconstructing SQL: The user wants to count open KEV findings per owner team on active assets as of 2026-11-16, excluding teams with zero findings. \nAssumptions: 1. 'Open' finding means state_code = 'O' in scanner_findings. 2. 'Active assets' means status_code = 'A' in cmdb_assets AND retired_on is NULL or retired_on > '2026-11-16'. 3. The finding must relate to a KEV vulnerability, which implies a link through kev_catalog. 4. The date filtering for findings should use the relevant timestamp column, which is 'first_seen' in scanner_findings, and it should be on or before '2026-11-16'. 5. The original query used date functions like REPLACE and date() which are not standard SQLite date functions for ISO format strings (like '2026-08-30T21:52:46Z'). Since the schema shows ISO format for timestamps, direct string comparison against '2026-11-16' (or '2026-11-16T23:59:59Z') should suffice for 'on or before'. For retired_on, the schema specifies 'YYYY-MM-DD' format, so direct comparison is fine. 6. The original query incorrectly tried to filter controls based on active_from/active_to dates, but the question only asks about findings on *active assets*, not controls being active on that date. I will remove the control activity date filters. 7. The join path must connect cmdb_assets (for owner_team and status_code) to scanner_findings (for state_code and finding_id) via controls and kev_catalog, as per the provided join paths.\n\nCorrection: The syntax error 'near \n- Reconstructing SQL: I need to count the number of open KEV findings for each owner team, restricted to active assets as of 2026-11-16. \nAssumptions: 1. 'Open' finding means scanner_findings.state_code = 'O'. 2. 'Active assets' means cmdb_assets.status_code = 'A' AND (cmdb_assets.retired_on IS NULL OR cmdb_assets.retired_on > '2026-11-16'). 3. The finding must be associated with a KEV vulnerability, which is implicitly handled by joining through kev_catalog. 4. The date filter 'as of 2026-11-16' applies to the finding's observation time, so scanner_findings.first_seen <= '2026-11-16T23:59:59Z' (or just string comparison since the format is ISO 8601). 5. The join path must link cmdb_assets to scanner_findings via controls and kev_catalog, as per the provided join paths: cmdb_assets -> controls -> kev_catalog -> scanner_findings. 6. I must exclude owner teams with a count of zero, which is achieved by using INNER JOINs and filtering in HAVING (or relying on GROUP BY/HAVING if using LEFT JOINs, but INNER JOINs suffice here). \nAssumption Change: The previous attempt incorrectly filtered controls based on active_from/active_to dates; this is removed as the question only constrains the *asset* status, not the *control* activity window."
+      }
+    }
+  ]
+}

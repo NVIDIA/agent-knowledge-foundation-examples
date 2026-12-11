@@ -1,0 +1,212 @@
+{
+ "tool": "smoke_run.py",
+ "task": "FA-03",
+ "scenario": "E2E-2",
+ "started_utc": "2026-12-01T21:12:16Z",
+ "out": "runs/cy-7-large",
+ "run": "runs/r-7-large-retrieval-bm25",
+ "arms": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier",
+ "demo": false,
+ "budget_s": 3600,
+ "steps": {
+  "grade": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/grade.py",
+    "runs/r-7-large-retrieval-bm25",
+    "runs/cy-7-large-truth",
+    "runs/r-7-large-retrieval-bm25-grade",
+    "--evidence",
+    "--judgments",
+    "runs/r-7-large-retrieval-bm25-judgments-2.json",
+    "--judge-model",
+    "nvidia/nemotron-3-ultra-550b-a55b"
+   ],
+   "exit_status": 0,
+   "seconds": 18.8,
+   "stdout_tail": [
+    "{\"run\": \"r-7-large-retrieval-bm25\", \"seed\": 7, \"arm\": \"retrieval=bm25,ontology=schema,gpu=cpu,model=frontier\", \"sandbox\": \"openshell\", \"accuracy\": {\"pass\": 17, \"graded\": 19}, \"blocked\": 0, \"missing\": 0, \"unjudged\": 0, \"urgent_metrics\": {\"precision\": 1.0, \"recall\": 1.0, \"fp_rate\": 0.0, \"missed\": 0.0, \"flagged\": 12, \"urgent\": 12, \"true_positives\": 12, \"false_positives\": [], \"missed_assets\": []}, \"evidence_completeness\": 0.0, \"void\": false}"
+   ],
+   "stderr_tail": []
+  },
+  "check_evidence": {
+   "from": "grade.py --evidence (summary.json \"evidence\")",
+   "exit_status": 0,
+   "seconds": 0.0
+  },
+  "compare": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/compare.py",
+    "runs/r-7-large-retrieval-bm25-grade",
+    "--json",
+    "runs/r-7-large-retrieval-bm25-compare.json"
+   ],
+   "exit_status": 0,
+   "seconds": 0.0,
+   "stdout_tail": [
+    "",
+    "Counts every graded task. Paired: 0 seed and configuration group(s) differ only in the model arm.",
+    "",
+    "| arm | runs | pass | fail | blocked | unjudged+missing | accuracy |",
+    "|---|---|---|---|---|---|---|",
+    "| frontier | 1 | 17 | 2 | 0 | 0 | 0.89 |",
+    "",
+    "| arm | urgent precision | urgent recall | urgent fp_rate | urgent missed | evidence | wall_clock_s | tool_calls | tokens | cost_usd |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+    "| frontier | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 1858.8 | 74 | 9392802 | 4.2890 |",
+    "",
+    "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+   ],
+   "stderr_tail": []
+  }
+ },
+ "judge": {
+  "judgments": "runs/r-7-large-retrieval-bm25-judgments-2.json",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "episodes": 4,
+  "verdicts": {
+   "pass": 4,
+   "fail": 0,
+   "blocked": 0
+  }
+ },
+ "meta_excerpt": {
+  "sandbox": "openshell",
+  "exit_status": 0,
+  "denial_count": 0,
+  "image": "cyber-triage-sandbox:cpu",
+  "run_image_id": "sha256:ebe6e75180dbda64356580e3d5ff7a0f4606ca372d77b46d943c0ee81ad3c704",
+  "policy_sha256": "90725edcd4435d7e1455c62f1cbfc46bb8b1f2b0f4c2aee701de3ea4153670ba",
+  "models": {
+   "arm": "frontier",
+   "id": "claude-opus-5-5",
+   "url": "https://inference-hub.example.com/v1",
+   "route_model": "azure/anthropic/claude-opus-5-5",
+   "key_env": "FRONTIER_MODEL_API_KEY",
+   "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+   "note": "arm model=frontier"
+  },
+  "usage": {
+   "input": 154,
+   "output": 105144,
+   "cost_usd": 0.0,
+   "tool_calls": 75,
+   "agent_end": true
+  },
+  "providers": [
+   "inference-hub"
+  ],
+  "versions": {
+   "openshell": "openshell 0.1.9",
+   "nemo_relay": "nemo-relay 0.11.0",
+   "pi": "0.84.0"
+  },
+  "budget_s": 3600,
+  "timed_out": false,
+  "started_utc": "2026-12-01T01:50:20Z",
+  "ended_utc": "2026-12-01T02:22:10Z"
+ },
+ "answers": {
+  "expected": 19,
+  "present": 19,
+  "missing": [],
+  "run_json": true
+ },
+ "traces": {
+  "-pi.jsonl": true,
+  "-atof.jsonl": true,
+  "-sandbox.log": true
+ },
+ "audit": {
+  "run": "r-7-large-retrieval-bm25",
+  "arms": {
+   "retrieval": "bm25",
+   "ontology": "schema",
+   "gpu": "cpu",
+   "model": "frontier"
+  },
+  "arms_source": "meta",
+  "reported_arms": {
+   "retrieval": "none",
+   "ontology": "schema",
+   "gpu": "cpu",
+   "model": "frontier"
+  },
+  "off": [
+   "gpu",
+   "ontology",
+   "retrieval"
+  ],
+  "denials": [],
+  "switched_off_but_used": [],
+  "evidence": [],
+  "void": false,
+  "sandbox": "openshell",
+  "demo": false,
+  "notes": [
+   "reported arms differ from configured: run.json {'retrieval': 'none', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'} vs RUN-meta.json {'retrieval': 'bm25', 'ontology': 'schema', 'gpu': 'cpu', 'model': 'frontier'}"
+  ]
+ },
+ "grade_summary_excerpt": {
+  "accuracy": {
+   "pass": 17,
+   "graded": 19
+  },
+  "blocked": 0,
+  "missing": 0,
+  "ungraded": 0,
+  "unjudged": 0,
+  "urgent_metrics": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "fp_rate": 0.0,
+   "missed": 0.0,
+   "flagged": 12,
+   "urgent": 12,
+   "true_positives": 12,
+   "false_positives": [],
+   "missed_assets": []
+  },
+  "evidence_completeness": 0.0,
+  "void": false,
+  "sandbox": "openshell",
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "backends": {
+   "tables": "pandas 2.3.3 + sqlite3 (CPU control for cuDF)",
+   "graph": "networkx 3.7, CPU control for cuGraph",
+   "telemetry": "pandas 2.3.3 + pyarrow, one day partition at a time, CPU control for cuDF",
+   "sql": "sqlite3 (own SQL over schema; Auto Ontology not listed)",
+   "retrieval": "manual grep over data/documents; chunk numbers from utilities/retrieve.py chunks() splitter (no Nemotron calls; not listed)",
+   "model": "claude-opus-5-5 via pi (PI_MODEL azure/anthropic/claude-opus-5-5)"
+  }
+ },
+ "checks": {
+  "runner_exit_0": true,
+  "sandbox_openshell": true,
+  "all_answers_present": true,
+  "traces_present": true,
+  "switched_off_but_used_empty": true,
+  "grade_summary_present": true,
+  "grade_exit_0": true,
+  "check_evidence_exit_0": true,
+  "judge_model_recorded": true,
+  "no_key_material_in_evidence": true
+ },
+ "evidence_dir": {
+  "path": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-bm25",
+  "copied": [
+   "r-7-large-retrieval-bm25-meta.json",
+   "r-7-large-retrieval-bm25-policy.yaml",
+   "r-7-large-retrieval-bm25-sandbox.log",
+   "r-7-large-retrieval-bm25-sandbox-rules.json",
+   "r-7-large-retrieval-bm25-evidence.json",
+   "r-7-large-retrieval-bm25-compare.json",
+   "r-7-large-retrieval-bm25-trace-metrics.json",
+   "grade/"
+  ],
+  "refused_key_material": []
+ },
+ "pass": true,
+ "seconds": 18.8
+}

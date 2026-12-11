@@ -1,0 +1,40 @@
+# OpenShell provider profile draft for a direct Anthropic API key (ANTHROPIC_API_KEY).
+# NOT the default: since 2026-11-17 the frontier arm goes through the operator's
+# inference hub (providers/inference-hub.yaml, attached by make_policy.providers_needed). Kept
+# as the alternative: to use it, set FRONTIER_CHAT_HOST=api.anthropic.com, change the rules in
+# policies/model-frontier.yaml to the Messages API paths, and point the Relay config at
+# anthropic_base_url = "https://api.anthropic.com"; the Providers page warns that an
+# OpenAI-compatible protocol does not make a profile safe for another host.
+# Copied from the OpenShell repository example providers/anthropic.yaml (read 2026-11-16) and
+# adjusted: the binary is the sandbox image's Relay gateway instead of curl.
+# Profile schema: https://docs.nvidia.com/openshell/latest/how-it-works/providers/profiles.md
+# Import: openshell profile lint -f anthropic.yaml && openshell profile import -f anthropic.yaml
+# Create: ANTHROPIC_API_KEY=... openshell provider create --name anthropic --type anthropic --from-existing
+id: anthropic
+display_name: Anthropic
+description: Frontier chat model for the model=frontier arm
+category: inference
+inference_capable: true
+
+credentials:
+  - name: api_key
+    description: Anthropic API key
+    env_vars:
+      - ANTHROPIC_API_KEY
+    required: true
+    auth_style: header
+    header_name: x-api-key
+
+discovery:
+  credentials:
+    - api_key
+
+endpoints:
+  - host: api.anthropic.com
+    port: 443
+    protocol: rest
+    access: read-write
+    enforcement: enforce
+
+binaries:
+  - /usr/local/bin/nemo-relay

@@ -1,0 +1,384 @@
+{
+  "runs": [
+    {
+      "dir": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-base/grade",
+      "run": "r-7-large-base",
+      "seed": 7,
+      "arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=frontier",
+      "arms": {
+        "retrieval": "nemotron",
+        "ontology": "schema",
+        "gpu": "cpu",
+        "model": "frontier"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    },
+    {
+      "dir": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-gpu-gpu/grade",
+      "run": "r-7-large-gpu-gpu",
+      "seed": 7,
+      "arm": "retrieval=nemotron,ontology=schema,gpu=gpu,model=frontier",
+      "arms": {
+        "retrieval": "nemotron",
+        "ontology": "schema",
+        "gpu": "gpu",
+        "model": "frontier"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    },
+    {
+      "dir": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-model-nemotron/grade",
+      "run": "r-7-large-model-nemotron",
+      "seed": 7,
+      "arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron",
+      "arms": {
+        "retrieval": "nemotron",
+        "ontology": "schema",
+        "gpu": "cpu",
+        "model": "nemotron"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    },
+    {
+      "dir": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-ontology-auto_ontology/grade",
+      "run": "r-7-large-ontology-auto_ontology",
+      "seed": 7,
+      "arm": "retrieval=nemotron,ontology=auto_ontology,gpu=cpu,model=frontier",
+      "arms": {
+        "retrieval": "nemotron",
+        "ontology": "auto_ontology",
+        "gpu": "cpu",
+        "model": "frontier"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    },
+    {
+      "dir": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-bm25/grade",
+      "run": "r-7-large-retrieval-bm25",
+      "seed": 7,
+      "arm": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier",
+      "arms": {
+        "retrieval": "bm25",
+        "ontology": "schema",
+        "gpu": "cpu",
+        "model": "frontier"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    },
+    {
+      "dir": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-none/grade",
+      "run": "r-7-large-retrieval-none",
+      "seed": 7,
+      "arm": "retrieval=none,ontology=schema,gpu=cpu,model=frontier",
+      "arms": {
+        "retrieval": "none",
+        "ontology": "schema",
+        "gpu": "cpu",
+        "model": "frontier"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    }
+  ],
+  "excluded": [],
+  "included": 6,
+  "seeds": [
+    "7"
+  ],
+  "capabilities": {
+    "retrieval": {
+      "measures": [
+        "retrieval",
+        "all"
+      ],
+      "paired": 1,
+      "arms": {
+        "bm25": {
+          "runs": 1,
+          "pass": 5,
+          "fail": 0,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 5,
+          "accuracy": 1.0,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "fp_rate": 0.0,
+            "missed": 0.0,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 1858.76,
+            "tool_calls": 74.0,
+            "tokens": 9392802.0,
+            "cost_usd": 4.289,
+            "runs": 1
+          }
+        },
+        "nemotron": {
+          "runs": 4,
+          "pass": 15,
+          "fail": 1,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 4,
+          "ungraded": 0,
+          "graded": 16,
+          "accuracy": 0.9375,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "fp_rate": 0.0,
+            "missed": 0.0,
+            "runs": 3
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 3,
+          "efficiency": {
+            "wall_clock_s": 2566.2353,
+            "tool_calls": 114.5,
+            "tokens": 10993302.5,
+            "cost_usd": 3.7095,
+            "runs": 4
+          }
+        },
+        "none": {
+          "runs": 1,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 2,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 3,
+          "accuracy": 0.6667,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "fp_rate": 0.0,
+            "missed": 0.0833,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 1582.212,
+            "tool_calls": 61.0,
+            "tokens": 6051933.0,
+            "cost_usd": 3.048,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "ontology": {
+      "measures": [
+        "ontology",
+        "all"
+      ],
+      "paired": 1,
+      "arms": {
+        "auto_ontology": {
+          "runs": 1,
+          "pass": 6,
+          "fail": 0,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 6,
+          "accuracy": 1.0,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "fp_rate": 0.0,
+            "missed": 0.0,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 2648.453,
+            "tool_calls": 83.0,
+            "tokens": 9374278.0,
+            "cost_usd": 4.819,
+            "runs": 1
+          }
+        },
+        "schema": {
+          "runs": 5,
+          "pass": 23,
+          "fail": 4,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 3,
+          "ungraded": 0,
+          "graded": 27,
+          "accuracy": 0.8519,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9792,
+            "fp_rate": 0.0,
+            "missed": 0.0208,
+            "runs": 4
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 4,
+          "efficiency": {
+            "wall_clock_s": 2211.492,
+            "tool_calls": 102.0,
+            "tokens": 10008733.4,
+            "cost_usd": 3.4712,
+            "runs": 5
+          }
+        }
+      }
+    },
+    "gpu": {
+      "measures": [
+        "gpu",
+        "all"
+      ],
+      "paired": 1,
+      "arms": {
+        "cpu": {
+          "runs": 5,
+          "pass": 22,
+          "fail": 12,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 6,
+          "ungraded": 0,
+          "graded": 34,
+          "accuracy": 0.6471,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9792,
+            "fp_rate": 0.0,
+            "missed": 0.0208,
+            "runs": 4
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 4,
+          "efficiency": {
+            "wall_clock_s": 2106.083,
+            "tool_calls": 95.8,
+            "tokens": 9139195.2,
+            "cost_usd": 3.1666,
+            "runs": 5
+          }
+        },
+        "gpu": {
+          "runs": 1,
+          "pass": 6,
+          "fail": 2,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 8,
+          "accuracy": 0.75,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "fp_rate": 0.0,
+            "missed": 0.0,
+            "runs": 1
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 1,
+          "efficiency": {
+            "wall_clock_s": 3175.498,
+            "tool_calls": 114.0,
+            "tokens": 13721969.0,
+            "cost_usd": 6.342,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "model": {
+      "measures": "every graded task",
+      "paired": 1,
+      "arms": {
+        "frontier": {
+          "runs": 5,
+          "pass": 80,
+          "fail": 13,
+          "blocked": 2,
+          "unjudged": 0,
+          "missing": 0,
+          "ungraded": 0,
+          "graded": 93,
+          "accuracy": 0.8602,
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.9833,
+            "fp_rate": 0.0,
+            "missed": 0.0167,
+            "runs": 5
+          },
+          "evidence_completeness": 0.0,
+          "evidence_runs": 5,
+          "efficiency": {
+            "wall_clock_s": 2120.1766,
+            "tool_calls": 83.2,
+            "tokens": 9306223.4,
+            "cost_usd": 4.435,
+            "runs": 5
+          }
+        },
+        "nemotron": {
+          "runs": 1,
+          "pass": 0,
+          "fail": 8,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 11,
+          "ungraded": 0,
+          "graded": 8,
+          "accuracy": 0.0,
+          "urgent": {
+            "precision": null,
+            "recall": null,
+            "fp_rate": null,
+            "missed": null,
+            "runs": 0
+          },
+          "evidence_completeness": null,
+          "evidence_runs": 0,
+          "efficiency": {
+            "wall_clock_s": 3105.03,
+            "tool_calls": 177.0,
+            "tokens": 12886828.0,
+            "cost_usd": 0.0,
+            "runs": 1
+          }
+        }
+      }
+    }
+  },
+  "note": "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+}

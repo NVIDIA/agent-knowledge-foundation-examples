@@ -1,0 +1,40 @@
+# The deterministic cyber exposure triage questions as Gym tasks: one single-shot row per
+# question per generated OUT directory, one verifier that grades against the gold
+# reference.py computes for that seed (recomputed from data_dir when a row has none).
+cyber_exposure_resources_server:
+  resources_servers:
+    cyber_exposure:
+      entrypoint: app.py
+      domain: agent
+      verified: false
+      description: >-
+        The fifteen deterministic cyber exposure triage questions (exposure, network,
+        policy, telemetry, decision, ontology) as single-shot rows over a generated
+        estate; graded with the kit's grade.check against seed-specific gold.
+      value: >-
+        Scores the same questions the eval kit grades, with the same checks, under a
+        Gym rollout; urgent-remediation also reports precision, recall, FP rate and missed.
+
+cyber_exposure_simple_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      resources_server:
+        type: resources_servers
+        name: cyber_exposure_resources_server
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      datasets:
+        - name: tasks
+          type: validation
+          jsonl_fpath: resources_servers/cyber_exposure/data/tasks.jsonl
+          license: Apache 2.0
+
+cyber_exposure_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: cyber_exposure_simple_agent

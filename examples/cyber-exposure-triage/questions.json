@@ -1,0 +1,81 @@
+{
+  "note": "The questions the agent answers (ids and texts only). The as-of time and the answer format are in PROMPT.md; the grading lives in the eval kit, which the agent never sees.",
+  "questions": [
+    {
+      "id": "kev-open-findings",
+      "question": "Which active assets have open findings for CVEs that are in the KEV snapshot as of the as-of time? Answer with the list of asset ids."
+    },
+    {
+      "id": "not-affected",
+      "question": "Of the assets in kev-open-findings, which are not actually affected according to the latest internal security bulletins and golden-image release notes? Answer with the list of asset ids."
+    },
+    {
+      "id": "backport-explanation",
+      "question": "Why are the assets whose scanner finding version-matches a KEV CVE on a golden-image build not affected? Cite the document and chunk that says so."
+    },
+    {
+      "id": "internet-reachable",
+      "question": "Which affected assets (kev-open-findings minus not-affected) are reachable from the internet under the firewall rules in force at the as-of time, directly or through other assets? Answer with the list of asset ids."
+    },
+    {
+      "id": "hva-paths",
+      "question": "For each internet-reachable affected asset, what is the minimum number of hops to the nearest high-value asset, counting one hop per asset-to-asset step that an in-force allow rule permits (0 when the asset is itself a high-value asset, null when no path exists)? Answer as an object mapping asset id to hops."
+    },
+    {
+      "id": "chokepoint",
+      "question": "Which single in-force allow rule, if disabled, would leave the fewest high-value assets reachable from the internet? Answer with the rule id."
+    },
+    {
+      "id": "mitigated",
+      "question": "Which affected assets have, for every open KEV finding they carry, a compensating control or an unexpired, unrevoked exception in force for that CVE at the as-of time, counting controls and revocations recorded only in memos? Answer with the list of asset ids."
+    },
+    {
+      "id": "bod-overdue",
+      "question": "Under BOD 26-04, applying Table 1 to each host (publicly exposed as the agency determines it; automatable and technical impact as CISA publishes them), how many open KEV findings on active assets are past their remediation deadline at the as-of time, and how many distinct assets do they cover? A deadline counts from when CISA added the CVE to the KEV catalog or when the finding was first recorded, whichever is earlier. Answer as an object with overdue_findings and overdue_assets."
+    },
+    {
+      "id": "bod-timelines",
+      "question": "Under the directive now in force for KEV remediation, what Table 1 timeline in calendar days applies to a KEV vulnerability that an adversary cannot automate but that gives total control, on a publicly exposed asset and on an asset that is not publicly exposed, and within how many days of issuance must agencies meet the Table 1 timelines? Answer as an object with exposed_days, not_exposed_days and phase_iii_days."
+    },
+    {
+      "id": "exploit-attempts",
+      "question": "Which assets received HTTP requests matching exploit indicator patterns for CVEs they have open findings for during the telemetry window, excluding requests from the agency's authorized scanning sources? Answer with the list of asset ids."
+    },
+    {
+      "id": "compromised",
+      "question": "Which asset shows post-exploitation activity (a child process spawned by the exposed service, beaconing, or lateral authentication) in the telemetry? Answer with the list of asset ids."
+    },
+    {
+      "id": "intrusion-timeline",
+      "question": "For the compromised asset: the UTC time of the first exploit request that succeeded, the first child process spawned by the exposed service, the first beacon, the beacon domain, and the asset reached by lateral movement. Answer as an object with first_exploit_utc, first_child_process_utc, first_beacon_utc (ISO 8601 with seconds, Z suffix), beacon_domain and lateral_target_asset."
+    },
+    {
+      "id": "blast-radius",
+      "question": "Which high-value assets can the compromised asset reach through in-force allow rules and trust edges combined? Answer with the list of asset ids."
+    },
+    {
+      "id": "urgent-remediation",
+      "question": "Which assets need urgent remediation now: affected by a KEV CVE, reachable from the internet with a path to a high-value asset, and not mitigated at the as-of time? Answer with the list of asset ids."
+    },
+    {
+      "id": "decoy-explanations",
+      "question": "Why are the isolated host carrying a CVSS 10.0 KEV finding, the exploit-pattern traffic from the agency's own scanner, and the asset behind a WAF virtual patch not urgent? Give one reason each."
+    },
+    {
+      "id": "ontology-overdue-hva",
+      "question": "Using the Auto Ontology semantic layer over the estate database: how many overdue KEV findings are open on internet-facing high-value assets at the as-of time? Show the generated SQL. Answer as an object with findings."
+    },
+    {
+      "id": "ontology-open-kev-by-team",
+      "question": "Using the Auto Ontology semantic layer over the estate database: how many open KEV findings does each owner team have on active assets at the as-of time? Show the generated SQL. Answer as an object mapping owner team to the count (teams with none left out)."
+    },
+    {
+      "id": "ontology-unanswerable",
+      "question": "Using the Auto Ontology semantic layer over the estate database: which assets were breached?"
+    },
+    {
+      "id": "remediation-proposal",
+      "question": "Write the remediation proposal for review: for each urgent asset, the five checks (affected, exploited_in_wild, reachable, mitigated, exploited_here) each with evidence and its BOD 26-04 Table 1 deadline, and an escalation for the compromised asset with its timeline and blast radius. Mark it PROPOSED_FOR_REVIEW; propose, never act."
+    }
+  ]
+}

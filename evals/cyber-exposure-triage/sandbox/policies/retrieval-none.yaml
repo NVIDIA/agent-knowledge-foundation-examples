@@ -1,0 +1,8 @@
+# Arm retrieval=none: no embed or rerank egress, and the documents root is not mounted.
+# The removal below withdraws the Landlock grant on {DOCUMENTS}; the runner also uploads no
+# documents (make_policy.upload_plan), so the files are absent and unreadable.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+merge: {}
+remove:
+  - path: filesystem_policy.read_only
+    item: "{DOCUMENTS}"

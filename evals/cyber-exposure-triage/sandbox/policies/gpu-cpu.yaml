@@ -1,0 +1,3 @@
+# Arm gpu=cpu: no GPU request, no device grants. Nothing to add.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+merge: {}

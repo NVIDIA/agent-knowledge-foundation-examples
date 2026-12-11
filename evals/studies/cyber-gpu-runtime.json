@@ -1,0 +1,76 @@
+{
+ "id": "cyber-gpu-runtime",
+ "written": "2026-11-16",
+ "status": "needs the L40S host with utilities/requirements-gpu.txt (cudf.pandas, nx-cugraph); the CPU side runs anywhere. The GPU agent arm (gpu=gpu in agent runs) is a separate comparison and stays blocked unless OpenShell passes the L40S into the sandbox; this spec covers only the fixed benchmark, which runs outside the sandbox",
+ "question": "How much faster does the fixed telemetry-and-graph workload run with cudf.pandas and nx-cugraph than with pandas and NetworkX on the same host at the small, medium and large presets (a scaling curve; the GPU is expected slower at small and reports it as measured), with identical results?",
+ "example": "cyber-exposure-triage",
+ "data": "python3.12 examples/cyber-exposure-triage/generate_data.py --preset PRESET --seed SEED --out runs/cy-PRESET-SEED, for PRESET in small, medium and large (truth lands in runs/cy-PRESET-SEED-truth and is not used)",
+ "seeds": [
+  7,
+  11,
+  23
+ ],
+ "repeats": 5,
+ "harness": "evals/cyber-exposure-triage/gpu_benchmark.py on the L40S host, outside the sandbox: no agent; both engines in one process, warm, on the same data; parity of every stage result asserted before any timing is kept",
+ "arms": {
+  "cpu": "gpu_benchmark.py engine cpu: pandas and NetworkX, labelled as the CPU control for cuDF and cuGraph",
+  "gpu": "gpu_benchmark.py engine gpu on the same host: python -m cudf.pandas and nx-cugraph (NX_CUGRAPH_AUTOCONFIG=True), after utilities/gpu_probe.py records the device and any CPU fallbacks"
+ },
+ "baseline_arm": "cpu",
+ "treatment_arm": "gpu",
+ "score": "per preset and seed: python3.12 evals/cyber-exposure-triage/gpu_benchmark.py runs/cy-PRESET-SEED --repeats 5 --output evals/cyber-exposure-triage/evidence/gpu-benchmark-PRESET-SEED.json --rows runs/cyber-gpu-rows-PRESET.jsonl (rows carry arm cpu or gpu, seed, run, metric <stage>_s or pipeline_s, value in seconds; one rows file per preset so medium and large timings are never pooled)",
+ "analyses": [
+  {
+   "name": "pipeline",
+   "primary": true,
+   "measure": "continuous",
+   "metric": "pipeline_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "attribute",
+   "measure": "continuous",
+   "metric": "attribute_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "match",
+   "measure": "continuous",
+   "metric": "match_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "aggregate",
+   "measure": "continuous",
+   "metric": "aggregate_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  },
+  {
+   "name": "graph",
+   "measure": "continuous",
+   "metric": "graph_s",
+   "direction": "lower",
+   "planned": {
+    "seeds": 3
+   }
+  }
+ ],
+ "units": "one timed pipeline per preset, seed and repeat: 3 seeds x 5 repeats per arm at each of small, medium and large; continuous analyses are sized by seeds and repeats (uplift_stats.py needs 3 or more runs per arm and seed), not by paired accuracy units, so no --sample-size figure applies. The four stages are the ones the runtimes feature fixes for the benchmark (time-aware lease join of http_activity and authentication to assets, indicator-pattern match, per-asset and per-CVE aggregation, EXT to T0 reachability and betweenness); the metric names (attribute_s, match_s, aggregate_s, graph_s, pipeline_s, plus read_s for the Parquet read) are the stage names gpu_benchmark.py writes with --rows.",
+ "units_per_seed": 1,
+ "gate": "Every stage result agrees between engines in every repeat (gpu_benchmark.py asserts parity); a disagreement voids the timing claim for that stage and preset. A GPU probe that reports cudf.pandas fallbacks to CPU is recorded beside the ratio.",
+ "also_report": "speedup per preset (small, medium and large analysed separately, each with its own rows file; the large result is the main GPU result, medium a point on the curve); device, driver and library versions from the probe receipt; fallback counts; peak GPU memory if the probe records it; the analysis never substitutes CPU numbers for a blocked GPU",
+ "rules": "Arms, analyses and thresholds are fixed here before the runs; change them only in a new, dated version. Report every analysis, whatever its verdict. Provider failures and blocked components are reported apart from accuracy. A benchmark whose parity check fails is void for that stage and is re-run after the cause is found.",
+ "analyze": "python3.12 evals/shared/uplift_stats.py evals/studies/cyber-gpu-runtime.json runs/cyber-gpu-rows-small.jsonl, then the same with runs/cyber-gpu-rows-medium.jsonl and runs/cyber-gpu-rows-large.jsonl"
+}

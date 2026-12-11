@@ -1,0 +1,52 @@
+# syntax=docker/dockerfile:1
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# GPU variant of the sandbox image (gpu arm): the CPU image plus the RAPIDS stack the example pins in
+# utilities/requirements-gpu.txt, the same file the host venv installed from (cudf.pandas 26.06.00,
+# nx-cugraph 26.6.0 on the L40S, driver 565.57.01), so the sandbox and the host run one RAPIDS release line.
+# Build after the CPU image, from the repository root, with the example as the named context:
+#   docker build -f evals/cyber-exposure-triage/sandbox/Dockerfile.gpu --build-context example=examples/cyber-exposure-triage \
+#       -t cyber-triage-sandbox:gpu evals/cyber-exposure-triage/sandbox
+# The CUDA 12 wheels need a host driver >= 525.60.13; the L40S driver is injected by OpenShell through CDI when the
+# sandbox is created with --gpu (the host had `nvidia-ctk cdi list` -> nvidia.com/gpu=0). Status: spike/sp04_gpu.py decides.
+
+ARG BASE_IMAGE=cyber-triage-sandbox:cpu
+FROM ${BASE_IMAGE}
+
+LABEL org.opencontainers.image.title="cyber-exposure-triage sandbox (gpu)" \
+      ai.nvidia.akf.gpu="true" \
+      ai.nvidia.akf.gpu-status="spike/sp04_gpu.py"
+
+USER root
+# requirements-gpu.txt carries --extra-index-url https://pypi.nvidia.com and the pins (referenced by path).
+COPY --from=example utilities/requirements-gpu.txt /opt/cyber-triage/requirements-gpu.txt
+RUN pip install -r /opt/cyber-triage/requirements-gpu.txt \
+    && python3.12 -c "import importlib.util as u; assert u.find_spec('cudf') and u.find_spec('nx_cugraph')" \
+    && python3.12 -c "from importlib.metadata import version; print('cudf-cu12', version('cudf-cu12'), 'nx-cugraph-cu12', version('nx-cugraph-cu12'))"
+# `openshell sandbox exec` does not carry this image's ENV (the GPU spike: HOME was /sandbox and CUPY_CACHE_DIR unset inside the
+# session), so the cache defaults also live in a sitecustomize.py that every Python process runs at start.
+COPY sitecustomize.py /usr/local/lib/python3.12/site-packages/sitecustomize.py
+# The RAPIDS loaders swallow dlopen failures (the GPU spike: libcuvs needed libnvrtc.so.12 from the nvrtc wheel, so nx-cugraph
+# failed only at run time); make the build fail instead if the cuGraph chain does not load with the preloads above.
+RUN python3.12 -c "import libcuvs, libcugraph; assert libcuvs.load_library(), 'libcuvs did not load'; assert len(libcugraph.load_library()) == 3, 'libcugraph did not load'; print('cuvs and cugraph libraries load')"
+# That check ran Python as root, and sitecustomize.py created the cache directories under /home/sandbox as root; the spike
+# found /home/sandbox/.cupy owned by root and unwritable by the sandbox user (the policy grant itself was fine). Hand the
+# whole home back to the sandbox user before switching.
+RUN chown -R sandbox:sandbox /home/sandbox
+USER sandbox
+# JIT and kernel caches go to the writable home: inside the sandbox the exec session's home resolves to the run root,
+# which the policy keeps read-only, and the first GPU spike run failed with PermissionError on /sandbox/.cupy before any
+# CUDA call (cupy, numba and the CUDA driver each cache under $HOME by default).
+ENV NX_CUGRAPH_AUTOCONFIG=True \
+    CUPY_CACHE_DIR=/home/sandbox/.cupy \
+    NUMBA_CACHE_DIR=/home/sandbox/.numba \
+    CUDA_CACHE_PATH=/home/sandbox/.nv/ComputeCache \
+    XDG_CACHE_HOME=/home/sandbox/.cache
+RUN mkdir -p /home/sandbox/.cupy /home/sandbox/.numba /home/sandbox/.nv/ComputeCache /home/sandbox/.cache
+
+# Runtime checks the GPU spike records inside a sandbox created with --gpu (spike/sp04_gpu.py):
+#   nvidia-smi -L                                               (the CDI spec mounts the binary when it lists it)
+#   python3.12 -c "import cudf; ..."                            groupby on the device, cudf and cupy versions
+#   python3.12 -c "import networkx as nx; ..."                  nx.bfs_edges with backend=cugraph
+WORKDIR /sandbox

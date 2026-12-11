@@ -1,0 +1,152 @@
+{
+ "tool": "smoke_run.py",
+ "task": "FA-03",
+ "scenario": "E2E-2",
+ "started_utc": "2026-11-23T22:51:22Z",
+ "out": "runs/cy-7-large",
+ "run": "runs/r-7-large-retrieval-bm25",
+ "arms": "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier",
+ "demo": false,
+ "budget_s": 3600,
+ "steps": {
+  "run_agent": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/run_agent.py",
+    "runs/cy-7-large",
+    "--arms",
+    "retrieval=bm25,ontology=schema,gpu=cpu,model=frontier",
+    "--run",
+    "runs/r-7-large-retrieval-bm25",
+    "--budget",
+    "3600"
+   ],
+   "exit_status": 2,
+   "seconds": 0.6,
+   "stdout_tail": [],
+   "stderr_tail": [
+    "error: RUN runs/r-7-large-retrieval-bm25 exists and is not empty; choose a fresh path"
+   ]
+  },
+  "grade": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/grade.py",
+    "runs/r-7-large-retrieval-bm25",
+    "runs/cy-7-large-truth",
+    "runs/r-7-large-retrieval-bm25-grade",
+    "--evidence"
+   ],
+   "exit_status": 3,
+   "seconds": 0.0,
+   "stdout_tail": [],
+   "stderr_tail": [
+    "refused: r-7-large-retrieval-bm25-meta.json says sandbox None: a demo run is not an eval; pass --demo to score it as a demo"
+   ]
+  },
+  "check_evidence": {
+   "argv": [
+    ".-venv/bin/python",
+    "evals/cyber-exposure-triage/check_evidence.py",
+    "runs/r-7-large-retrieval-bm25",
+    "--json",
+    "runs/r-7-large-retrieval-bm25-evidence.json"
+   ],
+   "exit_status": 0,
+   "seconds": 0.0,
+   "stdout_tail": [
+    "{\"items\": 0, \"resolved\": 0, \"evidence_completeness\": null, \"per_task\": {}}"
+   ],
+   "stderr_tail": []
+  },
+  "compare": {
+   "skipped": "no grade summary",
+   "exit_status": null,
+   "seconds": 0.0
+  }
+ },
+ "meta_excerpt": {
+  "sandbox": null,
+  "exit_status": null,
+  "denial_count": null,
+  "image": "cyber-triage-sandbox:cpu",
+  "run_image_id": null,
+  "policy_sha256": null,
+  "models": {
+   "arm": "frontier",
+   "id": "claude-opus-5-5",
+   "url": "https://inference-hub.example.com/v1",
+   "route_model": "azure/anthropic/claude-opus-5-5",
+   "key_env": "FRONTIER_MODEL_API_KEY",
+   "access": "decision D-12 (user, 2026-11-17): the operator's inference hub, OpenAI chat completions with a bearer key, the same route the supply-chain runs used; Pi reaches it through a custom OpenAI-compatible provider (written in SP-02) behind the NeMo Relay gateway",
+   "note": "arm model=frontier"
+  },
+  "usage": null,
+  "providers": null,
+  "versions": {
+   "openshell": "openshell 0.1.9",
+   "nemo_relay": "nemo-relay 0.11.0",
+   "pi": "0.84.0"
+  },
+  "budget_s": 3600,
+  "timed_out": false,
+  "started_utc": "2026-11-23T22:51:22Z",
+  "ended_utc": "2026-11-23T22:51:23Z"
+ },
+ "answers": {
+  "expected": 19,
+  "present": 0,
+  "missing": [
+   "backport-explanation",
+   "blast-radius",
+   "bod-overdue",
+   "bod-timelines",
+   "chokepoint",
+   "compromised",
+   "decoy-explanations",
+   "exploit-attempts",
+   "hva-paths",
+   "internet-reachable",
+   "intrusion-timeline",
+   "kev-open-findings",
+   "mitigated",
+   "not-affected",
+   "ontology-open-kev-by-team",
+   "ontology-overdue-hva",
+   "ontology-unanswerable",
+   "remediation-proposal",
+   "urgent-remediation"
+  ],
+  "run_json": false
+ },
+ "traces": {
+  "-pi.jsonl": false,
+  "-atof.jsonl": false,
+  "-sandbox.log": false
+ },
+ "audit": {},
+ "grade_summary_excerpt": {},
+ "checks": {
+  "runner_exit_0": false,
+  "sandbox_openshell": false,
+  "all_answers_present": false,
+  "traces_present": false,
+  "switched_off_but_used_empty": true,
+  "grade_summary_present": false,
+  "grade_exit_0": false,
+  "check_evidence_exit_0": true,
+  "no_key_material_in_evidence": true
+ },
+ "evidence_dir": {
+  "path": "evals/cyber-exposure-triage/evidence/fa-03/r-7-large-retrieval-bm25",
+  "copied": [
+   "r-7-large-retrieval-bm25-meta.json",
+   "r-7-large-retrieval-bm25-policy.yaml",
+   "r-7-large-retrieval-bm25-evidence.json",
+   "r-7-large-retrieval-bm25-compare.json"
+  ],
+  "refused_key_material": []
+ },
+ "pass": false,
+ "seconds": 0.6
+}

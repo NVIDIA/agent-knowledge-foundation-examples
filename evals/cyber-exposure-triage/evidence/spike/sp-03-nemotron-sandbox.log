@@ -1,0 +1,26 @@
+EN [INFO] ALLOWED
+[1795105939.138] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d2d86b8e-f143-4786-9e27-b320c8d8db4b, target=unix:/run/openshell/ssh.sock)
+[1795105939.178] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b8ba05e1-375c-4d5f-ac64-18f177e101b1, target=unix:/run/openshell/ssh.sock)
+[1795105939.178] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795105939.516] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.2 ports=443 mapping_id=5012a830-321e-495a-9d5f-baa0852d3c85
+[1795105939.526] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:embed_nemotron engine:opa]
+[1795105939.551] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://integrate.api.nvidia.com/v1/embeddings [policy:embed_nemotron engine:l7] [http_event_kind:decision request_sequence:1]
+[1795105939.602] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b8ba05e1-375c-4d5f-ac64-18f177e101b1, target=unix:/run/openshell/ssh.sock)
+[1795105939.641] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=0de5daa5-e0c3-4282-a274-25ed5f34231c, target=unix:/run/openshell/ssh.sock)
+[1795105939.641] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795105939.856] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped ai.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.3 ports=443 mapping_id=94d74a32-4a4e-42c8-819c-05189aefe300
+[1795105939.861] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> ai.api.nvidia.com:443 [policy:rerank_nemotron engine:opa]
+[1795105939.870] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking [policy:rerank_nemotron engine:l7] [http_event_kind:decision request_sequence:1]
+[1795105939.932] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=0de5daa5-e0c3-4282-a274-25ed5f34231c, target=unix:/run/openshell/ssh.sock)
+[1795105939.971] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=4e412235-fda7-42b0-94ca-74858a45a0d6, target=unix:/run/openshell/ssh.sock)
+[1795105939.971] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795105940.185] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped integrate.api.nvidia.com resolved=75.2.113.119,99.83.136.103 synthetic=198.18.0.2 ports=443 mapping_id=60736d7f-a6b7-4ae7-b87e-1c908a001b59
+[1795105940.192] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [policy:embed_nemotron engine:opa]
+[1795105940.201] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST https://integrate.api.nvidia.com/v1/chat/completions [policy:embed_nemotron engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST integrate.api.nvidia.com:443/v1/chat/completions reason=POST /v1/chat/completions not permitted by policy]
+[1795105940.210] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=4e412235-fda7-42b0-94ca-74858a45a0d6, target=unix:/run/openshell/ssh.sock)
+[1795105940.249] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=57e1811c-6e17-4fe6-af87-0869b24537b4, target=unix:/run/openshell/ssh.sock)
+[1795105940.249] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795105940.272] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=57e1811c-6e17-4fe6-af87-0869b24537b4, target=unix:/run/openshell/ssh.sock)
+[1795105940.312] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=f4e0b09a-b10c-49ff-bb89-283a30bbdc34, target=unix:/run/openshell/ssh.sock)
+[1795105940.312] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795105940.350] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=f4e0b09a-b10c-49ff-bb89-283a30bbdc34, target=unix:/run/openshell/ssh.sock)

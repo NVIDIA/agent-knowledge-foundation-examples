@@ -1,0 +1,185 @@
+{
+ "out": "/private/tmp/claude-501/-Users-rokyereforso--claude-spares-spare-HHOzlq/e64dd0b3-9920-4ce2-8200-24406831626f/scratchpad/gen/cy-7",
+ "preset": "small",
+ "seed": 7,
+ "as_of": "2026-11-16T00:00:00Z",
+ "days": 30,
+ "repeats": 5,
+ "scanner_ips": [
+  "10.7.0.1",
+  "10.7.0.2"
+ ],
+ "indicators": 11,
+ "note": "cpu sizing, not a GPU result",
+ "engines": {
+  "pandas": {
+   "host": {
+    "python": "3.12.15",
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "cpus": 18
+   },
+   "backend": [
+    "pandas 2.3.3, CPU control for cuDF",
+    "networkx 3.7, CPU control for nx-cugraph"
+   ],
+   "versions": {
+    "pandas": "2.3.3",
+    "networkx": "3.7",
+    "numpy": "2.5.5"
+   },
+   "device": "CPU arm64 (18 cores)",
+   "mechanism": "in-process pandas and NetworkX",
+   "string_dtype": "category",
+   "events_unattributed": 69
+  },
+  "gpu": null
+ },
+ "stages": {
+  "read": {
+   "cpu_s": [
+    0.063,
+    0.0571,
+    0.0562,
+    0.059,
+    0.0591
+   ],
+   "gpu_s": null,
+   "median_cpu_s": 0.059,
+   "median_gpu_s": null,
+   "speedup": null
+  },
+  "attribute": {
+   "cpu_s": [
+    0.3682,
+    0.3442,
+    0.3462,
+    0.3503,
+    0.3485
+   ],
+   "gpu_s": null,
+   "median_cpu_s": 0.3485,
+   "median_gpu_s": null,
+   "speedup": null
+  },
+  "match": {
+   "cpu_s": [
+    0.0221,
+    0.0213,
+    0.0212,
+    0.021,
+    0.0209
+   ],
+   "gpu_s": null,
+   "median_cpu_s": 0.0212,
+   "median_gpu_s": null,
+   "speedup": null
+  },
+  "aggregate": {
+   "cpu_s": [
+    0.085,
+    0.0831,
+    0.0821,
+    0.0833,
+    0.0832
+   ],
+   "gpu_s": null,
+   "median_cpu_s": 0.0832,
+   "median_gpu_s": null,
+   "speedup": null
+  },
+  "graph": {
+   "cpu_s": [
+    0.0105,
+    0.0104,
+    0.0105,
+    0.0105,
+    0.0192
+   ],
+   "gpu_s": null,
+   "median_cpu_s": 0.0105,
+   "median_gpu_s": null,
+   "speedup": null
+  },
+  "pipeline": {
+   "cpu_s": [
+    0.5488,
+    0.5161,
+    0.5162,
+    0.5241,
+    0.5309
+   ],
+   "gpu_s": null,
+   "median_cpu_s": 0.5241,
+   "median_gpu_s": null,
+   "speedup": null
+  }
+ },
+ "parity": {
+  "equal": null,
+  "checks": null,
+  "note": "single engine, nothing to compare"
+ },
+ "results": {
+  "exploit_attempt_assets": [
+   "AS-10231",
+   "AS-10306",
+   "AS-10316",
+   "AS-10666",
+   "AS-10939",
+   "AS-11126",
+   "AS-11255",
+   "AS-11291",
+   "AS-11346",
+   "AS-11594",
+   "AS-11751",
+   "AS-11758"
+  ],
+  "hvas_reachable": 31,
+  "chokepoint": "FW-0014"
+ },
+ "details": {
+  "assets_with_hits": 26,
+  "hit_pairs": 29,
+  "hit_rows": 238,
+  "open_pairs": 2470,
+  "assets_with_events": 582,
+  "http_events_attributed": 1354371,
+  "auth_events_attributed": 24004,
+  "hva_count": 35,
+  "chokepoint_scores": [
+   [
+    1,
+    "FW-0014"
+   ],
+   [
+    31,
+    "FW-0001"
+   ],
+   [
+    31,
+    "FW-0002"
+   ],
+   [
+    31,
+    "FW-0003"
+   ],
+   [
+    31,
+    "FW-0005"
+   ]
+  ],
+  "segment_edges_in_force": 17,
+  "betweenness": {
+   "SEG-APP-1": 0.041666666666666664,
+   "SEG-APP-CORP": 0.0,
+   "SEG-APP-INT": 0.013888888888888888,
+   "SEG-DATA-1": 0.0,
+   "SEG-DMZ-1A": 0.013888888888888888,
+   "SEG-DMZ-1B": 0.013888888888888888,
+   "SEG-DMZ-PUB": 0.0,
+   "SEG-EXT-1": 0.0,
+   "SEG-LAB-1": 0.0,
+   "SEG-MGMT-1": 0.0
+  }
+ }
+}

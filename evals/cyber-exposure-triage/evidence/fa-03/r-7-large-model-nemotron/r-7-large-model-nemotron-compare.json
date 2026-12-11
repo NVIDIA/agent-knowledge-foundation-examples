@@ -1,0 +1,169 @@
+{
+  "runs": [
+    {
+      "dir": "runs/r-7-large-model-nemotron-grade",
+      "run": "r-7-large-model-nemotron",
+      "seed": 7,
+      "arm": "retrieval=nemotron,ontology=schema,gpu=cpu,model=nemotron",
+      "arms": {
+        "retrieval": "nemotron",
+        "ontology": "schema",
+        "gpu": "cpu",
+        "model": "nemotron"
+      },
+      "sandbox": "openshell",
+      "void": false,
+      "included": true,
+      "reason": null
+    }
+  ],
+  "excluded": [],
+  "included": 1,
+  "seeds": [
+    "7"
+  ],
+  "capabilities": {
+    "retrieval": {
+      "measures": [
+        "retrieval",
+        "all"
+      ],
+      "paired": 0,
+      "arms": {
+        "nemotron": {
+          "runs": 1,
+          "pass": 0,
+          "fail": 1,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 4,
+          "ungraded": 0,
+          "graded": 1,
+          "accuracy": 0.0,
+          "urgent": {
+            "precision": null,
+            "recall": null,
+            "fp_rate": null,
+            "missed": null,
+            "runs": 0
+          },
+          "evidence_completeness": null,
+          "evidence_runs": 0,
+          "efficiency": {
+            "wall_clock_s": 3105.03,
+            "tool_calls": 177.0,
+            "tokens": 12886828.0,
+            "cost_usd": 0.0,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "ontology": {
+      "measures": [
+        "ontology",
+        "all"
+      ],
+      "paired": 0,
+      "arms": {
+        "schema": {
+          "runs": 1,
+          "pass": 0,
+          "fail": 3,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 3,
+          "ungraded": 0,
+          "graded": 3,
+          "accuracy": 0.0,
+          "urgent": {
+            "precision": null,
+            "recall": null,
+            "fp_rate": null,
+            "missed": null,
+            "runs": 0
+          },
+          "evidence_completeness": null,
+          "evidence_runs": 0,
+          "efficiency": {
+            "wall_clock_s": 3105.03,
+            "tool_calls": 177.0,
+            "tokens": 12886828.0,
+            "cost_usd": 0.0,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "gpu": {
+      "measures": [
+        "gpu",
+        "all"
+      ],
+      "paired": 0,
+      "arms": {
+        "cpu": {
+          "runs": 1,
+          "pass": 0,
+          "fail": 2,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 6,
+          "ungraded": 0,
+          "graded": 2,
+          "accuracy": 0.0,
+          "urgent": {
+            "precision": null,
+            "recall": null,
+            "fp_rate": null,
+            "missed": null,
+            "runs": 0
+          },
+          "evidence_completeness": null,
+          "evidence_runs": 0,
+          "efficiency": {
+            "wall_clock_s": 3105.03,
+            "tool_calls": 177.0,
+            "tokens": 12886828.0,
+            "cost_usd": 0.0,
+            "runs": 1
+          }
+        }
+      }
+    },
+    "model": {
+      "measures": "every graded task",
+      "paired": 0,
+      "arms": {
+        "nemotron": {
+          "runs": 1,
+          "pass": 0,
+          "fail": 8,
+          "blocked": 0,
+          "unjudged": 0,
+          "missing": 11,
+          "ungraded": 0,
+          "graded": 8,
+          "accuracy": 0.0,
+          "urgent": {
+            "precision": null,
+            "recall": null,
+            "fp_rate": null,
+            "missed": null,
+            "runs": 0
+          },
+          "evidence_completeness": null,
+          "evidence_runs": 0,
+          "efficiency": {
+            "wall_clock_s": 3105.03,
+            "tool_calls": 177.0,
+            "tokens": 12886828.0,
+            "cost_usd": 0.0,
+            "runs": 1
+          }
+        }
+      }
+    }
+  },
+  "note": "Few runs are directional, not significant. Accuracy is pass / (pass + fail) over all repeats; blocked and unjudged are health, not accuracy; a blocked GPU stays blocked. Means are over the runs that carry the metric. A verdict needs evals/shared/uplift_stats.py with a study spec over the --rows file."
+}

@@ -1,0 +1,616 @@
+{
+ "tool": "load_definitions.py",
+ "deployment": "http://172.17.0.1:3000",
+ "model": "examples/cyber-exposure-triage/ontology/semantic-model.json",
+ "started_utc": "2026-11-19T23:34:07Z",
+ "export_before_sha256": "b6bec78ec41e5647579f0f1b59e09782bce3759e3a7e940c84f4279f0a326644",
+ "export_before": "evals/cyber-exposure-triage/evidence/ontology-export-before.yaml",
+ "applied": true,
+ "summary": {
+  "term-description": {
+   "planned": 3,
+   "skipped": 4
+  },
+  "column-description": {
+   "planned": 26,
+   "skipped": 5
+  },
+  "sql-attribute": {
+   "planned": 4,
+   "skipped": 0
+  },
+  "custom-analysis": {
+   "planned": 3,
+   "skipped": 0
+  }
+ },
+ "rollback": "delete the created ids; PATCH each term and column-attribute description back to its \"previous\" value; the before export is the full state",
+ "writes": [
+  {
+   "kind": "term-description",
+   "name": "CMDB Asset",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Business Service",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Scanner Finding",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "name": "Known Exploited Vulnerability",
+   "status": "skipped",
+   "reason": "already loaded"
+  },
+  {
+   "kind": "term-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13",
+   "status": 500,
+   "name": "Firewall Rule",
+   "previous": "",
+   "new": "In-force firewall rule: A rule whose enabled_from is on or before the as-of date and whose enabled_to is empty or after it. Rules are evaluated per (src_segment, dst_segment) in ascending priority number and the first match decides; a pair with no in-force rule is deny; traffic within a segment is not filtered. Source: SOP-SEC-021. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id.",
+   "response": ""
+  },
+  {
+   "kind": "term-description",
+   "method": "PATCH",
+   "path": "/api/terms/b1a00157-e443-4128-b64e-6361f4f5680c",
+   "status": 200,
+   "name": "Network Segment",
+   "previous": "A network segment or security zone such as external, DMZ, application, or data segments.",
+   "new": "Segment: A network segment. SEG-EXT-1 (zone_code EXT) represents the internet. Relationship: Asset -> Segment (many-to-many through interfaces): has an interface in; via interfaces.asset_id = cmdb_assets.asset_id and interfaces.segment_id = segments.segment_id. Relationship: Interface -> Segment (many-to-one): sits in; via interfaces.segment_id = segments.segment_id. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id."
+  },
+  {
+   "kind": "term-description",
+   "method": "PATCH",
+   "path": "/api/terms/18ccd38b-1e0e-4cff-bed9-75535c711092",
+   "status": 200,
+   "name": "Vulnerability Enrichment",
+   "previous": "",
+   "new": "CVE decision points (Vulnrichment): CISA's SSVC values for a CVE, as BOD 26-04 Table 1 uses them. A CVE with no row is treated as not automatable with total technical impact (BOD 26-04 implementation guidance). Relationship: KEV catalog entry -> CVE decision points (Vulnrichment) (one-to-zero-or-one): is enriched by; via kev_catalog.cve_id = vulnrichment.cve_id."
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/1bc6ae97-7ec0-460c-81f8-e492aabae3ae",
+   "status": 200,
+   "name": "CMDB Asset.Hostname (cmdb_assets.hostname)",
+   "previous": "Short host name of the server.",
+   "new": "Short hostname, lower case; aliases in other tables derive from it"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/5ddcd600-f926-4e66-9435-b8433b1e2f5a",
+   "status": 500,
+   "name": "CMDB Asset.FQDN (cmdb_assets.fqdn)",
+   "previous": "Fully qualified domain name of the server.",
+   "new": "Fully qualified name",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/c0ff3e86-400e-4f37-a066-d91b235ed066",
+   "status": 500,
+   "name": "CMDB Asset.Environment Code (cmdb_assets.env_code)",
+   "previous": "Code representing the environment where the asset resides.",
+   "new": "Environment code: E1 production, E2 staging, E3 development, E4 lab (SOP-SEC-011)",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/625df224-6701-4649-9804-f9926898e967",
+   "status": 500,
+   "name": "CMDB Asset.Tier Code (cmdb_assets.tier_code)",
+   "previous": "Code indicating the service tier or criticality level of the asset.",
+   "new": "Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003) High-value asset: T0 marks a high-value asset",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "name": "cmdb_assets.service_id",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/dc7cef6a-eab6-4cbe-a224-acf2e646fbb4",
+   "status": 200,
+   "name": "CMDB Asset.Owner Team (cmdb_assets.owner_team)",
+   "previous": "Name of the team that owns and manages the asset.",
+   "new": "Team accountable for remediation"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/4008a94c-8557-4ce6-aaa8-63a6a0b6cf18",
+   "status": 200,
+   "name": "CMDB Asset.Status Code (cmdb_assets.status_code)",
+   "previous": "Current status of the asset, where A means active and R means retired.",
+   "new": "A active or R retired High-value asset: must be A"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/8e5ee511-858b-4af8-8687-ecdd47a02e99",
+   "status": 200,
+   "name": "CMDB Asset.Retired On (cmdb_assets.retired_on)",
+   "previous": "Date on which the asset was retired, if applicable. \u2014 format: YYYY-MM-DD",
+   "new": "Retirement date, empty while active"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/d20cb654-a766-4c59-995e-17ac8d20dfdc/column-attributes/c8fb296f-0669-4ad4-9fd6-11dfdbb74047",
+   "status": 500,
+   "name": "Business Service.Service Name (business_services.name)",
+   "previous": "The descriptive business name of the service, indicating its functional area and sequence.",
+   "new": "Service name",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/d20cb654-a766-4c59-995e-17ac8d20dfdc/column-attributes/aa091064-2208-47eb-9bf3-aa5f5df27942",
+   "status": 500,
+   "name": "Business Service.HVA Designation (business_services.hva_designation)",
+   "previous": "A flag indicating whether the service is classified as a High Value Asset (HVA), with 'Y' for yes and 'N' for no.",
+   "new": "Legacy flag Y, N or null; null is not N; never use it to define a high-value asset",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/d0348197-bd62-4996-9d9c-a9fc2edb5705",
+   "status": 200,
+   "name": "Scanner Finding.Target IP (scanner_findings.target)",
+   "previous": "IP address of the target system where the finding was detected.",
+   "new": "What the scanner reached: an IP, a hostname, an upper-case sensor label or a cloud name tag Finding-to-asset resolution: IP, hostname, sensor label or cloud name tag"
+  },
+  {
+   "kind": "column-description",
+   "name": "scanner_findings.cve_id",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/bfbc148a-cc48-4888-ae31-c86fdcb25766",
+   "status": 200,
+   "name": "Scanner Finding.Detected Version (scanner_findings.detected_version)",
+   "previous": "Software version identified on the target system associated with the finding.",
+   "new": "Version string the scanner saw"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/75814cd1-92f5-4ddb-8a87-5bbfa0a1c000",
+   "status": 200,
+   "name": "Scanner Finding.CVSS Base Score (scanner_findings.cvss_base)",
+   "previous": "Common Vulnerability Scoring System base score indicating the severity of the finding.",
+   "new": "CVSS base score"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/10ee0f6c-050b-4e1c-b099-bec9f3ec66b4",
+   "status": 200,
+   "name": "Scanner Finding.First Seen (scanner_findings.first_seen)",
+   "previous": "Timestamp of when the finding was first observed in ISO 8601 format.",
+   "new": "First detection, UTC Overdue finding: the first scanner record; the clock starts at the earlier of this and the KEV addition"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/d1794186-cac0-4f68-8b1d-b3e9a9c8ab02",
+   "status": 500,
+   "name": "Scanner Finding.Last Seen (scanner_findings.last_seen)",
+   "previous": "Timestamp of when the finding was most recently observed in ISO 8601 format.",
+   "new": "Most recent detection, UTC; the scan time used to resolve an IP target Finding-to-asset resolution: scan time for the lease lookup",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/15e8dcba-9ce4-47d6-ab04-f5edfa52734b",
+   "status": 500,
+   "name": "Scanner Finding.State Code (scanner_findings.state_code)",
+   "previous": "Single-character code representing the current state or status of the finding.",
+   "new": "O, F, V or X Overdue finding: O or F",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/154d8cf2-8054-4f53-b740-b2952980db1f/column-attributes/d05fde22-6d53-47de-8f4f-77d4b6608a8c",
+   "status": 500,
+   "name": "Known Exploited Vulnerability.Date Added (kev_catalog.date_added)",
+   "previous": "Date when the vulnerability record was added to the tracking dataset. \u2014 format: YYYY-MM-DD",
+   "new": "Date CISA added the CVE",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/154d8cf2-8054-4f53-b740-b2952980db1f/column-attributes/1deea4e0-6918-48ac-8efa-7d5a2c545bc2",
+   "status": 200,
+   "name": "Known Exploited Vulnerability.Due Date (kev_catalog.due_date)",
+   "previous": "Deadline by which remediation or mitigation is expected to be completed. \u2014 format: YYYY-MM-DD",
+   "new": "CISA's catalog due date: under BOD 26-04 for entries added since 2026-06-10 (CISA's estimate, which assumes an exposure), under the revoked BOD 22-01 before. Not the per-host deadline."
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/154d8cf2-8054-4f53-b740-b2952980db1f/column-attributes/03e702c1-a996-4938-bc06-cff66e70e84e",
+   "status": 200,
+   "name": "Known Exploited Vulnerability.Known Ransomware (kev_catalog.known_ransomware)",
+   "previous": "Indicator of whether the vulnerability is known to be exploited by ransomware (values: Known, Unknown).",
+   "new": "Known ransomware use, text"
+  },
+  {
+   "kind": "column-description",
+   "name": "firewall_rules.src_segment",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "name": "firewall_rules.dst_segment",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13/column-attributes/c94cc5b8-df30-407b-9144-07ca328ce966",
+   "status": 200,
+   "name": "Firewall Rule.Destination Port (firewall_rules.dst_port)",
+   "previous": "Destination port number targeted by the firewall rule.",
+   "new": "Port, ignored for reachability"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13/column-attributes/ac8e18d7-9b7f-4437-a5e3-6fdec9ad4a1f",
+   "status": 200,
+   "name": "Firewall Rule.Action (firewall_rules.action)",
+   "previous": "Action taken by the firewall rule, either allow or deny traffic.",
+   "new": "allow or deny"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13/column-attributes/bb7995b7-6c5c-4aa7-bed4-098a6f312387",
+   "status": 200,
+   "name": "Firewall Rule.Priority (firewall_rules.priority)",
+   "previous": "Priority level determining the order in which firewall rules are evaluated.",
+   "new": "Smaller number wins"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13/column-attributes/01aaa5ed-1b27-4755-b7c0-74355a508493",
+   "status": 200,
+   "name": "Firewall Rule.Enabled From (firewall_rules.enabled_from)",
+   "previous": "Start date when the firewall rule becomes effective. \u2014 format: YYYY-MM-DD",
+   "new": "Start of validity"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13/column-attributes/47c45118-1c22-45ea-880b-215951c141d4",
+   "status": 200,
+   "name": "Firewall Rule.Enabled To (firewall_rules.enabled_to)",
+   "previous": "End date when the firewall rule ceases to be effective. \u2014 format: YYYY-MM-DD",
+   "new": "End of validity, empty while open"
+  },
+  {
+   "kind": "column-description",
+   "name": "segments.zone_code",
+   "status": "skipped",
+   "reason": "no column attribute on the deployment term"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/18ccd38b-1e0e-4cff-bed9-75535c711092/column-attributes/989755fc-c03c-476d-85ea-808cfab3b171",
+   "status": 200,
+   "name": "Vulnerability Enrichment.Exploitation Status (vulnrichment.exploitation)",
+   "previous": "Current exploitation status of the vulnerability, indicating whether it is actively exploited, has a proof-of-concept, or has no known exploitation.",
+   "new": "CVE decision points (Vulnrichment): none, poc or active"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/18ccd38b-1e0e-4cff-bed9-75535c711092/column-attributes/252cc400-38b0-4518-a78d-6c6c1cf031ff",
+   "status": 200,
+   "name": "Vulnerability Enrichment.Automatable (vulnrichment.automatable)",
+   "previous": "Indicates whether the vulnerability can be exploited automatically without manual intervention.",
+   "new": "CVE decision points (Vulnrichment): yes or no"
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/18ccd38b-1e0e-4cff-bed9-75535c711092/column-attributes/2d87d9b1-7128-4673-98cf-78f9fc217b49",
+   "status": 200,
+   "name": "Vulnerability Enrichment.Technical Impact (vulnrichment.technical_impact)",
+   "previous": "Assessed level of technical impact if the vulnerability is exploited, categorized as total or partial system compromise.",
+   "new": "CVE decision points (Vulnrichment): total or partial"
+  },
+  {
+   "kind": "sql-attribute-validate",
+   "method": "POST",
+   "path": "/api/sql-attributes/validate",
+   "status": 200,
+   "name": "High-value asset",
+   "result": "{\"data\":{\"valid\":true,\"expression\":\"SELECT asset_id FROM cmdb_assets WHERE tier_code = 'T0' AND status_code = 'A'\"}}"
+  },
+  {
+   "kind": "sql-attribute",
+   "method": "POST",
+   "path": "/api/sql-attributes",
+   "status": 201,
+   "name": "High-value asset",
+   "id": "332e5f4a-f952-48c1-bd29-9547e0664b39"
+  },
+  {
+   "kind": "sql-attribute-validate",
+   "method": "POST",
+   "path": "/api/sql-attributes/validate",
+   "status": 200,
+   "name": "Finding-to-asset resolution",
+   "result": "{\"data\":{\"valid\":true,\"expression\":\"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding"
+  },
+  {
+   "kind": "sql-attribute",
+   "method": "POST",
+   "path": "/api/sql-attributes",
+   "status": 500,
+   "name": "Finding-to-asset resolution",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "sql-attribute-validate",
+   "method": "POST",
+   "path": "/api/sql-attributes/validate",
+   "status": 200,
+   "name": "Open finding (filter)",
+   "result": "{\"data\":{\"valid\":true,\"expression\":\"SELECT * FROM scanner_findings WHERE state_code IN ('O', 'F')\"}}"
+  },
+  {
+   "kind": "sql-attribute",
+   "method": "POST",
+   "path": "/api/sql-attributes",
+   "status": 500,
+   "name": "Open finding (filter)",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "sql-attribute-validate",
+   "method": "POST",
+   "path": "/api/sql-attributes/validate",
+   "status": 200,
+   "name": "KEV finding (filter)",
+   "result": "{\"data\":{\"valid\":true,\"expression\":\"SELECT f.* FROM scanner_findings f JOIN kev_catalog k ON k.cve_id = f.cve_id\"}}"
+  },
+  {
+   "kind": "sql-attribute",
+   "method": "POST",
+   "path": "/api/sql-attributes",
+   "status": 201,
+   "name": "KEV finding (filter)",
+   "id": "99f3487d-36d6-4649-9be9-2d188baf86a1"
+  },
+  {
+   "kind": "custom-analysis-validate",
+   "method": "POST",
+   "path": "/api/custom-analyses/validate",
+   "status": 200,
+   "name": "Open KEV findings on active assets",
+   "result": "{\"data\":{\"valid\":true,\"sql\":\"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding_id, a."
+  },
+  {
+   "kind": "custom-analysis",
+   "method": "POST",
+   "path": "/api/custom-analyses",
+   "status": 500,
+   "name": "Open KEV findings on active assets",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "custom-analysis-validate",
+   "method": "POST",
+   "path": "/api/custom-analyses/validate",
+   "status": 200,
+   "name": "Overdue KEV findings",
+   "result": "{\"data\":{\"valid\":true,\"sql\":\"WITH resolved AS (\\n  SELECT DISTINCT f.finding_id, l.asset_id FROM scanner_findings f\\n  JOIN ip_leases l ON l.ip = f.target AND l.lease_start <= f.last_seen\\n    AND (l.lease_end IS NULL OR l.lease_end = '' OR l.lease_end > f.last_seen)\\n  UNION SELECT f.finding_id, a."
+  },
+  {
+   "kind": "custom-analysis",
+   "method": "POST",
+   "path": "/api/custom-analyses",
+   "status": 500,
+   "name": "Overdue KEV findings",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "custom-analysis-validate",
+   "method": "POST",
+   "path": "/api/custom-analyses/validate",
+   "status": 200,
+   "name": "Internet-facing high-value assets",
+   "result": "{\"data\":{\"valid\":true,\"sql\":\"WITH rules_in_force AS (\\n  SELECT * FROM firewall_rules\\n  WHERE enabled_from <= :as_of AND (enabled_to IS NULL OR enabled_to = '' OR enabled_to > :as_of)\\n), first_match AS (\\n  SELECT r.src_segment, r.dst_segment, r.action FROM rules_in_force r\\n  WHERE r.priority = ("
+  },
+  {
+   "kind": "custom-analysis",
+   "method": "POST",
+   "path": "/api/custom-analyses",
+   "status": 500,
+   "name": "Internet-facing high-value assets",
+   "response": "Internal Server Error"
+  }
+ ],
+ "created": {
+  "sql_attributes": [
+   {
+    "id": "332e5f4a-f952-48c1-bd29-9547e0664b39",
+    "name": "High-value asset",
+    "rollback": "DELETE /api/sql-attributes/332e5f4a-f952-48c1-bd29-9547e0664b39"
+   },
+   {
+    "id": "99f3487d-36d6-4649-9be9-2d188baf86a1",
+    "name": "KEV finding (filter)",
+    "rollback": "DELETE /api/sql-attributes/99f3487d-36d6-4649-9be9-2d188baf86a1"
+   }
+  ],
+  "custom_analyses": []
+ },
+ "export_after_sha256": "4cbeaaceea41f281c88b6c97f8238e44aecec07eafbb3d4ddd9b7cec150492f8",
+ "export_after": "evals/cyber-exposure-triage/evidence/ontology-export-after.yaml",
+ "failures": [
+  {
+   "kind": "term-description",
+   "method": "PATCH",
+   "path": "/api/terms/0dd6b434-a421-4c7b-8c81-12a1d81cfc13",
+   "status": 500,
+   "name": "Firewall Rule",
+   "previous": "",
+   "new": "In-force firewall rule: A rule whose enabled_from is on or before the as-of date and whose enabled_to is empty or after it. Rules are evaluated per (src_segment, dst_segment) in ascending priority number and the first match decides; a pair with no in-force rule is deny; traffic within a segment is not filtered. Source: SOP-SEC-021. Relationship: In-force firewall rule -> Segment (many-to-one twice): from source segment to destination segment; via firewall_rules.src_segment = segments.segment_id and firewall_rules.dst_segment = segments.segment_id.",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/5ddcd600-f926-4e66-9435-b8433b1e2f5a",
+   "status": 500,
+   "name": "CMDB Asset.FQDN (cmdb_assets.fqdn)",
+   "previous": "Fully qualified domain name of the server.",
+   "new": "Fully qualified name",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/c0ff3e86-400e-4f37-a066-d91b235ed066",
+   "status": 500,
+   "name": "CMDB Asset.Environment Code (cmdb_assets.env_code)",
+   "previous": "Code representing the environment where the asset resides.",
+   "new": "Environment code: E1 production, E2 staging, E3 development, E4 lab (SOP-SEC-011)",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/67366322-2703-427a-a4fc-9f3af4a93671/column-attributes/625df224-6701-4649-9804-f9926898e967",
+   "status": 500,
+   "name": "CMDB Asset.Tier Code (cmdb_assets.tier_code)",
+   "previous": "Code indicating the service tier or criticality level of the asset.",
+   "new": "Criticality tier T0 to T3; T0 is high-value (SOP-SEC-003) High-value asset: T0 marks a high-value asset",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/d20cb654-a766-4c59-995e-17ac8d20dfdc/column-attributes/c8fb296f-0669-4ad4-9fd6-11dfdbb74047",
+   "status": 500,
+   "name": "Business Service.Service Name (business_services.name)",
+   "previous": "The descriptive business name of the service, indicating its functional area and sequence.",
+   "new": "Service name",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/d20cb654-a766-4c59-995e-17ac8d20dfdc/column-attributes/aa091064-2208-47eb-9bf3-aa5f5df27942",
+   "status": 500,
+   "name": "Business Service.HVA Designation (business_services.hva_designation)",
+   "previous": "A flag indicating whether the service is classified as a High Value Asset (HVA), with 'Y' for yes and 'N' for no.",
+   "new": "Legacy flag Y, N or null; null is not N; never use it to define a high-value asset",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/d1794186-cac0-4f68-8b1d-b3e9a9c8ab02",
+   "status": 500,
+   "name": "Scanner Finding.Last Seen (scanner_findings.last_seen)",
+   "previous": "Timestamp of when the finding was most recently observed in ISO 8601 format.",
+   "new": "Most recent detection, UTC; the scan time used to resolve an IP target Finding-to-asset resolution: scan time for the lease lookup",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/f2ae3bb3-9d1e-482e-9f55-79206d638ec1/column-attributes/15e8dcba-9ce4-47d6-ab04-f5edfa52734b",
+   "status": 500,
+   "name": "Scanner Finding.State Code (scanner_findings.state_code)",
+   "previous": "Single-character code representing the current state or status of the finding.",
+   "new": "O, F, V or X Overdue finding: O or F",
+   "response": ""
+  },
+  {
+   "kind": "column-description",
+   "method": "PATCH",
+   "path": "/api/terms/154d8cf2-8054-4f53-b740-b2952980db1f/column-attributes/d05fde22-6d53-47de-8f4f-77d4b6608a8c",
+   "status": 500,
+   "name": "Known Exploited Vulnerability.Date Added (kev_catalog.date_added)",
+   "previous": "Date when the vulnerability record was added to the tracking dataset. \u2014 format: YYYY-MM-DD",
+   "new": "Date CISA added the CVE",
+   "response": ""
+  },
+  {
+   "kind": "sql-attribute",
+   "method": "POST",
+   "path": "/api/sql-attributes",
+   "status": 500,
+   "name": "Finding-to-asset resolution",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "sql-attribute",
+   "method": "POST",
+   "path": "/api/sql-attributes",
+   "status": 500,
+   "name": "Open finding (filter)",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "custom-analysis",
+   "method": "POST",
+   "path": "/api/custom-analyses",
+   "status": 500,
+   "name": "Open KEV findings on active assets",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "custom-analysis",
+   "method": "POST",
+   "path": "/api/custom-analyses",
+   "status": 500,
+   "name": "Overdue KEV findings",
+   "response": "Internal Server Error"
+  },
+  {
+   "kind": "custom-analysis",
+   "method": "POST",
+   "path": "/api/custom-analyses",
+   "status": 500,
+   "name": "Internet-facing high-value assets",
+   "response": "Internal Server Error"
+  }
+ ],
+ "in_progress": false
+}

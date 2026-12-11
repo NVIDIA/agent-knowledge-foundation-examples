@@ -1,0 +1,5 @@
+{
+  "note": "SYNTHETIC run record for the audit fixtures. Arms say retrieval is off, yet receipts/q07-retrieval.json shows the embed and rerank tool ran, so the audit voids this run.",
+  "arms": {"retrieval": "none", "ontology": "schema", "gpu": "cpu", "model": "nemotron"},
+  "backends": {"retrieval": "none", "ontology": "schema", "gpu": "pandas 2.3, CPU control for cuDF", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+}

@@ -1,0 +1,26 @@
+# Optional GPU path (RUNTIMES.md "GPU", utilities/gpu_probe.py, evals/cyber-exposure-triage/gpu_benchmark.py).
+# Python 3.12 on Linux with an NVIDIA GPU. The host is an L40S (Ada, compute capability 8.9, 48 GB): the cu12 wheels
+# below need a CUDA 12 capable driver (525.60.13 or newer; check `nvidia-smi`). One RAPIDS release line, pinned to
+# the one provider billing installed, so cuDF, cuGraph and the nx-cugraph backend agree on their shared libraries:
+#   uv pip install -r utilities/requirements-gpu.txt --index-strategy unsafe-best-match
+# UNVERIFIED ON THE HOST UNTIL THE GPU PROBE RUNS: adjust the release line to what the host's driver supports and record the
+# versions that installed in receipts/gpu-probe.json. The agent runs its scripts with `python -m cudf.pandas script.py`
+# and NX_CUGRAPH_AUTOCONFIG=True; gpu_probe.py and the benchmark preload nvrtc through cuda-pathfinder first.
+--extra-index-url https://pypi.nvidia.com
+pandas>=2.3,<2.4
+numpy>=2.4,<2.5
+networkx>=3.6,<3.8
+pyarrow>=19,<27
+cudf-cu12==26.6.*
+nx-cugraph-cu12==26.6.*
+libcugraph-cu12==26.6.*
+pylibcugraph-cu12==26.6.*
+libcuvs-cu12==26.6.*
+cuda-pathfinder>=1.8,<2
+nvidia-cuda-nvrtc-cu12
+nvidia-cublas-cu12
+nvidia-cusolver-cu12
+nvidia-cusparse-cu12
+nvidia-curand-cu12
+nvidia-cufft-cu12
+nvidia-nvjitlink-cu12

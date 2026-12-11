@@ -1,0 +1,10 @@
+.env
+runs/
+outputs/
+receipts/*.json
+!receipts/.gitkeep
+__pycache__/
+*.sqlite
+*.parquet
+# the live retrieval check on a fresh small seed-7 estate; endpoints and models only, never a key
+!receipts/retrieval-irt1*.json

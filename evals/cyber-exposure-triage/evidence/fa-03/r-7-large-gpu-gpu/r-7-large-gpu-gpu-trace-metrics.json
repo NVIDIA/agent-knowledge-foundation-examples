@@ -1,0 +1,42 @@
+{
+ "turns": 1,
+ "wall_clock_s": 3175.498,
+ "assistant_messages": 127,
+ "tool_calls": 114,
+ "tool_errors": 7,
+ "tool_s": 1628.255,
+ "cost_usd": 6.342,
+ "retries": 5,
+ "rate_limited": 5,
+ "retry_wait_s": 45.0,
+ "llm_calls": 127,
+ "tokens": {
+  "input": 757262,
+  "output": 142057,
+  "cacheRead": 12822650,
+  "cacheWrite": 0,
+  "total": 13721969
+ },
+ "tokens_source": "atof",
+ "per_turn": [
+  {
+   "file": "r-7-large-gpu-gpu-pi.jsonl",
+   "format": "pi",
+   "wall_clock_s": 3165.67,
+   "tool_calls": 119,
+   "tokens": 13563474
+  },
+  {
+   "file": "r-7-large-gpu-gpu-atof.jsonl",
+   "format": "atof",
+   "wall_clock_s": 3175.498,
+   "tool_calls": 114,
+   "tokens": 13721969
+  }
+ ],
+ "traces": [
+  "r-7-large-gpu-gpu-pi.jsonl",
+  "r-7-large-gpu-gpu-atof.jsonl"
+ ],
+ "note": "evals/shared/trace_metrics.py over the traces beside the run; the raw traces are not committed"
+}

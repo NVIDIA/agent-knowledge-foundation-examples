@@ -1,0 +1,15 @@
+{
+  "note": "SYNTHETIC receipt in the shape of utilities/retrieve.py, trimmed to one passage.",
+  "tool": "nemotron_embed_rerank",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b",
+  "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+  "embed_url": "https://integrate.api.nvidia.com/v1/embeddings",
+  "rerank_url": "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
+  "query": "how is HVA status decided",
+  "started_utc": "2026-11-16T10:00:06.000Z",
+  "seconds": 1.9,
+  "chunks_indexed": 120,
+  "candidates": 20,
+  "cache_hit": false,
+  "passages": [{"rank": 1, "document": "SOP-HVA.md", "chunk": 2, "rerank_score": 0.91, "embed_similarity": 0.62, "text": "HVA status comes from tier_code T0."}]
+}

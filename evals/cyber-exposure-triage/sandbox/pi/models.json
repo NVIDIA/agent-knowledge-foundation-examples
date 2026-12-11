@@ -1,0 +1,55 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "_note": [
+    "Pi models.json for the eval harness: both agent model arms defined explicitly so a run never depends on Pi's",
+    "generated catalog. Install as $PI_CODING_AGENT_DIR/models.json (host spike: ~/.pi/agent/models.json; image:",
+    "/home/sandbox/.pi/agent/models.json). Keys are read from the environment at run time ($NVIDIA_API_KEY,",
+    "$FRONTIER_MODEL_API_KEY); inside OpenShell those values are opaque placeholders resolved by the proxy.",
+    "Arm model=nemotron: --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b (2026-11-19: the catalog retired",
+    "nvidia/nemotron-3-super-120b-a12b on 2026-10-03 with 410 Gone; the 3.5 Super VL is the same 120B/12B-active class and returned a",
+    "correct tool call on a direct check). contextWindow 131072 is conservative until the model card is checked.",
+    "Arm model=frontier: --provider inference-hub --model azure/anthropic/claude-opus-5-5 (eval_models.json agent_models.frontier).",
+    "The nvidia compat flags copy Pi's own catalog entry for the provider (packages/ai/catalog/providers/nvidia.ts);",
+    "the inference-hub entry starts with Pi's defaults and the harness probe records anything that had to change."
+  ],
+  "providers": {
+    "nvidia": {
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$NVIDIA_API_KEY",
+      "compat": {
+        "supportsStore": false,
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false,
+        "maxTokensField": "max_tokens",
+        "supportsStrictMode": false,
+        "supportsLongCacheRetention": false
+      },
+      "models": [
+        {
+          "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "name": "Nemotron 3.5 Super VL 120B A12B",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 131072,
+          "maxTokens": 16384
+        }
+      ]
+    },
+    "inference-hub": {
+      "baseUrl": "https://inference-hub.example.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$FRONTIER_MODEL_API_KEY",
+      "models": [
+        {
+          "id": "azure/anthropic/claude-opus-5-5",
+          "name": "Claude Opus 5.5 via inference hub",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 200000,
+          "maxTokens": 16384
+        }
+      ]
+    }
+  }
+}

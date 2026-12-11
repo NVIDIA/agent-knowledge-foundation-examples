@@ -1,0 +1,28 @@
+tp_event_kind:decision request_sequence:1]
+[1795210378.361] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=82f64682-5a60-4222-93fb-259b4378e1d5, target=unix:/run/openshell/ssh.sock)
+[1795210378.400] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2c74627a-db1f-4395-8b76-87f571d306fb, target=unix:/run/openshell/ssh.sock)
+[1795210378.401] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795210378.609] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]
+[1795210378.610] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:3000/api/semantic-compilation/status [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]
+[1795210378.624] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2c74627a-db1f-4395-8b76-87f571d306fb, target=unix:/run/openshell/ssh.sock)
+[1795210378.664] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ec1fba09-8b96-4df3-bcc7-3ca7b8e6fe52, target=unix:/run/openshell/ssh.sock)
+[1795210378.664] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795210378.687] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ec1fba09-8b96-4df3-bcc7-3ca7b8e6fe52, target=unix:/run/openshell/ssh.sock)
+[1795210378.731] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=51ec1ad9-53c8-4358-bbec-01926a257518, target=unix:/run/openshell/ssh.sock)
+[1795210378.731] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795210378.973] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]
+[1795210378.974] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:3000/api/semantic-compilation/status [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]
+[1795210379.045] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]
+[1795210379.046] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:3000/api/question-entity-coverage [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]
+[1795210387.333] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=5 sandbox_name=ontology-placement
+[1795210627.157] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/python3.12(0) -> 172.17.0.1:3000 [policy:_provider_auto_ontology engine:opa]
+[1795210627.157] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:3000/api/chat/completions [policy:_provider_auto_ontology engine:l7] [http_event_kind:decision request_sequence:1]
+[1795210627.333] [sandbox] [INFO ] [openshell_supervisor] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=ontology-placement
+[1795211578.876] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=da9a2f4b-dc4f-4b21-9ed1-0be8c7e690ac, target=unix:/run/openshell/ssh.sock)
+[1795211578.876] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795211579.105] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=da9a2f4b-dc4f-4b21-9ed1-0be8c7e690ac, target=unix:/run/openshell/ssh.sock)
+[1795211579.148] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2504c501-fe29-4582-ba3b-3043e807211b, target=unix:/run/openshell/ssh.sock)
+[1795211579.148] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795211579.403] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2504c501-fe29-4582-ba3b-3043e807211b, target=unix:/run/openshell/ssh.sock)
+[1795211579.446] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=9404f900-f970-49c6-972e-18fc3ccfa31a, target=unix:/run/openshell/ssh.sock)
+[1795211579.446] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED

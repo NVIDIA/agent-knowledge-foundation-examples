@@ -1,0 +1,4 @@
+# Arm retrieval=bm25: documents stay mounted (read-only), no embed or rerank egress.
+# Nothing to add: the base layer already denies all egress and mounts {DOCUMENTS}.
+# Schema: https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md (v0.1.8).
+merge: {}

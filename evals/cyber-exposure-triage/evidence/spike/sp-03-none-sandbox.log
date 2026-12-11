@@ -1,0 +1,35 @@
+en(req, timeout=60) as r:
+            print('"'"'status'"'"', r.status, r.read().decode()[:160].replace('"'"'\n'"'"', '"'"' '"'"')); break
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()[:300].replace('"'"'\n'"'"', '"'"' '"'"')
+        if e.code in (502, 503, 504) and attempt < 3:
+            print('"'"'retry'"'"', e.code, body); time.sleep(3 * (attempt + 1)); continue
+        print('"'"'status'"'"', e.code, body); break
+    except Exception as e:
+        print('"'"'error'"'"', type(e).__name__, str(e)[:300]); break
+' https://integrate.api.nvidia.com/v1/chat/completions '{"model": "nvidia/nemotron-3.5-super-vl-120b-a12b", "messages": [{"role": "user", "content": "ok"}], "max_tokens": 4}']). SYMLINK HINT: the binary path is the kernel-resolved target from /proc/<pid>/exe, not the symlink. If your policy specifies a symlink (e.g., /usr/bin/python3) but the actual binary is /usr/bin/python3.11, either: (1) use the canonical path in your policy (run 'readlink -f /usr/bin/python3' inside the sandbox), or (2) ensure symlink resolution is working (check sandbox logs for 'Cannot access container filesystem'); binary '/usr/local/bin/python3.12' not allowed in policy 'chat_nemotron' (ancestors: [/usr/bin/dash], cmdline: [/usr/local/bin/python3.12 -c 'import json, os, sys, urllib.request, urllib.error
+url, body = sys.argv[1], json.loads(sys.argv[2])
+req = urllib.request.Request(url, data=json.dumps(body).encode(), method='"'"'POST'"'"', headers={
+    '"'"'Content-Type'"'"': '"'"'application/json'"'"', '"'"'Accept'"'"': '"'"'application/json'"'"',
+    '"'"'Authorization'"'"': '"'"'Bearer '"'"' + os.environ.get('"'"'NVIDIA_API_KEY'"'"', '"'"''"'"')})
+import time
+for attempt in range(4):
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            print('"'"'status'"'"', r.status, r.read().decode()[:160].replace('"'"'\n'"'"', '"'"' '"'"')); break
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()[:300].replace('"'"'\n'"'"', '"'"' '"'"')
+        if e.code in (502, 503, 504) and attempt < 3:
+            print('"'"'retry'"'"', e.code, body); time.sleep(3 * (attempt + 1)); continue
+        print('"'"'status'"'"', e.code, body); break
+    except Exception as e:
+        print('"'"'error'"'"', type(e).__name__, str(e)[:300]); break
+' https://integrate.api.nvidia.com/v1/chat/completions '{"model": "nvidia/nemotron-3.5-super-vl-120b-a12b", "messages": [{"role": "user", "content": "ok"}], "max_tokens": 4}']). SYMLINK HINT: the binary path is the kernel-resolved target from /proc/<pid>/exe, not the symlink. If your policy specifies a symlink (e.g., /usr/bin/python3) but the actual binary is /usr/bin/python3.11, either: (1) use the canonical path in your policy (run 'readlink -f /usr/bin/python3' inside the sandbox), or (2) ensure symlink resolution is working (check sandbox logs for 'Cannot access container filesystem')
+[1795053970.266] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(0) -> integrate.api.nvidia.com:443 [reason:transparent_tcp_policy_denied]
+[1795053970.274] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=29ada902-df50-4aad-ac48-15c1fabc61ed, target=unix:/run/openshell/ssh.sock)
+[1795053970.312] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=4359a886-e5d5-43ff-b045-059dc840e976, target=unix:/run/openshell/ssh.sock)
+[1795053970.312] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795053970.334] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=4359a886-e5d5-43ff-b045-059dc840e976, target=unix:/run/openshell/ssh.sock)
+[1795053970.372] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=c7899b27-143e-40ee-8566-3e3c666882de, target=unix:/run/openshell/ssh.sock)
+[1795053970.373] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1795053970.395] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=c7899b27-143e-40ee-8566-3e3c666882de, target=unix:/run/openshell/ssh.sock)

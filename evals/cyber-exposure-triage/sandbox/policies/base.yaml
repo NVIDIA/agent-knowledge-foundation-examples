@@ -1,0 +1,60 @@
+# OpenShell sandbox policy, base layer for every arm combination.
+# Schema: OpenShell docs "Latest (v0.1.8)", Policy Schema Reference
+#   https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md
+#   https://docs.nvidia.com/openshell/latest/how-it-works/policies/default-policy.md
+# Keys verified against the schema page: version, filesystem_policy.include_workdir,
+# filesystem_policy.read_only, filesystem_policy.read_write, landlock.compatibility,
+# process.run_as_user, process.run_as_group, network_policies.<rule>.endpoints[].{host,port,
+# protocol,enforcement,access,rules[].{method,path}}, network_policies.<rule>.binaries[].path.
+# Placeholders: {RUN} is the run root inside the sandbox (default /sandbox, the OpenShell
+# workspace); {DOCUMENTS} is the separate documents root (/sandbox-documents) that the image
+# symlinks from {RUN}/data/documents, so a Landlock grant can be withheld per arm.
+# ASSUMED (not verifiable from docs, fixed by the policy prototype): that a listed path must exist in the
+# image at start under landlock.compatibility=hard_requirement; that loopback traffic between
+# Pi (node) and the Relay gateway (nemo-relay) is not subject to network_policies; that the
+# real executable paths are /usr/local/bin/python3.12, /usr/local/bin/node and
+# /usr/local/bin/nemo-relay in the image built from sandbox/Dockerfile.
+version: 1
+
+filesystem_policy:
+  # The section is present, so include_workdir defaults to false; every path is explicit.
+  include_workdir: false
+  read_only:
+    # Baseline paths from the documented default policy (needed for any process to run).
+    - /bin
+    - /usr
+    - /lib
+    - /lib64
+    - /etc
+    - /proc
+    - /var/log
+    - /dev/urandom
+    # The run (copy of OUT plus PROMPT.md, RUNTIMES.md, models.json, skills), read-only.
+    # Landlock grants apply to the whole hierarchy, so the four writable directories below
+    # are granted read-write on top of this read-only grant.
+    - "{RUN}"
+    # Documents root (data/documents is a symlink to it). Removed by retrieval-none.yaml.
+    - "{DOCUMENTS}"
+  read_write:
+    - /tmp
+    - /dev/null
+    # Home of the non-root sandbox user: Pi agent dir (sessions, extension), Relay logs.
+    - /home/sandbox
+    # The four writable run directories.
+    - "{RUN}/scripts"
+    - "{RUN}/outputs"
+    - "{RUN}/receipts"
+    - "{RUN}/answers"
+
+landlock:
+  # Fail the sandbox start instead of running without filesystem rules.
+  compatibility: hard_requirement
+
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+
+# No network rule in the base layer: all egress is denied until an arm delta adds a rule.
+# Provider credentials are placeholders resolved only at profile-bound endpoints; raw keys
+# never enter the sandbox (Providers page, see README).
+network_policies: {}
