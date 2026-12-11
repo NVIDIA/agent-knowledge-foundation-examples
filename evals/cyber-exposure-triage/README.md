@@ -75,9 +75,11 @@ fixed while one is varied, repeat each arm three times, and let a study spec dec
 
 ## What is and is not measured
 
-- **The gated tasks are qualified.** Every deterministic task except the BOD 26-04 Table 1 lookup (`bod-timelines`, which a
-  model answering from memory of the revoked BOD 22-01 gets wrong) has a named shortcut whose answer
-  differs from the gold, and the tests prove it for seeds 7, 11 and 23. One asset is planted as compromised per seed, so the intrusion
+- **The gated tasks are qualified, with two known flaws.** Every deterministic task except the BOD 26-04 Table 1 lookup
+  (`bod-timelines`, which a model answering from memory of the revoked BOD 22-01 gets wrong) has a named shortcut whose answer
+  differs from the gold, and the tests prove it for seeds 7, 11 and 23. Two tasks are flawed all the same and are kept as they
+  are for now: the `blast-radius` gold is every high-value asset, so answering all of them passes, and the `exploit-attempts`
+  gold includes retired assets that SOP-SEC-011 excludes (see [Known flaws in two tasks](#known-flaws-in-two-tasks)). One asset is planted as compromised per seed, so the intrusion
   questions have a single answer; the headline metrics are about the urgent set, which has several members and several decoys.
 - **Accuracy comes from the deterministic tasks.** The four rubric tasks go to a judge and are reported apart; the judge is recorded
   and is never an arm model. Once judgments are folded in, `summary.json` counts both in `accuracy`; the results below keep them in
@@ -142,15 +144,19 @@ Still to run before any study verdict: three repeats per arm and the study specs
 with the answer-form check (`utilities/check_answers.py`, now in `PROMPT.md`; the pilot predates it); the arms
 again with the `absence` evidence item, which the pilot's prompt did not have.
 
-**Gold review of the repeated failures** (2026-12-10; the large preset, seed 7, regenerated; nothing in the gold or the questions
-was changed, because either change moves the pilot's pass counts and needs a rerun):
+### Known flaws in two tasks
+
+Reviewed 2026-12-10 on the large preset, seed 7, regenerated. The gold answers and the questions are kept as they are for now,
+because changing either moves the pilot's pass counts and needs a rerun; read the `blast-radius` and `exploit-attempts` results
+above with these flaws in mind.
 
 - `blast-radius`: the gold is right. `reference.py`'s fixpoint over in-force allow rules and trust edges and the generator's own
   truth agree on 2,075 high-value assets, which at `large` is every high-value asset. The three arms that returned 309 stopped early:
   segment reachability from the compromised asset gives 308, and one pass of trust edges from the assets reached gives 309, with no
   further expansion (the GPU arm's 652 is another partial closure); `retrieval=none` matched all 2,075. The question does not say to
   repeat until nothing new is reached, and because the gold is the whole high-value set, answering every high-value asset would
-  score. A rerun needs a question that says to repeat until no new asset is reached and a compromised host whose blast radius is a
+  score (the same holds on the small preset: the gold is all 35 high-value assets).
+  A rerun needs a question that says to repeat until no new asset is reached and a compromised host whose blast radius is a
   strict subset.
 - `exploit-attempts`: the gold has 24 assets, including the two retired decoys AS-35260 and AS-39016, which received indicator
   requests while still in service. Every arm that graded it returned the other 22 and no extras. SOP-SEC-011 says findings on
